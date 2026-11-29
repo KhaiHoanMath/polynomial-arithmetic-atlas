@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-11-28T20:10:40Z
+Last attempted scan: 2026-11-29T20:12:01Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,77 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | ok | 6 | 2026-11-28T20:10:40Z |  |
-| arxiv/irreducibility\-galois | ok | 3 | 2026-11-28T20:10:40Z |  |
-| arxiv/named\-families | ok | 5 | 2026-11-28T20:10:40Z |  |
-| conrad\-notes/page | ok | 1 | 2026-11-28T20:10:40Z |  |
+| arxiv/dynamics\-finite\-multivariate | ok | 0 | 2026-11-29T20:12:01Z |  |
+| arxiv/irreducibility\-galois | ok | 0 | 2026-11-29T20:12:01Z |  |
+| arxiv/named\-families | ok | 0 | 2026-11-29T20:12:01Z |  |
+| conrad\-notes/page | ok | 1 | 2026-11-29T20:12:01Z |  |
 | crossref/arboreal | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | crossref/galois | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | crossref/irreducibility | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
-| existing\-arxiv | ok | 100 | 2026-11-28T20:10:40Z | Rotating batch: 100 attempted of 147 registered\. |
-| existing\-corrections | failed | 3 | 2026-11-13T05:22:24Z | Rotating batch: 50 attempted of 285 registered\. 10\.1007/s40598\-016\-0042\-x: HTTPError: HTTP Error 429: Too Many Requests; 10\.1007/s40993\-016\-0064\-4: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1007/s40993\-016\-0068\-0: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1007/s40993\-024\-00539\-0: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1007/s41478\-025\-01009\-1: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/0021\-8693\(86\)90174\-2: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/0022\-0000\(85\)90013\-3: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/0022\-314x\(69\)90047\-x: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/0022\-314x\(84\)90050\-7: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/0022\-314x\(85\)90022\-8: RuntimeError: Host |
-| existing\-doi | ok | 50 | 2026-11-28T20:10:40Z | Rotating batch: 50 attempted of 285 registered\. |
+| existing\-arxiv | ok | 100 | 2026-11-29T20:12:01Z | Rotating batch: 100 attempted of 147 registered\. |
+| existing\-corrections | failed | 3 | 2026-11-13T05:22:24Z | Rotating batch: 50 attempted of 285 registered\. 10\.1016/s0747\-7171\(08\)80014\-4: HTTPError: HTTP Error 429: Too Many Requests; 10\.1016/s0747\-7171\(08\)80054\-5: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/cbo9780511471117: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/cbo9780511525926: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/cbo9780511542916: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/cbo9780511721274\.008: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/cbo9781139856065: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/fms\.2025\.10096: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/s000497271300049x: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1017/s0004972719000339: RuntimeError: Host temporarily s |
+| existing\-doi | ok | 50 | 2026-11-29T20:12:01Z | Rotating batch: 50 attempted of 285 registered\. |
 | existing\-non\-crossref | not-covered | 0 | never | 12 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 2 | 2026-11-28T20:10:40Z |  |
-| hal/families | ok | 4 | 2026-11-28T20:10:40Z |  |
-| hal/irreducibility\-galois | ok | 20 | 2026-11-28T20:10:40Z |  |
-| hexagon/polynomial\-arithmetic | ok | 3 | 2026-11-28T20:10:40Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-11-29T20:12:01Z |  |
+| hal/families | ok | 4 | 2026-11-29T20:12:01Z |  |
+| hal/irreducibility\-galois | ok | 17 | 2026-11-29T20:12:01Z |  |
+| hexagon/polynomial\-arithmetic | ok | 1 | 2026-11-29T20:12:01Z |  |
 | journal\-finite\-fields/polynomial\-arithmetic | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | journal\-number\-theory/polynomial\-arithmetic | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
-| juul\-research/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-11-28T20:10:40Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 3 | 2026-11-28T20:10:40Z |  |
-| zenodo/families | ok | 9 | 2026-11-28T20:10:40Z |  |
-| zenodo/irreducibility\-galois | ok | 1 | 2026-11-28T20:10:40Z |  |
+| juul\-research/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-11-29T20:12:01Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 3 | 2026-11-29T20:12:01Z |  |
+| zenodo/families | ok | 13 | 2026-11-29T20:12:01Z |  |
+| zenodo/irreducibility\-galois | ok | 1 | 2026-11-29T20:12:01Z |  |
 
 ## Unreviewed discoveries and changes
+
+### De Rham–Betti groups of abelian varieties with abelian complex multiplication
+
+- Event: `f97517acc1f793abf657` (new, detected 2026-11-29T20:12:01Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2611.01273v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Certified Verification of Polynomial Decompositions, Discrete Tomography Reconfiguration, and Legendre Cross\-Polytope Slice Integrals
+
+- Event: `9e72033e1dacfa0d73ab` (new, detected 2026-11-29T20:12:01Z)
+- Source: zenodo; version: v1
+- Link: <https://zenodo.org/records/24648086>
+- Possible affected pages: `articles/arboreal-galois.html`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/critical-parameter-polynomials.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Machine\-Checked Exact\-Rational Polynomial Decomposition, Discrete Tomography Switch, and Legendre Cross\-Polytope Coupling Certificates
+
+- Event: `6257aa64fedf8fcddc0e` (new, detected 2026-11-29T20:12:01Z)
+- Source: zenodo; version: v1
+- Link: <https://zenodo.org/records/24645616>
+- Possible affected pages: `articles/arboreal-galois.html`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/critical-parameter-polynomials.html`, `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Prime Blocks and Additive Divisor Obstructions in Cyclotomic Littlewood Polynomials
+
+- Event: `1e36f825db04229b9a7b` (new, detected 2026-11-29T20:12:01Z)
+- Source: zenodo; version: v20
+- Link: <https://zenodo.org/records/24638173>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Prime Blocks and Additive Divisor Obstructions in Cyclotomic Littlewood Polynomials
+
+- Event: `1c85a4ed1c1a14a4f275` (new, detected 2026-11-29T20:12:01Z)
+- Source: zenodo; version: v21
+- Link: <https://zenodo.org/records/24642638>
+- Possible affected pages: `articles/discriminants.html`, `articles/factor-reversal.html`, `articles/frobenius.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### Some problems concerning lower bounds for the height; Quelques problèmes autour des minorations de la hauteur
 
@@ -1203,54 +1243,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### Irreducible Projective Polynomials
-
-- Event: `18b559b9a8ab948f4758` (new, detected 2026-11-17T20:19:08Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2611.18927v1>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Krall\-Type Orthogonal Polynomials and Integrable Isomonodromic Deformations
-
-- Event: `02f15cb1fa8a55f25fa7` (new, detected 2026-11-17T20:19:08Z)
-- Source: arxiv; version: v3
-- Link: <https://arxiv.org/abs/2603.01132v3>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Low\-Degree Factors of Random Polynomials
-
-- Event: `ffaa2da10deed9a8cf73` (collector-schema-enriched, detected 2026-11-16T20:11:27Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1007/s10959-018-0839-8>
-- Existing reference keys: ORourkeWood2019
-- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Decomposition of Polytopes and Polynomials
-
-- Event: `fcb5d9980d2de9fc9c12` (collector-schema-enriched, detected 2026-11-16T20:11:27Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1007/s00454-001-0024-0>
-- Existing reference keys: GaoLauder2001
-- Possible affected pages: `articles/multivariate-irreducibility.html#methods`, `articles/multivariate-newton-polytopes.html#criterion`, `articles/multivariate-newton-polytopes.html#decomposable`, `articles/multivariate-newton-polytopes.html#failures`, `articles/multivariate-newton-polytopes.html#laurent`, `articles/multivariate-newton-polytopes.html#polytope`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Galois groups over $$cQ$$ of some iterated polynomials
-
-- Event: `fac2df38afdd9ca4871f` (collector-schema-enriched, detected 2026-11-16T20:11:27Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1007/bf01197321>
-- Existing reference keys: Stoll1992
-- Possible affected pages: `articles/arboreal-galois.html`, `articles/arboreal-galois.html#example`, `articles/arboreal-galois.html#implications`, `articles/arboreal-galois.html#square-classes`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/composition-iteration.html#quadratic-example`, `articles/critical-parameter-polynomials.html`, `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 703 events; state.json retains the complete queue.
+Showing the latest 150 of 708 events; state.json retains the complete queue.
 
 ## Record totals
 
-1049 source records; 978 groups linked by exact identifiers. Similar titles alone are not merged.
+1054 source records; 981 groups linked by exact identifiers. Similar titles alone are not merged.
 23 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
