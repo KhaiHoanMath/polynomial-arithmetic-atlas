@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-12-04T20:20:03Z
+Last attempted scan: 2026-12-05T20:11:43Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,133 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | ok | 25 | 2026-12-04T20:20:03Z |  |
-| arxiv/irreducibility\-galois | ok | 30 | 2026-12-04T20:20:03Z |  |
-| arxiv/named\-families | ok | 25 | 2026-12-04T20:20:03Z |  |
-| conrad\-notes/page | ok | 1 | 2026-12-04T20:20:03Z |  |
+| arxiv/dynamics\-finite\-multivariate | ok | 9 | 2026-12-05T20:11:43Z |  |
+| arxiv/irreducibility\-galois | ok | 14 | 2026-12-05T20:11:43Z |  |
+| arxiv/named\-families | ok | 11 | 2026-12-05T20:11:43Z |  |
+| conrad\-notes/page | ok | 1 | 2026-12-05T20:11:43Z |  |
 | crossref/arboreal | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | crossref/galois | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | crossref/irreducibility | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
-| existing\-arxiv | ok | 100 | 2026-12-04T20:20:03Z | Rotating batch: 100 attempted of 147 registered\. |
-| existing\-corrections | failed | 2 | 2026-11-13T05:22:24Z | Rotating batch: 50 attempted of 285 registered\. 10\.1016/j\.ejc\.2026\.104352: HTTPError: HTTP Error 429: Too Many Requests; 10\.1016/j\.ffa\.2005\.08\.001: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2013\.03\.001: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2016\.02\.006: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2021\.101837: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2022\.102085: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2024\.102466: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2025\.102691: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.ffa\.2025\.102714: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1016/j\.indag\.2014\.01\.004: RuntimeError: Host temporarily ski |
-| existing\-doi | ok | 50 | 2026-12-04T20:20:03Z | Rotating batch: 50 attempted of 285 registered\. |
+| existing\-arxiv | ok | 100 | 2026-12-05T20:11:43Z | Rotating batch: 100 attempted of 147 registered\. |
+| existing\-corrections | failed | 1 | 2026-11-13T05:22:24Z | Rotating batch: 50 attempted of 285 registered\. 10\.1017/s0963548300000869: HTTPError: HTTP Error 429: Too Many Requests; 10\.1080/00029890\.1935\.11987732: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1080/00029890\.2002\.11919872: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1080/00927872\.2014\.910800: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1080/10586458\.2017\.1325790: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1080/10586458\.2023\.2293283: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1081/agb\-120027913: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1090/conm/832/16612: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1090/jams/912: RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org; 10\.1090/proc/13212: RuntimeError: Host temporarily skipped |
+| existing\-doi | ok | 50 | 2026-12-05T20:11:43Z | Rotating batch: 50 attempted of 285 registered\. |
 | existing\-non\-crossref | not-covered | 0 | never | 12 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 2 | 2026-12-04T20:20:03Z |  |
-| hal/families | ok | 0 | 2026-12-04T20:20:03Z |  |
-| hal/irreducibility\-galois | ok | 4 | 2026-12-04T20:20:03Z |  |
-| hexagon/polynomial\-arithmetic | ok | 7 | 2026-12-04T20:20:03Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 2 | 2026-12-05T20:11:43Z |  |
+| hal/families | ok | 3 | 2026-12-05T20:11:43Z |  |
+| hal/irreducibility\-galois | ok | 4 | 2026-12-05T20:11:43Z |  |
+| hexagon/polynomial\-arithmetic | ok | 7 | 2026-12-05T20:11:43Z |  |
 | journal\-finite\-fields/polynomial\-arithmetic | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
 | journal\-number\-theory/polynomial\-arithmetic | failed | 0 | 2026-11-13T05:22:24Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: api\.crossref\.org |
-| juul\-research/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-12-04T20:20:03Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 0 | 2026-12-04T20:20:03Z |  |
-| zenodo/families | ok | 7 | 2026-12-04T20:20:03Z |  |
-| zenodo/irreducibility\-galois | ok | 5 | 2026-12-04T20:20:03Z |  |
+| juul\-research/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-12-05T20:11:43Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 0 | 2026-12-05T20:11:43Z |  |
+| zenodo/families | ok | 11 | 2026-12-05T20:11:43Z |  |
+| zenodo/irreducibility\-galois | ok | 7 | 2026-12-05T20:11:43Z |  |
 
 ## Unreviewed discoveries and changes
+
+### Prime fibres in the abelian covers of Connes and Consani
+
+- Event: `e92db1cdffffc16b2210` (new, detected 2026-12-05T20:11:43Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.00489v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Ramification, Galois Groups, and Irreducible Reductions of Schröder Polynomials
+
+- Event: `e796118c3940f239951c` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: v1\.0\.0\-preprint
+- Link: <https://zenodo.org/records/24856798>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Enhancing SSI\-ZKP Protocols with Galois element and Homomorphic function for VANETs
+
+- Event: `b2077acd49baa8503956` (new, detected 2026-12-05T20:11:43Z)
+- Source: hal; version: 1
+- Link: <https://hal.science/hal-05669597v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Prime Blocks and Additive Divisor Obstructions in Cyclotomic Littlewood Polynomials
+
+- Event: `aa89b4d3263258c01565` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: v24
+- Link: <https://zenodo.org/records/24847958>
+- Possible affected pages: `articles/discriminants.html`, `articles/factor-reversal.html`, `articles/frobenius.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Local Factorization, Global Irreducibility and Algebraic Separation of Complete\-Bipartite Polar Ehrhart Polynomials
+
+- Event: `a0110f097aad414452d0` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: 24847314
+- Link: <https://zenodo.org/records/24847314>
+- Possible affected pages: `articles/archimedean-criteria.html`, `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eisenstein-dumas.html`, `articles/eulerian.html`, `articles/integer-values.html`, `articles/modular-irreducibility.html`, `articles/newton-polygons.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Legendre Polynomial Approach for Multimodal Analysis of the Transverse\-Type Rectangular Piezoelectric Transformer with Common Ground Electrodes
+
+- Event: `86d5344f4f0874ad88db` (new, detected 2026-12-05T20:11:43Z)
+- Source: hal; version: 1
+- Link: <https://uphf.hal.science/hal-04489843v1>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### An Eulerian limit for local Ehrhart polynomials at large lattice width
+
+- Event: `812a7b3cbd01fc369943` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: 1\.0
+- Link: <https://zenodo.org/records/24858577>
+- Possible affected pages: `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eulerian.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Optimal direct adaptive model\-free controller for twin rotor MIMO system using Legendre polynomials and PSO algorithm
+
+- Event: `68d658cf5900a630c1a8` (new, detected 2026-12-05T20:11:43Z)
+- Source: hal; version: 1
+- Link: <https://uphf.hal.science/hal-03407920v1>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Legendre Polynomial Modeling of a Piezoelectric Transformer
+
+- Event: `60ad1c452644f9961b21` (new, detected 2026-12-05T20:11:43Z)
+- Source: hal; version: 1
+- Link: <https://uphf.hal.science/hal-04491826v1>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Uniform parabolic bounds for Laguerre polynomials and their weighted Cauchy transforms
+
+- Event: `5e36f6acf32e3c9262e8` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: 1
+- Link: <https://zenodo.org/records/24853988>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Thwarting Statistical and Algebraic Attacks on Two Alternating Moduli Weak PRFs
+
+- Event: `4b8d596bbd93f4dbe76a` (changed, detected 2026-12-05T20:11:43Z)
+- Source: hal; version: 1
+- Link: <https://hal.science/hal-05894913v1>
+- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Prime Blocks and Additive Divisor Obstructions in Cyclotomic Littlewood Polynomials
+
+- Event: `471f8894c16dddcf5dcb` (new, detected 2026-12-05T20:11:43Z)
+- Source: zenodo; version: 24850536
+- Link: <https://zenodo.org/records/24850536>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### On the number of octic $D\_8$ fields with bounded discriminant containing $\\mathbb\{Q\}\(i\)$
 
@@ -1146,107 +1242,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### From hockey stick to boomerang via Appell polynomials
-
-- Event: `8986f244fc31bc778ce3` (new, detected 2026-11-25T20:14:30Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2611.32926v1>
-- Possible affected pages: `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eulerian.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Constructing finite fields of prime degree from small cyclotomic cofactors and at fixed valuation, after Bach, von zur Gathen, Lenstra, and Pila
-
-- Event: `754dec85248ff2a730e7` (changed, detected 2026-11-25T20:14:30Z)
-- Source: hexagon; version: v2
-- Link: <https://hexagonmath.org/abs/2611.00987v2>
-- Possible affected pages: `articles/discriminants.html`, `articles/factorization-algorithms.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/frobenius.html`, `articles/galois-computation.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Asymptotic Analysis of Shallow Water Moment Equations
-
-- Event: `4f675200185fdd059875` (new, detected 2026-11-25T20:14:30Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2603.01886v2>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Scaling Limits of Time\-averaged Distributions for Symmetric Quantum Walks on Hypercubes
-
-- Event: `2b2b19f02a027de7b09c` (new, detected 2026-11-25T20:14:30Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2611.31635v1>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Tight Lipschitz Hardness for Solving Random Polynomial Equations
-
-- Event: `0b2e825638d8e324c133` (changed, detected 2026-11-25T20:14:30Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2611.28390v2>
-- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Composantes isotypiques de pro\-p\-extensions de corps de nombres et p\-rationalité
-
-- Event: `eeeca659b3c3d2e834fa` (new, detected 2026-11-24T20:17:40Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-02300040v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Three commuting matrices whose lifts never commute
-
-- Event: `d52305f63a5ac0b6a5c0` (new, detected 2026-11-24T20:17:40Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2611.30952v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Shifted Legendre polynomials algorithm used for the dynamic analysis of PMMA viscoelastic beam with an improved fractional model
-
-- Event: `d0760f147057e9b419ec` (new, detected 2026-11-24T20:17:40Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-03020551v1>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Mahler's problem and Turyn polynomials
-
-- Event: `d056e858cb5e52565841` (new, detected 2026-11-24T20:17:40Z)
-- Source: arxiv; version: v3
-- Link: <https://arxiv.org/abs/2405.08281v3>
-- Possible affected pages: `articles/eisenstein-zero-polynomials.html`, `articles/fekete.html`, `articles/hecke-polynomials.html`, `articles/kaneko-zagier.html`, `articles/taylor-prescriptions.html`, `articles/taylor.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Coarse\-Grained Description of Stochastic Neutron Transport in Highly Heterogeneous Reactor Media via Non\-Local Feller Boundary Functionals
-
-- Event: `ca640773a7db085d0038` (new, detected 2026-11-24T20:17:40Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2611.29680v1>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Time\-uniform, nonparametric, nonasymptotic confidence sequences
-
-- Event: `bc64be064c2ef636a8f7` (new, detected 2026-11-24T20:17:40Z)
-- Source: arxiv; version: v10
-- Link: <https://arxiv.org/abs/1810.08240v10>
-- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### The question of Anderson and Ihara on the pro\-p Galois action on the projective line minus three points, at every prime satisfying Vandiver's conjecture
-
-- Event: `bb8848ff1592e62538c9` (new, detected 2026-11-24T20:17:40Z)
-- Source: hexagon; version: v1
-- Link: <https://hexagonmath.org/abs/2611.00939v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 794 events; state.json retains the complete queue.
+Showing the latest 150 of 806 events; state.json retains the complete queue.
 
 ## Record totals
 
-1128 source records; 1049 groups linked by exact identifiers. Similar titles alone are not merged.
+1139 source records; 1058 groups linked by exact identifiers. Similar titles alone are not merged.
 23 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
