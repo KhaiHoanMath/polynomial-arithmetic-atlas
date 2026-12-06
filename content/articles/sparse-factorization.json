@@ -8,7 +8,7 @@
     "level": "Research",
     "field": "number fields and general coefficient fields",
     "status": "Published results and 2026 preprints",
-    "checked": "2026-11-12",
+    "checked": "2026-12-06",
     "questionsAnswered": [
       "Why can sparse input have a factor too large to print efficiently?",
       "How are factors of bounded degree found?",
@@ -81,6 +81,17 @@
         ]
       },
       {
+        "id": "products-of-sparse-factors",
+        "title": "When the factors are sparse",
+        "body": "<p>Suppose a black box computes a product of \\(\\ell\\) irreducible polynomials in \\(n\\) variables over a field. Each factor is promised to have at most \\(s\\) terms and individual degree at most \\(d\\). In revision 1 of their ECCC preprint, Chuyoon–Shpilka give a deterministic algorithm that recovers the factors up to scalar multiples, with multiplicities, using \\(\\operatorname{poly}(n,(s\\ell)^d)\\) field and auxiliary bit operations. For fixed \\(d\\), this is polynomial in \\(n,s,\\ell\\).</p><p>The revision covers every characteristic. The bound counts univariate factorization calls and bounds their input degrees. Their running time over the coefficient field and coefficient bit complexity enter separately. Over small fields the black box must support evaluation in a sufficiently large, explicitly represented extension.</p>",
+        "citations": [
+          {
+            "key": "ChuyoonShpilka2026Products",
+            "locator": "Revision 1, Question 1.1, Remark 1.4, Theorem 1.5 and the operation count at the end of §6"
+          }
+        ]
+      },
+      {
         "id": "candidate-lists",
         "title": "Lists of candidate factors",
         "body": "<p>The June 2026 preprint of Bhattacharjee–Kothary–Rai–Saraf gives a different output. In characteristic zero or greater than \\(d\\), it constructs at most \\(s^d\\) constant-depth circuits containing every factor not divisible by a nonconstant monomial, up to scalar multiples, in time \\(\\operatorname{poly}(n,d!,s^d)\\). The maximal monomial divisor is returned separately.</p><p>Some circuits may represent polynomials which do not divide \\(f\\). Small coefficient fields may require an extension, and univariate-factorization costs are suppressed. Thus the list alone is not a factorization certificate. Interpolation and divisibility tests give complete factorization with the known quasipolynomial bound.</p>",
@@ -115,7 +126,7 @@
         "title": "Can bounded individual degree give a faster irreducibility test?",
         "status": "Open",
         "scope": "An n-variable, s-sparse polynomial of individual degree at most d; field costs stated separately",
-        "body": "<p>Chuyoon–Shpilka ask for a deterministic irreducibility test in time \\(\\operatorname{poly}(n,s^d)\\). Their full manuscript states this question in §10; the published conference paper gives the sparse-divisor and full-factorization algorithms discussed above. A proper factor may be denser than the input, and a list of circuits containing all factors can also contain polynomials that do not divide the input.</p>",
+        "body": "<p>Chuyoon–Shpilka ask for a deterministic irreducibility test in time \\(\\operatorname{poly}(n,s^d)\\). Their full manuscript states this question in §10; the published conference paper gives the sparse-divisor and full-factorization algorithms discussed above. A proper factor may be denser than the input, and a list of circuits containing all factors can also contain polynomials that do not divide the input.</p><p>The later black-box factorization theorem assumes a sparsity bound on each irreducible factor. The question here supplies a sparsity bound only on the input.</p>",
         "citations": [
           {
             "key": "ChuyoonShpilka2026",
@@ -124,6 +135,10 @@
           {
             "key": "BhattacharjeeKotharyRaiSaraf2026",
             "locator": "Theorem 1.1; §1.1, spurious candidates"
+          },
+          {
+            "key": "ChuyoonShpilka2026Products",
+            "locator": "Revision 1, Theorem 1.5, hypotheses on the factors"
           }
         ]
       }

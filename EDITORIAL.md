@@ -2,7 +2,7 @@
 
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 
-The atlas is a curated mathematical handbook, not an exhaustive census of the literature or a certification of every cited proof. The latest targeted review is dated [6 December 2026](literature/reviews/2026-12-06.md).
+The atlas is a curated mathematical handbook, not an exhaustive census of the literature or a certification of every cited proof. The [6 December literature review](literature/reviews/2026-12-06.md) and its [follow-up on correction coverage and question statuses](literature/reviews/2026-12-06-followup.md) record the evidence for this edition.
 
 ## Statements and hypotheses
 

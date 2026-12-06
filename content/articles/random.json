@@ -254,11 +254,11 @@
     "level": "Research",
     "field": "Q",
     "status": "Research overview",
-    "checked": "2026-11-12",
+    "checked": "2026-12-06",
     "questionsAnswered": [
       "Which degrees force every Littlewood polynomial to be irreducible modulo two?",
       "What is proved for random Littlewood polynomials in degrees 2ʳ − 1?",
-      "What remains open when the degree is unrestricted?"
+      "Which zero-free estimate would give irreducibility in all degrees?"
     ],
     "prerequisites": [
       "foundations",
@@ -337,16 +337,19 @@
       {
         "id": "boundary",
         "title": "The all-degree problem",
-        "body": "<p>Breuillard–Varjú prove high-probability irreducibility along all degrees under Riemann hypotheses for Dedekind zeta functions. The published unconditional result above gives a subsequence. Unconditional irreducibility along all degrees remains open in the cited sources; determining \\(S_n\\) is a further problem.</p><p>Kogler’s 2026 preprint concerns monic \\(0/1\\) polynomials with constant term \\(1\\). In that model, the internal coefficients remain random after reduction modulo \\(2\\). Reduction of sign coefficients modulo two is deterministic.</p>",
+        "body": "<p>A fixed zero-free half-plane for Dedekind zeta functions suffices for all degrees. The argument below combines Breuillard–Varjú’s published Theorem 5 with the uniform half-plane claimed in Cureton–Thorner’s Theorem 1.1. The latter is a preprint.</p><div class=\"math-block proof\"><p class=\"block-label\">Deduction from the zero-free estimate</p><p>For \\(L_n=\\sum_{j=0}^n\\varepsilon_jx^j\\) with independent fair signs, the coefficient law satisfies \\(\\sum_a\\mu(a)^2=1/2\\). Apply Breuillard–Varjú with \\(\\tau=1/4\\), \\(\\alpha=5\\) and \\(\\beta=4\\). The only zero-free condition is that each root field \\(\\mathbb Q(a)\\) have no zeta zero in \\(|1-s|<(\\log n)^5/n\\). For all sufficiently large \\(n\\), this disk lies in \\(\\Re s>31/32\\), the half-plane in the preprint.</p><p>Outside an event of probability at most \\(2\\exp(-c(\\log n)^2)\\), Theorem 5 gives one irreducible factor times a product of cyclotomic factors and a power of \\(x\\). The constant coefficient is a sign, and §9.2 of the same paper gives probability \\(O(n^{-1/2})\\) for any cyclotomic factor, by taking \\(N=1\\) after Lemma 45. Thus the zero-free estimate implies \\(\\Pr(L_n\\text{ reducible over }\\mathbb Q)=O(n^{-1/2})\\) along the full sequence.</p></div><p>Whether the group is \\(S_n\\) with probability tending to one is a further question. Kogler’s preprint treats the distinct ensemble of monic binary polynomials with constant term one.</p>",
         "citations": [
           {
             "key": "BreuillardVarju2019",
-            "note": "Conditional growing-degree theorem."
+            "locator": "Theorem 5 and §9.2, Lemma 45 and the ensuing sum with N=1"
+          },
+          {
+            "key": "CuretonThorner2026Dedekind",
+            "locator": "Hexagon 2610.00200v2, Theorem 1.1"
           },
           {
             "key": "Kogler2026",
-            "note": "The binary model is different.",
-            "locator": "Theorem 1.1, v2"
+            "locator": "Theorem 1.1"
           }
         ]
       }
@@ -377,14 +380,22 @@
       {
         "id": "littlewood-all-degrees",
         "title": "Does irreducibility hold with probability tending to one along all degrees?",
-        "status": "Open",
+        "status": "Claimed",
         "scope": "Fair independent ±1 coefficients over Q, with degree n tending to infinity.",
-        "body": "<p>The cited Littlewood paper formulates the all-degree conjecture and proves irreducibility with probability tending to one along a subsequence. The all-degree theorem of Breuillard–Varjú assumes Riemann hypotheses for Dedekind zeta functions.</p>",
+        "body": "<p>For independent fair signs, the answer follows from the common zero-free half-plane claimed in Cureton–Thorner’s preprint. Applying Breuillard–Varjú’s Theorem 5 and their cyclotomic-factor estimate gives reducibility probability \\(O(n^{-1/2})\\); the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/articles/littlewood.html#boundary\">all-degree deduction</a> gives the details. Bary-Soroker–Hokken–Kozma–Poonen proved the unconditional subsequence result by a Newton-polygon argument.</p>",
         "citations": [
           {
             "key": "BarySorokerHokkenKozmaPoonen2025",
             "note": "Source-scoped conjecture and proved subsequence.",
             "locator": "Equation (1.1), Theorems 1.1–1.2"
+          },
+          {
+            "key": "BreuillardVarju2019",
+            "locator": "Theorem 5 and §9.2 after Lemma 45"
+          },
+          {
+            "key": "CuretonThorner2026Dedekind",
+            "locator": "Theorem 1.1; preprint input to the displayed deduction"
           }
         ]
       }
@@ -739,6 +750,25 @@
         ]
       },
       {
+        "id": "iid-zero-free",
+        "title": "Irreducibility under a fixed zero-free half-plane",
+        "body": "<p>Suppose that for every number field \\(K\\) the Dedekind zeta function has no zero in \\(\\Re s>1-\\delta\\), for some fixed \\(0<\\delta\\le1/2\\). For every fixed, finitely supported, nonconstant integer entry law \\(\\mu\\), this implies \\(\\Pr(\\chi_n\\text{ reducible})=O_\\mu(e^{-bn})\\) for some \\(b=b(\\mu,\\delta)>0\\) and fixed \\(\\delta\\). The deduction uses Eberhard’s independent-entry estimates and the uniform prime-ideal average in Hu–Tang’s Lemma 3.2. Cureton–Thorner claim the required half-plane for \\(\\delta=1/32\\).</p><details><summary>Proof of the implication</summary><p>Write \\(h\\) for the monic squarefree part of \\(\\chi_n\\), \\(k\\) for its number of rational irreducible factors, and \\(K_i\\) for the field generated by one root from each factor. Let \\(D_i\\) be the absolute field discriminants. Then \\(\\sum_i[K_i:\\mathbb Q]\\le n\\) and \\(\\sum_i\\log D_i\\le\\log|\\operatorname{disc} h|\\), by the discriminant formula for a product and the order-index formula. For entries bounded by \\(H\\ge1\\), all eigenvalues have modulus at most \\(nH\\); hence \\(\\log|\\operatorname{disc}h|\\le n(n-1)\\log(2nH)\\).</p><p>Let \\(R(p)\\) be the number of distinct roots of \\(\\chi_n\\) in \\(\\mathbb F_p\\). At \\(p\\nmid\\operatorname{disc}h\\), \\(R(p)\\) equals the sum over \\(i\\) of the numbers of prime ideals of \\(K_i\\) of norm \\(p\\). Put \\(w(u)=48(u-1/2)(1-u)\\) on \\([1/2,1]\\), and zero elsewhere. Both counts are at most \\(n\\), so the exceptional primes cost at most \\(3n\\log|\\operatorname{disc}h|/x\\) in the weighted sum below. Hu–Tang’s Lemma 3.2, summed over the \\(K_i\\), therefore gives</p>\\[\\frac1x\\sum_p R(p)\\log p\\,w(p/x)=k+O_\\delta\\!\\left(n^2\\log(2nH)x^{-\\delta/2}+nx^{-1/2}\\log x+n^3\\log(2nH)/x\\right).\\]<p>For sufficiently large \\(p\\), Eberhard’s Theorem 1.4 applied to the shifts \\(M_n-\\lambda I\\) gives \\(\\mathbb ER(p)=1+O_\\mu(p^{-1}+pe^{-cn})\\). Take \\(x=e^{an}\\) for fixed \\(0<a<c/2\\). On the support \\(x/2\\le p\\le x\\) the local error is exponentially small in \\(n\\). The same prime-ideal average for \\(K=\\mathbb Q\\) shows that the total weight is \\(1+O_\\delta(x^{-\\delta/2}+x^{-1/2}\\log x)\\). Taking expectations gives \\(\\mathbb E k=1+O_{\\mu,\\delta}(e^{-bn})\\) for some \\(b>0\\), and \\(\\Pr(k\\ge2)\\le\\mathbb E k-1\\). If \\(k=1\\) and \\(\\chi_n\\) is reducible, it is a proper power. Eberhard’s Proposition 3.6 bounds that probability by \\(O_\\mu(e^{-c'n})\\), since a proper power has no simple root.</p></details>",
+        "citations": [
+          {
+            "key": "Eberhard2022",
+            "locator": "Theorem 1.4; §3, Propositions 3.1 and 3.6 and the estimate for the expected number of eigenvalues modulo p"
+          },
+          {
+            "key": "HuTang2026Symmetric",
+            "locator": "§3, Lemmas 3.1–3.2; Lemma 3.2 is stated for any number field"
+          },
+          {
+            "key": "CuretonThorner2026Dedekind",
+            "locator": "Theorem 1.1; the uniform zero-free input"
+          }
+        ]
+      },
+      {
         "id": "finite-field-factor-multiplicities",
         "title": "Multiplicities of fixed factors modulo a prime",
         "body": "<p>Fix a prime \\(p\\) and a monic irreducible \\(Q\\in\\mathbb F_p[t]\\) of degree \\(d\\). For a matrix \\(B_n\\in\\operatorname{Mat}_n(\\mathbb F_p)\\), let \\(e_Q\\) be the multiplicity of \\(Q\\) in \\(\\det(tI_n-B_n)\\). In particular, for \\(Q=t-a\\), the event \\(e_Q=0\\) means that \\(a\\) is absent from the spectrum.</p><p>For iid entries with a fixed law whose largest atom is at most \\(1-\\alpha\\) for some \\(\\alpha>0\\), Luh–Meehan–Nguyen give a quantitative estimate for \\(\\Pr(e_Q=0)\\) when \\(p\\) is sufficiently large in terms of \\(d\\). As \\(n\\to\\infty\\) with such a prime fixed, the limit is \\(\\prod_{j\\ge1}(1-p^{-jd})\\).</p><div class=\"math-block theorem\"><p class=\"block-label\">Reported preprint result · Shen, v2</p><p>Suppose the entries of \\(B_n\\) are independent, each takes any given value with probability at most \\(1-\\alpha_n\\), and \\(n\\alpha_n-\\log n\\to+\\infty\\). For every fixed \\(m\\ge0\\), Shen obtains</p>\\[\\lim_{n\\to\\infty}\\Pr(e_Q=m)=p^{-md}\\prod_{j=m+1}^{\\infty}(1-p^{-jd}).\\]<p>For any fixed finite list of distinct monic irreducibles, these multiplicities are asymptotically independent. Both the prime and the polynomials stay fixed as the dimension grows.</p></div><p>The multiplicity counts the degree-\\(d\\) factor in a single reduction. To deduce information about a rational Galois group from Frobenius cycle types one must also control which primes give squarefree reduction.</p>",
@@ -758,7 +788,7 @@
       {
         "id": "other-ensembles",
         "title": "Other matrix ensembles",
-        "body": "<p>In the first three rows, the dimension \\(n\\) tends to infinity and the entry law is fixed. “Dedekind RH” concerns zeta functions of number fields, not only the Riemann zeta function.</p><div class=\"table-wrap\"><table><thead><tr><th>Ensemble and independent data</th><th>Arithmetic hypothesis</th><th>Conclusion and failure bound</th></tr></thead><tbody><tr><td>Full matrix: all \\(n^2\\) entries independent with a fixed finitely supported nonconstant integer law \\(\\mu\\).</td><td>RH for Dedekind zeta functions of all number fields is a sufficient hypothesis.</td><td>\\(\\Pr(\\chi_n\\text{ reducible})=O(e^{-cn})\\); \\(\\Pr(\\operatorname{Gal}(\\chi_n)\\not\\supseteq A_n)=O(e^{-c\\sqrt n})\\). Constants depend on \\(\\mu\\). Eberhard, Theorem 1.3.</td></tr><tr><td>Symmetric sign matrix: entries on and above the diagonal are independent fair signs; entries below are determined by symmetry.</td><td>RH for Dedekind zeta functions of all number fields.</td><td>Irreducibility failure at most \\(2e^{-cn^{1/4}}\\), with absolute \\(c>0\\). Ferber–Jain–Sah–Sawhney, Theorem 1.1. This theorem does not assert containment of \\(A_n\\).</td></tr><tr><td>Symmetric tridiagonal matrix: diagonal entries are independent with a fixed bounded nonconstant integer law; adjacent off-diagonal entries equal 1.</td><td>RH for the root fields of every integer-diagonal matrix of this form, as in equations (2)–(3) of the source. RH for all number fields suffices.</td><td>Irreducible with group \\(A_n\\) or \\(S_n\\), except with probability \\(Ce^{-cn}\\). Bary-Soroker–Garzoni–Sodin, Theorem 1.</td></tr><tr><td>Fixed-size matrix: entries range over an integer box of height H.</td><td>No analytic hypothesis; dimension is fixed and \\(H\\to\\infty\\).</td><td>At most \\(O_n(H^{n^2-1/2}\\log H)\\) matrices have a characteristic polynomial with group different from \\(S_n\\). Anderson–O’Dorney, Theorem 1.3.</td></tr></tbody></table></div><p>The tridiagonal theorem also allows unbounded laws satisfying \\(\\Pr(|V_1|\\ge k)\\le B(\\log k)^{-b}\\) for some \\(B,b>0\\), all \\(k\\ge3\\). Its constants depend only on these tail constants and the second-largest atom. A separate constant-diagonal ensemble in the same paper has additional symmetry and a smaller possible group.</p><p>For a fixed dimension \\(n\\ge2\\), let \\(N_f(H)\\) count integer matrices with entries in \\([-H,H]\\) and characteristic polynomial exactly \\(f\\). Browning–Gundlach–Sawin report the uniform bound</p>\\[N_f(H)\\ll_n H^{n^2-2n+3-6/(n+2)}\\]<p>for every monic integral polynomial \\(f\\) of degree \\(n\\) and all \\(H\\ge1\\). The uniformity in \\(f\\) is one input to their <a href=\"#question-matrix-height-exceptional-count\">bound for exceptional Galois groups in prime dimension</a>.</p>",
+        "body": "<p>In the first three rows, the dimension \\(n\\) tends to infinity and the entry law is fixed. “Dedekind RH” concerns zeta functions of number fields, not only the Riemann zeta function.</p><div class=\"table-wrap\"><table><thead><tr><th>Ensemble and independent data</th><th>Arithmetic hypothesis</th><th>Conclusion and failure bound</th></tr></thead><tbody><tr><td>Full matrix: all \\(n^2\\) entries independent with a fixed finitely supported nonconstant integer law \\(\\mu\\).</td><td>RH for Dedekind zeta functions of all number fields is a sufficient hypothesis.</td><td>\\(\\Pr(\\chi_n\\text{ reducible})=O(e^{-cn})\\); \\(\\Pr(\\operatorname{Gal}(\\chi_n)\\not\\supseteq A_n)=O(e^{-c\\sqrt n})\\). Constants depend on \\(\\mu\\). Eberhard, Theorem 1.3.</td></tr><tr><td>Symmetric sign matrix: entries on and above the diagonal are independent fair signs; entries below are determined by symmetry.</td><td>RH for Dedekind zeta functions of all number fields.</td><td>Irreducibility failure at most \\(2e^{-cn^{1/4}}\\), with absolute \\(c>0\\). Ferber–Jain–Sah–Sawhney, Theorem 1.1. This theorem does not assert containment of \\(A_n\\).</td></tr><tr><td>Symmetric tridiagonal matrix: diagonal entries are independent with a fixed bounded nonconstant integer law; adjacent off-diagonal entries equal 1.</td><td>RH for the root fields of every integer-diagonal matrix of this form, as in equations (2)–(3) of the source. RH for all number fields suffices.</td><td>Irreducible with group \\(A_n\\) or \\(S_n\\), except with probability \\(Ce^{-cn}\\). Bary-Soroker–Garzoni–Sodin, Theorem 1.</td></tr><tr><td>Fixed-size matrix: entries range over an integer box of height H.</td><td>No analytic hypothesis; dimension is fixed and \\(H\\to\\infty\\).</td><td>At most \\(O_n(H^{n^2-1/2}\\log H)\\) matrices have a characteristic polynomial with group different from \\(S_n\\). Anderson–O’Dorney, Theorem 1.3.</td></tr></tbody></table></div><p>Hu–Tang’s November 2026 preprint gives \\(\\Pr(\\chi_n\\text{ reducible})\\le C\\exp(-cn^{1/4})\\) for the symmetric sign model. Their Theorem 1.2 combines the published finite-field rank estimates with the uniform zero-free half-plane claimed by Cureton–Thorner. Only totally real root fields occur in that proof.</p><p>The tridiagonal theorem also allows unbounded laws satisfying \\(\\Pr(|V_1|\\ge k)\\le B(\\log k)^{-b}\\) for some \\(B,b>0\\), all \\(k\\ge3\\). Its constants depend only on these tail constants and the second-largest atom. A separate constant-diagonal ensemble in the same paper has additional symmetry and a smaller possible group.</p><p>For a fixed dimension \\(n\\ge2\\), let \\(N_f(H)\\) count integer matrices with entries in \\([-H,H]\\) and characteristic polynomial exactly \\(f\\). Browning–Gundlach–Sawin report the uniform bound</p>\\[N_f(H)\\ll_n H^{n^2-2n+3-6/(n+2)}\\]<p>for every monic integral polynomial \\(f\\) of degree \\(n\\) and all \\(H\\ge1\\). The uniformity in \\(f\\) is one input to their <a href=\"#question-matrix-height-exceptional-count\">bound for exceptional Galois groups in prime dimension</a>.</p>",
         "citations": [
           {
             "key": "Eberhard2022",
@@ -781,6 +811,14 @@
           {
             "key": "BrowningGundlachSawin2026Matrices",
             "locator": "Theorems 1.1 and 1.4, and introduction to §5, arXiv:2610.18226v1"
+          },
+          {
+            "key": "HuTang2026Symmetric",
+            "locator": "Theorem 1.2 and final remark, Hexagon 2611.00927v1"
+          },
+          {
+            "key": "CuretonThorner2026Dedekind",
+            "locator": "Theorem 1.1"
           }
         ]
       },
@@ -817,14 +855,22 @@
       {
         "id": "matrix-unconditional-general-law",
         "title": "Does irreducibility hold unconditionally for every fixed entry law?",
-        "status": "Open",
+        "status": "Claimed",
         "scope": "Independent entries of any fixed nonconstant finitely supported law on Z, with n tending to infinity.",
-        "body": "<p>Eberhard’s Conjecture 1.1 concerns irreducibility for arbitrary fixed entry laws. His general theorem assumes ERH, and the unconditional theorem requires uniformity modulo four distinct primes. In particular, the latter theorem does not cover fair signs. Full \\(S_n\\) is a further question.</p>",
+        "body": "<p>For independent entries with any fixed nonconstant finitely supported law on \\(\\mathbb Z\\), the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/articles/random-matrices.html#iid-zero-free\">zero-free half-plane argument</a> gives irreducibility with probability \\(1-O_\\mu(e^{-bn})\\), using the half-plane claimed in Cureton–Thorner’s preprint and Hu–Tang’s prime-ideal average. Eberhard’s published theorems give a direct unconditional result under the four-prime uniformity condition and a general result assuming Dedekind RH. The new deduction concerns irreducibility; the full \\(S_n\\) question requires further information.</p>",
         "citations": [
           {
             "key": "Eberhard2022",
             "note": "Exact conjectural and proved scopes.",
-            "locator": "Conjecture 1.1; Theorems 1.2–1.3"
+            "locator": "Conjecture 1.1, Theorems 1.2–1.4 and §3, Propositions 3.1 and 3.6"
+          },
+          {
+            "key": "CuretonThorner2026Dedekind",
+            "locator": "Theorem 1.1; preprint input"
+          },
+          {
+            "key": "HuTang2026Symmetric",
+            "locator": "Lemma 3.2; the uniform estimate for prime ideals"
           }
         ]
       },

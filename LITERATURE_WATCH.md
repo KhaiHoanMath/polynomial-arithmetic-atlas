@@ -4,6 +4,8 @@ The atlas collects literature leads each day and prepares an editorial review ea
 week. Collection does not change the website. The owner reviews proposed changes
 in a pull request; merging accepted changes invokes the existing Pages workflow.
 
+The [Atlas literature watch](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/about.html#literature-watch) links the latest reviewed findings to their articles and question entries. The [6 December 2026 follow-up](literature/reviews/2026-12-06-followup.md) records the primary sources and coverage gaps.
+
 ## What runs where
 
 | Part | Schedule | Output |
