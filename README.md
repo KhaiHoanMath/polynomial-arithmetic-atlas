@@ -19,15 +19,18 @@ npm run build
 npm run check
 ```
 
-## Named polynomial families
+## Polynomial Families
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. Source records and editable proof manuscripts are in `research/named-polynomials`. The contribution register distinguishes original results, proposed results, independent proofs, corollaries and finite certificates, with explicit priority comparisons.
 
-After changing Markdown notes, run `python scripts/prepare-named-polynomials.py` (Pandoc required). The normal website build verifies source hashes and refuses stale fragments. Public PDF, CSV, JSON and certificate exports are listed and hashed in `research/named-polynomials/catalogue/public-release.json`.
+After changing Markdown notes, run `python scripts/prepare-named-polynomials.py` (Pandoc required). The normal website build verifies source hashes and refuses stale fragments. The HTML edition metadata is recorded in `research/named-polynomials/catalogue/public-release.json`; its export list is empty.
 
 Only `dist/` is published. The build includes individual HTML pages, CSS,
-JavaScript, linked SVG diagrams, the favicon, fonts, and third-party licence notices. The owner authorized publication of the named-polynomial catalogue, proof volumes and verification package on 6 December 2026. These exact files are allowlisted by the public-release manifest. The older complete-handbook exports, unrelated author-only files, and unlisted source or archive files remain excluded; the release check rejects them. Search metadata includes headings and citation
-keys, not duplicate full article bodies.
+JavaScript, embedded diagrams, the favicon, fonts, and third-party licence notices.
+Author PDFs, editable manuscripts, data exports, verification archives, and
+standalone diagram files are excluded from the website. The release check permits
+only rendered pages and the display assets needed by the site. Search metadata
+includes headings and citation keys, not duplicate full article bodies.
 
 ## Literature updates
 
@@ -47,9 +50,12 @@ The diagrams are structured records in `content/diagrams/*.json`. Each has a
 canonical article placement, linked nodes, typed arrows, exact source locators,
 and a statement of scope. See [DIAGRAMS.md](DIAGRAMS.md) for the format and checks.
 
-Unrelated author exports belong in `author-only/`, which is ignored by git and excluded from the deployment. The specifically authorized named-polynomial exports are maintained under `static/named-polynomials/` and copied according to the release manifest.
-The generators enforce this separation. Third-party source links remain available
-in the bibliography; their presence grants no republication rights.
+Owner exports belong in `author-only/`, which is ignored by git and excluded
+from the deployment. The named-polynomial section publishes HTML only;
+`scripts/prepare-named-release.py` refreshes its metadata without generating
+PDFs, data files, or archives. The build and release checks enforce this policy.
+Third-party source links remain available in the bibliography; their presence
+grants no republication rights.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
-"""Compare deployed pages and diagram assets; check withdrawn file paths."""
+"""Compare deployed pages and display assets; check withdrawn export paths."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -32,7 +32,17 @@ REMOVED = [
     "content/articles/random.json",
     "scripts/build.mjs",
     "author-only/bibliography/atlas_references.bib",
+    "named-polynomials/named-polynomial-catalogue.pdf",
+    "named-polynomials/named-polynomial-proofs.pdf",
+    "named-polynomials/families.csv",
+    "named-polynomials/families.json",
+    "named-polynomials/contributions.json",
+    "named-polynomials/named-polynomial-verification.zip",
 ]
+# Diagrams remain embedded in the articles; their standalone exports are withdrawn.
+for source in sorted((ROOT / "content/diagrams").glob("*.json")):
+    REMOVED.extend("assets/diagrams/" + diagram["id"] + ".svg"
+                   for diagram in json.loads(source.read_text()))
 
 def check(item):
     relative, expected = item
@@ -62,25 +72,19 @@ def check(item):
 def main():
     pages = [(p.relative_to(DIST).as_posix(), p.read_bytes())
              for p in sorted(DIST.rglob("*.html"))]
-    diagrams = [(p.relative_to(DIST).as_posix(), p.read_bytes())
-                for p in sorted((DIST / "assets" / "diagrams").glob("*.svg"))]
-    diagram_assets = [("assets/" + name, (DIST / "assets" / name).read_bytes())
+    display_assets = [("assets/" + name, (DIST / "assets" / name).read_bytes())
                       for name in ("site.css", "diagrams.css", "site.js",
                                    "named-polynomials.css", "named-polynomials.js")]
-    release = json.loads((ROOT / "research/named-polynomials/catalogue/public-release.json").read_text())
-    exports = [("named-polynomials/" + item["path"],
-                (DIST / "named-polynomials" / item["path"]).read_bytes())
-               for item in release["exports"]]
     if not pages:
         raise SystemExit("No built HTML to verify.")
-    tasks = pages + diagrams + diagram_assets + exports + [(path, None) for path in REMOVED]
+    tasks = pages + display_assets + [(path, None) for path in REMOVED]
     with ThreadPoolExecutor(max_workers=6) as pool:
         failures = [result for result in pool.map(check, tasks) if result]
     if failures:
         print("\n".join(failures), file=sys.stderr)
         raise SystemExit(1)
     print(f"Verified {len(pages)} live HTML pages byte for byte; "
-          f"{len(diagrams)} live diagram SVGs, CSS, JavaScript and {len(exports)} authorized named-polynomial exports match; "
+          "display CSS and JavaScript match; "
           f"{len(REMOVED)} withdrawn or private file paths returned 404.")
 
 if __name__ == "__main__":

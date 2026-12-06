@@ -1,5 +1,5 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
-// Dagre runs only during the build. Published diagrams are linked, accessible SVG.
+// Dagre runs only during the build. Diagrams are embedded in the rendered pages.
 import { graphlib, layout } from '@dagrejs/dagre';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -252,7 +252,7 @@ export function renderDiagramSVG(diagram, { base = '', evidenceBase = '', standa
 }
 
 /** Render the article block, including visible evidence for every numbered arrow. */
-export function renderDiagram(diagram, { base = '', byRef, byId, prose = escape, math = value => value, svgHref = `${base}assets/diagrams/${diagram.id}.svg` } = {}) {
+export function renderDiagram(diagram, { base = '', byRef, byId, prose = escape, math = value => value } = {}) {
   const sources = new Map(diagram.sources.map(source => [source.id, source]));
   const nodes = new Map(diagram.nodes.map(node => [node.id, node]));
   const sourceMarkup = sourceId => {
@@ -280,5 +280,5 @@ export function renderDiagram(diagram, { base = '', byRef, byId, prose = escape,
     diagram.nodes.some(node => node.kind === 'gate' && node.label === 'AND') ? '<span><b>AND</b> joint hypotheses</span>' : '',
     diagram.nodes.some(node => node.kind === 'gate' && node.label === 'OR') ? '<span><b>OR</b> alternatives</span>' : ''
   ].join('');
-  return `<section class="article-diagram" id="diagram-${escape(diagram.id)}" aria-labelledby="diagram-${escape(diagram.id)}-heading"><div class="diagram-heading"><p class="eyebrow">Connections and evidence</p><span class="diagram-status diagram-status-${escape(diagram.status.toLowerCase())}">${escape(status)}</span></div><h3 id="diagram-${escape(diagram.id)}-heading">${prose(diagram.title)}</h3><p class="diagram-summary">${prose(diagram.summary)}</p><p class="diagram-scope"><strong>Scope.</strong> ${prose(diagram.scope)}</p><figure class="diagram-figure"><div class="diagram-viewport" tabindex="0" role="region" aria-label="Scrollable diagram: ${escape(diagram.title)}">${renderDiagramSVG(diagram, { base })}</div><figcaption><span>Linked nodes open articles; numbered connections open the evidence below.</span><a href="${escape(svgHref)}">Open full-size diagram ↗</a></figcaption></figure><p class="diagram-legend">${legend}</p><div class="diagram-theorem">${math(diagram.body || '')}</div>${evidence}${related ? `<div class="diagram-related"><strong>Continue reading</strong><ul>${related}</ul></div>` : ''}<p class="diagram-checked">Sources and scope checked <time datetime="${escape(diagram.checked)}">${escape(diagram.checked)}</time>.</p></section>`;
+  return `<section class="article-diagram" id="diagram-${escape(diagram.id)}" aria-labelledby="diagram-${escape(diagram.id)}-heading"><div class="diagram-heading"><p class="eyebrow">Connections and evidence</p><span class="diagram-status diagram-status-${escape(diagram.status.toLowerCase())}">${escape(status)}</span></div><h3 id="diagram-${escape(diagram.id)}-heading">${prose(diagram.title)}</h3><p class="diagram-summary">${prose(diagram.summary)}</p><p class="diagram-scope"><strong>Scope.</strong> ${prose(diagram.scope)}</p><figure class="diagram-figure"><div class="diagram-viewport" tabindex="0" role="region" aria-label="Scrollable diagram: ${escape(diagram.title)}">${renderDiagramSVG(diagram, { base })}</div><figcaption><span>Linked nodes open articles; numbered connections open the evidence below.</span></figcaption></figure><p class="diagram-legend">${legend}</p><div class="diagram-theorem">${math(diagram.body || '')}</div>${evidence}${related ? `<div class="diagram-related"><strong>Continue reading</strong><ul>${related}</ul></div>` : ''}<p class="diagram-checked">Sources and scope checked <time datetime="${escape(diagram.checked)}">${escape(diagram.checked)}</time>.</p></section>`;
 }

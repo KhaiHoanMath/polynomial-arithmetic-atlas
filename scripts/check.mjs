@@ -2,7 +2,6 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, resolve, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 import { validateContent, resolveQuestionAliases } from './validate-content.mjs';
 await validateContent(fileURLToPath(new URL('../',import.meta.url)));
 const dist=fileURLToPath(new URL('../dist',import.meta.url));
@@ -13,7 +12,7 @@ const ids=new Map([...documents].map(([f,h])=>[f,new Set([...h.matchAll(/\sid="(
 const problems=[];
 const publicBase=new URL(process.env.SITE_URL??'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/');
 const namedRelease=JSON.parse(await readFile(new URL('../research/named-polynomials/catalogue/public-release.json',import.meta.url),'utf8'));
-const allowedExports=new Map(namedRelease.exports.map(item=>['named-polynomials/'+item.path,item]));
+if(namedRelease.exports?.length)problems.push('Author exports are disabled for the public website.');
 if(!publicBase.pathname.endsWith('/'))publicBase.pathname+='/';
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
 let localLinks=0,externalLinks=0;
@@ -28,6 +27,8 @@ for(const[file,html]of documents){
  for(const field of ['og:title','og:description','og:url'])if(!html.includes(`property="${field}"`))problems.push(`Missing sharing metadata ${field}: ${label}`);
  if(!html.includes('© 2026 Khai-Hoan Nguyen-Dang. All rights reserved.')||!html.includes('name="author" content="Khai-Hoan Nguyen-Dang"'))problems.push(`Missing copyright/author: ${label}`);
  if(/href="(?!https?:\/\/|\/\/)[^"#]*(?:downloads\/|handbook\.html)/.test(html))problems.push(`Withdrawn author-export link: ${label}`);
+ if(/<a\b[^>]*\sdownload(?:\s|=|>)/i.test(html))problems.push(`Download link in public page: ${label}`);
+ if(/https:\/\/(?:github\.com\/KhaiHoanMath\/polynomial-arithmetic-atlas\/(?:blob|raw|archive)\/|raw\.githubusercontent\.com\/KhaiHoanMath\/polynomial-arithmetic-atlas\/)/i.test(html))problems.push(`Editable author-source URL in public page: ${label}`);
  let previousHeading=0;
  for(const[,level]of html.matchAll(/<h([1-6])(?:\s|>)/g)){if(Number(level)>previousHeading+1)problems.push(`Skipped heading level h${previousHeading} to h${level}: ${label}`);previousHeading=Number(level);}
  if(html.includes('katex-error'))problems.push(`Math rendering error: ${label}`);
@@ -79,12 +80,26 @@ for(const key of ['Tsaknias2012','MullenPanario2013','LagariasOdlyzko1977']){
  if(source.author_role!=='editors'&&(source.editors??source.editor)&&!citation.includes(source.editors??source.editor))problems.push(`Missing chapter editor: ${key}`);
  if(!card.includes(`data-copy="${expected}`))problems.push(`Incorrect copied citation creator: ${key}`);
 }
-async function checkPublicFiles(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);const name=relative(dist,file);if(entry.isDirectory()){if(entry.name==='downloads')problems.push(`Withdrawn downloads directory: ${name}`);await checkPublicFiles(file);}else if((/\.(?:pdf|tex|bib|json|csv|zip|py|map)$/i.test(entry.name)||entry.name==='handbook.html')&&!allowedExports.has(name))problems.push(`Unapproved author file in public build: ${name}`);}}
-await checkPublicFiles(dist);
-for(const [name,item]of allowedExports){
- const file=resolve(dist,name);
- const bytes=await readFile(file).catch(()=>null);
- if(!bytes)problems.push('Missing authorized named-polynomial export: '+name);
- else if(!item.sha256||createHash('sha256').update(bytes).digest('hex')!==item.sha256||bytes.length!==item.bytes)problems.push('Named-polynomial export differs from release manifest: '+name);
+// Only rendered pages and the assets needed to display them are public.
+// A fixed asset allowlist also catches unknown archive/source file extensions.
+const publicAssets=new Set([
+ 'sitemap.xml',
+ ...['site.css','site.js','diagrams.css','comments.css','comments.js',
+     'named-polynomials.css','named-polynomials.js','favicon.png'].map(name=>'assets/'+name),
+ 'assets/vendor/katex.min.css',
+ ...['katex','dm-sans','instrument-serif'].map(name=>'assets/vendor/'+name+'-LICENSE.txt')
+]);
+const publicFont=/^assets\/vendor\/(?:fonts\/)?[A-Za-z0-9_-]+\.(?:woff2?|ttf)$/;
+async function checkPublicFiles(dir){
+ for(const entry of await readdir(dir,{withFileTypes:true})){
+  const file=resolve(dir,entry.name),name=relative(dist,file);
+  if(entry.isDirectory()){
+   if(entry.name==='downloads'||entry.name==='author-only')problems.push(`Private export directory in public build: ${name}`);
+   await checkPublicFiles(file);
+  }else if(entry.isSymbolicLink())problems.push(`Symbolic link in public build: ${name}`);
+  else if(name==='handbook.html'||(!name.endsWith('.html')&&!publicAssets.has(name)&&!publicFont.test(name)))
+   problems.push(`Unapproved author file or asset in public build: ${name}`);
+ }
 }
+await checkPublicFiles(dist);
 if(problems.length){console.error(problems.join('\n'));process.exitCode=1;}else console.log(`Verified ${pages.size} pages, ${documents.size-pages.size} SVG files, ${localLinks} local links/assets, ${externalLinks} external URL references, all citation keys, and rendered math.`);
