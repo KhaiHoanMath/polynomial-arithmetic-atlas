@@ -60,3 +60,5 @@ The [public-edition review directory](../../research/named-polynomials/review/20
 The records identify which arguments were freshly checked and which were carried forward. They do not claim a fresh proof audit of every cited theorem. A source's identity or HTTP availability does not establish its mathematical content. Source versions, theorem locators, access outcomes and remaining comparisons are recorded separately.
 
 The website build validates catalogue identifiers, proof anchors, source cross-references, mathematical rendering and downloadable-file digests. Interaction checks exercise both status filters independently, search, reset, empty results and direct entry links. Deployment verification compares the generated pages and six downloads with the live site.
+
+The completed [source-access and deployment follow-up](2026-12-06-publication/endpoint-review.md) records direct checks of all 617 source URLs, the successful live deployment, the browser review, and an additional structural audit. Endpoint access remains separate from mathematical verification.
