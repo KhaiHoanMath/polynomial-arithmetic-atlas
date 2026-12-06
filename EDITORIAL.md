@@ -136,3 +136,12 @@ element theorem, and the natural projective-line action. It excludes p=2,3 and
 does not make an inverse-Galois existence claim. The collection now has 20 diagrams
 in 18 articles and 388 references. Existing preprint cautions and question statuses
 are retained.
+
+
+## Public named-polynomial edition · 6 December 2026
+
+The owner explicitly authorized public publication of the scoped named-polynomial catalogue, contribution register, authored proof notes, and their reproducibility files. This authorization supersedes the previous exclusion of these particular documents. It does not authorize unrelated author-only exports. The release manifest lists each permitted public file and its digest; the build and live verification enforce that list.
+
+The original research exposition and contributed arguments are credited to Khai-Hoan Nguyen-Dang. Cited theorems retain their source authors. Original contributions, proposed proofs, independent proofs, corollaries and finite certificates are classified separately from irreducibility and group status. A missing search result does not establish historical priority; the contribution register states the comparison actually completed.
+
+The catalogue uses Proved / Claimed / Partial / Open / Not determined for the two mathematical columns. These are scoped determination labels, not the four publication-aware question labels used by the original articles. In particular, a complete unrefereed proof in the companion is not automatically a settled published question. Generic parameter results, arithmetic versus geometric groups, removed factors and finite certificate ranges must remain explicit in summaries and linked articles.

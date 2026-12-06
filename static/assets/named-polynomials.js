@@ -1,0 +1,54 @@
+// Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
+(() => {
+  const form=document.getElementById('named-filters');
+  if(!form)return;
+  const entries=[...document.querySelectorAll('[data-named-entry]')];
+  const count=document.getElementById('named-count');
+  const empty=document.getElementById('named-empty');
+  const names=['q','irr','gal','topic','outcome','contribution','review'];
+  const normalized=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
+  const searches=new Map(entries.map(e=>[e,normalized(e.dataset.search)]));
+  const contributions=new Map(entries.map(e=>[e,JSON.parse(e.dataset.contribution)]));
+  let debounce;
+  function update(writeURL=true){
+    const values=Object.fromEntries(names.map(name=>[name,form.elements.namedItem(name).value]));
+    const terms=normalized(values.q).trim().split(/\s+/).filter(Boolean);
+    let shown=0;
+    for(const entry of entries){
+      const match=terms.every(t=>searches.get(entry).includes(t))&&names.slice(1).every(name=>!values[name]||(name==='contribution'?contributions.get(entry).includes(values[name]):entry.dataset[name]===values[name]));
+      entry.hidden=!match;if(match)shown++;
+    }
+    count.textContent=`${shown} of ${entries.length} scoped entries`;
+    empty.hidden=shown!==0;
+    if(writeURL){
+      const url=new URL(location.href);
+      for(const name of names)values[name]?url.searchParams.set(name,values[name]):url.searchParams.delete(name);
+      if(url.href!==location.href)history.replaceState(null,'',url);
+    }
+  }
+  function load(){
+    const params=new URL(location.href).searchParams;
+    for(const name of names){
+      const field=form.elements.namedItem(name),value=params.get(name)??'';
+      field.value=value;if(field.value!==value)field.value='';
+    }
+    if(names.slice(3).some(n=>form.elements.namedItem(n).value))form.querySelector('details').open=true;
+    update(false);
+    revealHash();
+  }
+  function revealHash(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    if(!id.startsWith('item-'))return;
+    const target=document.getElementById(id);
+    if(!target)return;
+    if(target.hidden){for(const name of names)form.elements.namedItem(name).value='';update();}
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.addEventListener('input',event=>{clearTimeout(debounce);if(event.target.name==='q')debounce=setTimeout(update,100);else update();});
+  form.addEventListener('change',()=>{clearTimeout(debounce);update();});
+  form.addEventListener('reset',()=>{clearTimeout(debounce);setTimeout(()=>{for(const name of names)form.elements.namedItem(name).value='';const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);update();},0);});
+  addEventListener('popstate',load);
+  addEventListener('hashchange',revealHash);
+  load();
+})();

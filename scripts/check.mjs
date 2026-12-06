@@ -2,6 +2,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, resolve, sep, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { validateContent, resolveQuestionAliases } from './validate-content.mjs';
 await validateContent(fileURLToPath(new URL('../',import.meta.url)));
 const dist=fileURLToPath(new URL('../dist',import.meta.url));
@@ -11,6 +12,8 @@ const pages=new Map([...documents].filter(([f])=>f.endsWith('.html')));
 const ids=new Map([...documents].map(([f,h])=>[f,new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]))]));
 const problems=[];
 const publicBase=new URL(process.env.SITE_URL??'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/');
+const namedRelease=JSON.parse(await readFile(new URL('../research/named-polynomials/catalogue/public-release.json',import.meta.url),'utf8'));
+const allowedExports=new Map(namedRelease.exports.map(item=>['named-polynomials/'+item.path,item]));
 if(!publicBase.pathname.endsWith('/'))publicBase.pathname+='/';
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
 let localLinks=0,externalLinks=0;
@@ -24,7 +27,7 @@ for(const[file,html]of documents){
  if(!canonical||decode(canonical[1])!==expectedURL)problems.push(`Missing or incorrect canonical URL: ${label}`);
  for(const field of ['og:title','og:description','og:url'])if(!html.includes(`property="${field}"`))problems.push(`Missing sharing metadata ${field}: ${label}`);
  if(!html.includes('© 2026 Khai-Hoan Nguyen-Dang. All rights reserved.')||!html.includes('name="author" content="Khai-Hoan Nguyen-Dang"'))problems.push(`Missing copyright/author: ${label}`);
- if(/\bdownload(?:\s|=|>)/.test(html)||/href="[^"#]*(?:downloads\/|handbook\.html)/.test(html))problems.push(`Public download link: ${label}`);
+ if(/href="(?!https?:\/\/|\/\/)[^"#]*(?:downloads\/|handbook\.html)/.test(html))problems.push(`Withdrawn author-export link: ${label}`);
  let previousHeading=0;
  for(const[,level]of html.matchAll(/<h([1-6])(?:\s|>)/g)){if(Number(level)>previousHeading+1)problems.push(`Skipped heading level h${previousHeading} to h${level}: ${label}`);previousHeading=Number(level);}
  if(html.includes('katex-error'))problems.push(`Math rendering error: ${label}`);
@@ -34,8 +37,14 @@ for(const[file,html]of documents){
  }
  for(const[,attribute,raw]of html.matchAll(/\s(href|src)="([^"]+)"/g)){
   const value=decode(raw);
-  if(/^(?:https?:|mailto:|data:)/.test(value)){externalLinks++;if(value.startsWith('http'))try{new URL(value);}catch{problems.push(`Malformed URL ${value}: ${label}`);}continue;}
-  const[destination,fragment]=value.split('#');const target=destination?resolve(dirname(file),decodeURIComponent(destination.split('?')[0])):file;
+  let siteURL=null;
+  if(/^(?:https?:|mailto:|data:)/.test(value)){
+   externalLinks++;
+   if(value.startsWith('http'))try{const url=new URL(value);if(url.origin===publicBase.origin&&url.pathname.startsWith(publicBase.pathname))siteURL=url;}catch{problems.push(`Malformed URL ${value}: ${label}`);}
+   if(!siteURL)continue;
+  }
+  const[destination,fragment]=siteURL?[siteURL.pathname.slice(publicBase.pathname.length)||'index.html',siteURL.hash.slice(1)]:value.split('#');
+  const target=siteURL?resolve(dist,decodeURIComponent(destination)):destination?resolve(dirname(file),decodeURIComponent(destination.split('?')[0])):file;
   localLinks++;
   if(target!==dist&&!target.startsWith(dist+sep))problems.push(`Link leaves site ${value}: ${label}`);
   else if(!await stat(target).then(s=>s.isFile(),()=>false))problems.push(`Missing asset ${value}: ${label}`);
@@ -70,6 +79,12 @@ for(const key of ['Tsaknias2012','MullenPanario2013','LagariasOdlyzko1977']){
  if(source.author_role!=='editors'&&(source.editors??source.editor)&&!citation.includes(source.editors??source.editor))problems.push(`Missing chapter editor: ${key}`);
  if(!card.includes(`data-copy="${expected}`))problems.push(`Incorrect copied citation creator: ${key}`);
 }
-async function checkPublicFiles(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);const name=relative(dist,file);if(entry.isDirectory()){if(entry.name==='downloads')problems.push(`Public downloads directory: ${name}`);await checkPublicFiles(file);}else if(/\.(?:pdf|tex|bib|json|csv|zip|py|map)$/i.test(entry.name)||entry.name==='handbook.html')problems.push(`Author file in public build: ${name}`);}}
+async function checkPublicFiles(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);const name=relative(dist,file);if(entry.isDirectory()){if(entry.name==='downloads')problems.push(`Withdrawn downloads directory: ${name}`);await checkPublicFiles(file);}else if((/\.(?:pdf|tex|bib|json|csv|zip|py|map)$/i.test(entry.name)||entry.name==='handbook.html')&&!allowedExports.has(name))problems.push(`Unapproved author file in public build: ${name}`);}}
 await checkPublicFiles(dist);
+for(const [name,item]of allowedExports){
+ const file=resolve(dist,name);
+ const bytes=await readFile(file).catch(()=>null);
+ if(!bytes)problems.push('Missing authorized named-polynomial export: '+name);
+ else if(!item.sha256||createHash('sha256').update(bytes).digest('hex')!==item.sha256||bytes.length!==item.bytes)problems.push('Named-polynomial export differs from release manifest: '+name);
+}
 if(problems.length){console.error(problems.join('\n'));process.exitCode=1;}else console.log(`Verified ${pages.size} pages, ${documents.size-pages.size} SVG files, ${localLinks} local links/assets, ${externalLinks} external URL references, all citation keys, and rendered math.`);
