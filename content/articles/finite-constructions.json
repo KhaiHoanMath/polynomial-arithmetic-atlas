@@ -8,7 +8,7 @@
     "level": "Intermediate",
     "field": "finite fields",
     "status": "Published results",
-    "checked": "2026-11-12",
+    "checked": "2026-12-06",
     "questionsAnswered": [
       "Can any one coefficient of an irreducible polynomial be prescribed?",
       "How many arbitrary coefficient positions can be prescribed?",
@@ -52,7 +52,7 @@
       {
         "id": "coefficient-regimes",
         "title": "Ranges of the coefficient theorems",
-        "body": "<p>Write \\(f=x^n+\\sum_{i=0}^{n-1}a_ix^i\\). Prescribing values at a few positions and restricting every coefficient to a large set are different problems.</p><div class=\"table-wrap\"><table><thead><tr><th>Restriction</th><th>Fixed and varying parameters</th><th>Conclusion and exceptions</th><th>Source</th></tr></thead><tbody><tr><td>One coefficient \\(a_j=c\\)</td><td>Every \\(q\\), \\(n\\ge2\\), and \\(0\\le j<n\\)</td><td>Existence, except \\(j=0,c=0\\), or even \\(q\\) with \\((n,j,c)=(2,1,0)\\)</td><td>Tuxanidy–Wang, Theorem 1.1</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Fixed \\(\\varepsilon>0\\); \\(n\\to\\infty\\); \\(r\\le(1-\\varepsilon)\\sqrt n\\); uniform in \\(q\\)</td><td>Asymptotic count \\(\\sigma N_q(n)\\), with \\(\\sigma\\) defined below</td><td>Pollack, Corollary 2</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Every \\(q\\); \\(n\\ge52\\), \\(r\\le n/10\\)</td><td>Existence</td><td>Ha, Theorem 1.3</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Fixed \\(0<\\varepsilon<1/4\\); \\(q\\ge q_0(\\varepsilon)\\), \\(n\\ge8\\), \\(r\\le\\lfloor(1/4-\\varepsilon)n\\rfloor\\)</td><td>Existence</td><td>Ha, Corollary 1.2(2)</td></tr><tr><td>Each \\(a_i\\in A_i\\), with \\(|\\mathbb F_q\\setminus A_i|\\le\\sqrt q/2\\)</td><td>Fixed \\(q\\ge300\\); \\(n\\to\\infty\\); sets may depend on \\(i,n\\)</td><td>Asymptotic count with a separate constant-term factor; effective range below</td><td>Cheng, Theorem 1.1</td></tr><tr><td>Coefficients independent and uniform among squares, including zero</td><td>Fixed \\(n\\); \\(q\\to\\infty\\)</td><td>Irreducibility probability \\(1/n+O_n(q^{-1/2})\\)</td><td>Bary-Soroker–Shmueli, Theorem 1</td></tr></tbody></table></div><p>In the Pollack and Ha rows, a prescribed constant coefficient must be nonzero. The square-coefficient estimate concerns growing field size; it gives no corresponding fixed-field, growing-degree estimate.</p>",
+        "body": "<p>Write \\(f=x^n+\\sum_{i=0}^{n-1}a_ix^i\\). Prescribing values at a few positions and restricting every coefficient to a large set are different problems.</p><div class=\"table-wrap\"><table><thead><tr><th>Restriction</th><th>Fixed and varying parameters</th><th>Conclusion and exceptions</th><th>Source</th></tr></thead><tbody><tr><td>One coefficient \\(a_j=c\\)</td><td>Every \\(q\\), \\(n\\ge2\\), and \\(0\\le j<n\\)</td><td>Existence, except \\(j=0,c=0\\), or even \\(q\\) with \\((n,j,c)=(2,1,0)\\)</td><td>Tuxanidy–Wang, Theorem 1.1</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Fixed \\(\\varepsilon>0\\); \\(n\\to\\infty\\); \\(r\\le(1-\\varepsilon)\\sqrt n\\); uniform in \\(q\\)</td><td>Asymptotic count \\(\\sigma N_q(n)\\), with \\(\\sigma\\) defined below</td><td>Pollack, Corollary 2</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Every \\(q\\); \\(n\\ge52\\), \\(r\\le n/10\\)</td><td>Existence. See the <a href=\"#many-coefficients\">proof qualification and three binary checks</a>.</td><td>Ha, Theorem 1.3; Chen, Theorem 1.1(c); finite verification below</td></tr><tr><td>Any \\(r\\) prescribed positions</td><td>Fixed \\(0<\\varepsilon<1/4\\); \\(q\\ge q_0(\\varepsilon)\\), \\(n\\ge8\\), \\(r\\le\\lfloor(1/4-\\varepsilon)n\\rfloor\\)</td><td>Existence</td><td>Ha, Corollary 1.2(2)</td></tr><tr><td>Each \\(a_i\\in A_i\\), with \\(|\\mathbb F_q\\setminus A_i|\\le\\sqrt q/2\\)</td><td>Fixed \\(q\\ge300\\); \\(n\\to\\infty\\); sets may depend on \\(i,n\\)</td><td>Asymptotic count with a separate constant-term factor; effective range below</td><td>Cheng, Theorem 1.1</td></tr><tr><td>Coefficients independent and uniform among squares, including zero</td><td>Fixed \\(n\\); \\(q\\to\\infty\\)</td><td>Irreducibility probability \\(1/n+O_n(q^{-1/2})\\)</td><td>Bary-Soroker–Shmueli, Theorem 1</td></tr></tbody></table></div><p>In the Pollack and Ha rows, a prescribed constant coefficient must be nonzero. The square-coefficient estimate concerns growing field size; it gives no corresponding fixed-field, growing-degree estimate.</p>",
         "citations": [
           {
             "key": "TuxanidyWang2018",
@@ -65,6 +65,10 @@
           {
             "key": "Ha2016",
             "locator": "Corollary 1.2(2) and Theorem 1.3"
+          },
+          {
+            "key": "Chen2026Ha",
+            "locator": "Theorem 1.1, Proposition 4.1, Table 2 and the concluding scope note"
           },
           {
             "key": "Cheng2025Restricted",
@@ -98,9 +102,20 @@
         ]
       },
       {
+        "id": "self-reciprocal-central",
+        "title": "The central coefficient under reciprocity",
+        "body": "<p>Prescribing the central coefficient in a self-reciprocal polynomial imposes a different constraint. For an odd prime power \\(q\\), write \\(N_q(n,a)\\) for the number of monic irreducible \\(F\\in\\mathbb F_q[X]\\) of degree \\(2n\\) satisfying \\(F(X)=X^{2n}F(1/X)\\) and \\([X^n]F=a\\). Wu and Zhu’s November 2026 preprint gives \\(N_q(n,a)>0\\) for every \\(n\\ge5\\) and every \\(a\\in\\mathbb F_q\\). In degree six the only missing pair is \\((q,a)=(3,0)\\); in degree eight it is \\((3,1)\\).</p><p>Their distribution theorem gives \\(N_q(n,a)\\sim q^{n-1}/(2n)\\) as \\(q^n\\to\\infty\\), uniformly for odd \\(q\\), \\(n\\ge5\\), and \\(a\\in\\mathbb F_q\\). The \\(n-1\\) free coefficient pairs explain the numerator. Writing \\(F=X^nG(X+X^{-1})\\) reduces the degree in half: for irreducible monic \\(G\\), the additional condition is that \\(G(2)G(-2)\\) be a nonsquare in \\(\\mathbb F_q\\).</p>",
+        "citations": [
+          {
+            "key": "WuZhu2026Central",
+            "locator": "§1, equation (1), Theorems 1.1–1.2; §2, Meyn’s criterion"
+          }
+        ]
+      },
+      {
         "id": "many-coefficients",
         "title": "Several prescribed coefficients",
-        "body": "<p>Let \\(I\\subseteq\\{0,\\ldots,n-1\\}\\) contain \\(r\\) prescribed positions, and choose the coefficients at those positions. Assume \\(a_0\\ne0\\) if \\(0\\in I\\). Pollack proves, for each fixed \\(\\varepsilon>0\\), the uniform asymptotic formula \\[\\#\\{f\\text{ monic irreducible satisfying the prescriptions}\\}\\sim\\sigma N_q(n),\\qquad r\\le(1-\\varepsilon)\\sqrt n,\\] as \\(n\\to\\infty\\), where \\[\\sigma=\\begin{cases}q^{-r},&0\\notin I,\\\\q^{1-r}/(q-1),&0\\in I.\\end{cases}\\] The uniformity includes the field, positions, and prescribed values. The second normalization reflects the nonzero constant coefficient of every degree-\\(n\\) irreducible.</p><p>Ha's results allow a positive proportion of positions. In particular, for every \\(q\\), if \\(n\\ge52\\) and \\(r\\le n/10\\), every such prescription occurs. For fixed \\(0<\\varepsilon<1/4\\), \\(n\\ge8\\), and \\(q\\ge q_0(\\varepsilon)\\), one may prescribe \\(\\lfloor(1/4-\\varepsilon)n\\rfloor\\) coefficients. The proofs use exponential sums and a function-field form of the circle method.</p><div class=\"math-block example\"><p class=\"block-label\">Example</p><p>Over \\(\\mathbb F_2\\), any six chosen coefficients of a monic polynomial of degree sixty may be prescribed, provided the constant coefficient is one if it is among them. Ha's theorem guarantees an irreducible polynomial satisfying those choices.</p></div>",
+        "body": "<p>Let \\(I\\subseteq\\{0,\\ldots,n-1\\}\\) contain \\(r\\) prescribed positions, and choose the coefficients at those positions. Assume \\(a_0\\ne0\\) if \\(0\\in I\\). Pollack proves, for each fixed \\(\\varepsilon>0\\), the uniform asymptotic formula \\[\\#\\{f\\text{ monic irreducible satisfying the prescriptions}\\}\\sim\\sigma N_q(n),\\qquad r\\le(1-\\varepsilon)\\sqrt n,\\] as \\(n\\to\\infty\\), where \\[\\sigma=\\begin{cases}q^{-r},&0\\notin I,\\\\q^{1-r}/(q-1),&0\\in I.\\end{cases}\\] The uniformity includes the field, positions, and prescribed values. The second normalization reflects the nonzero constant coefficient of every degree-\\(n\\) irreducible.</p><p>Ha’s Corollary 1.2(2) allows \\(\\lfloor(1/4-\\varepsilon)n\\rfloor\\) prescribed coefficients for fixed \\(0<\\varepsilon<1/4\\), \\(n\\ge8\\), and sufficiently large \\(q\\) depending only on \\(\\varepsilon\\). His Theorem 1.3 gives the explicit range \\(n\\ge52,\\ r\\le n/10\\) for every \\(q\\).</p><p>Chen’s November 2026 preprint identifies errors in the numerical bounds and major-arc argument in Ha’s proof of Theorem 1.3. Using Ha’s Lemmas 2.3 and 2.8 as stated, Chen’s corrected criterion recovers this range except for \\(q=2\\) and \\((n,r)=(52,5),(53,5),(60,6)\\). These three binary cases admit a direct finite proof.</p><details><summary>Exact verification in degrees 52, 53 and 60</summary><p>For each degree the verifier constructs 2,560 monic binary polynomials with constant term one. It accepts a witness \\(f\\) only after checking \\(\\gcd(f,X^{2^i}-X)=1\\) for \\(1\\le i\\le\\lfloor n/2\\rfloor\\). Every reducible polynomial of degree \\(n\\) has an irreducible factor of some degree \\(i\\) in this range, and that factor divides \\(X^{2^i}-X\\).</p><p>On positions \\(1,\\ldots,n-1\\), the verifier chooses \\(r-1\\) indices in increasing order and retains the witnesses matching each assignment. For every possible last index it checks that both coefficient values occur among the retained witnesses. This exhausts all \\(2^r\\binom{n-1}{r}\\) prescriptions: 75,169,920 in degree 52, 83,166,720 in degree 53, and 2,883,678,336 in degree 60. Shorter prescriptions extend to length \\(r\\), and every witness already has the required constant term. The <a href=\"https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/literature/reviews/2026-12-06/ha_binary_coverage.cpp\">reproducible checker</a> includes the witness generation and both exact tests.</p></details>",
         "citations": [
           {
             "key": "Pollack2013Prescribed",
@@ -109,6 +124,10 @@
           {
             "key": "Ha2016",
             "locator": "Corollary 1.2(2) and Theorem 1.3"
+          },
+          {
+            "key": "Chen2026Ha",
+            "locator": "Theorem 1.1, Proposition 4.1, Table 2 and the concluding scope note"
           }
         ]
       },
