@@ -30,6 +30,7 @@ for(const[file,html]of documents){
  let previousHeading=0;
  for(const[,level]of html.matchAll(/<h([1-6])(?:\s|>)/g)){if(Number(level)>previousHeading+1)problems.push(`Skipped heading level h${previousHeading} to h${level}: ${label}`);previousHeading=Number(level);}
  if(html.includes('katex-error'))problems.push(`Math rendering error: ${label}`);
+ if(/<span\b[^>]*\bclass=["\'][^"\']*\bmath\s+(?:inline|display)\b/i.test(html))problems.push(`Unrendered mathematical expression: ${label}`);
  if((html.match(/<h1(?:\s|>)/g)||[]).length!==1)problems.push(`Expected one h1: ${label}`);
  if(!html.includes('lang="en"')||!html.includes('name="viewport"'))problems.push(`Missing document metadata: ${label}`);
  if(/href="(?:https?:)?\/\/[^"]+"[^>]*>\s*<\/a>/.test(html))problems.push(`Empty external link: ${label}`);
