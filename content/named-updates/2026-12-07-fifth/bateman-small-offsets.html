@@ -1,0 +1,125 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<h2 id="fifth-bateman-small-offsets">Bateman degrees a little above a prime power</h2>
+<p>Put</p>
+\[
+ Z_n(X)=\sum_{j=0}^{n}c_j(n)X^j,\qquad
+ c_j(n)=(-1)^j\frac{(n+j)!}{(n-j)!(j!)^3},
+ \qquad \Delta_n=\operatorname{disc}Z_n,
+\]
+<p>with \(\Delta_0=\Delta_1=1\). The ground field is \(\mathbb Q\). The normalization here is the terminating \({}_2F_2\) Bateman family.</p>
+<p>The chapter proves two kinds of complete symmetric-group families: the small offsets stated next, and every sum \(p^u+p^v\) of powers of one odd prime with \(u+v\) odd. The latter theorem, proved in the <a href="#fifth-bateman-all-two-powers">final section</a>, includes every degree \(p^{2r}+p\), \(r\ge1\). Exact local discriminant and squareclass formulas accompany both arguments.</p>
+<p><strong>Theorem.</strong> Let \(p\) be an odd prime, \(e\ge1\), \(Q=p^e\), \(h=(Q-1)/(p-1)\), and \(0\le2a&lt;p\).</p>
+<ol>
+<li>If \(a\) is odd and \(Z_a\bmod p\) is irreducible in \(\mathbb F_p[X]\), then \(Z_{Q+a}\) is irreducible over \(\mathbb Q\) for every \(e\). For every odd \(e\), its group is \(S_{Q+a}\).</li>
+<li>For every prime \(p\equiv7\pmod{24}\) and every \(r\ge0\), the polynomial \(Z_{p^{2r+1}+2}\) is irreducible and has group \(S_{p^{2r+1}+2}\).</li>
+<li>Whenever \(p\nmid\Delta_a\), the exact local discriminant and squareclass are
+\[
+ \boxed{v_p(\Delta_{Q+a})=Qe-(Q+2a-1)h,\qquad
+ [\Delta_{Q+a}]=[(-1)^{(Q-1)/2}p^e\Delta_a].} \tag{BS1}
+\]
+Here brackets denote equality in \(\mathbb Q_p^\times/\mathbb Q_p^{\times2}\). Thus every irreducible member with odd \(e\) has symmetric group. For even \(e\), the same follows if \((\Delta_a/p)=-1\).</li>
+</ol>
+<p>For example, \(Z_3\bmod7\) and \(Z_5\bmod11\) are irreducible, so this proves the full symmetric groups in all degrees \(7^{2r+1}+3\) and \(11^{2r+1}+5\). The corresponding even-exponent degrees are irreducible; their group remains \(A_n\) or \(S_n\), with the exact rational discriminant-square test distinguishing them. These statements extend the earlier ranges without asserting a uniform result for every Bateman degree.</p>
+
+<h3 id="fifth-bateman-offset-polygon">The local factor degrees</h3>
+<p>Write \(v=v_p\). For \(1\le j\le a\), \(v(c_j(Q+a))=0\). For \(a&lt;j&lt;Q\), comparison with the prime-power coefficients gives</p>
+\[
+ v(c_j(Q+a))
+ =e-v(j)-v(j!)+
+ \sum_{r=1}^{a}\bigl(v(j+r)-v(j-r)\bigr). \tag{BS2}
+\]
+<p>The interval \(j-a,\ldots,j+a\) has length less than \(p\), so at most one term is divisible by \(p\). A negative contribution in (BS2) is at most \(e-1\). Consequently \(v(c_j)\ge1-v(j!)\), and</p>
+\[
+ v(c_j)+\frac{jh}{Q}
+ \ge1+\frac{s_p(j)-j/Q}{p-1}>0.
+\]
+<p>Here \(s_p(j)\) is the base-\(p\) digit sum. Also \(v(c_Q)=-h\). For \(1\le k\le a\),</p>
+\[
+ \frac{c_{Q+k}}{c_{Q+k-1}}
+ =-\frac{(a-k+1)(2Q+a+k)}{(Q+k)^3}
+ \equiv\frac{c_k(a)}{c_{k-1}(a)}\pmod{p^e}. \tag{BS3}
+\]
+<p>All these ratios are \(p\)-adic units. The Newton polygon therefore has vertices \((0,0),(Q,-h),(Q+a,-h)\), with the final vertex omitted when \(a=0\). Its first edge has reduced denominator \(Q\), and hence gives one irreducible factor of degree \(Q\) over \(\mathbb Q_p\). After removing that factor, the remaining factor \(U\), normalized by \(U(0)=1\), satisfies \(U\in\mathbb Z_p[X]\) and \(U\equiv Z_a\pmod p\). Indeed, reduction of \(p^hZ_{Q+a}\) is a nonzero scalar times \(X^QZ_a\), by (BS3).</p>
+<p>In the first assertion, the only local factor degrees are the odd integers \(Q,a\), whereas the total degree is even. The preceding <a href="bateman-cofactor-groups.html#fourth-bateman-two-powers">binary factor-degree lemma</a> says that every rational factor in even Bateman degree has even degree. A proper rational factorization is therefore impossible.</p>
+<p>For the second assertion, \(Z_2=1-6X+3X^2\) has discriminant \(24\), and \((6/p)=-1\) when \(p\equiv7\pmod{24}\). Thus the only local factor degrees at \(p\) are \(Q,2\). Here \(Q+2\equiv1\pmod8\). The <a href="bateman-prime-power-groups.html#third-bateman-successors">binary Newton polygon</a> has one edge of width one, and every other edge has reduced denominator at least four. It permits no factor of degree two. This excludes a proper rational factorization.</p>
+
+<h3 id="fifth-bateman-offset-cancellation">The derivative cancellation</h3>
+<p>The discriminant needs more than the Newton polygon: several derivative terms can have the same valuation. The following finite identity supplies the cancellation. Set \(f=Z_{Q+a}\), \(\theta=X\,d/dX\), and</p>
+\[
+ W=(\theta f)Z_a-f(\theta Z_a)=\sum_j w_jX^j,\qquad
+ w_j=\sum_{k=0}^{a}(j-2k)c_{j-k}(Q+a)c_k(a), \tag{BS4}
+\]
+<p>where coefficients outside their natural range are zero. We prove</p>
+\[
+ \begin{aligned}
+ v(w_j)&\ge e-v(j!) &&(1\le j&lt;Q),\\
+ w_Q&\equiv Qc_Q(Q+a) &&\text{with an error of valuation at least }3e-h,\\
+ v(w_j)&\ge e-h &&(Q&lt;j\le Q+2a).
+ \end{aligned} \tag{BS5}
+\]
+<p>For \(j\le2a\), all factorial denominators are \(p\)-adic units. Substituting \(Q+a\equiv a\pmod{p^e}\) in (BS4) gives the first bound, since the Wronskian of \(Z_a\) with itself is zero.</p>
+<p>For \(2a&lt;j&lt;Q\), write \(j^{\underline{k}}=j(j-1)\cdots(j-k+1)\), and introduce the polynomial</p>
+\[
+ T_a(j,N)=
+ \sum_{k=0}^{a}(j-2k)c_k(a)(j^{\underline{k}})^3
+ \prod_{r=k}^{a-1}(j-1-r-N)(j-r+N).
+\]
+<p>Its coefficients belong to \(\mathbb Z_p\). The coefficient ratios give the exact identity</p>
+\[
+ w_j=\frac{c_j(N)}{D_a(j,N)}T_a(j,N),\quad N=Q+a,\qquad
+ D_a(j,N)=\prod_{r=0}^{a-1}(j-1-r-N)(j-r+N). \tag{BS6}
+\]
+<p>The polynomial \(T_a(j,a)\) vanishes at every integer \(j=0,\ldots,2a\). For \(j\le a\), this follows from (BS6), since \(c_j(a)/D_a(j,a)\ne0\) and the Wronskian vanishes. For \(a&lt;j\le2a\), cancel the common factors first; then</p>
+\[
+ \left.\frac{c_j(N)}{D_a(j,N)}\right|_{N=a}
+ =\frac{(-1)^{j+a}}{(2a-j)!(j!)^2}\ne0.
+\]
+<p>Thus \(T_a(j,a)\) is divisible in \(\mathbb Z_p[j]\) by \(j^{\underline{2a+1}}\). For the integer \(j\) now under consideration, put \(s=v(j^{\underline{2a+1}})\). Since \(2a&lt;p\) and \(2a&lt;j&lt;Q\), we have \(s\le e-1\). Substitution of \(N=Q+a\) changes \(T_a\) by a multiple of \(p^e\), so \(v(T_a(j,Q+a))\ge s\). On the other hand, cancellation in (BS6) gives</p>
+\[
+ \frac{c_j(Q+a)}{D_a(j,Q+a)}
+ =\frac{(-1)^{j+a}}{(j!)^3}
+ \prod_{r=-(j-2a-1)}^{j}(Q+r),
+\]
+<p>whose valuation is \(e-v(j!)-s\). This proves the first line of (BS5).</p>
+<p>For the remaining coefficients, (BS3) says</p>
+\[
+ c_{Q+k}(Q+a)\equiv c_Q(Q+a)c_k(a)
+ \pmod{p^{\,e-h}}\qquad(0\le k\le a),
+\]
+<p>while direct factorial valuation gives \(v(c_{Q-k}(Q+a))=3e-h\) for \(1\le k\le a\). Inserting these in (BS4), the identity</p>
+\[
+ \sum_k(r-2k)c_{r-k}(a)c_k(a)=0
+\]
+<p>cancels the leading terms above degree \(Q\). It leaves \(Qc_Q[X^r]Z_a^2\), of valuation at least \(e-h\). At degree \(Q\), the term \(Qc_Q\) is uniquely least. This proves (BS5).</p>
+
+<h3 id="fifth-bateman-offset-discriminant">The discriminant and squareclass</h3>
+<p>At a first-edge root \(\alpha\), \(v(\alpha)=h/Q\) and \(Z_a(\alpha)\) is a unit congruent to one. For \(j&lt;Q\), (BS5) gives</p>
+\[
+ v(w_j\alpha^j)\ge
+ e+\frac{s_p(j)-j/Q}{p-1}>e.
+\]
+<p>The terms with \(j&gt;Q\) also have valuation greater than \(e\), whereas \(v(w_Q\alpha^Q)=e\). Since \(f(\alpha)=0\), equation (BS4) yields</p>
+\[
+ v(f'(\alpha))=e-h/Q. \tag{BS7}
+\]
+<p>At each of the \(a\) unit roots, \(v(f')=-h\), because \(U\bmod p=Z_a\bmod p\) is separable. As \(v(c_{Q+a})=-h\), substitution in</p>
+\[
+ \Delta_{Q+a}=(-1)^{(Q+a)(Q+a-1)/2}
+ c_{Q+a}^{\,Q+a-2}\prod_{f(\alpha)=0}f'(\alpha)
+\]
+<p>proves the valuation in (BS1).</p>
+<p>For the squareclass, write \(f=HU\), with \(H(0)=U(0)=1\) and \(\deg H=Q\). At a root of \(H\), the proof above gives</p>
+\[
+ \frac{\alpha H'(\alpha)}{-Q}\equiv1
+ \quad\text{in the residue field}.
+\]
+<p>Indeed, \(c_Q\alpha^Q\equiv-1\), while \(U(\alpha)\equiv Z_a(\alpha)\equiv1\). Taking the product over the \(Q\) conjugate roots shows that \(\operatorname{disc}H\), up to a unit in \(1+p\mathbb Z_p\), equals</p>
+\[
+ (-1)^{Q(Q-1)/2}Q^Q\,\operatorname{lc}(H)^{Q-1}.
+\]
+<p>The last leading-coefficient power is a square, \(Q\) is odd, and every unit in \(1+p\mathbb Z_p\) is a square. Moreover, \(U\equiv Z_a\pmod p\) gives \([\operatorname{disc}U]=[\Delta_a]\). The resultant between \(H\) and \(U\) contributes a square. This proves the squareclass in (BS1).</p>
+<p>Its valuation has the parity of \(e\), because \(Q+2a-1\) is even. The earlier <a href="bateman-prime-power-groups.html#third-bateman-large-cycle">prime-cycle theorem</a> puts \(A_n\) in the group of every irreducible Bateman polynomial of degree \(n\ge8\); a nonsquare discriminant then gives \(S_n\). The smaller cases appearing here are the previously certified prime-power and successor degrees. This completes all three assertions.</p>
+
+<h3 id="fifth-bateman-offset-sources">Sources and verification</h3>
+<p>The normalization is Cohl–Costas-Santos–Wakhare, <a href="https://doi.org/10.3390/sym10120758">Some Generating Functions for q-Polynomials</a>, <em>Symmetry</em> 10 (2018), 758, §2, first displayed definition. The binary polygon, even-factor obstruction and alternating containment are proved in the preceding Bateman chapters; the last uses Jordan's theorem as stated in Jones, <a href="https://doi.org/10.1017/S000497271300049X">Primitive permutation groups containing a cycle</a>, <em>Bulletin of the Australian Mathematical Society</em> 89 (2014), 159–165, Theorem 1.1. The small-offset polygon, finite numerator cancellation and discriminant formulas are proved here, with exposition credited to Khai-Hoan Nguyen-Dang. No historical priority claim is inferred from the literature search.</p>
+<p>The exact verifier <code>scripts/research_bateman_fifth.py</code> checks the polynomial identity, its required zeros, coefficient valuations, local residual factors and exact rational discriminants independently. These finite checks support the universal proof; they do not replace it.</p>

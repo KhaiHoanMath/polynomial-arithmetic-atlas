@@ -24,6 +24,18 @@ const visible=()=>[...d.querySelectorAll('[data-named-entry]')].filter(e=>!e.hid
 const set=(name,value)=>{form.elements.namedItem(name).value=value;form.dispatchEvent(new w.Event('change',{bubbles:true}));};
 const tick=()=>new Promise(resolve=>w.setTimeout(resolve,5));
 
+test('review totals agree with the final scoped catalogue',async()=>{
+ const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
+ const caption=[...review.window.document.querySelectorAll('caption')].find(e=>e.textContent==='Determinations in the stated scope');
+ assert.ok(caption,'the review includes its determination table');
+ for(const row of caption.closest('table').querySelectorAll('tbody tr')){
+  const [status,ir,g]=[...row.children].map(e=>e.textContent.trim());
+  assert.equal(Number(ir),status==='Total'?rows.length:rows.filter(r=>r.irStatus===status).length,`${status}: irreducibility`);
+  assert.equal(Number(g),status==='Total'?rows.length:rows.filter(r=>r.gStatus===status).length,`${status}: Galois group`);
+ }
+ review.window.close();
+});
+
 test('catalogue filters, provenance and deep links work on generated records',async()=>{
  assert.equal(d.querySelectorAll('[data-named-entry]').length,rows.length);
  assert.deepEqual(visible(),rows.filter(r=>r.irStatus==='Proved'&&r.gStatus==='Open').map(r=>r.id).sort());

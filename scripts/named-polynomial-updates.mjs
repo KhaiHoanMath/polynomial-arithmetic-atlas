@@ -90,11 +90,36 @@ const editions=[
    title:'Complete Hall–Littlewood, Jack and Macdonald groups',
    relatedChapters:['combinatorial','rank-three-symmetric-groups','rank-three-complete-groups'],
    supersedes:['rank-three-complete-groups'],
-   description:'Absolute irreducibility and exact arithmetic and geometric groups in every rank at least three, including all higher-rank and even-staircase cases.'}
+   description:'Absolute irreducibility and exact arithmetic and geometric groups in every rank at least three, including all higher-rank and even-staircase cases.'},
+  {folder:'2026-12-07-fifth',manifest:'pasternack.json',slug:'pasternack-all-degrees',
+   title:'Pasternack polynomials: irreducibility and Galois groups in every degree',
+   relatedChapters:['round2-orthogonal'],
+   supersedes:['round2-orthogonal'],
+   description:'Complete generic irreducibility and the full signed symmetric arithmetic and geometric Galois groups for every noncentral Pasternack residual.'},
+  {folder:'2026-12-07-fifth',manifest:'sparse-complete.json',slug:'perron-ramification-completions',
+   title:'Perron trinomials: common-prime and regular-prime completions',
+   relatedChapters:['arithmetic','quadrinomial-and-perron-groups'],
+   supersedes:['quadrinomial-and-perron-groups'],
+   description:'Full symmetric groups in unbounded composite-degree ranges and for every coefficient at each regular prime degree outside one residue class.'},
+  {folder:'2026-12-07-fifth',manifest:'bateman-small-offsets.json',slug:'bateman-small-offsets',
+   title:'Bateman polynomials: prime-power offsets and exact groups',
+   relatedChapters:['round2-orthogonal','bateman-prime-power-groups','bateman-cofactor-groups'],
+   supersedes:['bateman-cofactor-groups'],
+   description:'New infinite irreducibility and symmetric-group families, including every degree p^(2r)+p, with exact local discriminant and squareclass formulas.'},
+  {folder:'2026-12-07-fifth',manifest:'apery.json',slug:'apery-successor-families',
+   title:'Apéry polynomials: infinite towers and successor Galois groups',
+   relatedChapters:['apery','apery-prime-groups'],
+   supersedes:['apery-prime-groups'],
+   description:'The missing ternary irreducibility tower, prime-power successor families, and exact discriminant calculations determining full symmetric groups.'}
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
+  const orthogonal=context.pages['named-polynomials/notes/round2-orthogonal.html']();
+  context.pages['named-polynomials/notes/round2-orthogonal.html']=()=>once(orthogonal,
+    /<p>These first criteria use Jones’s classification\. The <a href="#proof-round2-orthogonal--classical-boros-moll-group-proof">classical-proof appendix<\/a> later in this chapter proves the conditional all-index theorem, and hence these group conclusions, without the classification of finite simple groups\.<\/p>/,
+    '<p>These Pasternack criteria use Jones’s classification of primitive groups containing a cycle. The later Boros–Moll appendix gives a classification-free argument for that separate family.</p>',
+    'Pasternack classification dependency');
   const file='named-polynomials.html';
   const html=context.pages[file]();
   // This is an index of the edition's proved contributions, not a claim that
@@ -143,6 +168,20 @@ export async function applyNamedUpdates(context){
   }
   const index=`<details class="named-reader named-at-glance" open><summary>New results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
+  // Derive the review totals from the final catalogue, after every scoped update.
+  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
+  const counts={irr:Object.fromEntries(statuses.map(s=>[s,0])),gal:Object.fromEntries(statuses.map(s=>[s,0]))};
+  const records=[...html.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)];
+  for(const [record] of records){
+    for(const key of ['irr','gal']){
+      const status=record.match(new RegExp(`\\bdata-${key}="([^"]+)"`))?.[1];
+      if(!statuses.includes(status))throw Error('Invalid final catalogue status: '+status);
+      counts[key][status]++;
+    }
+  }
+  const table=`<table><caption>Determinations in the stated scope</caption><thead><tr><th>Status</th><th>Irreducibility / factorization</th><th>Galois group</th></tr></thead><tbody>${statuses.map(s=>`<tr><th scope="row">${s}</th><td>${counts.irr[s]}</td><td>${counts.gal[s]}</td></tr>`).join('')}<tr><th scope="row">Total</th><td>${records.length}</td><td>${records.length}</td></tr></tbody></table>`;
+  const review=context.pages['named-polynomials/review.html']();
+  context.pages['named-polynomials/review.html']=()=>once(review,/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/,table,'current determination totals');
 }
 
 async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){

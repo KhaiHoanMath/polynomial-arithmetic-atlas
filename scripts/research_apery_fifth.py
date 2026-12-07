@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Exact checks for the fifth Apéry continuation.
+
+Only Python's standard library is used.  These finite checks support, but do
+not replace, the universal proofs in content/named-updates/2026-12-07-fifth/
+apery.html.  The group classification is a cited theorem, not an inference
+from a list of computed examples.
+"""
+
+from collections import Counter
+from math import comb, gcd, isqrt
+
+
+def prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    return all(n % d for d in range(3, isqrt(n) + 1, 2))
+
+
+def vp(a, p):
+    assert a
+    a, v = abs(a), 0
+    while a % p == 0:
+        a //= p
+        v += 1
+    return v
+
+
+def coefficients(n, nu):
+    # Exact integer recurrence, independently cross-checked against binomials.
+    result = [1]
+    for j in range(n):
+        numerator = result[-1] * (n - j) ** 2 * (n + j + 1) ** nu
+        denominator = (j + 1) ** (2 + nu)
+        assert numerator % denominator == 0
+        result.append(numerator // denominator)
+    return result
+
+
+def evaluate(cs, x, modulus):
+    value = 0
+    for a in reversed(cs):
+        value = (value * x + a) % modulus
+    return value
+
+
+def shifted_mod(cs, c, modulus):
+    # Horner's method in (Y+c), with exact modular coefficients.
+    result = []
+    for a in reversed(cs):
+        out = [0] * (len(result) + 1)
+        for i, b in enumerate(result):
+            out[i] = (out[i] + c * b) % modulus
+            out[i + 1] = (out[i + 1] + b) % modulus
+        out[0] = (out[0] + a) % modulus
+        result = out
+    return result
+
+
+def polygon(points):
+    result = []
+    for point in points:
+        while len(result) >= 2:
+            a, b = result[-2:]
+            cross = ((b[0] - a[0]) * (point[1] - b[1])
+                     - (b[1] - a[1]) * (point[0] - b[0]))
+            if cross > 0:
+                break
+            result.pop()
+        result.append(point)
+    return result
+
+
+def polygon_mod(cs, p, precision):
+    # Zero residues have valuation at least precision.  All tested polygon
+    # vertices are below that precision, apart from an allowed first vertex.
+    return polygon([(j, vp(a, p) if a else precision)
+                    for j, a in enumerate(cs)])
+
+
+def odd_prime_power(n):
+    for p in range(3, isqrt(n) + 1, 2):
+        if n % p == 0 and prime(p):
+            e, remaining = 0, n
+            while remaining % p == 0:
+                e += 1
+                remaining //= p
+            return (p, e) if remaining == 1 and e >= 2 else None
+    return None
+
+
+def determinant(matrix):
+    """Bareiss elimination with exact integer divisions and row pivoting."""
+    matrix = [list(row) for row in matrix]
+    size, previous, sign = len(matrix), 1, 1
+    for k in range(size - 1):
+        if matrix[k][k] == 0:
+            row = next(i for i in range(k + 1, size) if matrix[i][k])
+            matrix[k], matrix[row] = matrix[row], matrix[k]
+            sign = -sign
+        pivot = matrix[k][k]
+        for i in range(k + 1, size):
+            for j in range(k + 1, size):
+                numerator = matrix[i][j] * pivot - matrix[i][k] * matrix[k][j]
+                assert numerator % previous == 0
+                matrix[i][j] = numerator // previous
+            matrix[i][k] = 0
+        previous = pivot
+    return sign * matrix[-1][-1]
+
+
+def discriminant(cs):
+    """Exact Sylvester resultant, independent of the local proof."""
+    n = len(cs) - 1
+    derivative = [j * cs[j] for j in range(1, n + 1)]
+    f, g = list(reversed(cs)), list(reversed(derivative))
+    size = 2 * n - 1
+    matrix = [[0] * i + f + [0] * (n - 2 - i) for i in range(n - 1)]
+    matrix += [[0] * i + g + [0] * (n - 1 - i) for i in range(n)]
+    assert len(matrix) == size and all(len(row) == size for row in matrix)
+    resultant = determinant(matrix)
+    assert resultant % cs[-1] == 0
+    return (-1) ** (n * (n - 1) // 2) * (resultant // cs[-1])
+
+
+def main():
+    counts = Counter()
+
+    for n in range(1, 193):
+        binary = [e for e in range(n.bit_length() - 1, -1, -1)
+                  if n & (1 << e)]
+        prefix = [0]
+        for e in binary:
+            prefix.append(prefix[-1] + (1 << e))
+        for nu in (1, 2):
+            cs = coefficients(n, nu)
+            assert all(c == comb(n, j) ** 2 * comb(n + j, j) ** nu
+                       for j, c in enumerate(cs))
+            counts['binomial coefficient identities'] += n + 1
+            expected = [(s, nu * t) for t, s in enumerate(prefix)]
+            assert polygon([(j, vp(c, 2)) for j, c in enumerate(cs)]) == expected
+            counts['binary Newton polygons'] += 1
+
+    for n in range(2, 513):
+        if n % 16 not in (2, 14):
+            continue
+        cs, scale = coefficients(n, 2), 2 ** (2 * n.bit_count())
+        numerators = [2 ** i * cs[n - i] for i in range(n + 1)]
+        assert all(value % scale == 0 for value in numerators)
+        reciprocal = [value // scale for value in numerators]
+        assert reciprocal[0] % 2 and isqrt(reciprocal[0]) ** 2 == reciprocal[0]
+        inv_constant = pow(reciprocal[0], -1, 16)
+        normalized = [a * inv_constant % 16 for a in reciprocal]
+        expected = {0: 1, 1: 2, 2: 9}
+        if n % 16 == 14:
+            expected.update({5: 8, 6: 4})
+        assert all(value == expected.get(j, 0) for j, value in enumerate(normalized))
+        for residue in range(1, 16, 2):
+            value = evaluate(normalized, residue, 16)
+            assert value in ({8, 12} if n % 16 == 2 else {4, 8})
+            counts['two-adic root-exclusion residues'] += 1
+        counts['normalized reciprocal congruences'] += 1
+
+    for p in (2, 3, 5, 7, 11):
+        for a in range(11):
+            for b in range(a + 1):
+                assert (comb(p * a, p * b) - comb(a, b)) % (p * p) == 0
+                counts['Babbage binomial congruences'] += 1
+            for nu in (1, 2):
+                seed = coefficients(a, nu)
+                for r in range(1, 4):
+                    scale = p ** r
+                    if a * scale > 1400:
+                        continue
+                    lifted = coefficients(a * scale, nu)
+                    for j, value in enumerate(lifted):
+                        target = seed[j // scale] if j % scale == 0 else 0
+                        assert (value - target) % (p * p) == 0
+                    counts['polynomial tower congruences'] += 1
+
+    for p in (3, 5, 7, 11, 13, 17, 19):
+        modulus = p * p
+        for nu in (1, 2):
+            lam = 2 ** nu
+            cs = coefficients(p + 1, nu)
+            expected = [0] * (p + 2)
+            expected[0] = 1
+            expected[1] = lam * (1 + (2 + nu * pow(2, -1, modulus)) * p)
+            expected[p] = lam * (1 + (2 + nu) * p)
+            expected[p + 1] = lam * lam * (1 + nu * p)
+            assert [(a - b) % modulus for a, b in zip(cs, expected)] == [0] * len(cs)
+            c = -pow(lam, -1, modulus)
+            target = -(8 + nu) * pow(2, -1, modulus) * p % modulus
+            for r in range(4):
+                n = (p + 1) * p ** r
+                if n > 1700:
+                    continue
+                tower = coefficients(n, nu)
+                assert evaluate(tower, c, modulus) == target
+                counts['successor tower constants'] += 1
+            counts['four-coefficient seed expansions'] += 1
+
+    for a in range(81):
+        for b in range(a + 1):
+            assert (comb(3 * a, 3 * b)
+                    - comb(a, b) * (1 + 9 * b * (a - b))) % 27 == 0
+            counts['modulo-27 binomial congruences'] += 1
+
+    assert sum(coefficients(4, 1)) == 1251
+    assert sum(coefficients(12, 1)) == 99912156111
+    for r in range(7):
+        scale = 3 ** r
+        cs = coefficients(4 * scale, 1)
+        assert sum(cs) % 27 == 9
+        counts['ternary tower constant certificates'] += 1
+        if r <= 4:
+            shifted = shifted_mod(cs, 1, 3 ** 6)
+            assert polygon_mod(shifted, 3, 6) == [(0, 2), (scale, 1), (4 * scale, 0)]
+            counts['ternary two-edge Newton polygons'] += 1
+
+    for r in range(6):
+        n = 2 * 5 ** r
+        if n > 1600:
+            continue
+        cs = coefficients(n, 1)
+        assert evaluate(cs, -1, 25) == 20
+        counts['five-adic tower constants'] += 1
+
+    for p in (3, 5, 7, 11, 13, 17, 19):
+        assert pow(2, p - 1, p * p) != 1
+        for e in range(2, 6):
+            power = p ** e
+            if power > 1400:
+                continue
+            n = power + 1
+            for nu in (1, 2):
+                cs = coefficients(n, nu)
+                lam, modulus = 2 ** nu, p * p
+                expected = {0: 1, 1: lam, power: lam, n: lam * lam}
+                assert all((value - expected.get(j, 0)) % modulus == 0
+                           for j, value in enumerate(cs))
+                c = -pow(lam, -1, modulus)
+                derivative = [j * cs[j] for j in range(1, n + 1)]
+                deriv = evaluate(derivative, c, modulus)
+                target = lam * (1 - pow(pow(lam, -1, modulus), power - 1, modulus))
+                assert (deriv - target) % modulus == 0
+                assert deriv % p == 0 and deriv != 0
+                assert evaluate(cs, c, modulus) == 0
+                counts['prime-power-successor congruences'] += 1
+                higher = p ** (e + 1)
+                inv_lam = pow(lam, -1, higher)
+                h = [((j - 1) * cs[j]
+                      + ((j + 1) * cs[j + 1] * inv_lam if j < n else 0))
+                     % higher for j in range(n + 1)]
+                h_expected = {0: power * (2 + nu * pow(2, -1, higher)),
+                              power - 1: power, n: power * lam * lam}
+                assert all((value - h_expected.get(j, 0)) % higher == 0
+                           for j, value in enumerate(h))
+                assert all(value % power == 0 for value in h)
+                shifted_h = shifted_mod([value // power for value in h],
+                                        -pow(lam, -1, p), p)
+                assert shifted_h[0] == (8 + nu) * pow(2, -1, p) % p
+                assert shifted_h[1] == 0
+                assert shifted_h[2] == lam * lam % p
+                counts['higher-order derivative congruences'] += 1
+                if n <= 350:
+                    precision, mod = 7, p ** 7
+                    shifted = shifted_mod(cs, -pow(lam, -1, mod), mod)
+                    first = vp(shifted[0], p) if shifted[0] else precision
+                    assert first >= 2
+                    assert polygon_mod(shifted, p, precision) == [(0, first), (1, 1), (n, 0)]
+                    counts['prime-power-successor Newton polygons'] += 1
+
+    for p, e in ((3, 2), (3, 3), (5, 2), (7, 2)):
+        power = p ** e
+        for nu in (1, 2):
+            delta = discriminant(coefficients(power + 1, nu))
+            predicted = e * power + (2 if (p, nu) in ((3, 1), (5, 2)) else 0)
+            assert delta != 0 and vp(delta, p) == predicted
+            counts['independent exact discriminants'] += 1
+            unit = delta // p ** predicted
+            predicted_unit = (-1) ** ((power - 1) // 2)
+            if (p, nu) not in ((3, 1), (5, 2)):
+                predicted_unit *= (8 + nu) * pow(2, -1, p)
+            assert pow(unit % p, (p - 1) // 2, p) == pow(predicted_unit % p, (p - 1) // 2, p)
+            counts['independent discriminant square classes'] += 1
+            print(f'Discriminant certificate: p={p}, e={e}, nu={nu}, '
+                  f'valuation={predicted}, square class checked.', flush=True)
+
+    # Table 6, one factor only: product actions cannot be doubly transitive.
+    exceptional_degrees = {5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 20,
+                           21, 22, 23, 24, 26, 27, 28, 35, 36, 40, 45,
+                           50, 52, 56, 57, 68, 100, 112, 120, 130}
+    assert sorted(n for n in exceptional_degrees if odd_prime_power(n - 1)) == [10, 26, 28, 50]
+    counts['classification degree intersections'] = len(exceptional_degrees)
+
+    for n in range(62, 5002, 2):
+        q = n + 5
+        while not prime(q):
+            q += 2
+        assert 5 * q < 6 * (n + 4)
+        length = 2 * n - q + 1
+        assert length % 2 == 0
+        assert n < 2 * length and length < n - 2
+        half = length // 2
+        assert n < 3 * half and 2 * half < n - 2
+        assert n % length and (n - 2) % length
+        assert n % half and (n - 2) % half
+        assert half > 2 and (half - 2) ** 2 > 4 * (n - 1)
+        counts['tame-order interval checks'] += 1
+
+    # Exact checks of the elementary bound d(t+1) <= 2(t^(d/2)+1).
+    for d in range(2, 61):
+        for t in range(3, 41):
+            lhs = d * (t + 1) - 2
+            assert lhs * lhs <= 4 * t ** d
+            counts['semilinear order inequalities'] += 1
+
+    print('All fifth-continuation Apéry checks passed.')
+    for label, number in sorted(counts.items()):
+        print(f'{number:7d}  {label}')
+
+
+if __name__ == '__main__':
+    main()

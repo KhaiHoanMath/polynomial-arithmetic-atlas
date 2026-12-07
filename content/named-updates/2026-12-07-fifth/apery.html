@@ -1,0 +1,330 @@
+<section aria-labelledby="apery-fifth-families">
+<h2 id="apery-fifth-families">Apéry polynomials: further infinite irreducibility families</h2>
+<p>Write
+\[
+F_{n,\nu}(X)=\sum_{j=0}^n\binom nj^2\binom{n+j}{j}^{\nu}X^j,
+\qquad a_n=F_{n,1},\quad A_n=F_{n,2}.
+\]
+An odd prime is <em>non-Wieferich to base two</em> if \(p^2\nmid2^{p-1}-1\). The following results extend the preceding prime-degree chapter. All irreducibility and Galois statements are over \(\mathbb Q\).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Family and degree</th><th>Hypotheses</th><th>Conclusion</th></tr></thead>
+<tbody>
+<tr><td>\(a_{(p+1)p^r}\)</td><td>Every odd prime \(p\), every \(r\ge0\)</td><td>Irreducible</td></tr>
+<tr><td>\(A_{(p+1)p^r}\)</td><td>Every odd prime \(p\ne5\), every \(r\ge0\)</td><td>Irreducible</td></tr>
+<tr><td>\(a_{2\cdot5^r}\)</td><td>Every \(r\ge0\)</td><td>Irreducible</td></tr>
+<tr><td>\(a_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), every \(e\ge2\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd, or if \(p\ne3\) and \(p\equiv3,5\pmod8\)</td></tr>
+<tr><td>\(A_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), \(e\ge2\), and \(p^e\not\equiv5,9\pmod{16}\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd or \(p\equiv2,3\pmod5\)</td></tr>
+</tbody></table></div>
+<p>Collé's project reports already state the first row for \(p\ge5\), the second row, and the third row. We prove them independently below and close the missing \(p=3\) tower in the first row. The last two rows are obtained here by combining local factorizations at two different primes with exact discriminant square classes. Both irreducibility and the full symmetric group are settled throughout the stated odd-exponent successor families and the additional even-exponent subfamilies displayed in the table. Sun's conjectures in all degrees remain open.</p>
+<p>Two concrete unconditional examples make the scope easy to see: for every \(e\ge2\), both \(a_{5^e+1}\) and \(A_{7^e+1}\) are irreducible and have the full symmetric group of their degree.</p>
+</section>
+
+<section aria-labelledby="apery-binary-polygon">
+<h2 id="apery-binary-polygon">A binary Newton polygon and its factor-degree obstruction</h2>
+<p><strong>Lemma.</strong> Write the binary expansion of \(n\ge1\) as
+\[
+n=2^{e_1}+\cdots+2^{e_b},\qquad e_1>\cdots>e_b\ge0,
+\qquad S_t=\sum_{i=1}^t2^{e_i},\quad S_0=0.
+\]
+The lower 2-adic Newton polygons of \(a_n\) and \(A_n\) have, respectively, the vertices
+\[
+(S_t,t),\qquad (S_t,2t),\qquad 0\le t\le b.
+\tag{APF1}
+\]
+Consequently every rational factor of \(a_n\) has degree divisible by \(2^{v_2(n)}\); every rational factor of \(A_n\) has degree divisible by \(2^{\max(v_2(n)-1,0)}\).</p>
+<p><em>Proof.</em> Let \(s_2(j)\) denote the sum of the binary digits of \(j\), and put \(B_{n,j}=\binom nj\binom{n+j}{j}\). The factorial valuation formula gives
+\[
+v_2(B_{n,j})=2s_2(j)+s_2(n-j)-s_2(n+j)\ge s_2(j),
+\tag{APF2}
+\]
+because \(n+j=(n-j)+2j\) and digit sums are subadditive. At \(j=S_t\), the binomial \(\binom n{S_t}\) is odd, and the binary supports of \(2S_t\) and \(n-S_t\) are disjoint. Equality holds in (APF2), with value \(t\). Thus the coefficients \(\binom nj B_{n,j}\) and \(B_{n,j}^2\) attain the displayed vertices.</p>
+<p>For \(S_t<j<S_{t+1}\), write \(j=S_t+h\), where \(0<h<2^{e_{t+1}}\). Then
+\[
+s_2(j)=t+s_2(h)\ge t+\frac{h}{2^{e_{t+1}}}.
+\]
+Every other point therefore lies above the displayed polygon, whose slopes increase. Its successive edges have widths \(2^{e_i}\) and heights one or two. Each irreducible factor over \(\mathbb Q_2\) has roots of a single valuation, and its degree is divisible by the reduced denominator of that slope. These denominators are all multiples of the stated power of two. Summing local factor degrees proves the rational factor-degree assertion.</p>
+<p>In particular, every factor of an even-degree \(a_n\) has even degree. The analogous conclusion for \(A_n\) is used only when \(4\mid n\).</p>
+
+<h3 id="apery-zeta3-root-obstruction">A stronger rational-root obstruction for \(A_n\)</h3>
+<p><strong>Lemma.</strong> If \(n\equiv2\) or \(14\pmod{16}\), then \(A_n\) has no root in \(\mathbb Q_2\), hence no rational root.</p>
+<p><em>Proof.</em> Both congruence classes have \(v_2(n)=1\). By (APF1), the only integral root valuation permitted by the Newton polygon is \(-1\); all other slopes have nonintegral denominator. Put \(s=s_2(n)\), and consider the integral polynomial
+\[
+q(U)=\frac{(2U)^nA_n((2U)^{-1})}{2^{2s}}.
+\]
+Its constant \(q_0\) is an odd square. A root of valuation \(-1\) would give \(q(u)=0\) for an odd \(u\in\mathbb Z_2\). Normalize the coefficients by \(q_0\). With \(n^{\underline i}=n(n-1)\cdots(n-i+1)\), they are
+\[
+u_i=\frac{[U^i]q}{q_0}
+=2^i\left(\frac{(n^{\underline i})^2}{i!\,(2n)^{\underline i}}\right)^2\in\mathbb Z_2.
+\tag{APF2a}
+\]
+In either class \(u_0,u_1,u_2\equiv1,2,9\pmod{16}\). Indeed \(u_1=n^2/2\) and \(u_2=((n/2)(n-1)^2/(2n-1))^2\). The same formula gives the following valuations; a coefficient beyond the degree is zero and has infinite valuation.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Class of \(n\)</th><th>\(v_2(u_3)\)</th><th>\(v_2(u_4)\)</th><th>\(v_2(u_5)\)</th><th>\(v_2(u_6)\)</th><th>\(v_2(u_7)\)</th></tr></thead>
+<tbody>
+<tr><td>\(n\equiv2\pmod{16}\)</td><td>\(\ge15\)</td><td>\(\ge12\)</td><td>\(\ge7\)</td><td>\(\ge6\)</td><td>\(\ge13\)</td></tr>
+<tr><td>\(n\equiv14\pmod{16}\)</td><td>7</td><td>4</td><td>3</td><td>2</td><td>13</td></tr>
+</tbody></table></div>
+<p>For completeness, the higher coefficients are controlled uniformly by (APF1). In the first class, the next binary digit above \(2\) is at least \(16\), so \(v_2(u_i)\ge7(i-2)/8\) for \(i\ge2\). In the second class, the last three binary digits contribute widths \(2,4,8\); after the first two widths, \(v_2(u_i)\ge2+3(i-6)/4\) for \(i\ge6\). Thus every coefficient with \(i\ge8\) is divisible by 16 in both classes. When \(n=2\), there are no higher coefficients.</p>
+<p>Since \(u_5\equiv8\) and \(u_6\equiv4\pmod{16}\) in the second class, every odd \(u\) satisfies
+\[
+\frac{q(u)}{q_0}\equiv
+\begin{cases}
+1+2u+9u^2\in\{8,12\}\pmod{16},&n\equiv2\pmod{16},\\
+13+2u+9u^2\in\{4,8\}\pmod{16},&n\equiv14\pmod{16}.
+\end{cases}
+\tag{APF2b}
+\]
+Neither residue is zero. This excludes every possible \(\mathbb Q_2\)-root and proves the lemma.</p>
+</section>
+
+<section aria-labelledby="apery-successor-towers">
+<h2 id="apery-successor-towers">The towers \((p+1)p^r\), including the missing ternary case</h2>
+<h3>A coefficient congruence</h3>
+<p>For any prime \(p\), integers \(a\ge b\ge0\), and \(\nu=1,2\),
+\[
+\binom{pa}{pb}\equiv\binom ab\pmod{p^2},
+\qquad
+F_{ap,\nu}(X)\equiv F_{a,\nu}(X^p)\pmod{p^2}.
+\tag{APF3}
+\]
+For the first identity, expand \((1+X)^{pa}=(1+X^p+pR(X))^a\), where \(R\) has terms only in degrees \(1,\ldots,p-1\). The term linear in \(pR\) has no coefficient in a degree divisible by \(p\), and the remaining error terms contain \(p^2\). For the second identity, \(p\mid\binom{ap}{j}\) whenever \(p\nmid j\); the square of this binomial removes those coefficients modulo \(p^2\). Applying the first identity to the remaining coefficients proves the claim. Iteration gives \(F_{ap^r,\nu}(X)\equiv F_{a,\nu}(X^{p^r})\pmod{p^2}\).</p>
+
+<h3>The existing Eisenstein towers</h3>
+<p>Let \(p\) be odd, \(\lambda=2^\nu\), and \(c=-1/\lambda\in\mathbb Z_p\). In degree \(p+1\), only the coefficients of \(1,X,X^p,X^{p+1}\) survive modulo \(p^2\). Direct factorial expansion gives
+\[
+\begin{aligned}
+F_{p+1,\nu}(X)\equiv{}&1+\lambda\left(1+\left(2+\frac\nu2\right)p\right)X\\
+&+\lambda\left(1+(2+\nu)p\right)X^p
++\lambda^2(1+\nu p)X^{p+1}\pmod{p^2}.
+\end{aligned}
+\tag{APF4}
+\]
+Here \(\binom{2p}{p}\equiv2\pmod{p^2}\), as proved in the preceding chapter. Substitution, using \(\lambda c=-1\) and \(c^p\equiv c\pmod p\), yields
+\[
+F_{p+1,\nu}(c)\equiv-\frac{8+\nu}{2}\,p\pmod{p^2}.
+\tag{APF5}
+\]
+The terms independent of \(p\) cancel because they are \((1+\lambda X)(1+\lambda X^p)\).</p>
+<p>Modulo \(p\), the polynomial in (APF4) is \((1+\lambda X)^{p+1}\), so its derivative vanishes at \(c\). Since \(c^{p^r}\equiv c\pmod p\), (APF3) and a first-order Taylor expansion preserve the constant in (APF5) throughout the tower. The shift \(F_{(p+1)p^r,\nu}(Y+c)\) has a unit leading coefficient and all other coefficients divisible by \(p\). It is Eisenstein whenever the constant in (APF5) has valuation one: for \(a_n\), every \(p\ge5\); for \(A_n\), every odd \(p\ne5\). This recovers the precise towers stated by Collé.</p>
+<p>The same lifting proves the reported tower \(a_{2\cdot5^r}\): its seed satisfies
+\[
+a_2(Y-1)=6Y^2-5.
+\]
+The shift by \(-1\) is Eisenstein at five after every iteration of (APF3).</p>
+
+<h3 id="apery-ternary-completion">Completing \(a_{4\cdot3^r}\) for every \(r\ge0\)</h3>
+<p>Put \(M=3^r\). The exceptional tower has a two-edge Newton polygon rather than a shifted Eisenstein polygon:
+\[
+\operatorname{NP}_3\bigl(a_{4M}(Y+1)\bigr)
+=\bigl[(0,2),(M,1),(4M,0)\bigr].
+\tag{APF6}
+\]
+We verify the constant first. The same binomial expansion, now modulo 27, gives
+\[
+\binom{3a}{3b}\equiv\binom ab\bigl(1+9b(a-b)\bigr)\pmod{27}.
+\tag{APF7}
+\]
+Indeed the quadratic term contributes
+\(18\binom a2\binom{a-2}{b-1}=9b(a-b)\binom ab\), while the terms of order at least three vanish modulo 27. Endpoint cases follow directly.</p>
+<p>If \(3\mid a\), the error in (APF7) vanishes: either \(3\mid b\), or \(3\mid\binom ab\). The same error vanishes for \(\binom{3(a+b)}{3b}\), because its correction contains \(9ab\). In \(a_{3a}(1)\), terms with \(3\nmid j\) also vanish modulo 27 when \(a=4\cdot3^{r-1}\) and \(r\ge2\), since \(v_3\binom{4\cdot3^r}{j}\ge r\), by \(\binom nj=(n/j)\binom{n-1}{j-1}\). Hence
+\[
+a_{4\cdot3^r}(1)\equiv a_{4\cdot3^{r-1}}(1)\pmod{27}\quad(r\ge2).
+\]
+Direct evaluation at the two seeds gives \(a_4(1)\equiv a_{12}(1)\equiv9\pmod{27}\). The constant therefore has valuation exactly two in every degree of this tower.</p>
+<p>For the other vertices, direct expansion gives
+\[
+a_4(Y+1)\equiv6Y+3Y^2+3Y^3+7Y^4\pmod9.
+\]
+By (APF3), substitute \(T=(1+Y)^M-1\) for \(Y\) on the right. Since \(T=Y^M+3R(Y)\), with \(R(0)=0\), every coefficient in degrees \(1,\ldots,M-1\) vanishes modulo nine, and the coefficient at degree \(M\) is six modulo nine. Modulo three the whole polynomial is \(Y^{4M}\). These facts prove (APF6).</p>
+<p>Both slopes in (APF6) have relatively prime numerator and denominator. There are consequently exactly two irreducible factors over \(\mathbb Q_3\), of degrees \(M\) and \(3M\). Both degrees are odd. But (APF1) makes every rational factor degree divisible by four, since \(v_2(4M)=2\). A proper rational factorization is impossible. This proves irreducibility for every \(a_{4\cdot3^r}\), and completes the first row of the theorem for all odd primes.</p>
+</section>
+
+<section aria-labelledby="apery-prime-power-successors">
+<h2 id="apery-prime-power-successors">Irreducibility one degree above a prime power</h2>
+<p>Let \(N=p^e\), where \(p\) is odd and \(e\ge2\), and put \(\lambda=2^\nu\). Then
+\[
+F_{N+1,\nu}(X)\equiv(1+\lambda X)(1+\lambda X^N)\pmod{p^2}.
+\tag{APF8}
+\]
+For \(2\le j\le N-1\), the identity
+\[
+v_p\binom{N+1}{j}=e-v_p(j)-v_p(j-1)\ge1
+\]
+follows from \(\binom{N+1}{j}=N(N+1)\binom{N-1}{j-2}/(j(j-1))\). The second binomial is a unit, and at most one of \(j,j-1\) is divisible by \(p\). Thus the squared binomial removes every interior coefficient except those at indices one and \(N\). At indices \(0,1,N,N+1\), using \(N\equiv0\pmod{p^2}\) and \(\binom{2N}{N}\equiv2\pmod{p^2}\), the coefficients are respectively \(1,\lambda,\lambda,\lambda^2\). This proves (APF8).</p>
+<p>Shift by \(c=-1/\lambda\). Modulo \(p\), the result is a unit times \(Y^{N+1}\), and its constant is divisible by \(p^2\). Its linear coefficient satisfies
+\[
+F'_{N+1,\nu}(c)\equiv\lambda(1-\lambda^{1-N})\pmod{p^2}.
+\tag{APF9}
+\]
+For a non-Wieferich prime this has valuation one, since
+\(v_p(\lambda^{N-1}-1)=v_p(2^{p-1}-1)=1\). If the constant is nonzero, with valuation \(s\ge2\), the Newton polygon has vertices
+\[
+(0,s),\qquad(1,1),\qquad(N+1,0).
+\tag{APF10}
+\]
+It gives a linear factor and an irreducible, totally ramified degree-\(N\) factor over \(\mathbb Q_p\). If the constant is zero, remove the linear factor \(Y\); the remaining polygon gives the same degree-\(N\) conclusion.</p>
+<p>For \(a_{N+1}\), (APF1) makes every rational factor degree even, whereas the only possible proper degrees allowed by (APF10) are one and \(N\), both odd. Thus \(a_{p^e+1}\) is irreducible. The identical argument proves irreducibility of \(A_{p^e+1}\) when \(4\mid p^e+1\). If instead \(p^e+1\equiv2\) or \(14\pmod{16}\), the preceding lemma excludes rational roots, while (APF10) would force a linear factor in every proper rational factorization. Combining the cases gives
+\[
+p^e\bmod16\in\{1,3,7,11,13,15\}
+\quad\Longrightarrow\quad A_{p^e+1}\text{ is irreducible}.
+\]
+This includes every exponent divisible by four and every odd exponent with \(p\equiv3\pmod4\), as well as the other residue classes explicitly covered by the display.</p>
+<p>The group in each of these families is doubly transitive. Indeed local inertia at \(p\) fixes the single local linear root and acts transitively on the roots of the totally ramified degree-\(N\) factor. The global group is transitive by irreducibility, and one point stabilizer is therefore transitive on all remaining points. This argument uses transitivity of wild inertia; it does not assert the existence of an \(N\)-cycle.</p>
+</section>
+
+<section aria-labelledby="apery-successor-groups">
+<h2 id="apery-successor-groups">The alternating-group bound in the two successor families</h2>
+<p><strong>Theorem.</strong> In each irreducible family of the preceding section, with \(n=p^e+1\),
+\[
+A_n\le\operatorname{Gal}(F_{n,\nu}/\mathbb Q)\le S_n.
+\tag{APF11}
+\]
+Here \(A_n\) in the group display denotes the alternating group, not the polynomial. The proof uses the classification of finite simple groups through Guest–Morris–Praeger–Spiga, Theorem 1.3 and Table 6.</p>
+
+<h3>A large-order element from a second prime</h3>
+<p>Assume first that \(n>60\). Nagura's theorem supplies a prime
+\[
+n+4<q<\frac65(n+4).
+\]
+For \(n<q<2n\), direct factorial valuations give zero for the coefficient indices \(j<q-n\), and \(\nu\) for \(j\ge q-n\). The last Newton edge therefore has width \(L=2n-q+1\) and height \(\nu\). Its reduced denominator is
+\[
+D=L\quad(\nu=1),\qquad D=L/2\quad(\nu=2).
+\tag{APF12}
+\]
+It divides the inertia order in the splitting field. Since \(q>n\), the wild inertia order divides both a power of \(q\) and \(n!\), so it is trivial. Inertia is cyclic and contains an element whose order is a multiple of \(D\). No squarefreeness assumption on the horizontal residual polynomial is needed.</p>
+<p>The chosen interval gives
+\[
+\begin{array}{ll}
+n/2<D<n-2,&\nu=1,\\[2pt]
+n/3<D<(n-2)/2,&\nu=2.
+\end{array}
+\tag{APF13}
+\]
+In both cases \(D>n/4\). The group is primitive by double transitivity, so the cited large-order classification applies.</p>
+
+<h3>Excluding the classified alternatives</h3>
+<p>Product actions cannot be doubly transitive: the number of coordinates in which two points differ is invariant. In a nontrivial action on \(k\)-subsets, intersection size gives the same obstruction; the remaining natural alternating action is exactly the conclusion in (APF11). An affine group would have prime-power degree. Since \(n=p^e+1\) is even, that degree would be a power of two. If \(e\) is even, however, \(n\equiv2\pmod8\). If \(e\ge3\) is odd, the factorization
+\[
+p^e+1=(p+1)(p^{e-1}-p^{e-2}+\cdots-p+1)
+\]
+has an odd factor greater than one. Both cases exclude the affine possibility.</p>
+<p>For the natural projective action, the degree is \(1+Q+\cdots+Q^{d-1}\), where \(Q\) is a prime power. Since
+\[
+p^e=n-1=Q(1+Q+\cdots+Q^{d-2}),
+\]
+the coprime factors on the right force \(d=2\) and \(Q=p^e=N\). Thus this alternative lies in \(\operatorname{P\Gamma L}_2(N)\).</p>
+<p>An element of \(\operatorname{PGL}_2(N)\) has order \(p\), or an order dividing \(N-1=n-2\) or \(N+1=n\), by its two eigenvalues or its unipotent part. Neither interval in (APF13) contains a divisor of \(n\) or \(n-2\), and \(D>p\). An order divisible by \(D\) is therefore impossible in this subgroup.</p>
+<p>An element with nontrivial field-automorphism part of order \(d\ge2\), where \(d\mid e\), has order at most
+\[
+d(N^{1/d}+1)\le2(\sqrt N+1).
+\tag{APF14}
+\]
+The first bound follows from the Lang-theorem argument in the proof of Guest–Morris–Praeger–Spiga, Theorem 2.16, equation (6): its \(d\)-th power is conjugate to an element of \(\operatorname{PGL}_2(N^{1/d})\). For the second, write \(t=N^{1/d}\ge3\) and use \(d(t+1)\le2(t^{d/2}+1)\) for integers \(d\ge2\); equality holds at \(d=2\), and the inequality for \(d\ge3\) follows from its value at \((d,t)=(3,3)\) and monotonicity. But (APF12) and the prime interval give
+\[
+D>\frac25n-\frac{19}{10}>2(\sqrt{n-1}+1)\qquad(n>60).
+\]
+This excludes every nontrivial field-automorphism part as well.</p>
+<p>Finally, Table 6 of the classification lists all remaining exceptional degrees. After product actions are removed, the only degrees there of the form \(p^e+1\), with odd \(p\) and \(e\ge2\), are \(10,26,28,50\). These are all below the present range. This proves (APF11) for \(n>60\). The exact certificates already given in the <a href="apery.html">Apéry chapter</a> prove \(S_n\) throughout \(1\le n\le60\), covering the remaining degrees.</p>
+
+<h3 id="apery-successor-discriminant">An exact discriminant valuation completes the odd-exponent groups</h3>
+<p><strong>Lemma.</strong> For either \(\nu=1,2\), every non-Wieferich odd prime \(p\), and every \(e\ge2\), put \(N=p^e\). Then
+\[
+v_p\!\left(\operatorname{disc}F_{N+1,\nu}\right)
+=\begin{cases}
+eN+2,&(p,\nu)=(3,1)\text{ or }(5,2),\\
+eN,&\text{otherwise}.
+\end{cases}
+\tag{APF15}
+\]
+In particular the valuation is odd exactly when \(e\) is odd.</p>
+<p><em>Proof.</em> Write \(F=F_{N+1,\nu}=\sum a_kX^k\), \(\lambda=2^\nu\), and \(c=-1/\lambda\). The useful derivative combination is
+\[
+H(X)=(X-c)F'(X)-F(X).
+\]
+We first prove the coefficient congruence
+\[
+H(X)\equiv N\left(2+\frac\nu2+X^{N-1}+\lambda^2X^{N+1}\right)
+\pmod{p^{e+1}}.
+\tag{APF16}
+\]
+For \(2\le k\le N-2\), its coefficient is
+\[
+H_k=\frac{a_kT(N,k)}{\lambda(k+1)^{\nu+1}},\qquad
+T(N,k)=\lambda(k-1)(k+1)^{\nu+1}+(N+1-k)^2(N+k+2)^\nu.
+\]
+Here
+\[
+T(0,k)=\begin{cases}
+k(k-1)(3k+5),&\nu=1,\\
+k(k-1)(5k^2+15k+12),&\nu=2,
+\end{cases}
+\]
+and
+\[
+v_p(a_k)=2e-2v_p(k)-2v_p(k-1)+\nu v_p(k+1).
+\]
+At most one of \(k-1,k,k+1\) is divisible by the odd prime \(p\). Its valuation, if positive, is at most \(e-1\). If it is \(k\) or \(k-1\), the factorization of \(T(0,k)\) and \(p^e\mid N\) give \(v_p(T(N,k))\ge v_p(k(k-1))\). If it is \(k+1\), integrality of \(T\) suffices. In every case \(v_p(H_k)\ge e+1\).</p>
+<p>The remaining coefficients are direct: \(H_0\equiv N(2+\nu/2)\pmod{p^{e+1}}\), \(v_p(H_1)\ge2e\), \(H_{N-1}\equiv N\pmod{p^{e+1}}\), and \(H_{N+1}\equiv N\lambda^2\pmod{p^{e+1}}\). To see the cancellation at index \(N\), put \(B=\binom{2N+1}{N}\); then \(a_N=(N+1)^2B^\nu\), \(a_{N+1}=\lambda B^\nu\), and
+\[
+H_N=(N-1)a_N+(N+1)a_{N+1}/\lambda
+=N^2(N+1)B^\nu.
+\]
+This proves (APF16).</p>
+<p>Set \(g(Y)=F(Y+c)\) and \(J(Y)=H(Y+c)/N\in\mathbb Z_p[Y]\). Since \(c^{N-1}\equiv1\pmod p\), (APF16) gives
+\[
+J(0)\equiv\frac{8+\nu}{2},\qquad [Y]J\equiv0,\qquad[Y^2]J\equiv\lambda^2\pmod p.
+\tag{APF17}
+\]
+The Newton polygon (APF10) gives \(N\) roots \(\beta\) of valuation \(1/N\) and one isolated root \(\alpha\) of valuation at least one. The zero-constant case allows \(\alpha=0\) and causes no change. If \(p\nmid8+\nu\), the constant term of \(J(\beta)\) is uniquely least-valued, so \(v_p(H(\beta+c))=e\). If \(p\mid8+\nu\), the quadratic term is uniquely least-valued, since \(2/N<1\), and the valuation is \(e+2/N\).</p>
+<p>At a root, \(H(\beta+c)=\beta g'(\beta)\). Thus the \(N\) cluster derivatives have valuations \(e-1/N\) in the first case and \(e+1/N\) in the second. At the isolated root, \(g'(\alpha)\) has valuation one: its linear coefficient has valuation one, while every other derivative term has larger valuation. The leading coefficient is a unit, so the discriminant valuation is the sum of these \(N+1\) derivative valuations. This proves (APF15).</p>
+<p>When \(e\) is odd, (APF15) makes the discriminant a nonsquare. Together with (APF11), this proves the exact group \(S_{p^e+1}\) for \(a_{p^e+1}\) at every non-Wieferich odd \(p\) and odd \(e\ge3\), and for \(A_{p^e+1}\) whenever also \(p^e\not\equiv5,9\pmod{16}\).</p>
+
+<h3>The local square class also settles many even exponents</h3>
+<p>The calculation determines more than the valuation. Let brackets denote classes in \(\mathbb Q_p^*/\mathbb Q_p^{*2}\), and put \(C_\nu=(8+\nu)/2\). Then
+\[
+[\Delta_{N+1,\nu}]=
+\begin{cases}
+[(-1)^{(N-1)/2}p^e],&p\mid8+\nu,\\
+[(-1)^{(N-1)/2}p^e C_\nu],&p\nmid8+\nu.
+\end{cases}
+\tag{APF18}
+\]
+To prove this, write \(g=a(Y-\alpha)h(Y)\), with \(h\) monic Eisenstein of odd degree \(N\), constant \(h_0\), and \(a\) the leading coefficient of \(F\). Then \(a\equiv\lambda^2\pmod p\), so \(a\) is a square in \(\mathbb Q_p\), and \(g'(\alpha)/(ah_0)\) is a principal unit. In the nonexceptional case, \(H(c+\beta)/(NC_\nu)\) is a principal unit in \(\mathbb Q_p(\beta)\); in the exceptional case, \(H(c+\beta)/(N\lambda^2\beta^2)\) is one. Every principal unit in an extension of \(\mathbb Q_p\), for odd \(p\), is a square by Hensel's lemma. Taking norms, using \(\prod\beta=-h_0\), and multiplying by the isolated derivative and the discriminant sign proves (APF18).</p>
+<p>For \(a_{p^e+1}\) with even \(e\) and \(p\ne3\), the class in (APF18) is simply \([2]\), since \(p^e\equiv1\pmod4\) and \(C_1=9/2\). Therefore
+\[
+p\equiv3\text{ or }5\pmod8,\quad p\ne3
+\quad\Longrightarrow\quad
+\operatorname{Gal}(a_{p^e+1}/\mathbb Q)=S_{p^e+1}
+\]
+for every \(e\ge2\), under the same non-Wieferich hypothesis. This supplements the full-group theorem for every odd exponent.</p>
+<p>For \(A_{p^e+1}\) with even \(e\) and \(p\ne5\), the class is \([5]\). Quadratic reciprocity gives \((5/p)=-1\) exactly when \(p\equiv2,3\pmod5\). Consequently every irreducible successor in these prime classes has the full symmetric group as well. In particular, for every non-Wieferich odd prime \(p\equiv2,3\pmod5\),
+\[
+\operatorname{Gal}(A_{p^{4r}+1}/\mathbb Q)=S_{p^{4r}+1}\qquad(r\ge1).
+\]
+Irreducibility here follows from \(p^{4r}\equiv1\pmod{16}\); both parts of the conclusion hold in every degree of this infinite family.</p>
+
+<h3>What remains in even exponent and in the other towers</h3>
+<p>In the remaining even-exponent successor cases proved irreducible above, only the sign character remains. With
+\(\Delta_{n,\nu}=\operatorname{disc}F_{n,\nu}\ne0\), the exact criterion is
+\[
+\operatorname{Gal}(F_{n,\nu}/\mathbb Q)=
+\begin{cases}
+A_n,&\Delta_{n,\nu}\text{ is a square in }\mathbb Q,\\
+S_n,&\Delta_{n,\nu}\text{ is not a square in }\mathbb Q.
+\end{cases}
+\tag{APF19}
+\]
+The discriminant can be computed exactly as \((-1)^{n(n-1)/2}\operatorname{Res}(F_{n,\nu},F'_{n,\nu})/\binom{2n}{n}^{\nu}\). We have not proved a uniform nonsquare formula in the remaining even-exponent degrees. For ζ(3), successor irreducibility outside the stated residue classes is also not claimed. The \((p+1)p^r\) irreducibility theorem likewise does not by itself determine every group in those towers. The all-degree conjectures and the remaining group questions retain their stated open scope.</p>
+</section>
+
+<section aria-labelledby="apery-fifth-sources">
+<h2 id="apery-fifth-sources">Sources, attribution, and exact verification</h2>
+<ol>
+<li>Z.-W. Sun, comments dated 21 March 2013 in <a href="https://oeis.org/A005258">OEIS A005258</a> and <a href="https://oeis.org/A005259">OEIS A005259</a>: the definitions and all-degree irreducibility conjectures.</li>
+<li>Arthur Collé, <a href="https://mathematics.distributed.systems/problems/open-analytic-algebraic-nt.html">“Infinite Irreducibility Families &amp; Wieferich Dichotomy for Apéry Polynomials”</a>, §4, the \((p+1)p^r\) theorem for \(p\ge5\), and §6, the \(2\cdot5^r\) theorem; and <a href="https://mathematics.distributed.systems/problems/open-polynomial-galois-supercongruences.html">“All-Squares Barriers, Wolstenholme Mod-p³ Supercongruences &amp; Irreducibility for ζ(3) Apéry Polynomials”</a>, §2, table item 8 and theorem <code>apery3Poly_irreducible_prime_add_one_mul_pow</code>, for odd \(p\ne5\). These are project reports, retrieved 7 December 2026. Their stated arithmetic results are independently proved in (APF3)–(APF5); broader formalization claims are not needed.</li>
+<li>S. Guest, J. Morris, C. E. Praeger and P. Spiga, <a href="https://doi.org/10.1090/S0002-9947-2015-06293-X">“On the maximum orders of elements of finite almost simple groups and primitive permutation groups”</a>, <em>Transactions of the American Mathematical Society</em> <strong>367</strong> (2015), 7665–7694. <a href="https://arxiv.org/pdf/1301.5166">Author preprint, arXiv:1301.5166v1</a>, Theorem 1.3 and Table 6 for the large-order classification; proof of Theorem 2.16, equation (6), for the semilinear order bound. The table and equation numbering here refer to that author version.</li>
+<li>J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">“On the interval containing at least one prime number”</a>, <em>Proceedings of the Japan Academy</em> <strong>28</strong> (1952), 177–181, theorem on p. 180: for \(x\ge25\), a prime lies strictly between \(x\) and \(6x/5\).</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups. The local polygons, slope denominators, and factor-degree arguments used here are displayed explicitly.</li>
+</ol>
+<p>The exact verifier <code>scripts/research_apery_fifth.py</code> reconstructs the binary polygons, coefficient congruences, ternary seed and tower checks, successor Newton polygons, derivative congruence, exceptional-degree list, and prime-interval inequalities. It verifies examples of the universal identities; the infinite claims follow from the proofs above. Relative to the cited reports, the added results are the missing ternary tower, the binary factor-degree obstruction, and the \(p^e+1\) families, including their full symmetric groups in odd exponent. This comparison is not a claim of historical priority.</p>
+</section>

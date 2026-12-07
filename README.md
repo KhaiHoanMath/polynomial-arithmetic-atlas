@@ -23,17 +23,28 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 479 scoped family records and 64 proof chapters. The
-latest continuation completes the generic Hall–Littlewood, Jack and Macdonald
-classification in every rank at least three, and the alternating-or-symmetric
-classification for all prime-degree all-odd quadrinomials and their power
-compositions. It proves new Bateman cofactor and two-power irreducibility
-families, exact Perron groups, and a prime-degree symmetric-group criterion for
-both Apéry families, including exact certificates at degrees 1093 and 3511.
-Gould–Hopper groups are determined for all but a power-saving number of orders
-at each sufficiently large degree. Exact hypotheses, discriminant or conductor
-tests, and the remaining broader-family gaps are stated in the notes. The
-catalogue opens with a linked list of families with results proved in the atlas.
+The current edition has 479 scoped family records and 68 proof chapters. The
+latest continuation completes generic Pasternack irreducibility and both Galois
+groups in every degree. It proves full symmetric Perron groups when the greatest
+common divisor of degree and coefficient is a prime at most thirteen dividing
+the coefficient exactly once, apart from the known cyclic cubic. The common
+primes seventeen and nineteen are covered when their square divides the degree.
+Every coefficient is also covered at each regular prime degree outside one
+residue class modulo eight. New Bateman results include full symmetric groups
+at sums of two powers of an odd prime whose exponents have opposite parity,
+together with small-offset families and exact local discriminant formulas.
+The Apéry proofs close the missing ternary irreducibility tower and determine
+full symmetric groups in further prime-power successor families, including
+every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
+
+Earlier chapters retain the complete generic Hall–Littlewood, Jack and
+Macdonald classification in rank at least three, the alternating-or-symmetric
+criterion for prime-degree all-odd quadrinomials and their power compositions,
+and the Gould–Hopper theorem covering all but a power-saving number of orders
+at each sufficiently large degree. Exact hypotheses, literature comparisons,
+and remaining gaps are stated in the notes. The catalogue opens with a linked
+list of polynomial families with results proved in the atlas; it makes no claim
+that every question for those families is settled.
 
 The existing named-section pages are stored under `publication/named-polynomials/` as numbered HTML fragments. Concatenating a page directory's fragments in numerical order reconstructs its rendered page. Reviewed continuations are maintained under `content/named-updates/`; `scripts/named-polynomial-updates.mjs` renders their mathematical notation and applies their explicitly scoped catalogue updates. These files are GitHub build inputs, as authorized by the owner. They are not copied into the website. Catalogue fragments end between complete entries; proof fragments end between complete HTML blocks.
 
@@ -104,6 +115,11 @@ python3 scripts/research_sparse_fourth.py
 python3 scripts/research_sparse_apery_fourth.py
 python3 scripts/research_gould_hopper_fourth.py
 python3 scripts/research_geometric_fourth.py
+python3 scripts/research_pasternack_fifth.py
+python3 scripts/research_sparse_fifth.py
+python3 scripts/research_perron_even_fifth.py
+python3 scripts/research_bateman_fifth.py
+python3 scripts/research_apery_fifth.py
 ```
 
 The exhaustive degree-257 quadrinomial discriminant certificate is reproduced by

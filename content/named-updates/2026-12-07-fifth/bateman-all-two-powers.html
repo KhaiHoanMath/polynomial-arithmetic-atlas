@@ -1,0 +1,139 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<h2 id="fifth-bateman-all-two-powers">Symmetric groups when the two exponents have opposite parity</h2>
+<p><strong>Theorem.</strong> Let \(p\) be an odd prime and \(u,v\ge0\). If \(u+v\) is odd, then \(Z_{p^u+p^v}\) is irreducible over \(\mathbb Q\) and has Galois group \(S_{p^u+p^v}\). For distinct exponents, order them so that \(u&gt;v\), and put</p>
+\[
+ Q=p^u,\quad P=p^v,\quad
+ h_u=\frac{Q-1}{p-1},\quad h_v=\frac{P-1}{p-1}.
+\]
+<p>Then the exact local formulas are</p>
+\[
+ \boxed{\begin{aligned}
+ v_p(\Delta_{Q+P})
+ &=Qu+Pv-(Q+2P-1)h_u-(P-1)h_v,\\
+ [\Delta_{Q+P}]
+ &=[(-1)^{(Q+P-2)/2}p^{u+v}].
+ \end{aligned}} \tag{BTA1}
+\]
+<p>Irreducibility for every sum of two powers was proved in the <a href="bateman-cofactor-groups.html#fourth-bateman-two-powers">preceding chapter</a>. Formula (BTA1) has odd valuation when \(u+v\) is odd, so the known alternating containment gives the stated symmetric group. The case \(v=0\) is already (BS1) with \(a=1\), including its small-degree certificates. We prove the formula below for \(u&gt;v\ge1\). The equal-parity cases retain the exact global discriminant-square criterion; no nonsquare assertion for those cases follows from this local prime.</p>
+
+<h3>A terminating identity with integer values</h3>
+<p>Use the finite numerator \(T_a(j,N)\) from (BS6). Whipple's terminating \({}_6F_5(-1)\)-to-\({}_3F_2(1)\) transformation gives the polynomial identity</p>
+\[
+ \frac{T_a(j,a)}{j^{\underline{2a+1}}}
+ ={}_3F_2\!\left(\begin{matrix}-a,a+1,j+1\\1,1\end{matrix};1\right)
+ =\sum_{k=0}^{a}(-1)^k
+ \binom ak\binom{a+k}{k}\binom{j+k}{k}. \tag{BTA2}
+\]
+<p>For the first equality, substitute \(A=-j,\ B=C=-j,\ D=-a,\ E=a+1\) in the transformation. Its gamma quotient is \((j-a)_a/(j+1)_a\), which cancels the factor \(jD_a(j,a)/j^{\underline{2a+1}}\) from (BS6). The identity is first read for generic \(j\), and then as a polynomial identity after cancellation. In particular its right side is an integer for every integer \(j\ge0\). The exact transformation is reproduced in Marcovecchio, <a href="https://math.colgate.edu/~integers/s63/s63.pdf">Simultaneous approximations to \(\zeta(2)\) and \(\zeta(4)\)</a>, <em>Integers</em> 18 (2018), A63, formula (8), p. 5.</p>
+
+<h3>The Wronskian congruence for two arbitrary powers</h3>
+<p>Set \(N=Q+P\), \(\theta=X\,d/dX\), and</p>
+\[
+ W=(\theta Z_N)Z_P-Z_N(\theta Z_P)=\sum_jw_jX^j.
+\]
+<p>We prove</p>
+\[
+ \boxed{v_p(w_j)\ge u-v_p(j!)\quad(1\le j\le Q+2P).} \tag{BTA3}
+\]
+<p>Equivalently, every coefficient of this Wronskian in the basis \(X^j/j!\) is divisible by \(p^u\).</p>
+
+<h4>Indices \(j\le2P\)</h4>
+<p>Write \(A_l(n)=l!c_l(n)=(-1)^l\binom nl\binom{n+l}{l}\). For every \(1\le l\le2P\),</p>
+\[
+ v_p\bigl(A_l(Q+P)-A_l(P)\bigr)\ge u-v_p(l). \tag{BTA4}
+\]
+<p>For \(l\le P\), the numerator product for \(A_l(P)\) has all factor valuations at most \(v\). Replacing \(P\) by \(P+Q\) changes the product by a quantity whose valuation is at least that of the original product plus \(u-v\). Since \(v_p(A_l(P))=v-v_p(l)\) for \(l&lt;P\), and \(v_p(A_P(P))=0\), this proves (BTA4).</p>
+<p>For \(l=P+s\), \(1\le s\le P\), \(A_l(P)=0\). The numerator factors of \(A_l(Q+P)\) run from \(Q-s+1\) to \(Q+2P+s\). Taking out the factor \(Q\) gives</p>
+\[
+ v_p(A_{P+s}(Q+P))
+ =u+v_p((s-1)!)+v_p((2P+s)!)-2v_p((P+s)!)
+ \ge u-v_p(s)=u-v_p(P+s).
+\]
+<p>The possible extra contribution at \(p=3,s=P\) is nonnegative. This proves (BTA4) throughout the required range.</p>
+<p>Subtract the zero Wronskian at \(N=P\). Its \(j\)-th Hurwitz coefficient is</p>
+\[
+ j!w_j=\sum_{k=0}^{\min(P,j)}
+ \binom jk(j-2k)A_k(P)
+ \bigl(A_{j-k}(Q+P)-A_{j-k}(P)\bigr).
+\]
+<p>Every summand is divisible by \(p^u\). To check this, put \(l=j-k\), omitting \(l=0\), whose difference is zero. For \(k=0\), the multiplier \(j-2k=l\) absorbs the loss \(v_p(l)\) in (BTA4). For \(k=P\), either \(l=P\) and the multiplier is zero, or \(v_p(l-P)=v_p(l)\). For \(0&lt;k&lt;P\), use \(v_p(A_k(P))=v-v_p(k)\): if \(v_p(l)\le v_p(k)\), then \(v_p(l-k)\ge v_p(l)\); otherwise the two factors together have valuation \(v\ge v_p(l)\). This proves (BTA3) for \(j\le2P\).</p>
+
+<h4>Indices \(2P&lt;j\le Q+2P\): the shifted numerator</h4>
+<p>Fix such a \(j\), put \(\mathcal J=j^{\underline{2P+1}}\), and let \(S=v_p(\mathcal J)\). For \(0\le k&lt;P\), write the \(k\)-th summand of \(T_P(j,N)\) as \(C_kD_k(N)\), where</p>
+\[
+ \begin{aligned}
+ C_k&=(j-2k)c_k(P)(j^{\underline{k}})^3
+   =(-1)^k(j-2k)\frac{(P+k)!}{(P-k)!}\binom jk^3,\\
+ D_k(P)&=\prod_{r=k}^{P-1}(j-1-r-P)(j-r+P).
+ \end{aligned}
+\]
+<p>Thus \(C_k\) is an integer. The linear factors of \(D_k(P)\) lie in the two intervals</p>
+\[
+ [j-2P,j-P-k-1],\qquad[j+1,j+P-k].
+\]
+<p>They are positive and at most \(Q+3P\le2Q\). Let \(d=v_p(D_k(P))\) and let \(m\le u\) be the largest valuation of one of these factors. Replacing \(P\) by \(P+Q\) changes each linear factor by \(Q\) or \(-Q\). Expanding the product difference therefore gives</p>
+\[
+ v_p(D_k(P+Q)-D_k(P))\ge d+u-m. \tag{BTA5}
+\]
+<p>Indeed, replacing any nonempty set of factors adds \(\sum(u-v_p(\text{factor}))\), whose minimum is at least \(u-m\).</p>
+<p>We now count the multiples of each \(L=p^s\) in \(C_k,D_k(P),\mathcal J\). If \(s\le v\), write \(t=j\bmod L\) and \(b=k\bmod L\), with \(0\le t,b&lt;L\). The contribution at this level to \(v_p(C_k)+d-S\) is exactly</p>
+\[
+ \mathbf1_{b>0}+2\mathbf1_{t<b}-\mathbf1_{t\le b}
+ +\mathbf1_{t\equiv2b\;(\mathrm{mod}\;L)}\ge0. \tag{BTA6}
+\]
+<p>This follows by applying the floor formula for factorial valuations to the displayed expression for \(C_k\) and the two intervals for \(D_k\). The inequality can also be read directly: the expression is nonnegative for \(t&lt;b\) and \(t&gt;b\), and is zero for \(t=b\).</p>
+<p>If \(s&gt;v\), then \(L\ge pP&gt;2P+1\). The interval defining \(\mathcal J\) contains at most one multiple of \(L\), and all contributions from \(C_k\) are nonnegative. For \(s\le m\), a factor of \(D_k(P)\) is divisible by \(L\), so the excess is again nonnegative. For \(s&gt;m\), the excess is at worst \(-1\). All factorial arguments and individual linear factors are smaller than \(p^{u+1}\), so levels \(s&gt;u\) contribute zero. Summing the levels gives</p>
+\[
+ v_p(C_k)+d-S\ge-\bigl(u-\max(v,m)\bigr).
+\]
+<p>Combining this with (BTA5) proves that every changed summand \(C_k(D_k(P+Q)-D_k(P))\) has valuation at least \(S\). The summand \(k=P\) is independent of \(N\). Formula (BTA2) gives \(v_p(T_P(j,P))\ge S\), so altogether</p>
+\[
+ v_p(T_P(j,Q+P))\ge S. \tag{BTA7}
+\]
+
+<h4>Recovering the Wronskian coefficients</h4>
+<p>For \(2P&lt;j&lt;Q\), the canceled identity (BS6) reads</p>
+\[
+ w_j=\frac{(-1)^{j+P}T_P(j,Q+P)}{(j!)^3}
+ \prod_{r=-(j-2P-1)}^{j}(Q+r).
+\]
+<p>The product divided by \((j!)^3\) has valuation \(u-v_p(j!)-S\). Thus (BTA7) gives (BTA3). If \(j=Q+t\), \(0\le t\le2P\), the corresponding valuations are</p>
+\[
+ -h_u-2v_p(t!)-v_p((2P-t)!),\qquad
+ S=u+v_p(t!)+v_p((2P-t)!).
+\]
+<p>Their sum is \(u-v_p(j!)\), proving (BTA3) in the final range. The canceled polynomial identity remains valid for \(j&gt;Q+P\); it is evaluated only after removing its common factor.</p>
+
+<h3>The derivative valuations and discriminant</h3>
+<p>The two-power Newton polygon has vertices \((0,0),(Q,-h_u),(Q+P,-h_u-h_v)\). For \(1\le k\le P\), factorial cancellation gives the exact equality</p>
+\[
+ v_p\bigl((Q-2k)c_{Q-k}(Q+P)c_k(P)\bigr)
+ =3u-h_u-2v_p(k).
+\]
+<p>Hence \(w_Q=Qc_Q(Q+P)+E\), with \(v_p(E)\ge3u-h_u-2v&gt;u-h_u\). At a first-cluster root \(\alpha\), \(v_p(\alpha)=h_u/Q\). For \(j&lt;Q\), (BTA3) and the digit-sum formula give \(v_p(w_j\alpha^j)&gt;u\). For \(j=Q+t&gt;Q\), use \(t\le2P&lt;Q\) and the same inequality \(th_u/Q-v_p(t!)&gt;0\). The degree-\(Q\) term is uniquely least. Since \(Z_P(\alpha)\equiv1\),</p>
+\[
+ v_p(Z_{Q+P}'(\alpha))=u-h_u/Q. \tag{BTA8}
+\]
+<p>At a second-cluster root \(\beta\), \(v_p(\beta)=h_v/P\). Put \(M=Q/P+1\). For \(j=kP+r\), \(0\le k\le M-1\), \(0&lt;r&lt;P\), direct factorial valuation gives</p>
+\[
+ v_p(c_{kP+r}(Q+P))
+ =v_p(c_{kP}(Q+P))+v+v_p(M-k)-v_p(r)-v_p(r!).
+\]
+<p>In \(\theta Z_{Q+P}(\beta)/P\), such a term exceeds the polygon's minimum by at least \(rh_v/P-v_p(r!)&gt;0\). Terms at multiples of \(P\) away from the final two endpoints also exceed it. The multiplier \(Q/P\) at the first endpoint vanishes modulo \(p\), whereas the final multiplier \(M\) is one modulo \(p\). The last term is therefore uniquely least, and</p>
+\[
+ v_p(Z_{Q+P}'(\beta))
+ =v-h_v/P-h_u+Qh_v/P. \tag{BTA9}
+\]
+<p>There are \(Q\) roots of the first type and \(P\) of the second. The leading coefficient has valuation \(-h_u-h_v\). Their substitution in the root-product discriminant formula proves the first line of (BTA1).</p>
+<p>For the squareclass, factor \(Z_{Q+P}=HJ\), with constant coefficients one and degrees \(Q,P\). The reductions just proved give</p>
+\[
+ \frac{\alpha H'(\alpha)}{-Q}\equiv1,\qquad
+ \frac{\beta J'(\beta)}{-P}\equiv1
+\]
+<p>in the respective residue fields. At the first cluster \(J(\alpha)\equiv1\). At the second, \(H(\beta)/(\operatorname{lc}(H)\beta^Q)\equiv1\) and \(\operatorname{lc}(J)\beta^P\equiv-1\), which justify the second reduction. Taking norms gives</p>
+\[
+ [\operatorname{disc}H]=[(-1)^{(Q-1)/2}p^u],\qquad
+ [\operatorname{disc}J]=[(-1)^{(P-1)/2}p^v].
+\]
+<p>Both omitted leading-coefficient powers are even; the remaining rational units are in \(1+p\mathbb Z_p\), hence squares. Multiplication and the squared resultant prove the second line of (BTA1).</p>
+<p>The new input is the integer-valued terminating transformation combined with the explicit valuation count (BTA6). The irreducibility theorem, polynomial normalization and Jordan input retain the references given in the preceding Bateman chapters. The exact verifier separately checks the terminating identity, the digit counts, the full Wronskian congruence and representative discriminants. The infinite conclusions follow from the proofs above.</p>
