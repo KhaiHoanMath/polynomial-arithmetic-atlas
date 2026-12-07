@@ -24,13 +24,13 @@ npm run check
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
 The current edition has 479 scoped family records and 68 proof chapters. The
-latest continuation completes generic Pasternack irreducibility and both Galois
-groups in every degree. It proves full symmetric Perron groups when the greatest
+latest continuation completes irreducibility and both Galois groups of the
+generic Pasternack noncentral residual in every degree n≥2. It proves full symmetric Perron groups when the greatest
 common divisor of degree and coefficient is a prime at most thirteen dividing
 the coefficient exactly once, apart from the known cyclic cubic. The common
 primes seventeen and nineteen are covered when their square divides the degree.
-Every coefficient is also covered at each regular prime degree p≥5 with
-p≠1 modulo eight. New Bateman results include full symmetric groups
+Within the Perron family X^n+cX+ε, with |c|≥3 and ε=±1, every coefficient
+is also covered at each regular prime degree p≥5 with p≠1 modulo eight. New Bateman results include full symmetric groups
 at sums of two powers of an odd prime whose exponents have opposite parity,
 together with small-offset families and exact local discriminant formulas.
 The Apéry proofs close the missing ternary irreducibility tower and determine
