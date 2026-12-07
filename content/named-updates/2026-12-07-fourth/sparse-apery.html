@@ -1,0 +1,138 @@
+<section>
+<h2 id="apery-prime-degree-groups">Apéry polynomials: exact groups in prime degree</h2>
+<p>For \(\nu\in\{1,2\}\), write</p>
+\[
+ F_{n,\nu}(X)=\sum_{j=0}^{n}\binom nj^2\binom{n+j}{j}^{\nu}X^j.
+\]
+<p>Thus \(F_{n,1}=a_n\) and \(F_{n,2}=A_n\) are the Apéry polynomials for \(\zeta(2)\) and \(\zeta(3)\). Call an odd prime \(p\) <em>non-Wieferich to base two</em> when \(p^2\nmid2^{p-1}-1\).</p>
+<p><strong>Theorem.</strong> For both Apéry families:</p>
+<ol>
+<li>If \(p\) is non-Wieferich to base two, then \(F_{p^e,\nu}\) is irreducible over \(\mathbb Q\) for every \(e\ge1\).</li>
+<li>For every odd prime \(p\), irreducibility of \(F_{p,\nu}\) implies
+\[
+\operatorname{Gal}(F_{p,\nu}/\mathbb Q)=S_p.
+\]
+In particular, the full symmetric group is proved at every non-Wieferich odd prime degree.</li>
+<li>At the primes \(p=1093\) and \(p=3511\), both families are also irreducible with group \(S_p\), by the explicit modular certificates below.</li>
+<li>At a Wieferich prime, a reducible \(F_{p,\nu}\) could only be a linear factor times an irreducible factor of degree \(p-1\). Thus a single exact certificate excluding rational roots completes that degree.</li>
+</ol>
+<p>The prime-power irreducibility in the first item is already stated in Arthur Collé's research project reports, at the precise locations listed below. We include an elementary proof to make the arithmetic argument self-contained. The additional conclusion proved here is the exact prime-degree symmetric group. Higher prime-power groups and Sun's all-degree irreducibility conjectures retain their separate open scopes.</p>
+
+<h3 id="apery-prime-power-eisenstein">The prime-power Eisenstein calculation</h3>
+<p>Put \(N=p^e\) and \(\lambda=2^\nu\). For \(0&lt;j&lt;N\),</p>
+\[
+ v_p\!\binom Nj=e-v_p(j),\qquad
+ v_p\!\binom{N+j}{j}=0.
+\tag{AP1}
+\]
+<p>The first identity follows from \(\binom Nj=(N/j)\binom{N-1}{j-1}\), whose second factor is a unit modulo \(p\). For the second, every factor in \(\binom{N+j}{j}=\prod_{i=1}^{j}(1+N/i)\) is a unit. Thus all interior coefficients of \(F_{N,\nu}\) are divisible by \(p^2\). Moreover,</p>
+\[
+ \binom{2N}{N}
+ =2\prod_{j=1}^{N-1}\left(1+\frac Nj\right)
+ \equiv2\pmod{p^2}.
+\]
+<p>Indeed only \(j=t p^{e-1}\), \(1\le t&lt;p\), can contribute modulo \(p^2\); their product is \(1+p\sum_{t=1}^{p-1}t^{-1}\equiv1\pmod{p^2}\). Hence</p>
+\[
+ F_{N,\nu}(X)\equiv1+\lambda X^N\pmod{p^2}.
+\tag{AP2}
+\]
+<p>Work in \(\mathbb Z_p[X]\), where \(\lambda\) is a unit, and shift by \(r=-\lambda^{-1}\). Modulo \(p\), the shifted polynomial is \(\lambda Y^N\). Its constant coefficient satisfies</p>
+\[
+ F_{N,\nu}(r)\equiv1-\lambda^{1-N}\pmod{p^2}.
+\]
+<p>Since \((N-1)/(p-1)\equiv1\pmod p\), the elementary lifting-the-exponent identity gives</p>
+\[
+ v_p(\lambda^{N-1}-1)=v_p(2^{p-1}-1).
+\]
+<p>For a non-Wieferich prime the constant coefficient therefore has valuation one. After division by its leading unit, \(F_{N,\nu}(Y+r)\) is Eisenstein at \(p\). This proves the first assertion over \(\mathbb Q_p\), hence over \(\mathbb Q\). At a Wieferich prime this particular Eisenstein test fails; that fact is not a reducibility assertion.</p>
+
+<h3>The local cycle at the degree prime</h3>
+<p>Now let \(N=p\), and assume \(F_{p,\nu}\) is irreducible over \(\mathbb Q\). Its Galois group \(G\) is primitive because its degree is prime. In the shift just used, every nonleading coefficient is divisible by \(p\), and the linear coefficient has valuation exactly one. To see the latter, differentiate before shifting. The leading derivative term is \(p\binom{2p}{p}^{\nu}r^{p-1}\), of valuation one, while every other derivative term has valuation at least two.</p>
+<p>If the shifted constant has valuation one, let \(\pi\) be a root of the Eisenstein polynomial and put \(E=\mathbb Q_p(\pi)\). We have \(\mathcal O_E=\mathbb Z_p[\pi]\). At the original root \(\pi+r\), which is a unit, the leading derivative term is again uniquely least-valued. Therefore</p>
+\[
+ v_p(\operatorname{disc}E)=p.
+\tag{AP3}
+\]
+<p>Doud's Theorem 1 gives inertia \(\operatorname{AGL}_1(\mathbb F_p)\), in particular a \((p-1)\)-cycle. If instead the constant has valuation \(s\ge2\), the lower Newton polygon has vertices</p>
+\[
+ (0,s),\qquad(1,1),\qquad(p,0).
+\]
+<p>It gives a linear factor and an irreducible, totally ramified degree-\((p-1)\) factor over \(\mathbb Q_p\). This extension and its Galois closure are tame, so inertia again contains a \((p-1)\)-cycle. A zero constant would give the rational root \(r\), contrary to the assumed irreducibility. Without that assumption, the same argument, removing the zero root first if necessary, proves the factor-degree statement in the theorem.</p>
+<p>For \(p=3\), a transitive group containing this transposition is \(S_3\). For \(p\ge5\), Jones's Theorem 1.2(2) leaves only</p>
+\[
+ G=S_p\quad\text{or}\quad G=\operatorname{AGL}_1(\mathbb F_p).
+\tag{AP4}
+\]
+<p>The alternating group cannot contain the odd \((p-1)\)-cycle. Among the remaining groups in that classification, only the affine case has odd prime degree. This step uses the classification of finite simple groups, as Jones records in Comment 7.</p>
+
+<h3>A second prime excludes the affine group</h3>
+<p>Let \(p&lt;q&lt;2p\) be prime. Since \(q&gt;p\), direct factorial valuation gives</p>
+\[
+ v_q\!\left(\binom pj^2\binom{p+j}{j}^{\nu}\right)
+ =\begin{cases}
+ 0,&j&lt;q-p,\\
+ \nu,&j\ge q-p.
+ \end{cases}
+\tag{AP5}
+\]
+<p>The Newton polygon therefore has a horizontal segment ending at \(q-p-1\), followed by a segment of horizontal length</p>
+\[
+ L=2p-q+1.
+\]
+<p>The integer \(L\) is even, so the reduced slope denominator is \(L\) for \(\nu=1\) and \(L/2\) for \(\nu=2\). Consequently the inertia order in the splitting field is divisible by that denominator. Because \(q&gt;p\), it does not divide \(p!\), and this inertia group is tame and cyclic.</p>
+<p>Every cyclic subgroup of \(\operatorname{AGL}_1(\mathbb F_p)\) has order \(p\) or an order dividing \(p-1\). Indeed a nonidentity translation has order \(p\); any affine map with nontrivial multiplier is conjugate to multiplication by that multiplier. Thus a slope denominator strictly between one and \(p\), but not dividing \(p-1\), excludes the affine alternative.</p>
+<p>For \(p\ge23\), Nagura's theorem at \(p+3\) supplies</p>
+\[
+ p+3&lt;q&lt;\frac65(p+3)&lt;\frac{4p+5}{3}.
+\]
+<p>The last inequality holds for \(p&gt;29/2\). With \(d=L/2\), this gives</p>
+\[
+ \frac{p-1}{3}&lt;d&lt;\frac{p-1}{2},
+ \qquad
+ \frac{p-1}{2}&lt;L&lt;p-1.
+\]
+<p>Neither \(d\) nor \(L\) divides \(p-1\), so (AP4) gives \(S_p\) for both families. This uses only the ramification-index divisor supplied by the Newton polygon; the residual polynomial on its horizontal segment need not be squarefree.</p>
+<p>The same argument covers the following smaller cases directly:</p>
+<table><thead><tr><th>Degree \(p\)</th><th>Prime \(q\)</th><th>Denominators \(L,L/2\)</th><th>Families covered</th></tr></thead><tbody>
+<tr><td>7</td><td>11</td><td>\(4,2\)</td><td>\(a_7\)</td></tr>
+<tr><td>11</td><td>17</td><td>\(6,3\)</td><td>Both</td></tr>
+<tr><td>13</td><td>17</td><td>\(10,5\)</td><td>Both</td></tr>
+<tr><td>17</td><td>23</td><td>\(12,6\)</td><td>Both</td></tr>
+<tr><td>19</td><td>23</td><td>\(16,8\)</td><td>Both</td></tr>
+</tbody></table>
+<p>The three remaining small cases have these exact squarefree reductions, with each displayed factor irreducible over its residue field:</p>
+\[
+\begin{aligned}
+ a_5(X)&\equiv5(X+9)(X-8)(X-6)(X^2+8X+3)\pmod{19},\\
+ A_5(X)&\equiv12(X+2)(X-4)(X^3+5X^2+4X+5)\pmod{13},\\
+ A_7(X)&\equiv4(X-2)(X^2+3X+8)(X^4+7X^3-7X-4)\pmod{17}.
+\end{aligned}
+\]
+<p>Their Frobenius cycle types are respectively \((1,1,1,2)\), \((1,1,3)\) and \((1,2,4)\), none possible in the corresponding affine group. The accompanying verifier reconstructs each product and checks each factor by the finite-field Frobenius irreducibility criterion. This completes the proof in every odd prime degree.</p>
+
+<h3 id="apery-wieferich-certificates">The degrees 1093 and 3511 are complete as well</h3>
+<p>For these two Wieferich primes, use the local factor-degree statement and the following exact certificates:</p>
+<table><thead><tr><th>Degree \(p\)</th><th>Family</th><th>Prime \(\ell&gt;2p\)</th><th>Number of roots modulo \(\ell\)</th></tr></thead><tbody>
+<tr><td>1093</td><td>\(a_p\)</td><td>2207</td><td>0</td></tr>
+<tr><td>1093</td><td>\(A_p\)</td><td>2203</td><td>0</td></tr>
+<tr><td>3511</td><td>\(a_p\)</td><td>7039</td><td>0</td></tr>
+<tr><td>3511</td><td>\(A_p\)</td><td>7079</td><td>0</td></tr>
+</tbody></table>
+<p>The leading coefficient \(\binom{2p}{p}^{\nu}\) is a unit at \(\ell&gt;2p\). A rational root would therefore reduce to a root modulo \(\ell\), which the table excludes. The polynomial is irreducible, and the prime-degree theorem proves \(S_p\).</p>
+<p>The verifier tests primality by exact trial division, constructs every coefficient modulo \(\ell\) from \(c_0=1\) and</p>
+\[
+ c_{j+1}=c_j\frac{(p-j)^2(p+j+1)^\nu}{(j+1)^{2+\nu}}\pmod\ell,
+\]
+<p>and evaluates the polynomial at every element of \(\mathbb F_\ell\). Thus each certificate exhausts a specified finite field. No assertion about the existence or absence of further Wieferich primes is used.</p>
+
+<h3 id="apery-prime-sources">Sources, attribution and exact verification</h3>
+<ul>
+<li>Z.-W. Sun, comments of 21 March 2013 in <a href="https://oeis.org/A005258">OEIS A005258</a> and <a href="https://oeis.org/A005259">OEIS A005259</a>, for the polynomial definitions and all-degree irreducibility conjectures. The preceding <a href="apery.html">Apéry chapter</a> retains the earlier complete finite certificates and the \((p-1)p^r\) irreducibility families.</li>
+<li>Arthur Collé, <a href="https://mathematics.distributed.systems/problems/open-analytic-algebraic-nt.html">Infinite Irreducibility Families &amp; Wieferich Dichotomy for Apéry Polynomials</a>, §5, theorem <code>aperyPoly_irreducible_prime_pow_of_not_wieferich</code>; and <a href="https://mathematics.distributed.systems/problems/open-polynomial-galois-supercongruences.html">All-Squares Barriers, Wolstenholme Mod-p³ Supercongruences &amp; Irreducibility for ζ(3) Apéry Polynomials</a>, §2, table item 7, theorem <code>apery3Poly_irreducible_prime_pow_of_non_wieferich</code>, retrieved 7 December 2026. These project reports already state the non-Wieferich prime-power irreducibility. The elementary proof (AP1)–(AP2) above is checked independently; their broader formalization claims are not required.</li>
+<li>D. Doud, <em>Wild ramification in number field extensions of prime degree</em>, Archiv der Mathematik <strong>81</strong> (2003), 646–649, Theorem 1, <a href="https://doi.org/10.1007/s00013-003-4722-0">DOI</a>, <a href="https://mathdept.byu.edu/~doud/Papers/Note.pdf">author text</a>.</li>
+<li>G. A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bulletin of the Australian Mathematical Society <strong>89</strong> (2014), 159–165, Theorem 1.2(2) and Comment 7, <a href="https://doi.org/10.1017/S000497271300049X">DOI</a>, <a href="https://arxiv.org/pdf/1209.5169">author text</a>.</li>
+<li>J. Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy <strong>28</strong> (1952), 177–181, theorem on p. 180, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">primary paper</a>.</li>
+<li>J. S. Milne, <em>Algebraic Number Theory</em>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf">author notes</a>. The exact local factor degree and tame-inertia arguments are included above.</li>
+</ul>
+<p>The script <code>scripts/research_sparse_apery_fourth.py</code> checks the coefficient identities, shifted constants and derivatives, Newton polygons, small factor certificates and all four root-exclusion certificates. The exact prime-degree group theorem follows from (AP3)–(AP5) and the stated classical results. Its proof does not assume that every prime is non-Wieferich, or that the two traditionally cited Wieferich primes exhaust that set. No historical priority claim is inferred from the absence of a matching group theorem in the checked sources.</p>
+</section>

@@ -1,0 +1,55 @@
+<section>
+<h2 id="fourth-bateman-two-powers">Every sum of two powers of one odd prime</h2>
+<p><strong>Theorem.</strong> For every odd prime \(p\) and integers \(u,v\ge0\), the terminating Bateman polynomial</p>
+\[
+ Z_{p^u+p^v}(X)
+ ={}_2F_2(-p^u-p^v,p^u+p^v+1;1,1;X)
+\]
+<p>is irreducible over \(\mathbb Q\). In particular, this covers every degree \((p+1)p^e\), with no restriction on \(p\) or \(e\ge0\). Its group is \(A_n\) or \(S_n\), distinguished exactly by the rational discriminant-square test, with the small degrees \(2,4,6\) having group \(S_n\). The earlier symmetric-group results apply on their respective subfamilies; no uniform nonsquareness assertion for all pairs \((u,v)\) is used.</p>
+<p>The proof combines two incompatible local factorization patterns. The odd-prime polygon forces any proper rational factorization to have odd-degree factors. At two, every irreducible factor has even degree.</p>
+
+<h3>Every factor in even Bateman degree has even degree</h3>
+<p>The preceding binary argument proves the following useful strengthening of the rational-root obstruction:</p>
+\[
+ \boxed{n\text{ even}\ \Longrightarrow\quad
+ \text{every irreducible factor of }Z_n\text{ over }\mathbb Q_2
+ \text{ has even degree.}} \tag{BT1}
+\]
+<p>Indeed, if the nonzero binary digits of \(n\) are at positions \(k_i\), its Newton edges have lengths \(2^{k_i}\) and slopes \(-1+2/2^{k_i}\). For \(k_i\ge2\), the reduced denominator \(2^{k_i-1}\) is even. The only possible remaining edge has length two and slope zero. Its degree-two local factor is irreducible: the monic polynomial \(Q_n=Z_n/c_n\) satisfies</p>
+\[
+ Q_n(X)\equiv X^{n-2}(X^2-2X+3)\pmod4
+ \qquad(n\equiv2\pmod4),
+\]
+<p>and the parenthesis takes the value \(2\pmod4\) at every odd 2-adic integer. Thus that edge has no linear factor. The binary polygon and the displayed coefficient congruence were proved in the <a href="bateman-prime-power-groups.html#third-bateman-successors">preceding Bateman chapter</a>.</p>
+
+<h3>The odd-prime polygon</h3>
+<p>By symmetry suppose \(u&gt;v\), and put \(Q=p^u\), \(P=p^v\), \(n=Q+P\), and \(h_j=(p^j-1)/(p-1)\). If \(s_p(j)\) is the sum of the base-\(p\) digits of \(j\), Legendre's factorial formula and digit subadditivity give</p>
+\[
+\begin{aligned}
+ v_p(c_j)
+ &=\frac{-j+3s_p(j)+s_p(n-j)-s_p(n+j)}{p-1}\\
+ &\ge\frac{-j+s_p(j)}{p-1}=-v_p(j!).
+\end{aligned} \tag{BT2}
+\]
+<p>For the inequality, use \(n+j=(n-j)+2j\) and
+\(s_p(2j)\le2s_p(j)\). Equality holds at \(j=0,Q,Q+P\): their nonzero base-\(p\) digits lie in distinct positions, and doubling those digits produces no carry because \(p\) is odd.</p>
+<p>For \(0&lt;j&lt;Q\), the height of the lower bound (BT2) above the segment from \((0,0)\) to \((Q,-h_u)\) is</p>
+\[
+ \frac{s_p(j)-j/Q}{p-1}>0.
+\]
+<p>For \(Q&lt;j&lt;Q+P\), write \(j=Q+r\), \(0&lt;r&lt;P\). Then \(s_p(j)=1+s_p(r)\), and the corresponding height above the segment from \((Q,-h_u)\) to \((Q+P,-h_u-h_v)\) is</p>
+\[
+ \frac{s_p(r)-r/P}{p-1}>0.
+\]
+<p>These are therefore the complete Newton polygon. The slopes are strictly increasing, since \(h_u/Q&gt;h_v/P\). Each segment has horizontal length equal to its reduced slope denominator: \(Q\) and \(P\), respectively. When \(v=0\), the second segment simply has length one and slope zero. Thus \(Z_n\) factors over \(\mathbb Q_p\) into exactly two irreducible polynomials of degrees \(Q\) and \(P\).</p>
+<p>Both degrees are odd. Any proper rational factorization would therefore have two factors of these odd degrees. This contradicts (BT1), proving irreducibility.</p>
+
+<h3>Equal exponents and the Galois group</h3>
+<p>If \(u=v\ge1\) and \(p\ge5\), the same digit bound gives a single Newton edge of length \(2p^u\) and reduced denominator \(p^u\). A proper rational factorization would have two odd-degree factors of degree \(p^u\), again contradicting (BT1). For \(p=3\), the earlier \((p-1)p^e\) theorem proves irreducibility already over \(\mathbb Q_3\). If \(u=v=0\), then \(Z_2=1-6X+3X^2\), whose discriminant is \(24\).</p>
+<p>In every degree at least eight, the previously proved prime-cycle argument gives \(A_n\subseteq G\). Hence \(G=A_n\) exactly when</p>
+\[
+ \Delta_n=(-1)^{n(n-1)/2}\operatorname{Res}(Z_n,Z_n')/c_n
+\]
+<p>is a rational square, and \(G=S_n\) otherwise. This is an exact criterion; a proof of nonsquareness for every sum of two prime powers remains a separate question.</p>
+<p>The local parity observation, digit bound and two-prime irreducibility argument are proved here. They use only the earlier binary calculation and Jordan's classical theorem, with the normalization and references recorded in the preceding sections. The accompanying verifier checks the two polygons directly from factorial valuations for distinct and equal exponents.</p>
+</section>

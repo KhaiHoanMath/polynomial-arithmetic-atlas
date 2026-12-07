@@ -65,17 +65,83 @@ const editions=[
    title:'Gould–Hopper groups through folded degree eight and beyond',
    relatedChapters:['additional','gould-hopper-arithmetic'],
    supersedes:['gould-hopper-arithmetic'],
-   description:'Complete arithmetic groups in a larger uniform band, an explicit growing-degree region, and new quadratic-boundary results.'}
+   description:'Complete arithmetic groups in a larger uniform band, an explicit growing-degree region, and new quadratic-boundary results.'},
+  {folder:'2026-12-07-fourth',manifest:'bateman-cofactors.json',slug:'bateman-cofactor-groups',
+   title:'Bateman cofactor families and local discriminants',
+   relatedChapters:['round2-orthogonal','bateman-prime-power-groups'],
+   supersedes:['bateman-prime-power-groups'],
+   description:'Irreducibility for prime-power multiples with cofactors through 4,500,000, exact local discriminant squareclasses, and further infinite symmetric-group families.'},
+  {folder:'2026-12-07-fourth',manifest:'sparse-complete.json',slug:'quadrinomial-and-perron-groups',
+   title:'All prime-degree quadrinomials and further Perron groups',
+   relatedChapters:['arithmetic','quadrinomial-prime-groups','quadrinomial-and-stern-groups','continuation-2026-12-07'],
+   supersedes:['quadrinomial-prime-groups','quadrinomial-and-stern-groups'],
+   description:'An exact alternating-or-symmetric classification for every prime-degree all-odd quadrinomial, and new complete symmetric-group ranges for Perron trinomials.'},
+  {folder:'2026-12-07-fourth',manifest:'gould-hopper.json',slug:'gould-hopper-almost-all-orders',
+   title:'Gould–Hopper groups for almost every order',
+   relatedChapters:['additional','gould-hopper-arithmetic','gould-hopper-extended-groups'],
+   supersedes:['gould-hopper-extended-groups'],
+   description:'A three-prime criterion, exact constants and rational specializations, and complete groups for all but a power-saving number of orders at each large degree.'},
+  {folder:'2026-12-07-fourth',manifest:'sparse-apery.json',slug:'apery-prime-groups',
+   title:'Prime-degree Galois groups of both Apéry families',
+   relatedChapters:['apery'],
+   supersedes:['apery'],
+   description:'Irreducibility implies the full symmetric group at every odd prime degree, with non-Wieferich prime-power irreducibility and exact certificates at 1093 and 3511.'},
+  {folder:'2026-12-07-fourth',manifest:'geometric.json',slug:'higher-rank-symmetric-groups',
+   title:'Complete Hall–Littlewood, Jack and Macdonald groups',
+   relatedChapters:['combinatorial','rank-three-symmetric-groups','rank-three-complete-groups'],
+   supersedes:['rank-three-complete-groups'],
+   description:'Absolute irreducibility and exact arithmetic and geometric groups in every rank at least three, including all higher-rank and even-staircase cases.'}
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   const file='named-polynomials.html';
   const html=context.pages[file]();
-  const additions=editions.filter(e=>e.folder==='2026-12-07-third');
-  const preceding=editions.filter(e=>e.folder==='2026-12-07-second');
-  const chapterLinks=items=>items.map(e=>`<li><a href="named-polynomials/notes/${e.slug}.html">${esc(e.title)}</a></li>`).join('');
-  const index=`<details class="named-reader"><summary>Latest complete results · 7 December 2026</summary><div class="named-prose"><p>The latest four chapters complete the rank-three symmetric-family classification and prove further unbounded Bateman, quadrinomial, Gould–Hopper and binary Stern ranges. Every theorem states its field and parameter scope. Broader family entries retain partial or open status wherever questions remain.</p><ul>${chapterLinks(additions)}</ul><p><strong>Earlier results from the same continuation</strong></p><ul>${chapterLinks(preceding)}</ul></div></details>`;
+  // This is an index of the edition's proved contributions, not a claim that
+  // every question about a listed family has been settled. The linked records
+  // retain the exact ranges, literature comparisons and separate proof labels.
+  const contributions=[
+    ['adlermoser-burchnallchaundy-generic-kdv-integration-constants','Adler–Moser polynomials'],
+    ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
+    ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
+    ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
+    ['borosmoll-polynomials','Boros–Moll polynomials'],
+    ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials'],
+    ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
+    ['constant-coefficient-geometric-sum-pencils','Constant-coefficient geometric-sum pencils'],
+    ['coordinate-double-discriminant','Coordinate double discriminants'],
+    ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
+    ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
+    ['first-order-reed-muller-weights','First-order Reed–Muller weight enumerators'],
+    ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
+    ['goncarov-independent-nodes','Gončarov polynomials'],
+    ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
+    ['halllittlewood-jack-and-macdonald-polynomials-in-higher-rank','Hall–Littlewood, Jack and Macdonald polynomials'],
+    ['heine-stieltjes-packets','Heine–Stieltjes polynomials'],
+    ['heun-spectral','Heun spectral polynomials'],
+    ['higher-order-eulerian-polynomials-of-stirling-permutations','Higher-order Eulerian polynomials'],
+    ['heun-higher-order','Higher-order Heun–Van Vleck polynomials'],
+    ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs'],
+    ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics'],
+    ['ljunggrenmills-quadrinomials','Ljunggren–Mills quadrinomials'],
+    ['yamamura-logarithmic-taylor','Logarithmic Taylor polynomials'],
+    ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
+    ['multiple-hermite-independent-centers','Multiple Hermite polynomials'],
+    ['nanningas-even-index-polynomials-in-the-fermat-family','Nanninga polynomials'],
+    ['necklace-generic-levels','Necklace polynomials: generic levels'],
+    ['necklace-at-six-times-a-prime','Necklace polynomials: noncyclotomic residuals'],
+    ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials'],
+    ['perron-s-dominant-coefficient-trinomials','Perron trinomials'],
+    ['polynomials-with-stern-number-coefficients','Polynomials with Stern-number coefficients'],
+    ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
+    ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
+    ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
+    ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials']
+  ];
+  for(const [id] of contributions){
+    if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
+  }
+  const index=`<details class="named-reader named-at-glance" open><summary>New results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
 }
 
@@ -95,6 +161,18 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
         if(!row[key])continue;
         const result=new RegExp(`(<div class="named-result"><h3>${label}<\\/h3><span[^>]*>[^<]*<\\/span><p>)[\\s\\S]*?(<\\/p><\\/div>)`);
         article=once(article,result,(_,a,b)=>a+math(row[key])+b,`${row.id} ${label}`);
+        if(row[`${key}Status`]){
+          const status=row[`${key}Status`];
+          if(!['Proved','Partial'].includes(status))throw Error('Invalid scoped status update: '+status);
+          const badge=new RegExp(`(<h3>${label}<\\/h3>)<span[^>]*>[^<]*<\\/span>`);
+          article=once(article,badge,(_,heading)=>`${heading}<span class="named-status status-${status.toLowerCase()}">${status}</span>`,`${row.id} ${label} status`);
+          const attribute=key==='irreducibility'?'data-irr':'data-gal';
+          article=once(article,new RegExp(`${attribute}="[^"]*"`),`${attribute}="${status}"`,`${row.id} ${attribute}`);
+        }
+      }
+      if(row.outcome){
+        if(!['Irreducible in stated scope','Factored as specified','Factorization criterion'].includes(row.outcome))throw Error('Invalid scoped outcome update: '+row.outcome);
+        article=once(article,/data-outcome="[^"]*"/,`data-outcome="${esc(row.outcome)}"`,`${row.id} outcome`);
       }
       if(row.note){
         if(article.includes('<p class="named-note">'))article=once(article,/(<p class="named-note">)[\s\S]*?(<\/p>)/,(_,a,b)=>a+math(row.note)+b,`${row.id} note`);
@@ -111,7 +189,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       });
       if(!article.includes('>Proof in these notes</span>'))article=article.replace('<div class="named-attribution">','<div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span>');
       article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${old} ${esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
-      // Broad family statuses retain their unresolved parameter ranges.
+      // A status changes only when the new theorem covers the whole recorded scope.
       return article;
     },row.id);
   }
@@ -123,7 +201,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     return readFile(new URL(file,folder),'utf8');
   }));
   for(const [i,body]of bodies.entries()){
-    const delimiters=body.match(/\\[\[\]()]/g)??[];
+    const delimiters=body.match(/(?<!\\)\\[\[\]()]/g)??[];
     let expected=null;
     for(const token of delimiters){
       if(expected===null&&(token==='\\['||token==='\\('))expected=token==='\\['?'\\]':'\\)';
@@ -146,7 +224,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     let old=pages[file]();
     if(edition.supersedes?.includes(chapter)){
       const notice=`<aside class="named-latest-result"><p><strong>Later result.</strong> ${math(update.summary)} <a href="${edition.slug}.html">Read the current complete statements</a>. The narrower results below remain valid and supply parts of the proof.</p></aside>`;
-      old=once(old,/<div class="container narrow page-content">/,opening=>opening+notice,'later-result notice');
+      old=once(old,/<div class="container (?:narrow page-content|named-page named-prose named-note-page)">/,opening=>opening+notice,'later-result notice');
     }
     const continuation=`<section class="container narrow page-content"><h2>${esc(title)}</h2><p>${math(update.summary)}</p><p><a href="${edition.slug}.html">Read the complete statements and proofs</a>.</p></section>`;
     pages[file]=()=>insertSection(old,continuation);
