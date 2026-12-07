@@ -21,9 +21,9 @@ npm run check
 
 ## Polynomial Families
 
-The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. Source records and editable proof manuscripts are in `research/named-polynomials`. The contribution register distinguishes original results, proposed results, independent proofs, corollaries and finite certificates, with explicit priority comparisons.
+The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-After changing Markdown notes, run `python scripts/prepare-named-polynomials.py` (Pandoc required). The normal website build verifies source hashes and refuses stale fragments. The HTML edition metadata is recorded in `research/named-polynomials/catalogue/public-release.json`; its export list is empty.
+The finished named-section pages are stored under `publication/named-polynomials/` as numbered HTML fragments. Concatenating a page directory's fragments in numerical order reconstructs its complete rendered page. The build copies that HTML exactly and derives page titles and record counts from it. Catalogue fragments end between complete entries; proof fragments end between complete HTML blocks. The authoring records and editable proof manuscripts are maintained separately from this publication checkout.
 
 Only `dist/` is published. The build includes individual HTML pages, CSS,
 JavaScript, embedded diagrams, the favicon, fonts, and third-party licence notices.
@@ -51,9 +51,8 @@ canonical article placement, linked nodes, typed arrows, exact source locators,
 and a statement of scope. See [DIAGRAMS.md](DIAGRAMS.md) for the format and checks.
 
 Owner exports belong in `author-only/`, which is ignored by git and excluded
-from the deployment. The named-polynomial section publishes HTML only;
-`scripts/prepare-named-release.py` refreshes its metadata without generating
-PDFs, data files, or archives. The build and release checks enforce this policy.
+from the deployment. The named-polynomial section publishes finished HTML only.
+The build and release checks enforce this policy.
 Third-party source links remain available in the bibliography; their presence
 grants no republication rights.
 

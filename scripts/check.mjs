@@ -11,8 +11,6 @@ const pages=new Map([...documents].filter(([f])=>f.endsWith('.html')));
 const ids=new Map([...documents].map(([f,h])=>[f,new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]))]));
 const problems=[];
 const publicBase=new URL(process.env.SITE_URL??'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/');
-const namedRelease=JSON.parse(await readFile(new URL('../research/named-polynomials/catalogue/public-release.json',import.meta.url),'utf8'));
-if(namedRelease.exports?.length)problems.push('Author exports are disabled for the public website.');
 if(!publicBase.pathname.endsWith('/'))publicBase.pathname+='/';
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
 let localLinks=0,externalLinks=0;
