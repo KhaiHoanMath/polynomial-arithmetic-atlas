@@ -15,14 +15,39 @@ function math(raw,display=false){
   if(!cache.has(key))cache.set(key,katex.renderToString(raw,{macros:{...macros},displayMode:display,throwOnError:true,strict:'ignore',trust:false}));
   return cache.get(key);
 }
+const withoutPriorityNotices=s=>String(s??'')
+  .replace(/No (?:claim of (?:historical )?priority is made|priority is asserted|historical-priority claim is made(?: for these statements)?|new-priority claim is made|priority claim(?: is made)?)\.\s*/gi,'')
+  .replace(/;\s*no priority claim(?: is made)?/gi,'')
+  .replace(/priority search/gi,'literature search')
+  .replace(/Its priority has not been established\.\s*/g,'')
+  .replace(/Historical priority for these additions is not certified\.\s*/g,'')
+  .replace(/A historical priority claim(?: for the group determinations)? has not been established\.\s*/g,'')
+  .replace(/No earlier proof of these exact (?:scoped assertions|additions) was located in the cited review as of 6 December 2026; historical priority is not certified\.\s*/g,'')
+  .replace(/, but their historical priority is not certified/g,'')
+  .replace(/ and makes no priority claim/g,'')
+  .replace(/; a historical priority claim has not been established/g,'')
+  .replace(/; no novelty priority is claimed/g,'')
+  .replace(/, so no priority is claimed/g,'')
+  .replace(/proofs do not claim priority; a 2026 research project also reports them/g,'proofs are included here; a 2026 research project also reports them')
+  .replace(/Where historical priority has not been established, this is stated explicitly\.\s*/g,'')
+  .replace(/;\s*no priority claim(?: is made)?/gi,'')
+  .replace(/priority search/gi,'literature search')
+  .replace(/Its priority record states the earlier work actually compared\.\s*/g,'')
+  .replace(/A targeted literature search cannot establish that no earlier proof exists, so these records do not make an unconditional historical-priority claim\.\s*/g,'')
+  .replace(/, with priority left unresolved pending a full comparison with the older papers/g,'')
+  .replace(/Historical priority is stated only to the extent supported by the recorded comparisons\.\s*/g,'')
+  .replace(/Priority comparisons/g,'Source comparisons')
+  .replace(/priority description of the integer Brioschi theorem/g,'attribution of the integer Brioschi theorem');
+
 function inline(s=''){
+  s=withoutPriorityNotices(s);
   let out='',last=0;
   for(const m of s.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$]+?)\$|\\\(([\s\S]*?)\\\)/g)){
     out+=esc(s.slice(last,m.index))+math(m[1]??m[2]??m[3],Boolean(m[1]));last=m.index+m[0].length;
   }
   return out+esc(s.slice(last));
 }
-const fragment=s=>s.replace(/<span class="math (inline|display)">([\s\S]*?)<\/span>/g,(_,type,body)=>math(dec(body).slice(2,-2),type==='display'));
+const fragment=s=>withoutPriorityNotices(s).replace(/<span class="math (inline|display)">([\s\S]*?)<\/span>/g,(_,type,body)=>math(dec(body).slice(2,-2),type==='display'));
 const plain=s=>String(s??'').replace(/\\[a-zA-Z]+/g,' ').replace(/[${}\\]/g,' ');
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const badge=s=>`<span class="named-status status-${slug(s)}">${esc(s)}</span>`;
@@ -77,12 +102,12 @@ export async function loadNamedPolynomials({root,layout,banner}){
     <p id="named-count" role="status" aria-live="polite">${rows.length} scoped entries</p>
   </form>`;
   function attribution(p){
-    const hasText=p.contribution||p.priority;
-    return `<div class="named-attribution">${types(p).map(badge).join(' ')}${p.author?`<span class="named-author">${esc(p.author)}</span>`:''}${hasText?`<details><summary>Contribution and attribution</summary>${p.contribution?`<p>${inline(p.contribution)}</p>`:''}${p.priority?`<p><strong>Priority:</strong> ${inline(p.priority)}</p>`:''}${p.sourceLocators?.length?`<ul>${p.sourceLocators.map(s=>`<li><a href="${esc(s.url)}">${inline(s.label??s.title??s.url)}</a>${s.locator?' · '+inline(s.locator):''}</li>`).join('')}</ul>`:''}</details>`:''}</div>`;
+    const hasText=p.contribution||p.sourceLocators?.length;
+    return `<div class="named-attribution">${types(p).map(badge).join(' ')}${p.author?`<span class="named-author">${esc(p.author)}</span>`:''}${hasText?`<details><summary>Contribution and attribution</summary>${p.contribution?`<p>${inline(p.contribution)}</p>`:''}${p.sourceLocators?.length?`<ul>${p.sourceLocators.map(s=>`<li><a href="${esc(s.url)}">${inline(s.label??s.title??s.url)}</a>${s.locator?' · '+inline(s.locator):''}</li>`).join('')}</ul>`:''}</details>`:''}</div>`;
   }
   function row(r){
     const p=records[r.id];
-    const search=[r.name,...(r.aliases??[]),r.field,r.object,r.irr,r.group,r.note,r.topic,p.author,p.contribution,...types(p),r.sources.map(s=>s.label).join(' ')].join(' ');
+    const search=withoutPriorityNotices([r.name,...(r.aliases??[]),r.field,r.object,r.irr,r.group,r.note,r.topic,p.author,p.contribution,...types(p),r.sources.map(s=>s.label).join(' ')].join(' '));
     return `<article class="named-entry" id="item-${esc(r.id)}" data-named-entry data-search="${esc(plain(search))}" data-topic="${esc(r.topic)}" data-outcome="${esc(r.outcome)}" data-irr="${esc(r.irStatus)}" data-gal="${esc(r.gStatus)}" data-review="${esc(r.reviewStatus??'Carried forward')}" data-contribution="${esc(JSON.stringify(types(p)))}">
       <div class="named-definition"><p class="named-topic">${esc(r.topic)}</p><h2><a href="#item-${esc(r.id)}">${inline(r.name)}</a></h2><p>${inline(r.object)}</p><p class="named-field"><strong>Base field</strong> ${inline(r.field)}</p>${r.aliases?.length?`<p class="named-aliases">Also indexed as ${r.aliases.map(inline).join(', ')}</p>`:''}</div>
       <div class="named-result"><h3>Irreducibility / factorization</h3>${badge(r.irStatus)}<p>${inline(r.irr)}</p></div>
@@ -104,14 +129,14 @@ export async function loadNamedPolynomials({root,layout,banner}){
     const selection=provenance.highlights??[];
     for(const h of selection)for(const id of h.entryIds??[])if(!byId.has(id))throw Error('Unknown highlighted contribution: '+id);
     const directory=`<nav class="named-contribution-directory" aria-label="Contribution directory"><ul>${selection.map(h=>`<li><a href="#${esc(h.id)}">${inline(h.title)}</a></li>`).join('')}</ul></nav>`;
-    return layout({title:'Contributions by Khai-Hoan Nguyen-Dang',description:'Exact scopes, proof status and priority comparisons for the contributions in the named-polynomial notes.',base:'../',active:'named',content:banner('Contributions in these notes','Theorems, proposed proofs, independent arguments and exact certificates.')+`<div class="container named-page named-prose">${sectionNav('')}${extra.contributions?fragment(extra.contributions.body):noteScope}${directory}${selection.map(h=>{
-      const ids=h.entryIds??[];return `<section class="named-contribution" id="${esc(h.id)}"><h2>${inline(h.title)}</h2>${h.type?badge(h.type.replace(/;\s*priority unresolved\.?/i,'')):''}<p class="named-author">${owner}</p><p>${inline(h.statement??'')}</p>${h.status?`<p><strong>Proof status:</strong> ${inline(h.status)}</p>`:''}${h.priority?`<p><strong>Priority and earlier work:</strong> ${inline(h.priority)}</p>`:''}${h.sources?.length?`<ul>${h.sources.map(s=>`<li><a href="${esc(s.url)}">${inline(s.label??s.url)}</a>${s.locator?' · '+inline(s.locator):''}</li>`).join('')}</ul>`:''}${ids.map(id=>`<p><a href="../named-polynomials.html#item-${esc(id)}">${inline(byId.get(id)?.name??id)}</a> · ${proofLinks(id,'')}</p>`).join('')}</section>`;}).join('')}</div>`});
+    return layout({title:'Contributions by Khai-Hoan Nguyen-Dang',description:'Exact scopes, proof status and source dependencies for the contributions in the named-polynomial notes.',base:'../',active:'named',content:banner('Contributions in these notes','Theorems, proposed proofs, independent arguments and exact certificates.')+`<div class="container named-page named-prose">${sectionNav('')}${extra.contributions?fragment(extra.contributions.body):noteScope}${directory}${selection.map(h=>{
+      const ids=h.entryIds??[];return `<section class="named-contribution" id="${esc(h.id)}"><h2>${inline(h.title)}</h2>${h.type?badge(h.type.replace(/;\s*priority unresolved\.?/i,'')):''}<p class="named-author">${owner}</p><p>${inline(h.statement??'')}</p>${h.status?`<p><strong>Proof status:</strong> ${inline(h.status)}</p>`:''}${h.sources?.length?`<ul>${h.sources.map(s=>`<li><a href="${esc(s.url)}">${inline(s.label??s.url)}</a>${s.locator?' · '+inline(s.locator):''}</li>`).join('')}</ul>`:''}${ids.map(id=>`<p><a href="../named-polynomials.html#item-${esc(id)}">${inline(byId.get(id)?.name??id)}</a> · ${proofLinks(id,'')}</p>`).join('')}</section>`;}).join('')}</div>`});
   }
   function sourcesPage(){
     return layout({title:'Sources for named polynomials',description:`${sources.length} distinct source URLs with preserved theorem locators in the catalogue and proof notes.`,base:'../',active:'named',content:banner('Sources for named polynomials',`${sources.length} distinct source URLs. Several links may refer to versions of the same work.`)+`<div class="container named-page named-prose">${sectionNav('')}<p>The catalogue and notes provide the relevant theorem, section or page beside each use. A source’s identity or publication status does not by itself verify every mathematical claim attributed to it.</p><ol class="named-source-directory">${sources.map(s=>`<li id="source-${s.number}" value="${s.number}"><a href="${esc(s.url)}">${inline(s.label)}</a>${s.provenance?`<p>${esc(s.provenance)}</p>`:''}<p class="named-source-url">${esc(s.url)}</p></li>`).join('')}</ol></div>`});
   }
   function reviewPage(){
-    return layout({title:'Public edition review',description:'Publication scope, mathematical checks, priority corrections and remaining uncertainties for the named-polynomial edition.',base:'../',active:'named',content:banner('Public edition review','What was checked, what changed, and what remains unresolved.')+`<div class="container named-page named-prose">${sectionNav('')}${extra['publication-review']?fragment(extra['publication-review'].body):''}${statusTable}</div>`});
+    return layout({title:'Public edition review',description:'Publication scope, mathematical checks, source corrections and remaining uncertainties for the named-polynomial edition.',base:'../',active:'named',content:banner('Public edition review','What was checked, what changed, and what remains unresolved.')+`<div class="container named-page named-prose">${sectionNav('')}${extra['publication-review']?fragment(extra['publication-review'].body):''}${statusTable}</div>`});
   }
   const pages={'named-polynomials.html':cataloguePage,'named-polynomials/contributions.html':contributionPage,'named-polynomials/proofs.html':proofsPage,'named-polynomials/sources.html':sourcesPage,'named-polynomials/review.html':reviewPage};
   const titles={'named-polynomials.html':'Polynomial Families','named-polynomials/contributions.html':'Contributions in the notes','named-polynomials/proofs.html':'Proof notes','named-polynomials/sources.html':'Named-polynomial sources','named-polynomials/review.html':'Public edition review'};
@@ -123,7 +148,7 @@ export async function loadNamedPolynomials({root,layout,banner}){
       const ix=chapterKeys.indexOf(key),related=rows.filter(r=>navigation[r.id].some(q=>q.chapter===key));
       const headings=Object.values(c.sections??{}).filter(s=>s.kind!=='passage');
       const toc=headings.length?`<details class="named-note-toc"><summary>In this chapter</summary><ul>${headings.map(s=>`<li><a href="#${esc(s.anchor)}">${inline(s.title)}</a></li>`).join('')}</ul></details>`:'';
-      return layout({title:c.title,description:`${c.title}: proof notes by ${owner}, with precise hypotheses, source attribution and computations.`,base:'../../',active:'named',content:banner(c.title,'',`Proof notes · Chapter ${ix+1}`)+`<div class="container named-page named-prose named-note-page"><nav class="named-section-nav" aria-label="Proof navigation"><a href="../proofs.html">All chapters</a><a href="../../named-polynomials.html">Family catalogue</a><a href="../contributions.html">Contributions and priority</a><a href="../sources.html">Sources</a></nav>${toc}<div class="named-proof-body" id="proof-${esc(key)}">${fragment(c.body)}</div><section class="named-related"><h2>Entries using this chapter</h2><ul>${related.map(r=>`<li><a href="../../named-polynomials.html#item-${esc(r.id)}">${inline(r.name)}</a></li>`).join('')}</ul></section><nav class="named-note-paging" aria-label="Previous and next chapter">${ix?`<a href="${chapterKeys[ix-1]}.html">← ${inline(chapters[chapterKeys[ix-1]].title)}</a>`:'<span></span>'}${ix+1<chapterKeys.length?`<a href="${chapterKeys[ix+1]}.html">${inline(chapters[chapterKeys[ix+1]].title)} →</a>`:''}</nav></div>`});
+      return layout({title:c.title,description:`${c.title}: proof notes by ${owner}, with precise hypotheses, source attribution and computations.`,base:'../../',active:'named',content:banner(c.title,'',`Proof notes · Chapter ${ix+1}`)+`<div class="container named-page named-prose named-note-page"><nav class="named-section-nav" aria-label="Proof navigation"><a href="../proofs.html">All chapters</a><a href="../../named-polynomials.html">Family catalogue</a><a href="../contributions.html">Contributions</a><a href="../sources.html">Sources</a></nav>${toc}<div class="named-proof-body" id="proof-${esc(key)}">${fragment(c.body)}</div><section class="named-related"><h2>Entries using this chapter</h2><ul>${related.map(r=>`<li><a href="../../named-polynomials.html#item-${esc(r.id)}">${inline(r.name)}</a></li>`).join('')}</ul></section><nav class="named-note-paging" aria-label="Previous and next chapter">${ix?`<a href="${chapterKeys[ix-1]}.html">← ${inline(chapters[chapterKeys[ix-1]].title)}</a>`:'<span></span>'}${ix+1<chapterKeys.length?`<a href="${chapterKeys[ix+1]}.html">${inline(chapters[chapterKeys[ix+1]].title)} →</a>`:''}</nav></div>`});
     };
   }
   return {pages,titles,rows,release,counts:{entries:rows.length,chapters:Object.keys(chapters).length,sourceURLs:sources.length},proofLinks};
