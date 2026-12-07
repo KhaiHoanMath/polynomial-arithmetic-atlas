@@ -39,6 +39,9 @@ every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
 A further unramified-seed criterion proves entire prime-power multiple towers,
 including every ζ(3) polynomial of degree 2·5^r. Two exact Frobenius certificates
 also prove the [full symmetric group in degree 250](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-successor-families.html#apery-degree-250-group) for the ζ(3) family.
+The seed criterion establishes irreducibility throughout its stated towers;
+the degree-250 group determination is a separate result and makes no assertion
+about full symmetric groups at every degree in those towers.
 
 Earlier chapters retain the complete generic Hall–Littlewood, Jack and
 Macdonald classification in rank at least three, the alternating-or-symmetric
