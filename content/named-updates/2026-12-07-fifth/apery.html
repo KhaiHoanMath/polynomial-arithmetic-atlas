@@ -12,10 +12,11 @@ An odd prime is <em>non-Wieferich to base two</em> if \(p^2\nmid2^{p-1}-1\). The
 <tr><td>\(a_{(p+1)p^r}\)</td><td>Every odd prime \(p\), every \(r\ge0\)</td><td>Irreducible</td></tr>
 <tr><td>\(A_{(p+1)p^r}\)</td><td>Every odd prime \(p\ne5\), every \(r\ge0\)</td><td>Irreducible</td></tr>
 <tr><td>\(a_{2\cdot5^r}\)</td><td>Every \(r\ge0\)</td><td>Irreducible</td></tr>
+<tr><td>\(A_{2p^r}\)</td><td>\(p\ge5\), \(p\equiv3,5\pmod8\), \(6^{p-1}\not\equiv1\pmod{p^2}\), every \(r\ge0\)</td><td>Irreducible even over \(\mathbb Q_p\); in particular every \(A_{2\cdot5^r}\)</td></tr>
 <tr><td>\(a_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), every \(e\ge2\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd, or if \(p\ne3\) and \(p\equiv3,5\pmod8\)</td></tr>
 <tr><td>\(A_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), \(e\ge2\), and \(p^e\not\equiv9,21,25\pmod{32}\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd or \(p\equiv2,3\pmod5\)</td></tr>
 </tbody></table></div>
-<p>Collé's project reports already state the first row for \(p\ge5\), the second row, and the third row. We prove them independently below and close the missing \(p=3\) tower in the first row. The last two rows are obtained here by combining local factorizations at two different primes with exact discriminant square classes. Both irreducibility and the full symmetric group are settled throughout the stated odd-exponent successor families and the additional even-exponent subfamilies displayed in the table. Sun's conjectures in all degrees remain open.</p>
+<p>Collé's project reports already state the first row for \(p\ge5\), the second row, and the third row. We prove them independently below and close the missing \(p=3\) tower in the first row. The fourth row follows from a general irreducible-seed criterion proved below. The last two rows are obtained here by combining local factorizations at two different primes with exact discriminant square classes. Both irreducibility and the full symmetric group are settled throughout the stated odd-exponent successor families and the additional even-exponent subfamilies displayed in the table. Sun's conjectures in all degrees remain open.</p>
 <p>Two concrete unconditional examples make the scope easy to see: for every \(e\ge2\), both \(a_{5^e+1}\) and \(A_{7^e+1}\) are irreducible and have the full symmetric group of their degree.</p>
 <p>The refinement modulo 32 also gives \(A_{24390}=A_{29^3+1}\) with group \(S_{24390}\): here \(29^3\equiv5\pmod{32}\) and \(2^{28}\equiv30\not\equiv1\pmod{29^2}\).</p>
 </section>
@@ -121,6 +122,43 @@ F_{ap,\nu}(X)\equiv F_{a,\nu}(X^p)\pmod{p^2}.
 \tag{APF3}
 \]
 For the first identity, expand \((1+X)^{pa}=(1+X^p+pR(X))^a\), where \(R\) has terms only in degrees \(1,\ldots,p-1\). The term linear in \(pR\) has no coefficient in a degree divisible by \(p\), and the remaining error terms contain \(p^2\). For the second identity, \(p\mid\binom{ap}{j}\) whenever \(p\nmid j\); the square of this binomial removes those coefficients modulo \(p^2\). Applying the first identity to the remaining coefficients proves the claim. Iteration gives \(F_{ap^r,\nu}(X)\equiv F_{a,\nu}(X^{p^r})\pmod{p^2}\).</p>
+
+<h3 id="apery-unramified-seeds">Lifting an irreducible residue polynomial</h3>
+<p><strong>Seed criterion.</strong> Let \(p\) be odd, \(m\ge1\), \(\nu\in\{1,2\}\), and \(C=\binom{2m}{m}\). Suppose the reduction of \(F_{m,\nu}\) is irreducible of degree \(m\) over \(\mathbb F_p\), and
+\[
+C^{p-1}\not\equiv1\pmod{p^2}.
+\tag{APF3a}
+\]
+Then \(F_{mp^r,\nu}\) is irreducible over \(\mathbb Q_p\), and hence over \(\mathbb Q\), for every \(r\ge0\).</p>
+<p><em>Proof.</em> Put \(f=F_{m,\nu}\). Its leading coefficient \(C^\nu\) is a unit. A root \(c\) generates the unramified extension \(K/\mathbb Q_p\) of degree \(m\); all roots of \(f\) lie in \(K\) and have distinct residues. Let \(\sigma\) be its Frobenius automorphism. The constant term is one, so \(c\) is a unit and
+\[
+N_{K/\mathbb Q_p}(c)=\frac{(-1)^m}{C^\nu}.
+\]
+We have \(c^p\equiv\sigma(c)\pmod p\), hence \(p\mid f(c^p)\). If \(p^2\mid f(c^p)\), the unit derivative at \(\sigma(c)\) gives \(c^p\equiv\sigma(c)\pmod{p^2}\): factor \(f(c^p)-f(\sigma(c))\) by their difference, whose complementary factor is a unit. Taking norms would imply \(C^{\nu(p-1)}\equiv1\pmod{p^2}\). Fermat gives \(C^{p-1}=1+pt\pmod{p^2}\); since \(p\nmid\nu\), the last congruence forces \(t\equiv0\pmod p\), contradicting (APF3a). Therefore \(v_p(f(c^p))=1\).</p>
+<p>For \(r\ge1\), \(c^{p^{r-1}}\equiv\sigma^{r-1}(c)\pmod p\). Raising this congruence to the \(p\)-th power improves it to modulo \(p^2\), so
+\[
+c^{p^r}\equiv\sigma^{r-1}(c^p)\pmod{p^2}.
+\]
+The coefficient congruence (APF3) now yields
+\[
+F_{mp^r,\nu}(c)\equiv
+\sigma^{r-1}\!\left(f(c^p)\right)\pmod{p^2},
+\qquad v_p(F_{mp^r,\nu}(c))=1.
+\tag{APF3b}
+\]</p>
+<p>Put \(M=p^r\). The leading coefficient of \(F_{mM,\nu}\) is a unit by (APF3). Divide by it before applying Hensel factorization over \(K\). Modulo \(p\), the resulting monic polynomial has \(m\) distinct residue classes, each of multiplicity \(M\), because it is a unit multiple of \(f(X)^M\). Its factor belonging to \(\bar c\), translated by \(c\), reduces to \(Y^M\). All other factors are units at \(c\), so (APF3b) gives valuation one for this factor's constant term. It is Eisenstein of degree \(M\). The same holds for each conjugate class, and \(\sigma\) permutes the \(m\) factors transitively. A factor over \(\mathbb Q_p\) must therefore contain all of them. This proves irreducibility; \(r=0\) is the seed hypothesis. The local inputs are Milne, Theorem 7.33, Proposition 7.50 and Example 7.54.</p>
+<p>For the quadratic seeds,
+\[
+a_2=1+12X+6X^2,\quad \operatorname{disc}(a_2)=120,
+\qquad
+A_2=1+36X+36X^2,\quad \operatorname{disc}(A_2)=1152.
+\]
+Thus the criterion proves every \(A_{2p^r}\) when \(p\ge5\), \(p\equiv3,5\pmod8\), and \(6^{p-1}\not\equiv1\pmod{p^2}\). It also proves every \(a_{2p^r}\) when \(p\nmid30\), \(\left(\frac{30}{p}\right)=-1\), and the same base-six condition holds. In particular, \(6^4\equiv21\pmod{25}\) proves
+\[
+A_{2\cdot5^r}\text{ is irreducible over }\mathbb Q_5
+\quad\text{for every }r\ge0.
+\]
+These are irreducibility statements; the seed criterion alone does not determine the higher Galois groups.</p>
 
 <h3>The existing Eisenstein towers</h3>
 <p>Let \(p\) be odd, \(\lambda=2^\nu\), and \(c=-1/\lambda\in\mathbb Z_p\). In degree \(p+1\), only the coefficients of \(1,X,X^p,X^{p+1}\) survive modulo \(p^2\). Direct factorial expansion gives
@@ -347,7 +385,7 @@ S_n,&\Delta_{n,\nu}\text{ is not a square in }\mathbb Q.
 \end{cases}
 \tag{APF19}
 \]
-The discriminant can be computed exactly as \((-1)^{n(n-1)/2}\operatorname{Res}(F_{n,\nu},F'_{n,\nu})/\binom{2n}{n}^{\nu}\). We have not proved a uniform nonsquare formula in the remaining even-exponent degrees. For ζ(3), successor irreducibility outside the stated residue classes is also not claimed. The \((p+1)p^r\) irreducibility theorem likewise does not by itself determine every group in those towers. The all-degree conjectures and the remaining group questions retain their stated open scope.</p>
+The discriminant can be computed exactly as \((-1)^{n(n-1)/2}\operatorname{Res}(F_{n,\nu},F'_{n,\nu})/\binom{2n}{n}^{\nu}\). We have not proved a uniform nonsquare formula in the remaining even-exponent degrees. For ζ(3), successor irreducibility outside the stated residue classes is also not claimed. The \((p+1)p^r\) and irreducible-seed theorems likewise do not by themselves determine every group in those towers. The all-degree conjectures and the remaining group questions retain their stated open scope.</p>
 </section>
 
 <section aria-labelledby="apery-fifth-sources">
@@ -357,7 +395,7 @@ The discriminant can be computed exactly as \((-1)^{n(n-1)/2}\operatorname{Res}(
 <li>Arthur Collé, <a href="https://mathematics.distributed.systems/problems/open-analytic-algebraic-nt.html">“Infinite Irreducibility Families &amp; Wieferich Dichotomy for Apéry Polynomials”</a>, §4, the \((p+1)p^r\) theorem for \(p\ge5\), and §6, the \(2\cdot5^r\) theorem; and <a href="https://mathematics.distributed.systems/problems/open-polynomial-galois-supercongruences.html">“All-Squares Barriers, Wolstenholme Mod-p³ Supercongruences &amp; Irreducibility for ζ(3) Apéry Polynomials”</a>, §2, table item 8 and theorem <code>apery3Poly_irreducible_prime_add_one_mul_pow</code>, for odd \(p\ne5\). These are project reports, retrieved 7 December 2026. Their stated arithmetic results are independently proved in (APF3)–(APF5); broader formalization claims are not needed.</li>
 <li>S. Guest, J. Morris, C. E. Praeger and P. Spiga, <a href="https://doi.org/10.1090/S0002-9947-2015-06293-X">“On the maximum orders of elements of finite almost simple groups and primitive permutation groups”</a>, <em>Transactions of the American Mathematical Society</em> <strong>367</strong> (2015), 7665–7694. <a href="https://arxiv.org/pdf/1301.5166">Author preprint, arXiv:1301.5166v1</a>, Theorem 1.3 and Table 6 for the large-order classification; proof of Theorem 2.16, equation (6), for the semilinear order bound. The table and equation numbering here refer to that author version.</li>
 <li>J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">“On the interval containing at least one prime number”</a>, <em>Proceedings of the Japan Academy</em> <strong>28</strong> (1952), 177–181, theorem on p. 180: for \(x\ge25\), a prime lies strictly between \(x\) and \(6x/5\).</li>
-<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups, and Theorem 7.32 (Newton’s lemma), pp. 120–121. The local polygons, slope denominators, and factor-degree arguments used here are displayed explicitly.</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups, Theorem 7.32 (Newton’s lemma), pp. 120–121; Theorem 7.33 (Hensel factorization), p. 121; Proposition 7.50, pp. 127–128; and Example 7.54, p. 129 (unramified extensions and Frobenius). The local polygons, slope denominators, and factor-degree arguments used here are displayed explicitly.</li>
 </ol>
-<p>The exact verifier <code>scripts/research_apery_fifth.py</code> reconstructs the binary polygons, coefficient congruences, ternary seed and tower checks, successor Newton polygons, derivative congruence, exceptional-degree list, and prime-interval inequalities. It verifies examples of the universal identities; the infinite claims follow from the proofs above. Relative to the cited reports, the added results are the missing ternary tower, the binary factor-degree obstruction, and the \(p^e+1\) families, including their full symmetric groups in odd exponent. This comparison is not a claim of historical priority.</p>
+<p>The exact verifier <code>scripts/research_apery_fifth.py</code> reconstructs the binary polygons, coefficient congruences, ternary and unramified seed and tower checks, norm conditions, successor Newton polygons, derivative congruence, exceptional-degree list, and prime-interval inequalities. It verifies examples of the universal identities; the infinite claims follow from the proofs above. Relative to the cited reports, the added results are the missing ternary tower, the irreducible-seed criterion and its quadratic families, the binary factor-degree obstruction, and the \(p^e+1\) families, including their full symmetric groups in odd exponent. This comparison is not a claim of historical priority.</p>
 </section>

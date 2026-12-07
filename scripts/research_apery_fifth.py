@@ -125,8 +125,134 @@ def discriminant(cs):
     return (-1) ** (n * (n - 1) // 2) * (resultant // cs[-1])
 
 
+def check_unramified_seeds(counts):
+    """Exact finite checks for the unramified seed-and-norm criterion."""
+    def trim(a):
+        while a and a[-1] == 0:
+            a.pop()
+        return a
+
+    def remainder(a, b, modulus):
+        a = trim([v % modulus for v in a])
+        inverse = pow(b[-1], -1, modulus)
+        while len(a) >= len(b):
+            shift = len(a) - len(b)
+            multiple = a[-1] * inverse % modulus
+            for j, value in enumerate(b):
+                a[shift + j] = (a[shift + j] - multiple * value) % modulus
+            trim(a)
+        return a
+
+    def multiply(a, b, f, modulus):
+        if not a or not b:
+            return []
+        result = [0] * (len(a) + len(b) - 1)
+        for i, left in enumerate(a):
+            for j, right in enumerate(b):
+                result[i + j] += left * right
+        return remainder(result, f, modulus)
+
+    def power(a, exponent, f, modulus):
+        result = [1]
+        while exponent:
+            if exponent % 2:
+                result = multiply(result, a, f, modulus)
+            a = multiply(a, a, f, modulus)
+            exponent //= 2
+        return result
+
+    def ring_evaluate(cs, x, f, modulus):
+        result = []
+        for value in reversed(cs):
+            result = multiply(result, x, f, modulus) or [0]
+            result[0] = (result[0] + value) % modulus
+            trim(result)
+        return result
+
+    def irreducible_mod_prime(f, p):
+        # Every reducible degree-m polynomial has an irreducible factor
+        # of degree at most m//2. Such a factor divides X^(p^k)-X
+        # when k equals its degree.
+        m = len(f) - 1
+        x = remainder([0, 1], f, p)
+        z = x
+        for k in range(1, m + 1):
+            z = power(z, p, f, p)
+            difference = trim([
+                ((z[i] if i < len(z) else 0)
+                 - (x[i] if i < len(x) else 0)) % p
+                for i in range(max(len(z), len(x)))
+            ])
+            if k <= m // 2:
+                a, b = f, difference
+                while b:
+                    a, b = b, remainder(a, b, p)
+                if len(a) != 1:
+                    return False
+        return z == x
+
+    for p in range(3, 32, 2):
+        if not prime(p):
+            continue
+        modulus = p * p
+        for m in range(1, 6):
+            central = comb(2 * m, m)
+            for nu in (1, 2):
+                seed = coefficients(m, nu)
+                assert seed[-1] == central ** nu
+                if seed[-1] % p == 0:
+                    continue
+                inverse = pow(seed[-1], -1, p)
+                reduced = [value * inverse % p for value in seed]
+                if not irreducible_mod_prime(reduced, p):
+                    continue
+                if pow(central, p - 1, modulus) == 1:
+                    continue
+
+                inverse = pow(seed[-1], -1, modulus)
+                f = [value * inverse % modulus for value in seed]
+                c = remainder([0, 1], f, modulus)
+                counts['unramified seed witnesses'] += 1
+                for r in range(1, 7):
+                    scale = p ** r
+                    value = ring_evaluate(
+                        seed, power(c, scale, f, modulus), f, modulus)
+                    # In an unramified integral basis, this is exactly v_p=1.
+                    assert value and all(a % p == 0 for a in value)
+                    counts['unramified Frobenius heights'] += 1
+                    if m * scale > 300:
+                        continue
+                    lifted = coefficients(m * scale, nu)
+                    for j, coefficient in enumerate(lifted):
+                        target = seed[j // scale] if j % scale == 0 else 0
+                        assert (coefficient - target) % modulus == 0
+                    assert ring_evaluate(lifted, c, f, modulus) == value
+                    counts['direct unramified tower certificates'] += 1
+
+    # A_2=1+36X+36X^2; its monic equation modulo 25 is
+    # c^2+c+16=0 in the unramified quadratic quotient ring.
+    modulus, f, c = 25, [16, 1, 1], [0, 1]
+    seed = coefficients(2, 2)
+    assert pow(6, 4, 25) == 21
+    assert power(c, 5, f, modulus) == [4, 9]
+    current = c
+    for r in range(1, 41):
+        current = power(current, 5, f, modulus)
+        assert ring_evaluate(seed, current, f, modulus) == [15]
+        counts['five-adic unramified exponent checks'] += 1
+    for r in range(1, 5):
+        scale = 5 ** r
+        lifted = coefficients(2 * scale, 2)
+        for j, coefficient in enumerate(lifted):
+            target = seed[j // scale] if j % scale == 0 else 0
+            assert (coefficient - target) % modulus == 0
+        assert ring_evaluate(lifted, c, f, modulus) == [15]
+        counts['five-adic unramified full tower checks'] += 1
+
+
 def main():
     counts = Counter()
+    check_unramified_seeds(counts)
 
     for n in range(1, 193):
         binary = [e for e in range(n.bit_length() - 1, -1, -1)
