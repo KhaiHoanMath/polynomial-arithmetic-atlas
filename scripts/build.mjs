@@ -21,12 +21,12 @@ const path = name => new URL(name, root);
 const read = async name => JSON.parse(await readFile(path(name), 'utf8'));
 const subjects = await read('content/subjects.json');
 const catalogue = await read('content/references.json');
-const checked = catalogue.checked_through;
 const refs = catalogue.references;
 const byRef = new Map(refs.map(r => [r.id, r]));
 const files = (await readdir(path('content/articles'))).filter(f => f.endsWith('.json')).sort();
 const articleOrder=['foundations','field-extensions','galois-correspondence','modular-irreducibility','eisenstein-dumas','newton-polygons','archimedean-criteria','integer-values','sparse-gaps','capelli-composition','frobenius','discriminants','ramification-inertia','permutation-groups','resolvents','reciprocity','trinomials','taylor','taylor-prescriptions','laguerre','orthogonal-families','krawtchouk','kaneko-zagier','laguerre-negative-parameters','eulerian','bernoulli-euler','fekete','truncated-binomial','stern-polynomials','newman-pentanomials','touchard','chromatic-polynomials','tutte-polynomials','ehrhart-polynomials','hecke-polynomials','eisenstein-zero-polynomials','height-counting','random-models','littlewood','factor-reversal','random-matrices','random-reciprocal','twisted-reciprocity','specialization','exceptional-specializations','critical-points-monodromy','branched-covers','generic-polynomials','inverse-galois','composition-iteration','polynomial-decomposition','polynomial-stability','arboreal-galois','critical-parameter-polynomials','finite-field-structure','finite-field-irreducibility','finite-field-constructions','finite-field-bases','finite-field-factorization-statistics','sparse-finite-fields','multivariate-irreducibility','multivariate-newton-polytopes','separated-variable-polynomials','polynomial-fibers','multivariate-factorization','factorization-algorithms','sparse-factorization','galois-computation'];
 const entries = resolveQuestionAliases((await Promise.all(files.map(f => read(`content/articles/${f}`)))).flat()).sort((a,b)=>(articleOrder.includes(a.id)?articleOrder.indexOf(a.id):999)-(articleOrder.includes(b.id)?articleOrder.indexOf(b.id):999));
+const checked = [catalogue.checked_through, ...entries.map(e => e.checked ?? '')].sort().at(-1);
 const byId = new Map(entries.map(e => [e.id, e]));
 const diagrams = await loadDiagrams(fileURLToPath(root));
 diagrams.sort((a,b)=>articleOrder.indexOf(a.placements[0].article)-articleOrder.indexOf(b.placements[0].article));
@@ -178,8 +178,9 @@ const commentsThreads = [generalThread,
 if(commentsConfig.enabled)pages['comments.html']=()=>layout({title:'Comments',description:'Corrections, references, updates, and mathematical discussion.',content:banner('Comments')+renderComments(commentsConfig,{...generalThread,threads:commentsThreads})});
 async function writePage(file, html) {
   // Finished named-section pages already contain their metadata and page chrome.
-  // Copy their concatenated HTML exactly; do not insert comments or metadata twice.
+  // Align the edition date without inserting comments or metadata twice.
   if(Object.hasOwn(named.pages,file)){
+    html = html.replace(/Literature checked through \d{1,2} [A-Za-z]{3} \d{4}/g, `Literature checked through ${date(checked)}`);
     await mkdir(new URL('.',path(`dist/${file}`)),{recursive:true});
     await writeFile(path(`dist/${file}`),html);
     return;
