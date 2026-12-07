@@ -29,13 +29,16 @@ groups in every degree. It proves full symmetric Perron groups when the greatest
 common divisor of degree and coefficient is a prime at most thirteen dividing
 the coefficient exactly once, apart from the known cyclic cubic. The common
 primes seventeen and nineteen are covered when their square divides the degree.
-Every coefficient is also covered at each regular prime degree outside one
-residue class modulo eight. New Bateman results include full symmetric groups
+Every coefficient is also covered at each regular prime degree p≥5 with
+p≠1 modulo eight. New Bateman results include full symmetric groups
 at sums of two powers of an odd prime whose exponents have opposite parity,
 together with small-offset families and exact local discriminant formulas.
 The Apéry proofs close the missing ternary irreducibility tower and determine
 full symmetric groups in further prime-power successor families, including
 every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
+A further unramified-seed criterion proves entire prime-power multiple towers,
+including every ζ(3) polynomial of degree 2·5^r. Two exact Frobenius certificates
+also determine the degree-250 ζ(3) group as S250.
 
 Earlier chapters retain the complete generic Hall–Littlewood, Jack and
 Macdonald classification in rank at least three, the alternating-or-symmetric
