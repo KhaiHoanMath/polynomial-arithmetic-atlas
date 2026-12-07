@@ -38,7 +38,7 @@ full symmetric groups in further prime-power successor families, including
 every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
 A further unramified-seed criterion proves entire prime-power multiple towers,
 including every ζ(3) polynomial of degree 2·5^r. Two exact Frobenius certificates
-also determine the degree-250 ζ(3) group as S250.
+also prove the [full symmetric group in degree 250](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-successor-families.html#apery-degree-250-group) for the ζ(3) family.
 
 Earlier chapters retain the complete generic Hall–Littlewood, Jack and
 Macdonald classification in rank at least three, the alternating-or-symmetric
