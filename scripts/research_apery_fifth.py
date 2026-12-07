@@ -250,8 +250,107 @@ def check_unramified_seeds(counts):
         counts['five-adic unramified full tower checks'] += 1
 
 
+def check_apery_250_group(counts):
+    """Squarefree Frobenius certificates proving Gal(A_250)=S_250."""
+    def trim(a):
+        while a and a[-1] == 0:
+            a.pop()
+        return a
+
+    def monic(a, p):
+        a = trim(a[:])
+        inverse = pow(a[-1], -1, p)
+        return [x * inverse % p for x in a]
+
+    def remainder(a, b, p):
+        a = [x % p for x in a]
+        d, inverse = len(b) - 1, pow(b[-1], -1, p)
+        for k in range(len(a) - 1, d - 1, -1):
+            t = a[k] * inverse % p
+            if t:
+                for j in range(d):
+                    a[k - d + j] = (a[k - d + j] - t * b[j]) % p
+            a[k] = 0
+        return trim(a[:d])
+
+    def exact_quotient(a, b, p):
+        a = a[:]
+        d, inverse = len(b) - 1, pow(b[-1], -1, p)
+        result = [0] * (len(a) - len(b) + 1)
+        for k in range(len(a) - 1, d - 1, -1):
+            t = a[k] * inverse % p
+            result[k - d] = t
+            if t:
+                for j in range(d):
+                    a[k - d + j] = (a[k - d + j] - t * b[j]) % p
+            a[k] = 0
+        assert not any(a)
+        return trim(result)
+
+    def polynomial_gcd(a, b, p):
+        while b:
+            a, b = b, remainder(a, b, p)
+        return monic(a, p)
+
+    def multiply(a, b, f, p):
+        if not a or not b:
+            return []
+        result = [0] * (len(a) + len(b) - 1)
+        for i, left in enumerate(a):
+            for j, right in enumerate(b):
+                result[i + j] += left * right
+        return remainder(result, f, p)
+
+    def power(a, exponent, f, p):
+        result = [1]
+        while exponent:
+            if exponent % 2:
+                result = multiply(result, a, f, p)
+            a = multiply(a, a, f, p)
+            exponent //= 2
+        return result
+
+    n = 250
+    cs = coefficients(n, 2)
+    assert all(c == comb(n, j) ** 2 * comb(n + j, j) ** 2
+               for j, c in enumerate(cs))
+    expected = {509: [1, 8, 11, 13, 54, 163],
+                521: [1, 4, 6, 45, 194]}
+    for p, target in expected.items():
+        assert prime(p) and p > 2 * n and cs[-1] % p
+        f = monic([c % p for c in cs], p)
+        derivative = trim([j * f[j] % p for j in range(1, len(f))])
+        assert polynomial_gcd(f, derivative, p) == [1]
+        z, d, degrees = [0, 1], 1, []
+        # Successive gcds with X^(p^d)-X identify all degree-d factors.
+        while 2 * d <= len(f) - 1:
+            z = power(z, p, f, p)
+            difference = z[:] + [0] * max(0, 2 - len(z))
+            difference[1] = (difference[1] - 1) % p
+            g = polynomial_gcd(f, trim(difference), p)
+            if len(g) > 1:
+                assert (len(g) - 1) % d == 0
+                degrees.extend([d] * ((len(g) - 1) // d))
+                f = exact_quotient(f, g, p)
+                if len(f) == 1:
+                    break
+                z = remainder(z, f, p)
+            d += 1
+        if len(f) > 1:
+            degrees.append(len(f) - 1)
+        assert degrees == target and sum(degrees) == n
+        counts['A250 squarefree Frobenius certificates'] += 1
+
+    exponent, ell = 30888, 163
+    assert all(exponent % d == 0 for d in expected[509][:-1])
+    assert gcd(exponent, ell) == 1 and prime(ell)
+    assert n // 2 < ell <= n - 3
+    assert (n - len(expected[521])) % 2 == 1
+
+
 def main():
     counts = Counter()
+    check_apery_250_group(counts)
     check_unramified_seeds(counts)
 
     for n in range(1, 193):
