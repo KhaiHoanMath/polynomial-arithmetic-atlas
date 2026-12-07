@@ -163,6 +163,45 @@ def main():
             counts['two-adic root-exclusion residues'] += 1
         counts['normalized reciprocal congruences'] += 1
 
+    for residue_class in (6, 22):
+        for n in range(residue_class, residue_class + 65 * 32, 32):
+            cs, scale = coefficients(n, 2), 2 ** (2 * n.bit_count())
+            numerators = [2 ** i * cs[n - i] for i in range(n + 1)]
+            assert all(value % scale == 0 for value in numerators)
+            reciprocal = [value // scale for value in numerators]
+            assert reciprocal[0] % 2 and isqrt(reciprocal[0]) ** 2 == reciprocal[0]
+            inv_constant = pow(reciprocal[0], -1, 32)
+            normalized = [a * inv_constant % 32 for a in reciprocal]
+            expected = {0: 1, 1: 18, 2: 1 if residue_class == 6 else 17,
+                        4: 16, 5: 8, 6: 4}
+            assert normalized == [expected.get(i, 0) for i in range(n + 1)]
+            counts['modulo-32 reciprocal congruences'] += 1
+
+            valuations = [(a & -a).bit_length() - 1 for a in reciprocal]
+            low = {3: 7, 4: 4, 5: 3, 6: 2}
+            if n > 6:
+                t = vp(n - 6, 2)
+                assert t >= 5 if residue_class == 6 else t == 4
+                low.update({7: 4 * t + 1, 8: 4 * t - 4, 9: 4 * t - 3})
+            for i, expected_valuation in low.items():
+                assert valuations[i] == expected_valuation
+                counts['modulo-32 low coefficient valuations'] += 1
+            slope_numerator, slope_denominator = ((15, 16) if residue_class == 6
+                                                   else (7, 8))
+            for i in range(6, n + 1):
+                assert slope_denominator * (valuations[i] - 2) >= slope_numerator * (i - 6)
+                counts['modulo-32 polygon tail bounds'] += 1
+
+            if residue_class == 6:
+                values = {evaluate(normalized, u, 32) for u in range(1, 32, 2)}
+                assert values == {12, 16, 28}
+                counts['modulo-32 excluded odd residues'] += 16
+            else:
+                assert evaluate(normalized, 1, 32) == 0
+                derivative_at_one = sum(i * a for i, a in enumerate(normalized))
+                assert derivative_at_one % 8 == 4
+                counts['strict Hensel local-root witnesses'] += 1
+
     for p in (2, 3, 5, 7, 11):
         for a in range(11):
             for b in range(a + 1):

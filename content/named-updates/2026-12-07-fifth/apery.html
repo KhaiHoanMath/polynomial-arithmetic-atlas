@@ -13,10 +13,11 @@ An odd prime is <em>non-Wieferich to base two</em> if \(p^2\nmid2^{p-1}-1\). The
 <tr><td>\(A_{(p+1)p^r}\)</td><td>Every odd prime \(p\ne5\), every \(r\ge0\)</td><td>Irreducible</td></tr>
 <tr><td>\(a_{2\cdot5^r}\)</td><td>Every \(r\ge0\)</td><td>Irreducible</td></tr>
 <tr><td>\(a_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), every \(e\ge2\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd, or if \(p\ne3\) and \(p\equiv3,5\pmod8\)</td></tr>
-<tr><td>\(A_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), \(e\ge2\), and \(p^e\not\equiv5,9\pmod{16}\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd or \(p\equiv2,3\pmod5\)</td></tr>
+<tr><td>\(A_{p^e+1}\)</td><td>Non-Wieferich odd \(p\), \(e\ge2\), and \(p^e\not\equiv9,21,25\pmod{32}\)</td><td>Irreducible; group contains \(A_{p^e+1}\). It equals \(S_{p^e+1}\) if \(e\) is odd or \(p\equiv2,3\pmod5\)</td></tr>
 </tbody></table></div>
 <p>Collé's project reports already state the first row for \(p\ge5\), the second row, and the third row. We prove them independently below and close the missing \(p=3\) tower in the first row. The last two rows are obtained here by combining local factorizations at two different primes with exact discriminant square classes. Both irreducibility and the full symmetric group are settled throughout the stated odd-exponent successor families and the additional even-exponent subfamilies displayed in the table. Sun's conjectures in all degrees remain open.</p>
 <p>Two concrete unconditional examples make the scope easy to see: for every \(e\ge2\), both \(a_{5^e+1}\) and \(A_{7^e+1}\) are irreducible and have the full symmetric group of their degree.</p>
+<p>The refinement modulo 32 also gives \(A_{24390}=A_{29^3+1}\) with group \(S_{24390}\): here \(29^3\equiv5\pmod{32}\) and \(2^{28}\equiv30\not\equiv1\pmod{29^2}\).</p>
 </section>
 
 <section aria-labelledby="apery-binary-polygon">
@@ -75,6 +76,38 @@ In either class \(u_0,u_1,u_2\equiv1,2,9\pmod{16}\). Indeed \(u_1=n^2/2\) and \(
 \tag{APF2b}
 \]
 Neither residue is zero. This excludes every possible \(\mathbb Q_2\)-root and proves the lemma.</p>
+
+<h3>A further residue class, and the limit of this local obstruction</h3>
+<p><strong>Refinement.</strong> If \(n\equiv6\pmod{32}\), then \(A_n\) has no root in \(\mathbb Q_2\). In contrast, every \(A_n\) with \(n\equiv22\pmod{32}\) has a root in \(\mathbb Q_2\); this is a local statement and does not imply a rational root.</p>
+<p><em>Proof.</em> Use the same \(q,q_0,u_i\) as in (APF2a). In both classes \(u_1\equiv18\pmod{32}\), while \(u_2\equiv1\) in the first and \(u_2\equiv17\) in the second. These follow directly from the formulas for \(u_1,u_2\) above. For \(n>6\), put \(t=v_2(n-6)\). The falling-factorial formula gives
+\[
+\begin{array}{c|rrrrrrr}
+i&3&4&5&6&7&8&9\\ \hline
+v_2(u_i)&7&4&3&2&4t+1&4t-4&4t-3.
+\end{array}
+\tag{APF2c}
+\]
+Here \(t\ge5\) in the first class and \(t=4\) in the second; when \(n=6\), coefficients beyond the degree vanish. To verify the table, for \(i=1,\ldots,9\) the valuations of \(n^{\underline i}\) are
+\((1,1,3,3,4,4,4+t,4+t,5+t)\), those of \((2n)^{\underline i}\) are
+\((2,2,3,3,6,6,7,7,9)\), and
+\(v_2(u_i)=i+4v_2(n^{\underline i})-2v_2(i!)-2v_2((2n)^{\underline i})\).</p>
+<p>After the last binary digits \(2,4\), the next digit is at least \(32\) in the first class and is \(16\) in the second. The transformed polygon (APF1) consequently gives, for \(i\ge6\),
+\[
+v_2(u_i)\ge
+\begin{cases}
+2+15(i-6)/16,&n\equiv6\pmod{32},\\
+2+7(i-6)/8,&n\equiv22\pmod{32}.
+\end{cases}
+\]
+Thus every \(i\ge10\) coefficient vanishes modulo 32. Since each \(u_i\) is \(2^i\) times a rational square, (APF2c) also forces \(u_4,u_5,u_6\equiv16,8,4\pmod{32}\). We obtain the polynomial congruence
+\[
+\frac{q(U)}{q_0}\equiv1+18U+(1+16\epsilon)U^2+16U^4+8U^5+4U^6\pmod{32},
+\tag{APF2d}
+\]
+where \(\epsilon=0\) for \(n\equiv6\) and \(\epsilon=1\) for \(n\equiv22\pmod{32}\).</p>
+<p>In the first class, evaluation at odd \(u\) reduces (APF2d) to
+\(u^2+26u+21\in\{12,16,28\}\pmod{32}\). Again the only possible integral root valuation of \(A_n\) is \(-1\), so no \(\mathbb Q_2\)-root exists. In the second class, (APF2d) gives
+\(q(1)/q_0\equiv0\pmod{32}\) and \(q'(1)/q_0\equiv4\pmod8\). The strict Hensel inequality \(v_2(q(1))\ge5>2v_2(q'(1))=4\) therefore applies. Milne's Newton lemma (Theorem 7.32, pp. 120–121) gives an odd root of \(q\), hence a \(\mathbb Q_2\)-root of \(A_n\). This explains why the same local no-root argument cannot settle every remaining successor degree.</p>
 </section>
 
 <section aria-labelledby="apery-successor-towers">
@@ -163,9 +196,9 @@ For a non-Wieferich prime this has valuation one, since
 \tag{APF10}
 \]
 It gives a linear factor and an irreducible, totally ramified degree-\(N\) factor over \(\mathbb Q_p\). If the constant is zero, remove the linear factor \(Y\); the remaining polygon gives the same degree-\(N\) conclusion.</p>
-<p>For \(a_{N+1}\), (APF1) makes every rational factor degree even, whereas the only possible proper degrees allowed by (APF10) are one and \(N\), both odd. Thus \(a_{p^e+1}\) is irreducible. The identical argument proves irreducibility of \(A_{p^e+1}\) when \(4\mid p^e+1\). If instead \(p^e+1\equiv2\) or \(14\pmod{16}\), the preceding lemma excludes rational roots, while (APF10) would force a linear factor in every proper rational factorization. Combining the cases gives
+<p>For \(a_{N+1}\), (APF1) makes every rational factor degree even, whereas the only possible proper degrees allowed by (APF10) are one and \(N\), both odd. Thus \(a_{p^e+1}\) is irreducible. The identical argument proves irreducibility of \(A_{p^e+1}\) when \(4\mid p^e+1\). If instead \(p^e+1\equiv2,14\pmod{16}\) or \(p^e+1\equiv6\pmod{32}\), the preceding local lemmas exclude rational roots, while (APF10) would force a linear factor in every proper rational factorization. Combining the cases gives
 \[
-p^e\bmod16\in\{1,3,7,11,13,15\}
+p^e\not\equiv9,21,25\pmod{32}
 \quad\Longrightarrow\quad A_{p^e+1}\text{ is irreducible}.
 \]
 This includes every exponent divisible by four and every odd exponent with \(p\equiv3\pmod4\), as well as the other residue classes explicitly covered by the display.</p>
@@ -277,7 +310,7 @@ J(0)\equiv\frac{8+\nu}{2},\qquad [Y]J\equiv0,\qquad[Y^2]J\equiv\lambda^2\pmod p.
 \]
 The Newton polygon (APF10) gives \(N\) roots \(\beta\) of valuation \(1/N\) and one isolated root \(\alpha\) of valuation at least one. The zero-constant case allows \(\alpha=0\) and causes no change. If \(p\nmid8+\nu\), the constant term of \(J(\beta)\) is uniquely least-valued, so \(v_p(H(\beta+c))=e\). If \(p\mid8+\nu\), the quadratic term is uniquely least-valued, since \(2/N<1\), and the valuation is \(e+2/N\).</p>
 <p>At a root, \(H(\beta+c)=\beta g'(\beta)\). Thus the \(N\) cluster derivatives have valuations \(e-1/N\) in the first case and \(e+1/N\) in the second. At the isolated root, \(g'(\alpha)\) has valuation one: its linear coefficient has valuation one, while every other derivative term has larger valuation. The leading coefficient is a unit, so the discriminant valuation is the sum of these \(N+1\) derivative valuations. This proves (APF15).</p>
-<p>When \(e\) is odd, (APF15) makes the discriminant a nonsquare. Together with (APF11), this proves the exact group \(S_{p^e+1}\) for \(a_{p^e+1}\) at every non-Wieferich odd \(p\) and odd \(e\ge3\), and for \(A_{p^e+1}\) whenever also \(p^e\not\equiv5,9\pmod{16}\).</p>
+<p>When \(e\) is odd, (APF15) makes the discriminant a nonsquare. Together with (APF11), this proves the exact group \(S_{p^e+1}\) for \(a_{p^e+1}\) at every non-Wieferich odd \(p\) and odd \(e\ge3\), and for \(A_{p^e+1}\) whenever also \(p^e\not\equiv9,21,25\pmod{32}\).</p>
 
 <h3>The local square class also settles many even exponents</h3>
 <p>The calculation determines more than the valuation. Let brackets denote classes in \(\mathbb Q_p^*/\mathbb Q_p^{*2}\), and put \(C_\nu=(8+\nu)/2\). Then
@@ -324,7 +357,7 @@ The discriminant can be computed exactly as \((-1)^{n(n-1)/2}\operatorname{Res}(
 <li>Arthur Collé, <a href="https://mathematics.distributed.systems/problems/open-analytic-algebraic-nt.html">“Infinite Irreducibility Families &amp; Wieferich Dichotomy for Apéry Polynomials”</a>, §4, the \((p+1)p^r\) theorem for \(p\ge5\), and §6, the \(2\cdot5^r\) theorem; and <a href="https://mathematics.distributed.systems/problems/open-polynomial-galois-supercongruences.html">“All-Squares Barriers, Wolstenholme Mod-p³ Supercongruences &amp; Irreducibility for ζ(3) Apéry Polynomials”</a>, §2, table item 8 and theorem <code>apery3Poly_irreducible_prime_add_one_mul_pow</code>, for odd \(p\ne5\). These are project reports, retrieved 7 December 2026. Their stated arithmetic results are independently proved in (APF3)–(APF5); broader formalization claims are not needed.</li>
 <li>S. Guest, J. Morris, C. E. Praeger and P. Spiga, <a href="https://doi.org/10.1090/S0002-9947-2015-06293-X">“On the maximum orders of elements of finite almost simple groups and primitive permutation groups”</a>, <em>Transactions of the American Mathematical Society</em> <strong>367</strong> (2015), 7665–7694. <a href="https://arxiv.org/pdf/1301.5166">Author preprint, arXiv:1301.5166v1</a>, Theorem 1.3 and Table 6 for the large-order classification; proof of Theorem 2.16, equation (6), for the semilinear order bound. The table and equation numbering here refer to that author version.</li>
 <li>J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">“On the interval containing at least one prime number”</a>, <em>Proceedings of the Japan Academy</em> <strong>28</strong> (1952), 177–181, theorem on p. 180: for \(x\ge25\), a prime lies strictly between \(x\) and \(6x/5\).</li>
-<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups. The local polygons, slope denominators, and factor-degree arguments used here are displayed explicitly.</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, sections on Newton polygons and ramification groups, and Theorem 7.32 (Newton’s lemma), pp. 120–121. The local polygons, slope denominators, and factor-degree arguments used here are displayed explicitly.</li>
 </ol>
 <p>The exact verifier <code>scripts/research_apery_fifth.py</code> reconstructs the binary polygons, coefficient congruences, ternary seed and tower checks, successor Newton polygons, derivative congruence, exceptional-degree list, and prime-interval inequalities. It verifies examples of the universal identities; the infinite claims follow from the proofs above. Relative to the cited reports, the added results are the missing ternary tower, the binary factor-degree obstruction, and the \(p^e+1\) families, including their full symmetric groups in odd exponent. This comparison is not a claim of historical priority.</p>
 </section>
