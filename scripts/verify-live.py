@@ -38,6 +38,15 @@ REMOVED = [
     "named-polynomials/families.json",
     "named-polynomials/contributions.json",
     "named-polynomials/named-polynomial-verification.zip",
+    "content/named-updates/2026-12-07/entries.json",
+    "content/named-updates/2026-12-07/pade.html",
+    "content/named-updates/2026-12-07/sparse.html",
+    "content/named-updates/2026-12-07/geometric.html",
+    "content/named-updates/2026-12-07/geometric-certificates.json",
+    "scripts/named-polynomial-updates.mjs",
+    "scripts/research_pade_certificates.py",
+    "scripts/research_sparse_certificates.py",
+    "scripts/verify_small_symmetric_families.py",
 ]
 # Diagrams remain embedded in the articles; their standalone exports are withdrawn.
 for source in sorted((ROOT / "content/diagrams").glob("*.json")):

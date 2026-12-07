@@ -23,7 +23,7 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The finished named-section pages are stored under `publication/named-polynomials/` as numbered HTML fragments. Concatenating a page directory's fragments in numerical order reconstructs its complete rendered page. The build copies that HTML exactly and derives page titles and record counts from it. Catalogue fragments end between complete entries; proof fragments end between complete HTML blocks. The authoring records and editable proof manuscripts are maintained separately from this publication checkout.
+The existing named-section pages are stored under `publication/named-polynomials/` as numbered HTML fragments. Concatenating a page directory's fragments in numerical order reconstructs its rendered page. Reviewed continuations are maintained under `content/named-updates/`; `scripts/named-polynomial-updates.mjs` renders their mathematical notation and applies their explicitly scoped catalogue updates. These files are GitHub build inputs, as authorized by the owner. They are not copied into the website. Catalogue fragments end between complete entries; proof fragments end between complete HTML blocks.
 
 Only `dist/` is published. The build includes individual HTML pages, CSS,
 JavaScript, embedded diagrams, the favicon, fonts, and third-party licence notices.
@@ -67,6 +67,9 @@ python3 scripts/open_problem_certificates.py
 python3 scripts/literature_certificates.py
 python3 scripts/diagram_certificates.py
 python3 scripts/generate_eulerian.py --check
+python3 scripts/research_sparse_certificates.py
+python3 scripts/research_pade_certificates.py
+python3 scripts/verify_small_symmetric_families.py
 ```
 
 Run the rendering, interaction, and content tests with:

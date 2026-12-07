@@ -1,13 +1,14 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 // The public repository contains the finished HTML edition, in ordered fragments.
 import {readFile, readdir} from 'node:fs/promises';
+import {applyNamedUpdates} from './named-polynomial-updates.mjs';
 
 const decode=s=>s.replace(/&(#(?:x[\da-f]+|\d+)|lt|gt|amp|quot|apos|nbsp);/gi,(whole,name)=>{
   if(name[0]==='#')return String.fromCodePoint(name[1].toLowerCase()==='x'?parseInt(name.slice(2),16):Number(name.slice(1)));
   return {lt:'<',gt:'>',amp:'&',quot:'"',apos:"'",nbsp:' '}[name.toLowerCase()]??whole;
 });
 
-export async function loadNamedPolynomials({root}){
+export async function loadNamedPolynomials({root,layout,math,siteURL}){
   const publication=new URL('publication/',root);
   const pages={},titles={};
 
@@ -37,6 +38,7 @@ export async function loadNamedPolynomials({root}){
   }
 
   await readDirectory(publication,'');
+  await applyNamedUpdates({root,pages,titles,layout,math,siteURL});
   for(const file of ['named-polynomials.html',...['contributions','proofs','sources','review'].map(name=>'named-polynomials/'+name+'.html')]){
     if(!pages[file])throw Error('Missing finished named-section page: '+file);
   }

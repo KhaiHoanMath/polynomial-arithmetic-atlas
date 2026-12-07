@@ -1,0 +1,224 @@
+<section aria-labelledby="pade-prime-powers">
+<h2 id="pade-prime-powers">The minus Padé diagonal at every prime-power degree</h2>
+<p>Use the normalization
+\[
+F_{N,v}(X)=\sum_{j=0}^{N}\binom{N-j+v}{N-j}\frac{X^j}{j!},
+\qquad H_{N,v}(X)=N!F_{N,v}(X),\qquad N\ge1,\ v\ge0.
+\]
+Multiplication by \(N!\) preserves irreducibility and the splitting field. The polynomial \(H_{N,v}\) is monic integral, and its coefficient of \(X^j\) is
+\[
+a_j=\binom Nj\frac{(v+N-j)!}{v!}.
+\tag{1}
+\]
+These are the exponential Padé polynomials \(P(N,v,X)\) of Cullinan–Scheel, equations (1.0.1)–(1.0.3).</p>
+<p><strong>Theorem.</strong> Let \(N=p^a\), where \(p\) is any prime and \(a\ge1\). Then \(F_{N,N-1}\) is irreducible over \(\mathbb Q_p\), and
+\[
+\operatorname{Gal}(F_{N,N-1}/\mathbb Q)=
+\begin{cases}
+A_N,&p\text{ is odd and }a\text{ is even},\\
+S_N,&\text{otherwise}.
+\end{cases}
+\tag{2}
+\]
+In particular, the minus diagonal has group \(S_{2^a}\) at every power of two. The plus diagonal \(F_{N,N+1}\) retains its separately proved odd-prime-power range; the argument below does not settle it at every power of two.</p>
+<h3>One indivisible Newton segment</h3>
+<p>Put \(h=(N-1)/(p-1)\). The constant coefficient of \(H_{N,N-1}\) has valuation \(h\), and its leading coefficient is one. For \(1\le j&lt;N\), the identities
+\[
+v_p\binom Nj=a-v_p(j),\qquad
+v_p((N-j-1)!)=h-a-v_p(j!)
+\]
+give
+\[
+v_p(a_j)=h+a-v_p(j)-v_p(j!).
+\tag{3}
+\]
+The second identity follows from
+\(s_p(N-j-1)=a(p-1)-s_p(j)\), where \(s_p\) denotes the base-\(p\) digit sum. Legendre's formula gives
+\[
+v_p(j!)=\frac{j-s_p(j)}{p-1}
+&lt;\frac{jh}{N},
+\]
+because \(s_p(j)\ge1&gt;j/N\). Also \(a-v_p(j)&gt;0\). Hence every interior coefficient point lies strictly above the segment from \((0,h)\) to \((N,0)\). Since \(h\equiv1\pmod p\), its slope has denominator \(N\) in lowest terms. Every nonconstant factor over \(\mathbb Q_p\) must have degree divisible by \(N\), proving irreducibility. At \(p=2\), the height is \(N-1\), which is odd; this case is included without any change.</p>
+<h3>Alternating containment from a single polynomial</h3>
+<p>Cullinan–Scheel's Theorem 1.0.8 and Proposition 2.0.7 are stated under the joint irreducibility of two adjacent polynomials. We establish the required group containment directly for \(H_{N,N-1}\), using only its own irreducibility.</p>
+<p>For \(N\ge38\), Nagura's theorem supplies a prime
+\[
+\frac{2N+1}{3}&lt;q&lt;\frac{4N+2}{5}&lt;N-3.
+\tag{4}
+\]
+Indeed Nagura gives a prime between \(x\) and \(6x/5\) when \(x&gt;25\), and here \(x=(2N+1)/3\). We have \(q&gt;N/2\), \(q^2&gt;2N-1\), and \(q\nmid N\): if \(a=1\), then \(p=N&gt;q\); if \(a\ge2\), then \(p\le\sqrt N&lt;q\). Formula (1) therefore gives
+\[
+v_q(a_j)=
+\left\lfloor\frac{2N-1-j}{q}\right\rfloor
+-\left\lfloor\frac j q\right\rfloor
+-\left\lfloor\frac{N-j}{q}\right\rfloor.
+\tag{5}
+\]
+This is one at \(j=0\), at least one for \(0&lt;j&lt;q\), and zero for \(q\le j\le N\). For the middle range, if \(j\le N-q\), the first floor is at least two and the last is one; otherwise the first is at least one and the last is zero. The Newton polygon thus has vertices \((0,1),(q,0),(N,0)\).</p>
+<p>The denominator \(q\) of its nonzero slope divides the order of the splitting group. Cauchy's theorem supplies an element of order \(q\), necessarily a single \(q\)-cycle because \(N&lt;2q\). A transitive group containing this cycle is primitive: a nontrivial block system would have both block size and number of blocks less than \(q\), so the element would fix every block but could not fit its nontrivial orbit inside one. Jordan's prime-cycle theorem now gives \(A_N\), because the cycle fixes at least three points. This uses the classical theorem stated as Theorem 1.1 in Jones; no classification-dependent extension is needed.</p>
+<p>For \(N=16,32\), the same floor calculation works with \(q=11,23\), respectively. For all the remaining prime powers, the following exact squarefree reductions supply the needed cycles. A pattern lists the degrees of the irreducible factors modulo the stated prime. The coefficient formula, products, squarefreeness, and factor irreducibility are checked by the accompanying repository verifier.</p>
+<table>
+<thead><tr><th>\(N\)</th><th>Prime and factor degrees for \(H_{N,N-1}\)</th></tr></thead>
+<tbody>
+<tr><td>\(4\)</td><td>\(7:(1,3)\)</td></tr>
+<tr><td>\(5\)</td><td>\(13:(2,3)\)</td></tr>
+<tr><td>\(7\)</td><td>\(13:(1,1,2,3)\)</td></tr>
+<tr><td>\(8\)</td><td>\(43:(1,2,5)\)</td></tr>
+<tr><td>\(9\)</td><td>\(17:(1,1,7);\ 19:(2,3,4)\)</td></tr>
+<tr><td>\(11\)</td><td>\(31:(2,2,7)\)</td></tr>
+<tr><td>\(13\)</td><td>\(29:(3,5,5)\)</td></tr>
+<tr><td>\(17\)</td><td>\(37:(1,1,1,3,4,7)\)</td></tr>
+<tr><td>\(19\)</td><td>\(41:(7,12)\)</td></tr>
+<tr><td>\(23\)</td><td>\(47:(1,1,3,8,10)\)</td></tr>
+<tr><td>\(25\)</td><td>\(61:(1,1,23);\ 67:(1,3,6,7,8)\)</td></tr>
+<tr><td>\(27\)</td><td>\(239:(4,23)\)</td></tr>
+<tr><td>\(29\)</td><td>\(61:(5,24)\)</td></tr>
+<tr><td>\(31\)</td><td>\(67:(2,7,22)\)</td></tr>
+<tr><td>\(37\)</td><td>\(83:(1,2,10,11,13)\)</td></tr>
+</tbody>
+</table>
+<p>Prime degree already gives primitivity. For \(N=9,25\), the first pattern gives a prime cycle longer than half the degree and hence primitivity; the second isolates a prime cycle fixing at least three points. The displayed pattern for \(N=27\) does both. At \(N=8\), squaring the permutation of type \((1,2,5)\) isolates the required 5-cycle. At \(N=5\), cubing the permutation of type \((2,3)\) gives a transposition, which together with primitivity gives \(S_5\). At \(N=4\), a transitive subgroup containing a 3-cycle contains \(A_4\). Degrees two and three follow from irreducibility and the nonsquare discriminants below.</p>
+<h3>The discriminant distinguishes the two groups</h3>
+<p>Schur's discriminant product, recalled by Cullinan–Scheel in (2.0.1), is
+\[
+\operatorname{disc}H_{N,N-1}
+=\prod_{j=2}^{N}j^j(j-2N)^{j-1}.
+\tag{6}
+\]
+Modulo rational squares, this becomes
+\[
+\operatorname{disc}H_{N,N-1}\equiv
+\begin{cases}
+(-1)^{(N-1)/2}N,&N\text{ odd},\\
+(-1)^{N/2}2,&N\text{ even}.
+\end{cases}
+\tag{7}
+\]
+For the even case, after removing square powers the positive part is
+\[
+\prod_{\substack{1\le j\le N\\j\text{ odd}}}j
+\prod_{\substack{2\le j\le N\\j\text{ even}}}(2N-j)
+=2^{N-1}\big((N-1)!!\big)^2.
+\]
+For odd \(N\), the analogous cancellation gives the class \(N\), with the sign in (7). Thus an odd prime power has square discriminant precisely when its exponent is even, whereas an even degree always has nonsquare discriminant. Combined with alternating containment, this proves (2). In degree two the polynomial is \(X^2+4X+6\), of discriminant \(-8\); in degree three the class is \(-3\).</p>
+<p>For explicit checks at the two new small composite degrees,
+\[
+H_{4,3}\equiv X(X^3+2X^2+X-3)\pmod7,
+\]
+and
+\[
+\begin{aligned}
+H_{8,7}\equiv{}&(X-9)(X^2+21X-15)\\
+&\cdot(X^5+9X^4+5X^3-7X^2+19X-8)\pmod{43}.
+\end{aligned}
+\]
+All the displayed factors are irreducible and distinct over the corresponding finite field.</p>
+</section>
+
+<section aria-labelledby="pade-congruence-classes">
+<h2 id="pade-congruence-classes">Prime-power congruence classes across the Padé table</h2>
+<p>The same coefficient calculation gives parameter ranges beyond the neighboring diagonals. These are sufficient arithmetic conditions, with the prime-power degree fixed and the second Padé index varying.</p>
+<p><strong>Proposition.</strong> Let \(N=p^a\), \(h=(N-1)/(p-1)\), and \(v=kN-1\ge0\). Put \(b=v_p(k)\). The Newton polygon of \(H_{N,v}\) at \(p\) is the single segment from \((0,h+b)\) to \((N,0)\). Every rational factor has degree divisible by
+\[
+\frac{N}{\gcd(N,h+b)}.
+\tag{8}
+\]
+In particular, \(F_{N,v}\) is irreducible over \(\mathbb Q_p\) whenever
+\[
+b\not\equiv p-1\pmod p.
+\tag{9}
+\]
+A simpler sufficient condition is \(p\nmid k\).</p>
+<p><strong>Proof.</strong> In the product
+\((kN)(kN+1)\cdots(kN+N-j-1)\), every offset after the first is smaller than \(N\), so its valuation equals the valuation of that offset. Formula (1) gives
+\[
+v_p(a_0)=h+b,\qquad
+v_p(a_j)=h+b+a-v_p(j)-v_p(j!)\quad(1\le j&lt;N).
+\]
+The digit-sum inequality used above gives
+\(v_p(j!)&lt;jh/N\le j(h+b)/N\). Every interior point therefore lies strictly above the asserted segment. Its slope denominator proves (8), and \(h\equiv1\pmod p\) proves (9).</p>
+<p><strong>Second congruence family.</strong> If \(v=kN+1\), \(k\ge0\), and \(p\nmid k+1\), then \(F_{N,v}\) is irreducible over \(\mathbb Q_p\). Here the exact coefficient valuations are
+\[
+v_p(a_0)=h,\qquad v_p(a_1)=h+a,
+\qquad v_p(a_j)=h-v_p(j!)+v_p(j-1)\quad(2\le j\le N).
+\tag{10}
+\]
+The constant and linear coefficient products contain the term \((k+1)N\), of valuation \(a\). For \(j\ge2\), the product instead runs over the offsets \(2,\ldots,N+1-j\), all smaller than \(N\), so its valuation is \(v_p((N+1-j)!)\). Combining this with the binomial valuation proves (10). The same indivisible segment from \((0,h)\) to \((N,0)\) proves irreducibility.</p>
+<p>In particular, for every \(N=2^a\), each of the parameter classes
+\[
+v\equiv1\quad\text{or}\quad N-1\pmod{2N},\qquad v\ge0,
+\tag{11}
+\]
+gives irreducibility. For odd \(p\), taking \(k=1\) in the second family recovers the plus neighboring diagonal. At two, that choice fails its hypothesis; (11) does not assert an all-degree result for \(v=N+1\).</p>
+<h3>Explicit progressions with symmetric group</h3>
+<p><strong>Corollary.</strong> For every power of two \(N\ge16\), choose a prime \(q\) satisfying
+\[
+\frac{2N-1}{3}&lt;q\le N-3,\qquad q^2&gt;2N-1.
+\tag{12}
+\]
+Then every nonnegative integer
+\[
+v\equiv N-1\pmod{2Nq^2}
+\tag{13}
+\]
+gives \(\operatorname{Gal}(F_{N,v}/\mathbb Q)=S_N\). Such a prime exists in every indicated degree: take \(q=11,23\) for \(N=16,32\), and use (4) thereafter. The smaller degrees have the sufficient progressions
+\[
+\begin{array}{c|c}
+N&\text{condition on }v\\\hline
+2&v\equiv1\pmod4\\
+4&v\equiv3\pmod{56}\\
+8&v\equiv7\pmod{688}.
+\end{array}
+\tag{14}
+\]</p>
+<p><strong>Proof.</strong> The congruence modulo \(2N\) gives irreducibility by the first family. Each coefficient in (1) is an integer polynomial in \(v\), so the congruence modulo \(q^2\) preserves the valuations zero and one and the lower bounds in (5). Thus the same Newton edge supplies the long prime cycle and alternating containment. Schur's product in this normalization is
+\[
+\operatorname{disc}H_{N,v}
+=(-1)^{N(N-1)/2}\prod_{j=2}^{N}j^j
+\prod_{j=1}^{N-1}(v+j)^{N-j}.
+\tag{15}
+\]
+If \(v\equiv N-1\pmod{2N}\), then
+\(v_2(v+j)=v_2(N-1+j)\) for \(1\le j&lt;N\). At \(j=1\), both valuations equal \(a\); at the other indices they equal \(v_2(j-1)\). Consequently the discriminant retains its odd 2-adic valuation from the minus diagonal and is nonsquare. This gives \(S_N\). In degrees four and eight, congruences modulo seven and 43 preserve the squarefree reductions above and give the same conclusion. In degree two, irreducibility alone gives \(S_2\).</p>
+<p><strong>Scope.</strong> These arithmetic progressions provide complete irreducibility and group determinations in their stated ranges. The unrestricted two-index Padé family, and the plus neighboring diagonal at arbitrary powers of two, remain separate questions.</p>
+</section>
+
+<section aria-labelledby="gould-hopper-prime-interval">
+<h2 id="gould-hopper-prime-interval">A prime interval for Gould–Hopper irreducibility</h2>
+<p>Let \(d\ge2\), \(n=dm+r\), \(0\le r&lt;d\), and \(m\ge1\). The generating function
+\(\exp(Xt+yt^d)\) gives the monic residual
+\[
+R_{n,d}(X,y)=\frac{H_n^{(d)}(X,y)}{X^r}
+=\sum_{j=0}^{m}\frac{n!}{j!(n-dj)!}\,y^jX^{d(m-j)}.
+\tag{16}
+\]
+The defining generating function and series are equations (15)–(16) in the cited exposition by Raza, Zainab, Araci and Esi.</p>
+<p><strong>Proposition.</strong> If there is a prime \(p\) such that
+\[
+\max\{n/2,n-d\}&lt;p\le n,
+\tag{17}
+\]
+then \(R_{n,d}(X,y)\) is irreducible over \(\mathbb Q(y)\). Moreover, for every rational \(c\) satisfying \(v_p(c)=0\), its specialization \(R_{n,d}(X,c)\) is irreducible over \(\mathbb Q_p\), and hence over \(\mathbb Q\). In particular, every prime index \(n=p\) works for every \(2\le d\le p\).</p>
+<p><strong>Proof.</strong> Since \(n&lt;2p\), we have \(v_p(n!)=1\). For \(1\le j\le m\),
+\[
+j\le m\le n/2&lt;p,\qquad
+0\le n-dj\le n-d&lt;p.
+\]
+Both denominator factorials in (16) are therefore \(p\)-adic units. Every nonleading nonzero coefficient has valuation exactly one when \(y=c\) is a unit; the zero coefficients are divisible by every power of \(p\). In particular the constant coefficient has valuation one, so Eisenstein's criterion proves the specialization statement. The same argument works for the Gauss valuation on \(\mathbb Q(y)\), with residue field \(\mathbb F_p(y)\). Equivalently, specialization at \(y=1\) suffices because the polynomial is monic in \(X\).</p>
+<p>The degree-\(m\) folded polynomial
+\[
+g(Z)=\sum_{j=0}^{m}\frac{n!}{j!(n-dj)!}Z^{m-j}
+\]
+is Eisenstein at the same prime. This is compatible with the earlier factor correspondence. For each fixed \(d\), (17) supplies infinitely many indices; it covers every \(n\in[p,p+d-1]\) with \(n&lt;2p\).</p>
+<p>There is also a group consequence: the arithmetic group contains a cycle of length \(dm=n-r\). If \(p\nmid dm\), the Eisenstein extension is totally and tamely ramified of degree \(dm\), and tame inertia gives that cycle. If \(p\mid dm\), then \(dm=p\), because \(dm\le n&lt;2p\); transitivity and Cauchy's theorem give a \(p\)-cycle. This applies both over \(\mathbb Q(y)\) and to the indicated rational specializations. The geometric group over algebraically closed constants remains the previously determined simultaneous-rotation group \(C_d\). The complete arithmetic group for arbitrary \((n,d)\) still requires the constant-field calculation described in the original Gould–Hopper notes.</p>
+</section>
+
+<section aria-labelledby="pade-gould-sources">
+<h2 id="pade-gould-sources">Sources for the coefficient and group inputs</h2>
+<ul>
+<li>J. Cullinan and N. Scheel, <em>On the arithmetic of Padé approximants to the exponential function</em>, <em>J. Ramanujan Math. Soc.</em> <strong>37</strong> (2022), 207–219. <a href="https://arxiv.org/pdf/2007.01329">Author text</a>, equations (1.0.1)–(1.0.3), the joint hypotheses of Theorem 1.0.8 and Proposition 2.0.7, Schur's product (2.0.1), Proposition 2.0.9, and Theorem 2.2.2. <a href="https://mathjournals.org/jrms/2022-037-003/2022-037-003-001.html">Published record</a>.</li>
+<li>J. Nagura, <em>On the interval containing at least one prime number</em>, <em>Proc. Japan Acad.</em> <strong>28</strong> (1952), 177–181. <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">Primary text</a>, main theorem on p. 180.</li>
+<li>G. A. Jones, <em>Primitive permutation groups containing a cycle</em>. <a href="https://arxiv.org/pdf/1209.5169">Author text</a>, Theorem 1.1, the classical Jordan prime-cycle theorem.</li>
+<li>N. Raza, U. Zainab, S. Araci and A. Esi, <em>Identities involving 3-variable Hermite polynomials arising from umbral method</em>, <em>Adv. Difference Equ.</em> (2020), article 640. <a href="https://doi.org/10.1186/s13662-020-03102-0">Primary text</a>, equations (15)–(16), for the Gould–Hopper definition. The Eisenstein deductions above are proved here from that series.</li>
+</ul>
+</section>
