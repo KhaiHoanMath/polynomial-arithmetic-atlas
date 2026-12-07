@@ -1,0 +1,69 @@
+<h2 id="binary-stern-frobenius">Every factor degree modulo two for the Stern \((0,1)\)-polynomials</h2>
+<p>Here the convention is the Dilcher–Stolarsky recurrence</p>
+\[
+a(0;X)=0,\qquad a(1;X)=1,\qquad
+a(2n;X)=a(n;X^2),\qquad
+a(2n+1;X)=Xa(n;X^2)+a(n+1;X^2).
+\]
+<p>For an odd integer \(d&gt;1\), put</p>
+\[
+e_d=\min\{r\ge1:2^r\equiv1\text{ or }-1\pmod d\}.
+\]
+<p><strong>Theorem.</strong> For every odd \(n\ge3\), the reduction of \(a(n;X)\) modulo two is squarefree. For each divisor \(d&gt;1\) of \(n\), it has exactly \(\varphi(d)/(2e_d)\) irreducible factors of degree \(e_d\). The contributions of all such divisors give its entire factorization degree pattern. Consequently two is unramified in its splitting field over \(\mathbb Q\), and a Frobenius element at two has cycle type</p>
+\[
+\prod_{\substack{d\mid n\\d&gt;1}}
+e_d^{\,\varphi(d)/(2e_d)}.
+\tag{1}
+\]
+<p>In particular, the reduction itself is irreducible exactly when \(n=p\) is an odd prime and</p>
+\[
+\langle2,-1\rangle=(\mathbb Z/p\mathbb Z)^\times.
+\tag{2}
+\]
+<p>Whenever (2) holds, \(a(p;X)\) is irreducible over \(\mathbb Q\). Condition (2) includes both the case that two is a primitive root and the case that \(\operatorname{ord}_p(2)=(p-1)/2\) is odd. The second case applies, for example, to \(p=7,23,47,71\). No assertion that there are infinitely many primes satisfying (2) is needed.</p>
+
+<h3>Proof of the complete reduction formula</h3>
+<p>In \(\mathbb F_2[X]\), define \(F_0=0\), \(F_1=1\), and \(F_{n+1}=F_n+XF_{n-1}\). The standard addition identities, or the two characteristic roots, give</p>
+\[
+F_{2n}=F_n^2,\qquad F_{2n+1}=XF_n^2+F_{n+1}^2.
+\]
+<p>These are exactly the defining binary recurrences after reduction modulo two, since \(g(X^2)=g(X)^2\) in characteristic two. Hence</p>
+\[
+a(n;X)\bmod2=F_n(X).
+\tag{3}
+\]
+<p>Let \(\zeta\ne1\) be an \(n\)-th root of unity in \(\overline{\mathbb F}_2\), and set</p>
+\[
+x_\zeta=\frac{\zeta}{(1+\zeta)^2}
+=\frac1{\zeta+\zeta^{-1}}.
+\tag{4}
+\]
+<p>The two roots \(\lambda=\zeta/(1+\zeta)\), \(\mu=1/(1+\zeta)\) of \(Z^2+Z+x_\zeta\) have sum one. Thus the characteristic-root formula for the recurrence is \(F_n(x_\zeta)=\lambda^n+\mu^n=0\). All denominators in (4) are nonzero because \(n\) is odd. Moreover</p>
+\[
+x_\zeta=x_\eta\quad\Longleftrightarrow\quad
+\eta=\zeta\text{ or }\eta=\zeta^{-1}.
+\]
+<p>There are therefore \((n-1)/2\) distinct values in (4). This equals \(\deg a(n;X)\), so they are all roots and the reduction is squarefree.</p>
+<p>Frobenius sends \(x_\zeta\) to \(x_{\zeta^2}\). If \(\zeta\) has order \(d\), its orbit has length precisely \(e_d\), by the equality criterion above. The \(\varphi(d)\) primitive \(d\)-th roots give \(\varphi(d)/2\) distinct values, hence \(\varphi(d)/(2e_d)\) orbits. Different orders give disjoint sets. This proves the factor degrees and (1). Since the polynomial is monic and its reduction is squarefree, its discriminant is odd, which justifies the stated unramified Frobenius interpretation.</p>
+<p>If \(n\) is composite, at least two divisors \(d&gt;1\) occur, so the reduction is reducible. If \(n=p\), there is one factor precisely when \(e_p=(p-1)/2\), equivalently (2). Irreducibility over \(\mathbb Q\) follows by reduction. In a cyclic group, (2) says either that two generates the group or that it generates the subgroup of index two while \(-1\) lies outside that subgroup; the latter is equivalent to \(\operatorname{ord}_p(2)=(p-1)/2\) being odd.</p>
+
+<h2 id="binary-stern-dyadic-stability">Irreducibility in every dyadic tower from an odd-degree seed</h2>
+<p><strong>General lemma.</strong> Let \(f\in\mathbb Z[X]\) be monic, irreducible, of odd degree, and satisfy \(f(0)=1\). Then \(f(X^{2^j})\) is irreducible over \(\mathbb Q\) for every \(j\ge0\).</p>
+<p><strong>Proof.</strong> If \(\alpha\) is a root and \(E=\mathbb Q(\alpha)\) has odd degree \(d\), then \(N_{E/\mathbb Q}(\alpha)=-1\). Thus \(\alpha\) cannot be a square in \(E\). It cannot equal \(-4\beta^4\) either: that equality would imply</p>
+\[
+-1=(-4)^dN_{E/\mathbb Q}(\beta)^4,
+\qquad N_{E/\mathbb Q}(\beta)^4=2^{-2d},
+\]
+<p>whereas a fourth power in \(\mathbb Q\) has two-adic valuation divisible by four and \(-2d\) does not. Capelli's binomial criterion therefore makes \(X^{2^j}-\alpha\) irreducible over \(E\): for a power of two its only possible obstructions are a square \(\alpha\), and, when \(j\ge2\), a representation \(\alpha=-4\beta^4\). A root \(\beta_j\) of that binomial satisfies \(\alpha=\beta_j^{2^j}\), so the tower law gives \([\mathbb Q(\beta_j):\mathbb Q]=d2^j\). This is the degree of \(f(X^{2^j})\), proving the lemma.</p>
+<p><strong>Stern consequence.</strong> If \(h\equiv3\pmod4\) and \(a(h;X)\) is irreducible, then</p>
+\[
+a(2^jh;X)=a(h;X^{2^j})
+\quad\text{is irreducible for every }j\ge0.
+\tag{5}
+\]
+<p>Indeed its seed has degree \((h-1)/2\), which is odd, and constant term one. Combining (2) and (5) gives every tower \(a(2^jp;X)\) for primes \(p\equiv3\pmod4\) satisfying \(\langle2,-1\rangle=(\mathbb Z/p\mathbb Z)^\times\). Thus, for example, all the towers with seeds \(19,23,47,59,67,71\) are irreducible. These statements do not determine their full Galois groups. The group information here is precisely the Frobenius cycle type (1) at the odd seed.</p>
+
+<h3>Attribution, scope, and verification</h3>
+<p>The characteristic-two correspondence (3) is the Fibonacci form of the Chebyshev congruence in Dilcher–Stolarsky, <em>A polynomial analogue to the Stern sequence</em>, International Journal of Number Theory 3 (2007), 85–103, equation (6.2). Dilcher–Ericksen, <em>Reducibility and irreducibility of Stern (0,1)-polynomials</em>, Communications in Mathematics 22 (2014), 77–102, Proposition 1, records the primitive-root sufficient condition; their Proposition 20 and its proof, pp. 96–98, give odd discriminant and repeat the Chebyshev congruence. The complete orbit count and its sharper sufficient condition are supplied above as deductions from that correspondence, with no priority claim. The 2015 paper <em>Factors and irreducibility of generalized Stern polynomials</em> studies the larger substitution family and provides further cyclotomic factor results.</p>
+<p>Sources: <a href="https://doi.org/10.1142/S179304210700081X">Dilcher–Stolarsky (2007)</a>; <a href="https://cm.osu.cz/sites/default/files/contents/22-1/cm022-2014-1_77-102.pdf">Dilcher–Ericksen (2014), primary journal PDF</a>; <a href="https://math.colgate.edu/~integers/p50/p50.pdf">Dilcher–Ericksen (2015), primary journal PDF</a>. Capelli's criterion is A. Capelli, <em>Sulla riduttibilit&agrave; della funzione \(x^n-A\) in un campo qualunque di razionalit&agrave;</em>, Mathematische Annalen 54 (1901), 602–603; the field-theoretic statement and reference are also recorded in the introduction of <a href="https://www.mathe2.uni-bayreuth.de/stoll/papers/SaShSt.pdf">Sawin–Shusterman–Stoll, <em>Irreducibility of polynomials with a large gap</em></a>.</p>
+<p>The accompanying verifier <code>scripts/research_binary_stern_certificates.py</code> compares the original recurrence with the Fibonacci formula and checks the exact modular factor-degree pattern at every odd index through 301. These finite checks support the identities and normalization; the unbounded statements follow from the proofs above.</p>

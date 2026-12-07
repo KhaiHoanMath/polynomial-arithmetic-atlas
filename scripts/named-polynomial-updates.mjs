@@ -14,11 +14,56 @@ function insertSection(html,section){
   return html.replace(marker,section+marker);
 }
 
-export async function applyNamedUpdates({root,pages,titles,layout,math,siteURL}){
-  const folder=new URL('content/named-updates/2026-12-07/',root);
-  const update=JSON.parse(await readFile(new URL('entries.json',folder),'utf8'));
-  const page='named-polynomials/notes/continuation-2026-12-07.html';
-  const title='Prime-power Padé polynomials, Stern towers and further exact groups';
+const editions=[
+  {folder:'2026-12-07',manifest:'entries.json',slug:'continuation-2026-12-07',
+   title:'Prime-power Padé polynomials, Stern towers and further exact groups',
+   description:'Exact Galois groups for Stern dyadic towers, prime-power Padé polynomials, and further arithmetic and geometric ranges.',
+   heading:'Further proved ranges · 7 December 2026'},
+  {folder:'2026-12-07-second',manifest:'pade-diagonals.json',slug:'pade-near-diagonals',
+   title:'Five complete Padé diagonals',
+   relatedChapters:['guide','continuation-2026-12-07'],
+   description:'Irreducibility in every degree and exact alternating or symmetric groups on five adjacent Padé diagonals.'},
+  {folder:'2026-12-07-second',manifest:'gould-hopper.json',slug:'gould-hopper-arithmetic',
+   title:'Complete arithmetic groups for a Gould–Hopper band',
+   relatedChapters:['additional','continuation-2026-12-07'],
+   description:'Full arithmetic Galois actions, geometric groups, constant fields and explicit rational specializations in a uniform Gould–Hopper band.'},
+  {folder:'2026-12-07-second',manifest:'stern.json',slug:'stern-complete-families',
+   title:'Complete factorizations and Galois groups for two Stern families',
+   relatedChapters:['euler'],
+   description:'Exact irreducible factors and complete splitting groups for two unbounded families of ordinary Stern polynomials.'},
+  {folder:'2026-12-07-second',manifest:'binary-stern.json',slug:'binary-stern-arithmetic',
+   title:'Factor degrees and irreducible towers for Stern (0,1)-polynomials',
+   relatedChapters:['euler','continuation-2026-12-07'],
+   description:'Every factor degree modulo two, a sharper prime-index irreducibility criterion, and complete dyadic irreducibility from odd-degree seeds.'},
+  {folder:'2026-12-07-second',manifest:'quadrinomial.json',slug:'quadrinomial-prime-groups',
+   title:'Prime-degree quadrinomials and every power composition',
+   relatedChapters:['arithmetic'],
+   description:'Full symmetric groups for irreducible Newman quadrinomials of prime degree congruent to three modulo four, and exact groups after every power substitution.'},
+  {folder:'2026-12-07-second',manifest:'rank-three-symmetric.json',slug:'rank-three-symmetric-groups',
+   title:'Galois groups of rank-three symmetric polynomials',
+   relatedChapters:['combinatorial','continuation-2026-12-07'],
+   description:'Full signed groups for balanced Hall–Littlewood, Jack and Macdonald polynomials, and full symmetric groups in further rank-three ranges.'},
+  {folder:'2026-12-07-second',manifest:'heron.json',slug:'heron-galois-groups',
+   title:'Generalized Heron polynomials through the hexagon',
+   relatedChapters:['additional'],
+   description:'Absolute irreducibility in every polygon size and complete arithmetic and geometric Galois groups through the hexagon.'}
+];
+
+export async function applyNamedUpdates(context){
+  for(const edition of editions)await applyEdition({...context,edition});
+  const file='named-polynomials.html';
+  const html=context.pages[file]();
+  const additions=editions.filter(e=>e.folder==='2026-12-07-second');
+  const index=`<details class="named-reader"><summary>Further proved ranges · 7 December 2026</summary><div class="named-prose"><p>Seven new chapters give complete proofs for the parameter ranges in their statements. The catalogue retains partial or open status wherever the broader family remains unresolved.</p><ul>${additions.map(e=>`<li><a href="named-polynomials/notes/${e.slug}.html">${esc(e.title)}</a></li>`).join('')}</ul></div></details>`;
+  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
+}
+
+async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
+  const folder=new URL(`content/named-updates/${edition.folder}/`,root);
+  const update=JSON.parse(await readFile(new URL(edition.manifest,folder),'utf8'));
+  const page=`named-polynomials/notes/${edition.slug}.html`;
+  const relativePage=`notes/${edition.slug}.html`;
+  const {title,description}=edition;
   const chapterCount=Object.keys(pages).filter(file=>/^named-polynomials\/notes\/[^/]+\.html$/.test(file)).length+1;
   let catalogue=pages['named-polynomials.html']();
   for(const row of update.entries){
@@ -68,25 +113,32 @@ export async function applyNamedUpdates({root,pages,titles,layout,math,siteURL})
   }
   const headings=[...bodies.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
   const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · 7 December 2026</p><h1>${title}</h1><p class="page-summary">Complete proofs for the parameter ranges stated below, with primary-source attribution and exact finite certificates.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
-  const description='Exact Galois groups for Stern dyadic towers, prime-power Padé polynomials, and further arithmetic and geometric ranges.';
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');
   pages[page]=()=>rendered;
   titles[page]=title;
 
-  const summary=`<section class="container narrow page-content"><h2>Further proved ranges · 7 December 2026</h2><p>${math(update.summary)}</p><ul>${update.entries.map(r=>`<li><a href="../named-polynomials.html#item-${r.id}">${esc(r.title)}</a>: ${math(r.summary)}</li>`).join('')}</ul><p><a href="notes/continuation-2026-12-07.html">Complete statements, proofs and exact certificates</a>.</p><p>The conclusions apply to the displayed parameters. The broader family entries retain their remaining open or partial scopes.</p></section>`;
+  for(const chapter of edition.relatedChapters??[]){
+    const file=`named-polynomials/notes/${chapter}.html`;
+    if(!pages[file])throw Error('Missing related proof chapter: '+chapter);
+    const old=pages[file]();
+    const continuation=`<section class="container narrow page-content"><h2>${esc(title)}</h2><p>${math(update.summary)}</p><p><a href="${edition.slug}.html">Read the complete statements and proofs</a>.</p></section>`;
+    pages[file]=()=>insertSection(old,continuation);
+  }
+
+  const summary=`<section class="container narrow page-content"><h2>${esc(edition.heading??title)}</h2><p>${math(update.summary)}</p><ul>${update.entries.map(r=>`<li><a href="../named-polynomials.html#item-${r.id}">${esc(r.title)}</a>: ${math(r.summary)}</li>`).join('')}</ul><p><a href="${relativePage}">Complete statements, proofs and exact certificates</a>.</p><p>The conclusions apply to the displayed parameters. The broader family entries retain their remaining open or partial scopes.</p></section>`;
   for(const name of ['proofs','contributions','review']){
     const file=`named-polynomials/${name}.html`;
     let old=pages[file]();
     if(name==='proofs'){
       old=old.replace(/\b\d+ chapters\b/g,`${chapterCount} chapters`);
-      old=once(old,/(<ol class="named-chapter-directory">[\s\S]*?)(<\/ol>)/,(_,a,b)=>a+`<li><span>${chapterCount}</span><a href="notes/continuation-2026-12-07.html">${esc(title)}</a></li>`+b,'proof chapter directory');
+      old=once(old,/(<ol class="named-chapter-directory">[\s\S]*?)(<\/ol>)/,(_,a,b)=>a+`<li><span>${chapterCount}</span><a href="${relativePage}">${esc(title)}</a></li>`+b,'proof chapter directory');
     }
     if(name==='review')old=old.replace('The public repository builds the family section from finished HTML; editable catalogue and proof inputs are kept out of the publication branch.','The repository retains the build inputs needed to maintain this edition; the published website contains the rendered pages and display assets.');
     pages[file]=()=>insertSection(old,summary);
   }
-  const sources=`<section class="container narrow page-content"><h2>Sources checked for the 7 December continuation</h2><ul>${update.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('')}</ul><p><a href="notes/continuation-2026-12-07.html">Proofs and source comparisons</a>.</p></section>`;
+  const sources=`<section class="container narrow page-content"><h2>${esc(edition.slug==='continuation-2026-12-07'?'Sources checked for the 7 December continuation':title+' · sources')}</h2><ul>${update.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('')}</ul><p><a href="${relativePage}">Proofs and source comparisons</a>.</p></section>`;
   const sourcePage=pages['named-polynomials/sources.html']().replace(/\b\d+ distinct source URLs/g,'Source URLs');
   pages['named-polynomials/sources.html']=()=>insertSection(sourcePage,sources);
 }

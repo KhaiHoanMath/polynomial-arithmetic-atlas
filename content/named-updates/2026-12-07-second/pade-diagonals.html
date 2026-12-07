@@ -1,0 +1,183 @@
+<section aria-labelledby="pade-five-diagonals">
+<h2 id="pade-five-diagonals">Five complete lines in the exponential Padé table</h2>
+<p>For integers \(n\ge1\), \(v\ge0\), write
+\[
+F_{n,v}(X)=\sum_{j=0}^{n}\binom{n-j+v}{n-j}\frac{X^j}{j!},
+\qquad H_{n,v}(X)=n!F_{n,v}(X).
+\]
+The numerator of the exponential Padé approximant is \(F_{n,v}(X)\), and its denominator is \(F_{v,n}(-X)\). Multiplication by a nonzero rational number and the substitution \(X\mapsto-X\) preserve irreducibility and the splitting field.</p>
+<p><strong>Theorem.</strong> For every integer \(n\ge1\) and every \(\beta\in\{0,1,2,3,4\}\), the polynomial
+\[
+P_{n,\beta}(X):=H_{n,n+\beta-1}(X)
+=\sum_{j=0}^{n}\binom nj
+\frac{(2n+\beta-j-1)!}{(n+\beta-1)!}X^j
+\tag{PD1}
+\]
+is irreducible over \(\mathbb Q\). For \(n\ge2\), its Galois group is \(A_n\) in exactly the cases below and is \(S_n\) in every other case.</p>
+<table>
+<thead><tr><th>\(\beta\)</th><th>Padé line</th><th>Exactly when the group is \(A_n\)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>\(v=n-1\)</td><td>\(n\) is an odd square.</td></tr>
+<tr><td>1</td><td>\(v=n\)</td><td>Never; the group is always \(S_n\).</td></tr>
+<tr><td>2</td><td>\(v=n+1\)</td><td>\(n\equiv0\pmod4\), or \((n+1)/2\) is the square of an odd integer.</td></tr>
+<tr><td>3</td><td>\(v=n+2\)</td><td>Never; the group is always \(S_n\).</td></tr>
+<tr><td>4</td><td>\(v=n+3\)</td><td>\(n\) is odd and \(n+3\) is a square; or \(n\) is even and \(2(n+1)(n+2)\) is a square.</td></tr>
+</tbody>
+</table>
+<p>In degree one, \(P_{1,\beta}=X+\beta+1\) has trivial group. Thus both neighboring diagonals are completely determined in every positive degree. In particular, the upper neighbor has group \(S_2\) at \(n=2\), and group \(A_{2^a}\) at every \(n=2^a\) with \(a\ge2\).</p>
+<p>The irreducibility input for \(1\le\beta\le4\) is the theorem of Jindal–Laishram, published in 2022. The remaining even degrees on the line \(\beta=0\) follow below from their factorization dichotomy and a positive integral. The alternating containment and all discriminant reductions are proved independently here. These are complete determinations on the five stated lines; the two independent Padé indices outside these lines retain their separate arithmetic questions.</p>
+</section>
+
+<section aria-labelledby="pade-even-positivity">
+<h2 id="pade-even-positivity">The normalization and the positive-integral completion</h2>
+<p>Jindal–Laishram include an extra factor \((-1)^n\) in their Laguerre convention. With precisely that convention, their monic polynomial is
+\[
+n!L_n^{(-2n-\beta)}(X)=P_{n,\beta}(X).
+\tag{PD2}
+\]
+This identity follows directly from their displayed factorial coefficients, so no change of parameter, reciprocal polynomial or conjectural identification is involved.</p>
+<p>Theorem 1.1(i) of their paper gives irreducibility for \(\beta=1,2,3,4\). Theorem 1.1(ii) gives the following two facts for \(\beta=0\): every degree is either irreducible or has a linear factor and an irreducible factor of degree \(n-1\); every odd degree is irreducible. The same statement is explicitly displayed as Theorem 3 on slide 9 of Jindal's 2023 author presentation, PDF page 32. The dichotomy has no excluded degrees. We need no condition on the largest power of two dividing \(n\).</p>
+<p>For all integers \(n,v\ge0\), direct expansion of the integrand gives
+\[
+H_{n,v}(x)=\frac1{v!}\int_0^{\infty}t^v(x+t)^n e^{-t}\,dt.
+\tag{PD3}
+\]
+Indeed the coefficient of \(x^j\) on the right is
+\(\binom nj(v+n-j)!/v!\), exactly the coefficient of \(H_{n,v}\). If \(n\) is even, the integrand is nonnegative for real \(x\), and is strictly positive for every \(t&gt;0\) except possibly the single point \(t=-x\). Consequently
+\[
+H_{n,v}(x)&gt;0\qquad(x\in\mathbb R,\ n\text{ even}).
+\tag{PD4}
+\]
+In particular \(P_{n,0}=H_{n,n-1}\) has no real root and hence no rational linear factor. The alternative in Jindal–Laishram's dichotomy is impossible. This proves irreducibility for every even \(n\), completing the lower neighbor in every degree. This positivity argument is the deduction supplied here; the factorization dichotomy is the cited literature input.</p>
+</section>
+
+<section aria-labelledby="pade-five-groups">
+<h2 id="pade-five-groups">Alternating containment for all five lines</h2>
+<p>Write \(a_j\) for the coefficient in (PD1). Suppose there is a prime \(q\) with
+\[
+\frac{2n+3}{3}&lt;q\le n-3.
+\tag{PD5}
+\]
+For the degrees considered below, \(q^2&gt;2n+3\). These inequalities imply \(q&gt;n/2\), \(q&gt;(n+\beta-1)/2\), \(q\le n+\beta-1\), and
+\(2q&lt;2n+\beta-1&lt;3q\) for all \(0\le\beta\le4\). Legendre's formula therefore gives
+\[
+v_q(a_j)=
+\left\lfloor\frac{2n+\beta-1-j}{q}\right\rfloor
+-\left\lfloor\frac jq\right\rfloor
+-\left\lfloor\frac{n-j}{q}\right\rfloor.
+\tag{PD6}
+\]
+The terms \(v_q(n!)=1\) and \(v_q((n+\beta-1)!)=1\) cancel.</p>
+<p>At \(j=0\), (PD6) equals one. At every \(q\le j\le n\), it is zero. For \(0&lt;j&lt;q\), it is at least one: when \(j\le n-q\), the first floor is at least two and the last floor is one; when \(j&gt;n-q\), the last floor is zero and the first floor is at least one. Thus the Newton polygon has vertices
+\[
+(0,1),\quad(q,0),\quad(n,0).
+\tag{PD7}
+\]
+The denominator \(q\) of the nonzero slope divides the ramification index of a local splitting field, and hence divides the order of the rational Galois group. An element of order \(q\), supplied by Cauchy's theorem, must act as a single \(q\)-cycle because \(n&lt;2q\).</p>
+<p>Irreducibility makes the group transitive. A transitive subgroup of \(S_n\) containing a prime cycle of length \(q&gt;n/2\) is primitive: in a nontrivial block system, both the number of blocks and the size of a block are smaller than \(q\); a permutation of order \(q\) would consequently fix every block and every point. Jordan's prime-cycle theorem now gives \(A_n\), since \(q\le n-3\). This is the classical theorem stated as Theorem 1.1 in Jones's cited paper.</p>
+<p>For every \(n\ge37\), Nagura's theorem applied at \(x=(2n+3)/3&gt;25\) supplies a prime
+\[
+\frac{2n+3}{3}&lt;q&lt;\frac{4n+6}{5}&lt;n-3.
+\tag{PD8}
+\]
+It also satisfies \(q^2&gt;2n+3\). This proves alternating containment in all five families in every degree at least 37. The following primes handle most remaining degrees by the identical calculation.</p>
+<table>
+<thead><tr><th>Degrees \(n\)</th><th>Prime \(q\)</th></tr></thead>
+<tbody>
+<tr><td>14</td><td>11</td></tr>
+<tr><td>16, 17</td><td>13</td></tr>
+<tr><td>20, 21, 22, 23</td><td>17</td></tr>
+<tr><td>24, 25, 26</td><td>19</td></tr>
+<tr><td>27, 28, 29, 30, 31, 32</td><td>23</td></tr>
+<tr><td>33, 34, 35, 36</td><td>29</td></tr>
+</tbody>
+</table>
+<h3>Exact certificates for the remaining degrees</h3>
+<p>In the table below, each entry is a prime \(\ell\) at which \(P_{n,\beta}\) has a squarefree factorization containing exactly one irreducible factor of the indicated degree \(q\), with every other factor degree coprime to \(q\). A suitable power of its Frobenius permutation is therefore a single \(q\)-cycle. The row \(n=6\) supplies two primes, first for a 5-cycle and then for a 3-cycle. The repository verifier stores all factors explicitly, multiplies them back to (PD1), and certifies their irreducibility with the finite-field Rabin criterion; it does not use a Galois-group computation as a black box.</p>
+<table>
+<thead><tr><th>\(n\)</th><th>Cycle length \(q\)</th><th>\(\beta=0\)</th><th>\(\beta=1\)</th><th>\(\beta=2\)</th><th>\(\beta=3\)</th><th>\(\beta=4\)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>3</td><td>17</td><td>13</td><td>13</td><td>17</td><td>17</td></tr>
+<tr><td>5</td><td>2</td><td>17</td><td>17</td><td>29</td><td>61</td><td>19</td></tr>
+<tr><td>6</td><td>5; 3</td><td>19; 31</td><td>17; 41</td><td>17; 19</td><td>29; 19</td><td>23; 31</td></tr>
+<tr><td>7</td><td>3</td><td>19</td><td>61</td><td>67</td><td>19</td><td>19</td></tr>
+<tr><td>8</td><td>5</td><td>43</td><td>23</td><td>47</td><td>43</td><td>29</td></tr>
+<tr><td>9</td><td>5</td><td>41</td><td>29</td><td>41</td><td>29</td><td>73</td></tr>
+<tr><td>10</td><td>7</td><td>59</td><td>53</td><td>43</td><td>29</td><td>43</td></tr>
+<tr><td>11</td><td>7</td><td>31</td><td>149</td><td>31</td><td>43</td><td>67</td></tr>
+<tr><td>12</td><td>7</td><td>41</td><td>89</td><td>29</td><td>37</td><td>59</td></tr>
+<tr><td>13</td><td>7</td><td>31</td><td>41</td><td>37</td><td>97</td><td>37</td></tr>
+<tr><td>15</td><td>11</td><td>37</td><td>41</td><td>41</td><td>131</td><td>67</td></tr>
+<tr><td>18</td><td>11</td><td>71</td><td>193</td><td>71</td><td>43</td><td>197</td></tr>
+<tr><td>19</td><td>11</td><td>61</td><td>173</td><td>43</td><td>67</td><td>67</td></tr>
+</tbody>
+</table>
+<p>For \(n\ge8\) in this table, \(n/2&lt;q\le n-3\), so the preceding primitivity and Jordan argument applies. Degree seven is primitive because its degree is prime, and its 3-cycle fixes four points. In degree six the 5-cycle gives primitivity, after which the 3-cycle gives \(A_6\). Degree five is primitive and the displayed transposition gives \(S_5\). In degree four, a transitive subgroup containing a 3-cycle has order divisible by twelve and therefore contains \(A_4\). In degrees two and three every transitive group already contains \(A_n\). All degrees are now covered independently of any theorem with a joint irreducibility hypothesis for two Padé polynomials.</p>
+</section>
+
+<section aria-labelledby="pade-five-discriminants">
+<h2 id="pade-five-discriminants">Exact discriminant squareclasses</h2>
+<p>Schur's discriminant formula in the monic normalization (PD1) is
+\[
+\Delta_{n,\beta}=
+\prod_{j=2}^{n}j^j(j-2n-\beta)^{j-1}.
+\tag{PD9}
+\]
+Every factor is nonzero. Write \(a\sim b\) when \(a/b\) is a nonzero rational square, and put \(h=\lfloor n/2\rfloor\). Removing the even exponents in (PD9) gives
+\[
+\Delta_{n,\beta}\sim
+(-1)^h
+\prod_{\substack{1\le j\le n\\j\text{ odd}}}j
+\prod_{\substack{2\le j\le n\\j\text{ even}}}(2n+\beta-j).
+\tag{PD10}
+\]
+Cancellation of the two products yields the following exact squareclass table.</p>
+<table>
+<thead><tr><th>\(\beta\)</th><th>\(n\) even</th><th>\(n\) odd</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>\((-1)^h2\)</td><td>\((-1)^h n\)</td></tr>
+<tr><td>1</td><td>\((-1)^h(2n-1)!!\)</td><td>\((-1)^h(2n-1)!!\)</td></tr>
+<tr><td>2</td><td>\((-1)^h\)</td><td>\((-1)^h(n+1)/2\)</td></tr>
+<tr><td>3</td><td>\((-1)^h(2n+1)!!/(n+1)\)</td><td>\((-1)^h(2n+1)!!/(n+2)\)</td></tr>
+<tr><td>4</td><td>\((-1)^h2(n+1)(n+2)\)</td><td>\((-1)^h(n+3)\)</td></tr>
+</tbody>
+</table>
+<p>For example, for \(\beta=4\) and \(n=2m\), the unsigned product in (PD10) is
+\[
+\frac{(2m)!(2m+1)!}{m!(m+1)!}
+\sim 2(n+1)(n+2).
+\]
+For \(n=2m+1\) it is
+\[
+\frac{(2m+1)!(2m+2)!}{m!(m+2)!}
+\sim n+3.
+\]
+The other rows follow by the same factorial cancellation. These calculations determine the groups directly, without importing an alternating-case list.</p>
+<h3>Why the two odd-offset rows are always symmetric</h3>
+<p>For \(\beta=1\) and \(n\ge2\), Bertrand's postulate gives a prime \(n&lt;p&lt;2n\). That prime occurs exactly once in \((2n-1)!!\), so the discriminant cannot be a square.</p>
+<p>For \(\beta=3\) and even \(n\), choose a prime \(n+1&lt;p&lt;2n+2\), again by Bertrand's postulate. It occurs exactly once in \((2n+1)!!\) and does not divide the removed factor \(n+1\). For odd \(n\equiv3\pmod4\), the discriminant is negative. For odd \(n\equiv1\pmod4\), \(n\ge25\), Nagura supplies a prime
+\[
+n+2&lt;p&lt;\frac65(n+2)&lt;2n+1,
+\]
+which occurs exactly once in the quotient \((2n+1)!!/(n+2)\). The five remaining degrees \(n=5,9,13,17,21\) use \(p=11,13,17,23,29\), respectively. Thus this row too is always nonsquare for \(n\ge2\).</p>
+<h3>Reading off the alternating cases</h3>
+<p>For \(\beta=0\), the even row is nonsquare; the odd row is square exactly when \(n\) is an odd square. For \(\beta=2\), the even row is square exactly when \(4\mid n\); in odd degree the square root of \((n+1)/2\) must be odd to give positive sign. For \(\beta=4\), an odd-degree square requires \(n+3\) to be an even square, which automatically makes \((-1)^h=1\). In even degree, \(2(n+1)(n+2)\) is a square precisely when
+\[
+n+1=a^2,\qquad n+2=2b^2
+\tag{PD11}
+\]
+for positive integers \(a,b\); this follows because consecutive integers are coprime and \(n+1\) is odd. Then \(a\) is odd, so \(8\mid n\) and the sign is again positive. Equivalently, the even branch is the negative Pell equation \(a^2-2b^2=-1\), with \(n=a^2-1&gt;0\). For example, \(n=48\) gives \(a=7,b=5\) and group \(A_{48}\); the odd branch starts at \(n=13\), with group \(A_{13}\).</p>
+<p>Since alternating containment was already established, a square discriminant gives exactly \(A_n\) and a nonsquare gives exactly \(S_n\). This proves the theorem's complete group classification.</p>
+</section>
+
+<section aria-labelledby="pade-five-sources">
+<h2 id="pade-five-sources">Sources and verification scope</h2>
+<ul>
+<li>A. Jindal and S. Laishram, <em>Families of Laguerre polynomials with alternating group as Galois group</em>, <em>Journal of Number Theory</em> <strong>241</strong> (2022), 387–429, <a href="https://doi.org/10.1016/j.jnt.2022.04.001">doi:10.1016/j.jnt.2022.04.001</a>. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0022314X22001068">Publisher introduction and theorem preview</a>, Theorem 1.1(i)–(ii), and the displayed coefficient formula for \(f_n^{(\beta)}\). <a href="https://digitalcommons.isical.ac.in/journal-articles/2870/">Institutional publication record</a>.</li>
+<li>A. Jindal, <em>Irreducibility and Galois groups of Laguerre Polynomials</em>, author presentation, 28 April 2023. <a href="https://ntrg.math.unideb.hu/AJ2023Talk.pdf#page=32">Slide 9, PDF page 32</a>, Theorem 3, for the full irreducibility and factorization statement. Only that theorem is used from the presentation; the discriminant classifications are derived in (PD9)–(PD11).</li>
+<li>J. Cullinan and N. Scheel, <em>On the arithmetic of Padé approximants to the exponential function</em>, <em>J. Ramanujan Math. Soc.</em> <strong>37</strong> (2022), 207–219. <a href="https://arxiv.org/pdf/2007.01329">Author text</a>, equations (1.0.1)–(1.0.3) for the Padé normalization and (2.0.1) for Schur's discriminant formula.</li>
+<li>J. Nagura, <em>On the interval containing at least one prime number</em>, <em>Proc. Japan Acad.</em> <strong>28</strong> (1952), 177–181. <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">Primary text</a>, theorem on p. 180.</li>
+<li>G. A. Jones, <em>Primitive permutation groups containing a cycle</em>. <a href="https://arxiv.org/pdf/1209.5169">Author text</a>, Theorem 1.1, the classical Jordan prime-cycle theorem.</li>
+</ul>
+<p>The positive integral, the alternating-containment argument, and the squareclass simplifications are proved in this chapter. The exact repository verifier checks all seventy modular certificates, every remaining bounded Newton case, the coverage of degrees below 37, and the discriminant reductions. The published forty-three-page irreducibility proof is used as a literature theorem; it is not represented as a new proof or as having been independently rederived here.</p>
+</section>

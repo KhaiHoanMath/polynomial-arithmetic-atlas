@@ -53,6 +53,14 @@ for source in sorted((ROOT / "content/diagrams").glob("*.json")):
     REMOVED.extend("assets/diagrams/" + diagram["id"] + ".svg"
                    for diagram in json.loads(source.read_text()))
 
+# Research inputs belong to the repository, never to the website publication.
+REMOVED.extend(source.relative_to(ROOT).as_posix()
+               for source in sorted((ROOT / "content/named-updates").rglob("*"))
+               if source.is_file())
+REMOVED.extend(source.relative_to(ROOT).as_posix()
+               for source in sorted((ROOT / "scripts").glob("research_*.py")))
+REMOVED = list(dict.fromkeys(REMOVED))
+
 def check(item):
     relative, expected = item
     url = urljoin(BASE, relative) + "?release=" + REVISION

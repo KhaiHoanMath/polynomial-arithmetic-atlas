@@ -3,8 +3,8 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 6 December
-2026 contains 68 articles, 121 questions, 411 references, and 20 connected diagrams
+methods, examples, and annotated sources. The edition updated on 7 December
+2026 contains 68 articles, 121 questions, 414 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
@@ -70,6 +70,17 @@ python3 scripts/generate_eulerian.py --check
 python3 scripts/research_sparse_certificates.py
 python3 scripts/research_pade_certificates.py
 python3 scripts/verify_small_symmetric_families.py
+python3 scripts/research_pade_near_diagonals.py
+python3 scripts/research_gould_hopper_band.py
+python3 scripts/research_gould_hopper_quintic.py
+python3 scripts/research_stern_octal_certificates.py
+python3 scripts/research_stern_hexadecimal_certificates.py
+python3 scripts/research_binary_stern_certificates.py
+python3 scripts/research_balanced_symmetric_degenerations.py
+python3 scripts/research_heron_certificates.py
+python3 scripts/research_quadrinomial_inertia_certificates.py
+python3 scripts/research_hall_odd_degenerations.py
+python3 scripts/research_jack_coprime_shapes.py
 ```
 
 Run the rendering, interaction, and content tests with:
@@ -79,8 +90,10 @@ node --test scripts/comments.test.mjs scripts/content-validation.test.mjs script
 ```
 
 The retained Eulerian computation record is `content/data/eulerian.csv`.
-Blank witness or group entries make no assertion. These checks verify particular
-examples, not results for an entire family.
+Blank witness or group entries make no assertion. The finite checks verify exact
+examples, identities and exceptional cases. Claims for unbounded families rely
+on the proofs in the corresponding chapters, with those finite inputs explicitly
+identified.
 
 ## Publication and access
 
