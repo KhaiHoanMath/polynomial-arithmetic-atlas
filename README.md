@@ -23,6 +23,14 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
+The current edition has 479 scoped family records and 59 proof chapters. The
+latest continuation completes every rank-three Hall–Littlewood, Jack and
+Macdonald shape, proves three infinite Bateman families, extends the prime-degree
+quadrinomial classification and all power-composition groups, determines six
+additional binary Stern towers, and completes Gould–Hopper groups throughout
+the folded-degree-two-through-eight range. Exact hypotheses, discriminant or
+conductor tests, and the remaining broader-family gaps are stated in the notes.
+
 The existing named-section pages are stored under `publication/named-polynomials/` as numbered HTML fragments. Concatenating a page directory's fragments in numerical order reconstructs its rendered page. Reviewed continuations are maintained under `content/named-updates/`; `scripts/named-polynomial-updates.mjs` renders their mathematical notation and applies their explicitly scoped catalogue updates. These files are GitHub build inputs, as authorized by the owner. They are not copied into the website. Catalogue fragments end between complete entries; proof fragments end between complete HTML blocks.
 
 Only `dist/` is published. The build includes individual HTML pages, CSS,
@@ -81,12 +89,23 @@ python3 scripts/research_heron_certificates.py
 python3 scripts/research_quadrinomial_inertia_certificates.py
 python3 scripts/research_hall_odd_degenerations.py
 python3 scripts/research_jack_coprime_shapes.py
+python3 scripts/research_bateman_third.py
+python3 scripts/research_bateman_successors.py
+python3 scripts/research_geometric_third.py
+python3 scripts/research_jack_third.py
+python3 scripts/research_sparse_third.py
+python3 scripts/research_hypergeometric_third.py
 ```
+
+The exhaustive degree-257 quadrinomial discriminant certificate is reproduced by
+`python3 scripts/research_sparse_third.py --full-discriminants`. It checks all
+8,128 integer discriminants and records their ordered SHA-256 digest. The
+publication workflow runs this longer check as well as the default certificates.
 
 Run the rendering, interaction, and content tests with:
 
 ```sh
-node --test scripts/comments.test.mjs scripts/content-validation.test.mjs scripts/diagram-validation.test.mjs scripts/diagrams.test.mjs
+node --test scripts/comments.test.mjs scripts/content-validation.test.mjs scripts/diagram-validation.test.mjs scripts/diagrams.test.mjs scripts/named-polynomials.test.mjs
 ```
 
 The retained Eulerian computation record is `content/data/eulerian.csv`.

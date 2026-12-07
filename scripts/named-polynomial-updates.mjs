@@ -46,15 +46,36 @@ const editions=[
   {folder:'2026-12-07-second',manifest:'heron.json',slug:'heron-galois-groups',
    title:'Generalized Heron polynomials through the hexagon',
    relatedChapters:['additional'],
-   description:'Absolute irreducibility in every polygon size and complete arithmetic and geometric Galois groups through the hexagon.'}
+   description:'Absolute irreducibility in every polygon size and complete arithmetic and geometric Galois groups through the hexagon.'},
+  {folder:'2026-12-07-third',manifest:'bateman.json',slug:'bateman-prime-power-groups',
+   title:'Three complete infinite families of terminating Bateman polynomials',
+   relatedChapters:['round2-orthogonal'],
+   description:'Full symmetric groups at odd-exponent odd-prime powers, degrees (p−1)p^r, and degrees p+1, with alternating containment in every irreducible degree at least eight.'},
+  {folder:'2026-12-07-third',manifest:'rank-three-complete.json',slug:'rank-three-complete-groups',
+   title:'Complete rank-three Hall–Littlewood, Jack and Macdonald groups',
+   relatedChapters:['combinatorial','rank-three-symmetric-groups'],
+   supersedes:['rank-three-symmetric-groups'],
+   description:'Every positive-degree rank-three residual is irreducible, with symmetric group except for the precise balanced wreath-product case.'},
+  {folder:'2026-12-07-third',manifest:'sparse-complete.json',slug:'quadrinomial-and-stern-groups',
+   title:'Prime-degree quadrinomials and six complete binary Stern towers',
+   relatedChapters:['arithmetic','euler','quadrinomial-prime-groups','binary-stern-arithmetic'],
+   supersedes:['quadrinomial-prime-groups','binary-stern-arithmetic'],
+   description:'An exact alternating-or-symmetric classification at non-Fermat primes, full power-composition groups, and six additional complete dyadic Stern towers.'},
+  {folder:'2026-12-07-third',manifest:'gould-hopper-extended.json',slug:'gould-hopper-extended-groups',
+   title:'Gould–Hopper groups through folded degree eight and beyond',
+   relatedChapters:['additional','gould-hopper-arithmetic'],
+   supersedes:['gould-hopper-arithmetic'],
+   description:'Complete arithmetic groups in a larger uniform band, an explicit growing-degree region, and new quadratic-boundary results.'}
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   const file='named-polynomials.html';
   const html=context.pages[file]();
-  const additions=editions.filter(e=>e.folder==='2026-12-07-second');
-  const index=`<details class="named-reader"><summary>Further proved ranges · 7 December 2026</summary><div class="named-prose"><p>Seven new chapters give complete proofs for the parameter ranges in their statements. The catalogue retains partial or open status wherever the broader family remains unresolved.</p><ul>${additions.map(e=>`<li><a href="named-polynomials/notes/${e.slug}.html">${esc(e.title)}</a></li>`).join('')}</ul></div></details>`;
+  const additions=editions.filter(e=>e.folder==='2026-12-07-third');
+  const preceding=editions.filter(e=>e.folder==='2026-12-07-second');
+  const chapterLinks=items=>items.map(e=>`<li><a href="named-polynomials/notes/${e.slug}.html">${esc(e.title)}</a></li>`).join('');
+  const index=`<details class="named-reader"><summary>Latest complete results · 7 December 2026</summary><div class="named-prose"><p>The latest four chapters complete the rank-three symmetric-family classification and prove further unbounded Bateman, quadrinomial, Gould–Hopper and binary Stern ranges. Every theorem states its field and parameter scope. Broader family entries retain partial or open status wherever questions remain.</p><ul>${chapterLinks(additions)}</ul><p><strong>Earlier results from the same continuation</strong></p><ul>${chapterLinks(preceding)}</ul></div></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
 }
 
@@ -122,7 +143,11 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   for(const chapter of edition.relatedChapters??[]){
     const file=`named-polynomials/notes/${chapter}.html`;
     if(!pages[file])throw Error('Missing related proof chapter: '+chapter);
-    const old=pages[file]();
+    let old=pages[file]();
+    if(edition.supersedes?.includes(chapter)){
+      const notice=`<aside class="named-latest-result"><p><strong>Later result.</strong> ${math(update.summary)} <a href="${edition.slug}.html">Read the current complete statements</a>. The narrower results below remain valid and supply parts of the proof.</p></aside>`;
+      old=once(old,/<div class="container narrow page-content">/,opening=>opening+notice,'later-result notice');
+    }
     const continuation=`<section class="container narrow page-content"><h2>${esc(title)}</h2><p>${math(update.summary)}</p><p><a href="${edition.slug}.html">Read the complete statements and proofs</a>.</p></section>`;
     pages[file]=()=>insertSection(old,continuation);
   }

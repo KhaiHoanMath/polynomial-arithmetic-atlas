@@ -1,0 +1,84 @@
+<section>
+<h2 id="third-bateman-theorem">Two complete infinite families of terminating Bateman polynomials</h2>
+<p>Use the terminating normalization</p>
+\[
+ Z_n(X)={}_2F_2(-n,n+1;1,1;X)
+ =\sum_{j=0}^n c_jX^j,\qquad
+ c_j=\frac{(-1)^j(n+j)!}{(n-j)!(j!)^3}.
+\]
+<p>This is the \({}_2F_2\) family, distinct from Bateman's Fourier-transform \({}_3F_2\) polynomials.</p>
+<p><strong>Theorem.</strong> Let \(p\) be an odd prime.</p>
+<ol>
+<li>For every \(r\ge0\), the polynomials \(Z_{p^{2r+1}}\) and \(Z_{(p-1)p^r}\) are irreducible over \(\mathbb Q\) and have the full symmetric group on their roots.</li>
+<li>For every \(e\ge1\), \(Z_{p^e}\) is irreducible. Its group is \(A_{p^e}\) if its explicitly given rational discriminant is a square, and \(S_{p^e}\) otherwise. The first assertion removes this square test whenever \(e\) is odd.</li>
+<li>For every \(n\ge8\), irreducibility of \(Z_n\) implies \(A_n\subseteq\operatorname{Gal}(Z_n/\mathbb Q)\). Thus the remaining group question in any irreducible degree is an exact discriminant-square test.</li>
+</ol>
+<p>For the square test, use the coefficient resultant \(\Delta_n=(-1)^{n(n-1)/2}\operatorname{Res}(Z_n,Z_n')/c_n\). This is a rational number determined by the displayed factorial coefficients. The second item is a determination criterion, not a proof that every even-exponent prime power has symmetric group. The earlier exact \(S_n\) certificates through \(n=350\) remain valid. The arguments below add unbounded degree ranges without extrapolating those computations.</p>
+<h3 id="third-bateman-large-cycle">1. Alternating containment from one Newton edge</h3>
+<p>Fix \(n\ge8\), and choose a prime \(q\) with</p>
+\[
+ n/2&lt;q\le n-3.
+\]
+<p>Such a prime exists in every stated degree. For \(n\ge51\), Nagura's theorem applied at \(n/2&gt;25\) gives \(n/2&lt;q&lt;3n/5\le n-3\). For \(8\le n\le50\), respectively use \(q=5,7,11,17,23,29\) on the intervals \([8,9],[10,13],[14,21],[22,33],[34,45],[46,50]\).</p>
+<p>We have \(q^2&gt;2n\). Write \(n=q+s\), \(0&lt;s&lt;q\). The factorial formula gives</p>
+\[
+ v_q(c_j)=\left\lfloor\frac{n+j}{q}\right\rfloor
+ -\left\lfloor\frac{n-j}{q}\right\rfloor
+ -3\left\lfloor\frac jq\right\rfloor.
+\]
+<p>For \(j&lt;q\) this is nonnegative. At \(j=q\) it is \(-1\), and for \(q&lt;j\le n\) it is at least \(-1\). Consequently the first Newton edge joins \((0,0)\) to \((q,-1)\). Its denominator forces the local splitting group to have order divisible by \(q\). Cauchy's theorem gives an element of order \(q\); since \(2q&gt;n\), it is a single \(q\)-cycle.</p>
+<p>If \(Z_n\) is irreducible, its group is transitive and primitive. Indeed, in a nontrivial block system both the number of blocks and each block size are at most \(n/2&lt;q\); a \(q\)-cycle could then act neither on the blocks nor within one. Jordan's theorem now gives \(A_n\), because the cycle fixes at least three points. Only this classical prime-cycle theorem is used, not the classification of finite simple groups.</p>
+<h3 id="third-bateman-prime-powers">2. Odd-prime-power degrees and their local discriminants</h3>
+<p>Let \(n=p^e\), \(e\ge1\), and put \(h=(n-1)/(p-1)\). Legendre's factorial formula gives</p>
+\[
+ v_p(c_0)=0,\qquad v_p(c_n)=-h,\qquad
+ v_p(c_j)=e-v_p(j)-v_p(j!)\quad(0&lt;j&lt;n).
+\]
+<p>Let \(s_p(j)\) be the sum of the base-\(p\) digits of \(j\). The height of an intermediate point above the line from \((0,0)\) to \((n,-h)\) is</p>
+\[
+ e-v_p(j)+\frac{s_p(j)-j/n}{p-1}&gt;0.
+\]
+<p>Also \(p\nmid h\), so this edge has reduced denominator \(n\). Every irreducible factor over \(\mathbb Q_p\) must have degree divisible by \(n\): the polynomial is irreducible already over \(\mathbb Q_p\).</p>
+<p>Every root \(\alpha\) has valuation \(h/n\). In the derivative, the leading term \(nc_n\alpha^{n-1}\) has valuation \(e-h/n\). For \(0&lt;j&lt;n\), the valuation of \(jc_j\alpha^{j-1}\) exceeds it by</p>
+\[
+ jh/n-v_p(j!)=\frac{s_p(j)-j/n}{p-1}&gt;0.
+\]
+<p>There is no cancellation at the unique least-valued term. The identity</p>
+\[
+ \operatorname{disc}(Z_n)
+ =(-1)^{n(n-1)/2}c_n^{n-2}\prod_{Z_n(\alpha)=0} Z_n'(\alpha)
+\]
+<p>therefore gives the exact valuation</p>
+\[
+ v_p\bigl(\operatorname{disc}(Z_n)\bigr)
+ =ne-(n-1)h\equiv e\pmod2.\tag{2}
+\]
+<p>In particular, odd \(e\) makes the discriminant nonsquare. Together with Section 1, this proves \(S_n\) for all such \(n\ge8\), and the alternating-or-symmetric criterion for every prime power in that range.</p>
+<h3 id="third-bateman-even-towers">3. The degrees \((p-1)p^e\)</h3>
+<p>Here \(e\ge0\). Set \(P=p^e\), \(n=(p-1)P\), \(h=(P-1)/(p-1)\), and \(t=(P-2)/n\). We will prove that the Newton polygon is one edge and that the discriminant has odd \(p\)-adic valuation. The case \(e=0\) includes every degree immediately below an odd prime.</p>
+<p>At the endpoints, \(v_p(c_0)=0\) and \(v_p(c_n)=2-P\). For \(0&lt;j&lt;n\), write \(j=kP+r\), with \(0\le k\le p-2\), \(0\le r&lt;P\). Direct substitution in Legendre's formula yields the following convenient derivative valuations:</p>
+<table><thead><tr><th>Case</th><th>\(v_p(jc_j)\)</th><th>\(v_p(jc_j)+jt-e\)</th></tr></thead><tbody>
+<tr><td>\(r=0\), \(k\ge1\)</td><td>\(e+1-kh\)</td><td>\(1-k/(p-1)\)</td></tr>
+<tr><td>\(r&gt;0\), \(k=0\)</td><td>\(e-v_p(r!)\)</td><td>\((s_p(r)-2r/P)/(p-1)\)</td></tr>
+<tr><td>\(r&gt;0\), \(k\ge1\)</td><td>\(e+1-kh-v_p(r!)\)</td><td>\(1-k/(p-1)+(s_p(r)-2r/P)/(p-1)\)</td></tr>
+</tbody></table>
+<p>For example, the digit identities needed for the two latter rows are \(s_p(P-r)=e(p-1)-s_p(r)+1-(p-1)v_p(r)\) and \(s_p(kP+r)=k+s_p(r)\). The carry in \((p-1+k)P+r\) distinguishes \(k=0\) from \(k\ge1\).</p>
+<p>Every entry in the last column is strictly positive. To check the only possible issue, if \(s_p(r)\ge2\), then \(s_p(r)&gt;2r/P\) because \(r&lt;P\). If \(s_p(r)=1\), then \(r\) is a power of \(p\) and \(r/P\le1/p&lt;1/2\). Since \(v_p(j)\le e\), positivity also gives \(v_p(c_j)+jt&gt;0\). The Newton polygon is therefore the single edge from \((0,0)\) to \((n,2-P)\).</p>
+<p>Its denominator is \(n\): indeed \(\gcd(P,P-2)=1\) and \(\gcd(p-1,P-2)=1\). This proves irreducibility over \(\mathbb Q_p\). Every root has valuation \(t\), and the table shows that the leading derivative term is uniquely minimal, of valuation \(e-t\). Consequently</p>
+\[
+ v_p\bigl(\operatorname{disc}(Z_n)\bigr)
+ =ne-(n-1)(P-2).\tag{3}
+\]
+<p>The integer \(n\) is even and \(P\) is odd, so (3) is odd. The discriminant is nonsquare. Section 1 gives \(S_n\) whenever \(n\ge8\).</p>
+<h3 id="third-bateman-small-degrees">4. Small degrees and exact verification</h3>
+<p>The preceding local irreducibility arguments cover the degrees \(2,3,4,5,6,7\) needed in the theorem. Degree two has group \(S_2\). Degree three has \(S_3\) by (2). For the other four degrees, the following squarefree reductions of the primitive integral multiple of \(Z_n\) complete the proof:</p>
+<table><thead><tr><th>\(n\)</th><th>Reduction primes and irreducible factor degrees</th><th>Group deduction</th></tr></thead><tbody>
+<tr><td>4</td><td>17: \((1,3)\); 59: \((1,1,2)\)</td><td>A transitive group with a 3-cycle is doubly transitive; the transposition gives \(S_4\).</td></tr>
+<tr><td>5</td><td>17: \((1,1,1,2)\)</td><td>Prime-degree transitivity gives primitivity; the transposition gives \(S_5\).</td></tr>
+<tr><td>6</td><td>13: \((1,5)\); 19: \((1,2,3)\)</td><td>The 5-cycle gives double transitivity; cubing the second permutation gives a transposition.</td></tr>
+<tr><td>7</td><td>89: \((2,5)\)</td><td>The fifth power is a transposition in a primitive group.</td></tr>
+</tbody></table>
+<p>The script <code>scripts/research_bateman_third.py</code> verifies these factorizations, including irreducibility of every finite-field factor by the Rabin criterion. It independently checks the factorial valuations, both Newton-edge arguments, and the exact discriminant formulas in representative degrees. These finite calculations check the algebra; Sections 1–3 prove the unbounded statements.</p>
+<h3 id="third-bateman-sources">Sources and attribution</h3>
+<p>The normalization is Cohl–Costas-Santos–Wakhare, <a href="https://doi.org/10.3390/sym10120758">Some Generating Functions for q-Polynomials</a>, <em>Symmetry</em> 10 (2018), 758, §2, first displayed definition. The prime interval is J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">On the interval containing at least one prime number</a>, <em>Proceedings of the Japan Academy</em> 28 (1952), 177–181, theorem on printed p. 180. Jordan's classical theorem is stated as Theorem 1.1 in G. A. Jones, <a href="https://doi.org/10.1017/S000497271300049X">Primitive permutation groups containing a cycle</a>, <em>Bulletin of the Australian Mathematical Society</em> 89 (2014), 159–165. The local valuation identities and resulting Bateman group theorems are proved here, with exposition credited to Khai-Hoan Nguyen-Dang. The source comparison does not establish historical priority.</p>
+</section>
