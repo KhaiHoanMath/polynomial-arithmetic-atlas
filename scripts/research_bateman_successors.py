@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent exact checks for Bateman degrees one above an odd prime.
+"""Independent exact checks for Bateman degrees above odd prime powers.
 
 Finite checks support the universal proof in bateman-successors.html; they are
 not used to extrapolate its assertions. All arithmetic here is exact.
@@ -149,10 +149,61 @@ def check_power_two_degree_obstruction():
     print("PASS: incompatible local factor degrees for powers of two through 4096")
 
 
+def check_prime_power_successors():
+    pairs = [(3, 1), (3, 2), (3, 3), (3, 4), (5, 1),
+             (5, 2), (5, 3), (7, 2), (11, 2)]
+    for p, e in pairs:
+        P = p ** e
+        n, h = P + 1, (P - 1) // (p - 1)
+        cs = coefficients(n)
+        vals = [valuation(c.numerator, p) - valuation(c.denominator, p)
+                for c in cs]
+        assert lower_hull(vals) == [(0, 0), (P, -h), (P + 1, -h)]
+        for j in range(2, P):
+            assert vals[j] == (e - valuation(j, p) - factorial_valuation(j, p)
+                               + valuation(j + 1, p) - valuation(j - 1, p))
+        precision = h + e + 6
+        modulus = p ** precision
+        F = [residue(c * p ** h, modulus) for c in cs]
+        derivative = [j * F[j] % modulus for j in range(1, n + 1)]
+        beta = pow(2, -1, p)
+        for _ in range(precision.bit_length() + 1):
+            beta = (beta - evaluate(F, beta, modulus)
+                    * pow(evaluate(derivative, beta, modulus), -1, modulus)) % modulus
+        assert evaluate(F, beta, modulus) == 0
+        assert (2 * beta - 1) % (p ** e) == 0
+        quotient = [0] * n
+        quotient[-1] = F[-1]
+        for j in range(n - 1, 0, -1):
+            quotient[j - 1] = (F[j] + beta * quotient[j]) % modulus
+        assert (F[0] + beta * quotient[0]) % modulus == 0
+        scaled_H = [-beta * a % modulus for a in quotient]
+        assert scaled_H[0] == p ** h
+        assert scaled_H[-1] % p != 0
+        for j in range(1, P):
+            bound = h + e - valuation(j, p) - factorial_valuation(j, p)
+            assert 0 < bound < precision
+            assert scaled_H[j] % (p ** bound) == 0, (p, e, j, bound)
+    print(f"PASS: actual unit-root quotients and coefficient bounds in {len(pairs)} prime-power successors")
+
+    x = sp.Symbol("x")
+    disc_pairs = [(3, 1), (3, 2), (3, 3), (5, 1), (5, 2)]
+    for p, e in disc_pairs:
+        P = p ** e
+        n, h = P + 1, (P - 1) // (p - 1)
+        f = sp.Poly.from_list([sp.Rational(c.numerator, c.denominator)
+                              for c in reversed(coefficients(n))], x)
+        numerator, denominator = sp.discriminant(f).as_numer_denom()
+        actual = valuation(int(numerator), p) - valuation(int(denominator), p)
+        assert actual == P * e - (P + 1) * h, (p, e, actual)
+    print(f"PASS: exact discriminant valuations in {len(disc_pairs)} prime-power successors")
+
+
 if __name__ == "__main__":
     check_binary_polygons()
     check_unit_obstruction()
     check_successor_hensel()
     check_discriminants()
     check_power_two_degree_obstruction()
+    check_prime_power_successors()
     print("PASS: all Bateman successor checks")

@@ -50,7 +50,7 @@ const editions=[
   {folder:'2026-12-07-third',manifest:'bateman.json',slug:'bateman-prime-power-groups',
    title:'Three complete infinite families of terminating Bateman polynomials',
    relatedChapters:['round2-orthogonal'],
-   description:'Full symmetric groups at odd-exponent odd-prime powers, degrees (p−1)p^r, and degrees p+1, with alternating containment in every irreducible degree at least eight.'},
+   description:'Full symmetric groups at odd-exponent odd-prime powers, degrees (p−1)p^r, and degrees p^(2r+1)+1, with alternating containment in every irreducible degree at least eight.'},
   {folder:'2026-12-07-third',manifest:'rank-three-complete.json',slug:'rank-three-complete-groups',
    title:'Complete rank-three Hall–Littlewood, Jack and Macdonald groups',
    relatedChapters:['combinatorial','rank-three-symmetric-groups'],
