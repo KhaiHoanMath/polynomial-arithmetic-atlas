@@ -1,0 +1,275 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<section aria-labelledby="apery-binary-blocks">
+<h2 id="apery-binary-blocks">All binary widths and further complete towers</h2>
+<p><strong>Theorem.</strong> For every power of two \(Q\ge8\), if \(Q\mid n\) and
+\[
+n\not\equiv5Q\pmod{16Q},
+\]
+every irreducible factor of \(A_n\) over \(\mathbb Q_2\) has degree divisible by \(Q\). There is no upper bound on the binary width or on \(n\).</p>
+<p><strong>Predecessor consequence.</strong> If \(p\) is prime, \(e=v_2(p-1)\ge4\), and \((p-1)/2^e\not\equiv5\pmod{16}\), then every \(A_{(p-1)p^r}\), \(r\ge0\), is irreducible over \(\mathbb Q\). For example, this covers every exponent at \(p=113,193,241\). The earlier smaller-valuation classes and binary-gap towers remain valid.</p>
+<p><strong>Prime-offset consequence.</strong> Fix any power of two \(Q\ge8\) and even integer \(0\le m&lt;Q\). For every prime \(p&gt;2m+1\), put \(n=p-m-1\). If \(n\equiv Q\pmod{2Q}\) and \(n\not\equiv5Q\pmod{16Q}\), then \(A_n\) is irreducible. The two prime-offset families (AE1) are its width-eight cases \(m=4,6\).</p>
+<p>The proof below supplies a uniform coefficient identity and a telescoping argument. Its finite inputs are three small widths and fourteen fixed centers at width 64. A full Galois-group determination for the new predecessor and prime-offset families remains open.</p>
+<p>Write \(D=Q/2\), \(R_n=X^nA_n(1/X)/\binom{2n}{n}^2\), and \(W_Q(f)=\min_i(v_2(f_i)+i/D)\). Write \(s_2(j)\) for the binary digit sum of \(j\). The binary polygon gives \(W_Q(R_n)=0\) when \(n/Q\) is odd, and terms of index at least \(6Q\) have weight at least five.</p>
+
+<h3>Uniform continuity in the odd cofactor</h3>
+
+<p>The canceled coefficient formula (AE4) gives the following uniform implication</p>
+
+<p>
+\[
+n\equiv n_0\equiv Q\pmod{2Q},\quad32Q\mid n-n_0
+\quad\Longrightarrow\quad W_Q(R_n-R_{n_0})\ge5
+\tag{U1}
+\]
+</p>
+
+<p>for <strong>every</strong> \(Q=2^e\ge8\), as follows. Set</p>
+
+<p>
+\[
+w_j=\min(v_2(Q-j),e+1),\quad S_i=\sum_{j&lt;i}w_j,
+\quad b_i=4S_i-2S_h-2h-2v_2(i!),\quad h=\lceil i/2\rceil.
+\]
+</p>
+
+<p>Each normalized numerator factor is unchanged modulo sixteen when \(n\) changes by \(32Q\), so its squared ratio is unchanged modulo thirty-two. It remains to show \(b_i+2i/Q\ge0\) for \(0\le i&lt;6Q\).</p>
+
+<p>For \(i=tQ+j\), \(0\le j&lt;Q\), direct summation gives</p>
+
+<p>
+\[
+S_{tQ}=tQ-\lceil t/2\rceil,
+\qquad
+S_{tQ+j}=tQ+j-\lceil t/2\rceil+e+(t\bmod2)-1-s_2(j-1)
+\quad(j&gt;0).
+\]
+</p>
+
+<p>For even \(i=2h\), write \(h=uQ+v\), \(0\le u\le2\), \(0\le v&lt;Q\). If \(0&lt;v&lt;Q\), \(v\ne Q/2\), then</p>
+
+<p>
+\[
+b_i=2e-4-2u+4\mathbf1_{v&gt;Q/2}-2v_2(v).
+\]
+</p>
+
+<p>Since \(v_2(v)\le e-2\), adding \(2i/Q=4u+4v/Q\) makes this positive. At \(v=Q/2\), \(b_i=-2u-2\), and the weight is \(2u\). At \(v=0\), the three \(b_i\) values are \(0,0,-4\), also sufficient. For odd \(i=2h-1\), the same notation gives</p>
+
+<p>
+\[
+b_i=2e-2-2u+4\mathbf1_{v&gt;Q/2}\quad(v&gt;0),
+\]
+</p>
+
+<p>while at \(v=0\), \(u=1,2,3\), it gives \(b_i=2e+4-2u\). All these values are nonnegative. This proves the coefficient bound and hence (U1), including the tail of weight at least five.</p>
+
+<p>Thus it suffices to treat \(n=aQ\), where</p>
+
+<p>
+\[
+\mathcal A=\{1,3,7,9,11,13,15,17,19,23,25,27,29,31\}.
+\]
+</p>
+
+<h3>Uniform reduction to the fixed width 64</h3>
+
+<p>For \(a\in\mathcal A\), \(Q\ge64\), and \(M=Q/64\),</p>
+
+<p>
+\[
+W_Q\bigl(R_{aQ}(X)-R_{64a}(X^M)\bigr)\ge5.
+\tag{U2}
+\]
+</p>
+
+<p>Here is an elementary doubling proof, without a supercongruence citation. Put \(D_\mathrm{odd}(m)=(2m-1)!!\), with \(D_\mathrm{odd}(0)=1\). Products of eight consecutive odd factors give</p>
+
+<p>
+\[
+D_\mathrm{odd}(8u)\equiv17^u\pmod{128}.
+\]
+</p>
+
+<p>Indeed, the product of \(16r+1,16r+3,\ldots,16r+15\) is congruent to \(1\cdot3\cdots15\equiv17\pmod{128}\): the linear correction is divisible by 128 because the eight odd reciprocals sum to zero modulo eight, and all higher corrections are divisible by 256.</p>
+
+<p>For \(0\le i\le n\), put \(F_i(n)=(2n-i)!n!^2/(i!(n-i)!^2(2n)!)\), so \(r_i(n)=F_i(n)^2\). The exact factorial formula gives</p>
+
+<p>
+\[
+\frac{F_{2i}(2n)}{F_i(n)}=
+\frac{D_\mathrm{odd}(2n-i)D_\mathrm{odd}(n)^2}
+{D_\mathrm{odd}(i)D_\mathrm{odd}(n-i)^2D_\mathrm{odd}(2n)}.
+\]
+</p>
+
+<p>When \(8\mid n,i\), the right side is one modulo 128, so the squared coefficient ratio is one modulo 256. Their weighted difference is therefore at least eight, since each coefficient of \(R_n\) has nonnegative weight. If \(i>n\), both compared coefficients are zero.</p>
+
+<p>The other indices already have large weight. For \(i=tQ+j\), \(0&lt;j&lt;Q\), \(i\le aQ\), and \(t\le5\), binary factorial valuations give exactly</p>
+
+<p>
+\[
+v_2(r_i(aQ))=2(e-v_2(j)+B(a,t)),
+\quad
+B(a,t)=1+s_2(t)+2s_2(a-t-1)-s_2(2a-t-1)-s_2(a).
+\]
+</p>
+
+<p>For the fourteen specified \(a\)'s, the minima for \(t=0,\ldots,5\) are \((-1,1,-2,1,-2,1)\), omitting \(t\ge a\). This is a fixed finite digit-sum check; in particular \(B(a,0)=-1\) and always \(B(a,t)\ge-2\). If \(8\nmid i\), then \(v_2(j)\le2\). For \(i&lt;Q\), the coefficient valuation is at least six. For \(i\ge Q\), it is at least four and the index adds at least two to the weight. Thus these coefficients have weight at least six. Odd indices at the doubled width have valuation at least ten. The tail bound handles indices at least six times the width. Therefore \(W_{2Q}(R_{2aQ}(X)-R_{aQ}(X^2))\ge5\); induction proves (U2).</p>
+
+<h3>Fourteen fixed principal-part certificates</h3>
+
+<p>For each \(a\in\mathcal A\), the degree-32 center is explicitly as follows; the row depends only on \(a\pmod{16}\):</p>
+
+<div class="table-wrap"><table><thead><tr><th>Residue</th><th>\(\phi_{64,a}(T)\)</th></tr></thead><tbody><tr><td>1</td><td>\(T^{32}+4(T^{28}+T^{16}+T^8)+8(T^5+T^4+T^2)+10\)</td></tr><tr><td>3, 11</td><td>\(T^{32}+4(T^{30}+T^{29}+T^{26}+T^{20}+T^8)+6\)</td></tr><tr><td>7, 15</td><td>\(T^{32}+4(T^{30}+T^{29}+T^{26}+T^{24}+T^{20}+T^{16}+T^8)+6\)</td></tr><tr><td>9</td><td>\(T^{32}+4(T^{28}+T^{16}+T^8)+8(T^6+T^5+T^2)+2\)</td></tr><tr><td>13</td><td>\(T^{32}+4T^8+8(T^7+T^6+T^4)+2\)</td></tr></tbody></table></div>
+
+<p>These agree with the existing ledger. Let \(P_a\) be the truncation of \(R_{64a}\) below degree 384, and write \(P_a=\sum_j h_j\phi_{64,a}^j\), with \(\deg h_j&lt;32\). Let \(w(f)=\min_i(v_2(f_i)+i/32)\). All cases satisfy \(w(h_j)+j\ge0\) and \(w(h_2-1/4)\ge-1\).</p>
+
+<p>For \(a\equiv3\pmod4\), the exact certificates give</p>
+
+<p>
+\[
+w(h_0-8(T^{29}+T^{30}))\ge4,
+\qquad w(h_1-2)\ge5/4.
+\tag{U3}
+\]
+</p>
+
+<p>For \(a\equiv1,9,13\pmod{16}\), respectively, put \(B_a(T)=T^{13},T^{13}+T^{14},T^{15}\). Then</p>
+
+<p>
+\[
+w(h_0-16B_a(T))\ge9/2,
+\qquad w(h_1-2T^8)\ge3/2.
+\tag{U4}
+\]
+</p>
+
+<p>These finite calculations involve only the fourteen fixed indices \(64a\le1984\); they do not assume an induction in the width.</p>
+
+<h3>Uniform approximate centers</h3>
+
+<p>Let \(M=2^k=Q/64\), \(D=32M\), and \(T=X^M\). Empty sums are zero.</p>
+
+<p>For \(a\equiv3\pmod4\), define</p>
+
+<p>
+\[
+U(X)=\sum_{j=0}^{k-1}
+\left(X^{D-3\cdot2^j}+X^{D-2\cdot2^j}\right),
+\qquad \phi(X)=\phi_{64,a}(T)+4U(X).
+\]
+</p>
+
+<p>All exponents are positive. For \(k&gt;0\), \(W_Q(U)\ge61/64\). The base center is congruent to \(T^{32}+2\pmod4\), so \(\phi\equiv X^D+2\pmod4\). Substitute \(\phi_{64,a}(T)=\phi-4U\) in the seed expansion. Modulo terms of weight at least four, (U3) leaves the constant expression</p>
+
+<p>
+\[
+8(T^{29}+T^{30})-8U+4U^2.
+\]
+</p>
+
+<p>Every monomial of \(U^2\) has degree between \(D\) and \(2D\). On reducing by \(\phi\), its contribution is therefore \(-8X^{-D}U^2\), modulo weight at least four. Terms involving the remaining coefficients of \(\phi\) are divisible by sixteen and cannot affect this congruence. In \(\mathbb F_2[X]\), telescoping gives</p>
+
+<p>
+\[
+U+X^{-D}U^2=
+X^{D-3}+X^{D-3M}+X^{D-2}+X^{D-2M}.
+\]
+</p>
+
+<p>The scaled seed terms cancel the two terms involving \(M\). Hence the final constant remainder is</p>
+
+<p>
+\[
+8(X^{D-3}+X^{D-2})\quad\text{modulo weight at least four}.
+\tag{U5}
+\]
+</p>
+
+<p>For \(a\equiv1,9,13\pmod{16}\), let \(J_a=\{3\},\{3,2\},\{1\}\), respectively, and define</p>
+
+<p>
+\[
+U(X)=\sum_{\ell\in J_a}\sum_{j=0}^{k-1}X^{8M-\ell2^j},
+\qquad\phi(X)=\phi_{64,a}(T)+8U(X).
+\]
+</p>
+
+<p>For \(k&gt;0\), \(W_Q(U)\ge13/64\). Modulo weight at least \(9/2\), (U4) leaves</p>
+
+<p>
+\[
+16\bigl(B_a(T)+U^2+X^{8M}U\bigr).
+\]
+</p>
+
+<p>Every monomial here has degree below \(D\). The identity</p>
+
+<p>
+\[
+\left(\sum_{j=0}^{k-1}X^{8M-\ell2^j}\right)^2
++X^{8M}\sum_{j=0}^{k-1}X^{8M-\ell2^j}
+=X^{16M-\ell}+X^{16M-\ell M}
+\quad\text{in }\mathbb F_2[X]
+\]
+</p>
+
+<p>cancels the scaled seed terms, leaving the constant remainder</p>
+
+<p>
+\[
+16\sum_{\ell\in J_a}X^{16M-\ell}
+\quad\text{modulo weight at least }9/2.
+\tag{U6}
+\]
+</p>
+
+<p>For completeness, put \(\delta=\phi-\phi_{64,a}(T)\) and \(w_\delta=W_Q(\delta)\). In the first case \(W_Q(4U)\ge189/64\), and in the second \(W_Q(8U)\ge205/64\). Thus the constant-term contribution of every seed power of degree at least three has weight at least \(3(w_\delta-1)&gt;5\). The bounds in (U3)–(U4) discard the errors in \(h_1,h_2\) strictly above the stated thresholds. Weighted monic division preserves these bounds. The extra linear term \(-2h_2\delta\) has weight at least \(w_\delta-1\); terms from seed degree at least three contribute linear and quadratic coefficients of weights at least \(2(w_\delta-1)-1\) and \(w_\delta-3\), respectively. These exceed \(1\) or \(5/4\), and \(-2\), as required. Division of the constant expression lowers its quotient weight by at most one; in the first case that quotient has weight at least \(2+2(61/64)-1&gt;1\), and in the second the displayed constant expression already has degree below \(D\). Thus the linear weight remains \(1\) or \(5/4\), and the quadratic weight remains \(-2\).</p>
+
+<h3>The three smaller widths</h3>
+
+<p>For \(Q=8,16,32\), put \(D=Q/2\) and use the fourteen representatives \(n_0=aQ\), \(a\in\mathcal A\). The centers are specified by this finite recurrence. Start with \(\phi=X^D+2\), expand the truncation of \(R_{aQ}\) below degree \(6Q\) as \(\sum h_j\phi^j\), and put \(s=(W_Q(h_0)-W_Q(h_2))/2\). If \(Ds\) is an integer, write \(Ds=uD+v\), \(0\le v&lt;D\), and replace</p>
+
+<p>
+\[
+\phi\longleftarrow\phi+2^uX^v.
+\tag{U7}
+\]
+</p>
+
+<p>Stop when \(Ds\) is a half-integer. The 42 specified runs stop in at most seven expansion rounds. Exact coefficient arithmetic and monic division give precisely the three weights in the table below, as well as \(W_Q(h_j)+j\ge0\), a constant term of valuation one in \(\phi\), and weight greater than one for every other nonleading term. The defining coefficient formula, fourteen representatives and recurrence (U7) make these finite certificates fully reproducible. The existing verifier reconstructs the centers, checks every division and certifies all these bounds; the four explicit quartic centers in the preceding section also prove the \(Q=8\) case directly. Uniform continuity (U1) transfers these three base widths to every admissible \(n\).</p>
+
+<h3>The denominator and conclusion</h3>
+
+<p>(U1)–(U2) transfer the resulting coefficients to every admissible \(n\). In its exact expansion \(R_n=\sum H_j\phi^j\), the three weights are</p>
+
+<p>
+\[
+\begin{array}{c|ccc}
+a\pmod{16}&amp;W_Q(H_0)&amp;W_Q(H_1)&amp;W_Q(H_2)\\\hline
+3,7,11,15&amp;4-6/Q&amp;1&amp;-2\\
+1,9&amp;9/2-6/Q&amp;5/4&amp;-2\\
+13&amp;9/2-2/Q&amp;5/4&amp;-2.
+\end{array}
+\]
+</p>
+
+<p>As in the existing proof, \(W_Q(H_j)+j\ge0\). At a root \(\beta\) of the first block, \(v_2(\beta)=1/D\), and \(v_2(\phi(\beta))&gt;1\). The constant and quadratic terms balance, while the linear and all higher terms are strictly larger. Thus</p>
+
+<p>
+\[
+v_2(\phi(\beta))=
+3-3/Q,\quad13/4-3/Q,\quad13/4-1/Q
+\]
+</p>
+
+<p>in the three rows. Each has reduced denominator \(Q\), proving the first block irreducible of degree \(Q\). Every later binary block has slope denominator divisible by \(Q\). If \(2Q\mid n\), the original binary polygon gives the same divisibility directly. This proves the theorem for every power \(Q\ge8\).</p>
+
+<p>The prime-offset and predecessor consequences follow from the two global factor-degree arguments at the end of this section.</p>
+<h3>The two global consequences</h3>
+<p>For the predecessor consequence put \(Q=2^e\). Since \(p\equiv1\pmod{16}\), multiplication by \(p^r\) preserves \((p-1)/Q\) modulo sixteen. Every rational factor degree is therefore divisible by \(Q\). The predecessor polygon at \(p\) permits only a proper factor of degree \(n/2\), whose valuation at two is \(e-1\). This contradiction proves irreducibility.</p>
+<p>For the prime-offset consequence, the polygon at \(p\) has horizontal width \(m\), followed by width \(n-m=2L\) and height two. Every rational factor degree has the form \(a+kL\), \(0\le a\le m\), \(k\in\{0,1,2\}\), and \(L\equiv(Q-m)/2\pmod Q\). For \(k=1\), these residues lie strictly between zero and \(Q\). For \(k=0,2\), a zero residue occurs only for the empty factor or the whole polynomial. The local degree divisor \(Q\) excludes every proper factor.</p>
+<h3>Exact checks and references</h3>
+<p>The uniform verifier <code>scripts/research_apery_uniform_seventh.py</code> checks the fourteen fixed principal-part certificates using 4866 coefficient identities reconstructed independently from ratios and factorial units. It checks the finite digit-sum minima, 49104 instances of the proved closed precision formulas, 9730 supplementary doubling comparisons, and 60 telescoping identities. The closed centers also reproduce all 98 existing ledger centers at widths 64 through 4096. The companion verifier <code>scripts/research_apery_bateman_seventh.py</code> reconstructs the 42 small-width certificates and retains the 140 finite certificates through width 4096 as additional checks. Their ledger digest remains <code>4e9ef2c3d46b76600f9fb6c7959662167205532307fb46ea8a594fe888615ed9</code>. The unrestricted width follows from (U1)–(U6), not from extrapolating the finite checks.</p>
+<p>All coefficient and telescoping identities are proved here. For the local degree formula and value group, see J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (19 July 2020), Corollary 7.42 and Remark 7.43, printed p.124; for Newton-edge factors, see Proposition 7.44, printed p.125. The binary and predecessor polygons are proved in the linked preceding chapters.</p>
+</section>

@@ -1,0 +1,102 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<section aria-labelledby="apery-binary-eight">
+<h2 id="apery-binary-eight">A stronger binary obstruction for the ζ(3) Apéry polynomials</h2>
+<p>The <a href="#apery-binary-blocks">main theorem below</a> applies to every power of two \(Q\ge8\), with no width bound. This first section proves the width-eight case explicitly and derives its prime-indexed families.</p>
+<p>Write
+\[
+ A_n(X)=\sum_{j=0}^n\binom nj^2\binom{n+j}j^2X^j.
+\]
+<strong>Theorem.</strong> If \(8\mid n\) and \(n\not\equiv40\pmod{128}\), every irreducible factor of \(A_n\) over \(\mathbb Q_2\) has degree divisible by eight. Consequently:</p>
+<ol>
+<li>For every prime \(p\equiv25\pmod{32}\) and every \(r\ge0\), the polynomial \(A_{(p-1)p^r}\) is irreducible over \(\mathbb Q\). The same holds when \(p\equiv41\pmod{128}\) and \(r\) is odd, or when \(p\equiv105\pmod{128}\) and \(r\) is even.</li>
+<li>Both prime-indexed families
+\[
+\begin{array}{c|c}
+\text{polynomial}&\text{condition on the prime }p\\ \hline
+A_{p-5}&p\equiv13\pmod{16},\quad p\not\equiv45\pmod{128},\\
+A_{p-7}&p\equiv15\pmod{16},\quad p\not\equiv47\pmod{128}
+\end{array}
+\tag{AE1}
+\]
+are irreducible over \(\mathbb Q\).</li>
+</ol>
+<p>For example, the first conclusion proves every \(A_{88\cdot89^r}\). The earlier predecessor and prime-offset families remain valid, including the <a href="apery-binary-gap-towers.html">binary-gap towers</a> and every \(A_{p-3}\) with prime \(p\equiv3\pmod4\), \(p\ge7\). The new local theorem does not determine the full Galois groups in (AE1) or in the new predecessor towers.</p>
+
+<h3>A uniform coefficient congruence</h3>
+<p>Normalize \(v_2(2)=1\), and put
+\[
+ R_n(X)=\frac{X^nA_n(1/X)}{\binom{2n}n^2}=\sum_i r_i(n)X^i,
+ \qquad W(f)=\min_i\left(v_2(f_i)+\frac i4\right).
+\]
+A coefficient beyond the degree is zero. Suppose \(n\equiv8\pmod{16}\). The <a href="apery-successor-families.html#apery-binary-polygon">binary Newton polygon</a> begins at \((0,0),(8,-2)\), and its next slope is at least \(-1/8\). Thus
+\[
+ W(R_n)=0,\qquad
+ v_2(r_i(n))+i/4\ge(i-8)/8\quad(i\ge8).
+ \tag{AE2}
+\]
+In particular, terms of degree at least 48 have weight at least five. We will prove
+\[
+ n\equiv n_0\pmod{256},\quad n,n_0\equiv8\pmod{16}
+ \quad\Longrightarrow\quad W(R_n-R_{n_0})\ge5.
+ \tag{AE3}
+\]</p>
+<p>For \(h=\lceil i/2\rceil\), cancellation of the even denominator factors gives
+\[
+ r_i(n)=2^{-2h}\left(
+ \frac{n^{\underline i}(n-h)^{\underline{i-h}}}
+ {i!\prod_{j=0}^{i-h-1}(2n-2j-1)}\right)^2,
+ \tag{AE4}
+\]
+where \(x^{\underline i}=x(x-1)\cdots(x-i+1)\). This canceled identity also gives zero when \(i&gt;n\).</p>
+<p>For \(0\le s&lt;48\), set \(w_s=\min(v_2(8-s),4)\), with \(v_2(0)=+\infty\), and define
+\[
+ b_i=2\sum_{s&lt;i}w_s+2\sum_{h\le s&lt;i}w_s-2h-2v_2(i!).
+\]
+Factoring these powers of two in (AE4) writes \(r_i(n)=2^{b_i}(U_i/V_i)^2\), with \(U_i\in\mathbb Z_2\) and \(V_i\) odd. When \(n\) changes by a multiple of 256, each normalized numerator factor changes by a multiple of \(2^{8-w_s}\), hence of 16. Every denominator factor depending on \(n\) changes by a multiple of 512. Thus \(U_i/V_i\) is unchanged modulo 16; its square is unchanged modulo 32. The 48 required bounds are the following finite integer calculations:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Index range</th><th>\(0\le i\le7\)</th><th>\(8\le i\le15\)</th><th>\(16\le i\le23\)</th><th>\(24\le i\le31\)</th><th>\(32\le i\le39\)</th><th>\(40\le i\le47\)</th></tr></thead>
+<tbody><tr><td>\(\min(b_i+i/4)\)</td><td>0</td><td>0</td><td>3</td><td>2</td><td>4</td><td>4</td></tr></tbody>
+</table></div>
+<p>Consequently every coefficient difference of index below 48 has weight at least five. Equation (AE2) handles the remaining coefficients and proves (AE3).</p>
+
+<h3>Four quartic centers, fourteen exact certificates</h3>
+<p>For each representative \(n_0\) below, truncate (AE4) after degree 47 and divide repeatedly by the displayed monic quartic \(\phi\), writing the result as \(\sum_j h_j\phi^j\), with \(\deg h_j&lt;4\). Exact rational arithmetic gives:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Representatives \(n_0\)</th><th>\(\phi(X)\)</th><th>\(W(h_0)\)</th><th>\(W(h_1)\)</th><th>\(W(h_2)\)</th></tr></thead>
+<tbody>
+<tr><td>8, 72, 136, 200</td><td>\(X^4+4X^2+4X+2\)</td><td>\(15/4\)</td><td>\(5/4\)</td><td>\(-2\)</td></tr>
+<tr><td>24, 88, 152, 216</td><td>\(X^4+4X+6\)</td><td>\(13/4\)</td><td>1</td><td>\(-2\)</td></tr>
+<tr><td>56, 120, 184, 248</td><td>\(X^4+4X^2+4X+6\)</td><td>\(13/4\)</td><td>1</td><td>\(-2\)</td></tr>
+<tr><td>104, 232</td><td>\(X^4+4X+2\)</td><td>\(17/4\)</td><td>\(5/4\)</td><td>\(-2\)</td></tr>
+</tbody></table></div>
+<p>These representatives are exactly the residues \(n\equiv8\pmod{16}\) other than \(n\equiv40\pmod{128}\). They constitute finite certificates: the defining formula, quartic and division operation specify every entry, and the verifier checks all fourteen.</p>
+<p>Each \(\phi\) has weight one. Monic division preserves weighted valuation: replacing a leading monomial by the lower terms of \(\phi\) never lowers its weight. Therefore an error of weight five changes the coefficient of \(\phi^j\) by weight at least \(5-j\). Equations (AE2)–(AE3) transfer all three tabulated values to the exact expansion \(R_n=\sum_j H_j\phi^j\). They also give
+\[
+ W(H_j)+j\ge0\qquad\text{for every }j.
+ \tag{AE5}
+\]</p>
+<p>Let \(\beta\) belong to the eight-root Newton block, so \(v_2(\beta)=1/4\). Since every \(r_i(n)\) is a rational square, its valuation is even. The interior lattice point \((4,-1)\) cannot lie on the first edge. The initial residue equation consequently gives \(\overline{\beta^4/2}=1\), and each of the displayed quartics satisfies \(s=v_2(\phi(\beta))&gt;1\).</p>
+<p>A polynomial of degree below four has monomials of distinct fractional valuations at \(\beta\), so \(v_2(H_j(\beta))=W(H_j)\). By (AE5), every term with \(j\ge3\) is strictly larger than the quadratic term when \(s&gt;1\). The constant and quadratic terms must balance; the linear term is larger at that balance, as the table shows. Hence, in the four rows respectively,
+\[
+ v_2(\phi(\beta))=\frac{23}{8},\quad\frac{21}{8},\quad
+ \frac{21}{8},\quad\frac{25}{8}.
+ \tag{AE6}
+\]
+Every value has reduced denominator eight. The ramification index of \(\mathbb Q_2(\beta)\), and therefore its degree, is divisible by eight. The eight-root block is irreducible. All other binary blocks have widths at least sixteen, and their slope denominators are already divisible by eight. If \(16\mid n\), the same slope-denominator argument applies to every block directly. This proves the local theorem.</p>
+
+<h3>The irreducible global families</h3>
+<p>For \(n=(p-1)p^r\), the <a href="apery-factor-degrees-predecessors.html#apery-predecessor-towers">predecessor polygon</a> at \(p\) has one edge of height two and width \(n\). Any proper rational factorization therefore consists of two factors of degree \(n/2\). If \(p\equiv9\pmod{16}\), then \(n\equiv8\pmod{16}\), and
+\[
+ n\equiv p-1+64r\pmod{128}.
+\]
+Indeed \(v_2(p-1)=3\), so \((p-1)^2\equiv64\pmod{128}\), while all higher powers vanish modulo 128. The new prime classes in the theorem make this residue different from 40. Every rational factor degree is consequently divisible by eight, whereas \(n/2\equiv4\pmod8\). This contradiction proves the predecessor conclusions.</p>
+<p>More generally, let \(m\in\{2,4,6\}\), let \(p&gt;2m+1\) be prime, and put \(n=p-m-1\). Suppose \(n\equiv8\pmod{16}\) and \(n\not\equiv40\pmod{128}\). Direct factorial valuations give zero for coefficient indices \(j\le m\), and two for \(j&gt;m\). The \(p\)-adic polygon has a horizontal edge of width \(m\), followed by an edge of width \(n-m=2D\) and height two. Its second-edge factors have degrees divisible by \(D\). Allowing every possible splitting of the horizontal factor, each rational factor degree has the form
+\[
+ a+kD,\qquad 0\le a\le m,\quad k\in\{0,1,2\}.
+\]
+Modulo eight, \(D\equiv(8-m)/2\). For \(k=1\), the representatives \((8-m)/2+a\) lie strictly between zero and eight. For \(k=0\), only \(a=0\) gives zero; for \(k=2\), only \(a=m\) gives zero. These two cases are the empty factor and the whole polynomial. The binary degree divisor excludes every proper factor. Taking \(m=4,6\) gives exactly (AE1).</p>
+
+<h3>References and verification</h3>
+<p>The coefficient identities and the local theorem are proved here. The underlying binary and predecessor polygons are proved in the linked atlas chapters. For the local-field degree formula and value group, see J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (19 July 2020), Corollary 7.42 and Remark 7.43, p. 124; for the Newton-polygon factor theorem, see pp. 125–126.</p>
+<p>The standard-library verifier <code>scripts/research_apery_bateman_seventh.py</code> checks the 48 precision bounds, 768 canceled coefficient identities, fourteen quartic divisions, 2304 direct continuity checks, 56 further local certificates, 1074 excluded factor degrees, 36 prime-offset polygons with 16340 exact coefficient valuations, and 64 predecessor residue checks. The infinite assertions follow from (AE2)–(AE6) and the two factor-degree arguments, rather than from extrapolation of these checks.</p>
+</section>

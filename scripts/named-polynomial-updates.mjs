@@ -180,7 +180,29 @@ const editions=[
    dateLabel:'8 December 2026',
    title:'Perron trinomials: further complete common-divisor ranges',
    relatedChapters:['arithmetic','quadrinomial-and-perron-groups','perron-ramification-completions','perron-common-seventeen'],
-   description:'Full symmetric groups in further common-divisor ranges, proved by explicit local ramification, transposition blocks and unconditional discriminant bounds.'}
+   description:'Full symmetric groups in further common-divisor ranges, proved by explicit local ramification, transposition blocks and unconditional discriminant bounds.'},
+  {folder:'2026-12-08-seventh',manifest:'borisov-powerful-offsets.json',slug:'borisov-powerful-offsets',
+   dateLabel:'8 December 2026',
+   title:'Borisov abc-polynomials: powerful offsets and complete even-offset groups',
+   relatedChapters:['round2-orthogonal','borisov-small-offset-groups'],
+   supersedes:['borisov-small-offset-groups'],
+   description:'Five further complete irreducibility offsets, six further complete symmetric-group classifications, and exact groups in eleven infinite ranges.'},
+  {folder:'2026-12-08-seventh',manifest:'families-staircase.json',slug:'wronskian-staircase-groups',
+   dateLabel:'8 December 2026',
+   title:'Wronskian Hermite polynomials: staircase tails and exact signed groups',
+   relatedChapters:['special','wronskian-hermite-hook-groups'],
+   description:'Complete irreducibility and exact groups for seventeen staircase tails, an extended positive branch, and every normalization and conjugate-partition exception.'},
+  {folder:'2026-12-08-seventh',manifest:'apery-bateman.json',slug:'apery-binary-blocks',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: every binary width and complete irreducibility families',
+   relatedChapters:['apery','apery-dyadic-irreducibility','apery-factor-degrees-predecessors','apery-binary-gap-towers','apery-bateman-prime-ranges'],
+   description:'A uniform local factor-degree theorem for every power of two gives further complete predecessor towers and prime-offset families.'},
+  {folder:'2026-12-08-seventh',manifest:'sparse-perron.json',slug:'perron-common-prime-powers',
+   dateLabel:'8 December 2026',
+   title:'Perron trinomials: prime-power common divisors and exact groups',
+   relatedChapters:['arithmetic','perron-ramification-completions','perron-common-seventeen','perron-two-common-primes'],
+   supersedes:['perron-two-common-primes'],
+   description:'Further complete symmetric-group ranges from explicit local ramification, transposition blocks and unconditional discriminant bounds.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -239,7 +261,7 @@ export async function applyNamedUpdates(context){
   for(const [id] of contributions){
     if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
   }
-  const latest='<aside class="named-latest-result" aria-label="Latest proof additions"><p><strong>8 December 2026.</strong> New chapters determine the complete <a href="named-polynomials/notes/borisov-small-offset-groups.html">Borisov groups for seven offsets</a> and <a href="named-polynomials/notes/wronskian-hermite-hook-groups.html">Wronskian Hermite families and their conjugates</a>. They also prove <a href="named-polynomials/notes/apery-bateman-prime-ranges.html">further Apéry and Bateman families</a> and <a href="named-polynomials/notes/perron-two-common-primes.html">Perron common-divisor ranges</a>. The entries below state the exact scope and remaining questions.</p></aside>';
+  const latest='<aside class="named-latest-result" aria-label="Latest proof additions"><p><strong>8 December 2026.</strong> The latest chapters prove <a href="named-polynomials/notes/borisov-powerful-offsets.html">five further Borisov irreducibility offsets and six complete Galois-group classifications</a>, and <a href="named-polynomials/notes/wronskian-staircase-groups.html">exact groups for seventeen Wronskian staircase tails and further ranges</a>. They also establish <a href="named-polynomials/notes/apery-binary-blocks.html">a uniform binary factor-degree theorem for Apéry polynomials</a> and <a href="named-polynomials/notes/perron-common-prime-powers.html">Perron group classifications at common divisors four, eight, nine and sixteen</a>. Each entry states its exact hypotheses and remaining open cases.</p></aside>';
   const index=`<details class="named-reader named-at-glance" open><summary>Results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+latest+index,'catalogue update index');
   // Derive the review totals from the final catalogue, after every scoped update.
