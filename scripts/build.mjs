@@ -162,11 +162,9 @@ function methodsPage(){
  const contributions=navigation.methodContributions??[];
  const highlights=contributions.length?`
  <section aria-labelledby="new-methods">
-  <header class="section-heading"><div><h2 id="new-methods">New methods at a glance</h2>
-  <p>Constructions from Khai-Hoan Nguyen-Dang’s preprints. Each note identifies the additional proof step, states its hypotheses, and credits the established methods it uses.</p></div></header>
+  <header class="section-heading"><div><h2 id="new-methods">New methods at a glance</h2></div></header>
   <div class="method-contributions">${contributions.map(m=>`
    <article class="entry-card" id="method-${esc(m.id)}">
-    <p class="eyebrow">Khai-Hoan Nguyen-Dang</p>
     <h3><a href="${route(m.article)}#${esc(m.anchor)}">${prose(m.title)}</a></h3>
     <p>${prose(m.body)}</p>
     <p class="method-scope"><strong>Scope.</strong> ${prose(m.scope)}</p>
