@@ -24,7 +24,7 @@ const catalogue = await read('content/references.json');
 const refs = catalogue.references;
 const byRef = new Map(refs.map(r => [r.id, r]));
 const files = (await readdir(path('content/articles'))).filter(f => f.endsWith('.json')).sort();
-const articleOrder=['foundations','field-extensions','galois-correspondence','modular-irreducibility','eisenstein-dumas','newton-polygons','archimedean-criteria','integer-values','sparse-gaps','capelli-composition','frobenius','discriminants','ramification-inertia','permutation-groups','resolvents','reciprocity','trinomials','taylor','taylor-prescriptions','laguerre','orthogonal-families','krawtchouk','kaneko-zagier','laguerre-negative-parameters','eulerian','bernoulli-euler','fekete','truncated-binomial','stern-polynomials','newman-pentanomials','touchard','chromatic-polynomials','tutte-polynomials','ehrhart-polynomials','hecke-polynomials','eisenstein-zero-polynomials','height-counting','random-models','littlewood','factor-reversal','random-matrices','random-reciprocal','twisted-reciprocity','specialization','exceptional-specializations','critical-points-monodromy','branched-covers','generic-polynomials','inverse-galois','composition-iteration','polynomial-decomposition','polynomial-stability','arboreal-galois','critical-parameter-polynomials','finite-field-structure','finite-field-irreducibility','finite-field-constructions','finite-field-bases','finite-field-factorization-statistics','sparse-finite-fields','multivariate-irreducibility','multivariate-newton-polytopes','separated-variable-polynomials','polynomial-fibers','multivariate-factorization','factorization-algorithms','sparse-factorization','galois-computation'];
+const articleOrder=['foundations','field-extensions','galois-correspondence','modular-irreducibility','eisenstein-dumas','newton-polygons','archimedean-criteria','integer-values','finite-fibre-traces','shifted-prime-transfer','sparse-gaps','capelli-composition','frobenius','discriminants','ramification-inertia','permutation-groups','resolvents','reciprocity','trinomials','taylor','taylor-prescriptions','laguerre','orthogonal-families','krawtchouk','kaneko-zagier','laguerre-negative-parameters','eulerian','bernoulli-euler','fekete','truncated-binomial','stern-polynomials','newman-pentanomials','touchard','chromatic-polynomials','tutte-polynomials','ehrhart-polynomials','hecke-polynomials','eisenstein-zero-polynomials','height-counting','random-models','littlewood','factor-reversal','random-matrices','random-reciprocal','twisted-reciprocity','specialization','exceptional-specializations','critical-points-monodromy','branched-covers','character-jet-interpolation','generic-polynomials','inverse-galois','composition-iteration','polynomial-decomposition','polynomial-stability','arboreal-galois','critical-parameter-polynomials','finite-field-structure','finite-field-irreducibility','finite-field-constructions','finite-field-bases','finite-field-factorization-statistics','sparse-finite-fields','multivariate-irreducibility','multivariate-newton-polytopes','separated-variable-polynomials','polynomial-fibers','multivariate-factorization','factorization-algorithms','sparse-factorization','galois-computation'];
 const entries = resolveQuestionAliases((await Promise.all(files.map(f => read(`content/articles/${f}`)))).flat()).sort((a,b)=>(articleOrder.includes(a.id)?articleOrder.indexOf(a.id):999)-(articleOrder.includes(b.id)?articleOrder.indexOf(b.id):999));
 const checked = [catalogue.checked_through, ...entries.map(e => e.checked ?? '')].sort().at(-1);
 const byId = new Map(entries.map(e => [e.id, e]));
@@ -121,7 +121,42 @@ function bibliographyPage(){return layout({title:'Annotated bibliography',descri
 function searchPage(){return layout({title:'Search the atlas',description:'Search explanatory articles by method, subject, field, theorem, or citation key.',content:banner('Search')+`<div class="container page-content"><div class="search-tabs"><span aria-current="page">Articles</span><a href="named-polynomials.html">Polynomial Families</a><a href="diagrams.html">Diagrams</a><a href="bibliography.html">References</a><a href="questions.html">Questions</a></div>${searchControls({kind:true})}<div class="entry-grid" data-filter-list>${entries.map(e=>articleCard(e,'','h2')).join('')}</div></div>`});}
 
 let navigation={};try{navigation=await read('content/navigation.json');}catch{}
-function methodsPage(){const methods=entries.filter(e=>['method','algorithm'].includes(e.kind));const matrix=navigation.methods??navigation.methodSelection??[];return layout({title:'Method',description:'Match your polynomial, hypotheses, and desired conclusion to an appropriate proof technique.',active:'methods',content:banner('Method')+`<div class="container page-content"><p class="diagram-guide-link"><a href="diagrams.html">Follow the arguments in linked diagrams →</a></p>${matrix.length?`<div class="table-wrap"><table class="method-table"><thead><tr><th>Given</th><th>Method</th><th>Conclusion</th><th>Limitations</th></tr></thead><tbody>${matrix.map(m=>`<tr><td>${prose(m.input??m.question??'')}</td><td><a href="${route(m.article??m.id)}">${prose(m.method??m.title)}</a></td><td>${prose(m.output??m.conclusion??'')}</td><td>${prose(m.boundary??m.caution??'')}</td></tr>`).join('')}</tbody></table></div>`:''}<header class="section-heading section-spaced"><div><h2>Methods</h2></div></header>${searchControls({subject:true,noun:'methods'})}<div class="entry-grid" data-filter-list>${methods.map(e=>articleCard(e)).join('')}</div></div>`});}
+function methodsPage(){
+ const methods=entries.filter(e=>['method','algorithm'].includes(e.kind));
+ const matrix=navigation.methods??navigation.methodSelection??[];
+ const contributions=navigation.methodContributions??[];
+ const highlights=contributions.length?`
+ <section aria-labelledby="new-methods">
+  <header class="section-heading"><div><h2 id="new-methods">New methods at a glance</h2>
+  <p>Constructions from Khai-Hoan Nguyen-Dang’s preprints. Each note identifies the additional proof step, states its hypotheses, and credits the established methods it uses.</p></div></header>
+  <div class="method-contributions">${contributions.map(m=>`
+   <article class="entry-card" id="method-${esc(m.id)}">
+    <p class="eyebrow">Khai-Hoan Nguyen-Dang</p>
+    <h3><a href="${route(m.article)}#${esc(m.anchor)}">${prose(m.title)}</a></h3>
+    <p>${prose(m.body)}</p>
+    <p class="method-scope"><strong>Scope.</strong> ${prose(m.scope)}</p>
+    ${citations(m.citations)}
+    <a class="card-link" href="${route(m.article)}#${esc(m.anchor)}">Statement, proof and sources <span aria-hidden="true">↗</span></a>
+   </article>`).join('')}
+  </div>
+ </section>`:'';
+ return layout({
+  title:'Methods',
+  description:'New methodological contributions, classical proof techniques, exact hypotheses, and sources for polynomial arithmetic.',
+  active:'methods',
+  content:banner('Methods')+`<div class="container page-content">${highlights}
+   <section aria-labelledby="choose-method">
+    <header class="section-heading section-spaced"><div><h2 id="choose-method">Choose a method</h2></div></header>
+    <p class="diagram-guide-link"><a href="diagrams.html">Follow the arguments in linked diagrams →</a></p>
+    ${matrix.length?`<div class="table-wrap"><table class="method-table"><thead><tr><th scope="col">Given</th><th scope="col">Method</th><th scope="col">Conclusion</th><th scope="col">Limitations</th></tr></thead><tbody>${matrix.map(m=>`<tr><td>${prose(m.input??m.question??'')}</td><td><a href="${route(m.article??m.id)}">${prose(m.method??m.title)}</a></td><td>${prose(m.output??m.conclusion??'')}</td><td>${prose(m.boundary??m.caution??'')}</td></tr>`).join('')}</tbody></table></div>`:''}
+   </section>
+   <section aria-labelledby="method-articles">
+    <header class="section-heading section-spaced"><div><h2 id="method-articles">Method articles</h2></div></header>
+    ${searchControls({subject:true,noun:'methods'})}<div class="entry-grid" data-filter-list>${methods.map(e=>articleCard(e)).join('')}</div>
+   </section>
+  </div>`
+ });
+}
 function routeReferences(r){
  const stepKeys=new Set((r.steps??[]).flatMap(s=>s.references??[]));
  const keys=[...new Set(r.references??[])].filter(k=>!stepKeys.has(k));

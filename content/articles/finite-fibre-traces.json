@@ -1,0 +1,134 @@
+[
+  {
+    "id": "finite-fibre-traces",
+    "title": "Irreducibility from traces at finitely many fibres",
+    "kind": "method",
+    "subject": "criteria",
+    "level": "Advanced",
+    "field": "Q",
+    "status": "Preprint theorem",
+    "checked": "2026-12-08",
+    "summary": "A bounded-degree polynomial in the trace of a hypothetical factor controls every prime dividing a parameter difference. Two suitable fibres then give an effective irreducibility criterion as the degree and parameter grow.",
+    "questionsAnswered": [
+      "How can low-degree residual fibres exclude factors of every degree?",
+      "When does a factor force two nearby integers to have small radicals?",
+      "What makes the large-parameter bound uniform in the degree?"
+    ],
+    "prerequisites": [
+      "foundations",
+      "integer-values"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional step",
+        "body": "<p>Nguyen-Dang’s construction replaces a hypothetical factor by its centred trace, then tests that integer against several special fibres of the parameter. At a fibre of the form \\(X^{n-r}R(X)\\), the trace modulo every relevant prime is a sum of roots of the bounded-degree residual polynomial \\(R\\). One polynomial, formed from all such subset sums, detects all those primes at once.</p><p>The resulting divisibility statement controls the radical of a parameter difference. If two tests are nonzero, an explicit bound for linear forms in logarithms makes a sufficiently large parameter impossible. The contribution is this uniform trace-to-radical reduction, including a condition that prevents all useful tests from vanishing.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 2.11 and Theorem 2.12, pp. 13–14"
+          }
+        ]
+      },
+      {
+        "id": "trace-lemma",
+        "title": "The trace divisibility lemma",
+        "body": "<p>Let \\(P(T,X)\\in\\mathbb Z[T,X]\\) be monic of degree \\(n\\) in \\(X\\), let \\(t_0,t\\in\\mathbb Z\\), and suppose, for some \\(0\\le r\\le n\\), that</p>\\[P(t_0,X)=X^{n-r}R(X),\\qquad R(X)=\\prod_{j=1}^{r}(X-\\rho_j)\\in\\mathbb Z[X].\\]<p>Count roots with multiplicity, and define</p>\\[U(Z)=\\prod_{J\\subseteq\\{1,\\ldots,r\\}}\\left(Z-\\sum_{j\\in J}\\rho_j\\right).\\]<p>This monic polynomial belongs to \\(\\mathbb Z[Z]\\): its coefficients are algebraic integers fixed by every Galois automorphism. Its degree is \\(2^r\\).</p><div class=\"math-block theorem\"><p class=\"block-label\">Trace lemma</p><p>If \\(G(X)\\in\\mathbb Z[X]\\) is a monic factor of \\(P(t,X)\\), with root sum \\(\\tau\\), then every prime \\(p\\mid t-t_0\\) divides \\(U(\\tau)\\). Consequently, when \\(t\\ne t_0\\),</p>\\[\\operatorname{rad}|t-t_0|\\mid U(\\tau).\\]</div><div class=\"math-block proof\"><p><strong>Proof.</strong> Reduce the factorization modulo \\(p\\). The reduction of \\(G\\) remains monic and divides \\(X^{n-r}\\overline R(X)\\). Its roots consist of zeros and a submultiset of the roots of \\(\\overline R\\). Its trace is therefore one of the subset sums annihilated by \\(\\overline U\\). Repeated residual roots are allowed. Taking the product of the distinct primes proves the assertion.</p></div><p>Here \\(\\operatorname{rad}m\\) is the product of the distinct prime divisors of a positive integer \\(m\\), with \\(\\operatorname{rad}1=1\\). If \\(c(T)\\in\\mathbb Z[T]\\), \\(d=\\deg G\\), and \\(A=\\tau-dc(t)\\), then</p>\\[\\operatorname{rad}|t-t_0|\\mid U\\bigl(A+dc(t_0)\\bigr),\\]<p>because \\(c(t)\\equiv c(t_0)\\pmod p\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 2.11, p. 13"
+          }
+        ]
+      },
+      {
+        "id": "criterion",
+        "title": "A uniform criterion",
+        "body": "<p>For each \\(n\\ge n_0\\ge2\\), let \\(P_n(T,X)\\in\\mathbb Z[T,X]\\) be monic of degree \\(n\\) in \\(X\\), and let \\(c_n(T)\\in\\mathbb Z[T]\\). Fix real constants \\(C,\\kappa\\ge1\\) and integers \\(q\\ge3\\), \\(r_0\\ge0\\), independent of \\(n\\). Assume:</p><p><strong>1. A strip containing the roots.</strong> For every positive integer \\(t\\) and every root \\(\\alpha\\) of \\(P_n(t,X)\\),</p>\\[\\bigl|\\operatorname{Re}(\\alpha-c_n(t))\\bigr|\\le Cn^\\kappa.\\]<p><strong>2. Finitely many small residual fibres.</strong> There are distinct integers \\(t_{n,1},\\ldots,t_{n,q}\\) such that</p>\\[|t_{n,i}|+|c_n(t_{n,i})|\\le Cn^\\kappa,\\qquad P_n(t_{n,i},X)=X^{n-r_i}R_i(X),\\]<p>where \\(0\\le r_i\\le\\min(n,r_0)\\), and \\(R_i\\) is monic with integer coefficients of absolute value at most \\(Cn^\\kappa\\). Form its subset-trace polynomial \\(U_i\\) as above.</p><p><strong>3. Two nonvanishing tests.</strong> For every integer \\(1\\le d\\le n/2\\) and every \\(A\\in\\mathbb Z\\), at least two of</p>\\[U_i\\bigl(A+d\\,c_n(t_{n,i})\\bigr),\\qquad 1\\le i\\le q,\\]<p>are nonzero.</p><div class=\"math-block theorem\"><p class=\"block-label\">Preprint theorem (Nguyen-Dang, Theorem 2.12)</p><p>For every \\(\\varepsilon>0\\), an effectively computable \\(N\\ge n_0\\), depending only on the fixed constants and \\(\\varepsilon\\), has the following property:</p>\\[n\\ge N,\\quad t\\in\\mathbb Z_{>0},\\quad \\log t\\ge n^\\varepsilon\\quad\\Longrightarrow\\quad P_n(t,X)\\text{ is irreducible over }\\mathbb Q.\\]</div>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Theorem 2.12, pp. 13–14"
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "title": "Why two fibres suffice",
+        "body": "<p>Suppose \\(P_n(t,X)\\) has a monic integral factor of degree \\(1\\le d\\le n/2\\), and let \\(\\tau\\) be its trace. The strip bound gives \\(|A|\\le Cn^{\\kappa+1}\\) for \\(A=\\tau-dc_n(t)\\). Cauchy’s root bound for each \\(R_i\\), together with \\(r_i\\le r_0\\), bounds every nonzero trace test by \\(C_1n^D\\), for fixed effective \\(C_1,D\\).</p><p>Choose two nonzero tests. For large \\(n\\), put \\(M=t-\\max(t_{n,i},t_{n,j})>0\\) and \\(h=|t_{n,i}-t_{n,j}|\\). The trace lemma yields</p>\\[1\\le h\\le2Cn^\\kappa,\\qquad \\log\\operatorname{rad}\\bigl(M(M+h)\\bigr)\\ll\\log n.\\]<p>Write \\(p_1,\\ldots,p_\\ell\\) for the primes dividing \\(M(M+h)\\). Since their product is at least \\((\\ell+1)!\\),</p>\\[\\ell\\ll\\frac{\\log n}{\\log\\log n},\\qquad \\sum_{j=1}^{\\ell}\\log p_j\\ll\\log n.\\]<p>The positive linear form</p>\\[\\Lambda=\\log\\frac{M+h}{M}=\\sum_{j=1}^{\\ell}b_j\\log p_j,\\qquad 0<\\Lambda\\le\\frac hM,\\]<p>has integral coefficients \\(b_j=v_{p_j}(M+h)-v_{p_j}(M)\\) of size \\(O(\\log M)\\). Matveev’s bound and the arithmetic–geometric mean inequality give</p>\\[\\log M\\le\\log h+B_n(1+\\log\\log M),\\qquad B_n=\\exp\\!\\left(O\\!\\left(\\frac{\\log n\\,\\log\\log\\log n}{\\log\\log n}\\right)\\right)=n^{o(1)}.\\]<p>Indeed, the factor depending on \\(\\ell\\) is \\(O(30^\\ell\\ell^{9/2})\\), and \\(\\prod\\log p_j\\le(O(\\log n)/\\ell)^\\ell\\). Solving the displayed inequality gives \\(\\log M=n^{o(1)}\\), with effective bounds. But \\(M\\ge t/2\\) for large \\(n\\), contradicting \\(\\log t\\ge n^\\varepsilon\\). This proves the criterion.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Lemma 2.10 and the proof of Theorem 2.12, pp. 12–14"
+          },
+          {
+            "key": "Matveev2000Logarithms",
+            "locator": "Corollary 2.3, p. 1219; take rational primes as the algebraic numbers"
+          }
+        ]
+      },
+      {
+        "id": "application",
+        "title": "An application beyond Laguerre polynomials",
+        "body": "<p>The same preprint applies the criterion to</p>\\[P_{n,s}(X)=n![z^n]\\,e^{Xz}(1-z)^{-s}(1-2z)^{-s}.\\]<p>Theorem 6.1 proves effective eventual irreducibility for positive integers \\(n,s\\) with \\(\\log s\\ge n^\\varepsilon\\). For \\(n\\ge6\\), the four fibres \\(s=0,-1,-2,-3\\) have residual degrees \\(0,2,4,6\\), bounded independently of \\(n\\). A root-strip estimate controls centred traces. Residual subset sums and two resultants prove the nonvanishing condition; Appendix B certifies nonzero specializations modulo \\(479\\). Thus the two resultants are nonzero polynomials in \\(n\\); their finitely many integer zeros are effectively bounded, giving the required eventual condition.</p><p>To use the method, prove a root strip, find low-degree residual fibres, and check that two trace tests survive. The last step is essential: a persistent factor can make every useful test vanish. The criterion treats large parameters and proves irreducibility; Galois groups and small parameters need additional arguments.</p><p>The atlas verifier <code>scripts/research_appell_trace_method.py</code> independently reconstructs the residuals and all 28 modular evaluations using additive compound matrices. Every evaluation matches the appendix and is nonzero. The computation uses exact integer and finite-field arithmetic.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "§6.1, especially Theorem 6.1, pp. 60–63; Appendix B, pp. 72–73"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "Relation to earlier methods",
+        "body": "<p>Factor traces, their integrality and size bounds, and modular subset-sum restrictions already underlie van Hoeij’s rational factorization algorithm. Hajir’s quartic Laguerre argument also centres the polynomial and uses the integral trace of a hypothetical quadratic factor to obtain a resolvent equation.</p><p>Degenerate Laguerre fibres appear in Hajir–Wong: their four parameter values \\(-n,1-n,2-n,3-n\\) give genus estimates and finiteness of exceptional specializations for each fixed degree \\(n\\ge5\\). The use of linear forms in logarithms for nearby integers is classical as well; Shorey–Tijdeman explicitly track the varying number of primes and the product of their logarithms.</p><p>Nguyen-Dang’s additional construction is the bounded-degree residual-fibre test: one subset-trace polynomial controls every prime in a parameter difference, and a nonvanishing condition supplies two such tests. Their degrees and heights stay controlled as \\(n\\) grows. Matveev’s estimate then gives the effective large-parameter conclusion.</p>",
+        "citations": [
+          {
+            "key": "VanHoeij2002",
+            "locator": "§2, Definition 2.1 and Lemmas 2.2–2.5 (author manuscript, pp. 4–8)",
+            "note": "Integral factor traces, archimedean bounds, and modular subset-sum restrictions."
+          },
+          {
+            "key": "Hajir2009",
+            "locator": "§6, proof of Theorem 6.3, pp. 598–599",
+            "note": "The published quartic proof centres the polynomial and eliminates the two quadratic constant terms in favour of the integral factor trace."
+          },
+          {
+            "key": "HajirWong2006",
+            "locator": "Theorem 1 and Remark 1, p. 1129; Lemma 15 and §§6.1–6.2, pp. 1150–1152"
+          },
+          {
+            "key": "ShoreyTijdeman2016Blocks",
+            "locator": "§3.2, Theorem 3.1 and Lemma 3.1 (arXiv:1612.05438v1, pp. 4–5)"
+          },
+          {
+            "key": "Matveev2000Logarithms",
+            "locator": "Corollary 2.3, p. 1219"
+          },
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 2.11 and Theorem 2.12"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "laguerre-negative-parameters",
+        "relation": "Applies to",
+        "why": "The shifted Laguerre family motivates the residual fibres and centred traces."
+      },
+      {
+        "id": "integer-values",
+        "relation": "Complements",
+        "why": "The divisibility tests evaluate a trace polynomial obtained from parameter fibres."
+      },
+      {
+        "id": "exceptional-specializations",
+        "relation": "Connects to",
+        "why": "The criterion is effective and uniform as the degree grows, under explicit additional hypotheses."
+      }
+    ],
+    "questions": []
+  }
+]

@@ -80,6 +80,16 @@ export async function validateContent(root) {
   article(m.article,'method: '+m.question);
   for(const key of m.references??[])reference(key,'method: '+m.question);
  }
+ unique(navigation.methodContributions??[],'id','method contributions');
+ for(const m of navigation.methodContributions??[]) {
+  const context='method contribution: '+m.id;
+  article(m.article,context);
+  const target=articles.find(a=>a.id===m.article);
+  if(!target?.sections.some(s=>s.id===m.anchor))errors.push(context+': unknown section '+m.anchor);
+  for(const field of ['title','body','scope'])if(!m[field])errors.push(context+': missing '+field);
+  if(!m.citations?.length)errors.push(context+': missing source citation');
+  for(const c of m.citations??[])reference(c.key,context);
+ }
  for(const e of laboratory)article(e.article,e.id+' laboratory relation');
  const sourceIDs={doi:new Map(),arxiv:new Map()};
  for(const r of catalogue.references) {

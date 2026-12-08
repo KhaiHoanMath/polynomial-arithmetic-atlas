@@ -1,0 +1,128 @@
+[
+  {
+    "id": "character-jet-interpolation",
+    "title": "Laurent interpolation and cyclic field obstructions",
+    "kind": "method",
+    "subject": "specialization",
+    "summary": "A failed interpolation problem in one congruence class of Laurent exponents forces a cyclic extension between intermediate fields. Primitive monodromy therefore guarantees the prescribed coefficients.",
+    "level": "Advanced",
+    "field": "Algebraically closed fields of characteristic zero",
+    "status": "Preprint criterion",
+    "checked": "2026-12-08",
+    "questionsAnswered": [
+      "When can Laurent coefficients in one congruence class be prescribed at every point above infinity?",
+      "What field obstruction can prevent this interpolation?",
+      "How does primitive monodromy remove the obstruction?",
+      "Which additional estimates are needed for arithmetic applications?"
+    ],
+    "prerequisites": [
+      "specialization",
+      "ramification-inertia",
+      "permutation-groups"
+    ],
+    "sections": [
+      {
+        "id": "construction",
+        "title": "The construction",
+        "body": "<p>At a ramified point, an algebraic function has a Laurent expansion in a local parameter. One can ask to prescribe only the coefficients whose exponents lie in a chosen congruence class. Khai-Hoan Nguyen-Dang’s criterion turns failure of this interpolation into a cyclic extension inside the function field of the cover.</p><p>The proof uses Riemann–Roch, residue duality, and branch sums of a differential divided by the covering differential. The additional construction is the implication from a finite interpolation failure to a cyclic extension of specified degree, with an explicit cutoff determined by the finite ramification indices.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "§4.4.2, Theorem 4.21, pp. 47–49",
+            "note": "The geometric interpolation criterion and its proof; the arithmetic applications require further estimates."
+          }
+        ]
+      },
+      {
+        "id": "criterion",
+        "title": "The criterion",
+        "body": "<p>Let \\(k\\) be algebraically closed of characteristic zero, and let \\(T:C\\to\\mathbb P^1_k\\) be a degree-\\(n\\) morphism from a smooth projective connected curve of genus \\(g\\). Assume</p>\\[n=qb,\\qquad q,b\\ge2,\\qquad (T)_\\infty=qE,\\qquad E=Q_1+\\cdots+Q_b,\\]<p>where the \\(Q_i\\) are distinct. Choose formal local parameters \\(v_i\\) with \\(T=v_i^{-q}\\), and write \\(K=k(C)\\), \\(F=k(T)\\). Let \\(B\\) be the number of finite branch values. If \\(e_P\\) is the ramification index at \\(P\\), set</p>\\[d_m=\\sum_{t\\ {\\rm finite\\ branch\\ value}}\\ \\max_{P\\mid t}\\left\\lfloor\\frac{m(e_P-1)}{e_P}\\right\\rfloor.\\]<p>Fix \\(1\\le a<q\\), put \\(e=q/\\gcd(a,q)\\), and let \\(D\\ge0\\) be a multiple of \\(q\\) satisfying</p>\\[Db>2g-2,\\qquad \\left\\lceil\\frac{D+q+m}{q}\\right\\rceil>d_m\\quad(1\\le m<n,\\ e\\nmid m).\\]<p>Here \\(\\mathcal L(DE)\\) consists of the rational functions on \\(C\\) with poles of order at most \\(D\\) at the \\(Q_i\\) and no other poles, together with zero.</p><div class=\"math-block theorem\"><p class=\"block-label\">Theorem (Nguyen-Dang, Theorem 4.21)</p><p>Consider the coefficient map</p>\\[J_{D,a}:\\mathcal L(DE)\\longrightarrow k^{\\,b(D/q+1)},\\qquad h\\longmapsto\\bigl([v_i^{-D+a+qj}]h\\bigr)_{\\substack{1\\le i\\le b\\\\0\\le j\\le D/q}}.\\]<p>If this map is not surjective, there are intermediate fields</p>\\[F\\subseteq M\\subsetneq L\\subseteq K,\\qquad L/M\\ \\text{cyclic of degree }e.\\]<p>In particular, primitive monodromy of \\(T\\) implies surjectivity. The choice \\(D=qB(n-2)\\) satisfies both numerical conditions.</p></div><p>For \\(q=2\\) and \\(a=1\\), the prescribed exponents are \\(-D+1,-D+3,\\ldots,-1,1\\): all negative odd coefficients and the first positive odd coefficient.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Theorem 4.21 and equations (4.16)–(4.20), pp. 47–49",
+            "note": "The hypotheses q,b≥2 and characteristic zero are retained; the field obstruction is a necessary condition for failure."
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "title": "Why a cyclic extension appears",
+        "body": "<p><strong>Residue duality.</strong> First retain every Laurent coefficient from exponent \\(-D\\) through \\(q-1\\) at every \\(Q_i\\). Riemann–Roch and the residue pairing identify the dual cokernel of this full coefficient map with \\(H^0(C,\\Omega_C(qE))\\). A nonzero functional obstructing \\(J_{D,a}\\), extended by zero on the other congruence classes, therefore gives a nonzero differential \\(\\omega\\) in this space.</p><p>Put \\(f=\\omega/dT\\). Since \\(dT=-qv_i^{-q-1}dv_i\\), we have \\(f=O(v_i)\\). Through exponent \\(D+q\\), its expansion uses only exponents congruent to \\(-a\\pmod q\\). Thus, for a primitive \\(q\\)-th root of unity \\(\\zeta\\),</p>\\[f(\\zeta v_i)=\\zeta^{-a}f(v_i)+O(v_i^{D+q+1}).\\]<p>This relates local branches over \\(T\\); it does not assume that \\(v_i\\mapsto\\zeta v_i\\) extends to an automorphism of \\(C\\).</p><p><strong>Trace vanishing.</strong> If \\(e\\nmid m\\), summing the \\(m\\)-th powers over each set of \\(q\\) branches cancels the indicated character. Consequently \\(\\operatorname{Tr}_{K/F}(f^m)\\) vanishes at infinity to order at least \\(\\lceil(D+q+m)/q\\rceil\\). At a finite point \\(P\\), the differential \\(\\omega\\) is regular and \\(dT\\) has order \\(e_P-1\\). Local trace retains only exponents divisible by \\(e_P\\), so the total finite pole degree is at most \\(d_m\\). The numerical hypothesis gives</p>\\[\\operatorname{Tr}_{K/F}(f^m)=0\\qquad(1\\le m<n,\\ e\\nmid m).\\]<p><strong>The field obstruction.</strong> Newton’s identities, with \\(e\\mid n\\), now give \\(\\operatorname{Norm}_{K/F}(W-f)\\in F[W^e]\\). Its roots, and hence the roots of the minimal polynomial of \\(f\\), are stable under multiplication by every \\(e\\)-th root of unity. Therefore, for</p>\\[L=F(f),\\qquad M=F(f^e),\\]<p>the maps \\(f\\mapsto\\xi f\\), \\(\\xi^e=1\\), give exactly \\(e\\) automorphisms of \\(L/M\\); the extension is cyclic of degree \\(e\\).</p><p>Under primitive monodromy, \\(K/F\\) has no proper nontrivial intermediate field. The identity \\(\\operatorname{Tr}_{K/F}(f)=0\\) and \\(f\\ne0\\) exclude \\(f\\in F\\), so \\(L=K\\). But \\(2\\le e\\le q<n\\) makes \\(F\\subsetneq M\\subsetneq K\\), a contradiction. Finally, \\(d_m\\le B(m-1)\\) and Riemann–Hurwitz give the stated sufficient value of \\(D\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proof of Theorem 4.21, pp. 48–49",
+            "note": "Residue duality, the local trace pole bound, Newton identities, and the primitive-monodromy conclusion."
+          }
+        ]
+      },
+      {
+        "id": "failure-example",
+        "title": "An obstruction that occurs",
+        "body": "<p>On \\(C=\\mathbb P^1_z\\), take \\(U=z+z^{-1}\\) and \\(T=U^q\\). Then \\(E=(0)+(\\infty)\\), and \\(v=U^{-1}\\) is a local parameter at each point of \\(E\\). The differential \\(d(U^a)=-av^{-a-1}dv\\) and the residue theorem imply</p>\\[[v_0^a]h+[v_\\infty^a]h=0\\qquad(h\\in\\mathcal L(DE)).\\]<p>Hence \\(J_{D,a}\\) is not surjective for any nonnegative multiple \\(D\\) of \\(q\\). If \\(g_0=\\gcd(a,q)\\), the field extension \\(k(U^{g_0})/k(U^q)\\) is cyclic of degree \\(q/g_0=e\\). The general theorem supplies a necessary obstruction; it does not assert that every cyclic intermediate extension causes interpolation to fail.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Example following Theorem 4.21, p. 49"
+          }
+        ]
+      },
+      {
+        "id": "prior-art-and-scope",
+        "title": "Classical inputs and arithmetic scope",
+        "body": "<p>Riemann–Roch interpolation and the construction of functions small near selected branches belong to classical Runge theory. Levin gives explicit functions by cancelling Puiseux coefficients and bounding their heights; Bilu and Parent construct Runge units by linear algebra on cusp divisors.</p><p>Gavrilov and Pakovich work on arbitrary compact Riemann surfaces: they pass from moments of a differential to branch sums of \\(\\omega/dT\\), and relate branch equalities to common compositional factors. Pakovich’s rational-function results also use finitely many power relations to force composition. For Laurent polynomials, Álvarez–Bravo–Christopher connect exponent congruence classes with monomial right factors.</p><p>The criterion here starts from failure to prescribe one congruence class of a finite list of Laurent coefficients. The local trace pole bounds force the required power traces to vanish and give a cyclic intermediate extension of degree \\(q/\\gcd(a,q)\\). The cutoff is explicit and the source curve may have arbitrary genus.</p><p>The conclusion is geometric. It gives no bound on denominators, coefficient heights, or values at arithmetic specializations. Those estimates must be supplied separately before applying the interpolants to irreducibility, Galois groups, or integral points. The Laguerre preprint separates its interpolation theorem from those later arithmetic estimates.</p>",
+        "citations": [
+          {
+            "key": "Levin2008Runge",
+            "locator": "Theorem 1.2, pp. 386–387; §4, Lemma 4.3 and its proof, pp. 402–405",
+            "note": "Runge finiteness and explicit Puiseux-coefficient cancellation with height bounds."
+          },
+          {
+            "key": "BiluParent2011Runge",
+            "locator": "§4.4, Lemma 4.6 and Proposition 4.7; arXiv:0907.3306v1",
+            "note": "Runge-unit construction by bounded integer linear algebra on cusp orders."
+          },
+          {
+            "key": "GavrilovPakovich2014Moments",
+            "locator": "§2.1, equations (7), (12) and Theorem 2.1, pp. 128–129; Proposition 2.1 and Theorem 2.2, pp. 132–133",
+            "note": "Moments, branch sums of a differential divided by the covering differential, and compositional factors on arbitrary compact Riemann surfaces."
+          },
+          {
+            "key": "Pakovich2013Moments",
+            "locator": "arXiv:0910.2105v1, Theorem 5.1, pp. 21–22; Theorem 6.7, pp. 26–27; Theorem 7.1, pp. 28–29",
+            "note": "Finite power relations, composition of rational functions, and finite vanishing bounds."
+          },
+          {
+            "key": "AlvarezBravoChristopher2014Moments",
+            "locator": "arXiv:1108.0172v2, Lemma 2.4, pp. 7–8; Propositions 3.1–3.2, pp. 8–10",
+            "note": "Laurent exponent classes, branch sums, and monomial right factors."
+          },
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Theorem 4.21; §§4.4.3–4.4.4; §7, final paragraph, p. 68",
+            "note": "The finite interpolation obstruction is distinct from denominator and height estimates needed for arithmetic applications."
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "critical-points-monodromy",
+        "relation": "Uses",
+        "why": "Primitive monodromy rules out the intermediate-field obstruction."
+      },
+      {
+        "id": "composition-iteration",
+        "relation": "Connects to",
+        "why": "Intermediate fields correspond to decompositions of the covering map."
+      },
+      {
+        "id": "specialization",
+        "relation": "Supplies a geometric input for",
+        "why": "Arithmetic specialization arguments need additional bounds for the interpolating functions."
+      }
+    ],
+    "questions": []
+  }
+]
