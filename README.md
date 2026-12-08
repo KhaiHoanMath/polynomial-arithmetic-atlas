@@ -3,7 +3,7 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 7 December
+methods, examples, and annotated sources. The edition updated on 8 December
 2026 contains 68 articles, 121 questions, 414 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
@@ -23,25 +23,72 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 479 scoped family records and 68 proof chapters. The
+The current edition has 479 scoped family records and 77 proof chapters. The
 latest continuation completes irreducibility and both Galois groups of the
 generic Pasternack noncentral residual in every degree n≥2. It proves full symmetric Perron groups when the greatest
 common divisor of degree and coefficient is a prime at most thirteen dividing
-the coefficient exactly once, apart from the known cyclic cubic. The common
-primes seventeen and nineteen are covered when their square divides the degree.
+the coefficient exactly once, apart from the known cyclic cubic. The continuation on 8 December also completes every composite degree with
+common prime seventeen and coefficient valuation one. The common-prime-nineteen
+range still requires its square to divide the degree.
 Within the Perron family X^n+cX+ε, with |c|≥3 and ε=±1, every coefficient
 is also covered at each regular prime degree p≥5 with p≠1 modulo eight. New Bateman results include full symmetric groups
 at sums of two powers of an odd prime whose exponents have opposite parity,
 together with small-offset families and exact local discriminant formulas.
+A uniform binary obstruction now shows that every factor of Z_n over Q₂ has
+degree divisible by k whenever k divides n, for k=4 and k=8. It proves complete symmetric
+groups in further offset towers, including every Z_(11^(2r)+3) and
+Z_(19^(2r)+3) for r≥1, and every Z_(89^e+3), Z_(53^e+7), Z_(89^e+7) and
+Z_(29^e+11) for e≥1. The general theorem uses two residue factors whose degrees
+are one and two modulo four.
+The broader small-offset criterion proves every Z_(p^(2r)+3), p≥7, and every
+Z_(p^(2r)+7), p≥17, irreducible for r≥1. It also gives full symmetric groups
+throughout the towers Z_(19^(2r+1)+5), Z_(17^(2r+1)+7), and Z_(29^(2r)+7),
+with r≥0 in the first two and r≥1 in the last. All primes in these statements
+are odd, and the proof retains the exact local discriminant conditions.
 The Apéry proofs close the missing ternary irreducibility tower and determine
 full symmetric groups in further prime-power successor families, including
 every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
 A further unramified-seed criterion proves entire prime-power multiple towers,
 including every ζ(3) polynomial of degree 2·5^r. Two exact Frobenius certificates
 also prove the [full symmetric group in degree 250](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-successor-families.html#apery-degree-250-group) for the ζ(3) family.
+A uniform second-valuation argument now proves every ζ(3) Apéry polynomial
+of degree 2^e irreducible even over Q₂. This is an irreducibility theorem;
+it does not claim the full Galois groups of that dyadic tower.
+A second local proof now completes every degree 6·5^r, removing the exceptional
+prime five from the successor towers: A_((p+1)p^r) is irreducible for every odd
+prime p and every r≥0. Its binary width-sixteen lemma has a uniform continuity
+proof and sixteen exact residue-class certificates.
+Nine further exact certificates determine the full symmetric groups in degrees
+64, 128, 150, 256, 512, 750, 1024, 1250 and 3750. They use explicit prime-degree
+Frobenius factors and nonsquare modular discriminants after the uniform
+irreducibility theorems.
+A further binary proof shows that every local factor of A_n has degree divisible
+by four when 4 divides n. This completes A_((p−1)p^r) for every odd prime
+p≢1 modulo eight, including every A_(4·5^r). The added predecessor range is
+an irreducibility theorem; its full groups are not asserted uniformly.
+A uniform weighted congruence also transfers the dyadic local certificate to
+degrees n≡Q modulo 16Q, where Q is a power of two at least four, and to
+n≡8 modulo 64. This adds predecessor towers for primes p≡9 modulo 64 and
+p≡Q+1 modulo 16Q with Q≥16. Together with the smaller cases, it proves the
+predecessor tower for every Fermat prime, including any further such prime.
+The complete Gould–Hopper band now extends from folded degree eight to
+sixty-four, for every order d≥2, with the quadratic-conductor exception retained
+in folded degree two. Its proof gives the arithmetic and geometric groups,
+the full constant field, and explicit rational specializations.
+For the two Schur unit perturbations of falling factorials, exact discriminant
+tests at two, three and five prove full symmetric groups in 426 of the 480
+reduced prime residue classes modulo 1800. The proof states its dependency on
+the classification of finite simple groups and gives the complete semilinear
+parity argument. It credits the earlier MathOverflow proposal and does not
+claim historical priority.
+A separately attributed unpublished note of 3 December 2026 proves the same
+group for a set of prime degrees of relative density one, with a quantitative
+exceptional-prime bound. Its local formulas and sieve argument were independently
+checked; the website states the source and its unpublished status explicitly.
+
 The seed criterion establishes irreducibility throughout its stated towers;
-the degree-250 group determination is a separate result and makes no assertion
-about full symmetric groups at every degree in those towers.
+the individual full-group certificates make no assertion about full symmetric
+groups at every degree in those towers.
 
 Earlier chapters retain the complete generic Hall–Littlewood, Jack and
 Macdonald classification in rank at least three, the alternating-or-symmetric
@@ -87,9 +134,14 @@ grants no republication rights.
 
 ## Verification
 
-Install SymPy 1.14.0 to run the exact example checks:
+Install SymPy 1.14.0 and python-flint 0.9.0 to run all exact checks. The new
+Apéry irreducibility and Perron verifiers use only the Python standard library;
+python-flint supplies exact arithmetic for the larger Apéry groups and the
+Gould–Hopper certificates. Select SymPy's Python coefficient backend for the
+older SymPy checks; direct FLINT arithmetic is unaffected:
 
 ```sh
+export SYMPY_GROUND_TYPES=python
 python3 scripts/atlas_certificates.py --check
 python3 scripts/review_certificates.py
 python3 scripts/open_problem_certificates.py
@@ -126,6 +178,16 @@ python3 scripts/research_sparse_fifth.py
 python3 scripts/research_perron_even_fifth.py
 python3 scripts/research_bateman_fifth.py
 python3 scripts/research_apery_fifth.py
+python3 scripts/research_apery_dyadic_sixth.py
+python3 scripts/research_apery_quinary_sixth.py
+python3 scripts/research_apery_groups_sixth.py
+python3 scripts/research_perron_seventeen_sixth.py
+python3 scripts/research_gould_hopper_sixth.py
+python3 scripts/research_schur_prime_classes_sixth.py
+python3 scripts/research_schur_density_one_sixth.py
+python3 scripts/research_bateman_cubic_offsets_sixth.py
+python3 scripts/research_apery_predecessors_sixth.py
+python3 scripts/research_apery_binary_gaps_sixth.py
 ```
 
 The exhaustive degree-257 quadrinomial discriminant certificate is reproduced by

@@ -1,0 +1,178 @@
+<section aria-labelledby="apery-binary-gap-towers">
+<h2 id="apery-binary-gap-towers">Binary gaps and further complete predecessor towers</h2>
+<p><strong>Theorem.</strong> Let \(Q=2^e\ge4\), and suppose
+\(n\equiv Q\pmod{16Q}\). Every irreducible factor of the ζ(3) Apéry
+polynomial
+\[
+A_n(X)=\sum_{j=0}^n\binom nj^2\binom{n+j}j^2X^j
+\]
+over \(\mathbb Q_2\) has degree divisible by \(Q\). For \(Q=8\), it
+suffices that \(n\equiv8\pmod{64}\).</p>
+<p><strong>Corollary.</strong> The polynomial \(A_{(p-1)p^r}\) is
+irreducible over \(\mathbb Q\) for every integer \(r\ge0\) whenever
+the prime \(p\) satisfies either
+\[
+p\equiv9\pmod{64},\qquad\text{or}\qquad
+p\equiv2^e+1\pmod{2^{e+4}}\quad\text{for some }e\ge4.
+\]
+This includes the towers at \(p=17,73,137,257,65537\), with no
+Wieferich hypothesis. Together with the preceding cases \(p=3,5\), it
+proves the predecessor tower for every Fermat prime, including any further
+Fermat prime that may exist. These are irreducibility conclusions; the
+argument does not determine the full Galois groups.</p>
+
+<h3 id="apery-binary-gap-congruence">A uniform weighted congruence</h3>
+<p>Let \(c\in\{3,4\}\), write \(n=Q+2^cQt\), and set \(D=Q/2\).
+Normalize \(v_2(2)=1\), put \(v_2(0)=+\infty\), and define
+\[
+R_n(X)=\frac{X^nA_n(1/X)}{\binom{2n}n^2}
+=\sum_i r_i(n)X^i,
+\qquad W(f)=\min_i\left(v_2(f_i)+\frac iD\right).
+\]
+Coefficients beyond the degree are zero. The least nonzero binary place
+of \(n\) is \(Q\), and every later place is at least \(2^cQ\). The
+<a href="apery-successor-families.html#apery-binary-polygon">binary Newton polygon</a>
+therefore begins at \((0,0),(Q,-2)\), and gives
+\[
+W(R_n)=0,\qquad
+v_2(r_i(n))+i/D\ge(2-2^{1-c})\frac{i-Q}{Q}\quad(i\ge Q).
+\tag{AG1}
+\]
+For \(i\ge4Q\), this lower bound is at least \(21/4&gt;4\) when
+\(c=3\), and at least \(45/8&gt;5\) when \(c=4\). We prove
+\[
+\boxed{W(R_n-R_Q)\ge c+1.}                               \tag{AG2}
+\]</p>
+<p>Write \(x^{\underline i}=x(x-1)\cdots(x-i+1)\), with the empty
+product equal to one. Canceling the even denominator factors in the
+binomial coefficient ratio gives
+\[
+r_i(n)=2^{-2h}\left(
+\frac{n^{\underline i}(n-h)^{\underline{i-h}}}
+{i!\prod_{j=0}^{i-h-1}(2n-2j-1)}\right)^2,
+\qquad h=\lceil i/2\rceil.                               \tag{AG3}
+\]
+For \(i\le Q\), each numerator factor at \(n=Q\) is nonzero and has
+valuation at most \(e\). Every denominator factor depending on \(n\)
+is odd. Replacing \(Q\) by \(Q+2^cQt\) thus changes the unsquared
+ratio by a relative element of \(1+2^c\mathbb Z_2\), and its square by
+a relative element of \(1+2^{c+1}\mathbb Z_2\). Since
+\(v_2(r_i(Q))+i/D\ge0\), these differences have weight at least
+\(c+1\).</p>
+<p>For \(Q&lt;i&lt;4Q\), where \(r_i(Q)=0\), put \(K=e+c\) and
+\[
+S_i=\sum_{a=0}^{i-1}\min(v_2(Q-a),K),\qquad
+b_i=4S_i-2S_h-2h-2v_2(i!).
+\]
+Factoring these fixed powers of two in (AG3) gives
+\(v_2(r_i(n))\ge b_i\). If \(s_2\) denotes binary digit sum, then
+\[
+S_i=
+\begin{cases}
+i-1+s_2(Q-i),&1\le i\le Q,\\
+i+K-2-s_2(i-Q-1),&Q&lt;i&lt;4Q.
+\end{cases}                                               \tag{AG4}
+\]
+The single zero factor at \(a=Q\) contributes \(K\); every other
+factor has valuation below \(K\). Substitution of
+\(v_2(i!)=i-s_2(i)\) and
+\(s_2(m)-s_2(m-1)=1-v_2(m)\) gives the following explicit bounds.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Index</th><th>\(b_i\)</th></tr></thead>
+<tbody>
+<tr><td>\(Q&lt;i\le2Q\), \(i=2h\)</td><td>\(2e+4c-4-2v_2(h)\)</td></tr>
+<tr><td>\(Q&lt;i\le2Q\), \(i\) odd</td><td>\(2e+4c-2\)</td></tr>
+<tr><td>\(2Q&lt;i&lt;4Q\), \(i=2(Q+m)\)</td><td>\(2e+2c-8+4\epsilon-2v_2(m)\)</td></tr>
+<tr><td>\(2Q&lt;i&lt;4Q\), \(i=2(Q+m)-1\)</td><td>\(2e+2c-6+4\epsilon\)</td></tr>
+</tbody></table></div>
+<p>In the last two rows, \(\epsilon=1\) if \(m&gt;Q/2\), and zero
+otherwise. Thus \(b_i\ge4c-4\) in the first range and
+\(b_i\ge2c-6\) in the second. In the second range \(i&gt;2Q\), so the
+weight exceeds \(2c-2\ge c+1\). Every intermediate coefficient has
+weight greater than \(c+1\). Together with (AG1), this proves (AG2).</p>
+
+<h3 id="apery-binary-gap-transfer">Transferring the dyadic certificate</h3>
+<p>Use the monic degree-\(D\) polynomial \(\phi\) from the
+<a href="apery-dyadic-irreducibility.html#apery-dyadic-approximation">complete dyadic proof</a>,
+with degree \(Q\) in place of \(n\). Its constant coefficient has
+valuation one, and each other nonleading term has weight greater than
+one. Exact division gives
+\[
+R_Q=h_0+h_1\phi+h_2\phi^2,\qquad \deg h_j&lt;D,
+\]
+with the following weights, already proved in that chapter.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>\(Q\)</th><th>\(W(h_0)\)</th><th>\(W(h_1)\)</th><th>\(W(h_2)\)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>\(5/2\)</td><td>\(5/2\)</td><td>\(-2\)</td></tr>
+<tr><td>8</td><td>\(15/4\)</td><td>\(5/4\)</td><td>\(-2\)</td></tr>
+<tr><td>\(Q\ge16\)</td><td>\(9/2-6/Q\)</td><td>\(5/4\)</td><td>\(-2\)</td></tr>
+</tbody></table></div>
+<p>Take \(c=4\) in general, or \(c=3\) for \(Q=8\), and expand
+\(R_n=\sum_jH_j\phi^j\), with \(\deg H_j&lt;D\). Weighted monic
+division sends an error of weight \(c+1\) to an error of weight at least
+\(c+1-j\) in its \(\phi^j\)-coefficient. These bounds are strictly
+higher than the three displayed weights. Equation (AG2) therefore
+preserves all three values and gives
+\[
+W(H_j)+j\ge c+1\qquad(j\ge3).                            \tag{AG5}
+\]</p>
+<p>At a root \(\beta\) in the first binary block,
+\(v_2(\beta)=1/D\). The endpoint coefficients are squares. The only
+interior lattice point on the edge is \((D,-1)\), whereas all coefficient
+valuations are even. The initial residue equation is consequently
+\(\overline{\beta^D/2}=1\). Hence
+\(s=v_2(\phi(\beta))&gt;1\). For any polynomial of degree below
+\(D\), its nonzero monomials have distinct fractional valuations at
+\(\beta\), so its value has exactly its weighted valuation. Equation
+(AG5) makes every term of \(\phi\)-degree at least three larger than
+the quadratic term. Balancing the constant and quadratic terms, as in the
+dyadic proof, forces
+\[
+s=\begin{cases}
+9/4,&Q=4,\\
+23/8,&Q=8,\\
+13/4-3/Q,&Q\ge16.
+\end{cases}
+\]
+The linear term has larger valuation at this balance. Every displayed
+number has reduced denominator \(Q\), so each root field has degree at
+least \(Q\). The Newton factor of degree \(Q\) is therefore
+irreducible. Every other binary block has width at least \(2^cQ\) and
+reduced slope denominator divisible by \(2^{c-1}Q\). Thus all local
+factor degrees are divisible by \(Q\), proving the theorem.</p>
+
+<h3 id="apery-binary-gap-predecessors">The predecessor corollary</h3>
+<p>Let \(Q\ge16\) and \(p\equiv Q+1\pmod{16Q}\). Then
+\(p\equiv1\pmod{16}\), and
+\[
+\frac{(p-1)p^r}{Q}\equiv1\pmod{16}\qquad(r\ge0).
+\]
+Our theorem makes every rational factor degree divisible by \(Q\).
+The <a href="apery-factor-degrees-predecessors.html#apery-predecessor-towers">predecessor Newton polygon</a>
+shows that the only possible proper factor degree is \(n/2\), where
+\(n=(p-1)p^r\). Since \(n/Q\) is odd, \(n/2\) is not divisible
+by \(Q\), a contradiction.</p>
+<p>For \(p\equiv9\pmod{64}\), take \(Q=8,c=3\). Both
+\((p-1)/8\) and \(p\) are one modulo eight, so every
+\(n=(p-1)p^r\) is eight modulo sixty-four. The same degree obstruction
+applies. A Fermat prime greater than five has the form \(p=Q+1\), with
+\(Q=2^e\ge16\), and hence satisfies the first argument. The preceding
+chapter supplies the cases \(p=3,5\).</p>
+
+<h3>Verification and references</h3>
+<p>The standard-library verifier checks 65504 factorial identities and
+49106 intermediate coefficient bounds for \(Q=4\) through 4096, 10080
+exact rational continuity comparisons, 1260 independent canceled
+coefficient identities, 23 complete transferred local certificates, and
+512 predecessor congruence and degree-obstruction checks. The infinite
+scope follows from (AG1)–(AG5) and the displayed identities.</p>
+<p>The proof uses the cited binary polygon and the explicit dyadic
+certificate. Its external local-field inputs are J. S. Milne,
+<a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>,
+version 3.08 (2020), Corollary 7.42 and Remark 7.43, p. 124, for the
+degree and value group of a finite local-field extension, and Proposition
+7.44, p. 125, for Newton-edge factors. The uniform coefficient comparison
+and factorial identities are proved here. This is a proof supplied by the
+atlas, without a historical-priority claim.</p>
+</section>

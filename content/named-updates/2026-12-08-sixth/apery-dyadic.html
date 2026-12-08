@@ -1,0 +1,112 @@
+<section aria-labelledby="apery-dyadic-tower">
+<h2 id="apery-dyadic-tower">The complete dyadic ζ(3) Apéry tower</h2>
+<p><strong>Theorem.</strong> For every integer \(e\ge0\), the polynomial
+\[
+A_{2^e}(X)=\sum_{j=0}^{2^e}\binom{2^e}{j}^2\binom{2^e+j}{j}^2X^j
+\]
+is irreducible over \(\mathbb Q_2\), and hence over \(\mathbb Q\).
+This settles irreducibility for the entire dyadic tower. Its full Galois groups are not determined by the argument.</p>
+
+<h3 id="apery-dyadic-valuation-test">A valuation test</h3>
+<p>Normalize \(v_2(2)=1\). Let \(D\) be a power of two and \(P\in\mathbb Z_2[X]\) a monic polynomial of degree \(2D\), all of whose roots have valuation \(1/D\). For \(\deg h&lt;D\), put
+\[
+w_D(h)=\min_{i&lt;D}\left(v_2(h_i)+\frac iD\right),
+\qquad w_D(0)=+\infty.
+\]
+The finite terms have distinct fractional parts. Thus \(v_2(h(\beta))=w_D(h)\) at every root \(\beta\) of \(P\).</p>
+<p>Choose a monic polynomial \(\phi\in\mathbb Z_2[X]\) of degree \(D\), and perform exact division:
+\[
+P=\phi^2+a\phi+b,\qquad \deg a,\deg b&lt;D.
+\]
+If
+\[
+w_D(b)&lt;2w_D(a),\qquad D w_D(b)\text{ is odd},             \tag{APD1}
+\]
+then \(P\) is irreducible. Indeed, the equation
+\(\phi(\beta)^2+a(\beta)\phi(\beta)+b(\beta)=0\)
+forces \(v_2(\phi(\beta))=w_D(b)/2\); any other value would leave one term of uniquely smallest valuation. This value has reduced denominator \(2D\), so the ramification index of \(\mathbb Q_2(\beta)\) is divisible by \(2D\). Its degree is therefore at least \(2D\). The precise local-field inputs are Milne, Corollary 7.42 and Remark 7.43, p. 124.</p>
+
+<h3>A uniform coefficient congruence</h3>
+<p>Write \(n=2^e=2D\), with \(e\ge1\), and \(P_n(X)=X^nA_n(1/X)\). For \(0&lt;j&lt;n\),
+\[
+v_2\left(\binom nj\binom{n+j}j\right)=e-v_2(j).             \tag{APD2}
+\]
+Indeed, \(\binom nj=(n/j)\binom{n-1}{j-1}\), the last binomial is odd, and \(\binom{n+j}j\) is odd because adding \(n\) and \(j\) in binary involves no carry. Also \(v_2\binom{2n}n=1\). Thus \(P_n\) is monic, its constant coefficient has valuation two, and all interior coefficients have valuation at least two. Comparing the smallest term in \(P_n(\beta)=0\) shows that every root has valuation \(1/D\).</p>
+<p>For \(n\ge8\), these same valuations give
+\[
+\begin{aligned}
+P_n(X)\equiv{}&X^n+36X^{n/2}+36
+ +16(X^{n/4}+X^{3n/4})\\
+&+64(X^{n/8}+X^{3n/8}+X^{5n/8}+X^{7n/8})\pmod{128}.
+\end{aligned}                                             \tag{APD3}
+\]
+At quarter and eighth indices, the coefficients are respectively sixteen and sixty-four times odd squares. For the middle coefficient, set \(j=n/2\) in the exact identity
+\[
+\binom nj\binom{n+j}j
+=(-1)^{j-1}\frac nj\left(1+\frac nj\right)
+\prod_{1\le k&lt;j}\left(1-\frac{n^2}{k^2}\right).
+\]
+Each product factor is one modulo sixteen; squaring gives the residue 36 modulo 128. Pairing \(k\) with \(n-k\) also gives
+\[
+\frac12\binom{2n}n
+=3\prod_{1\le k&lt;n/2}\left(1+\frac{2n^2}{k(n-k)}\right)
+\equiv3\pmod{32},
+\]
+since every added fraction has valuation at least five. This proves the constant coefficient in (APD3).</p>
+
+<h3 id="apery-dyadic-approximation">An explicit approximate square</h3>
+<p>Suppose \(n\ge16\). Write \(D=8M\), \(M=2^k\), and \(T=X^M\). Define
+\[
+R(X)=\sum_{j=0}^{k-1}X^{2M-3\cdot2^j}.
+\]
+For \(M=1\) this is the empty sum. Its exponents are positive, and telescoping in \(\mathbb F_2[X]\) gives
+\[
+R^2+X^{2M}R=X^{4M-3}+X^M.                                \tag{APD4}
+\]
+Put
+\[
+\begin{aligned}
+\phi_0(T)&=T^8+4T^7+32T^6+12T^4+36T^2+8T+58,\\
+\phi(X)&=\phi_0(X^M)+8R(X),\\
+c(T)&=120T^7+16T^6+64T^5+120T^4+32T^3+56T^2+16T.
+\end{aligned}
+\]
+The polynomial \(\phi\) is monic of degree \(D\), with every nonleading coefficient even. If
+\[
+S(T)=T^{16}+64T^{14}+16T^{12}+64T^{10}+36T^8
++64T^6+16T^4+64T^2+36,
+\]
+direct multiplication gives the fixed identity
+\[
+S\equiv\phi_0^2+c(T)\phi_0+64(T+T^5+T^6)\pmod{128}.
+\tag{APD5}
+\]
+Since \(c(T)\equiv8(T^7+T^4+T^2)\pmod{16}\), substituting \(\phi_0=\phi-8R\) and using (APD4) transforms (APD3) into
+\[
+\begin{aligned}
+P_n\equiv{}&\phi^2+(c(T)-16R)\phi\\
+&+64\bigl(X^{4M-3}+T^5+T^6+(T^7+T^4)R\bigr)\pmod{128}.
+\end{aligned}                                             \tag{APD6}
+\]</p>
+<p>Reduce the final line by the monic polynomial \(\phi\). Every term \(64X^j\) with \(j\ge D\) has remainder zero modulo 128, because all nonleading coefficients of \(\phi\) are even. Consequently the exact division \(P_n=\phi^2+a\phi+b\) changes \(c(T)-16R\) only by a multiple of 64 modulo 128, and \(b\bmod128\) is the truncation of the final line of (APD6) below degree \(D\).</p>
+<p>The uniquely smallest-weight term of \(a\) is \(56T^2\). In the last parenthesis of (APD6), the uniquely smallest exponent is \(4M-3\); every exponent of \(R\) is positive. Therefore
+\[
+w_D(a)=\frac{13}{4},\qquad
+w_D(b)=6+\frac{4M-3}{8M}=\frac{13}{2}-\frac3D,
+\qquad D w_D(b)=\frac{13D}{2}-3.
+\]
+Coefficients divisible by 128 have weight at least seven and cannot affect these minima. Thus \(w_D(b)&lt;2w_D(a)\), and \(D w_D(b)\) is odd. Criterion (APD1) proves irreducibility for every \(n\ge16\).</p>
+
+<h3>The small degrees</h3>
+<p>For \(n=2,4,8\), exact division gives the following values:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>\(n\)</th><th>\(\phi(X)\)</th><th>\(D w_D(a)\)</th><th>\(D w_D(b)\)</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>\(X+2\)</td><td>5</td><td>5</td></tr>
+<tr><td>4</td><td>\(X^2+2\)</td><td>9</td><td>9</td></tr>
+<tr><td>8</td><td>\(X^4+4X^2+4X+2\)</td><td>13</td><td>23</td></tr>
+</tbody></table></div>
+<p>Every row satisfies (APD1). The case \(n=1\) is linear. Reciprocal transformation preserves irreducibility, completing the proof.</p>
+<p><strong>Verification and scope.</strong> The exact standard-library verifier checks the fixed identity (APD5), twelve instances of the telescoping identity, 2048 coefficient congruences, and the complete division certificates in degrees 2 through 1024. The proof's infinite scope follows from the displayed identities. The first Newton edge alone permits a factor of degree \(n/2\); the second valuation computation excludes it. The result is presented as a proof supplied by the atlas, with no historical-priority or full-group claim.</p>
+<p><strong>Reference.</strong> J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (19 July 2020), Corollary 7.42 and Remark 7.43, p. 124. These give the degree formula and the value group of a finite local-field extension; all coefficient identities used here are proved above.</p>
+</section>

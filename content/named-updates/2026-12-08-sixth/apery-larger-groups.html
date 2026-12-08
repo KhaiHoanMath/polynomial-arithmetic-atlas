@@ -1,0 +1,46 @@
+<section aria-labelledby="apery-larger-symmetric-groups">
+<h2 id="apery-larger-symmetric-groups">Complete Galois groups in nine larger Apéry degrees</h2>
+<p><strong>Theorem.</strong> The ζ(3) Apéry polynomial \(A_n\) is irreducible over \(\mathbb Q\) and has Galois group \(S_n\) in each of the following degrees:
+\[
+n\in\{64,128,150,256,512,750,1024,1250,3750\}.
+\]
+The dyadic irreducibility theorem covers 64, 128, 256, 512 and 1024. The quinary completion covers 150, 750 and 3750. The unramified-seed theorem with \(p=5,m=2\) covers \(1250=2\cdot5^4\). The full groups follow from the exact certificates below.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Degree \(n\)</th><th>Prime \(q\)</th><th>Irreducible factor degree \(\ell\)</th><th>\(\operatorname{disc}(P_n)\bmod q\)</th></tr></thead>
+<tbody>
+<tr><td>64</td><td>191</td><td>43</td><td>55</td></tr>
+<tr><td>128</td><td>419</td><td>97</td><td>242</td></tr>
+<tr><td>150</td><td>313</td><td>107</td><td>285</td></tr>
+<tr><td>256</td><td>547</td><td>139</td><td>80</td></tr>
+<tr><td>512</td><td>1453</td><td>311</td><td>959</td></tr>
+<tr><td>750</td><td>1601</td><td>457</td><td>1486</td></tr>
+<tr><td>1024</td><td>2141</td><td>863</td><td>1286</td></tr>
+<tr><td>1250</td><td>2633</td><td>1091</td><td>1262</td></tr>
+<tr><td>3750</td><td>7603</td><td>1997</td><td>1326</td></tr>
+</tbody></table></div>
+
+<h3>What each certificate proves</h3>
+<p>Use the monic integral reciprocal \(P_n(X)=X^nA_n(1/X)\), which has the same splitting field. In each row, \(q&gt;2n\), both \(q\) and \(\ell\) are prime, and
+\[
+\frac n2&lt;\ell\le n-3.
+\]
+The reduction \(\overline P_n\) is squarefree and has an explicitly recorded monic divisor \(H\in\mathbb F_q[X]\) of degree \(\ell\). Exact arithmetic verifies
+\[
+X^{q^\ell}\equiv X\pmod H,
+\qquad \gcd(H,X^q-X)=1.                                  \tag{APG1}
+\]
+These two identities prove irreducibility of \(H\): the first makes every irreducible factor degree divide the prime \(\ell\), while the second excludes degree one.</p>
+<p>Dedekind's Frobenius theorem gives a permutation containing an \(\ell\)-cycle. All other cycles have lengths less than \(\ell\), because their total length is \(n-\ell&lt;\ell\). Raising the permutation to the least common multiple of those lengths leaves a single \(\ell\)-cycle.</p>
+<p>Irreducibility of \(A_n\) makes its group transitive. A nontrivial block system has block size at most \(n/2\). If the \(\ell\)-cycle fixed every block, its support would lie in a block of size at least \(\ell\), which is impossible. If it moved a block, it would move at least \(\ell\) blocks, hence more than \(\ell\) points. Thus the group is primitive. Jordan's theorem gives the alternating subgroup because the prime cycle fixes at least three points.</p>
+<p>Finally, every displayed discriminant residue \(d\) satisfies
+\[
+d^{(q-1)/2}\equiv-1\pmod q.
+\tag{APG2}
+\]
+It is nonzero and nonsquare, so the integral discriminant of \(P_n\) cannot be a rational square. The Vandermonde product of the roots changes by the sign of a permutation; its square is the discriminant. Hence the Galois group contains an odd permutation and is exactly \(S_n\).</p>
+
+<h3>Exact verification and references</h3>
+<p>The certificate ledger records all coefficients of the nine divisors \(H\). The verifier reconstructs \(P_n\) directly from integer binomial coefficients; checks the divisor identity, both identities (APG1), and squarefreeness; computes the discriminant as the signed resultant of \(P_n\) and \(P_n'\); and checks (APG2). Its polynomial arithmetic uses FLINT. It calls neither a factorization routine nor a Galois-group routine. These are finite certificates for the nine stated degrees; no full-group assertion for every higher member of the towers follows from them.</p>
+<p>The irreducibility inputs are the <a href="apery-dyadic-irreducibility.html#apery-dyadic-tower">dyadic theorem</a>, the <a href="apery-quinary-completion.html#apery-quinary-completion">quinary completion</a>, and the <a href="apery-successor-families.html#apery-unramified-seeds">unramified-seed theorem</a>. For Frobenius, see J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Theorem 8.23, p. 145. For Jordan's theorem, see G. A. Jones, <a href="https://arxiv.org/pdf/1209.5169"><em>Primitive permutation groups containing a cycle</em></a>, Theorem 1.1.</p>
+</section>

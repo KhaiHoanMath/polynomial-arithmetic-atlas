@@ -110,7 +110,57 @@ const editions=[
    title:'Apéry polynomials: infinite towers and successor Galois groups',
    relatedChapters:['apery','apery-prime-groups'],
    supersedes:['apery-prime-groups'],
-   description:'The missing ternary irreducibility tower, prime-power successor families, and exact discriminant calculations determining full symmetric groups.'}
+   description:'The missing ternary irreducibility tower, prime-power successor families, and exact discriminant calculations determining full symmetric groups.'},
+  {folder:'2026-12-08-sixth',manifest:'apery-dyadic.json',slug:'apery-dyadic-irreducibility',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: irreducibility in every dyadic degree',
+   relatedChapters:['apery','apery-prime-groups','apery-successor-families'],
+   supersedes:['apery-successor-families'],
+   description:'A complete second-valuation proof over the two-adic field for every ζ(3) Apéry polynomial whose degree is a power of two.'},
+  {folder:'2026-12-08-sixth',manifest:'perron-seventeen.json',slug:'perron-common-seventeen',
+   dateLabel:'8 December 2026',
+   title:'Perron trinomials: the complete composite common-seventeen range',
+   relatedChapters:['arithmetic','quadrinomial-and-perron-groups','perron-ramification-completions'],
+   supersedes:['perron-ramification-completions'],
+   description:'Full symmetric groups in every composite degree with common prime seventeen and coefficient valuation one, for both constant signs.'},
+  {folder:'2026-12-08-sixth',manifest:'gould-hopper.json',slug:'gould-hopper-sixty-four-bands',
+   dateLabel:'8 December 2026',
+   title:'Gould–Hopper polynomials: complete groups through folded degree sixty-four',
+   relatedChapters:['additional','gould-hopper-arithmetic','gould-hopper-extended-groups','gould-hopper-almost-all-orders'],
+   supersedes:['gould-hopper-almost-all-orders'],
+   description:'Complete arithmetic and geometric groups, constant fields and rational specializations in sixty-four folded-degree bands, with no bound on the order.'},
+  {folder:'2026-12-08-sixth',manifest:'apery-quinary.json',slug:'apery-quinary-completion',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: completing every odd-prime successor tower',
+   relatedChapters:['apery','apery-prime-groups','apery-successor-families','apery-dyadic-irreducibility'],
+   supersedes:['apery-successor-families'],
+   description:'A uniform binary cluster proof closes the exceptional quinary tower and completes irreducibility of A_(p+1)p^r for every odd prime p and every nonnegative exponent.'},
+  {folder:'2026-12-08-sixth',manifest:'apery-larger-groups.json',slug:'apery-larger-symmetric-groups',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: nine larger full symmetric groups',
+   relatedChapters:['apery','apery-successor-families','apery-dyadic-irreducibility','apery-quinary-completion'],
+   description:'Exact Frobenius and discriminant certificates determine the complete symmetric groups in nine degrees from sixty-four through 3750.'},
+  {folder:'2026-12-08-sixth',manifest:'schur-prime-classes.json',slug:'schur-prime-residue-classes',
+   dateLabel:'8 December 2026',
+   title:'Schur falling factorials: complete groups in unbounded prime classes',
+   relatedChapters:['arithmetic'],
+   description:'Both unit perturbations have the full symmetric group in 426 of 480 reduced prime residue classes modulo 1800; a separately attributed literature theorem covers almost every prime degree.'},
+  {folder:'2026-12-08-sixth',manifest:'bateman-cubic-offsets.json',slug:'bateman-binary-obstruction-towers',
+   dateLabel:'8 December 2026',
+   title:'Bateman polynomials: a binary obstruction and complete offset towers',
+   relatedChapters:['round2-orthogonal','bateman-prime-power-groups','bateman-cofactor-groups','bateman-small-offsets'],
+   supersedes:['bateman-small-offsets'],
+   description:'A uniform factor-degree obstruction proves irreducibility and full symmetric groups in further prime-power offset towers, including even-exponent cubic offsets.'},
+  {folder:'2026-12-08-sixth',manifest:'apery-factor-degrees-predecessors.json',slug:'apery-factor-degrees-predecessors',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: factor degrees and further predecessor towers',
+   relatedChapters:['apery','apery-successor-families','apery-dyadic-irreducibility','apery-quinary-completion','apery-larger-symmetric-groups'],
+   description:'Every local factor has degree divisible by four when the degree is divisible by four, completing predecessor irreducibility for every odd prime outside one residue class modulo eight.'},
+  {folder:'2026-12-08-sixth',manifest:'apery-binary-gap-towers.json',slug:'apery-binary-gap-towers',
+   dateLabel:'8 December 2026',
+   title:'Apéry polynomials: uniform binary gaps and Fermat-prime towers',
+   relatedChapters:['apery','apery-dyadic-irreducibility','apery-factor-degrees-predecessors','apery-larger-symmetric-groups'],
+   description:'A uniform weighted coefficient comparison proves further predecessor prime classes and the entire predecessor tower at every Fermat prime, without a Wieferich assumption.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -166,7 +216,7 @@ export async function applyNamedUpdates(context){
   for(const [id] of contributions){
     if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
   }
-  const index=`<details class="named-reader named-at-glance" open><summary>New results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
+  const index=`<details class="named-reader named-at-glance" open><summary>Results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
   // Derive the review totals from the final catalogue, after every scoped update.
   const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
@@ -250,7 +300,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     if(expected!==null)throw Error(`Unclosed mathematical expression in ${update.proofFiles[i]}`);
   }
   const headings=[...bodies.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
-  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · 7 December 2026</p><h1>${title}</h1><p class="page-summary">Complete proofs for the parameter ranges stated below, with primary-source attribution and exact finite certificates.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
+  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete proofs for the parameter ranges stated below, with primary-source attribution and exact finite certificates.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');

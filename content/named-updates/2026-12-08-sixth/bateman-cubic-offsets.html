@@ -1,0 +1,266 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<h2 id="sixth-bateman-cubic-offsets">Bateman polynomials: complete towers above prime powers</h2>
+<p><strong>Theorem.</strong> Let</p>
+\[
+Z_n(X)=\sum_{j=0}^n(-1)^j\frac{(n+j)!}{(n-j)!(j!)^3}X^j.
+\]
+<ol>
+<li>If \(4\mid n\), every irreducible factor of \(Z_n\) over \(\mathbb Q_2\) has degree divisible by four. In particular every rational factor has degree divisible by four.</li>
+<li>Let \(p\) be an odd prime and \(2a&lt;p\). Suppose \(Z_a\bmod p\) is the product of two distinct irreducible factors, of degrees congruent to one and two modulo four. For every \(e\ge1\) with \(p^e\equiv1\pmod4\), the polynomial \(Z_{p^e+a}\) is irreducible over \(\mathbb Q\) and its group is \(S_{p^e+a}\).</li>
+<li>In particular, if \(p\ge7\) is prime and \((1590/p)=-1\), then \(Z_{p^e+3}\) has the full symmetric group whenever \(p^e\equiv1\pmod4\). This covers every even exponent, and every exponent when \(p\equiv1\pmod4\).</li>
+</ol>
+<p>The binary factor-degree obstructions in this chapter supply the new irreducibility step. They combine with the preceding small-offset Newton polygon and discriminant formula to prove the stated complete families. A further theorem below covers every offset \(a&lt;8\) with \(2a&lt;p\) when the total degree is divisible by eight. The all-degree Bateman problem remains open.</p>
+<h3 id="sixth-bateman-binary-four">1. Isolating the only possible quadratic factor</h3>
+<p>Put \(P_n(X)=X^nZ_n(2/X)\), a monic polynomial in \(\mathbb Z_2[X]\). The already proved binary Newton polygon says that its root valuations are \(2/Q\), with multiplicity \(Q\), for each power \(Q\) occurring in the binary expansion of \(n\). Therefore, if \(8\mid n\), every irreducible local factor already has degree divisible by four.</p>
+<p>Suppose now that \(n\equiv4\pmod8\). Every binary block except the final block \(Q=4\) again has slope denominator divisible by four. The final block can only give a degree-four irreducible factor or two degree-two factors. Any monic degree-two factor from that block has the form</p>
+\[
+q(X)=X^2+2UX+2V,\qquad U\in\mathbb Z_2,\quad V\in\mathbb Z_2^\times,
+\]
+<p>because both roots have valuation \(1/2\). We exclude this factor by an explicit congruence.</p>
+<p>Normalize</p>
+\[
+G_n(X)=\frac{4P_n(X)}{P_n(0)}=\sum_{j=0}^ng_j(n)X^j.
+\]
+<p>If the remainder on division by \(q\) is \(r_0+r_1X\), set \(H_0=r_0/4\) and \(H_1=r_1/8\). We shall prove that these are integral polynomials in \(U,V\), and determine them modulo 16. The congruence \(q\mid P_n\) would imply \(H_0=H_1=0\).</p>
+<h3 id="sixth-bateman-uniform-congruence">2. Why the congruence is uniform in the degree</h3>
+<p>For \(h=\lceil j/2\rceil\), cancellation of all even factors in the denominator gives the exact identity</p>
+\[
+g_j(n)=\frac{(-1)^j2^{2-j-h}}{j!}
+\frac{\displaystyle\prod_{s=0}^{h-1}(n-s)^2\prod_{s=h}^{j-1}(n-s)^3}
+{\displaystyle\prod_{s=0}^{\lfloor j/2\rfloor-1}(2n-2s-1)}.\tag{1}
+\]
+<p>Empty products are one. Formula (1) is also zero for \(j&gt;n\), so it may be used without separate termination cases. Its last denominator is odd for integral \(n\).</p>
+<p>The reciprocal binary polygon has its first vertices at \((0,2),(4,0)\) for \(G_n\). Every subsequent slope is at least \(-1/4\), and hence</p>
+\[
+v_2(g_j)\ge1-j/4\qquad(j\ge4).\tag{2}
+\]
+<p>Reduction modulo \(q\) replaces \(X^2\) by \(-2UX-2V\), so it never lowers the weight \(v_2(c)+j/2\). From (2), the constant remainder of \(g_jX^j\) has valuation at least \(1+j/4\), and its linear coefficient has valuation at least \(1/2+j/4\), rounded up to an integer. Therefore all terms with \(j\ge24\) vanish modulo 16 after the normalizations defining \(H_0,H_1\).</p>
+<p>Only \(0\le j&lt;24\) remain. Here is an explicit check that their normalized remainders depend only on \(n\bmod32\). Write</p>
+\[
+w_s=\min\{v_2(4-s),3\},\quad
+L_j=2\sum_{s&lt;h}w_s+3\sum_{h\le s&lt;j}w_s,\quad
+E_j=j+h+v_2(j!)-2.
+\]
+<p>The values \(w_s\) repeat as \(2,0,1,0,3,0,1,0\). For \(n\equiv4\pmod8\), the numerator product in (1) has valuation at least \(L_j\). Under \(n\mapsto n+32\), a squared factor changes by a quantity of valuation at least \(6+w_s\), and a cubed factor changes by one of valuation at least \(5+2w_s\). Thus the whole numerator changes by valuation at least \(L_j+4\) for \(1\le j\le4\), and at least \(L_j+2\) for \(5\le j&lt;24\). The odd denominator changes only by a relative multiple of 64.</p>
+<p>Let \(t_j\) be the least coefficient valuation obtained by reducing \(X^j\) modulo \(q\), dividing its constant part by four and its linear part by eight. Directly from the recurrence \(X^{j+2}\equiv-2UX^{j+1}-2VX^j\), or its binomial expansion,</p>
+\[
+t_j=\lfloor j/2\rfloor-3+\mathbf1_{4\mid j}\qquad(1\le j&lt;24).\tag{3}
+\]
+<p>For the finite range needed here, the values of \(L_j-E_j+t_j\) are</p>
+<div class="table-wrap"><table><thead><tr>
+<th>\(j\)</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr></thead><tbody>
+<tr>
+<td>value</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th>\(j\)</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+<th>20</th>
+<th>21</th>
+<th>22</th>
+<th>23</th>
+</tr></thead><tbody>
+<tr>
+<td>value</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>9</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody></table></div>
+<p>All are nonnegative, proving the asserted integrality. Adding the respective change bound, four or two, makes every entry at least four. Thus the normalized remainder is unchanged modulo 16 when \(n\) increases by 32. This proves the uniform reduction to \(n=4,12,20,28\); it is not an assumption based on numerical periodicity.</p>
+<h3 id="sixth-bateman-four-remainders">3. The four finite remainders</h3>
+<p>Write</p>
+\[
+\begin{aligned}
+F_0&=1+6V+8UV+14U^2V+V^2,\\
+F_1&=14+3U+12U^2+10V+15U^3+UV,\\
+J_0&=1+6V+8UV+6U^2V+13V^2+8V^4+8V^5+8U^2V^5+4V^6,\\
+J_1&=14+3U+12U^2+2V+3U^3+13UV+8V^4+4UV^4+8V^5+4U^3V^4+12UV^5.
+\end{aligned}
+\]
+<p>Insertion of (1) for \(0\le j&lt;24\), using the displayed quadratic recurrence, gives</p>
+<div class="table-wrap"><table><thead><tr>
+<th>\(n\bmod32\)</th>
+<th>\(H_0\bmod16\)</th>
+<th>\(H_1\bmod16\)</th>
+</tr></thead><tbody>
+<tr>
+<td>4</td>
+<td>\(F_0\)</td>
+<td>\(F_1\)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>\(J_0\)</td>
+<td>\(J_1\)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>\(F_0\)</td>
+<td>\(F_1+8U\)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>\(J_0\)</td>
+<td>\(J_1+8U\)</td>
+</tr>
+</tbody></table></div>
+<p>These finite polynomial identities can be checked simply by multiplication and division in \((\mathbb Z/16\mathbb Z)[U,V][X]\) after the indicated powers of two have been cancelled.</p>
+<p>Since \(V\) is odd, \(H_1\equiv U\pmod2\); hence a zero remainder forces \(U\) even. Then \(H_0\equiv2+6V\pmod8\), forcing \(V\equiv1\pmod4\). Put \(U=2A,V=1+4B\). In all four cases</p>
+\[
+H_0\equiv8(1+A^2)\pmod{16}.
+\]
+<p>Thus \(A\) is odd. For the first and third rows,</p>
+\[
+H_1\equiv8\bigl((1+B)(1+A)+A^3\bigr)\pmod{16};
+\]
+<p>for the second and fourth,</p>
+\[
+H_1\equiv8\bigl(B(1+A)+A^3\bigr)\pmod{16}.
+\]
+<p>Both are eight modulo 16 when \(A\) is odd. This contradiction excludes a quadratic factor. The four-root block is irreducible, and all the other blocks have denominator divisible by four. Assertion 1 follows.</p>
+<h3 id="sixth-bateman-offset-families">4. The complete offset families</h3>
+<p>Let the two seed factors have degrees \(r\equiv1\pmod4\) and \(s\equiv2\pmod4\), so \(a=r+s\equiv3\pmod4\). The previously proved small-offset polygon, with \(Q=p^e\), gives exactly three local irreducible factor degrees \(Q,r,s\). Since \(Q\equiv1\pmod4\), no proper nonempty subset of these three degrees has sum divisible by four. Assertion 1 therefore proves irreducibility of \(Z_{Q+a}\).</p>
+<p>The seed has odd degree and two irreducible factors, so Frobenius is an odd permutation of its roots. The Vandermonde product changes sign under an odd permutation, hence \(\Delta_a=\operatorname{disc}Z_a\) is a nonsquare modulo \(p\). The previously proved local squareclass formula gives</p>
+\[
+[\operatorname{disc}Z_{Q+a}]
+=[(-1)^{(Q-1)/2}p^e\Delta_a]=[p^e\Delta_a]
+\quad\text{in }\mathbb Q_p^\times/\mathbb Q_p^{\times2}.
+\]
+<p>For odd \(e\), this class has odd valuation. For even \(e\), its unit part remains a nonsquare by the seed condition. Thus the discriminant is nonsquare in both cases. Every degree here is at least eight, so the already proved alternating containment gives the full symmetric group. This proves assertion 2.</p>
+<p>For the explicit cubic-offset specialization, the seed is</p>
+\[
+Z_3=1-12X+15X^2-\frac{10}{3}X^3,
+\qquad \operatorname{disc}Z_3=6360=4\cdot1590.
+\]
+<p>For \(p\ge7\) with \((1590/p)=-1\), its reduction is separable and has factor degrees \((1,2)\). Indeed, Frobenius acts oddly on its three roots exactly when the discriminant is a nonsquare; the only odd cycle type in \(S_3\) is \((1,2)\).</p>
+<p>Assertion 3 follows. Examples include every \(Z_{11^{2r}+3}\) and \(Z_{19^{2r}+3}\), \(r\ge1\), and every \(Z_{89^e+3}\), \(e\ge1\). The general seed criterion also proves every \(Z_{53^e+7}\), \(Z_{89^e+7}\) and \(Z_{29^e+11}\), \(e\ge1\): the seed factor degrees are respectively \((1,6),(2,5),(1,10)\). The verifier supplies explicit factors and proves their irreducibility by the Rabin criterion.</p>
+<h3 id="sixth-bateman-binary-eight">Bateman factors in degrees divisible by eight</h3>
+<p><strong>Theorem.</strong> If \(8\mid n\), every irreducible factor of \(Z_n\) over \(\mathbb Q_2\) has degree divisible by eight.</p>
+<p>Together with the preceding degree-four theorem, this gives the following broader small-offset criterion. Let \(k\in\{4,8\}\), let \(p\) be an odd prime, and suppose</p>
+\[
+0\le a&lt;k,\qquad 2a&lt;p,\qquad k\mid p^e+a,\qquad e\ge1.
+\]
+<p>Then \(Z_{p^e+a}\) is irreducible over \(\mathbb Q\), without a hypothesis on the factorization of \(Z_a\bmod p\). If \(p\nmid\Delta_a=\operatorname{disc}Z_a\), its group is \(S_{p^e+a}\) whenever \(e\) is odd, or whenever \(e\) is even and \((\Delta_a/p)=-1\).</p>
+<p>In particular, every \(Z_{p^{2r}+3}\) for \(p\ge7\) and every \(Z_{p^{2r}+7}\) for \(p\ge17\) is irreducible, for \(r\ge1\). Explicit complete symmetric-group families include</p>
+\[
+Z_{19^{2r+1}+5},\quad Z_{17^{2r+1}+7}\quad(r\ge0),\qquad
+Z_{29^{2r}+7}\quad(r\ge1).
+\]
+<p>These supplement the two-factor seed families, which may have larger offsets.</p>
+<h4 id="sixth-bateman-eight-cluster">The width-eight cluster</h4>
+<p>Only \(n\equiv8\pmod{16}\) needs a new argument. If \(16\mid n\), every binary edge already has reduced denominator divisible by eight. For \(n=8+16t\), use the same normalization</p>
+\[
+G_n(X)=4P_n(X)/P_n(0),\qquad P_n=X^n Z_n(2/X),\qquad
+W(f)=\min_i\{v_2(f_i)+i/4\}.
+\]
+<p>The binary polygon gives \(W(G_n)=2\), attained only at degrees zero and eight, and</p>
+\[
+v_2(g_j(n))+j/4\ge 2+(j-8)/8=1+j/8\qquad(j\ge8).\tag{B8.1}
+\]
+<p>There are exactly eight roots \(\beta\) with \(v_2(\beta)=1/4\); the initial equation gives \(\overline{\beta^4/2}=1\).</p>
+<p>For \(t\bmod4=0,1,2,3\), respectively, put</p>
+\[
+\phi(X)=X^4+8X^3+12X^2+c,
+\qquad c=22,14,6,30.\tag{B8.2}
+\]
+<p>Expand \(G_n=\sum_{i\ge0}h_i\phi^i\), with \(\deg h_i&lt;4\). The exact uniform certificate is</p>
+\[
+\boxed{W(h_0)=35/4,\qquad W(h_1)=21/4,\qquad W(h_2)=0.}\tag{B8.3}
+\]
+<h4 id="sixth-bateman-eight-precision">Uniformity of the finite certificate</h4>
+<p>Use the cancelled coefficient identity (1) from the degree-four argument. For \(0\le j&lt;64\), write \(h=\lceil j/2\rceil\) and set</p>
+\[
+\begin{aligned}
+w_s&=\min\{v_2(8-s),4\},\\
+b_j&=2\sum_{s&lt;h}w_s+3\sum_{h\le s&lt;j}w_s-j-h-v_2(j!)+2.
+\end{aligned}
+\]
+<p>The sequence \(w_s\) is periodic modulo sixteen. Factoring these powers of two from the numerator in (1) shows \(v_2(g_j(n))\ge b_j\). The minima of \(4b_j+j\) on the four ranges \(0\!:\!15,16\!:\!31,32\!:\!47,48\!:\!63\) are, exactly,</p>
+\[
+8,\quad16,\quad24,\quad32.\tag{B8.4}
+\]
+<p>Suppose \(n\equiv n_0\pmod{2048}\), with both degrees eight modulo sixteen. Changing a factor \((n-s)^2\) changes it with relative valuation gain at least \(12-w_s\ge8\); for \((n-s)^3\), the gain is at least \(11-w_s\ge7\). These assertions follow by expanding the difference of the two squares or cubes; a zero factor causes no problem because the bounds use the fixed lower valuation \(w_s\). The remaining odd denominator changes by a relative multiple of \(2^{12}\). Thus</p>
+\[
+v_2(g_j(n)-g_j(n_0))\ge b_j+7\quad(j&lt;64).
+\]
+<p>Together with (B8.4) and the tail bound (B8.1), this proves</p>
+\[
+W(G_n-G_{n_0})\ge9.\tag{B8.5}
+\]
+<p>It is therefore enough to check the 128 representatives \(n_0=8+16t_0\), \(0\le t_0&lt;128\). For each one, insert the rational coefficients (1) through degree 63 and perform exact monic division by the appropriate polynomial (B8.2). Every representative gives the three values in (B8.3). Coefficients at degrees at least 64 have weight at least nine and may be omitted.</p>
+<p>This finite certificate extends uniformly: each nonleading coefficient of \(\phi\) has weight at least one, so division never decreases the weight of a remainder. An error of weight nine has its coefficient of \(\phi^i\) of weight at least \(9-i\), strictly above each stated value for \(i=0,1,2\). For \(i\ge3\), only monomials of degree at least twelve contribute. All such monomials have weight greater than two by (B8.1); consequently</p>
+\[
+W(h_i)+i&gt;2\qquad(i\ge3).\tag{B8.6}
+\]
+<h4 id="sixth-bateman-eight-value">An element with valuation denominator eight</h4>
+<p>For a root \(\beta\) in this cluster, the initial equation and the odd numbers \(c/2\) give \(s=v_2(\phi(\beta))&gt;1\). Since every \(h_i\) has degree less than four, its monomial values at \(\beta\) have distinct fractional parts; hence \(v_2(h_i(\beta))=W(h_i)\). By (B8.6), every term of index at least three has strictly larger valuation than \(h_2(\beta)\phi(\beta)^2\).</p>
+<p>In \(G_n(\beta)=0\), therefore, the minimum of</p>
+\[
+35/4,\qquad21/4+s,\qquad2s
+\]
+<p>must occur twice. Since \(35/4&lt;2(21/4)\), this forces \(s=35/8\). Its reduced denominator is eight, so the root field has ramification index, and therefore degree, at least eight. The cluster has only eight roots, proving its irreducibility. Every other binary block has width at least sixteen and slope denominator divisible by eight. The theorem follows.</p>
+<p>The value-group and Newton-edge facts are Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08, Corollary 7.42 and Remark 7.43, p. 124, and Proposition 7.44, p. 125. All coefficient and division identities are supplied above and in the exact verifier.</p>
+<h4 id="sixth-bateman-bounded-offsets">The broader small-offset conclusion</h4>
+<p>The earlier odd-prime polygon supplies one irreducible local factor of degree \(Q=p^e\), leaving degree \(a\). Any proper rational factorization would therefore have a nonconstant factor of degree at most \(a&lt;k\). This contradicts the binary degree-multiple-of-\(k\) theorem, proving irreducibility.</p>
+<p>When \(p\nmid\Delta_a\), the earlier formula gives</p>
+\[
+[\operatorname{disc}Z_{Q+a}]
+=[(-1)^{(Q-1)/2}p^e\Delta_a]
+\quad\text{in }\mathbb Q_p^\times/\mathbb Q_p^{\times2}.
+\]
+<p>For odd \(e\), the valuation is odd. For even \(e\), \(Q\equiv1\pmod8\), so the sign is positive and the class is \([\Delta_a]\). The nonsquare conditions in the theorem follow. Alternating containment then gives the full symmetric group in every degree at least eight. The only smaller case admitted by the hypotheses is \(p=3,e=1,a=1\), namely \(Z_4\), whose \(S_4\) certificate appears in the <a href="bateman-prime-power-groups.html#third-bateman-small-degrees">small-degree table</a>.</p>
+<p>For the displayed numerical examples, exact resultants give</p>
+\[
+\Delta_5=\frac{130157688640}{3},\qquad
+\Delta_7=\frac{2323643737936796617342}{375}.
+\]
+<p>The primes 19 and 17 do not divide the relevant discriminants, and \((\Delta_7/29)=-1\). These checks concern the fixed seed polynomials only; the conclusions hold for every stated exponent.</p>
+<h3 id="sixth-bateman-offset-sources">References and attribution</h3>
+<ul>
+<li>The normalization is Cohl–Costas-Santos–Wakhare, <em>Some Generating Functions for q-Polynomials</em>, <strong>Symmetry</strong> 10 (2018), 758, §2, first displayed definition; <a href="https://doi.org/10.3390/sym10120758">DOI 10.3390/sym10120758</a>.</li>
+<li>The binary polygon is proved in the atlas chapter <a href="bateman-prime-power-groups.html#third-bateman-successors">Bateman prime-power groups, binary Newton polygon</a>; the small-offset factor degrees and squareclass formula are proved in <a href="bateman-small-offsets.html#fifth-bateman-offset-polygon">Bateman small offsets, local factor degrees</a> and <a href="bateman-small-offsets.html#fifth-bateman-offset-discriminant">discriminant squareclasses</a>.</li>
+<li>Alternating containment uses Jordan's theorem in Jones, <em>Primitive permutation groups containing a cycle</em>, <strong>Bulletin of the Australian Mathematical Society</strong> 89 (2014), 159–165, Theorem 1.1; <a href="https://doi.org/10.1017/S000497271300049X">DOI 10.1017/S000497271300049X</a>.</li>
+<li>The binary congruence and its offset consequences are proved here, with exposition credited to Khai-Hoan Nguyen-Dang. No historical-priority claim is inferred from the literature search.</li>
+</ul>
+<p>The dependency-free verifier <code>scripts/research_bateman_cubic_offsets_sixth.py</code> checks the 23 uniform precision inequalities, 792 exact coefficient identities, all four full-polynomial remainders, 512 incompatible residue pairs, six seed factorizations, twelve Rabin certificates and the cubic discriminant. The width-eight extension additionally checks 64 precision bounds, 128 exact division certificates, 256 continuity identities and three rational discriminants. The infinite conclusions follow from the displayed uniform argument. The proof and its finite identities were independently audited.</p>
