@@ -18,10 +18,10 @@ import research_borisov_offsets_sixth as old
 
 
 OFFSETS = (8, 9, 16, 25, 27, 36, 72, 100)
-LOCAL_PRIME = {8: 2, 9: 3, 16: 2, 25: 5, 27: 3, 36: 2, 72: 3, 100: 2}
-GROUP_OFFSETS = (8, 9, 12, 16, 20, 25, 27, 28, 36, 72, 100)
-GROUP_MODULUS = {8: 6, 9: 42, 12: 6, 16: 2, 20: 10, 25: 690,
-                 27: 30, 28: 14, 36: 6, 72: 210, 100: 10}
+LOCAL_PRIME = {8: 2, 9: 3, 16: 2, 18: 3, 24: 3, 25: 5, 27: 3, 30: 5, 36: 2, 72: 3, 100: 2}
+GROUP_OFFSETS = (8, 9, 12, 16, 18, 20, 24, 25, 27, 28, 30, 36, 72, 100)
+GROUP_MODULUS = {8: 6, 9: 42, 12: 6, 16: 2, 18: 6, 20: 10, 24: 6,
+                 25: 690, 27: 30, 28: 14, 30: 30, 36: 6, 72: 6, 100: 10}
 
 
 def allowed(b, c):
@@ -75,7 +75,7 @@ def hull_points(points):
 
 def check_dyadic_unit_clusters():
     count = 0
-    for c in (4, 8, 12, 16, 20, 28, 36, 72, 100):
+    for c in (4, 8, 12, 16, 20, 24, 28, 36, 72, 100):
         e = valuation(c, 2)
         q = 2**e
         for b in range(1, 80, 2):
@@ -101,6 +101,31 @@ def check_dyadic_unit_clusters():
     print("Dyadic unit root-difference polygons:", count, flush=True)
 
 
+def check_fixed_root_blocks():
+    def odd_blocks(c):
+        return [d for d in range(3, c, 2) if (c-2) % d == 0]
+    assert odd_blocks(18) == []
+    assert odd_blocks(24) == [11]
+    assert 11 % 3 != 1
+    assert odd_blocks(30) == [7]
+    assert 28 // 7 < 5 and (28 // 7) * (7 % 5) > 3
+    assert odd_blocks(72) == [5, 7, 35]
+    assert [d for d in odd_blocks(72) if d % 3 == 1] == [7]
+    remaining = set(range(1, 9))
+    lengths = []
+    while remaining:
+        x = min(remaining)
+        orbit = []
+        while x not in orbit:
+            orbit.append(x)
+            x = 2*x % 9
+        remaining.difference_update(orbit)
+        lengths.append(len(orbit))
+    assert sorted(lengths) == [2, 6]
+    assert (2*7-2)//4 == 3 and 3 not in {0,2,6,8}
+    print("Fixed-root block exclusions and dyadic Frobenius orbits passed.", flush=True)
+
+
 def check_local_inputs():
     old.check_tail_constant()
     assert max(OFFSETS) < 2**7 < 2**12
@@ -117,7 +142,7 @@ def check_local_inputs():
             assert g == 1 or (g == 2 and all((z*z - u) % p for z in range(p)))
     # Check the displayed translated polygons, including low b. These
     # checks validate the identities used in the written uniform proof.
-    for c in (8, 9, 16, 25, 27):
+    for c in (8, 9, 16, 18, 24, 25, 27, 30):
         p = LOCAL_PRIME[c]
         e = valuation(c, p)
         for b in range(1, 80):
@@ -235,8 +260,8 @@ def finite_groups(details=False):
             else:
                 raise AssertionError(("No prime-cycle certificate", b, c))
     digest = sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
-    assert len(records) == 111
-    assert digest == "6313df8aaf886c00856eccf364e3134daafa8a05852a901e1dc3f29116467916"
+    assert len(records) == 137
+    assert digest == "59cb0295ad610ebd70096430471153f84f0389e65181764da71aba34abe64b2f"
     print("Finite group certificates:", len(records), "largest prime", max(r[2] for r in records), digest, flush=True)
     return records, digest
 
@@ -258,7 +283,7 @@ def check_discriminants():
             square = sign == 1 and all(e % 2 == 0 for e in factors.values())
             a = b + c
             t = isqrt(a // 2)
-            expected = c % 2 == 1 and a == 2*t*t and t % 2 == 1
+            expected = (isqrt(b)**2 == b) if c == 18 else (c % 2 == 1 and a == 2*t*t and t % 2 == 1)
             assert square == expected, (b, c)
 
 
@@ -266,6 +291,7 @@ def run(details=False, subset=None):
     check_local_inputs()
     check_dyadic_unit_clusters()
     check_discriminants()
+    check_fixed_root_blocks()
     table, records, digest = finite_irreducibility(details, subset)
     groups, group_digest = finite_groups(details)
     print("Borisov powerful-offset certificates passed.", flush=True)

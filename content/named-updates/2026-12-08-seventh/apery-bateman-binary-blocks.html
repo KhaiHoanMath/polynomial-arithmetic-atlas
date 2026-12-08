@@ -266,10 +266,30 @@ v_2(\phi(\beta))=
 <p>in the three rows. Each has reduced denominator \(Q\), proving the first block irreducible of degree \(Q\). Every later binary block has slope denominator divisible by \(Q\). If \(2Q\mid n\), the original binary polygon gives the same divisibility directly. This proves the theorem for every power \(Q\ge8\).</p>
 
 <p>The prime-offset and predecessor consequences follow from the two global factor-degree arguments at the end of this section.</p>
+<h3 id="apery-excluded-binary-class">Why the excluded class is necessary locally</h3>
+<p>If \(n\equiv40\pmod{128}\), the eight-root block of \(R_n\) splits over \(\mathbb Q_2\) into two irreducible quartics. Thus the degree-divisibility theorem cannot simply include the omitted class at \(Q=8\). This is a local factorization statement; it does not assert reducibility over \(\mathbb Q\).</p>
+<p>Let \(\pi\) satisfy the Eisenstein polynomial \(\phi=X^4+4X+10\), and put \(E=\mathbb Q_2(\pi)\), with \(v_E(\pi)=1\), \(v_E(2)=4\). Write \(R_n(\pi+Z)=\sum_j r_{n,j}Z^j\). Exact reduction using \(\pi^4=-4\pi-10\) gives the following finite certificates:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>\(n\)</th><th>\(v_E(r_{n,0})\)</th><th>\(v_E(r_{n,1})\)</th><th>\(v_E(r_{n,2})\)</th><th>\(v_E(r_{n,3})\)</th><th>\(v_E(r_{n,4})\)</th></tr></thead>
+<tbody><tr><td>40</td><td>20</td><td>13</td><td>8</td><td>13</td><td>4</td></tr>
+<tr><td>168</td><td>21</td><td>13</td><td>8</td><td>13</td><td>4</td></tr></tbody>
+</table></div>
+<p>Since \(W_8(R_n)\ge0\), every Taylor coefficient satisfies \(v_E(r_{n,j})\ge-j\). Consequently
+\[
+H_n(Y)=\pi^{-18}R_n(\pi+\pi^5Y)
+\]
+is integral and reduces to \(Y^2+Y\) for both displayed seeds: the constant coefficient has valuation at least two, the linear and quadratic coefficients are units, and every later coefficient has positive valuation. For \(j\ge5\), the latter follows directly from \(4j-18&gt;0\).</p>
+<p>Every \(n\equiv40\pmod{128}\) is congruent to one of these seeds modulo 256. By (U1), the difference of its normalized reciprocal and the seed has weight at least five. Its \(j\)-th Taylor coefficient at \(\pi\) therefore has valuation at least \(20-j\); after the above scaling, the error has valuation at least \(2+4j\). Thus \(\overline{H_n}=Y^2+Y\) throughout the stated class.</p>
+<p>Hensel's lemma lifts its two simple residual roots to \(y_0,y_1\in E\), with \(v_E(y_0)\ge2\) and \(v_E(y_1)=0\). The roots \(\beta_i=\pi+\pi^5y_i\) of \(R_n\) each have valuation \(1/4\) over \(\mathbb Q_2\); they therefore have degree exactly four. Since \(v_E(\phi'(\pi))=8\), Taylor expansion gives
+\[
+v_2(\phi(\beta_0))\ge15/4,\qquad
+v_2(\phi(\beta_1))=13/4.
+\]
+These different values exclude conjugacy over \(\mathbb Q_2\). Their two quartic minimal polynomials exhaust the eight-root block. The corresponding reciprocal factors give the asserted local factorization of \(A_n\).</p>
 <h3>The two global consequences</h3>
 <p>For the predecessor consequence put \(Q=2^e\). Since \(p\equiv1\pmod{16}\), multiplication by \(p^r\) preserves \((p-1)/Q\) modulo sixteen. Every rational factor degree is therefore divisible by \(Q\). The predecessor polygon at \(p\) permits only a proper factor of degree \(n/2\), whose valuation at two is \(e-1\). This contradiction proves irreducibility.</p>
 <p>For the prime-offset consequence, the polygon at \(p\) has horizontal width \(m\), followed by width \(n-m=2L\) and height two. Every rational factor degree has the form \(a+kL\), \(0\le a\le m\), \(k\in\{0,1,2\}\), and \(L\equiv(Q-m)/2\pmod Q\). For \(k=1\), these residues lie strictly between zero and \(Q\). For \(k=0,2\), a zero residue occurs only for the empty factor or the whole polynomial. The local degree divisor \(Q\) excludes every proper factor.</p>
 <h3>Exact checks and references</h3>
 <p>The uniform verifier <code>scripts/research_apery_uniform_seventh.py</code> checks the fourteen fixed principal-part certificates using 4866 coefficient identities reconstructed independently from ratios and factorial units. It checks the finite digit-sum minima, 49104 instances of the proved closed precision formulas, 9730 supplementary doubling comparisons, and 60 telescoping identities. The closed centers also reproduce all 98 existing ledger centers at widths 64 through 4096. The companion verifier <code>scripts/research_apery_bateman_seventh.py</code> reconstructs the 42 small-width certificates and retains the 140 finite certificates through width 4096 as additional checks. Their ledger digest remains <code>4e9ef2c3d46b76600f9fb6c7959662167205532307fb46ea8a594fe888615ed9</code>. The unrestricted width follows from (U1)–(U6), not from extrapolating the finite checks.</p>
-<p>All coefficient and telescoping identities are proved here. For the local degree formula and value group, see J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (19 July 2020), Corollary 7.42 and Remark 7.43, printed p.124; for Newton-edge factors, see Proposition 7.44, printed p.125. The binary and predecessor polygons are proved in the linked preceding chapters.</p>
+<p>The same verifier reconstructs the ten exact Taylor valuations in the excluded-class table directly from integer binomial coefficients and the quartic relation. All coefficient and telescoping identities are proved here. For Hensel's lemma, the local degree formula and value group, see J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (19 July 2020), Proposition 7.31 and Theorem 7.33, printed pp.120–121, and Corollary 7.42 with Remark 7.43, printed p.124; for Newton-edge factors, see Proposition 7.44, printed p.125. The binary and predecessor polygons are proved in the linked preceding chapters.</p>
 </section>

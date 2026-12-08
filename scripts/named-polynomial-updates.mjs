@@ -186,7 +186,7 @@ const editions=[
    title:'Borisov abc-polynomials: powerful offsets and complete even-offset groups',
    relatedChapters:['round2-orthogonal','borisov-small-offset-groups'],
    supersedes:['borisov-small-offset-groups'],
-   description:'Five further complete irreducibility offsets, six further complete symmetric-group classifications, and exact groups in eleven infinite ranges.'},
+   description:'Five further complete irreducibility offsets, ten further complete Galois-group classifications, and exact groups in fourteen infinite ranges.'},
   {folder:'2026-12-08-seventh',manifest:'families-staircase.json',slug:'wronskian-staircase-groups',
    dateLabel:'8 December 2026',
    title:'Wronskian Hermite polynomials: staircase tails and exact signed groups',
@@ -261,7 +261,7 @@ export async function applyNamedUpdates(context){
   for(const [id] of contributions){
     if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
   }
-  const latest='<aside class="named-latest-result" aria-label="Latest proof additions"><p><strong>8 December 2026.</strong> The latest chapters prove <a href="named-polynomials/notes/borisov-powerful-offsets.html">five further Borisov irreducibility offsets and six complete Galois-group classifications</a>, and <a href="named-polynomials/notes/wronskian-staircase-groups.html">exact groups for seventeen Wronskian staircase tails and further ranges</a>. They also establish <a href="named-polynomials/notes/apery-binary-blocks.html">a uniform binary factor-degree theorem for Apéry polynomials</a> and <a href="named-polynomials/notes/perron-common-prime-powers.html">Perron group classifications at common divisors four, eight, nine and sixteen</a>. Each entry states its exact hypotheses and remaining open cases.</p></aside>';
+  const latest='<aside class="named-latest-result" aria-label="Latest proof additions"><p><strong>8 December 2026.</strong> The latest chapters prove <a href="named-polynomials/notes/borisov-powerful-offsets.html">five further Borisov irreducibility offsets and ten complete Galois-group classifications</a>, and <a href="named-polynomials/notes/wronskian-staircase-groups.html">exact groups for seventeen Wronskian staircase tails and further ranges</a>. They also establish <a href="named-polynomials/notes/apery-binary-blocks.html">a uniform binary factor-degree theorem for Apéry polynomials</a> and <a href="named-polynomials/notes/perron-common-prime-powers.html">Perron group classifications at common divisors four, eight, nine and sixteen</a>. Each entry states its exact hypotheses and remaining open cases.</p></aside>';
   const index=`<details class="named-reader named-at-glance" open><summary>Results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
   context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+latest+index,'catalogue update index');
   // Derive the review totals from the final catalogue, after every scoped update.

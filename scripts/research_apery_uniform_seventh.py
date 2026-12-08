@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fixed inputs of the uniform Apéry binary-width proof."""
 from pathlib import Path
+from math import comb
 import json
 import sys
 
@@ -34,6 +35,37 @@ def center64(a):
     for i in eights:
         out[i] = 8
     return out
+
+
+def check_excluded_class():
+    """Exact Hensel inputs for the two classes n=40,168 modulo 256."""
+    expected = {40:[20,13,8,13,4], 168:[21,13,8,13,4]}
+    checked = 0
+    for n, target in expected.items():
+        # P_n = X^n A_n(1/X), and pi^4=-4*pi-10.
+        coefficients = [comb(n,n-i)**2*comb(2*n-i,n-i)**2 for i in range(n+1)]
+        powers = [[1,0,0,0]]
+        for _ in range(n):
+            a = powers[-1]
+            powers.append([-10*a[3],a[0]-4*a[3],a[1],a[2]])
+        normalization = 4*old.v2(comb(2*n,n)**2)
+        assert normalization == 8*n.bit_count()
+        assert all(4*old.v2(c)-normalization+i >= 0
+                   for i,c in enumerate(coefficients))
+        values = []
+        for j in range(5):
+            remainder = [sum(coefficients[i]*comb(i,j)*powers[i-j][k]
+                             for i in range(j,n+1)) for k in range(4)]
+            valuation = min(4*old.v2(c)+k for k,c in enumerate(remainder) if c)
+            values.append(valuation-normalization)
+            checked += 1
+        assert values == target
+        scaled = [v+5*j-18 for j,v in enumerate(values)]
+        assert scaled[0] >= 2 and scaled[1:3] == [0,0]
+        assert min(scaled[3:]) > 0
+    # For j>=5 the uniform weighted bound gives 4j-18>=2.
+    assert 4*5-18 == 2
+    print('Excluded-class exact Taylor certificates:',checked)
 
 
 def run():
@@ -151,6 +183,7 @@ def run():
     print('Supplementary coefficient-doubling checks:',doubling)
     print('Closed precision-formula checks:',bounds)
     print('Telescoping checks:',telescoping)
+    check_excluded_class()
     print('All uniform-proof inputs passed.')
 
 
