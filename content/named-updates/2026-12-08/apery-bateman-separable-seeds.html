@@ -1,0 +1,94 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<section aria-labelledby="sixth-apery-separable-seeds">
+<h2 id="sixth-apery-separable-seeds">Apéry towers from separable residue seeds</h2>
+<p>The residue seed in an Apéry tower need not be irreducible. Its separate factors can lift to large local factors whose degrees are incompatible with a rational factorization. With the same definitions \(a_n=F_{n,1}\), \(A_n=F_{n,2}\), this proves the following complete families.</p>
+
+<p><strong>Theorem.</strong> For every integer \(e\ge0\), all five polynomials
+\[
+ \boxed{a_{2\cdot7^e},\quad A_{2\cdot7^e},\quad
+ a_{3\cdot11^e},\quad a_{4\cdot17^e},\quad a_{5\cdot13^e}}
+ \tag{AS1}
+\]
+are irreducible over \(\mathbb Q\). Their higher-degree Galois groups are not uniformly determined by this argument.</p>
+
+<h3>The lifting criterion</h3>
+<p>Let \(p\) be an odd prime, \(m\ge1\), \(\nu\in\{1,2\}\), and \(f=F_{m,\nu}\). Assume that \(\bar f\in\mathbb F_p[X]\) is squarefree of degree \(m\). Its leading coefficient is a unit, so division by \(f\) is defined over \(\mathbb Z_p\). Write
+\[
+ R(X)=f(X^p)\bmod f(X),\qquad
+ D_{m,p,\nu}(X)=\overline{R(X)/p}.
+ \tag{AS2}
+\]
+The division in (AS2) means the remainder of degree less than \(m\). Its coefficients are divisible by \(p\), since \(f(X^p)\equiv f(X)^p\pmod p\). Suppose
+\[
+ \gcd(\bar f,D_{m,p,\nu})=1. \tag{AS3}
+\]
+If the irreducible factor degrees of \(\bar f\) are \(d_1,\ldots,d_s\), then the irreducible factor degrees of \(F_{mp^e,\nu}\) over \(\mathbb Q_p\) are exactly
+\[
+ d_1p^e,\ldots,d_sp^e \qquad(e\ge1). \tag{AS4}
+\]</p>
+
+<p><em>Proof.</em> Let \(K/\mathbb Q_p\) be the unramified splitting field of \(f\), and let \(\sigma\) be its Frobenius automorphism. For every root \(c\) of \(f\), (AS2)–(AS3) give
+\[
+ v_p(f(c^p))=v_p(R(c))=1.
+\]
+The constant term of \(f\) is one, so its roots are units. For \(e\ge1\), the congruence \(c^{p^{e-1}}\equiv\sigma^{e-1}(c)\pmod p\), raised to the \(p\)-th power, gives
+\[
+ c^{p^e}\equiv\sigma^{e-1}(c^p)\pmod{p^2}.
+\]
+The <a href="apery-successor-families.html#apery-successor-towers">coefficient congruence already proved</a> is
+\[
+ F_{mp^e,\nu}(X)\equiv f(X^{p^e})\pmod{p^2}.
+\]
+It holds for both \(\nu=1,2\), every \(m\), and every odd \(p\). Evaluating it at \(c\) therefore yields
+\[
+ F_{mp^e,\nu}(c)\equiv
+ \sigma^{e-1}(f(c^p))\pmod{p^2},\qquad
+ v_p(F_{mp^e,\nu}(c))=1. \tag{AS5}
+\]</p>
+
+<p>Put \(P=p^e\) and normalize the leading coefficient to one. Over \(K\), Hensel factorization separates the \(m\) distinct residue classes of roots; each factor has degree \(P\) and reduces to \((X-\bar c)^P\). The other factors are units at \(c\), so (AS5) makes this factor, after translation by \(c\), Eisenstein of degree \(P\). It is consequently irreducible over \(K\). Frobenius permutes the residue classes in orbits of lengths \(d_1,\ldots,d_s\). A factor over \(\mathbb Q_p\) must contain an entire orbit of these irreducible factors, and each orbit descends to a factor over \(\mathbb Q_p\). This proves (AS4).</p>
+
+<h3>The five seed certificates</h3>
+<p>The following table records exact computations in \(\mathbb F_p[X]\). In every row, \(\bar f\) is squarefree and the polynomial \(D\) is coprime to it. Thus (AS4) applies for every exponent.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Seed</th><th>\(p\)</th><th>Residue factor degrees</th><th>\(D_{m,p,\nu}(X)\)</th></tr></thead>
+<tbody>
+<tr><td>\(a_2\)</td><td>7</td><td>\(1,1\)</td><td>\(1-2X\)</td></tr>
+<tr><td>\(A_2\)</td><td>7</td><td>\(1,1\)</td><td>\(2\)</td></tr>
+<tr><td>\(a_3\)</td><td>11</td><td>\(1,2\)</td><td>\(X^2-X+1\)</td></tr>
+<tr><td>\(a_4\)</td><td>17</td><td>\(1,3\)</td><td>\(4X^3+3X^2+10X+4\)</td></tr>
+<tr><td>\(a_5\)</td><td>13</td><td>\(1,2,2\)</td><td>\(9X^4+4X^3+3X^2+10X+8\)</td></tr>
+</tbody></table></div>
+
+<p>For the first two rows the arithmetic is particularly short:
+\[
+\begin{aligned}
+ a_2&=1+12X+6X^2,&
+ \bar a_2&=6(X-2)(X-3)\quad\text{in }\mathbb F_7[X],\\
+ A_2&=1+36X+36X^2,&
+ \bar A_2&=(X-2)(X-4)\quad\text{in }\mathbb F_7[X].
+\end{aligned}
+\]
+Division modulo 49 gives remainders \(7+35X\) and \(14\), respectively, in (AS2). The two values of \(D\) at each pair of roots are nonzero.</p>
+
+<h3>Excluding rational factorizations</h3>
+<p>For \(a_{2\cdot7^e}\), (AS4) gives exactly two local factors of degree \(7^e\), both odd. The <a href="apery-successor-families.html#apery-binary-polygon">binary Newton polygon</a> makes every rational factor degree even. The two conditions are incompatible with a proper factorization.</p>
+
+<p>For \(A_{2\cdot7^e}\), put \(n=2\cdot7^e\). Then \(n\equiv2\) or \(14\pmod{16}\). The <a href="apery-successor-families.html#apery-zeta3-root-obstruction">proved 2-adic root obstruction</a> excludes roots in \(\mathbb Q_2\) in both classes. Its binary polygon has one final edge of width two; every other edge has reduced slope denominator divisible by two. The factor belonging to the width-two edge is irreducible, since it has no \(\mathbb Q_2\)-root. Thus every irreducible factor over \(\mathbb Q_2\), and hence every rational factor, has even degree. Again this contradicts the two odd local degrees \(7^e,7^e\) at seven.</p>
+
+<p>For the last three rows, write \(n=mP\), where \(P=p^e\), \(e\ge1\), and \(m=3,4,5\). By (AS4), every rational factor degree is divisible by \(P\). Here \(n\ge33\). Nagura's theorem gives a prime
+\[
+ n<q<\frac65n\le n+P.
+\]
+Put \(b=q-n-1\); then \(0\le b<P\). At \(q\), the coefficients of \(a_n\) have valuation zero through degree \(b\), and one thereafter. The final Newton edge has width \(n-b\), height one, and gives an irreducible local factor of degree \(n-b\). A proper rational factorization would leave a complementary factor of positive degree at most \(b<P\), impossible. This proves (AS1) for \(e\ge1\).</p>
+
+<p>At \(e=0\), the quadratic discriminants are \(120\) and \(1152\), both nonsquares. For \(a_3,a_4,a_5\), degree-preserving irreducible reductions at \(19,13,43\), respectively, give exact seed certificates. The verifier checks these reductions as well.</p>
+
+<h3>Sources and exact verification</h3>
+<ol>
+<li>The <a href="apery-successor-families.html#apery-successor-towers">earlier Apéry chapter</a> proves the coefficient congruence modulo \(p^2\), the binary polygons, and the stated 2-adic root obstructions. The present lifting criterion allows reducible squarefree seeds.</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Theorem 7.33, p. 121, Proposition 7.50 and Example 7.54, pp. 127–129: Hensel factorization, unramified extensions and Frobenius.</li>
+<li>J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">“On the interval containing at least one prime number”</a>, <em>Proceedings of the Japan Academy</em> <strong>28</strong> (1952), 177–181, theorem on p. 180: for \(x\ge25\), a prime lies strictly between \(x\) and \(6x/5\).</li>
+</ol>
+<p>The exact verifier <code>scripts/research_apery_bateman_sixth.py</code> computes the five remainders modulo \(p^2\), checks their gcds and residue-factor degrees, verifies the tower congruence and the Frobenius evaluation at sample exponents, and checks the small seed certificates. The proof of (AS5) supplies the uniform step for every exponent; no numerical root approximations or extrapolated congruences are used. These arguments make no claim of historical priority.</p>
+</section>

@@ -1,0 +1,149 @@
+<!-- © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. -->
+<section aria-labelledby="sixth-bateman-towers">
+<h2 id="sixth-bateman-towers">Bateman polynomials in every fixed-cofactor tower</h2>
+<p>For the terminating Bateman family, write
+\[
+ Z_n(X)=\sum_{j=0}^{n}c_j(n)X^j,\qquad
+ c_j(n)=(-1)^j\frac{(n+j)!}{(n-j)!(j!)^3}.
+\]
+The ground field throughout is \(\mathbb Q\). The earlier cofactor theorems require a restricted base-\(p\) digit pattern. The following result allows any fixed positive cofactor.</p>
+
+<p><strong>Theorem.</strong> For every prime \(p\) and every fixed integer \(m\ge1\), the polynomial \(Z_{mp^e}\) is irreducible for all sufficiently large \(e\). An explicit sufficient threshold is given below. In addition, the two towers
+\[
+ \boxed{Z_{5\cdot3^e}\quad\text{and}\quad Z_{7\cdot3^e}}
+ \qquad(e\ge0)
+\]
+are irreducible in every degree.</p>
+
+<h3>A common divisor of every rational factor degree</h3>
+<p>Let \(s_p(a)\) denote the sum of the base-\(p\) digits of the nonnegative integer \(a\). Define
+\[
+ H=3s_p(m)-s_p(2m),\qquad
+ B=\left\lfloor\frac{H-1}{p-1}\right\rfloor,\qquad
+ C=\lfloor\log_p H\rfloor,\qquad K=B+C.
+ \tag{BT1}
+\]
+Here \(H\ge s_p(m)\ge1\), by digit-sum subadditivity. We claim that every factor of \(Z_{mp^e}\) over \(\mathbb Q\) has degree divisible by
+\[
+ d=p^{\max(e-K,0)}. \tag{BT2}
+\]</p>
+
+<p><em>Proof.</em> Put \(n=mp^e\). Legendre's factorial formula gives the integer ordinates
+\[
+ T_j=(p-1)v_p(c_j(n))+j
+     =3s_p(j)+s_p(n-j)-s_p(n+j).
+ \tag{BT3}
+\]
+Since \(n+j=(n-j)+2j\), subadditivity gives \(T_j\ge s_p(j)\). Thus \(T_0=0\), \(T_j\ge1\) for \(j>0\), and \(T_n=H\). The affine change of ordinate in (BT3) preserves the lower Newton-hull vertices. Every nonzero vertex lies on or below the chord from \((0,0)\) to \((n,H)\), so its ordinate lies between one and \(H\). The first hull slope is positive, and subsequent slopes are increasing. Every edge therefore has a positive integer ordinate increment \(\delta\le H\).</p>
+
+<p>Write \(P=p^e\). If \(j=kP+r\), with \(0<r<P\), the identities
+\[
+ s_p(P-r)=(p-1)(e-v_p(r))+1-s_p(r),\qquad
+ s_p(u-1)-s_p(u)=(p-1)v_p(u)-1
+\]
+give
+\[
+ T_j=\bigl(3s_p(k)+s_p(m-k)-s_p(m+k)\bigr)
+ +(p-1)\bigl(e+v_p(m-k)-v_p(r)\bigr)+s_p(r).
+ \tag{BT4}
+\]
+The parenthesized digit expression is nonnegative. If \((j,T_j)\) is a hull vertex, (BT4) and \(T_j\le H\) imply \(e-v_p(r)\le B\). Vertices with \(r=0\) satisfy the same divisibility conclusion directly: every vertex abscissa is divisible by \(p^{\max(e-B,0)}\).</p>
+
+<p>If \(e\le K\), (BT2) is immediate. Otherwise consider an edge of width \(w\), original ordinate increment \(h\), and transformed increment \(\delta\). Then
+\[
+ v_p(w)\ge e-B>C\ge v_p(\delta),\qquad
+ (p-1)h=\delta-w.
+\]
+Consequently \(v_p(h)=v_p(\delta)\le C\). The reduced denominator of its original Newton slope \(h/w\) is divisible by \(p^{e-B-C}=d\). The Newton-polygon factor theorem makes the degree of every local irreducible factor divisible by the denominator of its slope. Summing these degrees proves (BT2) for every rational factor. This argument does not assume that the full polygon scales exactly with \(p^e\).</p>
+
+<h3>A prime near the degree excludes every proper factor</h3>
+<p>Suppose \(n\ge4\), \(d\) divides every rational factor degree, and
+\[
+ n-d<q<n,\qquad q>n/2,\qquad q^2>2n,
+ \tag{BT5}
+\]
+for a prime \(q\). The last condition is automatic when \(n\ge8\), since then \(q\ge5\) and \(n<2q\); it is also checked in the small certificates below. Direct factorial valuations give
+\[
+ v_q(c_j)=\left\lfloor\frac{n+j}{q}\right\rfloor
+ -\left\lfloor\frac{n-j}{q}\right\rfloor
+ -3\left\lfloor\frac jq\right\rfloor,
+\]
+and consequently
+\[
+ v_q(c_j)\ge0\ (0\le j<q),\qquad
+ v_q(c_q)=-1,\qquad
+ v_q(c_j)\ge-1\ (q<j\le n).
+\]
+Thus the first Newton edge runs from \((0,0)\) to \((q,-1)\). Its slope denominator \(q\) gives one irreducible local factor of degree \(q\). A proper rational factorization would leave a nonconstant complementary factor of degree at most \(n-q<d\), contradicting the divisibility of every rational factor degree.</p>
+
+<p>To make the eventual assertion effective, let
+\[
+ M=mp^K.
+\]
+If \(M=1\), (BT2) already makes every \(Z_{mp^e}\) irreducible. If \(M>1\), choose an integer \(T\ge1\) with \(T^3>M-1\), and choose \(e\ge K\) such that
+\[
+ (M-1)p^{e-K}\ge\max\{89693,3^T\}. \tag{BT6}
+\]
+These are integer inequalities and give a computable threshold; one may take \(T=\lceil\sqrt[3]{M}\rceil\). Put \(d=p^{e-K}\) and \(x=n-d=(M-1)d\). Since \(\log3>1\), (BT6) gives \((\log x)^3>M-1=x/d\). Dusart's Proposition 5.4 supplies a prime
+\[
+ x<q\le x\left(1+\frac1{(\log x)^3}\right)<x+d=n.
+\]
+Also \(x\ge n/2\), because \(M\ge2\). This is (BT5), proving the theorem for every exponent satisfying (BT6).</p>
+
+<h3>Two complete towers</h3>
+<p>For \((m,p)=(5,3)\), (BT1) gives \((H,B,C,K,M)=(7,3,1,4,405)\); for \((m,p)=(7,3)\), it gives \((5,2,1,3,189)\). Taking \(T=8\) and \(T=6\), respectively, verifies (BT6) for every \(e\ge9\). The remaining exponents have the following exact certificates. In the table, \(r\) is the Newton-polygon prime and \(g\) is the greatest common divisor of all reduced slope denominators. Thus every rational factor degree is divisible by \(g\). Each displayed \(q\) is prime and satisfies \(n-g<q<n\) and \(q>n/2\).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tower</th><th>Exponents</th><th>Newton prime and divisor</th><th>Primes \(q\), in exponent order</th></tr></thead>
+<tbody>
+<tr><td>\(5\cdot3^e\)</td><td>\(e=0\)</td><td>\(r=5,\ g=5=n\)</td><td>Not needed</td></tr>
+<tr><td>\(5\cdot3^e\)</td><td>\(e=1\)</td><td>\(r=5,\ g=5\)</td><td>\(13\)</td></tr>
+<tr><td>\(5\cdot3^e\)</td><td>\(2\le e\le8\)</td><td>\(r=3,\ g=3^{e-1}\)</td><td>\(43,131,401,1213,3643,10909,32803\)</td></tr>
+<tr><td>\(7\cdot3^e\)</td><td>\(e=0\)</td><td>\(r=7,\ g=7=n\)</td><td>Not needed</td></tr>
+<tr><td>\(7\cdot3^e\)</td><td>\(1\le e\le8\)</td><td>\(r=3,\ g=3^e\)</td><td>\(19,61,181,563,1699,5101,15307,45893\)</td></tr>
+</tbody></table></div>
+<p>The verifier reconstructs every coefficient valuation, lower hull and denominator in this finite table, and checks primality by trial division. The finite certificates and (BT6) together cover every exponent. The earlier <a href="bateman-prime-power-groups.html#third-bateman-large-cycle">Bateman alternating-group theorem</a> then gives \(A_n\le\operatorname{Gal}(Z_n/\mathbb Q)\le S_n\) for all proved irreducible members with \(n\ge8\). A nonsquare discriminant is still needed to choose \(S_n\) uniformly in the two complete towers; no such uniform choice is asserted here.</p>
+
+<h3 id="sixth-bateman-tower-successors">Fixed odd offsets above cofactor towers</h3>
+<p><strong>Theorem.</strong> Let \(m,a\) be fixed positive odd integers, let \(p\) be an odd prime with \(2a<p\), and suppose \(Z_a\bmod p\) is irreducible. Then \(Z_{mp^e+a}\) is irreducible for all sufficiently large \(e\), with the explicit threshold below. Taking \(a=1\) proves this for the successor of every odd-cofactor tower. In particular,
+\[
+ \boxed{Z_{5\cdot3^e+1}\quad\text{and}\quad Z_{7\cdot3^e+1}}
+ \qquad(e\ge0)
+\]
+are irreducible for every exponent. Their groups contain the alternating group in every degree at least eight; the exact symmetric-or-alternating choice is still given by the discriminant.</p>
+
+<p><em>Proof.</em> Retain \(H,B,C,K\) from (BT1), put \(N=mp^e\), and assume \(e>K\). Every old hull edge has width at least \(p^{e-B}>H\) and transformed ordinate increment at most \(H\). Thus every transformed slope is strictly less than one, and every vertex index is divisible by \(p\).</p>
+
+<p>For \(0\le j\le N\), if \(j\) is not congruent to one of \(1,\ldots,a\pmod p\), then
+\[
+ \frac{c_j(N+a)}{c_j(N)}
+ =\prod_{u=1}^{a}\frac{N+j+u}{N-j+u}
+\]
+has nonnegative valuation, so the new transformed ordinate is at least the old one. If \(j\equiv r\pmod p\), with \(1\le r\le a\), then
+\[
+ \frac{c_j(N+a)}{c_{j-r}(N)}
+ =(-1)^r\frac{\prod_{u=1}^{a+r}(N+j-r+u)}
+ {\prod_{u=1}^{a-r}(N-j+r+u)\prod_{u=1}^{r}(j-r+u)^3}
+\]
+is a unit: the factors reduce to integers from one through \(a+r<p\). Its transformed ordinate is the old ordinate at \(j-r\), plus \(r\), strictly above the old hull at \(j\). All old vertices remain unchanged, because their indices are divisible by \(p\). For \(0\le r\le a\), the endpoint coefficients satisfy
+\[
+ \frac{c_{N+r}(N+a)}{c_N(N)}\equiv c_r(a)\pmod p.
+\]
+They all have the same original valuation. The only added edge therefore has width \(a\) and transformed slope one, hence original slope zero. After scaling by the least coefficient valuation, the reduction is a nonzero scalar times \(X^NZ_a(X)\). Hensel factorization makes the horizontal factor irreducible of degree \(a\).</p>
+
+<p>The core Newton slopes make every nonunit local factor degree divisible by \(d=p^{e-K}\); the remaining factor has odd degree \(a<d\). Every rational factor degree is consequently \(0\) or \(a\pmod d\). Since \(N+a\) is even, the <a href="bateman-cofactor-groups.html#fourth-bateman-two-powers">binary parity lemma</a> makes every rational factor degree even.</p>
+
+<p>For an explicit sufficient threshold, put \(M=mp^K\). The case \(M=1\) is the <a href="bateman-small-offsets.html#fifth-bateman-small-offsets">already proved small-offset prime-power family</a>. Otherwise take \(e>K\), an integer \(T\) with \(T^3\ge M\), and require
+\[
+ x=(M-1)p^{e-K}+a\ge\max\{89693,3^T\}. \tag{BT7}
+\]
+Then \(d\ge p>2a\), so \(x/d<M< (\log x)^3\). Dusart supplies a prime \(x<q<x+d=N+a\), and \(q>(N+a)/2\). The degree-\(q\) local factor leaves a complementary rational factor of positive degree less than \(d\), which must have degree \(a\). Since \(a\) is odd, this contradicts the binary parity lemma.</p>
+
+<p>For the two displayed successor towers, (BT7) holds for \(e\ge9\), with the same \(K,T\) as above. For \(0\le e\le8\), direct Newton-polygon certificates give exactly the earlier slope-denominator divisor \(g\), together with one final horizontal edge of width one. Use the primes from the preceding table, and use \(q=5,7\) at the two degree-zero-exponent seeds. In each case the new degree \(n=N+1\) satisfies \(n-q\le g\). The only positive degrees at most \(g\) that are \(0\) or \(1\pmod g\) are \(1,g\); both are odd. The parity lemma excludes them. The verifier computes these successor polygons directly, including the small exponents where the uniform stability argument need not apply.</p>
+
+<h3>Sources and verification</h3>
+<ol>
+<li>P. Dusart, <a href="https://doi.org/10.1007/s11139-016-9839-4">“Explicit estimates of some functions over primes”</a>, <em>The Ramanujan Journal</em> <strong>45</strong> (2018), 227–251, Proposition 5.4, p. 242, with proof on p. 243. The displayed interval is unconditional. The <a href="https://www.unilim.fr/pages_perso/pierre.dusart/Recherche/correctif_RJ.pdf">author's correction of 26 February 2018</a> concerns Theorem 3.5 and does not change this proposition.</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic Number Theory</em></a>, version 3.08 (2020), Chapter 7, “Newton polygons”, pp. 125–126, for the relation between slopes, root valuations and local factor degrees.</li>
+</ol>
+<p>The digit-sum bound, the unrestricted fixed-cofactor theorem and the complete towers above are proved here. The independent exact checks are in <code>scripts/research_apery_bateman_sixth.py</code>. They verify the finite certificates and samples of the displayed identities; the infinite assertions follow from the proofs, not from a bounded search. The comparison with the earlier atlas ranges is not a claim of historical priority.</p>
+</section>

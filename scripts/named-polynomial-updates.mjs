@@ -160,7 +160,27 @@ const editions=[
    dateLabel:'8 December 2026',
    title:'Apéry polynomials: uniform binary gaps and Fermat-prime towers',
    relatedChapters:['apery','apery-dyadic-irreducibility','apery-factor-degrees-predecessors','apery-larger-symmetric-groups'],
-   description:'A uniform weighted coefficient comparison proves further predecessor prime classes and the entire predecessor tower at every Fermat prime, without a Wieferich assumption.'}
+   description:'A uniform weighted coefficient comparison proves further predecessor prime classes and the entire predecessor tower at every Fermat prime, without a Wieferich assumption.'},
+  {folder:'2026-12-08',manifest:'borisov.json',slug:'borisov-small-offset-groups',
+   dateLabel:'8 December 2026',
+   title:'Borisov abc-polynomials: complete small offsets and further groups',
+   relatedChapters:['round2-orthogonal'],
+   description:'Complete irreducibility for twenty-five small offsets, full groups for seven offsets, an exact projective exception, and general twice-prime and prime-coordinate group theorems.'},
+  {folder:'2026-12-08',manifest:'families-wronskian.json',slug:'wronskian-hermite-hook-groups',
+   dateLabel:'8 December 2026',
+   title:'Wronskian Hermite polynomials: two rows and their conjugates',
+   relatedChapters:['special'],
+   description:'Complete groups for every (n,1) and (n,2) residual and their conjugate partitions, with the exact quadratic and sextic normalization exceptions.'},
+  {folder:'2026-12-08',manifest:'apery-bateman.json',slug:'apery-bateman-prime-ranges',
+   dateLabel:'8 December 2026',
+   title:'Apéry and Bateman: prime ranges and cofactor towers',
+   relatedChapters:['apery','round2-orthogonal','apery-successor-families','bateman-small-offsets','bateman-cofactor-groups','apery-binary-gap-towers','bateman-binary-obstruction-towers'],
+   description:'Effective eventual irreducibility along every fixed-cofactor Bateman tower, complete additional ternary towers, and new prime-offset Apéry and Bateman results.'},
+  {folder:'2026-12-08',manifest:'sparse-perron.json',slug:'perron-two-common-primes',
+   dateLabel:'8 December 2026',
+   title:'Perron trinomials: further complete common-divisor ranges',
+   relatedChapters:['arithmetic','quadrinomial-and-perron-groups','perron-ramification-completions','perron-common-seventeen'],
+   description:'Full symmetric groups in further common-divisor ranges, proved by explicit local ramification, transposition blocks and unconditional discriminant bounds.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -180,6 +200,7 @@ export async function applyNamedUpdates(context){
     ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
     ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
     ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
+    ['borisov-abc-polynomials','Borisov abc-polynomials'],
     ['borosmoll-polynomials','Boros–Moll polynomials'],
     ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials'],
     ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
@@ -211,13 +232,16 @@ export async function applyNamedUpdates(context){
     ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
     ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
     ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
-    ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials']
+    ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials'],
+    ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials: two rows'],
+    ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions']
   ];
   for(const [id] of contributions){
     if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
   }
+  const latest='<aside class="named-latest-result" aria-label="Latest proof additions"><p><strong>8 December 2026.</strong> New chapters determine the complete <a href="named-polynomials/notes/borisov-small-offset-groups.html">Borisov groups for seven offsets</a> and <a href="named-polynomials/notes/wronskian-hermite-hook-groups.html">Wronskian Hermite families and their conjugates</a>. They also prove <a href="named-polynomials/notes/apery-bateman-prime-ranges.html">further Apéry and Bateman families</a> and <a href="named-polynomials/notes/perron-two-common-primes.html">Perron common-divisor ranges</a>. The entries below state the exact scope and remaining questions.</p></aside>';
   const index=`<details class="named-reader named-at-glance" open><summary>Results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
-  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
+  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+latest+index,'catalogue update index');
   // Derive the review totals from the final catalogue, after every scoped update.
   const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
   const counts={irr:Object.fromEntries(statuses.map(s=>[s,0])),gal:Object.fromEntries(statuses.map(s=>[s,0]))};
@@ -278,7 +302,8 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       });
       if(!article.includes('>Proof in these notes</span>'))article=article.replace('<div class="named-attribution">','<div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span>');
       article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${old} ${esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
-      // A status changes only when the new theorem covers the whole recorded scope.
+      // "Proved" requires the whole recorded scope; a new subfamily can change
+      // an "Open" record to "Partial" without claiming the general conjecture.
       return article;
     },row.id);
   }

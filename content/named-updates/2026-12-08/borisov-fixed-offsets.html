@@ -1,0 +1,130 @@
+<section>
+<h2 id="borisov-fixed-offset-irreducibility">Complete irreducibility for twenty-five small offsets</h2>
+<p><strong>Theorem.</strong> For every
+\[
+c\in\mathcal C:=\{2,3,4,5,6,7,10,11,12,13,14,15,17,18,19,20,21,
+22,23,24,26,28,29,30,31\}
+\]
+and every positive integer \(b\) coprime to \(c\), the polynomial
+\(f_{b+c,b,c}\) is irreducible over \(\mathbb Q\). Thus among offsets
+\(2\le c\le31\), only \(8,9,16,25,27\) remain outside this
+complete theorem. The conclusion is invariant under interchanging
+\(b,c\).</p>
+
+<p>The proof combines Borisov’s explicit bound with finite, exact
+factor-degree certificates. It proves each entire infinite family;
+it does not infer a general pattern from a sample.</p>
+
+<h3>A useful two-prime comparison</h3>
+<p><strong>Lemma.</strong> If \(b&gt;c\ge2\), \(b\) is prime, and some
+prime \(\ell\) divides \(c\) exactly once, then
+\(f_{b+c,b,c}\) is irreducible.</p>
+<p><em>Proof.</em> At \(\ell\), the cluster at zero is Eisenstein of
+degree \(b\). A proper rational factorization would therefore have a
+factor of positive degree at most \(c-2\). At the prime \(b\), use
+the reciprocal polynomial \(f_{b+c,c,b}\). Its reduction is
+\(cX^c(X-1)^{b-2}\); its values at zero and one have valuation one.
+The two Hensel factors are Eisenstein, of degrees \(c\) and \(b-2\).
+Both exceed \(c-2\), a contradiction.</p>
+
+<h3>The infinite tails</h3>
+<p>Except for \(c=4\), every \(c\in\mathcal C\) has a prime divisor
+of valuation one. Borisov’s published Theorem 3.11, p. 126, applied
+after reciprocal interchange, proves irreducibility whenever
+\[
+b\ge c\max\{\kappa,\log_2 c\},\qquad
+\beta^\kappa=1+2\kappa,\quad \beta^3-\beta-1=0,\quad\beta&gt;1.
+\tag{B6.7}
+\]
+The logarithm here has base two. In particular \(b\ge12c\) suffices
+for every offset under consideration. Indeed,
+\(\beta&gt;33/25\) and \(33^{12}&gt;25^{13}\), so
+\(\beta^{12}&gt;25\); strict convexity gives \(\kappa&lt;12\).
+Also \(\log_2c&lt;5\) for \(c\le31\). The complete proofs above
+already handle \(c=3,4\), and Borisov’s Theorem 3.4 handles \(c=2\).</p>
+
+<h3>The finite bridges</h3>
+<p>It remains to treat the coprime pairs \(1\le b&lt;12c\).
+Many follow immediately from Borisov’s Theorems 3.2, 3.5, 3.6 and
+3.7, the cases \(c=2,3,4\), reciprocal interchange, or the lemma
+just proved. The remaining pairs are certified by the exact program
+<code>scripts/research_borisov_offsets_sixth.py</code> in the repository.
+The table gives the number of remaining modular certificates for
+each offset and the largest prime needed by those certificates.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Offset c</th><th>Coprime b &lt; 12c</th><th>Modular certificates</th><th>Largest witness prime</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>48</td><td>4</td><td>13</td></tr>
+<tr><td>6</td><td>24</td><td>1</td><td>13</td></tr>
+<tr><td>7</td><td>72</td><td>9</td><td>13</td></tr>
+<tr><td>10</td><td>48</td><td>1</td><td>17</td></tr>
+<tr><td>11</td><td>120</td><td>15</td><td>19</td></tr>
+<tr><td>12</td><td>48</td><td>4</td><td>19</td></tr>
+<tr><td>13</td><td>144</td><td>22</td><td>17</td></tr>
+<tr><td>14</td><td>72</td><td>3</td><td>43</td></tr>
+<tr><td>15</td><td>96</td><td>8</td><td>41</td></tr>
+<tr><td>17</td><td>192</td><td>33</td><td>23</td></tr>
+<tr><td>18</td><td>72</td><td>10</td><td>31</td></tr>
+<tr><td>19</td><td>216</td><td>35</td><td>29</td></tr>
+<tr><td>20</td><td>96</td><td>17</td><td>41</td></tr>
+<tr><td>21</td><td>144</td><td>13</td><td>31</td></tr>
+<tr><td>22</td><td>120</td><td>8</td><td>29</td></tr>
+<tr><td>23</td><td>264</td><td>43</td><td>17</td></tr>
+<tr><td>24</td><td>96</td><td>14</td><td>29</td></tr>
+<tr><td>26</td><td>144</td><td>14</td><td>31</td></tr>
+<tr><td>28</td><td>144</td><td>40</td><td>37</td></tr>
+<tr><td>29</td><td>336</td><td>57</td><td>19</td></tr>
+<tr><td>30</td><td>96</td><td>1</td><td>23</td></tr>
+<tr><td>31</td><td>360</td><td>63</td><td>19</td></tr>
+</tbody></table></div>
+<p>There are 2,952 finite pairs: 2,537 follow from the stated theorems and 415 require modular certificates. The ordered certificate list has SHA-256 digest <code>2f149c2f0dd5168aeda0052e83ae8c5a7497ccbb59881db186b3ca898c639cde</code>.</p>
+
+<p>Here is the mathematical certificate checked by the program.
+The coefficients are the integers
+\[
+[X^j]f_{b+c,b,c}=
+\begin{cases}c(j+1),&0\le j&lt;b,\\
+b(b+c-1-j),&b\le j\le b+c-2.
+\end{cases}
+\]
+At a prime dividing \(c\) exactly once, the degree-\(b\) local
+factor shows that a reducible polynomial has a factor of degree
+\(d\le\min\{c-2,\lfloor(b+c-2)/2\rfloor\}\).
+When \(c\) is prime its two local factors further force
+\(d=\min\{b,c-2\}\); when \(b\) is prime, the reciprocal argument
+forces \(d=\min\{c,b-2\}\).</p>
+
+<p>For a prime \(q\nmid2bc(b+c)\), reduction preserves degree and
+is squarefree, both by the discriminant formula and by a separately
+checked gcd with the derivative. If \(N_j\) is the number of its
+irreducible factors of degree \(j\), then
+\[
+\deg\gcd(\bar f,X^{q^i}-X)=\sum_{j\mid i}jN_j.
+\tag{B6.8}
+\]
+Successive modular exponentiation and polynomial gcds determine every
+\(N_j\) needed up to the largest candidate degree. A rational factor
+of degree \(d\) would reduce to a product of these distinct factors,
+so \(d\) must be a subset sum of their degrees. Intersecting these
+allowed degrees for the listed witness primes leaves the empty set
+in every remaining case. This proves the finite bridges and hence
+the theorem.</p>
+
+<p>The verifier uses exact finite-field arithmetic and trial-division
+primality checks. Its <code>--details</code> option prints, for each
+pair, the initial candidate degrees and the factor counts at every
+prime that eliminates a candidate. The compact counts and certificate
+digest identify this finite calculation; the full certificates are
+reproducible from the source. The accelerated finite-field backend and the
+independent <code>--pure-python</code> calculation give the same ordered
+certificate digest.</p>
+
+<p class="source-note"><strong>Exact source.</strong> A. Borisov,
+<em>On some polynomials allegedly related to the abc conjecture</em>,
+<em>Acta Arithmetica</em> 84 (1998), 109–128:
+<a href="https://matwbn.icm.edu.pl/ksiazki/aa/aa84/aa8422.pdf">Theorems
+3.2 and 3.4–3.6, pp. 118–119; Theorem 3.7, p. 120; and Theorem
+3.11, pp. 126–127</a>. The finite bridges and the two-prime comparison
+are supplied in this edition.</p>
+</section>

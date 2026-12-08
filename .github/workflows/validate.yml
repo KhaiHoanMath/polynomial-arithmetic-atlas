@@ -15,7 +15,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,8 +32,10 @@ jobs:
       - run: python -m unittest discover -s scripts -p 'test_literature*.py' -v
       - run: npm run build
       - run: npm run check
-      - run: python -m pip install sympy==1.14.0
+      - run: python -m pip install sympy==1.14.0 python-flint==0.9.0
       - name: Verify exact examples
+        env:
+          SYMPY_GROUND_TYPES: python
         run: |
           python scripts/atlas_certificates.py --check
           python scripts/review_certificates.py
@@ -65,3 +67,25 @@ jobs:
           python scripts/research_gould_hopper_fourth.py
           python scripts/research_sparse_apery_fourth.py
           python scripts/research_geometric_fourth.py
+          python scripts/research_pasternack_fifth.py
+          python scripts/research_sparse_fifth.py
+          python scripts/research_perron_even_fifth.py
+          python scripts/research_bateman_fifth.py
+          python scripts/research_apery_fifth.py
+          python scripts/research_borisov_sixth.py
+          python scripts/research_borisov_cubic_sixth.py
+          python scripts/research_borisov_offsets_sixth.py
+          python scripts/research_families_sixth.py
+          python scripts/research_wronskian_two_sixth.py
+          python scripts/research_apery_bateman_sixth.py
+          python scripts/research_sparse_sixth.py
+          python scripts/research_apery_dyadic_sixth.py
+          python scripts/research_apery_quinary_sixth.py
+          python scripts/research_apery_groups_sixth.py
+          python scripts/research_perron_seventeen_sixth.py
+          python scripts/research_gould_hopper_sixth.py
+          python scripts/research_schur_prime_classes_sixth.py
+          python scripts/research_schur_density_one_sixth.py
+          python scripts/research_bateman_cubic_offsets_sixth.py
+          python scripts/research_apery_predecessors_sixth.py
+          python scripts/research_apery_binary_gaps_sixth.py

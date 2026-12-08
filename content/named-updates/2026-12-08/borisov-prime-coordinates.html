@@ -1,0 +1,94 @@
+<section>
+<h2 id="borisov-prime-coordinate-groups">Further complete alternating and symmetric ranges</h2>
+<p><strong>Theorem.</strong> Suppose \(b,c\) are positive coprime integers
+and one of the following holds:</p>
+<ol>
+<li>\(c\ge5\) is an odd prime, \(b>c-2\),
+\(\gcd(b,c-2)=1\), and at least one of the following holds:
+\(b\) is odd, \(c\le31\), or
+\(b\ge c\max\{\kappa,\log_2c\}\);</li>
+<li>\(b\) is prime and \(b>c\ge5\), where \(c\) is odd or has
+a prime divisor of valuation one.</li>
+</ol>
+<p>Then \(f_{b+c,b,c}\) is irreducible. With \(N=b+c-2\), its group is
+\[
+\operatorname{Gal}_{\mathbb Q}(f_{b+c,b,c})=
+\begin{cases}
+A_N,&amp;b+c=2t^2\text{ for an odd integer }t,\\
+S_N,&amp;\text{otherwise}.
+\end{cases}
+\tag{B6.4}
+\]
+The assertions are invariant under interchanging \(b,c\).</p>
+
+<p><strong>Proof.</strong> In the first range, irreducibility follows
+respectively from Borisov’s Theorem 3.5, the complete small-offset
+theorem above, or Borisov’s Theorem 3.11. At \(c\), reduction gives
+\(bX^b(X-1)^{c-2}\). The values at zero and one have valuation one, so
+the two clusters are tame Eisenstein factors of degrees \(b\) and \(c-2\).
+Their coprimality lets a power of inertia isolate a \(b\)-cycle.
+It is longer than half the degree and coprime to the degree, so the block
+argument above gives primitivity. The cycle fixes \(c-2\ge3\) points.
+Jones’s Corollary 1.3 therefore gives \(A_N\).</p>
+
+<p>In the second range, Borisov’s Theorem 3.5 proves irreducibility when
+\(c\) is odd, after interchanging the last two coordinates; the
+two-prime comparison above applies when \(c\) has a prime divisor
+of valuation one. Choose any prime
+\(\ell\mid c\), and write \(e=v_\ell(c)\). The roots near zero have
+valuation \(e/b\) by the first Newton edge of
+\(bX^{b+c}-(b+c)X^b+c\). Since \(0<e<b\) and \(b\) is prime,
+the ramification index is divisible by \(b\). Cauchy’s theorem gives
+an element of order \(b\); because \(N<2b\), it is a single
+\(b\)-cycle. This gives primitivity and, by the classical prime-cycle
+theorem of Jordan, containment of \(A_N\).</p>
+
+<p>The signed discriminant is
+\[
+\Delta=(-1)^{\lfloor N/2\rfloor}
+2(b+c)^{b+c-3}b^{b+c-4}c^{b+c-4}.
+\tag{B6.5}
+\]
+If \(b,c\) are odd, its square class is
+\((-1)^{N/2}2(b+c)\), which is a square precisely when
+\(b+c=2t^2\) with \(t\) odd. If \(b\) is even in the first range,
+the prime \(c\) occurs to odd valuation in the discriminant. If
+\(c\) is even in the second range, the prime \(b\) does so. In either
+case the discriminant is nonsquare. This proves (B6.4).</p>
+
+<p>For example, the first range with \(c=5\) determines the group for
+every \(b\ge4\) coprime to fifteen, including composite \(b\).
+The second range allows every odd \(c\) between five and the prime
+\(b\), without a squarefreeness assumption.</p>
+</section>
+
+<section>
+<h2 id="borisov-sixth-sources">Sources and verification</h2>
+<p>A. Borisov, <em>On some polynomials allegedly related to the abc
+conjecture</em>, <em>Acta Arithmetica</em> <strong>84</strong> (1998),
+109–128, <a href="https://doi.org/10.4064/aa-84-2-109-128">published paper</a>.
+The <a href="https://people.math.binghamton.edu/borisov/documents/papers/abc.pdf">author’s
+23 October 1997 text</a>, Lemmas 2.1–2.4 and 2.10, contains the
+discriminant, the archimedean root counts and the local valuations.
+Theorems 3.5 and 3.11, together with the proofs above, supply the
+irreducibility inputs in (B6.4). The complete small-offset conclusions
+are proved in this chapter.</p>
+<p>G. A. Jones, <em>Primitive permutation groups containing a cycle</em>,
+<em>Bulletin of the Australian Mathematical Society</em> <strong>89</strong>
+(2014), 159–165,
+<a href="https://arxiv.org/pdf/1209.5169">Theorem 1.1 and Corollary 1.3,
+with Comments 1, 3 and 7</a>. The third-offset classification uses
+Theorem 1.2(2), and the first range in (B6.4) uses the arbitrary-cycle
+theorem; both depend on the classification of finite simple groups.
+The fourth-offset and twice-prime theorems, and the second range in
+(B6.4), use elementary permutation arguments and Jordan’s classical
+theorem.</p>
+<p>The exact checks in <code>scripts/research_borisov_sixth.py</code>
+reproduce the coefficient identities, the local Newton polygons, the
+discriminant formula and representative small groups. The separate
+cubic verifier proves the exceptional resolvent exactly. The
+small-offset verifier supplies the explicitly finite bridges left by
+Borisov’s effective bound. No finite computation is used to extrapolate
+to an unbounded range. The irreducibility and Galois problems for arbitrary
+coprime triples remain open outside the proved cases.</p>
+</section>

@@ -1,0 +1,88 @@
+<section>
+<h2 id="borisov-twice-prime-groups">A prime cycle for every twice-prime offset</h2>
+<p><strong>Theorem.</strong> Let \(p\) be an odd prime, let \(b\ge1\) be
+odd with \(p\nmid b\), and put \(c=2p\). Whenever
+\(f_{b+2p,b,2p}\) is irreducible, its Galois group is
+\(S_{b+2p-2}\). In particular, the preceding irreducibility theorem
+gives the complete answer
+\[
+\operatorname{Gal}_{\mathbb Q}(f_{b+c,b,c})=S_{b+c-2}
+\quad\text{for }c\in\{6,10,14,22,26\},\quad \gcd(b,c)=1.
+\tag{B6.6}
+\]
+For arbitrary \(p\), the same conclusion holds whenever \(b&gt;1\) is
+squarefree, or whenever
+\(b\ge2p\max\{\kappa,\log_2(2p)\}\), by Borisov’s
+Theorems 3.6 and 3.11. Here \(\kappa\) is defined in the preceding
+section. All these assertions also hold with \(b,c\) interchanged.</p>
+
+<p><strong>Proof.</strong> Work first over the completion of the maximal
+unramified extension of \(\mathbb Q_p\). Reduction gives
+\[
+f_{b+2p,b,2p}(X)\equiv bX^b(X-1)^{p-2}(X+1)^p\pmod p.
+\]
+The values at \(0,1,-1\) are respectively
+\(2p\), \(pb(b+2p)\), and \(p\), each of valuation one. Hensel
+factorization therefore gives three Eisenstein clusters, of degrees
+\(b,p-2,p\). The first two are tame. Wild inertia acts trivially on
+them and transitively on the last cluster: its orbits in a transitive
+degree-\(p\) inertia action have equal size, and the tame quotient has
+order prime to \(p\). A nontrivial \(p\)-subgroup of \(S_p\) has
+order \(p\). Thus \(G\) contains a single \(p\)-cycle.</p>
+
+<p>We give the primitivity argument, since irreducibility alone would
+not justify applying Jordan’s theorem. Write \(N=b+2p-2\), which is
+odd. Inertia is an extension of its cyclic wild subgroup by a cyclic
+group of order prime to \(p\). The prime-to-\(p\) part of a lift of
+a tame generator generates a cyclic complement. Let \(g\) generate it.
+On the first cluster it is a \(b\)-cycle. On the last cluster it
+normalizes a regular cyclic group of order \(p\), hence acts as an
+affine transformation of \(\mathbb F_p\); its order is prime to
+\(p\), so it fixes a point.</p>
+
+<p>Suppose there were \(k&gt;1\) blocks, each of size \(d&gt;1\).
+Both \(k,d\) are odd. The single \(p\)-cycle cannot move blocks:
+otherwise it would move at least \(p\) blocks and at least \(pd&gt;p\)
+points. Its support therefore lies in one block, and \(d\ge p\).
+The blocks meeting the \(b\)-cycle form one orbit of length
+\(\ell\mid b\); each contains \(r=b/\ell\) points of that cycle,
+so \(r\le d\). If \(\ell=k\), the block containing a fixed point of
+\(g\) would both be fixed and lie in a nontrivial block orbit, which is
+impossible. Hence \(\ell\le k-2\), by parity. If \(r=d\), then
+\(d\mid b\) and \(d\mid N\), so the odd integer \(d\) divides
+\(p-1\), contrary to \(d\ge p\). Thus \(r\le d-2\), again by
+parity. Consequently
+\[
+b=\ell r\le(k-2)(d-2)=N-2(k+d)+4.
+\]
+Since \(N-b=2p-2\), this would give \(k+d\le p+1\), contradicting
+\(d\ge p\) and \(k\ge3\). The group is primitive.</p>
+
+<p>The \(p\)-cycle fixes \(b+p-2\) points. Except when
+\((p,b)=(3,1)\), this number is at least three, so Jordan’s classical
+prime-cycle theorem gives \(G\supseteq A_N\). Borisov’s discriminant
+formula has
+\[
+v_p(\Delta)=b+2p-4,
+\]
+which is odd. Hence \(G=S_N\). In the omitted case the polynomial is
+\(X^5+2X^4+3X^3+4X^2+5X+6\). Modulo \(19\) it factors as
+\[
+(X^2+7X+3)(X^3-5X^2-3X+2),
+\]
+with both factors irreducible (neither has a root in \(\mathbb F_{19}\)).
+The reduction is squarefree, so a Frobenius element has cycle type
+\((2)(3)\), whose cube is a transposition. A transitive group of prime
+degree is primitive, and a primitive group containing a transposition
+is symmetric. This proves the last case.</p>
+
+<p class="source-note">The local ingredients are Hensel factorization,
+Eisenstein’s criterion and the cyclicity of tame inertia; see Milne,
+<a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf"><em>Algebraic
+Number Theory</em>, version 3.08</a>, Theorem 7.33, Proposition 7.55 and
+Corollary 7.59. For Jordan’s theorem, see Jones,
+<a href="https://arxiv.org/pdf/1209.5169">Theorem 1.1</a>.
+The block argument above is supplied here and uses no classification
+of finite simple groups. The exact cluster identities and the quintic
+certificate are checked in <code>scripts/research_borisov_sixth.py</code>.</p>
+</section>

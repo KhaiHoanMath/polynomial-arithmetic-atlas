@@ -23,72 +23,56 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 479 scoped family records and 77 proof chapters. The
-latest continuation completes irreducibility and both Galois groups of the
-generic Pasternack noncentral residual in every degree n≥2. It proves full symmetric Perron groups when the greatest
-common divisor of degree and coefficient is a prime at most thirteen dividing
-the coefficient exactly once, apart from the known cyclic cubic. The continuation on 8 December also completes every composite degree with
-common prime seventeen and coefficient valuation one. The common-prime-nineteen
-range still requires its square to divide the degree.
-Within the Perron family X^n+cX+ε, with |c|≥3 and ε=±1, every coefficient
-is also covered at each regular prime degree p≥5 with p≠1 modulo eight. New Bateman results include full symmetric groups
-at sums of two powers of an odd prime whose exponents have opposite parity,
-together with small-offset families and exact local discriminant formulas.
-A uniform binary obstruction now shows that every factor of Z_n over Q₂ has
-degree divisible by k whenever k divides n, for k=4 and k=8. It proves complete symmetric
-groups in further offset towers, including every Z_(11^(2r)+3) and
-Z_(19^(2r)+3) for r≥1, and every Z_(89^e+3), Z_(53^e+7), Z_(89^e+7) and
-Z_(29^e+11) for e≥1. The general theorem uses two residue factors whose degrees
-are one and two modulo four.
-The broader small-offset criterion proves every Z_(p^(2r)+3), p≥7, and every
-Z_(p^(2r)+7), p≥17, irreducible for r≥1. It also gives full symmetric groups
-throughout the towers Z_(19^(2r+1)+5), Z_(17^(2r+1)+7), and Z_(29^(2r)+7),
-with r≥0 in the first two and r≥1 in the last. All primes in these statements
-are odd, and the proof retains the exact local discriminant conditions.
-The Apéry proofs close the missing ternary irreducibility tower and determine
-full symmetric groups in further prime-power successor families, including
-every degree 5^e+1 for ζ(2) and 7^e+1 for ζ(3), for e≥2.
-A further unramified-seed criterion proves entire prime-power multiple towers,
-including every ζ(3) polynomial of degree 2·5^r. Two exact Frobenius certificates
-also prove the [full symmetric group in degree 250](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-successor-families.html#apery-degree-250-group) for the ζ(3) family.
-A uniform second-valuation argument now proves every ζ(3) Apéry polynomial
-of degree 2^e irreducible even over Q₂. This is an irreducibility theorem;
-it does not claim the full Galois groups of that dyadic tower.
-A second local proof now completes every degree 6·5^r, removing the exceptional
-prime five from the successor towers: A_((p+1)p^r) is irreducible for every odd
-prime p and every r≥0. Its binary width-sixteen lemma has a uniform continuity
-proof and sixteen exact residue-class certificates.
-Nine further exact certificates determine the full symmetric groups in degrees
-64, 128, 150, 256, 512, 750, 1024, 1250 and 3750. They use explicit prime-degree
-Frobenius factors and nonsquare modular discriminants after the uniform
-irreducibility theorems.
-A further binary proof shows that every local factor of A_n has degree divisible
-by four when 4 divides n. This completes A_((p−1)p^r) for every odd prime
-p≢1 modulo eight, including every A_(4·5^r). The added predecessor range is
-an irreducibility theorem; its full groups are not asserted uniformly.
-A uniform weighted congruence also transfers the dyadic local certificate to
-degrees n≡Q modulo 16Q, where Q is a power of two at least four, and to
-n≡8 modulo 64. This adds predecessor towers for primes p≡9 modulo 64 and
-p≡Q+1 modulo 16Q with Q≥16. Together with the smaller cases, it proves the
-predecessor tower for every Fermat prime, including any further such prime.
-The complete Gould–Hopper band now extends from folded degree eight to
-sixty-four, for every order d≥2, with the quadratic-conductor exception retained
-in folded degree two. Its proof gives the arithmetic and geometric groups,
-the full constant field, and explicit rational specializations.
-For the two Schur unit perturbations of falling factorials, exact discriminant
-tests at two, three and five prove full symmetric groups in 426 of the 480
-reduced prime residue classes modulo 1800. The proof states its dependency on
-the classification of finite simple groups and gives the complete semilinear
-parity argument. It credits the earlier MathOverflow proposal and does not
-claim historical priority.
-A separately attributed unpublished note of 3 December 2026 proves the same
-group for a set of prime degrees of relative density one, with a quantitative
-exceptional-prime bound. Its local formulas and sieve argument were independently
-checked; the website states the source and its unpublished status explicitly.
+The current edition has 479 scoped family records and 81 proof chapters. The
+latest continuation adds four chapters with complete statements, proofs,
+source locators, and exact verification scripts:
 
-The seed criterion establishes irreducibility throughout its stated towers;
-the individual full-group certificates make no assertion about full symmetric
-groups at every degree in those towers.
+- [Borisov abc-polynomials](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-small-offset-groups.html):
+  complete irreducibility for 25 offsets between 2 and 31, and complete groups
+  for offsets 3, 4, 6, 10, 14, 22 and 26. The third offset includes its exact
+  projective sextic exception; the other six always give the symmetric group.
+  A general twice-prime group theorem and further prime-coordinate ranges
+  are also proved.
+- [Wronskian Hermite families](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/wronskian-hermite-hook-groups.html):
+  complete groups for every residual at partitions (n,1), (n,2), and their
+  conjugates. Both Hermite normalizations are treated, with the exact split
+  quadratic and the two S4 sextic exceptions stated separately.
+- [Apéry and Bateman families](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-bateman-prime-ranges.html):
+  every fixed-cofactor Bateman tower mp^e is eventually irreducible, with an
+  explicit threshold. The towers 5·3^e and 7·3^e and both successor towers
+  are irreducible for every exponent. A general odd-offset theorem covers
+  further eventual towers under an explicit residue-seed condition. Three families below a prime have full symmetric Bateman groups;
+  two further prime-offset Apéry families and five additional Apéry towers
+  are proved irreducible.
+- [Perron common-divisor ranges](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/perron-two-common-primes.html):
+  complete symmetric groups when gcd(n,c) is 2, 3, 5, 6, 7, 11 or 13,
+  apart from the cyclic cubic; every sextic is now classified. Further ranges
+  include every composite degree with common divisor 17, and specified
+  higher-valuation or two-prime cases. The proofs use local ramification,
+  transposition blocks and unconditional discriminant bounds.
+
+The general family entries remain partial wherever the new results cover only
+specified parameters. Earlier chapters retain the complete generic Pasternack
+classification, the previous Perron common-prime results, and the Bateman
+prime-power, cofactor and two-power-sum theorems. The Apéry tower and successor
+proofs remain available, as does the separate
+[degree-250 symmetric-group certificate](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-successor-families.html#apery-degree-250-group).
+Irreducibility along a tower does not by itself determine its Galois groups.
+
+The other 8 December chapters remain integrated:
+
+- [Apéry dyadic irreducibility](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-dyadic-irreducibility.html),
+  [the missing quinary tower](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-quinary-completion.html),
+  [larger exact symmetric groups](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/apery-larger-symmetric-groups.html),
+  and the predecessor and binary-gap theorems retain their complete statements.
+- The [Bateman offset chapter](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/bateman-binary-obstruction-towers.html)
+  supplies additional complete offset towers and uniform binary factor-degree obstructions.
+- The [common-seventeen Perron chapter](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/perron-common-seventeen.html)
+  proves the composite-degree valuation-one range; the newer common-prime theorem
+  also covers higher coefficient valuations.
+- The [Gould–Hopper band](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/gould-hopper-sixty-four-bands.html)
+  and [Schur prime-degree results](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/schur-prime-residue-classes.html)
+  retain their exact certificates and attributed density theorem.
 
 Earlier chapters retain the complete generic Hall–Littlewood, Jack and
 Macdonald classification in rank at least three, the alternating-or-symmetric
@@ -188,6 +172,13 @@ python3 scripts/research_schur_density_one_sixth.py
 python3 scripts/research_bateman_cubic_offsets_sixth.py
 python3 scripts/research_apery_predecessors_sixth.py
 python3 scripts/research_apery_binary_gaps_sixth.py
+python3 scripts/research_borisov_sixth.py
+python3 scripts/research_borisov_cubic_sixth.py
+python3 scripts/research_borisov_offsets_sixth.py
+python3 scripts/research_families_sixth.py
+python3 scripts/research_wronskian_two_sixth.py
+python3 scripts/research_apery_bateman_sixth.py
+python3 scripts/research_sparse_sixth.py
 ```
 
 The exhaustive degree-257 quadrinomial discriminant certificate is reproduced by
