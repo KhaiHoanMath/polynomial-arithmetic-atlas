@@ -46,9 +46,15 @@ The definition of a generic polynomial no longer describes an arbitrary regular 
 
 A further scope review covered the open-family articles, irreducibility criteria, sparse factorization, specialization and monodromy, quartic resolvents, finite-field factorization statistics, and the algorithm and ramification articles. Primary checks included Conrad's quartic Theorem 4.1, Fieker–Klüners §§3 and 7.4–7.5, and Bank–Bary-Soroker–Rosenzweig Theorem 2.3 (arXiv v3, p. 5). These checks confirmed the corresponding statements; unavailable source endpoints were not recorded as freshly verified.
 
+### Quadratic compositions and manuscript versions
+
+The composition overview now restricts its quadratic discriminant square test to characteristic different from two. Capelli's lemma itself still holds over arbitrary fields. The restriction matters: over $\mathbf F_2$, the polynomial $x^2+x+1$ is irreducible, although its discriminant is the square 1.
+
+The Doyle–Hindes semigroup statement and function-field example were checked against [arXiv:2408.14657v2](https://arxiv.org/pdf/2408.14657v2), Corollary 1.13, Theorem 6.1 and Remark 6.2, printed pp. 5 and 38. The article and bibliography now identify this manuscript version for those theorem numbers. The published-paper metadata remains separate.
+
 ## Bibliographic corrections
 
-Twenty-seven existing records were revised, including access-date and typographical corrections. The material changes are:
+Twenty-eight existing records were revised, including access-date and typographical corrections. The material changes are:
 
 | Record | Correction and source locator |
 | --- | --- |
