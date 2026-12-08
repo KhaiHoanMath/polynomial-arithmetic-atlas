@@ -2,6 +2,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { loadDiagrams, validateDiagrams } from './validate-diagrams.mjs';
+import { loadSubjectGuides, validateSubjectGuides } from './subject-guides.mjs';
 
 export const QUESTION_STATUSES = ['Settled', 'Claimed', 'Open', 'Research direction'];
 
@@ -43,6 +44,9 @@ export async function validateContent(root) {
  const articleGroups=await Promise.all(articleFiles.map(f=>read('content/articles/'+f)));
  const articles=resolveQuestionAliases(articleGroups.flat());
  const errors=[];
+ const guides=await loadSubjectGuides(root);
+ checkContentStrings(guides,'content/subject-guides',errors);
+ errors.push(...validateSubjectGuides(guides,subjects,articles,catalogue.references));
  const diagrams=await loadDiagrams(root);
  checkContentStrings(diagrams,'content/diagrams',errors);
  errors.push(...validateDiagrams(diagrams,articles,catalogue.references));

@@ -17,7 +17,7 @@ if(form){
  for(const control of controls)if(params.has(control.name)){const value=params.get(control.name);if(control.tagName!=='SELECT'||[...control.options].some(o=>o.value===value))control.value=value;}
  function apply(updateURL=false,preserveHash=false){
   const words=normalize(query.value).trim().split(/\s+/).filter(Boolean);let visible=0;
-  for(const item of items){const matches=words.every(w=>item.text.includes(w))&&controls.filter(c=>!['q','sort'].includes(c.name)).every(c=>!c.value||item.node.dataset[c.name]===c.value);item.node.hidden=!matches;if(matches)visible++;}
+  for(const item of items){const matches=words.every(w=>item.text.includes(w))&&controls.filter(c=>!['q','sort'].includes(c.name)).every(c=>!c.value||(c.name==='subject'?(item.node.dataset.subject??'').split(/\s+/).includes(c.value):item.node.dataset[c.name]===c.value));item.node.hidden=!matches;if(matches)visible++;}
   const sort=form.querySelector('[name=sort]')?.value;
   if(list){const ordered=[...items].sort(sort==='title'?(a,b)=>a.title.localeCompare(b.title):sort==='newest'?(a,b)=>b.year-a.year||a.index-b.index:(a,b)=>a.index-b.index);for(const item of ordered)list.append(item.node);}
   count.textContent=`${visible} of ${items.length} ${form.dataset.noun??'items'} shown`;empty.hidden=visible!==0;
