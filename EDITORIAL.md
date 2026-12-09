@@ -4,6 +4,22 @@
 
 The atlas is a curated mathematical handbook, not an exhaustive census of the literature or a certification of every cited proof. The [6 December literature review](literature/reviews/2026-12-06.md) and its [follow-up on correction coverage and question statuses](literature/reviews/2026-12-06-followup.md) record the evidence for this edition.
 
+## Subject scope
+
+The website concerns polynomial irreducibility and Galois groups. Include
+factorization, arithmetic or geometric root actions, and supporting tools whose
+actual use in such a proof is explained. Root locations, coefficients, Newton
+polytopes, geometry and representation theory belong here when they establish a
+polynomial arithmetic conclusion or serve an explicit step toward one.
+
+A method highlight requires two separate assessments: an additional proof
+construction and direct relevance to this subject. Authorship by a contributor,
+polynomial notation, coefficient extraction or irreducibility in an operator
+ring does not by itself establish that relevance. Do not add standalone support,
+positivity, spectral-analysis or arithmetic-geometry articles without the stated
+connection. Preserve useful background and applications of polynomial Galois
+results where that connection is explicit.
+
 ## Statements and hypotheses
 
 Record the ground field, polynomial normalization, parameters, quantifiers, assumptions, and exact conclusion. Distinguish irreducibility, containment of the alternating group, and equality with the symmetric group. For reciprocal polynomials, identify the natural wreath-product action first.
@@ -209,3 +225,18 @@ their exact predecessors, and adds the Apéry bounded-certificate transfer and
 the joint Lê–Nguyen-Dang equal-level spectral witnesses. Earlier version
 counts in this log describe those versions. The README and current review
 give the completed edition's counts and decisions.
+
+## Subject-scope correction · 9 December 2026
+
+At the owner's direction, the active website now retains nine method highlights
+with direct polynomial irreducibility or Galois-group applications. Six unrelated
+articles, their navigation and subject-guide entries, and exclusive bibliography
+records were removed. The public review retains the 39-family assessment and the
+cyclic-Galois-cover source check. The unrelated Stern unimodality question and
+Eulerian limiting-zero-distribution subsection were also removed; root bounds
+that enter irreducibility criteria remain. The Laurent interpolation article now
+states its actual use in the Laguerre Galois block-field argument.
+
+The release check explicitly requires the six removed article paths to return
+404. The README and current method review supersede the broader subject choices
+and numerical counts in the historical entries above.

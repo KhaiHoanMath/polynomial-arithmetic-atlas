@@ -16,6 +16,14 @@ DIST = ROOT / "dist"
 BASE = "https://khaihoanmath.github.io/polynomial-arithmetic-atlas/"
 REVISION = os.environ.get("GITHUB_SHA", "release-check")
 REMOVED = [
+    "articles/chern-flow-packets.html",
+    "articles/finite-matroid-chern-certificates.html",
+    "articles/mixed-content-splitting.html",
+    "articles/rectangular-level-interpolation.html",
+    "articles/quadratic-character-compensation.html",
+    "articles/shifted-prime-transfer.html",
+    "scripts/research_hook_schur_flow.py",
+    "scripts/research_cubic_period_reconstruction.py",
     "downloads/polynomial_arithmetic_atlas_handbook.pdf",
     "downloads/polynomial_arithmetic_atlas_handbook.tex",
     "handbook.html",

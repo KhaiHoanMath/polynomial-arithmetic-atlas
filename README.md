@@ -4,7 +4,7 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 9 December
-2026 contains 82 articles, 121 questions, 500 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 456 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
@@ -12,26 +12,23 @@ recorded in the entries.
 ## Method contributions · 9 December 2026
 
 The [methods page](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html#new-methods)
-explains fifteen specific proof constructions in the public work of Khai-Hoan
-Nguyen-Dang and his coauthors,
-with exact hypotheses, derivations and predecessor comparisons. The review adds
-articles on the Jacobi two-endpoint resultant comparison, the Laguerre Padé
-factor inequality, Pasternack’s signed folded moments, Bateman’s divided-power
-Wronskian, and the constrained multiple-Hermite cubic deformation. The four earlier
-entries receive sharper statements and attribution. Three further articles explain
-mixed-content Schur splitting with Dang Tuan Hiep, and Chern-flow bundle assembly
-and finite-matroid Chern certificates with Zhenpeng Wang. The continued audit adds the
-Apéry transfer from bounded certificates to every admissible dyadic width,
-equal-level spectral witnesses with Trí Minh Lê, and uniform quadratic
-character compensation in marked semiabelian families. The satellite-identity
-comparison keeps the cubic-trinomial formulas at result level.
+explains nine constructions that directly concern polynomial irreducibility or
+Galois groups, with exact hypotheses, derivations and predecessor comparisons.
+Five come from public preprints: finite-fibre trace obstructions, Taylor-segment
+prescriptions, Laurent interpolation in the Laguerre Galois proof, coupled Jacobi
+endpoint comparisons and a complementary Padé obstruction to rational factors.
+Four come from atlas proofs: Apéry's uniform dyadic transfer, Pasternack's signed
+folded moments, Bateman's divided-power Wronskian estimate and the constrained
+multiple-Hermite deformation.
 
 The [public review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/review.html#review-of-method-contributions)
-covers every one of the 39 highlighted families. The detailed
+covers all 39 highlighted families. The detailed
 [editorial record](literature/reviews/2026-12-09-methods.md) gives the decisive
-literature comparisons, the additional public-paper inventory, and the completed
-verification scope. A new theorem is not automatically classified as a new method;
-classical inputs and the specific added construction are distinguished explicitly.
+literature comparisons and verification scope. A method highlight requires both
+an additional proof construction and a direct role in polynomial arithmetic.
+Coefficient support or positivity, unrelated spectral results and
+operator-factorization results do not become atlas topics merely because their
+proofs use polynomials.
 
 ## Build and check
 

@@ -4,7 +4,7 @@
     "title": "Laurent interpolation and cyclic field obstructions",
     "kind": "method",
     "subject": "specialization",
-    "summary": "For a characteristic-zero cover with at least two poles of a common order greater than one, a failed Laurent interpolation problem above the stated cutoff forces a cyclic extension between intermediate fields. Primitive monodromy rules out that obstruction.",
+    "summary": "For a characteristic-zero cover with at least two poles of a common order greater than one, failed Laurent interpolation above an explicit cutoff forces a cyclic extension between intermediate fields. Primitive monodromy excludes it; the Laguerre proof uses the resulting interpolants to control an imprimitive Galois group.",
     "level": "Advanced",
     "field": "Algebraically closed fields of characteristic zero",
     "status": "Preprint criterion",
@@ -13,6 +13,7 @@
       "When can Laurent coefficients in one congruence class be prescribed at every point above infinity?",
       "What field obstruction can prevent this interpolation?",
       "How does primitive monodromy remove the obstruction?",
+      "How does the criterion enter the Laguerre Galois-group proof?",
       "Which additional estimates are needed for arithmetic applications?"
     ],
     "prerequisites": [
@@ -82,6 +83,23 @@
         ]
       },
       {
+        "id": "laguerre-galois-application",
+        "title": "Application to Laguerre Galois groups",
+        "body": "<p>The criterion is used directly in the preprint’s Galois-group argument for the monic generalized Laguerre family</p>\\[H_{n,S}(X)=\\sum_{k=0}^{n}\\binom nk(S)_kX^{n-k},\\qquad (S)_0=1,\\quad (S)_k=S(S+1)\\cdots(S+k-1).\\]<p>For \\(n=2b\\ge4\\), consider the centered curve \\(H_{n,S}(Z-S)=0\\). On its smooth projective model, the projection to \\(S\\) has \\(b\\) poles of order two and generic monodromy \\(S_n\\). Theorem 4.22 applies the interpolation criterion with \\(q=2\\), \\(a=1\\) and \\(D=2n^2\\). It constructs rational polynomials \\(P(Z,S)\\) whose negative odd Laurent coefficients vanish on the paired branches at infinity, while their first positive odd coefficients can be prescribed. These polynomials make differences between paired branch values small and provide the coefficients needed to distinguish the possible blocks.</p><p>The arithmetic step then bounds denominators and coefficient sizes. For \\(s\\in\\mathbb Z_{>0}\\), Proposition 4.27 shows that if the Galois group of \\(H_{n,s}\\) preserves a partition into two blocks of size \\(b\\) and the associated block field is imaginary quadratic, then</p>\\[\\log s<1000n^4\\log n.\\]<p>The block field is the field fixed by the setwise stabilizer of either block. This bound is one input to the exclusion of imprimitive groups in Theorem 4.28. The interpolation theorem supplies the geometric existence statement; the quantitative estimates of §4.4.4 are essential for the arithmetic bound.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Equation (1.1), p. 1; §4.4.3, Theorem 4.22 and its proof, pp. 49–50",
+            "note": "The proof explicitly applies Theorem 4.21 with q=2 and a=1 to the centered Laguerre curve."
+          },
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "§4.4.4, Lemmas 4.23–4.26 and Proposition 4.27, pp. 50–56; Theorem 4.28, p. 56",
+            "note": "Separate denominator and analytic estimates give the imaginary quadratic block-field bound, which enters the subsequent Galois-group argument."
+          }
+        ]
+      },
+      {
         "id": "prior-art-and-scope",
         "title": "Classical inputs and arithmetic scope",
         "body": "<p>Riemann–Roch interpolation and the construction of functions small near selected branches belong to classical Runge theory. Levin gives explicit functions by cancelling Puiseux coefficients and bounding their heights; Bilu and Parent construct Runge units by linear algebra on cusp divisors.</p><p>Gavrilov and Pakovich work on arbitrary compact Riemann surfaces: they pass from moments of a differential to branch sums of \\(\\omega/dT\\), and relate branch equalities to common compositional factors. Pakovich’s rational-function results also use finitely many power relations to force composition. For Laurent polynomials, Álvarez–Bravo–Christopher connect exponent congruence classes with monomial right factors.</p><p>The criterion here starts from failure to prescribe one congruence class of a finite list of Laurent coefficients. The local trace pole bounds force the required power traces to vanish and give a cyclic intermediate extension of degree \\(q/\\gcd(a,q)\\). The cutoff is explicit and the source curve may have arbitrary genus.</p><p>The conclusion is geometric. It gives no bound on denominators, coefficient heights, or values at arithmetic specializations. Those estimates must be supplied separately before applying the interpolants to irreducibility, Galois groups, or integral points. The Laguerre preprint separates its interpolation theorem from those later arithmetic estimates.</p>",
@@ -120,6 +138,11 @@
       }
     ],
     "related": [
+      {
+        "id": "laguerre",
+        "relation": "Supplies a geometric step for",
+        "why": "The centered Laguerre cover uses the interpolants to distinguish paired branches; further arithmetic bounds control imaginary quadratic block fields."
+      },
       {
         "id": "critical-points-monodromy",
         "relation": "Uses",
