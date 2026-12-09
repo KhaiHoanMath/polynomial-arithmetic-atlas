@@ -107,7 +107,9 @@ def check_factorization(c, row):
     p = row['p']
     assert prime(p) and c[-1] % p
     factors = row['factors']
-    assert len({tuple(f) for f in factors}) == len(factors)
+    # Compare residue classes, so alternate integer representatives cannot
+    # conceal a repeated factor in a purported squarefree factorization.
+    assert len({tuple(x % p for x in f) for f in factors}) == len(factors)
     prod = [row['unit']]
     for f in factors:
         assert irreducible(f, p), (p, f)

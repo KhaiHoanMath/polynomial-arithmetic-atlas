@@ -1,0 +1,195 @@
+<section aria-labelledby="jacobi-seven-nine-theorem">
+<h2 id="jacobi-seven-nine-theorem">Complete endpoint parameters seven and nine</h2>
+<p><strong>Theorem.</strong> Fix \(a\in\{7,9\}\). For every integer \(n\ge1\), the Jacobi polynomials \(P_n^{(a,0)}\) and \(P_n^{(0,a)}\) are irreducible over \(\mathbb Q\), and their Galois groups on their \(n\) roots are \(S_n\). There are no exceptional degrees.</p>
+<p><strong>Zernike theorem.</strong> For the same parameters and every \(n\ge1\),</p>
+\[Z_{n,a}(X)=\frac{R_{2n+a}^{a}(X)}{X^a}
+=P_n^{(0,a)}(2X^2-1)=(-1)^nP_n^{(a,0)}(1-2X^2)\tag{J79.1}\]
+<p>is irreducible over \(\mathbb Q\), with exact group \(C_2\wr S_n=(C_2)^n\rtimes S_n\) in its natural action on \(2n\) roots arranged in opposite pairs. At \(n=1\), the conventions are \(S_1=\{1\}\) and \(C_2\wr S_1=C_2\).</p>
+<p>These unrefereed Atlas proofs complete two further fixed parameter pairs and two further fixed Zernike orders. They use the projective moment/resultant comparison from Nguyen-Dang’s Jacobi manuscript and the endpoint normalization proved in the <a href="radau-endpoint-complete-groups.html">Radau chapter</a>. The additional work is explicit: cubic and quartic central numerators, their retained prime costs, all-degree inequalities, seven- and nine-prime avoidance, and exact finite certificates. The statements do not extend to every intervening endpoint parameter: for example \(P_2^{(0,6)}(X)=(3X-1)(15X-13)/4\).</p>
+</section>
+
+<section aria-labelledby="jacobi-seven-nine-central">
+<h2 id="jacobi-seven-nine-central">Central values and a precise resultant criterion</h2>
+<p>Put \(g_n=P_n^{(0,a)}\), and normalize at the unit endpoint:</p>
+\[Q_n(T)=g_n(2T+1)=\sum_{j=0}^{n}\binom nj\binom{n+j+a}{j}T^j,
+\qquad Q_n(0)=g_n(1)=1.\tag{J79.2}\]
+<p>Jacobi orthogonality puts all \(n\) distinct roots of \(g_n\) in \((-1,1)\).</p>
+<p>For \(I(h)=\int_{-1}^{0}h(t)(1+t)^a\,dt\), the moments and the Jacobi identity are</p>
+\[I(t^j)=\frac{(-1)^j j!a!}{(j+a+1)!},\qquad
+z(z+1)Q_n'(z)V_n(z)=-1,
+\quad V_n(T)=I_t\!\left(\frac{Q_n(T)-Q_n(t)}{T-t}\right),\quad Q_n(z)=0.\tag{J79.3}\]
+<p>Expanding the integral weight as a polynomial bounds every relevant moment at \(p\) by \(-L_p\), where \(L_p=\lfloor\log_p(2n+a+1)\rfloor\). The projective root-distance argument gives</p>
+\[\sum_{w\ne z}\Delta_p(z,w)\le L_p,
+\quad \Delta_p(z,w)=v_p(z-w)-\min\{v_p(z),0\}-\min\{v_p(w),0\}.\tag{J79.4}\]
+<p>The sum includes the roots with negative valuation. The sum of these distances across two primitive factors equals the valuation of their resultant, as proved in the <a href="radau-endpoint-complete-groups.html#radau-local-moments">projective calculation in the Radau chapter</a>. In particular a factor of degree \(d\) contributes at most \(dL_p\) to the valuation of that resultant.</p>
+<p>Write \(n=2m+\delta\), with \(\delta\in\{0,1\}\), and \(b_m=4^{-m}\binom{2m}{m}\). The central numerator polynomials are</p>
+\[\begin{aligned}
+U_{7,0}(n)&amp;=n^3-2n^2-117n+6,\\
+U_{7,1}(n)&amp;=n^3+26n^2+107n-302,\\
+U_{9,0}(n)&amp;=n^4+38n^3+167n^2-1526n+24,\\
+U_{9,1}(n)&amp;=n^4+2n^3-373n^2-2534n+3984.
+\end{aligned}\tag{J79.5}\]
+<p>None has an integer zero: each of these four polynomials has no root modulo \(11\). This last assertion is an eleven-residue check included in the verifiers. Set \(r=(a-1)/2\), \(D_j(m)=\prod_{i=1}^{j}(m+i)\), and</p>
+\[(A,D,E)=\begin{cases}
+\bigl(|U_{a,0}(n)|,D_r(m),|U_{a,0}(n)|\bigr),&amp;\delta=0,\\
+\bigl(n|U_{a,1}(n)|,2D_{r+1}(m),|U_{a,1}(n)|\bigr),&amp;\delta=1.
+\end{cases}\tag{J79.6}\]
+<p>Coefficient extraction from \((1+t)^a(1-t^2)^n\) gives</p>
+\[|g_n(0)|=b_m\frac AD,\qquad
+\operatorname{lc}(g_n)=2^{-n}\binom{2n+a}{n},\qquad
+g_n(-1)=(-1)^n\binom{n+a}{a}.\tag{J79.7}\]
+<p>Here is an algebraic way to verify the central formulas in every degree. In \(2^{-n}[t^n](1+t)^a(1-t^2)^n\), retain \(k=\delta+2j\) from \((1+t)^a\), and divide by \((-1)^m b_m\). The resulting finite sum is</p>
+\[2^{-\delta}\sum_{j=0}^{\lfloor(a-\delta)/2\rfloor}
+(-1)^j\binom a{\delta+2j}
+\frac{(2m+1)_{\delta}\,m^{\underline j}}{(m+1)_{j+\delta}}.\tag{J79.8}\]
+<p>Combining these at most five terms over their common denominator gives (J79.5)–(J79.7). More precisely, the sum is \(U_{a,0}(n)/D_r(m)\) in even degree. In odd degree it is \(-nU_{7,1}(n)/(2D_4(m))\) for parameter seven, and \(nU_{9,1}(n)/(2D_5(m))\) for parameter nine. Taking absolute values gives (J79.7). The falling factorial is zero when \(j&gt;m\), so the identities include small \(n\). Each verifier clears the symbolic denominator and compares every integer coefficient in these polynomial identities; it additionally compares (J79.7) with the original coefficient extraction at every degree in the finite range.</p>
+<h3>Which large primes must be retained?</h3>
+<p>Take \(M=m+a\). A prime \(p&gt;M\) satisfies \(n+a&lt;2p\), \(p^2&gt;2n+a+1\), and \(p&gt;a\). Thus \(L_p\le1\); the leading and endpoint valuations are at most one, and \(D\) is a unit. If \(p\nmid E\), the central valuation is at most one as well. In odd degree the factor \(n\) can be divisible by such a prime only when \(n=p\), in which case the central binomial coefficient \(b_m\) is a unit.</p>
+<p>When \(p\le n\), write \(n=p+j\). Lucas’ congruence gives</p>
+\[\overline{g_n}(X)=X^p\overline{g_j}(X),\qquad j+a&lt;p.\tag{J79.9}\]
+<p>The residual has unit endpoint values. Its differential equation makes every nonendpoint root simple, since its degree is less than \(p\). In a factorization into primitive rational factors, the sum of positive root valuations in each factor is a nonnegative integer; the same is true of the negative sum over its negative root valuations. When the corresponding total valuation for \(g_n\) is at most one, the zero or infinity residue class cannot be shared by two such factors. Every other residue class is already simple. For \(p&gt;n\), the degree is below \(p\), so the differential equation and the endpoint valuations give the same exclusion.</p>
+<p>Consequently the only primes above \(M\) that need be retained in the factor resultant divide \(E\). Their row bound is at most one. Their total contribution, divided by the smaller factor degree, is therefore bounded by \(\log\operatorname{rad}(E)\le\log E\).</p>
+<h3>The real comparison</h3>
+<p>The Jacobi equation gives, with \(\lambda=n(n+a+1)\),</p>
+\[\mathcal E=(1-X^2)g_n'^2+\lambda g_n^2,
+\qquad \mathcal E'=2(-a+(a+1)X)g_n'^2.\tag{J79.10}\]
+<p>The energy is smallest at \(a/(a+1)\). On \(0\le X\le a/(a+1)\), the negative coefficient in (J79.10) and \(g_n'^2/\mathcal E\le(1-X^2)^{-1}\) give</p>
+\[
+ \frac{\mathcal E'}{\mathcal E}\ge
+ \frac{2(-a+(a+1)X)}{1-X^2},\qquad
+ \int_0^{a/(a+1)}\frac{2(-a+(a+1)X)}{1-X^2}\,dX
+ =\log\frac{(a+1)^{2a+2}}{(2a+1)^{2a+1}}.
+\]
+<p>Thus the minimum energy is at least \(c_a^2\mathcal E(0)\ge c_a^2\lambda g_n(0)^2\). At a root, \((1-\alpha^2)g_n'(\alpha)^2\) is at least that minimum. Using \(b_m\ge1/(2\sqrt m)\) and \(\sqrt\lambda&gt;n\ge2m\) gives, for \(n\ge2\),</p>
+\[|g_n'(\alpha)|&gt;\gamma,
+\qquad \gamma=c_a\sqrt m\,\frac AD,
+\qquad c_a=\frac{(a+1)^{a+1}}{(2a+1)^{a+1/2}}.\tag{J79.11}\]
+<p>The real resultant estimate and exact cancellation of the binary content are the <a href="radau-endpoint-complete-groups.html#radau-resultant-comparison">endpoint-one comparison</a>. If \(R_o\) is the odd part of the integer resultant of two primitive factors and \(d\) is their smaller degree, they give</p>
+\[n\log2-\log\frac{8m}{\gamma}-L_2\log2
+&lt;\frac{\log R_o}{d}
+\le\log B_n+\log E-L_2\log2,
+\quad B_n=\prod_{p\le m+a}p^{\lfloor\log_p(2n+a+1)\rfloor}.\tag{J79.12}\]
+<p>The normalization \(g_n(1)=1\) is essential here: the primitive integral scalar is a power of two, and the affine factor contents are bounded by the two endpoint values. No odd content or endpoint denominator is discarded. Thus the following integer inequality is sufficient for irreducibility:</p>
+\[\boxed{(a+1)^{2a+2}4^nA^2
+&gt;64(2a+1)^{2a+1}mD^2E^2B_n^2.}\tag{J79.13}\]
+</section>
+
+<section aria-labelledby="jacobi-seven-nine-irreducibility">
+<h2 id="jacobi-seven-nine-irreducibility">Infinite cutoffs and the exact finite remainder</h2>
+<p>The occurrence of \(U_{a,\delta}\) on both sides of the comparison is useful: its full size cancels. Since \(D_j(m)\le(j+1)!m^j\) for \(m\ge1\), (J79.6) and (J79.11) yield</p>
+\[\frac{\gamma}{E}&gt;
+\begin{cases}
+1/(4800m^{5/2}),&amp;a=7,\\
+1/(108000m^{7/2}),&amp;a=9.
+\end{cases}\tag{J79.14}\]
+<p>For the first line use \(c_7&gt;1/40\) and \(D_4\le120m^4\); for the second use \(c_9&gt;1/150\) and \(D_5\le720m^5\). The factor \(n\ge2m\) cancels the additional factor two in the odd-degree denominator. Both bounds on \(c_a\) follow after squaring from exact integer inequalities.</p>
+<p>Hanson’s least-common-multiple bound, in the prime-power form (GR.14), gives</p>
+\[\log B_n&lt;(m+a+2\sqrt{m+3})\log3.\tag{J79.15}\]
+<p>Indeed \(2n+a+1\le4m+a+3\le4(m+3)\) for both \(a=7,9\), and \(2n+a+1\le5(m+a)\). The required \(m+a\ge9\) holds in the infinite ranges below. A contradiction in (J79.12) therefore follows from</p>
+\[\begin{array}{ll}
+a=7:&amp;m\log(4/3)&gt;(7+2\sqrt{m+3})\log3+\log(38400m^{7/2}),\\[2mm]
+a=9:&amp;m\log(4/3)&gt;(9+2\sqrt{m+3})\log3+\log(864000m^{9/2}).
+\end{array}\tag{J79.16}\]
+<p>Each right side divided by \(m\) decreases throughout the stated ranges: \(\sqrt{m+3}/m\) decreases, and the derivative of \(\log(Cm^b)/m\) is \((b-\log(Cm^b))/m^2&lt;0\). It remains to check one endpoint in each line.</p>
+<ul>
+<li>For \(a=7,m=270\), use \(\sqrt{273}&lt;17\), \(\sqrt{270}&lt;17\), \(\log3&lt;11/10\), and \(\log(12849062400000)&lt;31\). The right side is less than \(761/10\), while the left side exceeds \(540/7&gt;761/10\).</li>
+<li>For \(a=9,m=330\), use \(\sqrt{333}&lt;19\), \(\sqrt{330}&lt;19\), and \(\log(194680791360000000)&lt;41\). The right side is less than \(927/10\), while the left side exceeds \(660/7&gt;927/10\).</li>
+</ul>
+<p>Here \(38400\cdot270^3\cdot17=12849062400000\) and \(864000\cdot330^4\cdot19=194680791360000000\). The logarithmic bounds have rational certificates: \(e&gt;8/3\), \((8/3)^{31}&gt;12849062400000\), \((8/3)^{41}&gt;194680791360000000\), and \(\log(4/3)&gt;2/7\). Hence irreducibility holds in every degree \(n\ge540\) for \(a=7\), and every degree \(n\ge660\) for \(a=9\).</p>
+<p>Two Eisenstein criteria reduce the finite remainder. If \(n+a=p\) is prime, \(P_n^{(a,0)}(2T+1)\) is Eisenstein at \(p\), by the expansion</p>
+\[P_n^{(a,0)}(2T+1)
+=\sum_{j=0}^{n}\binom{n+a}{n-j}\binom{n+j+a}{j}T^j.\tag{J79.17}\]
+<p>If \(n=p&gt;a\) is prime and \(p\nmid U_{a,1}(0)\), (J79.9) and (J79.7) instead give Eisenstein for \(g_n(X)\) over \(\mathbb Q_p\). Among primes greater than \(a\), this shortcut excludes exactly \(p=151\) at \(a=7\), and \(p=83\) at \(a=9\). They are included in the remaining exact verification.</p>
+<div class="table-wrap"><table><thead><tr><th>\(a\)</th><th>Finite degrees</th><th>Linear</th><th>Eisenstein</th><th>Further (J79.13)</th><th>Modular cases</th><th>Reductions</th><th>Certified factors</th></tr></thead><tbody>
+<tr><td>7</td><td>1–539</td><td>1</td><td>190</td><td>213</td><td>135</td><td>470</td><td>2,313</td></tr>
+<tr><td>9</td><td>1–659</td><td>1</td><td>232</td><td>273</td><td>153</td><td>518</td><td>2,620</td></tr>
+</tbody></table></div>
+<p>The largest modular cases are degrees 225 and 267 respectively. Every recorded reduction has full degree and is squarefree. The possible proper rational factor degrees are intersected with the subset sums of its finite-field factor degrees; the final intersection is empty in every case. The files <code>jacobi07-certificates.json</code> and <code>jacobi09-certificates.json</code> contain every finite-field factor. The standard-library programs <code>scripts/check_jacobi07_complete.py</code> and <code>scripts/check_jacobi09_complete.py</code> reconstruct the coefficients, verify every factor product, and certify every factor’s irreducibility by Frobenius congruences and gcd tests. They recompute the finite partition and every integer inequality. This proves irreducibility in every positive degree.</p>
+</section>
+
+<section aria-labelledby="jacobi-seven-nine-symmetric">
+<h2 id="jacobi-seven-nine-symmetric">The full symmetric groups</h2>
+<p>For \(a=7\) or \(9\), call a prime \(p\) good at degree \(n\) if</p>
+\[\frac{n+a}{2}&lt;p\le n-3,
+\qquad p\nmid U_{a,0}(n)U_{a,1}(n).\tag{J79.18}\]
+<p>Necessarily \(p&gt;a\), \(n&lt;2p\), \(p^2&gt;2n+a\), and \(j=n-p\ge3\), with \(j+a&lt;p\). By (J79.9), reduction gives \(X^p\overline{g_j}(X)\). The central formulas show \(v_p(g_n(0))=1\). They also show that \(g_j(0)\) is a unit: the parity is reversed, but \(U_{a,\delta}(n-p)\equiv U_{a,\delta}(n)\pmod p\), and all other factors and denominators in the residual central formula are units.</p>
+<p>The Newton polygon therefore begins with the segment \((0,1)\) to \((p,0)\). It gives an irreducible totally ramified factor of degree \(p\). This segment is still a lower edge if the leading coefficient is not a unit, because every coefficient has nonnegative valuation. Inertia has order divisible by \(p\), hence contains an element of order \(p\); since \(n&lt;2p\), this element is a single \(p\)-cycle.</p>
+<p>Irreducibility makes the global group transitive. A nontrivial block system would have both its block size and number of blocks below \(p\), which is incompatible with that cycle. Thus the group is primitive, and Jordan’s theorem, using \(p\le n-3\), gives \(A_n\).</p>
+<p>The classical Jacobi discriminant is</p>
+\[\operatorname{disc}g_n
+=2^{-n(n-1)}\prod_{h=1}^{n}
+ h^{2h-2n+1}(h+a)^{h-1}(n+h+a)^{n-h}.\tag{J79.19}\]
+<p>The contributions at \(h=p,p-a,2p-n-a\) sum to \(p\). If \(3p\le2n+a\), there is the additional term \(2n+a-3p\). There are no multiples of \(p^2\), and no other multiples of \(p\). Consequently</p>
+\[v_p(\operatorname{disc}g_n)
+=p+\max\{2n+a-3p,0\}.\tag{J79.20}\]
+<p>Both possibilities are odd, since \(a\) and \(p\) are odd. Hence a good prime proves \(G=S_n\).</p>
+<h3>Seven primes for parameter seven</h3>
+<p>Let \(n\ge300\), \(A=(n+7)/2\), and \(B=n-3\). Ramaré–Rumely’s Theorem 2, at modulus one, gives</p>
+\[\max_{1\le y\le x}|\theta(y)-y|\le2.072\sqrt x
+\quad(1\le x\le10^{10}).\tag{J79.21}\]
+<p>Apply it at the common upper endpoint \(x=B\) to both \(A\) and \(B\). If \(B\le10^{10}\),</p>
+\[\theta(B)-\theta(A)
+\ge\frac{n-13}{2}-4.144\sqrt B
+&gt;\frac{n-13}{2}-5\sqrt n&gt;7\log n.\tag{J79.22}\]
+<p>The last inequality is positive at 300 using \(\sqrt{300}&lt;18\) and \(\log300&lt;6\), and its derivative is positive thereafter. For \(B\ge10^{10}\), Theorem 1 instead gives the common maximum error \(0.000213B\), so the difference is greater than \(n/3&gt;7\log n\). The maximum form handles the transition when \(A\) and \(B\) lie on different sides of \(10^{10}\). Thus the interval contains at least seven primes.</p>
+<p>For \(n\ge300\),</p>
+\[0&lt;U_{7,0}(n)&lt;n^3,
+\qquad0&lt;U_{7,1}(n)&lt;2n^3,
+\qquad\left(\frac{n+7}{2}\right)^7&gt;2n^6.\tag{J79.23}\]
+<p>The first positivity follows from the value at 300 and the positive derivative; the second upper bound follows from \(26/300+107/300^2&lt;1\). The last inequality follows from \(n&gt;256\). Seven distinct primes in the interval cannot all divide the product of the two numerators. Hence a good prime exists for every \(n\ge300\).</p>
+<h3>Nine primes for parameter nine</h3>
+<p>For \(n\ge512\), use \(A=(n+9)/2\), \(B=n-3\). The same two Ramaré–Rumely estimates give at least nine primes, because</p>
+\[\frac{n-15}{2}-5\sqrt n&gt;9\log n\qquad(n\ge512).\tag{J79.24}\]
+<p>At 512 one may use \(\sqrt{512}&lt;23\) and \(\log512&lt;7\); the difference has positive derivative. In the large relative-error range, the lower bound \(n/3&gt;9\log n\) suffices.</p>
+<p>The following bounds hold for all \(n\ge512\):</p>
+\[0&lt;U_{9,0}(n)&lt;\frac{35}{32}n^4,
+\qquad0&lt;U_{9,1}(n)&lt;\frac{257}{256}n^4.\tag{J79.25}\]
+<p>For the first upper bound, use \(38/512+167/512^2+24/512^4&lt;3/32\) and discard the negative linear term. For the second, \(-373n^2-2534n+3984&lt;0\), so \(U_{9,1}(n)&lt;n^4+2n^3\le(257/256)n^4\). Positivity follows from \(1526/512^3&lt;1\) and \(373/512^2+2534/512^3&lt;1\), respectively. Finally, Bernoulli’s inequality gives</p>
+\[\left(\frac{n+9}{2}\right)^9
+\ge n^8\frac{n+81}{512}
+\ge\frac{593}{512}n^8
+&gt;\frac{8995}{8192}n^8
+&gt;U_{9,0}(n)U_{9,1}(n).\tag{J79.26}\]
+<p>Nine distinct primes in the interval therefore cannot all divide that product. A good prime exists for every \(n\ge512\).</p>
+<h3>Every smaller group</h3>
+<p>The verifiers find good primes directly in 284 degrees \(2\le n&lt;300\) at \(a=7\), and 491 degrees \(2\le n&lt;512\) at \(a=9\). The remaining degrees are</p>
+\[\begin{array}{ll}
+a=7:&amp;2,3,4,5,6,7,8,9,10,11,12,13,15,19,\\
+a=9:&amp;2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,22,25.
+\end{array}\tag{J79.27}\]
+<p>For every listed degree at least four, an exact squarefree factorization supplies the Frobenius pattern \((1,n-1)\); a second supplies exactly one quadratic factor and otherwise odd degrees. The first proves double transitivity, and an odd power of the second Frobenius element is a transposition. The group is \(S_n\). Degrees two and three need only transitivity and a transposition; degree one is linear. All full finite-field factors are included in the certificates. The programs check 26 and 36 such factorizations respectively, as well as both central valuations and (J79.20) at every finite good-prime degree. Thus the Jacobi group is \(S_n\) in every degree.</p>
+</section>
+
+<section aria-labelledby="zernike-seven-nine-complete">
+<h2 id="zernike-seven-nine-complete">Full signed groups at both Zernike orders</h2>
+<p>Let \(F_n(Y)=P_n^{(a,0)}(1-2Y)\). Its quotient group is \(S_n\), and</p>
+\[F_n(Y)=\sum_{j=0}^{n}(-1)^j
+\binom{n+a}{j+a}\binom{n+j+a}{j}Y^j.\tag{J79.28}\]
+<p>Suppose a prime satisfies</p>
+\[n+a+1&lt;p&lt;2n+a+1,
+\qquad \ell=2n+a+1-p.\tag{J79.29}\]
+<p>Then \(0&lt;\ell&lt;n\) is odd. Every coefficient in (J79.28) has valuation zero for \(j&lt;p-n-a\) and one thereafter. The reduced polynomial has degree \(n-\ell\), unit endpoint values, and simple roots by the Jacobi equation. The reciprocal of \(F_n(X^2)\) therefore has an initial Newton edge from \((0,1)\) to \((2\ell,0)\), followed by a horizontal edge.</p>
+<p>The first factor is Eisenstein of degree \(2\ell\), prime to \(p\), and its inertia is a single \(2\ell\)-cycle. The remaining roots are unramified: the nonzero reduced roots are simple, and their square roots lift in an unramified extension at the odd prime \(p\). Raising the inertia cycle to its \(\ell\)-th power flips precisely \(\ell\) opposite pairs. This is an odd, nonconstant vector in the sign kernel.</p>
+<p>The quotient \(S_n\) permutes the sign coordinates. Adding this vector to a conjugate exchanging a supported and an unsupported coordinate produces \(e_i+e_j\); its conjugates span the even-weight subspace. The original odd vector supplies the other coset. Thus the kernel is all of \(\mathbb F_2^n\), and the full group is \(C_2\wr S_n\). Its transitivity also proves irreducibility of the quadratic composition.</p>
+<p>Nagura’s theorem applied at \(x=n+a+1\) supplies (J79.29) for every \(n\ge17\) when \(a=7\), and every \(n\ge15\) when \(a=9\). The verifiers supply explicit primes for all smaller \(n\ge2\), except \(a=9,n=3\). In that one case use</p>
+\[\begin{aligned}
+F_3(X^2)&amp;=220-858X^2+1092X^4-455X^6\\
+&amp;\equiv56(X+10)(X+23)(X+50)(X+63)(X^2+28)\pmod{73}.
+\end{aligned}\tag{J79.30}\]
+<p>The quadratic is irreducible and the factorization is squarefree. Frobenius flips one opposite pair, whose \(S_3\)-conjugates give the entire sign kernel. This is a replacement certificate for a missing prime interval, not an exceptional Galois group.</p>
+<p>At \(n=1\), the two residuals are \(9X^2-8\) and \(11X^2-10\), each irreducible with group \(C_2\). This completes both Zernike families in every positive degree.</p>
+</section>
+
+<section aria-labelledby="jacobi-seven-nine-sources">
+<h2 id="jacobi-seven-nine-sources">Sources and verification scope</h2>
+<p>The projective moment and real-resultant framework is Nguyen-Dang’s <a href="https://arxiv.org/html/2611.35364v1">Arithmetic of Jacobi polynomials</a>, Lemmas 2.2–2.7 and §§3.1, 5.6. Theorem 1.3 supplies the eventual fixed-parameter context. The <a href="radau-endpoint-complete-groups.html">Radau proof</a> gives the exact endpoint-one and binary-content argument used above. The <a href="jacobi-five-zero-complete-groups.html">parameter-five chapter</a> establishes the retained central-numerator and enlarged Newton-interval construction; here its cubic and quartic versions are made explicit and completed.</p>
+<ul>
+<li><a href="https://dlmf.nist.gov/18.5">NIST DLMF §18.5</a>, equations 18.5.7–8: coefficient identities; <a href="https://dlmf.nist.gov/18.16.E19">18.16.19</a>: the Jacobi discriminant.</li>
+<li><a href="https://doi.org/10.4153/CMB-1972-007-7">Denis Hanson, On the product of the primes (1972)</a>, Theorem 1, p. 33: the least-common-multiple estimate.</li>
+<li><a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Olivier Ramaré and Robert Rumely, Primes in arithmetic progressions (1996)</a>, Theorems 1–2 and the modulus-one constants, p. 398: the two common-endpoint maximum-error estimates.</li>
+<li><a href="https://doi.org/10.3792/pja/1195570997">Jitsuro Nagura, On the interval containing at least one prime number (1952)</a>, theorem on p. 180: a prime in \((x,6x/5)\) for \(x\ge25\).</li>
+<li><a href="https://arxiv.org/pdf/1209.5169">Gareth A. Jones, Primitive permutation groups containing a cycle (2014)</a>, Theorem 1.1: Jordan’s classical prime-cycle theorem.</li>
+<li><a href="https://doi.org/10.2971/jeos.2011.11059">A. J. E. M. Janssen, Computation of Hopkins’ 3-circle integrals using Zernike expansions (2011)</a>, equation \(18\), p. 4: the Zernike–Jacobi identity.</li>
+</ul>
+<p>The two standard-library verifiers check 988 finite reductions containing 4,933 irreducible finite-field factors for the irreducibility remainder, 62 small-group factorizations, the single-flip sextic factorization, every finite local-prime case, the central formulas, and rational constants in the infinite estimates. The unbounded conclusions follow from the written arguments; these checks do not extrapolate from a numerical range. No numerical root approximation or Galois-group oracle is used. The underlying resultant, Newton, inertia, and permutation-group methods retain their established attribution; no historical-priority claim is made for these fixed-family completions.</p>
+</section>

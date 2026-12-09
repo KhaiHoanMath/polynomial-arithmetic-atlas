@@ -13,6 +13,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  complete-families:
+    name: Complete family certificate (${{ matrix.script }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        script:
+          - check_jacobi06_complete.py
+          - check_jacobi07_complete.py
+          - check_jacobi08_complete.py
+          - check_jacobi09_complete.py
+          - check_matching_strips_complete.py
+          - check_stern_even_towers.py
+          - check_windmill_residue_complete.py
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify every finite input of the complete theorem
+        run: python scripts/${{ matrix.script }}
+
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 45

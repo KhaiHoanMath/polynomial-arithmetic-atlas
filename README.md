@@ -3,11 +3,81 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 9 December
+methods, examples, and annotated sources. The edition updated on 10 December
 2026 contains 76 articles, 120 questions, 473 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
+
+## Complete families · 10 December 2026
+
+Five further proof chapters give complete classifications on explicitly stated
+parameter sets, with independent mathematical review and exact finite inputs.
+
+- **Newman pentanomials and Stern compositions.** For every positive integer
+  `m`, both `1+X^m+X^(2m)+X^(5m)+X^(6m)` and its reciprocal are irreducible.
+  Their group is the product-one translation module `(Z/mZ)^5` extended by the
+  compatible symmetric and cyclotomic actions. Its order is
+  `720 φ(m) m^5`, divided by two exactly when `36235` divides `m`.
+  The same all-power theorem holds for Stern seeds `13,21,29,33,37,41`, with
+  each exact discriminant conductor specified. The proof combines 97 finite
+  prime-exponent certificates with Dimitrov's Schinzel–Zassenhaus bound and a
+  proof that cyclotomic base changes introduce no further radical relations.
+  [Complete theorem and full action](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/stern-all-power-groups.html).
+- **Four further Jacobi endpoint parameters.** Parameters `6,7,8,9` are
+  classified in every degree, together with every corresponding Zernike
+  residual. Parameters `7,8,9` always have symmetric quotient groups and full
+  signed Zernike groups. At parameter `6`, only the quadratic quotient splits;
+  its Zernike companion is a product of two irreducible quadratics. The signed
+  groups in degrees `2n=8,20` are exactly
+  `H_n={(v,σ): sum(v_i)=parity(σ)}`. Every other case has the full groups.
+  Together with the preceding chapters, all endpoint parameters `1` through
+  `9` now have complete classifications.
+  [Parameters seven and nine](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-seven-nine-complete-groups.html);
+  [parameters six and eight](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-six-eight-complete-groups.html).
+- **Nine rectangular matching strips.** The matching residuals of
+  `K_(n,n+r)` are completely classified for every `n>=2` and `2<=r<=10`.
+  The proof lifts the published Laguerre quotient theorem to exact signed
+  groups and determines all reducible exceptions, the smaller sextic group
+  `C2 x S3`, the projective degree-twelve group of order `7680`, and the coupled
+  reducible degree-eight action. The rectangular rook companions are also
+  recorded completely, with their published quotient theorem attributed.
+  [Complete matching and rook classifications](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/matching-strips-complete-groups.html).
+- **Four complete windmill degree ranges.** The groups of `(1+pX)^n+X` are
+  determined for every odd prime `p` in the odd non-prime-power range, the
+  even residue range, the prime-power-predecessor range, and four further
+  odd progressions/geometric families. The last include all
+  `n=60s+47,120s+59,168s+5,2^(6s+2)+1`, always with group `S_n`.
+  The even ranges give an exact alternating/symmetric discriminant test.
+  Every wild coefficient prime in the stated ranges is handled explicitly.
+  [Complete windmill theorems](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/windmill-residue-complete-groups.html).
+
+The four Jacobi finite irreducibility bridges contain 2,058 modular reductions
+and 10,348 certified factors. Their group and sign calculations are checked
+separately. The matching proof has 215 local witnesses and exact exceptional
+identities. The Stern proof has 133 finite-field reductions, 446 factor checks,
+and 60 recursive Lucas primality certificates. The windmill conclusions are
+proved uniformly; its finite computations independently check the identities
+and local criteria used in the proof.
+
+The seven new verification programs use only the Python standard library:
+
+```sh
+python3 scripts/check_jacobi06_complete.py
+python3 scripts/check_jacobi07_complete.py
+python3 scripts/check_jacobi08_complete.py
+python3 scripts/check_jacobi09_complete.py
+python3 scripts/check_matching_strips_complete.py
+python3 scripts/check_stern_even_towers.py
+python3 scripts/check_windmill_residue_complete.py
+```
+
+They run as independent jobs in both validation and publication workflows.
+Deployment waits for all seven and the existing full build/check job. The
+broader arbitrary-parameter catalogue records keep their partial statuses;
+twelve separately scoped records are complete. These are unrefereed Atlas
+proofs and attributed applications, with no unsupported historical-priority
+claim. See the [detailed review](literature/reviews/2026-12-10-complete-families.md).
 
 ## Complete fixed families · 9 December 2026
 
@@ -101,7 +171,7 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 485 scoped family records and 110 proof chapters. The
+The current edition has 497 scoped family records and 115 proof chapters. The
 8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:
 
