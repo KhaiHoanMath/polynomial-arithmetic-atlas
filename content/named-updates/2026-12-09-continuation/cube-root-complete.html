@@ -1,0 +1,263 @@
+<section aria-labelledby="cube-root-complete">
+<h2 id="cube-root-complete">Cube-root Taylor polynomials: the complete theorem</h2>
+<div class="math-block theorem"><p class="block-label">All degrees over the rationals</p>
+<p>For every integer \(n\ge1\), the polynomial</p>
+\[
+ C_n(x)=B_{-1/3,n}(x)=\sum_{j=0}^n\frac{(-1/3)_j}{j!}x^j
+\]
+<p>is irreducible over \(\mathbb Q\), and its Galois group on its \(n\) roots is exactly \(S_n\). These are the Taylor sections of \((1-x)^{1/3}\). The convention \(S_1=\{1\}\) includes the linear case. Any nonzero rational rescaling of the variable has the same conclusion.</p></div>
+<p>Katz–Rivin report the symmetric-group pattern experimentally for the sections of \((1-9x)^{1/3}\); see <a href="https://web.math.princeton.edu/~nmk/kGalois_11bis.pdf"><em>Speculations in Galois theory</em>, §2, p. 3</a>, with the default computational range explained on p. 2. Those sections are precisely \(C_n(9x)\). The theorem here completes the sequence by a uniform proof, not by extrapolating that experiment.</p>
+<p><strong>Attribution and status.</strong> The atlas proof combines the prime-witness and two-cycle framework used in Wei’s <a href="https://doi.org/10.5281/zenodo.23115023">eventual binomial classification</a> and Nguyen-Dang’s <a href="https://hexagonmath.org/pdf/2610.00527v3">Taylor preprint, Theorem C and §4.9</a>, with the explicit modulus-18 estimate and complete finite certificates below. Newton polygons, tame inertia, Nagura’s prime theorem, Brun–Titchmarsh and the permutation-group classification retain their classical attribution. This is an unrefereed atlas proof; no new general method or historical-first claim is asserted.</p>
+</section>
+
+<section aria-labelledby="cube-root-local">
+<h2 id="cube-root-local">The two possible local indices</h2>
+<p>Put \(\gamma_n=(2/3)_n/n!\). Comparing coefficients in the translated polynomial gives</p>
+\[
+ C_n(1-y)=\gamma_n T_n(y),\qquad
+ T_n(y)=\sum_{j=0}^n\frac{(-1)^{j+1}\binom nj}{3j-1}y^j. \tag{CR.1}
+\]
+<p>The constant term of \(T_n\) is one. This is the specialization \(s=-1/3\) of the binomial translation identity, Nguyen-Dang equation (4.13), p. 22; it also follows directly by differentiating the finite sum at one.</p>
+<p>Let \(p&gt;n\) be a prime other than three. Every binomial multiplier is a \(p\)-adic unit. The denominators \(3j-1\) are congruent to two modulo three and are smaller than \(3p\). Consequently their only possible positive multiple of \(p\) is</p>
+\[
+ \begin{array}{c|c|c}
+ p\bmod3&\text{denominator}&\text{special index}\\\hline
+ 2&p&j=(p+1)/3\\
+ 1&2p&j=(2p+1)/3.
+ \end{array}
+\]
+<p>Whenever this index lies between one and \(n\), its coefficient has valuation \(-1\), and all other coefficients have valuation zero. For an interior index the Newton vertices are</p>
+\[
+                          (0,0),\quad(j,-1),\quad(n,0). \tag{CR.2}
+\]
+<p>Both edges are primitive. They yield irreducible local factors of degrees \(j\) and \(n-j\), with root valuations \(1/j\) and \(-1/(n-j)\), respectively. Both root fields are totally ramified. Since the degrees are smaller than \(p\), the normal closures are tame, and an inertia generator has simultaneous cycle type \((j)(n-j)\). Every proper rational factor therefore has degree in \(\{j,n-j\}\). If \(j=n\), the single primitive edge instead proves local irreducibility.</p>
+</section>
+
+<section aria-labelledby="cube-root-irreducibility">
+<h2 id="cube-root-irreducibility">Two Nagura primes prove irreducibility uniformly</h2>
+<p>For \(n\ge25\), <a href="https://doi.org/10.3792/pja/1195570997">Nagura’s theorem, printed p. 180</a>, first supplies a prime \(p_1\) with \(n&lt;p_1&lt;6n/5\). Applying it again at the integer \(p_1\) supplies a second prime with</p>
+\[
+                    n&lt;p_1&lt;p_2&lt;\frac65p_1&lt;\frac{36}{25}n
+                                      &lt;\frac{3n-1}{2}. \tag{CR.3}
+\]
+<p>Each prime has an interior index from the preceding table. A prime congruent to two modulo three gives</p>
+\[
+                  j=(p+1)/3&lt;n/2,
+\]
+<p>where the strict inequality follows from \(p&lt;36n/25\) and \(n\ge25\). A prime congruent to one gives \(j=(2p+1)/3&gt;n/2\).</p>
+<p>If both primes have the same residue, their distinct indices lie on the same side of \(n/2\), so the two permitted proper-degree sets are disjoint. For mixed residues, call the primes \(p\equiv2\) and \(q\equiv1\pmod3\). Their indices cannot be complementary, because</p>
+\[
+                    \frac{p+1}{3}+\frac{2q+1}{3}&gt;n.
+\]
+<p>They are already on opposite sides of \(n/2\), so equality of indices is also impossible. Thus the two proper-degree sets are disjoint in every case. This proves irreducibility for all \(n\ge25\).</p>
+<p>Degree one is linear. For each degree \(2\le n\le24\), the following prime gives a degree-preserving irreducible reduction of the primitive integer multiple of \(C_n\). The verifier reconstructs the polynomial and proves these reductions irreducible by Rabin’s exact finite-field criterion.</p>
+<div class="table-wrap"><table><thead><tr><th>Degree</th><th>Irreducible-reduction prime</th></tr></thead><tbody>
+<tr><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>17</td></tr>
+<tr><td>4</td><td>7</td></tr>
+<tr><td>5</td><td>41</td></tr>
+<tr><td>6</td><td>5</td></tr>
+<tr><td>7</td><td>13</td></tr>
+<tr><td>8</td><td>37</td></tr>
+<tr><td>9</td><td>53</td></tr>
+<tr><td>10</td><td>2</td></tr>
+<tr><td>11</td><td>47</td></tr>
+<tr><td>12</td><td>19</td></tr>
+<tr><td>13</td><td>31</td></tr>
+<tr><td>14</td><td>71</td></tr>
+<tr><td>15</td><td>53</td></tr>
+<tr><td>16</td><td>5</td></tr>
+<tr><td>17</td><td>89</td></tr>
+<tr><td>18</td><td>83</td></tr>
+<tr><td>19</td><td>13</td></tr>
+<tr><td>20</td><td>43</td></tr>
+<tr><td>21</td><td>241</td></tr>
+<tr><td>22</td><td>11</td></tr>
+<tr><td>23</td><td>89</td></tr>
+<tr><td>24</td><td>193</td></tr>
+</tbody></table></div>
+<p>This completes all degrees and establishes transitivity of every Galois action.</p>
+</section>
+
+<section aria-labelledby="cube-root-analytic">
+<h2 id="cube-root-analytic">An explicit prime supply beyond one billion</h2>
+<p>For \(n\ge10^9\), write \(L=\log n\), \(U=9n/8\), \(V=21n/16\), and select</p>
+\[
+ \mathcal P_n=\{p\text{ prime}:U&lt;p\le V,\quad p\equiv1\pmod{18}\}.
+\]
+<p>These primes have local indices \(j=(2p+1)/3\), with</p>
+\[
+                   n/2&lt;j&lt;n-\sqrt n,\qquad \gcd(j,6)=1. \tag{CR.4}
+\]
+<p>Indeed, \(3n/4&lt;j\le7n/8+1/3\), and \(p=1+18t\) gives \(j=1+12t\).</p>
+<p>The precise prime-counting input is <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Ramaré–Rumely, Theorems 1–2, p. 398, and Table 1, modulus 18, p. 419</a>. Applying their maximum-error estimate with the common endpoint \(V\) gives</p>
+\[
+ \theta(V;18,1)-\theta(U;18,1)\ge
+ \begin{cases}
+ n/32-4.75\sqrt n,&V\le10^{10},\\
+ (1/32-(7/16)\,0.003228)n,&V\ge10^{10}.
+ \end{cases}
+\]
+<p>Both bounds exceed \(0.0298n\) for \(n\ge10^9\). Since \(L&gt;20.7\) and \(\log(21/16)&lt;0.272\), this yields</p>
+\[
+                           |\mathcal P_n|&gt;0.0294n/L. \tag{CR.5}
+\]
+<p>For any factorization \(n=mr\), \(2\le m\le r\), we need a prime whose index is divisible by neither factor. A divisor sharing a factor with six cannot divide \(j\). If \((d,6)=1\), the condition \(d\mid j\) fixes one residue class modulo \(18d\). This class is reduced: writing \(p=1+18t\), it fixes \(t\pmod d\) through \(1+12t\equiv0\), and then \(p\equiv-1/2\pmod d\).</p>
+<p>For \(d=m\le\sqrt n\), the interval Brun–Titchmarsh bound, <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), p. 121</a>, gives</p>
+\[
+ \#\{p\in\mathcal P_n:m\mid j\}
+       &lt;\frac{n}{16\varphi(m)\log(n/(96m))}.
+\]
+<p>Its interval-length hypothesis holds because \(\sqrt n&gt;96\). The three ranges \(m=5\), \(7\le m\le100\), and \(m&gt;100\) give bounds smaller than \(0.0223n/L\), \(0.0188n/L\), and \(0.0187n/L\), respectively. These follow from \(\log480&lt;6.18\), \(\log9600&lt;9.17\), \(\log96&lt;4.57\), \(\varphi(m)\ge6\) in the middle range, and \(\varphi(m)\ge12\) for odd \(m&gt;100\).</p>
+<p>For \(r\ge\sqrt n\), direct counting gives</p>
+\[
+ \#\{p\in\mathcal P_n:r\mid j\}
+    \le\frac{n}{96r}+1\le\frac{\sqrt n}{96}+1&lt;0.000007n/L.
+\]
+<p>The union of the two prohibited sets has fewer than \(0.022307n/L\) primes, strictly less than (CR.5). Thus for every factorization \(n=mr\), some selected index is divisible by neither \(m\) nor \(r\).</p>
+</section>
+
+<section aria-labelledby="cube-root-bridge">
+<h2 id="cube-root-bridge">Primitivity, alternating containment and every intermediate degree</h2>
+<p>We use the two-cycle criterion of Nguyen-Dang, Lemma 3.3, pp. 15–16. A transitive group of degree \(n&gt;64\) contains \(A_n\) if it has permutations \((j)(n-j)\) with \(n/2&lt;j&lt;n-\sqrt n\), and for every \(n=mr\), \(2\le m\le r\), at least one such index is divisible by neither \(m\) nor \(r\).</p>
+<p>The divisor condition rules out a block system: a two-cycle permutation has one or two orbits on the blocks, forcing the number or size of blocks to divide \(j\). After primitivity, <a href="https://doi.org/10.2422/2036-2145.201012_002">Müller’s Theorem 3.3, pp. 374–375</a>, excludes all affine and almost simple exceptions using the strict square-root gap. Its product-action cases have square degree and both cycle lengths divisible by the square root of the degree; the same divisor condition excludes them. This use of the classification depends on the finite simple group classification.</p>
+<p>The analytic argument proves the criterion for every \(n\ge10^9\). To bridge all lower degrees from 200, use these 41 rows. In each row \([u,v]\), all three primes are congruent to one modulo three and strictly exceed \(v\). The indices \(j_i=(2p_i+1)/3\) are pairwise coprime and satisfy</p>
+\[
+ u&gt;\max j_i,\qquad (u-\max j_i)^2&gt;u,\qquad v&lt;2\min j_i. \tag{CR.6}
+\]
+<p>The strict bounds hold throughout the row. Each of two divisors greater than one can divide at most one of the three pairwise coprime indices, so a suitable index always remains. No endpoint prime equals the degree.</p>
+<details><summary>The complete three-prime bridge</summary>
+<div class="table-wrap"><table><thead><tr><th>Degrees</th><th>Three primes</th></tr></thead><tbody>
+<tr><td>200–240</td><td>241, 271, 277</td></tr>
+<tr><td>241–312</td><td>313, 331, 337</td></tr>
+<tr><td>313–420</td><td>421, 433, 439</td></tr>
+<tr><td>421–540</td><td>541, 547, 571</td></tr>
+<tr><td>541–738</td><td>739, 751, 757</td></tr>
+<tr><td>739–1,038</td><td>1,039, 1,051, 1,063</td></tr>
+<tr><td>1,039–1,458</td><td>1,459, 1,471, 1,483</td></tr>
+<tr><td>1,459–2,082</td><td>2,083, 2,089, 2,113</td></tr>
+<tr><td>2,083–2,970</td><td>2,971, 3,001, 3,049</td></tr>
+<tr><td>2,971–4,338</td><td>4,339, 4,357, 4,363</td></tr>
+<tr><td>4,339–6,372</td><td>6,373, 6,379, 6,397</td></tr>
+<tr><td>6,373–9,420</td><td>9,421, 9,433, 9,439</td></tr>
+<tr><td>9,421–13,920</td><td>13,921, 13,933, 13,963</td></tr>
+<tr><td>13,921–20,598</td><td>20,599, 20,611, 20,641</td></tr>
+<tr><td>20,599–30,642</td><td>30,643, 30,649, 30,661</td></tr>
+<tr><td>30,643–45,672</td><td>45,673, 45,691, 45,697</td></tr>
+<tr><td>45,673–68,052</td><td>68,053, 68,059, 68,113</td></tr>
+<tr><td>68,053–101,610</td><td>101,611, 101,641, 101,653</td></tr>
+<tr><td>101,611–151,896</td><td>151,897, 151,903, 151,909</td></tr>
+<tr><td>151,897–227,232</td><td>227,233, 227,251, 227,257</td></tr>
+<tr><td>227,233–340,110</td><td>340,111, 340,117, 340,129</td></tr>
+<tr><td>340,111–509,262</td><td>509,263, 509,281, 509,287</td></tr>
+<tr><td>509,263–762,666</td><td>762,667, 762,721, 762,823</td></tr>
+<tr><td>762,667–1,142,592</td><td>1,142,593, 1,142,599, 1,142,677</td></tr>
+<tr><td>1,142,593–1,712,172</td><td>1,712,173, 1,712,197, 1,712,203</td></tr>
+<tr><td>1,712,173–2,566,236</td><td>2,566,237, 2,566,261, 2,566,279</td></tr>
+<tr><td>2,566,237–3,846,840</td><td>3,846,841, 3,846,877, 3,846,943</td></tr>
+<tr><td>3,846,841–5,767,188</td><td>5,767,189, 5,767,207, 5,767,213</td></tr>
+<tr><td>5,767,189–8,647,062</td><td>8,647,063, 8,647,123, 8,647,129</td></tr>
+<tr><td>8,647,063–12,966,072</td><td>12,966,073, 12,966,097, 12,966,139</td></tr>
+<tr><td>12,966,073–19,443,672</td><td>19,443,673, 19,443,679, 19,443,691</td></tr>
+<tr><td>19,443,673–29,158,650</td><td>29,158,651, 29,158,681, 29,158,747</td></tr>
+<tr><td>29,158,651–43,729,788</td><td>43,729,789, 43,729,801, 43,729,813</td></tr>
+<tr><td>43,729,789–65,584,638</td><td>65,584,639, 65,584,663, 65,584,669</td></tr>
+<tr><td>65,584,639–98,364,708</td><td>98,364,709, 98,364,727, 98,364,733</td></tr>
+<tr><td>98,364,709–147,532,110</td><td>147,532,111, 147,532,141, 147,532,159</td></tr>
+<tr><td>147,532,111–221,279,748</td><td>221,279,749, 221,279,791, 221,279,923</td></tr>
+<tr><td>221,279,749–331,897,122</td><td>331,897,123, 331,897,231, 331,897,309</td></tr>
+<tr><td>331,897,123–497,818,212</td><td>497,818,213, 497,818,231, 497,818,273</td></tr>
+<tr><td>497,818,213–746,693,802</td><td>746,693,803, 746,693,809, 746,693,821</td></tr>
+<tr><td>746,693,803–1,119,999,618</td><td>1,119,999,619, 1,119,999,667, 1,119,999,679</td></tr>
+</tbody></table></div>
+</details><p>The ranges are consecutive from 200 through 1,119,999,618 and overlap the analytic range. The verifier checks every primality by trial division, all gcds, both strict index inequalities, every denominator inclusion and complete coverage.</p>
+</section>
+
+<section aria-labelledby="cube-root-small-groups">
+<h2 id="cube-root-small-groups">All small groups</h2>
+<p>For 185 of the degrees \(5\le n\le199\), the following table supplies a prime \(p&gt;n\) with an interior index \(j\), \(\gcd(n,j)=1\), and \(2\le\min(j,n-j)&lt;n/2\). Powers of inertia separate the two cycles. The longer cycle forces primitivity: a proper block containing both a support point and a fixed point would contain the entire long cycle, while otherwise its size divides both the support size and \(n\). Coprimality excludes the latter possibility. The short cycle then gives \(A_n\) by the classical Jordan–Marggraff theorem; see <a href="https://doi.org/10.1017/S0004972700036832">Levingston–Taylor, Theorem A, p. 125</a>, or Nguyen-Dang, Lemma 3.2, p. 15.</p>
+<details><summary>All ordinary small local witnesses</summary>
+<div class="table-wrap"><table><thead><tr><th>Degrees</th><th>Prime</th><th>Index</th></tr></thead><tbody>
+<tr><td>7, 9</td><td>11</td><td>4</td></tr>
+<tr><td>11</td><td>13</td><td>9</td></tr>
+<tr><td>13</td><td>17</td><td>6</td></tr>
+<tr><td>15–18</td><td>19</td><td>13</td></tr>
+<tr><td>19, 21</td><td>23</td><td>8</td></tr>
+<tr><td>23, 27</td><td>29</td><td>10</td></tr>
+<tr><td>25–26, 29</td><td>31</td><td>21</td></tr>
+<tr><td>28, 31–34, 36</td><td>37</td><td>25</td></tr>
+<tr><td>37, 39</td><td>41</td><td>14</td></tr>
+<tr><td>35, 38, 40–42</td><td>43</td><td>29</td></tr>
+<tr><td>43, 45</td><td>47</td><td>16</td></tr>
+<tr><td>47, 49</td><td>53</td><td>18</td></tr>
+<tr><td>51, 53, 57</td><td>59</td><td>20</td></tr>
+<tr><td>44, 46, 48, 50, 52, 54–56, 58–60</td><td>61</td><td>41</td></tr>
+<tr><td>61–62, 64</td><td>67</td><td>45</td></tr>
+<tr><td>65, 67</td><td>71</td><td>24</td></tr>
+<tr><td>66, 68–69, 71–72</td><td>73</td><td>49</td></tr>
+<tr><td>63, 70, 73–78</td><td>79</td><td>53</td></tr>
+<tr><td>79, 81</td><td>83</td><td>28</td></tr>
+<tr><td>83</td><td>89</td><td>30</td></tr>
+<tr><td>82, 84, 86–89, 92–94, 96</td><td>97</td><td>65</td></tr>
+<tr><td>91, 95, 97, 99</td><td>101</td><td>34</td></tr>
+<tr><td>80, 85, 98, 100–101</td><td>103</td><td>69</td></tr>
+<tr><td>103</td><td>107</td><td>36</td></tr>
+<tr><td>90, 102, 104–108</td><td>109</td><td>73</td></tr>
+<tr><td>109, 111</td><td>113</td><td>38</td></tr>
+<tr><td>112–114, 116–118, 121–124, 126</td><td>127</td><td>85</td></tr>
+<tr><td>115, 119, 125, 127, 129</td><td>131</td><td>44</td></tr>
+<tr><td>131, 133, 135</td><td>137</td><td>46</td></tr>
+<tr><td>110, 128, 130, 134, 136–137</td><td>139</td><td>93</td></tr>
+<tr><td>139, 141, 143, 147</td><td>149</td><td>50</td></tr>
+<tr><td>120, 132, 138, 140, 142, 144–146, 148–150</td><td>151</td><td>101</td></tr>
+<tr><td>151–152</td><td>157</td><td>105</td></tr>
+<tr><td>153–162</td><td>163</td><td>109</td></tr>
+<tr><td>163, 165</td><td>167</td><td>56</td></tr>
+<tr><td>167, 169, 171</td><td>173</td><td>58</td></tr>
+<tr><td>173</td><td>179</td><td>60</td></tr>
+<tr><td>164, 166, 168, 170, 172, 174–175, 177–180</td><td>181</td><td>121</td></tr>
+<tr><td>181, 183, 185, 187, 189</td><td>191</td><td>64</td></tr>
+<tr><td>176, 182, 184, 188, 190–191</td><td>193</td><td>129</td></tr>
+<tr><td>193</td><td>197</td><td>66</td></tr>
+<tr><td>186, 192, 194–195, 197–198</td><td>199</td><td>133</td></tr>
+<tr><td>196, 199</td><td>211</td><td>141</td></tr>
+</tbody></table></div>
+</details><p>The omitted degrees are \(5,6,8,10,12,14,20,22,24,30\). They and degrees three and four have these squarefree modular factorizations, whose factors are independently verified in the exact certificate:</p>
+<div class="table-wrap"><table><thead><tr><th>Degree</th><th>Prime</th><th>Irreducible-factor degrees</th></tr></thead><tbody>
+<tr><td>3</td><td>7</td><td>1, 2</td></tr>
+<tr><td>4</td><td>23</td><td>1, 3</td></tr>
+<tr><td>5</td><td>23</td><td>2, 3</td></tr>
+<tr><td>6</td><td>13</td><td>1, 5</td></tr>
+<tr><td>6</td><td>31</td><td>1, 2, 3</td></tr>
+<tr><td>8</td><td>2</td><td>3, 5</td></tr>
+<tr><td>10</td><td>59</td><td>1, 1, 1, 7</td></tr>
+<tr><td>12</td><td>71</td><td>5, 7</td></tr>
+<tr><td>14</td><td>11</td><td>1, 2, 11</td></tr>
+<tr><td>20</td><td>13</td><td>1, 6, 13</td></tr>
+<tr><td>22</td><td>79</td><td>1, 1, 7, 13</td></tr>
+<tr><td>24</td><td>19</td><td>7, 17</td></tr>
+<tr><td>30</td><td>101</td><td>2, 9, 19</td></tr>
+</tbody></table></div>
+<p>In degree five, transitivity and prime degree imply primitivity, while the permutation \((2)(3)\) has a power that is a transposition. In degree six, the 5-cycle makes the action doubly transitive and the \((1)(2)(3)\) permutation supplies a transposition. Both groups are symmetric.</p>
+<p>For \(n=8,10,12,14,20,22,24,30\), the displayed factorization has an irreducible factor of prime degree \(q\) with \(n/2&lt;q\le n-3\). A power of Frobenius isolates a \(q\)-cycle, since all other cycle lengths are smaller than \(q\). The long prime cycle forces primitivity, and Jordan’s theorem gives \(A_n\); see <a href="https://doi.org/10.1017/S000497271300049X">Jones, Theorem 1.1, p. 159</a>.</p>
+<p>The cubic has a transposition and hence group \(S_3\). The quartic has a 3-cycle, so transitivity makes it doubly transitive and its order is divisible by twelve; its nonsquare discriminant below makes the group \(S_4\). Degrees one and two are immediate from irreducibility.</p>
+</section>
+
+<section aria-labelledby="cube-root-sign">
+<h2 id="cube-root-sign">Why every group is symmetric</h2>
+<p>For a nonintegral \(s\), write \(b_n=(s)_n/n!\). The differential identity</p>
+\[
+ (1-x)B_{s,n}'-sB_{s,n}=-(n+s)b_nx^n
+\]
+<p>proves separability and, after taking its product at the roots, gives</p>
+\[
+ \operatorname{disc}(B_{s,n})=(-1)^{n(n-1)/2}s(n+s)^{n-1}b_n^{n-2}.
+\]
+<p>For \(s=-1/3\) and even \(n\), its rational square class is</p>
+\[
+                          [(-1)^{n/2+1}(3n-1)]. \tag{CR.7}
+\]
+<p>It is negative when \(4\mid n\). In the other even degrees it is positive and congruent to two modulo three, so it is still nonsquare. The group therefore cannot be contained in \(A_n\).</p>
+<p>For odd \(n\ge25\), either Nagura prime in (CR.3) supplies an interior two-cycle inertia permutation. Its sign is \((-1)^{n-2}=-1\). Every smaller odd degree at least seven has a local witness in the small table, degree five has a transposition, and degree three was checked separately. Combining these odd permutations with alternating containment proves \(\operatorname{Gal}(C_n/\mathbb Q)=S_n\) for every \(n\ge1\).</p>
+<p><strong>Exact verification.</strong> The standalone standard-library script <code>check_cube_root_complete.py</code> reconstructs every polynomial used in the finite proof. It checks 23 irreducible reductions, 41 prime intervals, 185 ordinary local witnesses, 13 modular group factorizations, 19,924 coefficient valuations, 495 affine-identity coefficients, and 12 discriminants independently computed by Sylvester determinants. The finite checks support the written uniform proof; they do not replace it or establish statements for arbitrary rational exponents or arbitrary number fields.</p>
+</section>

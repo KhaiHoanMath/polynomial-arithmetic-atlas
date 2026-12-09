@@ -1,0 +1,222 @@
+<section aria-labelledby="general-binomial-theorem">
+<h2 id="general-binomial-theorem">Rational binomial sections: an effective eventual classification</h2>
+<p>Fix a nonintegral rational number \(s=a/b\), written in lowest terms with \(b\ge2\), and put
+\[
+B_{s,n}(X)=\sum_{j=0}^{n}\frac{(s)_j}{j!}X^j,
+\qquad (s)_j=s(s+1)\cdots(s+j-1),\quad (s)_0=1.
+\tag{GB.1}
+\]
+These are the Taylor sections of \((1-X)^{-s}\). The exponent is fixed while the degree varies. The theorem below gives every sufficiently large degree, together with an explicit threshold; it does not classify the remaining initial degrees uniformly in \(s\).</p>
+<p>Let \(F\) be a number field. Let \(R_F\) be the largest rational prime ramifying in \(F\), with \(R_{\mathbb Q}=1\). Define
+\[
+\begin{aligned}
+M&=b\operatorname{rad}(b),& Q&=\operatorname{lcm}(M,6),\\
+H&=\max\{3,|a|,b,R_F\},&
+N_{s,F}&=\left\lceil\max\{\exp(\max\{60,Q\}),100H\}\right\rceil.
+\end{aligned}
+\tag{GB.2}
+\]
+Here \(\operatorname{rad}(b)\) is the product of the distinct prime divisors of \(b\).</p>
+<p><strong>Theorem.</strong> For every integer \(n\ge N_{s,F}\), the polynomial \(B_{s,n}\) is irreducible over \(F\), and its Galois group in its natural action on the \(n\) roots is
+\[
+\operatorname{Gal}_F(B_{s,n})=
+\begin{cases}
+A_n,& n\text{ even and }(-1)^{n/2}a(a+bn)\in F^{\times2},\\
+S_n,&\text{otherwise}.
+\end{cases}
+\tag{GB.3}
+\]
+Moreover, an explicitly computable constant \(c_{s,F}\ge0\) satisfies
+\[
+\#\{1\le n\le X:\operatorname{Gal}_F(B_{s,n})\ne S_n\}
+=c_{s,F}\sqrt X+O_{s,F}(1).
+\tag{GB.4}
+\]
+The constant is positive for every \(s>0\). It vanishes exactly when every sufficiently large degree has symmetric group.</p>
+<p><strong>Attribution and review status.</strong> The eventual classification over \(\mathbb Q\), with an effective threshold, is due to Dongsheng Wei, <a href="https://doi.org/10.5281/zenodo.23115023"><em>Prime Witnesses and Eventual Alternating–Symmetric Galois Groups in a Jacobi Family</em>, Theorem A</a>; his parameter is \(s-1\). Wei’s Proposition 2.1, Lemma 6.1 and §9 give the prime-witness, tame-inertia and quadratic-parametrization framework. The number-field theorem, the bound (GB.2), and the explicit count are Khai-Hoan Nguyen-Dang’s <a href="https://hexagonmath.org/2610.00527v3"><em>Galois groups of Taylor polynomials: prescriptions and arithmetic families</em>, Theorem C, §§3–4 and Appendix A.1</a>, version 3. Both sources are unrefereed preprints. This chapter records an independently checked exposition of those public results. The containment and exact counting proofs below do not use the separate quadratic-large-sieve estimate in Theorem B.</p>
+</section>
+
+<section aria-labelledby="general-binomial-local">
+<h2 id="general-binomial-local">An affine change exposes one denominator</h2>
+<p>Set \(\gamma_n=(s+1)_n/n!\). The elementary identity
+\[
+B_{s,n}(1-Y)=\gamma_n T_n(Y),\qquad
+T_n(Y)=\sum_{j=0}^{n}(-1)^j\binom nj\frac{a}{a+bj}Y^j
+\tag{GB.5}
+\]
+follows by expanding \((1-Y)^i\) and summing the coefficient of \(Y^j\). All denominators and \(\gamma_n\) are nonzero because \(s\) is not an integer. Multiplication by a nonzero rational scalar and the invertible affine change preserve the splitting field and irreducibility.</p>
+<p>Suppose an odd prime \(p>n,|a|,b\) has an index \(0<j<n\) with \(a+bj=cp\), where \(c\in\{1,2\}\). Every binomial coefficient \(\binom ni\) is a \(p\)-adic unit. The coefficient at \(j\) has valuation \(-1\), and all other coefficients have valuation zero: if \(p\mid a+bi\), then \(i\equiv j\pmod p\), which forces \(i=j\) in the interval \([0,n]\). Thus the lower Newton polygon has precisely the vertices
+\[
+(0,0),\quad(j,-1),\quad(n,0).
+\tag{GB.6}
+\]
+Each edge has primitive slope denominator equal to its width. The two local factors are therefore irreducible, of degrees \(j\) and \(n-j\), and their root fields are totally ramified. This remains true after every unramified extension of the local ground field.</p>
+<p>When \(p>R_F\), the completion of \(F\) at any place above \(p\) is unramified over \(\mathbb Q_p\), so the same calculation applies there. The local splitting group embeds in \(S_n\); since \(p>n\), it has order prime to \(p\). Its inertia group is consequently cyclic and transitive on each of the two root sets. A generator has cycle type \((j)(n-j)\).</p>
+<p>Two selected primes with distinct indices \(n/2<j_1<j_2<n\) already prove irreducibility over \(F\). Any proper global factor would have degree in both \(\{j_1,n-j_1\}\) and \(\{j_2,n-j_2\}\), but these sets are disjoint. This is the two-place argument in Nguyen-Dang, Lemma 3.8, following Wei’s Proposition 2.1.</p>
+</section>
+
+<section aria-labelledby="general-binomial-primes">
+<h2 id="general-binomial-primes">The explicit supply of prime witnesses</h2>
+<p>Choose \(c=2\) if \(a\) and \(b\) are both odd, and \(c=1\) otherwise. Then \((c,ab)=1\), \(c<b\), and \(b/c\ge3/2\). Choose a reduced residue class \(\rho\pmod Q\) by first imposing
+\[
+c\rho\equiv a+b\pmod M.
+\tag{GB.7}
+\]
+If \(2\nmid M\), also impose \(\rho\equiv1\pmod2\). If \(3\nmid M\), choose \(\rho\pmod3\) in \(\{1,2\}\) with \(c\rho-a\not\equiv0\pmod3\); at most one choice is forbidden. The Chinese remainder theorem applies, and \((\rho,Q)=1\). For every prime in this progression, \(j=(cp-a)/b\) is integral, is 1 modulo \(\operatorname{rad}(b)\), and is coprime to 6.</p>
+<p>For \(n\ge N_{s,F}\), put
+\[
+L=\log n,\quad \kappa=\frac b{8c},\quad
+U=6\kappa n,\quad V=7\kappa n,\quad W=V-U=\kappa n,
+\quad T=\frac{W}{\varphi(Q)L}.
+\tag{GB.8}
+\]
+We have \(L\ge\max\{60,Q\}\), \(3/16\le\kappa\le Q/8\), and \(U\ge9n/8\). Let \(\mathcal P\) be the primes \(U<p\le V\) with \(p\equiv\rho\pmod Q\). The following estimates prove that \(\mathcal P\) is large enough even after imposing every block-system exclusion.</p>
+<h3>The main progression</h3>
+<p><a href="https://doi.org/10.1215/ijm/1552442669">Bennett–Martin–O’Bryant–Rechnitzer, Theorem 1.2 and equations (1.10)–(1.11), printed p. 431</a>, imply
+\[
+\left|\theta(x;Q,\rho)-\frac{x}{\varphi(Q)}\right|
+&lt;\frac{x}{160\log x}
+\tag{GB.9}
+\]
+for \(x\ge8\cdot10^9\) when \(Q\le10^5\), and for \(x\ge\exp(0.03\sqrt Q\log^3Q)\) otherwise. Here \(\theta\) sums \(\log p\) over the indicated progression. The lower endpoint \(U\) exceeds this threshold. For the second range, \((\log Q)^3/\sqrt Q\) decreases when \(\log Q>6\), and
+\[
+\frac{0.03\log^3(10^5)}{\sqrt{10^5}}
+&lt;\frac{0.03\cdot12^3}{300}&lt;1.
+\]
+Hence \(0.03\sqrt Q\log^3Q<Q\le L\).</p>
+<p>The inequalities
+\[
+\log Q\le L/10,\qquad\log(600Q)\le L/4,
+\qquad\log(6Q)\le L/8
+\tag{GB.10}
+\]
+hold for \(L\ge60\) and \(Q\le L\): replace \(Q\) by \(L\), check the endpoint 60, and differentiate each linear-minus-logarithmic expression. In particular \(\log U>L\), \(\log V\le11L/10\), and \(U+V=13W\). Applying (GB.9) at both endpoints gives
+\[
+|\mathcal P|
+\ge\frac{\theta(V;Q,\rho)-\theta(U;Q,\rho)}{\log V}
+>\frac{147}{176}T>\frac45T.
+\tag{GB.11}
+\]</p>
+<h3>Avoiding both divisors of the degree</h3>
+<p>Fix any factorization \(n=mr\), with \(2\le m\le r\). If an integer \(d\) has a prime factor in common with \(aQ\), no selected index is divisible by \(d\). The factors of \(Q\) were excluded by the congruences; a prime dividing both \(a\) and \(j\) would divide \(cp\), contrary to \((c,a)=1\) and \(p>|a|\). Otherwise, \(d\mid j\) imposes one reduced residue class modulo \(Qd\).</p>
+<p>For \(d=m\), <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), printed p. 121</a>, gives
+\[
+\#\{p\in\mathcal P:m\mid j\}
+&lt;\frac{2W}{\varphi(Q)\varphi(m)\log(W/(Qm))}.
+\tag{GB.12}
+\]
+When \(m\le100\), we have \(m\ge5\), \(\varphi(m)\ge4\), and \(\log(W/(Qm))>3L/4\); the bound is at most \(2T/3\). When \(m>100\), the integer \(m\) is odd, \(\varphi(m)\ge\sqrt m>10\), and the evenness of \(\varphi(m)\) gives \(\varphi(m)\ge12\). The square-root bound follows by multiplying \(p^{e-1}(p-1)\ge p^{e/2}\) over the odd prime-power factors of \(m\). Since \(m\le\sqrt n\), the logarithm is greater than \(3L/8\), giving at most \(4T/9\). These positive lower bounds also verify the necessary hypothesis \(W>Qm\) of Brun–Titchmarsh.</p>
+<p>For the larger divisor \(r\ge\sqrt n\), direct counting in its residue class gives at most \(W/(Qr)+1\) primes. Relative to \(T\), this is bounded by
+\[
+Le^{-L/2}+6L^2e^{-L}&lt;\frac1{100}\qquad(L\ge60).
+\]
+Both terms decrease from 60. Subtracting both forbidden sets from (GB.11) leaves more than
+\[
+\left(\frac45-\frac23-\frac1{100}\right)T
+=\frac{37}{300}T>\frac T{10}>\sqrt n,
+\tag{GB.13}
+\]
+where the last inequality follows from
+\(T/(10\sqrt n)\ge3e^{L/2}/(160L^2)>1\). This expression increases from 60.</p>
+<p>All selected primes exceed \(n\), \(R_F\), \(|a|\) and \(b\). Their indices satisfy
+\[
+\left(\frac34-\frac1{200}\right)n<j
+\le\left(\frac78+\frac1{200}\right)n,
+\qquad \frac n2<j<n-\sqrt n.
+\tag{GB.14}
+\]
+Here \(|a|/b\le n/200\), and \(n\ge e^{60}\). Thus every local and numerical hypothesis has been verified at the stated threshold.</p>
+</section>
+
+<section aria-labelledby="general-binomial-group">
+<h2 id="general-binomial-group">From two-cycle permutations to alternating containment</h2>
+<p>The local calculation now supplies more than two distinct admissible indices, so the polynomial is irreducible over \(F\). Write \(G\le S_n\) for its transitive Galois group. For every factorization \(n=mr\), \(2\le m\le r\), (GB.13) supplies an element of type \((j)(n-j)\) with neither \(m\) nor \(r\) dividing \(j\).</p>
+<p>This rules out every nontrivial block system. Indeed, an element with two point-orbits has at most two orbits on the blocks. If it has two block-orbits, each point-orbit is a union of whole blocks, so the block size divides \(j\). If it has one block-orbit, each point-orbit visits every block, so the number of blocks divides \(j\). Interchanging these two integers if necessary contradicts the chosen witness. Thus \(G\) is primitive.</p>
+<p>Apply <a href="https://www.numdam.org/item/ASNSP_2013_5_12_2_369_0.pdf">Müller’s classification, Theorem 3.3, printed pp. 374–375</a>, to the shorter cycle length \(k=n-j\), which satisfies \(\sqrt n<k<n/2\). Since \(n>64\), the exceptional small degrees do not occur. The nonalternating affine cases have \(k=1,4\), or \(k=p\) with \(n=p^e\), \(e\ge2\); the other almost simple cases have \(k=1\) or \(n/2\). These all violate the displayed inequalities. The remaining product actions have \(n=r^2\) and both cycle lengths divisible by \(r\). The witness for \(n=r\cdot r\) excludes those as well. Therefore \(A_n\subseteq G\). This step uses the classification of finite simple groups through Müller’s theorem; it is Nguyen-Dang’s Lemma 3.3, following Wei’s two-cycle strategy.</p>
+<p>If \(n\) is odd, a two-cycle element has sign \((-1)^{n-2}=-1\), proving \(G=S_n\). If \(n\) is even, only \(A_n\) and \(S_n\) remain, and the discriminant decides between them.</p>
+</section>
+
+<section aria-labelledby="general-binomial-discriminant">
+<h2 id="general-binomial-discriminant">The exact discriminant and the base field</h2>
+<p>Write \(b_n=(s)_n/n!\). Direct coefficient comparison gives
+\[
+(1-X)B'_{s,n}(X)-sB_{s,n}(X)=-(n+s)b_nX^n.
+\tag{GB.15}
+\]
+A common root of \(B_{s,n}\) and its derivative would be zero, whereas \(B_{s,n}(0)=1\). Thus the polynomial is separable in every degree. Also \(B_{s,n}(1)=(n+s)b_n/s\ne0\).</p>
+<p>At the roots \(\theta_i\), use (GB.15), \(\prod_i\theta_i=(-1)^n/b_n\), and \(\prod_i(1-\theta_i)=B_{s,n}(1)/b_n\). They give
+\[
+\prod_iB'_{s,n}(\theta_i)=s(n+s)^{n-1},
+\qquad
+\operatorname{Disc}(B_{s,n})
+=(-1)^{n(n-1)/2}s(n+s)^{n-1}b_n^{n-2}.
+\tag{GB.16}
+\]
+This is Wei’s Proposition 5.1 and Nguyen-Dang’s equation (4.15). For even \(n\), its square class over \(\mathbb Q\), and hence over \(F\), is
+\[
+\left[(-1)^{n/2}s(n+s)\right]
+=\left[(-1)^{n/2}a(a+bn)\right].
+\tag{GB.17}
+\]
+The omitted denominator is \(b^2\). A separable polynomial has its Galois group in \(A_n\) exactly when its discriminant is a square in the ground field. Together with containment and the odd-degree element, this proves (GB.3).</p>
+<p>The assertion is over each stated number field. It is not an absolute-irreducibility claim for a univariate polynomial over an algebraic closure. The number-field threshold explicitly avoids every ramified prime, so the argument does not assume that irreducibility over \(\mathbb Q\) survives an arbitrary extension.</p>
+</section>
+
+<section aria-labelledby="general-binomial-count">
+<h2 id="general-binomial-count">Counting the alternating degrees</h2>
+<p>Let \(\mathcal W_F\) consist of the signed squarefree integer representatives of
+\[
+\bigl(F^{\times2}\cap\mathbb Q^\times\bigr)/\mathbb Q^{\times2}.
+\]
+This finite set contains 1; its other elements correspond to quadratic subfields of \(F\). For \(r\in\{0,2\}\), write \(\sigma_r=(-1)^{r/2}\). Whenever \(\delta\in\mathcal W_F\) satisfies \(\delta\sigma_ra>0\), let \(d_{\delta,r}\) be the positive squarefree part of that integer, and put
+\[
+h_{\delta,r}=\#\{v\bmod4b:
+d_{\delta,r}v^2\equiv a+br\pmod{4b}\}.
+\tag{GB.18}
+\]
+Then the constant in (GB.4) is
+\[
+c_{s,F}=\frac1{4\sqrt b}
+\sum_{\substack{r\in\{0,2\},\ \delta\in\mathcal W_F\\
+\delta\sigma_ra>0}}
+\frac{h_{\delta,r}}{\sqrt{d_{\delta,r}}}.
+\tag{GB.19}
+\]</p>
+<p>To prove this, restrict to \(n\equiv r\pmod4\), beyond the threshold, so \(a+bn>0\). The square criterion holds precisely when
+\[
+\delta\sigma_ra(a+bn)\in\mathbb Q^{\times2}
+\]
+for some \(\delta\in\mathcal W_F\). The sign requires \(\delta\sigma_ra>0\). Removing the square part of this integer reduces the equation to
+\[
+a+bn=d_{\delta,r}v^2,\qquad v\in\mathbb Z_{>0}.
+\tag{GB.20}
+\]
+The integrality of \(v\) follows from squarefreeness of \(d_{\delta,r}\) by comparing prime valuations. The congruence (GB.18) is exactly the requirement that \(n=(d_{\delta,r}v^2-a)/b\) be an integer in the specified class modulo four. Counting positive \(v\le\sqrt{(bX+a)/d_{\delta,r}}\) in these residue classes gives
+\[
+\frac{h_{\delta,r}}{4\sqrt{bd_{\delta,r}}}\sqrt X+O_{s,F}(1).
+\]
+Different pairs \((\delta,r)\) cannot count the same degree: \(r\) is fixed by \(n\), and its rational discriminant has only one representative \(\delta\). Summing proves (GB.4). All degrees below the effective threshold contribute a fixed finite amount, absorbed in the bounded error.</p>
+<p>Every summand in (GB.19) is nonnegative, so \(c_{s,F}=0\) precisely when all the indicated congruences are insoluble. If \(a>0\), write \(a=dt^2\). The pair \((\delta,r)=(1,0)\) has the solution \(v=t\), proving positivity over every \(F\). The rational parametrization is Wei’s Corollary 9.4; Nguyen-Dang’s §4.9 gives this extension and the explicit count.</p>
+<h3>How the ground field changes the exceptional degrees</h3>
+<p>For \(s=1/2\) and \(F=\mathbb Q(\sqrt{-5})\), the rational squareclasses that become squares are \(\mathcal W_F=\{1,-5\}\). The two nonzero terms in (GB.19) have \((r,\delta,d,h)=(0,1,1,4)\) and \((2,-5,5,4)\). Consequently</p>
+\[
+c_{1/2,F}=\frac1{\sqrt2}+\frac1{\sqrt{10}}.
+\]
+<p>The first term counts the usual degrees \(n=2u(u+1)\). The second counts \(n=(5v^2-1)/2\) with positive odd \(v\), which are congruent to two modulo four. Thus extending the ground field adds a second explicit infinite sequence of alternating degrees. The sharper <a href="central-binomial-complete-groups.html">central-binomial theorem</a> gives this classification already for every \(n\ge5=R_F\); it also explains why the initial degrees must be treated separately.</p>
+
+<h3>A closed formula over the rationals</h3>
+<p>Write \(|a|=dt^2\), with \(d>0\) squarefree, and let \(\omega(b)\) count the distinct primes dividing \(b\). Nguyen-Dang’s Corollary 4.10 gives
+\[
+c_{s,\mathbb Q}=\frac{2^{\omega(b)-1}}{\sqrt{bd}}
+\tag{GB.21}
+\]
+when \(a>0\). When \(a<0\), the same positive value holds exactly if \(b\) is odd, every prime divisor of \(b\) is 1 modulo 4, and \(v_2(|a|)\) is zero or odd. In every other negative-parameter case the constant is zero.</p>
+<p>For positive \(a\), only \(r=0\) contributes, and \(dv^2\equiv a\pmod{4b}\) has \(2^{\omega(b)+1}\) solutions. If \(b\) is odd, each odd prime power contributes two roots and the condition modulo four contributes two residues; if \(b\) is even, its power of two contributes four roots and each other prime contributes two. For negative \(a=-A\), only \(r=2\) contributes. If \(b\) is even, the prospective square \(A(bn-A)\) is 3 or 7 modulo 8. If \(b\) is odd, the congruence modulo \(b\) is \(v^2\equiv-t^2\), soluble exactly when all its prime divisors are 1 modulo 4. The remaining condition modulo four is soluble exactly when \(v_2(A)\) is zero or odd; it again contributes two residues. This proves (GB.21) and its stated zero cases.</p>
+<p>For example, \(s=1/3\) has \(\sqrt{X/3}+O(1)\) nonsymmetric degrees, while \(s=-1/5\) has \(\sqrt{X/5}+O(1)\). The parameter \(s=-1/2\) has symmetric group in every sufficiently large degree. The separate <a href="central-binomial-complete-groups.html">central-binomial</a> and <a href="half-integral-taylor-complete-groups.html">half-integral</a> chapters give all-degree classifications at \(s=-1/2,1/2,3/2,5/2\), including the stronger assertion that every square-root section has symmetric group.</p>
+</section>
+
+<section aria-labelledby="general-binomial-review">
+<h2 id="general-binomial-review">What the completed review establishes</h2>
+<p>The proof has been checked for every reduced nonintegral rational parameter and every fixed number field: the CRT class, both prime-counting estimates, the unique pole, the two local factor degrees, the permutation-group exclusions, the discriminant, and the squareclass count. All numerical inequalities in the general prime lemma follow by explicit estimates and monotonicity from \(\log n=60\); no finite sample replaces the unbounded argument. The exact eventual scope of the catalogue entry is therefore proved, with the unrefereed status and the earlier source attribution retained.</p>
+<p>The size of (GB.2) is deliberately conservative. Degrees below that bound remain outside this uniform theorem unless covered by a separate result. This chapter makes no claim to a new general method: the prime-witness mechanism is credited to Wei, the explicit extension and count to Nguyen-Dang, and the analytic and group-theoretic inputs to their cited sources.</p>
+</section>

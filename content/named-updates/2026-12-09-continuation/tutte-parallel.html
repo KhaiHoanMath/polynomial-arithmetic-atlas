@@ -1,0 +1,150 @@
+<section aria-labelledby="tutte-parallel-theorem">
+<h2 id="tutte-parallel-theorem">Parallel extensions: a uniform symmetric-group theorem</h2>
+<p>Let \(M\) be a finite connected matroid of positive rank \(r\), on a labelled ground set \(E\). For a vector of positive integers \(\mathbf k=(k_e)_{e\in E}\), let \(M(\mathbf k)\) be obtained by replacing element \(e\) by \(k_e\) parallel copies. Its ordinary Tutte polynomial is viewed as a polynomial in \(X\), with \(Y\) transcendental.</p>
+<p><strong>Theorem.</strong> Every \(T_{M(\mathbf k)}(X,Y)\) is absolutely irreducible. There is a finite set \(\mathcal A_M\subset\mathbb Z^E\setminus\{0\}\) such that
+\[
+\mathbf a\cdot\mathbf k\ne0\quad\text{for every }\mathbf a\in\mathcal A_M
+\quad\Longrightarrow\quad
+\operatorname{Gal}_X\bigl(T_{M(\mathbf k)}/k(Y)\bigr)=S_r
+\tag{TP.1}
+\]
+for every field \(k\) of characteristic zero. The geometric group is also \(S_r\), in its natural action on the \(r\) roots. Over \(\mathbb Q(Y)\), the splitting field has constant field \(\mathbb Q\). If \(r=1\) or \(r=2\), every positive multiplicity vector works, with group \(S_1\) or \(S_2\), respectively.</p>
+<p>Thus, among vectors in \(\{1,\ldots,H\}^E\), the proportion with full symmetric group is \(1-O_M(H^{-1})\). The theorem has no bound on rank, ground-set size, or multiplicities. Its scope is the complement of finitely many rational homogeneous hyperplanes; an exceptional hyperplane may contain the diagonal \((1,\ldots,1)\). It therefore leaves the general ordinary-Tutte group conjecture open.</p>
+<p><strong>Proof status and provenance.</strong> This is an unrefereed Atlas proof of the uniform assertion previously recorded as a claim. Absolute irreducibility for all positive multiplicities follows from <a href="https://web.mat.upc.edu/marc.noy/uploads/2013/05/Tutte-irreducible.pdf">Merino–de Mier–Noy, Theorem 1 and the following paragraph, printed p. 299</a>, since parallel extension preserves connectedness. The group proof combines <a href="https://arxiv.org/pdf/1006.3869v4">Bohn–Cameron–Müller, Theorem 1, printed p. 2</a>, with <a href="https://arxiv.org/pdf/1412.4548v3">Fuchs–Mantova–Zannier, Theorem 1.5, printed p. 5</a>. The circuit’s Morse behavior is due to Elkies and is reproduced in <a href="https://arxiv.org/pdf/2510.05658v1">Goodall–Jouve–Sereni, §4.2, Theorem 4.5 and Lemma 4.6, printed pp. 20–21</a>. The argument below places that known collision inside the shifted torus of an arbitrary connected matroid, verifies the pullback property for the full splitting cover, and treats common factors in the multiplicities. No historical first-method claim is needed.</p>
+</section>
+
+<section aria-labelledby="tutte-parallel-cover">
+<h2 id="tutte-parallel-cover">From parallel classes to a torus cover</h2>
+<p>For a loopless rank-\(r\) matroid, use the normalized multivariate Tutte polynomial
+\[
+P_M(q,\mathbf v)=\sum_{A\subseteq E}q^{r-r_M(A)}\prod_{e\in A}v_e.
+\tag{TP.2}
+\]
+It is monic of degree \(r\) in \(q\). Summing the nonempty subsets of the \(k_e\) copies of one element replaces its weight by
+\[
+\sum_{j=1}^{k_e}\binom{k_e}{j}(Y-1)^j=Y^{k_e}-1.
+\]
+Consequently
+\[
+\begin{aligned}
+P_{M(\mathbf k)}(q,Y-1,\ldots,Y-1)
+ &=P_M(q,Y^{k_e}-1:e\in E),\\
+T_{M(\mathbf k)}(X,Y)
+ &=(Y-1)^{-r}P_M\bigl((X-1)(Y-1),Y^{k_e}-1:e\in E\bigr).
+\end{aligned}
+\tag{TP.3}
+\]
+The second expression is the ordinary Tutte polynomial, monic of degree \(r\) in \(X\). The invertible change \(q=(X-1)(Y-1)\) preserves its splitting field over \(\mathbb C(Y)\).</p>
+<p>Put \(z_e=1+v_e\), let \(T=(\mathbb G_m)^E\), and write \(K=\mathbb C(z_e:e\in E)\). Bohn–Cameron–Müller’s theorem gives
+\[
+\operatorname{Gal}\bigl(P_M(q,\mathbf z-1)/K\bigr)=S_r.
+\]
+Let \(L/K\) be the full splitting field, and let \(W\to T\) be the normalization of the torus in \(L\). This is a finite cover. Away from the discriminant \(\Delta_M(\mathbf z)\), it is an étale \(S_r\)-torsor: its points record every ordering of the distinct roots.</p>
+<p>We need this entire splitting cover. Connectedness of a cover that records only one root would give transitivity after specialization, whereas the desired conclusion fixes the full group.</p>
+</section>
+
+<section aria-labelledby="tutte-parallel-circuit">
+<h2 id="tutte-parallel-circuit">A simple branch inside the shifted torus</h2>
+<p>Assume \(r\ge2\). A connected matroid of rank at least two has a circuit \(C\) of size \(c\ge3\): if all circuits had size two, the parallel classes would be separate connected components, so connectedness would force rank one. Choose \(e\in C\), and extend \(C\setminus\{e\}\) to a basis \(B\). The restriction to \(B\cup\{e\}\) has the unique circuit \(C\); hence it is the direct sum of the circuit matroid \(U_{c-1,c}\) and \(r-c+1\) coloops.</p>
+<p>Set \(v_f=0\) outside \(B\cup\{e\}\), and give every element of \(C\) a common weight \(w\). These zero weights are allowed: they give \(z_f=1\), inside the shifted torus. The resulting polynomial is
+\[
+F_c(q,w)\prod_{b\in B\setminus C}(q+v_b),
+\qquad
+F_c(q,w)=\frac{(q+w)^c+(q-1)w^c}{q}.
+\tag{TP.4}
+\]
+The numerator is divisible by \(q\). For \(w\ne0\), set \(t=1+q/w\) and \(S_c(t)=1+t+\cdots+t^{c-1}\). Then
+\[
+F_c(q,w)=w^{c-1}\bigl(S_c(t)+w\bigr).
+\tag{TP.5}
+\]</p>
+<p>The following is a direct calculation of the geometric-sum Morse property already proved by Elkies; see <a href="https://arxiv.org/pdf/2510.05658v1">Goodall–Jouve–Sereni, Lemma 4.6, printed p. 21</a>, which explicitly credits his 2011 argument. We include the calculation to locate the branch inside the shifted torus. The critical points of \(S_c\) are different from \(0\) and \(1\), and satisfy
+\[
+N_c(t)=(c-1)t^c-ct^{c-1}+1=0,
+\qquad
+N_c'(t)=c(c-1)t^{c-2}(t-1).
+\tag{TP.6}
+\]
+Thus all \(c-2\) critical points are simple. At a critical point,
+\[
+S_c(t)=ct^{c-1},\qquad
+\bigl((c-1)t-c\bigr)S_c(t)+c=0.
+\tag{TP.7}
+\]
+The second identity gives
+\[
+t=\frac{c(S_c(t)-1)}{(c-1)S_c(t)}.
+\tag{TP.8}
+\]
+In particular, a critical value determines its critical point. No critical value is zero, by (TP.7), or one, since that would force \(t=0\). The critical values are therefore distinct and avoid both \(0\) and \(1\).</p>
+<p>Choose a critical point \(t_0\) and put \(w_0=-S_c(t_0)\), \(q_0=w_0(t_0-1)\). We have \(w_0\ne0,-1\), so the circuit coordinates \(z_e=1+w_0\) are all nonzero. At this parameter the polynomial \(F_c\) has exactly one double root, at \(q_0\), and every other root is simple. Moreover
+\[
+(F_c)_{qq}(q_0,w_0)\ne0,
+\qquad
+(F_c)_w(q_0,w_0)=w_0^{c-1}\ne0.
+\tag{TP.9}
+\]
+This is an ordinary two-root collision: its discriminant has a simple zero as \(w\) passes through \(w_0\).</p>
+<p>Choose the coloop weights \(v_b\ne-1\) so that their roots \(-v_b\) are distinct and avoid all roots of \(F_c(q,w_0)\). There are only finitely many forbidden values. Formula (TP.4) then has the same single double root, and its discriminant still vanishes to order one in \(w\). A regular function whose restriction to a curve has a simple zero cannot have multiplicity greater than one in the ambient smooth torus. Therefore \(\Delta_M\) has a reduced branch divisor inside \(T\).</p>
+<p><strong>A small example.</strong> For a three-element circuit,
+\[
+F_3(q,w)=q^2+3wq+3w^2+w^3,
+\qquad
+\operatorname{disc}_qF_3=-w^2(3+4w).
+\]
+At \(w=-3/4\), exactly two roots meet at \(q=9/8\), while the torus coordinates are \(z_e=1/4\). The preceding argument supplies the same construction for every circuit size.</p>
+</section>
+
+<section aria-labelledby="tutte-parallel-pullback">
+<h2 id="tutte-parallel-pullback">Why power substitutions preserve the full generic cover</h2>
+<p>The only possible abelian quotient of \(S_r\), for \(r\ge2\), is its sign quotient \(C_2\). Accordingly, the only possible nontrivial abelian Galois subextension of \(L/K\) is
+\[
+K\bigl(\sqrt{\Delta_M}\bigr).
+\tag{TP.10}
+\]
+It ramifies at the reduced divisor constructed above.</p>
+<p>For any integer \(m\ge1\), the power map \([m]:T\to T\), \(\mathbf t\mapsto(t_e^m)\), gives the abelian extension
+\[
+K_m=\mathbb C(t_e:e\in E),\qquad z_e=t_e^m.
+\]
+It is étale on \(T\). Since \(L/K\) and \(K_m/K\) are Galois, their intersection is an abelian Galois subextension of \(L/K\). It cannot be (TP.10), which ramifies inside \(T\), and hence
+\[
+L\cap K_m=K\qquad(m\ge1).
+\tag{TP.11}
+\]
+The fields are linearly disjoint. Thus every power pullback \([m]^*W\) is irreducible. There are no extra vertical components: \([m]\) is finite étale, so this pullback is normal, and each of its components dominates the torus. A general torus isogeny is dominated by a power map, so irreducibility also holds after every isogeny. This is the <em>pullback property</em> required by toric Bertini. The condition and its isogeny characterization are due to <a href="https://arxiv.org/pdf/1001.3079v1">Zannier, Proposition 2.1, author p. 6</a>; his proof of Theorem 1, author p. 11, already uses Galois closures and power pullbacks. Here the sign quotient of the symmetric group makes the required field-intersection check explicit.</p>
+<p><a href="https://arxiv.org/pdf/1412.4548v3">Fuchs–Mantova–Zannier, Theorem 1.5, printed p. 5</a>, says that a finite cover satisfying this property has irreducible inverse image over every connected subtorus outside a finite union of proper algebraic subgroups; it also allows arbitrary translates. The proof is on printed pp. 23–24. We will use it on a second-power pullback so that the resulting conclusion includes multiplicity vectors with a common factor.</p>
+</section>
+
+<section aria-labelledby="tutte-parallel-multiplicities">
+<h2 id="tutte-parallel-multiplicities">All nonexceptional vectors, including common factors</h2>
+<p>Let \(W_2=[2]^*W\). Its generic group is still \(S_r\), and its power pullbacks are irreducible because \([m]^*W_2=[2m]^*W\). Toric Bertini gives a finite union \(\mathcal E_2\) of proper algebraic subgroups such that \(W_2\) has irreducible inverse image above every connected subtorus not contained in \(\mathcal E_2\).</p>
+<p>We also ensure that the one-dimensional subtorus is not contained in the discriminant. Write
+\[
+\Delta_M(\mathbf z)=\sum_{\alpha\in\mathcal S}c_\alpha\mathbf z^\alpha,
+\qquad c_\alpha\ne0.
+\]
+It suffices to exclude the finitely many hyperplanes
+\[
+(\alpha-\beta)\cdot\mathbf k=0
+\quad(\alpha,\beta\in\mathcal S,\ \alpha\ne\beta).
+\tag{TP.12}
+\]
+Then the monomials of \(\Delta_M(Y^{k_e})\) have distinct exponents, so this Laurent polynomial is nonzero. The same holds after doubling \(\mathbf k\).</p>
+<p>First suppose \(\mathbf k_0\) is primitive, meaning that its entries have greatest common divisor one. The map \(Y\mapsto(Y^{k_{0,e}})\) identifies \(\mathbb G_m\) with its image subtorus. If this subtorus is not contained in \(\mathcal E_2\) and \(\mathbf k_0\) lies on none of the hyperplanes (TP.12), the restriction of \(W_2\), away from the discriminant, is a connected étale \(S_r\)-torsor. The polynomial with exponent vector \(2\mathbf k_0\) therefore has group \(S_r\). It follows that the polynomial with vector \(\mathbf k_0\) also has group \(S_r\), and its splitting field over \(\mathbb C(U)\) has trivial intersection with \(\mathbb C(\sqrt U)\).</p>
+<p>Now write an arbitrary positive vector as \(\mathbf k=g\mathbf k_0\). The substitution \(U=Y^g\) gives a cyclic extension \(\mathbb C(Y)/\mathbb C(U)\). Its intersection with the \(S_r\)-splitting field at \(\mathbf k_0\) is either trivial or the sign quadratic field. If \(g\) is odd there is no quadratic subfield. If \(g\) is even its unique quadratic subfield is \(\mathbb C(\sqrt U)\), already excluded by the full group at \(2\mathbf k_0\). In either case the group stays \(S_r\). This proves the assertion for every common factor \(g\).</p>
+<p>Finally, each proper algebraic subgroup in \(\mathcal E_2\) is contained in the kernel of a nontrivial character \(\mathbf z^{\mathbf a}=1\), with \(\mathbf a\in\mathbb Z^E\setminus\{0\}\). The subtorus parametrized by \(\mathbf k\) lies in that kernel exactly when \(\mathbf a\cdot\mathbf k=0\). Adding these finitely many characters to the support differences in (TP.12) produces the finite set \(\mathcal A_M\) in the theorem. Since these equations are homogeneous, a vector and its primitive reduction avoid exactly the same hyperplanes.</p>
+</section>
+
+<section aria-labelledby="tutte-parallel-fields">
+<h2 id="tutte-parallel-fields">Fields, small ranks, and verification scope</h2>
+<p>The full geometric group is transitive, so for every nonexceptional vector the polynomial is irreducible over \(\mathbb C(Y)\). Monicity in \(X\) makes it primitive over \(\mathbb C[Y]\), and Gauss’s lemma gives irreducibility in \(\mathbb C[X,Y]\). The stronger irreducibility statement for <em>every</em> positive vector, including exceptional ones, is the connected-matroid theorem cited above.</p>
+<p>The arithmetic group over \(\mathbb Q(Y)\) is a subgroup of \(S_r\) containing the geometric group \(S_r\), so it equals \(S_r\). Its constant field is therefore \(\mathbb Q\). Geometric connectedness is preserved by extending algebraically closed characteristic-zero constants; consequently the same geometric and arithmetic group statement holds over every characteristic-zero field \(k\).</p>
+<p>A connected rank-one matroid is one nonempty parallel class. If the total number of copies is \(s=\sum_e k_e\), its Tutte polynomial is
+\[
+X+Y+\cdots+Y^{s-1},
+\]
+where the sum after \(X\) is empty for \(s=1\). It is linear and has the trivial group \(S_1\). This includes the singleton coloop. A singleton loop has rank zero and lies outside the theorem’s stated scope. In rank two, absolute irreducibility makes the geometric quadratic group transitive, hence \(S_2\), for every positive vector; no exceptional hyperplanes are needed in either rank one or rank two.</p>
+<p>For each nonzero \(\mathbf a\), the hyperplane \(\mathbf a\cdot\mathbf k=0\) contains \(O(H^{|E|-1})\) integer vectors in \(\{1,\ldots,H\}^E\): after fixing all but one coordinate with nonzero coefficient, at most one value remains. A finite union gives the claimed density estimate.</p>
+<p>The accompanying exact verifier checks the circuit formulas, the critical-point reconstruction identity, the simple quadratic collision, and the parallel-class substitution independently from the rank definition on small graphic examples. These checks detect algebraic transcription errors; the all-rank and all-multiplicity conclusion follows from the argument above and the cited toric Bertini theorem.</p>
+</section>

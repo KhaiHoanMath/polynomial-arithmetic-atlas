@@ -1,0 +1,206 @@
+<section aria-labelledby="central-binomial-complete-theorem">
+<h2 id="central-binomial-complete-theorem">Central-binomial Taylor polynomials in every degree</h2>
+<p>For an integer \(n\ge1\), put
+\[
+C_n(X)=\sum_{j=0}^n\binom{2j}{j}X^j,
+\qquad Q_n(X)=X^nC_n(1/X).
+\]
+Both polynomials are irreducible over \(\mathbb Q\), and their splitting fields have the same natural root action:
+\[
+\operatorname{Gal}(C_n/\mathbb Q)=
+\begin{cases}
+A_n,&n=2r(r+1)\text{ for an integer }r\ge1,\\
+S_n,&\text{otherwise}.
+\end{cases}
+\tag{CB.1}
+\]
+Thus the first alternating degrees are \(4,12,24,40,60,84\). Every degree is included, and the alternating cases are irreducible polynomials with a smaller transitive group.</p>
+<p><strong>Attribution.</strong> Dongsheng Wei proves all-degree irreducibility and the eventual group formula in <a href="https://doi.org/10.5281/zenodo.23115023"><em>Prime Witnesses and Eventual Alternating–Symmetric Galois Groups in a Jacobi Family</em>, Theorem B</a> (second deposit, 3 October 2026). Khai-Hoan Nguyen-Dang proves the formula in every degree in <a href="https://hexagonmath.org/2610.00527v3"><em>Galois groups of Taylor polynomials: prescriptions and arithmetic families</em>, Theorem D</a>, version 3 (posted 26 October 2026). The proof below independently checks Proposition 4.12, Proposition 4.13, the degree-six calculation, and the half-integral prime estimate in Appendix A of that version. Both works remain unrefereed preprints. The prime-witness and two-cycle strategy is credited to Wei; the all-degree completion here is an exposition of Nguyen-Dang’s public theorem.</p>
+<p>The proof has three parts. An affine change exposes a single denominator at each useful prime. The resulting local cycles force the group to contain \(A_n\). An exact discriminant then decides between \(A_n\) and \(S_n\).</p>
+</section>
+
+<section aria-labelledby="central-binomial-transform">
+<h2 id="central-binomial-transform">The affine transformation and its local factors</h2>
+<p>For \(s\in\mathbb Q\setminus\mathbb Z\), define
+\[
+B_{s,n}(X)=\sum_{j=0}^n\frac{(s)_j}{j!}X^j,
+\qquad b_n=\frac{(s)_n}{n!},
+\]
+where \((s)_j=s(s+1)\cdots(s+j-1)\). The coefficient of \(Y^j\) in \(B_{s,n}(1-Y)\), followed by the finite binomial summation, gives
+\[
+B_{s,n}(1-Y)=\frac{(s+1)_n}{n!}
+ \sum_{j=0}^n(-1)^j\binom nj\frac{s}{s+j}Y^j.
+\tag{CB.2}
+\]
+One can verify the summation directly from
+\(\sum_{h=0}^{N}(t)_h/h!=(t+1)_N/N!\), which follows by induction on \(N\). No specialization loses a degree because the displayed scalar is nonzero.</p>
+<p>Since \(C_n(X)=B_{1/2,n}(4X)\), its splitting field is that of
+\[
+T_n(Y)=\sum_{j=0}^n\frac{(-1)^j\binom nj}{2j+1}Y^j.
+\tag{CB.3}
+\]
+Let \(p>n\) be an odd prime with \(p\le2n+1\), and set \(j=(p-1)/2\). Every binomial coefficient \(\binom nk\) is a \(p\)-adic unit. Exactly one denominator is divisible by \(p\), and its valuation is one. Thus the coefficient of \(Y^j\) has valuation \(-1\), while every other coefficient has valuation zero.</p>
+<p>If \(j=n\), the Newton polygon consists of one edge from \((0,0)\) to \((n,-1)\). The denominator of its slope is \(n\), so every root has degree at least \(n\) over \(\mathbb Q_p\). The polynomial is irreducible. If \(0<j<n\), the vertices are
+\[
+(0,0),\quad(j,-1),\quad(n,0).
+\tag{CB.4}
+\]
+The slopes have reduced denominators \(j\) and \(n-j\). Newton factorization therefore gives exactly two irreducible local factors, of degrees \(j\) and \(n-j\). Each root field is totally ramified: its root valuation has denominator equal to its degree. As \(p>n\), both extensions are tame. A generator of tame inertia acts on the two root sets as one \(j\)-cycle and one \((n-j)\)-cycle.</p>
+<p>These conclusions remain valid over every completion of a number field unramified at \(p\). In that case the normalized valuation still has \(v(p)=1\). This is the local input in Nguyen-Dang, Lemma 3.8 and Proposition 4.13; Wei’s Proposition 2.1 and Lemma 6.1 supply the preceding prime-witness framework.</p>
+</section>
+
+<section aria-labelledby="central-binomial-irreducibility">
+<h2 id="central-binomial-irreducibility">Two primes prove irreducibility</h2>
+<p>Ramanujan’s strengthening of Bertrand’s postulate states
+\[
+\pi(x)-\pi(x/2)\ge2\qquad(x\ge11).
+\tag{CB.5}
+\]
+The precise source is <a href="https://ramanujan.sirinudi.org/Volumes/published/ram24.html"><em>A proof of Bertrand’s postulate</em>, §2, last displayed formula, p. 182</a>. For \(n\ge5\), apply it at \(x=2n+1\). It supplies two distinct primes in \((n+1/2,2n+1]\), both greater than \(n\). Their indices \(j=(p-1)/2\) lie in \([n/2,n]\).</p>
+<p>An index equal to \(n\) already proves local irreducibility. Otherwise a proper rational factor must have degree in \(\{j,n-j\}\) at each prime. The two sets are disjoint, since their distinct indices are both at least \(n/2\). No such factor exists. Degree one is immediate. In degrees two and three, use \(p=5,7\), respectively. In degree four, \(p=5\) allows only a proper factor of degree two, whereas \(p=7\) allows only degrees one and three. This completes the proof in every degree.</p>
+<p>Nothing in this argument uses the binomial multipliers beyond their being units at primes above the degree. In particular, it also proves the irreducibility of \(\sum_{j=0}^nY^j/(2j+1)\). The group calculation for that other sequence requires its own discriminant analysis and is not inferred from (CB.1).</p>
+</section>
+
+<section aria-labelledby="two-cycle-group-criterion">
+<h2 id="two-cycle-group-criterion">How several local cycles determine the large group</h2>
+<p>We record the group criterion explicitly. Let \(G\le S_n\) be transitive with \(n>64\). Suppose it contains permutations of type \((j)(n-j)\) for a nonempty set \(J\), where
+\[
+\frac n2<j<n-\sqrt n.
+\tag{CB.6}
+\]
+Suppose also that, for every factorization \(n=mr\), \(2\le m\le r\), at least one \(j\in J\) is divisible by neither \(m\) nor \(r\). Then \(G\) contains \(A_n\).</p>
+<p>First consider a block partition with block size \(m\) and \(r\) blocks. A permutation with two point orbits has at most two orbits on the blocks. If it has two block orbits, each point orbit is a union of blocks, so \(m\mid j\). If it has one, each point orbit visits all blocks equally, so \(r\mid j\). The assumed choice of \(j\) excludes every nontrivial block partition; thus \(G\) is primitive.</p>
+<p>Apply <a href="https://www.numdam.org/item/ASNSP_2013_5_12_2_369_0.pdf">Müller’s Theorem 3.3, pp. 374–375</a>, to the shorter cycle length \(k=n-j\). By (CB.6), \(\sqrt n<k<n/2\). Outside the natural alternating and symmetric actions, the affine cases have \(k=1,4\), or \(k=p\) with \(n=p^e\), \(e\ge2\), apart from degrees at most 25. The almost simple cases have \(k=1\) or \(n/2\), apart from degrees at most 24. None is possible here. A remaining product action has \(n=r^2\) and every such cycle length divisible by \(r\). The hypothesis for \(n=r\cdot r\) excludes it. This proves the criterion. It uses the classification of finite simple groups through Müller’s theorem.</p>
+<p>For smaller degrees we also use a classical consequence of the Jordan–Marggraff theorem: a primitive group containing a single \(k\)-cycle with \(2\le k\le n/2\) contains \(A_n\). Indeed, <a href="https://doi.org/10.1017/S0004972700036832">Levingston–Taylor, Theorem A, p. 125</a>, gives at least \((n-k+1)\)-transitivity. Conjugating a \(k\)-cycle while changing just one of its entries gives a 3-cycle; three-transitivity gives every 3-cycle. For \(k=2\), primitivity and the conjugate-transposition graph already give \(S_n\). These are Nguyen-Dang’s Lemmas 3.2–3.3, with the two-cycle strategy attributed there to Wei.</p>
+</section>
+
+<section aria-labelledby="half-integral-prime-supply">
+<h2 id="half-integral-prime-supply">An explicit prime supply for every large degree</h2>
+<p>The following estimate will also be useful for the square-root Taylor sections. Fix \(a\in\{1,-1\}\), put \(\rho=11\) if \(a=1\) and \(\rho=1\) if \(a=-1\), and assume \(n\ge10^6\). Let
+\[
+\mathcal P=\{p\text{ prime}:3n/2<p\le7n/4,
+\ p\equiv\rho\pmod{12}\},\qquad j=(p-a)/2.
+\]
+Then \(j\) is coprime to six, satisfies (CB.6), and for every \(n=mr\), \(2\le m\le r\), some prime in \(\mathcal P\) has \(m\nmid j\) and \(r\nmid j\).</p>
+<p>Here are the numerical bounds, so the infinite range has a specified starting point. Write \(L=\log n>13.8\), \(U=3n/2\), \(V=7n/4\). <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Ramaré–Rumely, Theorems 1–2, p. 398</a>, give the following maximum error for the Chebyshev sum in a reduced class modulo twelve:
+\[
+\max_{1\le y\le x}\left|\theta(y;12,\rho)-\frac y4\right|
+\le
+\begin{cases}
+2.072\sqrt x,&x\le10^{10},\\
+0.004560x/4,&x\ge10^{10}.
+\end{cases}
+\]
+Apply the same maximum bound at \(x=V\) to both endpoints. Since \(4.144\sqrt{7/4}<5.5\), the difference \(\theta(V;12,\rho)-\theta(U;12,\rho)\) is at least \(0.057n\), including across the threshold \(10^{10}\). Using \(\log(7/4)<0.56\), we obtain
+\[
+|\mathcal P|>0.0547\frac nL.
+\tag{CB.7}
+\]</p>
+<p>If a positive divisor \(d\) of \(n\) shares a factor with six, no selected index is divisible by \(d\). Otherwise \(d\mid j\) restricts \(p\) to one reduced class modulo \(12d\). For \(d=m\le\sqrt n\), <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), p. 121</a>, gives
+\[
+\#\{p\in\mathcal P:m\mid j\}
+\le\frac{n}{8\varphi(m)\log(n/(48m))}.
+\tag{CB.8}
+\]
+The required interval length exceeds \(12m\), because \(\sqrt n>48\). If \(m=5\), use \(\varphi(m)=4\) and \(\log240<5.49\) to bound (CB.8) by \(0.052n/L\). If \(7\le m\le100\), use \(\varphi(m)\ge6\) and \(\log4800<8.48\), giving \(0.0541n/L\). If \(m>100\), it is odd and \(\varphi(m)\ge\sqrt m>10\); the even integer \(\varphi(m)\) is therefore at least twelve. With \(\log48<3.88\), (CB.8) is less than \(0.048n/L\). Each comparison holds for all \(L>13.8\), because the corresponding ratio decreases with \(L\).</p>
+<p>For the larger factor \(r\ge\sqrt n\), a direct count in its progression gives
+\[
+\#\{p\in\mathcal P:r\mid j\}
+\le\frac{n}{48r}+1
+\le\frac{\sqrt n}{48}+1
+<0.00031\frac nL.
+\tag{CB.9}
+\]
+After multiplication by \(L/n\), both terms decrease for \(n\ge10^6\); the inequality at \(10^6\) follows from \(\log10^6<14\). The two forbidden sets thus contain fewer than \(0.05441n/L\) primes, strictly fewer than (CB.7). The desired prime exists. Also \(|\mathcal P|>2\), so this supply gives two incompatible Newton witnesses when needed. This is the specialization \(a=\pm1\) of Nguyen-Dang, Lemma A.3, pp. 48–49.</p>
+</section>
+
+<section aria-labelledby="central-binomial-finite-bridge">
+<h2 id="central-binomial-finite-bridge">The finite bridge and the exceptional degree six</h2>
+<p>For \(65\le n<10^6\), the following finite table replaces the analytic prime estimate. For each row, the three indices \(j_i=(p_i-1)/2\) are pairwise coprime and satisfy (CB.6) throughout the stated interval.</p>
+<div class="table-scroll"><table><thead><tr><th>Degrees \(n\)</th><th>Three primes</th></tr></thead><tbody>
+<tr><td>65–101</td><td>103, 107, 113</td></tr>
+<tr><td>101–165</td><td>167, 179, 181</td></tr>
+<tr><td>166–261</td><td>263, 293, 307</td></tr>
+<tr><td>262–477</td><td>479, 487, 491</td></tr>
+<tr><td>477–885</td><td>887, 907, 911</td></tr>
+<tr><td>879–1665</td><td>1667, 1697, 1699</td></tr>
+<tr><td>1666–3201</td><td>3203, 3229, 3251</td></tr>
+<tr><td>3200–6267</td><td>6269, 6271, 6287</td></tr>
+<tr><td>6253–12327</td><td>12329, 12343, 12347</td></tr>
+<tr><td>12322–24405</td><td>24407, 24419, 24421</td></tr>
+<tr><td>24405–48485</td><td>48487, 48491, 48497</td></tr>
+<tr><td>48484–96485</td><td>96487, 96497, 96527</td></tr>
+<tr><td>96484–192339</td><td>192341, 192343, 192347</td></tr>
+<tr><td>192334–383757</td><td>383759, 383777, 383791</td></tr>
+<tr><td>383758–766229</td><td>766231, 766247, 766277</td></tr>
+<tr><td>766230–1530621</td><td>1530623, 1530647, 1530709</td></tr>
+</tbody></table></div>
+<p>For an interval \([u,v]\), it suffices to check
+\[
+u>64,\quad u>j_{\max},\quad (u-j_{\max})^2>u,
+\quad v<2j_{\min}.
+\]
+The last bound also gives \(p_i>n\). The exact verifier checks these integer inequalities, all primalities by trial division, the three gcds in each row, and continuous coverage. For any \(n=mr\), each of \(m,r>1\) divides at most one of three pairwise coprime indices. At least one index is divisible by neither. The two-cycle criterion proves alternating containment.</p>
+<p>For \(5\le n\le64\), outside \(6,10,12,24\), use the following witnesses:</p>
+<div class="table-scroll"><table><thead><tr><th>Degrees</th><th>Prime \(p\)</th><th>Index \(j\)</th></tr></thead><tbody>
+<tr><td>5</td><td>7</td><td>3</td></tr>
+<tr><td>7–9</td><td>11</td><td>5</td></tr>
+<tr><td>11</td><td>19</td><td>9</td></tr>
+<tr><td>13–21</td><td>23</td><td>11</td></tr>
+<tr><td>22</td><td>31</td><td>15</td></tr>
+<tr><td>23</td><td>43</td><td>21</td></tr>
+<tr><td>25–45</td><td>47</td><td>23</td></tr>
+<tr><td>43–64</td><td>83</td><td>41</td></tr>
+</tbody></table></div>
+<p>In every row \(\gcd(n,j)=1\), \(j>n/2\), and \(2\le n-j<n/2\). Powers of the two-cycle inertia element isolate each cycle. A block meeting the longer cycle and a fixed point would contain its whole support, more than half the points. Otherwise its support is a union of blocks, forcing the block size to divide both \(n\) and \(j\). This proves primitivity. The shorter cycle then gives \(A_n\) by Jordan–Marggraff.</p>
+<p>For \(n=10,12,24\), the prime \(2n-1\) gives an \((n-1)\)-cycle, so the transitive group is doubly transitive. Müller’s Theorem 3.2 leaves no proper possibility in degree ten: ten is neither a prime power nor one more than a prime, and it is neither exceptional degree 12 nor 24. For degrees 12 and 24, add \(p=19,41\), giving types \((9)(3)\) and \((20)(4)\). Müller’s Theorem 3.3 lists shorter lengths \(1,2,4,6\) in the nonalternating degree-twelve cases, and \(1,3,12\) in degree 24; the displayed extra elements exclude them.</p>
+<p>In degree four, the prime seven gives a 3-cycle; a transitive subgroup of \(S_4\) containing it contains \(A_4\). Degrees two and three are immediate for alternating containment. Degree six requires one additional calculation. The prime eleven gives a 5-cycle and hence primitivity, while
+\[
+C_6(X)\equiv4(X-1)(X^2+3)(X^3+4X^2+X+2)\pmod5.
+\tag{CB.10}
+\]
+The quadratic and cubic have no root in \(\mathbb F_5\); the factors are distinct. Frobenius has type \((1)(2)(3)\), and its cube is a transposition. A primitive group containing a transposition is \(S_6\). The verifier checks the entire product and the root tests. Alternating containment is now proved in every degree.</p>
+</section>
+
+<section aria-labelledby="central-binomial-discriminant">
+<h2 id="central-binomial-discriminant">The discriminant decides the exact group</h2>
+<p>For the general binomial section in (CB.2), coefficient comparison gives
+\[
+(1-X)B_{s,n}'(X)-sB_{s,n}(X)=-(n+s)b_nX^n,
+\quad B_{s,n}(1)=\frac{(n+s)b_n}{s}.
+\tag{CB.11}
+\]
+Since \(s\) is nonintegral, the constants in these formulas are nonzero. A multiple root would have to be zero by the differential identity, whereas \(B_{s,n}(0)=1\). The polynomial is separable. Multiplying (CB.11) over all its roots gives the exact formula
+\[
+\operatorname{Disc}(B_{s,n})
+=(-1)^{n(n-1)/2}s(n+s)^{n-1}b_n^{n-2}.
+\tag{CB.12}
+\]
+Indeed, the product of the roots is \((-1)^n/b_n\), and the product of \(1-\alpha\) is \((n+s)/s\). The usual derivative-product formula for the discriminant then gives (CB.12).</p>
+<p>For even \(n\) and \(s=1/2\), its squareclass is
+\[
+\left[(-1)^{n/2}(2n+1)\right]\in\mathbb Q^\times/\mathbb Q^{\times2}.
+\tag{CB.13}
+\]
+The change \(X\mapsto4X\) multiplies a discriminant by \(4^{n(n-1)}\), a square. Thus (CB.13) is also the squareclass for \(C_n\). It is square precisely when \(n=2r(r+1)\): an odd square \(2n+1=(2r+1)^2\) gives this form, and \(2r(r+1)\) is automatically divisible by four. In those degrees the group is \(A_n\); in every other even degree it is \(S_n\).</p>
+<p>For odd \(n\ge3\), a Bertrand prime \(n<p<2n\) gives the two-cycle inertia element of (CB.4). Its sign is \((-1)^{n-2}=-1\). Alternating containment therefore gives \(S_n\). Degree one has the trivial group \(S_1\). This proves (CB.1).</p>
+</section>
+
+<section aria-labelledby="central-binomial-number-fields">
+<h2 id="central-binomial-number-fields">The exact scope over number fields and modulo primes</h2>
+<p>Let \(F\) be a fixed number field, and let \(R_F\) be its largest ramified rational prime, with \(R_{\mathbb Q}=1\). For every \(n\ge R_F\), the irreducibility proof and every local-cycle argument above use primes \(p>n\), unramified in \(F\). They give irreducibility over \(F\), alternating containment, and
+\[
+\operatorname{Gal}(C_n/F)=
+\begin{cases}
+A_n,&n\text{ even and }(-1)^{n/2}(2n+1)\in F^{\times2},\\
+S_n,&\text{otherwise}.
+\end{cases}
+\tag{CB.14}
+\]
+The sole extra point is degree six: (CB.10) proves \(S_6\) over \(\mathbb Q\), while the one-edge Newton polygon at 13 gives an odd 6-cycle in inertia. If \(R_F\le6\), that prime is unramified in the Galois closure of \(F\). Writing \(L\) for the rational splitting field and \(\widetilde F\) for the Galois closure, the intersection \(L\cap\widetilde F\) consequently corresponds to a normal subgroup of \(S_6\) containing this odd inertia element. Every proper normal subgroup of \(S_6\) lies in \(A_6\), so the intersection is trivial and the full group survives over \(F\).</p>
+<p>Finally, the monic integral reciprocal \(Q_n\) has an irreducible reduction modulo some prime if and only if \(n\) is not of the form \(2r(r+1)\). An irreducible reduction of a monic polynomial over a finite field is squarefree and supplies an \(n\)-cycle by Dedekind’s theorem. For even \(n\), no such cycle belongs to \(A_n\). In the symmetric cases, Chebotarev gives relative natural density
+\[
+\frac{(n-1)!}{n!}=\frac1n
+\]
+for the primes of irreducible reduction. This is the all-degree version of Sun’s central-binomial reduction criterion, as proved in Nguyen-Dang’s Theorem D. It places no bound on the least such prime.</p>
+</section>

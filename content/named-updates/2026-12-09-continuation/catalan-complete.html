@@ -1,0 +1,240 @@
+<section aria-labelledby="catalan-complete-theorem">
+<h2 id="catalan-complete-theorem">Catalan Taylor polynomials: irreducibility and the symmetric group in every degree</h2>
+<p>Let
+\[
+c_j=\frac1{j+1}\binom{2j}{j},\qquad
+P_n(X)=\sum_{j=0}^n c_jX^j,\qquad
+Q_n(X)=X^nP_n(1/X).
+\]
+For every integer \(n\ge1\), both polynomials are irreducible over \(\mathbb Q\), and
+\[
+\operatorname{Gal}(P_n/\mathbb Q)=\operatorname{Gal}(Q_n/\mathbb Q)=S_n.
+\tag{CT.1}
+\]
+The equality refers to their natural actions on their \(n\) roots. Reversal identifies the roots by \(\alpha\mapsto\alpha^{-1}\); neither polynomial has a zero root.</p>
+<p><strong>Attribution and review scope.</strong> All-degree irreducibility is Shin-ichiro Seki’s <a href="https://arxiv.org/abs/2609.10526v1"><em>Irreducibility of truncations of the Catalan generating function</em>, Theorem 1.1</a> (9 September 2026). The complete group calculation and the number-field extension below are Khai-Hoan Nguyen-Dang’s <a href="https://hexagonmath.org/pdf/2610.00527v3"><em>Galois groups of Taylor polynomials: prescriptions and arithmetic families</em>, Theorem E and §5, pp. 28–32</a>, version 3 (26 October 2026; PDF dated 24 October). Both sources remain unrefereed preprints. This chapter supplies an independently checked exposition of this particular dependency chain and exact checks of its finite inputs. It does not certify every result in the Taylor-polynomial manuscript or claim a new theorem for the atlas.</p>
+<p>The group argument uses a special feature of Catalan coefficients: at suitable primes, every root outside one ramified cluster satisfies the same reflection relation under Frobenius. Local cycles first exclude block systems with at least three blocks. For a possible pair of blocks, the reflection relation controls their two root sums and gives a contradiction. The final group-theoretic step is classical.</p>
+</section>
+
+<section aria-labelledby="catalan-irreducibility">
+<h2 id="catalan-irreducibility">Seki’s irreducibility argument</h2>
+<p>We give the ingredients needed for transitivity before using it in the group calculation. The reciprocal polynomial \(Q_n\) is monic and integral. Eneström–Kakeya gives
+\[
+|\alpha|\le\max_{1\le j\le n}\frac{c_j}{c_{j-1}}
+=4-\frac6{n+1}<4
+\tag{CT.2}
+\]
+for each of its roots. Seki strengthens this to
+\[
+\frac{31}{8}<|\alpha|<4\qquad(n\ge320).
+\tag{CT.3}
+\]
+Here is the exact estimate behind the lower bound. Put \(\rho=31/8\) and
+\[
+\Delta_n=\rho^{n+1}+\sum_{j=1}^n\frac{6c_{n-j}}{n-j+2}\rho^j.
+\]
+The coefficient identity
+\[
+(4-X)Q_n(X)=4c_n+\sum_{j=1}^n\frac{6c_{n-j}}{n-j+2}X^j-X^{n+1}
+\tag{CT.4}
+\]
+would force \(4c_n\le\Delta_n\) at a root with modulus at most \(\rho\). In fact, exact rational arithmetic gives \(\Delta_{320}<4c_{320}\), and
+\[
+\Delta_{n+1}=\rho\Delta_n+\rho(4c_n-c_{n+1})
+\]
+propagates this inequality. To check the induction, use
+\(c_{n+1}/c_n\ge641/161\) for \(n\ge320\), and
+\(\rho(8-641/161)<4(641/161)\). These are Seki’s Lemma 2.1 and Proposition 2.2.</p>
+<p>The other size estimate concerns
+\[
+\Pi_n=\prod_{n+1<p\le2n}p.
+\]
+Seki’s Proposition 2.3 gives
+\[
+\Pi_n>2^{6n/5}\qquad(n\ge320).
+\tag{CT.5}
+\]
+For completeness, its numerical transition can be made exact: the verifier checks \(\Pi_n^5>2^{6n}\) for every \(320\le n<8192\). For \(n\ge8192\), <a href="https://doi.org/10.1215/ijm/1255631807">Rosser–Schoenfeld, Theorem 4, printed p. 70</a>, gives
+\[
+\log\Pi_n>n-1-\frac n{\log(2n)}-\frac{n+1}{2\log(n+1)}.
+\]
+Both logarithms in the denominators exceed \(9\), so division by \(n\) gives a quantity greater than
+\[
+\frac56-\frac{19}{18\cdot8192}>\frac65\cdot0.694>\frac65\log2.
+\]
+Thus (CT.5) holds throughout the infinite remaining range.</p>
+<p>Suppose now that \(Q_n=FG\), with \(F,G\in\mathbb Z[X]\) monic and nonconstant. Write
+\[
+t_F=2\deg F-\sum_{F(\alpha)=0}\alpha,
+\qquad t_G=2\deg G-\sum_{G(\beta)=0}\beta.
+\]
+Both are integers, and \(t_F+t_G=2n+1\), because the coefficient of \(X^{n-1}\) in \(Q_n\) is \(1\). Fix a prime \(n+1<p\le2n\), and set \(k=(p-1)/2\). The Catalan coefficients give
+\[
+\overline{Q_n}=X^{n-k}\overline{Q_k},\qquad
+2\overline{Q_k}(X)=X^{k+1}-(X-4)^{k+1}.
+\tag{CT.6}
+\]
+A bar denotes reduction modulo \(p\). Multiplying the second identity by the corresponding sum shows that \(\overline{Q_k}\) divides \(X^p+X-4\). It is consequently squarefree, and every root \(\gamma\) satisfies \(\gamma^p=4-\gamma\).</p>
+<p>Any monic factor \(U\) of \(\overline{Q_k}\) over \(\mathbb F_p\) has its roots permuted by both Frobenius and \(\gamma\mapsto4-\gamma\). Its root sum is therefore \(2\deg U\), and
+\[
+U(4-X)=(-1)^{\deg U}U(X).
+\tag{CT.7}
+\]
+Moreover, \(v_p(c_n)=1\). Exactly one of \(F(0),G(0)\) is divisible by \(p\), and that factor contains the whole power \(X^{n-k}\) after reduction. These observations give
+\[
+t_F\equiv
+\begin{cases}0,&p\nmid F(0),\\2n+1,&p\mid F(0),\end{cases}
+\pmod p.
+\tag{CT.8}
+\]
+Hence \(\Pi_n\mid t_F(2n+1-t_F)\).</p>
+<p>Initially choose \(\deg F\le n/2\). The upper root bound gives \(-n<t_F<3n\), and thus
+\[
+|t_F(2n+1-t_F)|<3n(n+1)<2^{6n/5}<\Pi_n.
+\]
+The middle inequality holds at \(n=320\) by an exact integer comparison and persists thereafter. The divisible integer must be zero. Interchanging the two factors if necessary, we may therefore arrange \(t_F=0\) and \(t_G=2n+1\). Since no prime in \(\Pi_n\) divides \(2n+1\), (CT.8) then implies \(\Pi_n\mid G(0)\) and \(p\nmid F(0)\) for every such prime.</p>
+<p>The inequalities \(|G(0)|<4^{\deg G}\) and (CT.5) give \(\deg G>3n/5\), so \(r=\deg F<2n/5\). Write
+\[
+F(X+2)=X^r+a_1X^{r-1}+\cdots+a_r.
+\]
+The reflection identity (CT.7) makes every odd-index coefficient \(a_i\) divisible by \(\Pi_n\). Each shifted root has modulus less than \(6\); consequently
+\[
+|a_i|<\binom ri6^i<7^r<7^{2n/5}<2^{6n/5}<\Pi_n.
+\]
+Every such coefficient vanishes. Thus \(F(4-X)=(-1)^rF(X)\) over \(\mathbb Z\), not merely modulo the selected primes.</p>
+<p>The contradiction now uses \(W(X)=X^2-4X+16\). If \(\alpha\) is a root of \(F\), then so is \(4-\alpha\). Put
+\[
+a=16-|\alpha|^2,\qquad b=16-|4-\alpha|^2.
+\]
+The annulus (CT.3) gives \(0<a,b<1\), and direct expansion gives
+\[
+|W(\alpha)|^2=a^2-ab+b^2<1.
+\]
+The roots of \(W\) have modulus \(4\), so \(W(\alpha)\ne0\). Therefore the nonzero integer \(\operatorname{Res}(F,W)\) has absolute value strictly between zero and one, an impossibility. This proves irreducibility for \(n\ge320\). For \(1\le n<320\), the supplied exact certificates reconstruct \(Q_n\) and verify an irreducible reduction modulo a specified prime. These finite checks complete Seki’s all-degree theorem.</p>
+</section>
+
+<section aria-labelledby="catalan-local-cycles">
+<h2 id="catalan-local-cycles">One ramified cluster and its inertia cycle</h2>
+<p>Return to a prime \(n+1<p\le2n\), and put
+\[
+k=\frac{p-1}{2},\qquad d=n-k.
+\]
+Then \(1\le d<n/2<p\). The coefficient valuations are zero for \(c_0,\ldots,c_k\) and one for \(c_{k+1},\ldots,c_n\). The Newton polygon of \(Q_n\) has vertices \((0,1),(d,0),(n,0)\).</p>
+<p>Because \(\overline{Q_k}\) is squarefree and has nonzero constant term, Hensel’s lemma factors \(Q_n=A_pB_p\) over \(\mathbb Z_p\), with
+\[
+\overline{A_p}=X^d,\qquad \overline{B_p}=\overline{Q_k}.
+\]
+The constant coefficient of \(A_p\) has valuation one, so \(A_p\) is Eisenstein. Its root field is totally ramified of degree \(d\), and it is tame because \(p>d\). The splitting field of \(B_p\) is unramified. A generator of inertia therefore acts on all the roots of \(Q_n\) as a single \(d\)-cycle and fixes the other \(k\) roots.</p>
+<p>The same factorization gives the exact valuation
+\[
+v_p\bigl(\operatorname{Disc}(Q_n)\bigr)=d-1.
+\tag{CT.9}
+\]
+Indeed, if \(\alpha\) is a root of \(A_p\), then \(v_p(\alpha)=1/d\). In \(A_p'(\alpha)\), the leading term \(d\alpha^{d-1}\) has valuation \((d-1)/d\), strictly smaller than every other term. The discriminant of \(B_p\) and the resultant of the two factors are units. Reversal preserves the discriminant, so (CT.9) also holds for \(P_n\). This is Nguyen-Dang §5.1, equations (5.2)–(5.4).</p>
+</section>
+
+<section aria-labelledby="catalan-smaller-blocks">
+<h2 id="catalan-smaller-blocks">Excluding systems of three or more blocks</h2>
+<p>Irreducibility makes the Galois action transitive. Suppose it preserves blocks of size \(b\), where \(2\le b\le n/3\). A single cycle of length \(d>b\) cannot have a block meeting both its support and a fixed point: that block would be invariant under the cycle and would contain its entire support. Its support must instead be a union of blocks, so \(b\mid d\).</p>
+<p>Consider
+\[
+I_n=(n+1,4n/3].
+\]
+Every prime in \(I_n\) gives \(d=n-(p-1)/2>n/3\). Since \(b\mid n\), any proposed block system would force
+\[
+p\equiv1\pmod{2b}\qquad\text{for every prime }p\in I_n.
+\tag{CT.10}
+\]
+For \(33\le n<16384\), the 25 interval certificates in Nguyen-Dang’s Table 3 contradict this condition: the listed numbers \((p-1)/2\) have greatest common divisor one. Each row is verified at its endpoints, and the overlapping rows cover \(33\le n\le17325\).</p>
+<p>For larger \(n\), explicit prime estimates replace the finite table. <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Ramaré–Rumely, Theorems 1–2, printed p. 398</a>, imply that \(I_n\) contains a prime in each reduced residue class modulo \(4\) and \(6\) for \(n\ge1000\), and that
+\[
+\#\{p\in I_n\}>\frac{2n}{7\log n}\qquad(n\ge16384).
+\tag{CT.11}
+\]
+Here the constants can be tracked without an unspecified threshold. For \(u=4n/3\), \(\ell=n+1\), their small-modulus bound gives
+\[
+\theta(u;q,a)-\theta(\ell;q,a)\ge
+\begin{cases}
+n/6-1/2-5\sqrt n,&u\le10^{10},\\
+(1/6-0.006080)n-1/2,&u\ge10^{10},
+\end{cases}
+\]
+for \(q=4,6\). Both are positive from \(n=1000\). At modulus one, the same bounds give
+\[
+\frac{\theta(u)-\theta(\ell)}n>
+\frac13-\frac1{16384}-\frac3{80}.
+\]
+Multiplication by \(\log n/\log u>30/31\) gives
+\(72689/253952>2/7\), proving (CT.11). The maximum form of Ramaré–Rumely’s estimate is used at the common endpoint \(u\), including the transition through \(10^{10}\).</p>
+<p>The residue classes exclude \(b=2,3\) from (CT.10). For \(b\ge4\), let \(y=(n-3)/3\) and \(M=y/(2n^{3/5})\). If \(b\le M\), <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), printed p. 121</a>, bounds the number of primes in the single progression by
+\[
+\frac{2y}{\varphi(2b)\log(y/(2b))}
+\le\frac{5y}{6\log n}<\frac{5n}{18\log n}<\frac{2n}{7\log n}.
+\]
+Its hypothesis \(y>2b\) holds because \(y/(2b)\ge n^{3/5}\). If \(b>M\), that progression contains fewer than \(n^{3/5}+1\) integers in the interval. For \(n\ge16384\),
+\[
+(n^{-2/5}+n^{-1})\log n<\frac27,
+\]
+again contradicting (CT.11). Both summands decrease on this range; at the left endpoint their sum is less than \(2053/8192<2/7\). This excludes every proper block size at most \(n/3\).</p>
+</section>
+
+<section aria-labelledby="catalan-two-block-traces">
+<h2 id="catalan-two-block-traces">The remaining two blocks and their root sums</h2>
+<p>The only possible block size not yet excluded is \(n/2\). Suppose such a pair of blocks exists, and denote their root sums by \(A\) and \(B\). Since the Galois group permutes the blocks,
+\[
+A+B=-1,\qquad T=AB\in\mathbb Z,\qquad |T|<4n^2.
+\tag{CT.12}
+\]
+The product is rational and an algebraic integer, hence an integer. The bound uses \(n/2\) roots of modulus less than \(4\) in each block.</p>
+<p>Fix any prime \(n+1<p\le2n\), choose a prime of the splitting field above it, and let \(R\) be the \(d\) roots of positive valuation. Inertia fixes the other roots. Its single \(d\)-cycle cannot interchange the two blocks, because it has fixed roots. Thus \(R\) lies in one block; when \(d=1\), this is immediate. The decomposition group preserves \(R\), so it fixes its containing block and therefore fixes both blocks.</p>
+<p>Consequently an arithmetic Frobenius lift permutes the unit roots in each block separately. If their number in a block is \(h\), and the sum of their residues is \(S\), then Frobenius invariance gives \(S^p=S\). On the other hand, (CT.6) gives \(\gamma^p=4-\gamma\) for each unit-root residue, so \(S^p=4h-S\). Since \(p\) is odd, \(S=2h\).</p>
+<p>The two unit-root counts are \(n/2\) and \(n/2-d\). The remaining roots reduce to zero. Thus \(A,B\) reduce, in some order, to \(n,n-2d\), and the rational integer \(T\) satisfies
+\[
+T\equiv n(n-2d)=n(p-1-n)\equiv-n(n+1)\pmod p.
+\tag{CT.13}
+\]
+This holds at every prime in \(\Pi_n\), so \(\Pi_n\mid T+n(n+1)\).</p>
+<p>Here only a polynomial lower bound for \(\Pi_n\) is needed. Three successive applications of <a href="https://doi.org/10.3792/pja/1195570997">Nagura’s theorem, printed p. 180</a>, give distinct primes
+\[
+n+1<p_1<p_2<p_3<(6/5)^3(n+1)<2n
+\]
+for \(n\ge33\). Therefore
+\[
+\Pi_n>(n+1)^3>5n^2+n>|T+n(n+1)|.
+\]
+The divisibility forces \(T=-n(n+1)\). Together with (CT.12), this says that the two block sums are the distinct rational integers \(n\) and \(-n-1\). Transitivity requires a Galois automorphism interchanging the two blocks, whereas every automorphism fixes their rational sums. This contradiction excludes the last block system. The action is primitive for every \(n\ge33\).</p>
+<p>This step is Nguyen-Dang §5.5, pp. 30–31. The modular reflection and factor-trace calculation come from Seki §4; the group proof applies them to blocks whose individual sums need not initially be rational.</p>
+</section>
+
+<section aria-labelledby="catalan-full-group">
+<h2 id="catalan-full-group">The symmetric group and every small degree</h2>
+<p>For each \(n\ge33\), the same interval table and prime estimates supply a prime \(p\in I_n\) with \(p\equiv2n+1\pmod4\). Its inertia cycle has even length
+\[
+d=\frac{2n+1-p}{2},\qquad2\le d<n/2.
+\]
+A primitive group containing such a single cycle contains \(A_n\). One can use the classical <a href="https://doi.org/10.1017/S0004972700036832">Jordan–Marggraff theorem, in Levingston–Taylor, Theorem A, printed p. 125</a>: a cycle fixing \(n-d\) points forces \((n-d+1)\)-transitivity. Since \(d\le n/2\), conjugating \((1\,2\,\ldots\,d)\) to \((1\,2\,\ldots\,d-1\,d+1)\) and taking their quotient gives a 3-cycle. Three-transitivity then gives every 3-cycle, hence \(A_n\). The even-length inertia cycle is odd, so the group is \(S_n\).</p>
+<p>For \(3\le n\le32\), Nguyen-Dang’s Table 4 gives two squarefree reductions of \(Q_n\). At the first prime the factor degrees are \((1,n-1)\); at the second there is exactly one quadratic factor and every other factor has odd degree. These yield an \((n-1)\)-cycle and, after an odd power, a transposition. Transitivity and the \((n-1)\)-cycle give primitivity. The conjugate transpositions generate a normal subgroup whose connected components form blocks; primitivity makes that graph connected and yields \(S_n\). The verifier reconstructs and checks all 60 reductions using finite-field Frobenius gcds. Degrees one and two follow directly from irreducibility.</p>
+<p>For example, \(Q_4=X^4+X^3+2X^2+5X+14\) has squarefree factor degrees \((1,3)\) modulo \(2\) and \((1,1,2)\) modulo \(7\). These two exact reductions, together with irreducibility, give \(S_4\). This illustrates the finite completion; the preceding argument proves all unbounded degrees.</p>
+</section>
+
+<section aria-labelledby="catalan-number-fields">
+<h2 id="catalan-number-fields">An explicit statement over every fixed number field</h2>
+<p>Let \(F\) be a number field. Write \(R_F\) for its largest ramified rational prime, with \(R_{\mathbb Q}=1\). Then
+\[
+\operatorname{Gal}(P_n/F)=S_n\qquad(n\ge R_F).
+\tag{CT.14}
+\]
+The key is that, for every \(n\ge2\), the rational splitting field has an odd inertia element at some prime \(p>n\). The primes already chosen prove this for \(n\ge33\). The finite table in §5.7 supplies them for \(7\le n\le32\), and \(p=7\) gives a transposition in degree five. The remaining exact discriminants are
+\[
+\begin{array}{c|r|r}
+n&\operatorname{Disc}(P_n)&p\\\hline
+2&-7&7\\
+3&-543&181\\
+4&533489&4409\\
+6&-1318026434480736&181
+\end{array}
+\]
+In each row \(p>n\) and the discriminant has valuation one at \(p\). Its quadratic field is therefore ramified at \(p\), which means inertia has an odd permutation. All entries and valuations are checked exactly.</p>
+<p>Let \(L\) be the splitting field and \(\widetilde F\) the Galois closure of \(F\). If \(n\ge R_F\), the chosen \(p>n\) is unramified in every conjugate of \(F\), hence in \(\widetilde F\) and \(E=L\cap\widetilde F\). The normal subgroup \(\operatorname{Gal}(L/E)\) contains inertia at \(p\). Every proper normal subgroup of \(S_n\) lies in \(A_n\), including the elementary cases \(n=2,3,4\); containing an odd permutation therefore forces \(\operatorname{Gal}(L/E)=S_n\). Thus \(E=\mathbb Q\), and extending to \(F\) preserves the whole group. Degree one is immediate. This is Nguyen-Dang Lemma 3.10(i) and §5.7.</p>
+<p>The assertion is uniform in the degree after the stated bound for a fixed field. It does not say that the group is unchanged over every extension in every small degree. Sun’s separate conjectural bound \(n^2+n+5\) for the least prime giving an irreducible reduction remains a different question; the group theorem does not prove that bound.</p>
+</section>

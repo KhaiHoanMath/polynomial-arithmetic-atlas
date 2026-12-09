@@ -1,0 +1,200 @@
+<section aria-labelledby="kz-complete-theorem">
+<h2 id="kz-complete-theorem">The complete theorem for the four Kaneko–Zagier families</h2>
+<p>For every integer \(n\ge1\) and every pair \(\lambda,\mu\in\{-1,1\}\), the polynomial</p>
+<div class="math-display">\[P_n^{(\lambda/3,\mu/2)}(X)\]</div>
+<p>is irreducible over \(\mathbb Q\), and its Galois group is exactly \(S_n\) in its action on the \(n\) roots. Affine changes of variable and multiplication by a nonzero rational constant preserve both conclusions.</p>
+<p>This is Theorem 1.1 of Khai-Hoan Nguyen-Dang’s <a href="https://arxiv.org/abs/2611.35364v1"><em>Arithmetic of Jacobi polynomials</em>, arXiv:2611.35364v1</a> (26 November 2026). The source remains an unrefereed preprint. This chapter records the checked proof chain, the exact finite completion and the original references. It does not present the theorem as a new Atlas result or turn a finite experiment into an all-degree assertion.</p>
+<p>The connection with the modular notation is exact. Put</p>
+<div class="math-display">\[r=2\lambda+3\mu,\qquad e=6+r\in\{1,5,7,11\},\qquad \ell=12n+e.\]</div>
+<p>Cullinan–Hajir, Definition 2.3 and Lemma 2.4, give</p>
+<div class="math-display">\[\begin{aligned}
+K_n^{\lambda,\mu}(X)&=3^n n!P_n^{(\lambda/3,\mu/2)}(4X+1),\\
+\widetilde F_{\ell-1}(Y)&=\frac{576^n}{n!}K_n^{\lambda,\mu}(-Y/3456)
+=1728^nP_n^{(\lambda/3,\mu/2)}(1-Y/864).
+\end{aligned}\]</div>
+<p>Thus the statement concerns all four degree-\(n\) residual Kaneko–Zagier polynomials, not only prime modular indices. If the full modular expression includes its prescribed factors at \(Y=0\) or \(1728\), those rational factors are removed before asserting irreducibility. Restoring them leaves the splitting field unchanged. Degree zero is a constant case; degree one has the trivial group \(S_1\).</p>
+</section>
+
+<section aria-labelledby="kz-normalization-moments">
+<h2 id="kz-normalization-moments">Primitive normalization and the local resultant bound</h2>
+<p>Write \(\alpha=\lambda/3\), \(\beta=\mu/2\), \(c=\alpha+\beta\), and work with \(y_n(t)=P_n^{(\alpha,\beta)}(1-2t)\). Its roots are distinct and lie in \((0,1)\), because \(\alpha,\beta&gt;-1\). The finite Jacobi expansion is</p>
+<div class="math-display">\[y_n(t)=\sum_{j=0}^n(-1)^j
+\binom{n+\alpha}{n-j}\binom{n+c+j}{j}t^j.\]</div>
+<p>Define</p>
+<div class="math-display">\[\kappa_n=2^{n+v_2(n!)}3^{n+v_3(n!)},\qquad
+g_n=\operatorname{cont}(\kappa_n y_n),\qquad H_n=\frac{\kappa_n}{g_n}y_n.\]</div>
+<p>Here the content is the positive greatest common divisor of the integral coefficients. At primes at least five, both binomial coefficients are integral. At two the second binomial has valuation \(-j-v_2(j!)\); at three the coefficient valuation is \(-n-v_3(j!)-v_3((n-j)!)\). The minimum at either prime is attained at the leading coefficient. Therefore \(H_n\) is primitive and integral, its leading coefficient is prime to six, and \((g_n,6)=1\). Keeping \(g_n\) is essential: removing content also reduces the real derivative bound.</p>
+<p>Suppose that \(H_n=AB\) with primitive integral factors of degrees \(k\le e'=n-k\). Set</p>
+<div class="math-display">\[R=|\operatorname{Res}(A,B)|,
+\qquad R^{(6)}=\frac{R}{2^{v_2(R)}3^{v_3(R)}}.\]</div>
+<p>The normalized Jacobi integral is a probability functional:</p>
+<div class="math-display">\[I(f)=\frac{\int_0^1 f(t)t^\alpha(1-t)^\beta\,dt}
+{\int_0^1 t^\alpha(1-t)^\beta\,dt},\qquad
+I(t^j)=\frac{(\alpha+1)_j}{(c+2)_j}.\]</div>
+<p>Its auxiliary polynomial \(Q_n(t)=I_s((y_n(t)-y_n(s))/(t-s))\) satisfies, at every root \(a\) of \(y_n\),</p>
+<div class="math-display">\[a(1-a)y_n'(a)Q_n(a)=C_n,
+\qquad C_n=\frac{(\alpha+1)_n(\beta+1)_n}{n!(c+2)_{n-1}}.\]</div>
+<p>This is the Jacobi identity in source Lemma 2.1. Lemma 2.2 turns it into a local resultant bound using moments only through degree \(2n-1\). It includes nonintegral roots: one changes to the reciprocal coordinate and uses orthogonality to bound the reversed auxiliary polynomial. Equivalently, distances are measured after normalizing the two homogeneous root coordinates. This prevents a leading-coefficient denominator from being silently omitted.</p>
+<p>For each prime \(p\ge5\), the resulting bound is</p>
+<div class="math-display">\[v_p(R)\le k\left(v_p(C_n)-2v_p(g_n)
+-\min_{0\le j\le2n-1}v_p(I(t^j))\right).\]</div>
+<p>The next calculation bounds content and moment denominators together. Bounding them separately would lose the strict margin needed later.</p>
+</section>
+
+<section aria-labelledby="kz-good-prime-carries">
+<h2 id="kz-good-prime-carries">The common carry calculation at primes at least five</h2>
+<p>Fix \(q=p^h\), with \(p\ge5\). Let \(a_q,b_q\) be the least residues of \(\alpha,\beta\) modulo \(q\), and put</p>
+<div class="math-display">\[c_q=(a_q+b_q)\bmod q,\quad
+d_q=\left\lfloor\frac{a_q+b_q}{q}\right\rfloor,\quad s=n\bmod q.\]</div>
+<p>Write \(E_a=\mathbf1_{s+a_q\ge q}\), and define \(E_b,E_c\) in the same way. Then set</p>
+<div class="math-display">\[\begin{aligned}
+m_q&=\mathbf1_{E_a=E_b=1,\ d_q+E_c=1},\\
+\eta_q&=\mathbf1_{c_q=q-1},\qquad
+b_q^*=\begin{cases}0,&c_q=q-1,\\1-d_q,&c_q\ne q-1,\end{cases}\\
+e_q&=\eta_q+E_a+E_b-E_c+b_q^*-2m_q.
+\end{aligned}\]</div>
+<p>Source Lemma 4.2 proves \(e_q\in\{0,1\}\) and \(m_q+e_q\le1\). Here is the reason for the shared indicators. At one prime-power level a generalized binomial coefficient contributes a carry, either zero or one. The minimum of the two coefficient carries is \(m_q\); the level contribution to \(v_p(C_n)\) is \(\eta_q+E_a+E_b-E_c\); the moment valuation is bounded below by \(-b_q^*\). Subtracting twice the content gives exactly \(e_q\). The exceptional case \(c_q=q-1\) must be retained; dropping it would give an incorrect moment estimate at a small prime.</p>
+<p>All numerator factors involved are at most \(M=12n+5\). Consequently, with</p>
+<div class="math-display">\[E_p(n)=\sum_{p^h\le M}e_{p^h},\qquad
+S_n=\sum_{5\le p\le n}E_p(n)\log p,\]</div>
+<p>the local estimate gives \(v_p(R)\le kE_p(n)\). For \(n\ge11\), no prime \(p&gt;n\) divides a cross-factor resultant. Indeed \(p^2&gt;M\), the Jacobi equation excludes repeated nonendpoint roots in reduction, and the primitive leading and endpoint coefficients have valuation at most one. A positive total root valuation at an endpoint, or a negative total at infinity, is an integer on each rational factor. A total of at most one cannot be shared by two factors. This is the endpoint-and-infinity argument of Lemmas 4.3–4.4. Thus</p>
+<div class="math-display">\[\frac{\log R^{(6)}}{k}\le S_n\qquad(n\ge11).\]</div>
+<p>For explicit estimates, let \(m_p^{(1)}=m_q\) at \(q=p\), and define</p>
+<div class="math-display">\[T_0(n)=\sum_{p\ge5}\bigl(m_p^{(1)}+\mathbf1_{p\le n}e_p\bigr)\log p,
+\qquad Q(n)=\sum_{\substack{p\ge5,\ h\ge2\\p^h\le12n+5}}\log p.\]</div>
+<p>Choosing a coefficient that minimizes the first-level carry gives at most two contributions at each higher level; the corresponding resultant exponent contributes at most one more. Therefore</p>
+<div class="math-display">\[S_n+\log g_n\le T_0(n)+3Q(n).\]</div>
+<p>Each first-level coefficient in \(T_0\) is zero or one. This joint estimate, rather than an estimate of \(S_n\) alone, is what the real comparison needs.</p>
+</section>
+
+<section aria-labelledby="kz-two-small-primes">
+<h2 id="kz-two-small-primes">Controlling the two endpoint clusters</h2>
+<p>At two, roots cluster near \(t=0\); at three, they cluster near \(t=1\). Let \(s_p(m)\) denote the sum of the base-\(p\) digits of \(m\), and put \(\delta=(\mu+1)/2\). Define</p>
+<div class="math-display">\[D_{2,A}=v_2(A(0)),\quad D_{2,B}=v_2(B(0)),\quad
+D_{3,A}=v_3(A(1)),\quad D_{3,B}=v_3(B(1)).\]</div>
+<p>Proposition 4.6 gives, for every factorization,</p>
+<div class="math-display">\[\begin{aligned}
+v_2(R)&\le\min(e'D_{2,A},kD_{2,B})+\frac{ke'}2+\frac{k}{2}s_2(n),\\
+v_3(R)&\le\min(e'D_{3,A},kD_{3,B})+\frac{ke'}3+\frac{k}{6}s_3(2n+\delta).
+\end{aligned}\]</div>
+<p>Two ingredients explain the digit-sum errors. In the relevant endpoint coordinate \(z=t\) or \(1-t\), every root has \(v_p(z)\ge1\). At a root write \(r_0=v_p(z)\), \(h=\min(1,r_0-1)\), and \(u_j=z^{j-1}P^{(j)}(z)/P'(z)\). Differentiating the Jacobi equation gives a two-term recurrence. Its coefficient divisibility yields</p>
+<div class="math-display">\[v_2(u_j)\ge\lfloor j/2\rfloor h,\qquad
+v_3(u_j)\ge\lfloor(j+\delta)/3\rfloor h.\]</div>
+<p>The Taylor expansion at a second root \(w\), together with Legendre’s factorial-valuation formula, then bounds the excess closeness by</p>
+<div class="math-display">\[v_p(w-z)-\min(v_p(w),v_p(z))
+\le\frac1p+\frac{(p/(p-1)-v_p(z))_+}{p}\]</div>
+<p>when the valuations are equal; the excess is zero when they differ. The notation \(x_+=\max(x,0)\) is used here.</p>
+<p>The endpoint coefficient valuations control the sum of the deficits in this bound. At two, the monic coefficient of \(t^j\) has valuation</p>
+<div class="math-display">\[2(n-j)+s_2(j)-s_2(n)+v_2\binom{n+\alpha}{n-j}.\]</div>
+<p>The final binomial is two-integral. At three, in the coordinate \(z=1-t\), the exact valuation is</p>
+<div class="math-display">\[\frac32(n-j)+\frac12\bigl(s_3(2j+\delta)+s_3(n-j)-s_3(2n+\delta)\bigr).\]</div>
+<p>Subtract the linear term and take the lower convex hull. Its endpoint height is zero; its minimum is bounded below by the negative digit sum displayed above. The total positive variation of this convex hull is therefore at most that digit sum. By the Newton polygon theorem, this is precisely the sum of the root deficits. Summing the pairwise Taylor bound across the two factors proves the two resultant inequalities. The leading coefficients are units at two and three, so no additional leading-coefficient valuation enters.</p>
+<p>The real comparison uses the same endpoint valuations. Put</p>
+<div class="math-display">\[\begin{aligned}
+D_{2,n}&=n+\sum_{j=1}^n v_2(3j+\lambda),&T_2&=D_{2,n}\log2/n,\\
+D_{3,n}&=n+\sum_{j=1}^n v_3(2j+\mu),&T_3&=D_{3,n}\log3/n,\\
+L&=\log(e^{T_2}+e^{T_3}),&E&=\tfrac12\log2+\tfrac13\log3,\\
+J&=\tfrac12s_2(n)\log2+\tfrac16s_3(2n+\delta)\log3,&\gamma_n&=\kappa_n/g_n.
+\end{aligned}\]</div>
+<p>The Jacobi identity and positive quadrature weights give \(|y_n'(a)|\ge2\sqrt{C_n}\). The Vandermonde bound for \(k\) points of \((0,1)\), and Hölder’s inequality applied to the two endpoint products of \(A\), then combine with the local bounds to give Proposition 4.7:</p>
+<div class="math-display">\[\begin{aligned}
+\frac{\log R^{(6)}}k\ge{}&\log(2\gamma_n\sqrt{C_n})-J+(n-2k)L\\
+&-(n-k)(T_2+T_3+E)+\frac{2(k-1)^2}{k}\log2-\log k.
+\end{aligned}\]</div>
+<p>The endpoint allocation is optimized before estimating it. More explicitly, with \(x=k/n\), \(U=D_{2,A}\log2/k\) and \(V=D_{3,A}\log3/k\), the relevant expression is</p>
+<div class="math-display">\[(1-2x)\log(e^U+e^V)+x(U+V)-\min(U,T_2)-\min(V,T_3).\]</div>
+<p>For \(0\le x\le1/2\), its one-sided derivatives show that it is minimized at \((U,V)=(T_2,T_3)\). This removes the unknown distribution of endpoint valuations between the factors. Separate checks of the Taylor recurrence, the exact three-adic factorial formula, the convex-hull sign and this optimization reproduce the displayed inequalities.</p>
+</section>
+
+<section aria-labelledby="kz-irreducibility-all-degrees">
+<h2 id="kz-irreducibility-all-degrees">Why the irreducibility proof covers every degree</h2>
+<p>The infinite range and the finite bridge overlap. Both are consequences of the preceding resultant inequalities, with exact constants.</p>
+<h3>The infinite range: \(n\ge250000\)</h3>
+<p>The endpoint formulas and digit-sum bounds give \(C_n\ge1/3\), \(|T_2-T_3|&lt;3/10\), and, with \(L_* =\log(4+3\sqrt3)\), the necessary condition</p>
+<div class="math-display">\[S_n+\log g_n\ge n(L_*-E)-6\log(12n)\]</div>
+<p>for any proper factorization. The positive term depending on the factor degree can be dropped: its coefficient is</p>
+<div class="math-display">\[a_n=E-2\log\cosh((T_2-T_3)/2)&gt;\tfrac12,\]</div>
+<p>and \(a_nk+2\log2/k-\log k&gt;0\). The bound \(C_n\ge1/3\) follows directly from</p>
+<div class="math-display">\[\frac{C_{m+1}}{C_m}=1+\frac{\alpha\beta}{(m+1)(m+c+1)}:\]</div>
+<p>the ratio is at least one when \(\alpha\beta&gt;0\); otherwise the product of the losses is at least \(1-\sum_{m\ge1}(6m(m+1))^{-1}=5/6\).</p>
+<p>For comparison, the carry indicators give explicit prime intervals. For \(p\le n\), write \(j=\lfloor n/p\rfloor\). In the class \(p\equiv3+2\lambda\pmod6\), the supported intervals are</p>
+<div class="math-display">\[\left(\frac{6n+r}{6j+1},\frac nj\right],\qquad
+\left(\frac n{j+1},\frac{2n+\mu}{2j+1}\right];\]</div>
+<p>in the class \(p\equiv3-2\lambda\pmod6\), the interval is</p>
+<div class="math-display">\[\left(\frac n{j+1},\frac{3n+\lambda}{3j+1}\right].\]</div>
+<p>For \(p&gt;n\), content contributes in \((n,(3n+\lambda)/2]\) in the first class and \(((6n+r)/5,2n+\mu]\) in the second. Primes five, seven and eleven are handled separately by an upper bound \(\log385\).</p>
+<p>Retain the first six interval groups; all discarded primes are at most \(n/7\). Half the total length of the retained intervals has coefficient</p>
+<div class="math-display">\[Q_6=\frac{180556377763}{157066509600}&lt;\frac{23}{20}\]</div>
+<p>in \(n\), and the constant shifts contribute less than five. Bennett–Martin–O’Bryant–Rechnitzer, Corollary 1.7 and Theorem 1.9, supply</p>
+<div class="math-display">\[\begin{aligned}
+|\theta(x;6,a)-x/2|&\le2.072\sqrt x&& (1\le x\le4\cdot10^{13}),\\
+|\theta(x;6,a)-x/2|&lt;0.024x/\log x&& (x\ge10^6),
+\end{aligned}\]</div>
+<p>for \(a=1,5\). The first range uses their explicit identity \(x_2(6)=x_2(3)\). Every retained endpoint lies in the asserted range. Hanson’s bound \(\operatorname{lcm}(1,\ldots,N)&lt;3^N\) controls both the discarded primes and higher prime powers. In particular their contribution \(H(12n+5)=\sum_{p^h\le12n+5,\ h\ge2}\log p\) is less than \(11\sqrt n\). Appendix B.1 obtains</p>
+<div class="math-display">\[S_n+\log g_n&lt;\left(\frac{23}{20}+\frac{\log3}{7}\right)n+12+
+\begin{cases}95\sqrt n,&250000\le n\le10^{13},\\
+0.021n+33\sqrt n,&n&gt;10^{13}.
+\end{cases}\]</div>
+<p>On the other hand \(L_*-E&gt;3/2\). After adding \(6\log(12n)\), the upper bound divided by \(n\) is less than \(3/2\) throughout both ranges. All comparison errors decrease after their stated endpoints; the endpoint inequalities use rational upper and lower bounds for logarithms. This contradicts the necessary condition and proves the infinite range. The offline verifier also checks these rational constants and the interval endpoints.</p>
+<h3>The exact finite range</h3>
+<p>A factor-degree-free criterion is convenient below the cutoff. Define</p>
+<div class="math-display">\[\begin{aligned}
+c_2&=216n+48v_2(n!)-24s_2(n)-27D_{2,n}-192,\\
+c_3&=48v_3(n!)-22n-21D_{3,n}-8s_3(2n+\delta),\\
+\Delta_n&=\frac{c_2\log2+c_3\log3-21n\log7}{48}-T_0(n)-3Q(n).
+\end{aligned}\]</div>
+<p>For \(n\ge11\), the two inequalities</p>
+<div class="math-display">\[|D_{2,n}\log2-D_{3,n}\log3|\le\tfrac9{10}n,
+\qquad \Delta_n&gt;0\]</div>
+<p>exclude every proper factor. To obtain them from the real comparison, use weighted AM–GM with weights \(7/16,9/16\) to bound \(L\), and \(\log\cosh u\le u^2/2\) to keep the factor-degree term positive. Expanding the coefficients gives the displayed integers \(c_2,c_3\).</p>
+<p>Two separate exact implementations verified the inequalities for every parameter pair and \(1810\le n\le250000\). One uses truncated positive series for logarithms and direct interval updates. The other uses repeated squaring for binary logarithms and updates the first-level sum only at primes dividing \(n(3n+\lambda)(2n+\mu)(6n+r)\). All bounds are rounded outward using integers. In the smaller interval \(1810\le n\le8332\), the smallest certified \(\Delta_n/n\) is at least \(1531/10^6\); throughout \(8333\le n\le250000\), it is at least \(136734/10^6\). Thus the finite margin is strictly positive.</p>
+<p>For \(1\le n\le1809\), normalize by \(y_n(0)\), so the constant coefficient is one. Consecutive coefficients satisfy</p>
+<div class="math-display">\[\frac{c_{j+1}}{c_j}
+=\frac{(j-n)(6(n+j+1)+r)}{2(j+1)(3(j+1)+\lambda)}.\]</div>
+<p>If \(p=6(n+h)+r\) is prime, the first \(h\) coefficients are units and the rest have valuation one. The final Newton edge has height one and length \(n-h+1\). When \(2(h-1)&lt;n\), any smaller rational factor therefore has degree at most \(h-1\); if \(h=1\), the whole polynomial is locally irreducible. Full-degree squarefree reductions modulo primes greater than \(12n+5\) then eliminate every remaining factor degree by intersecting subset sums of the finite-field factor degrees. This exact replay covers all 7,236 parameter-degree pairs and uses 15,930 reductions. It does not assume irreducibility because a Galois group was expected.</p>
+<p>The small, middle and infinite arguments together cover every \(n\ge1\), with no unexplained interval left between them.</p>
+</section>
+
+<section aria-labelledby="kz-galois-infinite">
+<h2 id="kz-galois-infinite">The symmetric group in the infinite range</h2>
+<p>The group argument begins with the integral form</p>
+<div class="math-display">\[K_n^{\lambda,\mu}(X)=\sum_{j=0}^n\binom nj
+\prod_{k=j+1}^n(3k+\lambda)\prod_{k=1}^j(6n+r+6k)X^j.\]</div>
+<p>For a prime \(p\) with</p>
+<div class="math-display">\[6n+60&lt;p&lt;9n,\qquad p\equiv r\pmod6,\]</div>
+<p>exactly one factor in the second product equals \(p\); all other factors, the first product and the binomial coefficients are units. Put</p>
+<div class="math-display">\[k_0=(p-r)/6-n,\qquad d_p=n-k_0+1=2n+1-(p-r)/6.\]</div>
+<p>The coefficient valuations are zero before \(k_0\) and one thereafter. Reduction has degree \(k_0-1\). Its roots are simple: the endpoint values are units, and a repeated nonendpoint root would contradict the Jacobi differential equation in degree less than \(p\). The reversed polynomial consequently has one Eisenstein factor of degree \(d_p\), with all other roots unramified. Because \(d_p&lt;p\), tame inertia contains a single \(d_p\)-cycle. This is source Proposition 5.2, building on the Newton-polygon approach of Cullinan–Hajir.</p>
+<p>For \(n\ge10^6\), these cycles force \(S_n\) without requiring the cycle lengths themselves to be prime. Irreducibility gives transitivity. A single cycle moving more than half the roots has support equal to a union of whole blocks in any nontrivial block system: a block meeting a fixed point is fixed setwise and cannot contain the longer moved orbit. Therefore a block size \(b\) must divide every \(d_p\), forcing</p>
+<div class="math-display">\[p\equiv6+r\pmod{6b}.\]</div>
+<p>There are too many eligible primes for that restriction. Source Proposition 5.7 uses the explicit prime-counting bound</p>
+<div class="math-display">\[\left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|
+&lt;0.027\frac{x}{(\log x)^2}\quad(x\ge10^6,\ q\le10^5,\ (a,q)=1),\]</div>
+<p>from Bennett–Martin–O’Bryant–Rechnitzer. It gives more than \(1.26n/\log n\) eligible primes. Blocks of size two or three are excluded by a positive lower bound in a different reduced class modulo \(6b\); only moduli at most eighteen occur in these lower bounds. For \(4\le b\le n^{1/4}\), the short-interval Brun–Titchmarsh inequality and \(\varphi(6b)\ge8\) give fewer than \(1.125n/\log n\) primes in the forced class. For larger \(b\), counting integers gives fewer than \(0.25n/\log n\). Each possibility contradicts the lower bound. Hence the group is primitive.</p>
+<p>Every local cycle fixes at least nine points. Jones’s Corollary 1.3 therefore gives \(A_n\) inside the group. The same explicit prime estimate gives a prime in the class \(r+6\pmod{12}\); its \(d_p\) is even, so the group contains an odd permutation. It is exactly \(S_n\). The use of Jones’s theorem here includes its classification-of-finite-simple-groups input; it is not being replaced by the narrower prime-cycle form of Jordan’s theorem.</p>
+</section>
+
+<section aria-labelledby="kz-galois-finite">
+<h2 id="kz-galois-finite">The complete finite Galois bridge</h2>
+<p>For \(n&lt;10^6\), a direct replay supplies the missing cases. It uses the same index \(\ell=12n+e\) as Cullinan–Hajir. Their Theorem 1.6 says that, given irreducibility, a representation</p>
+<div class="math-display">\[\ell=p+6q,\qquad p,q\text{ prime},\qquad n/2&lt;q&lt;n-2\]</div>
+<p>forces \(S_n\). The Newton polygon gives a single \(q\)-cycle. Since \(q&gt;n/2\), a nontrivial block system is impossible, and Jordan’s theorem gives \(A_n\). Their nonsquare-discriminant result supplies the sign. The present finite replay also checks that sign directly: it finds an even integer \(d\), \(2\le d\le n\), for which \(\ell-6d\) is prime. Proposition 5.2 then supplies a single even cycle, hence an odd permutation. This additional witness avoids dependence on a separate finite discriminant computation.</p>
+<p>A complete sieve checks all four choices of \(e\) for every \(1\le n\le999999\). There are exactly 3,999,945 cases with a prime-pair witness, and each of them also has the even-cycle witness just described. Eight cases have degree one or two, where the asserted group follows immediately from irreducibility.</p>
+<p>The remaining 43 cases are in degrees at most 45. Their listed good primes give a squarefree factorization of type \((1,n-1)\), establishing primitivity, and another squarefree factorization with exactly one degree-two factor and all other factors of odd degree. An odd power of the latter Frobenius element is a single transposition. A primitive group containing a transposition is \(S_n\). The verifier checks degree preservation, squarefreeness and the entire factor-degree pattern; merely finding a quadratic factor would not suffice.</p>
+<p>The witnesses are the public companion file <a href="https://github.com/KhaiHoanMath/arithmetic-of-jacobi-polynomials/blob/4dcebb408099c46e16258b0129e8d108299f3a93/verification/kz_small_galois_primes.txt"><code>kz_small_galois_primes.txt</code></a>. Frobenius powers and polynomial gcds recover the factor degrees using exact arithmetic. The test uses no numerical roots and no general Galois-group routine. Its range overlaps the infinite theorem at the explicit cutoff and completes the Galois determination for every degree.</p>
+</section>
+
+<section aria-labelledby="kz-references-verification">
+<h2 id="kz-references-verification">Sources, verification and the meaning of the status</h2>
+<p>The complete theorem is credited to Nguyen-Dang’s public manuscript. The Atlas status records that its stated scope has a checked proof chain, including all finite dependencies. It does not imply journal peer review or a formal verification of every argument.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.35364v1">Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, v1 (2026)</a>: Theorem 1.1; Lemmas 2.1–2.2 for the moment identity and projective bound; §4, pp. 21–28, for the four-family irreducibility comparison; Propositions B.1–B.2, pp. 49–54, for the complete degree range; Proposition 5.2, pp. 29–30, Proposition 5.7, pp. 32–33, and Theorem 5.12, p. 35, for the group.</li>
+<li><a href="https://doi.org/10.1090/proc/13212">Cullinan–Hajir, <em>Algebraic properties of Kaneko–Zagier lifts of supersingular polynomials</em>, Proc. AMS 145 (2017), 2291–2304</a>: Definition 2.3 and Lemma 2.4 identify the normalization; Theorem 1.6 gives the prime-pair group criterion; Remark 4.6 reports the earlier finite computations. The <a href="https://faculty.bard.edu/cullinan/papers/supersingular_final.pdf">author’s PDF</a> has these locators on pp. 3, 2 and 7 respectively. The Atlas replay checks the precise finite range needed here independently of the earlier billion-index computation.</li>
+<li><a href="https://doi.org/10.1215/ijm/1552442669">Bennett–Martin–O’Bryant–Rechnitzer, <em>Explicit bounds for primes in arithmetic progressions</em>, Illinois J. Math. 62 (2018), 427–532</a>: Corollary 1.7, pp. 433–434, and Theorem 1.9, pp. 434–435. The published explicit ranges are used as stated.</li>
+<li><a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, <em>The large sieve</em>, Mathematika 20 (1973), 119–134</a>: Theorem 2, equation (1.10), p. 121, is the short-interval Brun–Titchmarsh estimate.</li>
+<li><a href="https://doi.org/10.1017/S000497271300049X">Jones, <em>Primitive permutation groups containing a cycle</em>, Bull. Aust. Math. Soc. 89 (2014), 159–165</a>: Theorem 1.1 is Jordan’s prime-cycle theorem; Corollary 1.3 covers a nontrivial single cycle with at least three fixed points.</li>
+<li><a href="https://doi.org/10.4153/CMB-1972-007-7">Hanson, <em>On the product of the primes</em>, Canad. Math. Bull. 15 (1972), 33–37</a>: Theorem 1 supplies the least-common-multiple estimate.</li>
+<li><a href="https://dlmf.nist.gov/18.5.E7">NIST DLMF 18.5.7–18.5.8</a> and <a href="https://dlmf.nist.gov/18.8">Table 18.8.1</a>: finite Jacobi coefficients and differential equation.</li>
+</ul>
+<p>The offline audit runner is <code>python scripts/check_kz_complete.py</code>. It checks the hashes of the vendored companion files before importing them, then runs the small irreducibility range, one complete exact logarithmic range, the rational infinite-cutoff constants and the full finite group bridge. The independent logarithmic implementation used for a second audit can also be run with <code>--cross-check-logarithms</code>. All source files are pinned to companion commit <code>4dcebb408099c46e16258b0129e8d108299f3a93</code>; no network access is required for replay. Python–FLINT supplies exact finite-field arithmetic in the small irreducibility check. The other finite checks use the Python standard library.</p>
+</section>

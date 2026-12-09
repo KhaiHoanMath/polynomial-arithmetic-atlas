@@ -14,6 +14,12 @@ function insertSection(html,section){
   return html.replace(marker,section+marker);
 }
 
+function newCatalogueEntry(row,sources,math){
+  if(!row.definition||!row.field||!row.topic||!row.insertBefore)throw Error('A new entry needs a definition, field, topic and insertion point: '+row.id);
+  const refs=sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('');
+  return `<article class="named-entry" id="item-${row.id}" data-named-entry data-search="${esc(plain([row.title,row.definition,row.topic].join(' ')))}" data-topic="${esc(row.topic)}" data-outcome="Irreducible in stated scope" data-irr="Proved" data-gal="Proved" data-review="Proof audited" data-contribution="${esc(JSON.stringify(['Proof in these notes']))}"><div class="named-definition"><p class="named-topic">${esc(row.topic)}</p><h2><a href="#item-${row.id}">${esc(row.title)}</a></h2><p>${math(row.definition)}</p><p class="named-field"><strong>Base field</strong> ${math(row.field)}</p></div><div class="named-result"><h3>Irreducibility / factorization</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-result"><h3>Galois group</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-entry-footer"><div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span><span class="named-author">Khai-Hoan Nguyen-Dang</span><details><summary>Contribution and attribution</summary><p></p></details></div><p class="named-proof-links"><strong>Proof notes:</strong></p><details class="named-references"><summary>References and review scope</summary><ul>${refs}</ul><p><strong>Review record:</strong></p></details></div></article>`;
+}
+
 const editions=[
   {folder:'2026-12-07',manifest:'entries.json',slug:'continuation-2026-12-07',
    title:'Prime-power Padé polynomials, Stern towers and further exact groups',
@@ -239,7 +245,47 @@ const editions=[
    title:'Finite Fano problems: complete generic Galois groups',
    relatedChapters:['round2-geometry','fano-lines-uniform-groups'],
    supersedes:['fano-lines-uniform-groups'],
-   description:'A uniform proof of irreducibility and exact arithmetic and geometric groups for every finite generic Fano problem, with the two classical Weyl exceptions.'}
+   description:'A uniform proof of irreducibility and exact arithmetic and geometric groups for every finite generic Fano problem, with the two classical Weyl exceptions.'},
+  {folder:'2026-12-09-continuation',manifest:'central-binomial-complete.json',slug:'central-binomial-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Central-binomial Taylor polynomials: exact groups in every degree',
+   relatedChapters:['guide'],
+   description:'A complete proof of irreducibility, the exact alternating degrees, every symmetric group, and the number-field and reduction criteria.'},
+  {folder:'2026-12-09-continuation',manifest:'catalan-complete.json',slug:'catalan-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Catalan Taylor polynomials: the symmetric group in every degree',
+   relatedChapters:['guide'],
+   description:'The complete irreducibility and symmetric-group proofs, including the two-block Frobenius argument, exact finite bridge and number-field extension.'},
+  {folder:'2026-12-09-continuation',manifest:'radau-complete.json',slug:'radau-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Gauss–Radau polynomials: irreducibility and full groups in every degree',
+   relatedChapters:['guide','legendre-complete-groups','lobatto-complete-groups'],
+   description:'An all-degree theorem for both uniform-weight Radau families, proved by a specialized resultant comparison and local symmetric-group witnesses.'},
+  {folder:'2026-12-09-continuation',manifest:'tutte-parallel.json',slug:'tutte-parallel-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Tutte parallel extensions: a complete generic group theorem',
+   relatedChapters:['geometric'],
+   description:'Full geometric and arithmetic symmetric groups outside finitely many rational hyperplanes, including all common factors of the multiplicities.'},
+  {folder:'2026-12-09-continuation',manifest:'kaneko-zagier-complete.json',slug:'kaneko-zagier-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Kaneko–Zagier polynomials: all four families in every degree',
+   relatedChapters:['guide'],
+   description:'The checked complete irreducibility and symmetric-group proof, including both endpoint estimates, explicit infinite cutoffs and every finite certificate.'},
+  {folder:'2026-12-09-continuation',manifest:'half-integral-complete.json',slug:'half-integral-taylor-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Three half-integral Taylor sequences: complete groups in every degree',
+   relatedChapters:['guide','central-binomial-complete-groups'],
+   description:'Every square-root Taylor section has symmetric group; the parameters three-halves and five-halves have complete alternating-or-symmetric classifications in every degree.'},
+  {folder:'2026-12-09-continuation',manifest:'cube-root-complete.json',slug:'cube-root-taylor-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Cube-root Taylor polynomials: the symmetric group in every degree',
+   relatedChapters:['guide','half-integral-taylor-complete-groups'],
+   description:'A complete all-degree proof using two Nagura primes, an explicit modulus-18 prime estimate, every finite bridge and the exact discriminant.'},
+  {folder:'2026-12-09-continuation',manifest:'general-binomial-complete.json',slug:'binomial-effective-classification',
+   dateLabel:'9 December 2026',
+   title:'Rational binomial sections: an effective eventual classification',
+   relatedChapters:['guide','central-binomial-complete-groups','half-integral-taylor-complete-groups'],
+   description:'A checked explicit threshold, exact alternating-or-symmetric group over every number field, and exact leading constant for the exceptional degree count.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -272,16 +318,22 @@ export async function applyNamedUpdates(context){
     ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
     ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
     ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
+    ['three-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 3/2'],
+    ['five-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 5/2'],
     ['borisov-abc-polynomials','Borisov abc-polynomials'],
     ['borosmoll-polynomials','Boros–Moll polynomials'],
     ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials'],
+    ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
     ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
+    ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
     ['constant-coefficient-geometric-sum-pencils','Constant-coefficient geometric-sum pencils'],
     ['coordinate-double-discriminant','Coordinate double discriminants'],
+    ['cube-root-taylor-polynomials','Cube-root Taylor polynomials'],
     ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
     ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
     ['first-order-reed-muller-weights','First-order Reed–Muller weight enumerators'],
     ['gauss-lobatto-legendre','Gauss–Lobatto node polynomials'],
+    ['gauss-radau-legendre','Gauss–Radau node polynomials'],
     ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
     ['goncarov-independent-nodes','Gončarov polynomials'],
     ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
@@ -292,6 +344,7 @@ export async function applyNamedUpdates(context){
     ['heun-higher-order','Higher-order Heun–Van Vleck polynomials'],
     ['higher-plane-polynomials-of-finite-fano-problems','Higher-plane polynomials of finite Fano problems'],
     ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs'],
+    ['kaneko-zagier','Kaneko–Zagier polynomials'],
     ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics'],
     ['legendre-parity','Legendre polynomials: full signed groups'],
     ['line-polynomials-of-finite-fano-problems','Line polynomials of finite Fano problems'],
@@ -304,6 +357,7 @@ export async function applyNamedUpdates(context){
     ['narayana-polynomials-type-b','Narayana polynomials: type B'],
     ['necklace-generic-levels','Necklace polynomials: generic levels'],
     ['necklace-at-six-times-a-prime','Necklace polynomials: noncyclotomic residuals'],
+    ['nonintegral-binomial-taylor-polynomials','Nonintegral binomial Taylor polynomials: effective eventual classification'],
     ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials'],
     ['perron-s-dominant-coefficient-trinomials','Perron trinomials'],
     ['polynomials-with-stern-number-coefficients','Polynomials with Stern-number coefficients'],
@@ -311,8 +365,10 @@ export async function applyNamedUpdates(context){
     ['riley-twist-variable-meridian-trace','Riley polynomials with variable meridian trace'],
     ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
     ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
+    ['square-root-taylor-polynomials','Square-root Taylor polynomials'],
     ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
     ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials'],
+    ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions'],
     ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials: two rows'],
     ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions']
   ];
@@ -347,8 +403,14 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   let catalogue=pages['named-polynomials.html']();
   for(const row of update.entries){
     if(!/^[a-z0-9-]+$/.test(row.id))throw Error('Invalid update entry ID');
+    if(!catalogue.includes(`id="item-${row.id}"`)){
+      if(!/^[a-z0-9-]+$/.test(row.insertBefore??''))throw Error('Invalid insertion point for '+row.id);
+      const before=new RegExp(`<article\\b[^>]*\\bid="item-${row.insertBefore}"[^>]*>`);
+      catalogue=once(catalogue,before,opening=>newCatalogueEntry(row,update.sources,math)+opening,`${row.id} insertion point`);
+    }
     const pattern=new RegExp(`<article\\b[^>]*\\bid="item-${row.id}"[^>]*>[\\s\\S]*?<\\/article>`,'g');
     catalogue=once(catalogue,pattern,article=>{
+      if(row.field)article=once(article,/<p class="named-field">[\s\S]*?<\/p>/,`<p class="named-field"><strong>Base field</strong> ${math(row.field)}</p>`,`${row.id} base field`);
       for(const [key,label]of [['irreducibility','Irreducibility / factorization'],['galois','Galois group']]){
         if(!row[key])continue;
         const result=new RegExp(`(<div class="named-result"><h3>${label}<\\/h3><span[^>]*>[^<]*<\\/span><p>)[\\s\\S]*?(<\\/p><\\/div>)`);
@@ -371,7 +433,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
         else article=once(article,/<div class="named-entry-footer">/,x=>x+`<p class="named-note">${math(row.note)}</p>`,`${row.id} footer`);
       }
       article=once(article,/(<summary>Contribution and attribution<\/summary><p>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+math(row.attribution)+b,`${row.id} attribution`);
-      article=once(article,/(<p class="named-proof-links">)[\s\S]*?(<\/p>)/,whole=>whole.replace('</p>',' · '+row.sections.map(s=>`<a href="${page}#${s.id}">${esc(s.title)}</a>`).join(' · ')+'</p>'),`${row.id} proof links`);
+      article=once(article,/(<p class="named-proof-links">)[\s\S]*?(<\/p>)/,whole=>whole.replace('</p>',(whole.includes('<a ')?' · ':' ')+row.sections.map(s=>`<a href="${page}#${s.id}">${esc(s.title)}</a>`).join(' · ')+'</p>'),`${row.id} proof links`);
       article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' Proof audited. '+math(row.review)+b,`${row.id} review`);
       article=article.replace(/data-review="[^"]*"/,'data-review="Proof audited"');
       article=article.replace(/data-contribution="([^"]*)"/,(_,old)=>{
@@ -390,6 +452,8 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     },row.id);
   }
   catalogue=catalogue.replace(/\d+ proof chapters/,`${chapterCount} proof chapters`);
+  const entryCount=[...catalogue.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)].length;
+  catalogue=catalogue.replace(/\b\d+ scoped entries\b/g,`${entryCount} scoped entries`).replace(/<strong>\d+ entries<\/strong>/,`<strong>${entryCount} entries</strong>`);
   pages['named-polynomials.html']=()=>catalogue;
 
   const bodies=await Promise.all(update.proofFiles.map(file=>{
