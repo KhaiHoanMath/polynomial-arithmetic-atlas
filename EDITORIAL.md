@@ -199,3 +199,13 @@ Build checks validate citations, rendered mathematics and local destinations.
 The public review contains the full 39-family assessment and the wider
 section-specific source comparisons. The two 8 December reviews remain dated
 historical records with links to the superseding review.
+
+## Continued methods audit · 9 December 2026
+
+The subsequent audit is recorded in literature/reviews/2026-12-09-methods.md.
+It preserves the initial same-day review with its commit provenance, rechecks
+the five additional Pasternack/Bateman/Hermite/Padé/Jacobi constructions against
+their exact predecessors, and adds the Apéry bounded-certificate transfer and
+the joint Lê–Nguyen-Dang equal-level spectral witnesses. Earlier version
+counts in this log describe those versions. The README and current review
+give the completed edition's counts and decisions.

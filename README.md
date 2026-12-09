@@ -4,7 +4,7 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 9 December
-2026 contains 79 articles, 121 questions, 477 references, and 20 connected diagrams
+2026 contains 82 articles, 121 questions, 500 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
@@ -12,7 +12,7 @@ recorded in the entries.
 ## Method contributions · 9 December 2026
 
 The [methods page](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html#new-methods)
-explains twelve additional proof constructions in the public work of Khai-Hoan
+explains fifteen specific proof constructions in the public work of Khai-Hoan
 Nguyen-Dang and his coauthors,
 with exact hypotheses, derivations and predecessor comparisons. The review adds
 articles on the Jacobi two-endpoint resultant comparison, the Laguerre Padé
@@ -20,7 +20,11 @@ factor inequality, Pasternack’s signed folded moments, Bateman’s divided-pow
 Wronskian, and the constrained multiple-Hermite cubic deformation. The four earlier
 entries receive sharper statements and attribution. Three further articles explain
 mixed-content Schur splitting with Dang Tuan Hiep, and Chern-flow bundle assembly
-and finite-matroid Chern certificates with Zhenpeng Wang.
+and finite-matroid Chern certificates with Zhenpeng Wang. The continued audit adds the
+Apéry transfer from bounded certificates to every admissible dyadic width,
+equal-level spectral witnesses with Trí Minh Lê, and uniform quadratic
+character compensation in marked semiabelian families. The satellite-identity
+comparison keeps the cubic-trinomial formulas at result level.
 
 The [public review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/review.html#review-of-method-contributions)
 covers every one of the 39 highlighted families. The detailed
