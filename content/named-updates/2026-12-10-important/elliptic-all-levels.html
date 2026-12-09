@@ -1,0 +1,224 @@
+<section aria-labelledby="elliptic-all-levels">
+<h2 id="elliptic-all-levels">Complete division and modular polynomials at every level</h2>
+<p>Two classical polynomial constructions on elliptic curves admit a complete answer in the following two integer-parameter families:</p>
+\[
+ \begin{aligned}
+ E^{A}_t &amp;: y^2+y=x^3-x+6t,\\
+ E^{B}_t &amp;: y^2+y=x^3+x^2+66t,
+ \end{aligned}
+ \qquad t\in\mathbb Z.
+ \tag{EC.1}
+\]
+<p>There is no omitted integer parameter. The theorem also applies to the two additional curves in the table below, and to every quadratic twist of any curve just listed. The discriminants in the table refer to the displayed models.</p>
+<div class="table-wrap"><table><thead><tr><th>Curve</th><th>Equation</th><th>\(\Delta\)</th><th>\(c_4\)</th></tr></thead><tbody>
+<tr><td>\(E_{37}=E^A_0\)</td><td>\(y^2+y=x^3-x\)</td><td>\(37\)</td><td>\(48\)</td></tr>
+<tr><td>\(E_{43}=E^B_0\)</td><td>\(y^2+y=x^3+x^2\)</td><td>\(-43\)</td><td>\(16\)</td></tr>
+<tr><td>\(E_{389}\)</td><td>\(y^2+y=x^3+x^2-2x\)</td><td>\(389\)</td><td>\(112\)</td></tr>
+<tr><td>\(E_{5077}\)</td><td>\(y^2+y=x^3-7x+6\)</td><td>\(5077\)</td><td>\(336\)</td></tr>
+</tbody></table></div>
+<p>For a curve \(E\) in (EC.1) or the table, let \(d\) be the signed squarefree part of \(\Delta\). We will prove that \(d\equiv5\pmod8\), \(3\nmid d\), and \(|d|&gt;1\). Thus \(d\) is already a fundamental quadratic discriminant. Write \(\chi_d=(d/\,\cdot\,)\) for its primitive quadratic character of conductor \(|d|\), and put \(M=2|d|\).</p>
+<p>For every integer \(N\ge2\), define the primitive division polynomial by</p>
+\[
+ F_{E,N}(X)=
+ \prod_{\substack{P\in E(\overline{\mathbb Q})\\
+                  \operatorname{ord}(P)=N}/\{\pm1\}}
+ (X-x(P))\in\mathbb Q[X].
+ \tag{EC.2}
+\]
+<p>It is monic; its coefficients need not be integral. Clearing denominators does not change its irreducibility or splitting field. For the classical cyclic-isogeny modular polynomial, put</p>
+\[
+ \mathcal M_{E,N}(Y)=\Phi_N(j(E),Y)\in\mathbb Q[Y].
+ \tag{EC.3}
+\]
+<p>Let \(\epsilon:\mathrm{GL}_2(\mathbb F_2)\simeq S_3\to\{\pm1\}\) be the sign on the three nonzero vectors. The following finite matrix group is completely explicit:</p>
+\[
+ G_d(N)=
+ \begin{cases}
+ \mathrm{GL}_2(\mathbb Z/N\mathbb Z),&amp;M\nmid N,\\
+ \{g\in\mathrm{GL}_2(\mathbb Z/N\mathbb Z):
+       \epsilon(g\bmod2)=\chi_d(\det g)\},&amp;M\mid N.
+ \end{cases}
+ \tag{EC.4}
+\]
+<p><strong>Theorem.</strong> Both (EC.2) and (EC.3) are irreducible over \(\mathbb Q\) for every \(N\ge2\), for every integer \(t\) in either family, and for all the listed individual curves. For \(N\ge3\), their exact Galois groups, including their permutation actions, are</p>
+\[
+ \begin{aligned}
+ \operatorname{Gal}(F_{E,N}/\mathbb Q)
+   &amp;=G_d(N)/\{I,-I\},
+ &amp;\deg F_{E,N}
+   &amp;=\frac{N^2}{2}\prod_{\ell\mid N}(1-\ell^{-2}),\\
+ \operatorname{Gal}(\mathcal M_{E,N}/\mathbb Q)
+   &amp;=G_d(N)/\{aI:a\in(\mathbb Z/N\mathbb Z)^\times\},
+ &amp;\deg\mathcal M_{E,N}
+   &amp;=N\prod_{\ell\mid N}(1+\ell^{-1}).
+ \end{aligned}
+ \tag{EC.5}
+\]
+<p>The first action is on primitive vectors modulo one global sign; the second is on primitive cyclic lines. At \(N=2\), both polynomials have degree three and group \(S_3\). In particular every prime-power level has the full indicated general-linear or projective general-linear quotient, including powers of primes of bad reduction. At mixed levels the sole correction is exactly the relation in (EC.4).</p>
+<p>If \(\eta=2\) when \(M\mid N\), and \(\eta=1\) otherwise, the group orders for \(N\ge3\) are</p>
+\[
+ \frac{N^4}{2\eta}
+       \prod_{\ell\mid N}(1-\ell^{-1})(1-\ell^{-2}),
+ \qquad
+ \frac{N^3}{\eta}\prod_{\ell\mid N}(1-\ell^{-2}),
+ \tag{EC.6}
+\]
+<p>respectively. These statements give the whole group at every composite level; individual prime images alone would not determine that answer.</p>
+</section>
+
+<section aria-labelledby="elliptic-small-primes">
+<h2 id="elliptic-small-primes">Uniform semistability and every prime image</h2>
+<p>We use Serre’s published Proposition 21, with its full hypotheses: for a semistable elliptic curve over \(\mathbb Q\), if the image on \(E[\ell]\) is not \(\mathrm{GL}_2(\mathbb F_\ell)\), and either \(\ell\notin\{2,3,5\}\) or some bad-prime valuation \(v_q(j)\) is not divisible by \(\ell\), then the two Jordan–Hölder characters are \(1\) and the cyclotomic character. Consequently</p>
+\[
+ \ell\mid\#E(\mathbb F_p)
+ \quad\text{for every good }p\ne\ell.
+ \tag{EC.7}
+\]
+<p>The valuation condition for \(2,3,5\) is essential. We verify it for two and three, and give a separate Frobenius proof at five. See <a href="https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf">Serre, <em>Propriétés galoisiennes des points d’ordre fini des courbes elliptiques</em>, Proposition 21, pp. 306–307</a>.</p>
+<p>For the two families, set \(s=24t+1\) and \(r=264t+1\), respectively. Direct invariant calculations give</p>
+\[
+ \begin{array}{c|c|c}
+ &amp;c_4&amp;\Delta\\\hline
+ E^A_t&amp;48&amp;64-27s^2\\
+ E^B_t&amp;16&amp;-r(27r+16).
+ \end{array}
+ \tag{EC.8}
+\]
+<p>Both discriminants are five modulo eight and are prime to three. They are nonzero. At every prime dividing \(\Delta\), the invariant \(c_4\) is a unit, so the displayed integral model is minimal and has multiplicative reduction. It has good reduction elsewhere and is semistable. An odd square is one modulo eight and its negative is seven, so neither discriminant is a square or minus a square. In particular, some bad prime has odd discriminant valuation.</p>
+<p><strong>The first discriminant is never a cube.</strong> This holds for every odd integer \(s\). Suppose \(64-27s^2=c^3\). Then \(c\) is odd and \(c\equiv1\pmod3\), so write \(c=4-3a\) with \(a\) odd. Factoring the difference of cubes gives</p>
+\[
+ a(3a^2-12a+16)=3s^2.
+ \tag{EC.9a}
+\]
+<p>Reduction modulo three forces \(a=3b\), with \(b\) odd. Therefore</p>
+\[
+ b(27b^2-36b+16)=s^2,
+ \qquad 27b^2-36b+16=27(b-2/3)^2+4&gt;0.
+ \tag{EC.9b}
+\]
+<p>It follows that \(b&gt;0\). The two positive factors are coprime, since their gcd is \(\gcd(b,16)=1\). Thus \(b=u^2\) and \(27u^4-36u^2+16=v^2\) for odd \(u\). But the left side is seven modulo sixteen, which is not a square. This contradiction proves the claim.</p>
+<p><strong>The second discriminant is never a cube.</strong> For every odd integer \(r\), the integers \(r\) and \(27r+16\) are coprime. If their negative product were a cube, both signed factors would be cubes: \(r=a^3\), \(27r+16=b^3\). Then \(b^3\equiv16\equiv7\pmod9\), impossible because the cube residues are \(0,1,8\). Hence some bad prime in each family has discriminant valuation not divisible by three.</p>
+<p>The good reductions at two and three are independent of \(t\); for the second family, reduction at eleven is independent of \(t\) as well. Direct point counts give</p>
+\[
+ \begin{array}{c|cc|c}
+ &amp;\#E(\mathbb F_2)&amp;\#E(\mathbb F_3)&amp;\text{additional count}\\\hline
+ E^A_t&amp;5&amp;7&amp;\text{not needed}\\
+ E^B_t&amp;5&amp;6&amp;\#E(\mathbb F_{11})=9.
+ \end{array}
+ \tag{EC.10}
+\]
+<p>Since \(v_q(j)=-v_q(\Delta)\) at every bad prime, the preceding nonpower arguments verify Serre’s valuation hypotheses for \(\ell=2,3\). For \(\ell=2\), use the odd count at three in the first family and at eleven in the second. For \(\ell=3\), use the count five at two. For \(\ell\ge7\), the coprime counts at two and three contradict (EC.7). This proves surjectivity at every prime except possibly five.</p>
+<p><strong>The image at five.</strong> Frobenius at two has trace \(-2\) and determinant two, so modulo five its eigenvalues are one and two. Its projective order is four. Frobenius at three has determinant three and trace \(u=2\) or \(u=3\) modulo five. If \(z\) is the ratio of its two eigenvalues, then</p>
+\[
+ z+z^{-1}=u^2/3-2=1,
+ \qquad z^2-z+1=0.
+ \tag{EC.11a}
+\]
+<p>Thus \(z\) has order six. The projective image is a subgroup of the classical group \(\mathrm{PGL}_2(\mathbb F_5)\simeq S_5\) containing elements of orders four and six. It is all of \(S_5\), by the following elementary argument. A four-cycle forces an orbit of size at least four. If the group were intransitive, the remaining point would be fixed by every element, whereas an order-six permutation in \(S_5\) has cycle type \((3,2)\) and no fixed point. The group is therefore transitive, so its order is divisible by five as well as four and six. Its order is consequently 60 or 120. The unique index-two subgroup of \(S_5\) is \(A_5\), which has no element of order four. Thus the order is 120 and the group is \(S_5\).</p>
+<p>The exceptional isomorphism used here also has a short elementary proof. The faithful action of \(\mathrm{PGL}_2(\mathbb F_5)\) on six projective points embeds this order-120 group as an index-six subgroup of \(S_6\). The coset action of \(S_6\) is faithful: its kernel is normal and contained in a group of order 120, whereas every nontrivial normal subgroup of \(S_6\) contains \(A_6\). This action identifies the index-six subgroup with a point stabilizer, hence with \(S_5\). See <a href="https://abel.math.harvard.edu/~elkies/M122.23/proj.html">Elkies, <em>Projective groups, spaces, geometry</em></a>.</p>
+<p>Finally, if \(B\) is the mod-five Frobenius matrix at three, its characteristic polynomial is \(T^2-uT+3\), with \(u=2\) or \(3\). The Cayley–Hamilton identity gives</p>
+\[
+ B^6=3I.
+ \tag{EC.11b}
+\]
+<p>Since three generates \(\mathbb F_5^\times\), the image contains the entire scalar center. Together with its full projective image, this proves that it is \(\mathrm{GL}_2(\mathbb F_5)\). As an independent finite certificate, diagonalize Frobenius at two as \(\operatorname{diag}(1,2)\); the verifier enumerates all forty possible Frobenius-at-three matrices of the two stated traces and determinant three and checks that each pair generates all 480 matrices. This check needs no choice of a relative Frobenius eigenbasis.</p>
+<p>For \(E_{389}\) and \(E_{5077}\), the discriminants are prime, their \(c_4\)-invariants are units at the unique bad prime, and the bad valuation is one. Thus Serre’s small-prime hypotheses all hold directly. Their counts are respectively \(5,6\) at two and three, with \(\#E_{389}(\mathbb F_5)=9\), and \(5,7\) at two and three. The same divisibility contradiction proves every prime image is full.</p>
+<p>All curves in the theorem have a bad prime at which \(j\) has negative valuation, so \(j\) is not an algebraic integer and the curves have no complex multiplication. Finally, removing an odd square factor from \(\Delta\equiv5\pmod8\) preserves that residue. This proves \(d\equiv5\pmod8\), \(3\nmid d\), and \(|d|&gt;1\), as used in the theorem.</p>
+</section>
+
+<section aria-labelledby="elliptic-inertia">
+<h2 id="elliptic-inertia">The complete image at level seventy-two</h2>
+<p>Surjectivity at prime levels does not by itself justify an assertion at every prime power or mixed level. We supply the extra argument explicitly.</p>
+<p><strong>Tate inertia.</strong> Let \(q\) be a multiplicative-reduction prime, let \(m=v_q(\Delta_{\min})\), and let \(n\) be prime to \(q\). In a suitable basis, the image of inertia on \(E[n]\) contains exactly the unipotent parameters \(m\mathbb Z/n\mathbb Z\):</p>
+\[
+ \left\{
+ U(ma)=
+ \begin{pmatrix}1&amp;ma\\0&amp;1\end{pmatrix}
+ :a\in\mathbb Z/n\mathbb Z
+ \right\}.
+ \tag{EC.12}
+\]
+<p>To see the assertion needed here, pass to the maximal unramified extension, where the multiplicative curve becomes a split Tate curve. Its Tate parameter \(Q\) has valuation \(m\); its unit part has all prime-to-\(q\) roots in that field. The inertia action on an \(n\)-th root of \(Q\) therefore has Kummer parameter \(m\) times a tame character surjecting onto \(\mathbb Z/n\mathbb Z\). Roots of unity are unramified and the possible nonsplit quadratic twist is unramified, so neither alters this inertia calculation. This is the standard Tate description; see <a href="https://wstein.org/edu/Fall2003/252/references/darmon-diamond-taylor/Darmon-Diamond-Taylor-Fermats_Last_Theorem.pdf">Darmon–Diamond–Taylor, author version of 24 May 2000, §2.2, Proposition 2.12</a>.</p>
+<p><strong>Two transvections.</strong> Over \(R=\mathbb Z/\ell^a\mathbb Z\), suppose a subgroup contains every \(U(b)\) and an element \(g=\left(\begin{smallmatrix}a&amp;b\\c&amp;d\end{smallmatrix}\right)\) with \(c\) a unit. Writing \(\delta=\det g\), the element \(h=U(-a/c)g\) satisfies</p>
+\[
+ h=\begin{pmatrix}0&amp;-\delta/c\\c&amp;d\end{pmatrix},
+ \qquad
+ hU(z)h^{-1}
+ =\begin{pmatrix}1&amp;0\\-c^2\delta^{-1}z&amp;1\end{pmatrix}.
+ \tag{EC.13}
+\]
+<p>Thus all lower unipotents \(V(z)\) occur too. These upper and lower matrices generate \(\mathrm{SL}_2(R)\): if the first upper-left entry is not a unit, a row addition makes it a unit; elimination then reduces to a diagonal matrix, and</p>
+\[
+ \operatorname{diag}(u,u^{-1})
+ =U(u)V(-u^{-1})U(u)\,U(-1)V(1)U(-1).
+ \tag{EC.14}
+\]
+<p>In particular, irreducibility modulo \(\ell\) supplies the required \(g\), because some group element must move the line fixed by \(U\).</p>
+<p>For every curve in the theorem, some bad prime \(q_2&gt;3\) has odd discriminant valuation, and some bad prime \(q_3&gt;3\) has discriminant valuation prime to three. For the two families this was proved by the elementary noncube arguments and the residue modulo eight; for the two additional curves the unique valuation is one. Apply (EC.12) at level \(72=8\cdot9\). Raising the \(q_2\)-inertia matrices to the ninth power gives a full \(U(\mathbb Z/8\mathbb Z)\) in the first factor and the identity in the second. Raising the \(q_3\)-inertia matrices to the eighth power gives the identity in the first factor and a full \(U(\mathbb Z/9\mathbb Z)\) in the second.</p>
+<p>The two Tate bases can be chosen independently in the two Chinese-remainder factors. Conjugation by an element moving the fixed line modulo two generates the full supported \(\mathrm{SL}_2(\mathbb Z/8\mathbb Z)\), by (EC.13)–(EC.14). Conjugation by an element moving the fixed line modulo three generates the full supported \(\mathrm{SL}_2(\mathbb Z/9\mathbb Z)\). Those moving elements exist because the prime images have already been proved full. Thus</p>
+\[
+ \mathrm{SL}_2(\mathbb Z/72\mathbb Z)
+ \subseteq \rho_{E,72}(G_{\mathbb Q}).
+ \tag{EC.15}
+\]
+<p>The determinant is the cyclotomic character by the Weil pairing, and hence surjects onto \((\mathbb Z/72\mathbb Z)^\times\). Therefore the image at seventy-two is the whole general linear group.</p>
+<p>Nathan Jones’s <a href="https://homepages.math.uic.edu/~ncjones/almostall.pdf"><em>Almost all elliptic curves are Serre curves</em>, Lemma 5</a> states that no exceptional prime together with full image at seventy-two suffices for a curve over \(\mathbb Q\) to be a Serre curve. We have verified both hypotheses. Its adelic image is consequently the index-two subgroup determined by the quadratic field \(\mathbb Q(\sqrt{\Delta})=\mathbb Q(\sqrt d)\).</p>
+</section>
+
+<section aria-labelledby="elliptic-image-actions">
+<h2 id="elliptic-image-actions">The quadratic relation and the two exact root actions</h2>
+<p>The sign of the mod-two action is the character of the discriminant field of the two-torsion cubic, namely \(\mathbb Q(\sqrt d)\). The same character is \(\chi_d\) of the determinant, because the determinant gives the action on roots of unity. For a Serre curve these describe the whole adelic image. Jones, §4 and §5.3, equation (27), gives precisely its projection (EC.4): the relation is visible exactly when \(2|d|\mid N\). If that divisibility fails, at least one factor carrying a nontrivial part of the character is absent, so a lift can adjust that factor and the projection is all of \(\mathrm{GL}_2(\mathbb Z/N\mathbb Z)\).</p>
+<p><strong>Transitivity, including the index-two case.</strong> The full general linear group is transitive on primitive vectors: each such vector extends to a basis. When \(M\mid N\), write the defining character of \(G_d(N)\) as \(\lambda(g)=\epsilon(g\bmod2)\chi_d(\det g)\). The matrix \(U(1)\) fixes \(e_1\), has determinant one, and induces a transposition on the three nonzero vectors modulo two. Thus \(\lambda(U(1))=-1\). If \(g\) sends \(e_1\) to a prescribed primitive vector and has \(\lambda(g)=-1\), replace it by \(gU(1)\). It still sends \(e_1\) to that vector and now belongs to \(G_d(N)\). Hence \(G_d(N)\) is transitive on primitive vectors, on their opposite pairs, and on primitive cyclic lines.</p>
+<p><strong>Division roots.</strong> On a Weierstrass curve, \(x(P)=x(Q)\) exactly when \(Q=\pm P\). The first transitivity statement proves irreducibility of (EC.2). If a matrix fixes every primitive vector modulo sign, its values at \(e_1,e_2\) make it diagonal with entries in \(\{1,-1\}\). Applying it to \(e_1+e_2\) makes the two signs equal. Thus the kernel is exactly \(\{I,-I\}\) for \(N\ge3\), and trivial for \(N=2\). Both scalar signs belong to \(G_d(N)\). This proves the first group in (EC.5).</p>
+<p><strong>Modular roots.</strong> Cyclic subgroups \(C\subset E[N]\) correspond to primitive cyclic lines. Different such subgroups have different quotient \(j\)-invariants. Indeed, if \(E/C_1\) and \(E/C_2\) were isomorphic, compose one quotient isogeny with an isomorphism to give two degree-\(N\) maps \(E\to E'\). Since \(E\) has no complex multiplication, \(\operatorname{Hom}(E,E')\) is a free group of rank one. Writing the two maps as integer multiples of its generator, equality of their degrees forces those multiples to differ only by sign. Their kernels are then equal. Therefore (EC.3) is separable and its roots are exactly the primitive cyclic lines, with the stated transitive action.</p>
+<p>A matrix fixing every primitive cyclic line fixes the lines of \(e_1\), \(e_2\), and \(e_1+e_2\). The first two conditions make it diagonal and the third makes its diagonal entries equal. Thus the kernel consists exactly of all scalar units. Every such scalar lies in \(G_d(N)\), since its determinant is a square and its mod-two reduction is the identity. This proves the second group in (EC.5). Counting primitive vectors and dividing by two or by \(\varphi(N)\), respectively, gives the degree formulas. Counting invertible matrices and dividing by the two kernels gives (EC.6).</p>
+</section>
+
+<section aria-labelledby="elliptic-factorizations">
+<h2 id="elliptic-factorizations">Whole division polynomials, twists, and explicit examples</h2>
+<p>The exact-order distinction makes the reducible cases transparent. Let \(B_{E,N}\) be the monic polynomial of the distinct abscissas of all nonzero \(N\)-torsion points. Then</p>
+\[
+ B_{E,N}(X)=\prod_{\substack{d\mid N\\d&gt;1}}F_{E,d}(X).
+ \tag{EC.16}
+\]
+<p>Every factor on the right is irreducible, and different exact orders have disjoint roots. This is the complete irreducible factorization, so \(B_{E,N}\) is irreducible exactly when \(N\) is prime. Its splitting field is the same as that of \(F_{E,N}\): the action on all nonzero \(N\)-torsion abscissas has the same scalar-sign kernel, which is already detected on primitive vectors.</p>
+<p>For standard Weierstrass division polynomials \(\psi_N\), let \(\psi_2=2y+a_1x+a_3\). Then the usual normalized expressions are</p>
+\[
+ B_{E,N}=
+ \begin{cases}
+ \psi_N/N,&amp;N\text{ odd},\\
+ \psi_N\psi_2/(2N),&amp;N\text{ even}.
+ \end{cases}
+ \tag{EC.17}
+\]
+<p>For even \(N\), \(\psi_N\) is \(\psi_2\) times a polynomial in \(x\), while \(\psi_2^2=4x^3+b_2x^2+2b_4x+b_6\). Thus (EC.17) is a monic polynomial in \(x\) in both cases. Formula (EC.16) also constructs every primitive polynomial recursively, using only exact polynomial division.</p>
+<p>At level three, the following quartics are irreducible with group \(S_4=\mathrm{GL}_2(\mathbb F_3)/\{\pm I\}\):</p>
+\[
+ \begin{array}{c|l}
+ E_{37}&amp;3X^4-6X^2+3X-1\\
+ E_{43}&amp;3X^4+4X^3+3X+1\\
+ E_{389}&amp;3X^4+4X^3-12X^2+3X-3\\
+ E_{5077}&amp;3X^4-42X^2+75X-49\\
+ E^A_t&amp;3X^4-6X^2+3(24t+1)X-1\\
+ E^B_t&amp;3X^4+4X^3+3(264t+1)X+(264t+1).
+ \end{array}
+ \tag{EC.18}
+\]
+<p>At level five, the division polynomial has degree twelve and group \(\mathrm{GL}_2(\mathbb F_5)/\{\pm I\}\) of order 240. The modular polynomial has degree six and group \(\mathrm{PGL}_2(\mathbb F_5)\simeq S_5\), of order 120, in its degree-six action. At level \(74\) for \(E_{37}\), the quadratic correction is present: the division degree is 2052 and the group order is 2733264; the modular degree is 114 and the group order is 151848.</p>
+<p>For a nonsquarefree example, \(E^A_{77}\) has \(\Delta=-92307563=-37^2\cdot67427\), with \(67427\) prime. Its fundamental discriminant is therefore \(d=-67427\), and the mixed-level correction starts at \(N=134854\). No squarefree-discriminant hypothesis is imposed.</p>
+<p>A quadratic twist multiplies the torsion representation by a quadratic scalar character. This disappears in both quotient actions. Equivalently, after passing to short Weierstrass form, the isomorphism with a twist changes \(x\) by a nonzero rational scaling; in general Weierstrass coordinates it is a rational affine change. Thus primitive division polynomials for twists have the same splitting fields, and the modular polynomials are unchanged because \(j\) is unchanged. The theorem therefore extends to all quadratic twists without requiring the twisted curve itself to satisfy the semistability argument.</p>
+<p>Both parameter families contain infinitely many distinct \(j\)-invariants. In the first, equality of discriminants at two integer parameters forces either equality of parameters or \(t+u=-1/12\), which is impossible. In the second, the alternative reflection would give \(t+u=-70/7128\), again impossible. The two families have disjoint \(j\)-sets: equality would give \(\Delta_A=27\Delta_B\), contradicting \(3\nmid\Delta_A\).</p>
+</section>
+
+<section aria-labelledby="elliptic-all-level-sources">
+<h2 id="elliptic-all-level-sources">Attribution and exact verification</h2>
+<p>The maximality of the classical seeds \(E_{37}\) and \(E_{43}\) is not a new discovery. Serre treats them in §§5.5.6–5.5.7 of his 1972 paper and gives the all-level description for \(E_{37}\) in §5.6. Cojocaru–Grant–Jones explicitly list both as Serre curves near the beginning of <a href="https://www.alinacarmencojocaru.com/cojocaru-grant-jones-2011.pdf"><em>One-parameter families of elliptic curves over \(\mathbb Q\) with maximal Galois representations</em>, Proc. London Math. Soc. 103 (2011), 654–675</a>.</p>
+<p>The Atlas deduction here is the explicit assembly of the two unrestricted integer progressions, the elementary noncube arguments, the explicit mod-five Frobenius proof, the local proof of the seventy-two condition, and the complete polynomial consequences at every level. It includes the mixed-level quadratic correction, both action kernels, the full factorization of the nonprimitive polynomial, and quadratic twists. No claim of historical priority is made for the parameter progressions or these consequences.</p>
+<ul>
+<li><a href="https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf">Jean-Pierre Serre, <em>Propriétés galoisiennes des points d’ordre fini des courbes elliptiques</em></a>, Invent. Math. 15 (1972), 259–331: Proposition 21, pp. 306–307; the seed examples and their all-level relation in §§5.5–5.6.</li>
+<li><a href="https://homepages.math.uic.edu/~ncjones/almostall.pdf">Nathan Jones, <em>Almost all elliptic curves are Serre curves</em></a>, Trans. Amer. Math. Soc. 362 (2010), 1547–1570: Lemma 5, and §4 with §5.3, equation (27).</li>
+<li><a href="https://wstein.org/edu/Fall2003/252/references/darmon-diamond-taylor/Darmon-Diamond-Taylor-Fermats_Last_Theorem.pdf">Henri Darmon, Fred Diamond and Richard Taylor, <em>Fermat’s Last Theorem</em></a>, author version of 24 May 2000: Tate uniformization in §1.1, and the local representation in §2.2, Proposition 2.12.</li>
+<li><a href="https://math.mit.edu/classes/18.783/2025/LectureNotes5.pdf">Andrew V. Sutherland, 18.783 Lecture 5</a>, 18 September 2025: division polynomials and the multiplication-by-\(N\) isogeny.</li>
+</ul>
+<p>The standard-library verifier <code>scripts/check_elliptic_all_levels.py</code> independently calculates the Weierstrass invariants, point counts, the noncube identities and residue obstructions, small division polynomials and factor degrees, and finite matrix identities used in the proof. Its checks concern exact finite inputs. The unbounded assertion rests on the written argument and the cited theorems, not on a scan through parameters or torsion levels. The certificate data are in <code>content/named-updates/2026-12-10-important/elliptic-all-levels-certificates.json</code>.</p>
+</section>

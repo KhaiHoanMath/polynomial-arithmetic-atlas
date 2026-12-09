@@ -9,6 +9,50 @@ across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
 
+## Three further complete proofs · 10 December 2026
+
+The latest continuation adds three independently reviewed proof chapters.
+
+- **Lommel polynomials at order one half.** Every even-index polynomial is
+  irreducible. Its exact signed Galois group is selected by two explicit
+  integer square tests, using a factorial coefficient formula and a Hankel
+  determinant. The proof establishes the whole even-weight sign kernel in
+  every degree by a fourth-order differential equation and tame inertia.
+  Every index congruent to four modulo eight has the full wreath product.
+  [Complete even-index theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/lommel-half-even-complete-groups.html).
+- **Elliptic division and modular polynomials at every level.** For every
+  integer `t`, both `y²+y=x³−x+6t` and
+  `y²+y=x³+x²+66t` give irreducible primitive division polynomials and
+  irreducible specialized classical modular polynomials at every `N>=2`.
+  Their exact matrix-quotient groups include the single mixed-level quadratic
+  relation; all quadratic twists and two additional classical curves are
+  covered. Nonprimitive division polynomials receive their full irreducible
+  factorization. The proof checks the small-prime hypotheses in Serre's
+  Proposition 21 and proves the complete image modulo 72 before applying
+  Jones's theorem. The classical seeds are expressly credited.
+  [Complete all-level theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/elliptic-all-levels-groups.html).
+- **Frobenius–Euler cubics at every rational shape.** The cubic is irreducible
+  with group `S3` for every rational `u` outside `0,1,-1`. The two defined
+  exceptional shapes have groups `1` and `C2`. A full cubic-field 2-descent
+  determines the rational points on `Y²=X³−51X+142`; no rank oracle or
+  height cutoff is used.
+  [Complete rational-shape classification](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/frobenius-cubic-complete-groups.html).
+
+The three additional standard-library verifiers are required in both CI
+workflows:
+
+```sh
+python3 scripts/check_lommel_half_even_complete.py
+python3 scripts/check_elliptic_all_levels.py
+python3 scripts/check_frobenius_cubic_complete.py
+```
+
+The broad Lommel, higher-degree Frobenius–Euler and general non-CM elliptic
+records retain their existing partial scopes. Four new records state the
+complete theorems precisely. The site continues to publish rendered pages
+and display assets only; authored sources and certificates remain repository
+build inputs. See the [proof review](literature/reviews/2026-12-10-important-families.md).
+
 ## Complete families · 10 December 2026
 
 Five further proof chapters give complete classifications on explicitly stated
@@ -73,7 +117,8 @@ python3 scripts/check_windmill_residue_complete.py
 ```
 
 They run as independent jobs in both validation and publication workflows.
-Deployment waits for all seven and the existing full build/check job. The
+Deployment waits for these seven, the three later verifiers above, and the
+existing full build/check job. The
 broader arbitrary-parameter catalogue records keep their partial statuses;
 twelve separately scoped records are complete. These are unrefereed Atlas
 proofs and attributed applications, with no unsupported historical-priority

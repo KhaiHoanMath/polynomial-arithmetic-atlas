@@ -1,0 +1,264 @@
+<section aria-labelledby="frobenius-cubic-theorem">
+<h2 id="frobenius-cubic-theorem">Every rational shape of the Frobenius–Euler cubic</h2>
+<p>Use the normalization</p>
+\[
+ \frac{1-u}{e^t-u}e^{xt}
+ =\sum_{n\ge0}H_n(x\mid u)\frac{t^n}{n!},
+ \qquad u\in\mathbb Q\setminus\{1\}.
+ \tag{FC.1}
+\]
+<p>This is the convention in <a href="https://doi.org/10.1186/s13662-018-1526-x">Araci–Acikgoz, Definition 1</a>. We determine the arithmetic of the cubic for <em>every</em> rational shape, with no height or denominator bound.</p>
+<p><strong>Complete theorem.</strong> If \(u\in\mathbb Q\setminus\{0,1,-1\}\), then \(H_3(x\mid u)\) is irreducible over \(\mathbb Q\) and its exact Galois group on its three roots is \(S_3\). The exceptional defined shapes are</p>
+\[
+ \begin{aligned}
+ H_3(x\mid0)&amp;=(x-1)^3,\\
+ H_3(x\mid-1)&amp;=(x-\tfrac12)(x^2-x-\tfrac12).
+ \end{aligned}\tag{FC.2}
+\]
+<p>Their splitting groups are respectively trivial and \(C_2\), the latter acting on the two roots in \(\mathbb Q(\sqrt3)\) and fixing \(1/2\). The shape \(u=1\) is excluded by the defining generating function. There are no cyclic irreducible cubic specializations.</p>
+<p>The proof below reduces rational reducibility to rational points on one elliptic curve and determines those points by a fully explicit 2-descent. Every finite input is displayed or bounded explicitly and is replayed by a Python standard-library verifier. The broad arithmetic Frobenius–Euler entry, which also asks for all higher degrees, retains its separate partial status. This is an unrefereed Atlas proof of the complete rational-shape cubic statement; no historical priority claim is made.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-curve">
+<h2 id="frobenius-cubic-curve">A rational root is a rational point on one curve</h2>
+<p>Expansion of (FC.1) gives</p>
+\[
+ H_3(x\mid u)=x^3-\frac3{1-u}x^2
+ +\frac{3(1+u)}{(1-u)^2}x
+ -\frac{1+4u+u^2}{(1-u)^3}.
+ \tag{FC.3}
+\]
+<p>The invertible rational affine substitution \(z=(1-u)x-1\) gives</p>
+\[
+ (1-u)^3H_3\!\left(\frac{z+1}{1-u}\mathrel{\big|}u\right)
+ =P_u(z):=z^3+3uz-u(1+u).
+ \tag{FC.4}
+\]
+<p>If \(z\in\mathbb Q\) is a root, then</p>
+\[
+ u^2+(1-3z)u-z^3=0,
+ \qquad v:=2u+1-3z,
+ \qquad v^2=4z^3+9z^2-6z+1.
+ \tag{FC.5}
+\]
+<p>Consequently \(X=4z+3\), \(Y=4v\) is a rational point on</p>
+\[
+ E:\quad Y^2=X^3-51X+142.
+ \tag{FC.6}
+\]
+<p>Conversely every finite rational point of (FC.6) recovers a rational pair satisfying (FC.5) through \(z=(X-3)/4\), \(v=Y/4\), and \(u=(v-1+3z)/2\). We will prove</p>
+\[
+ E(\mathbb Q)=\{O,(3,4),(3,-4)\}.
+ \tag{FC.7}
+\]
+<p>The two finite points give \(z=0\) and respectively \(u=0,-1\). Thus (FC.7) proves the desired irreducibility: a cubic over a field is reducible exactly when it has a root in that field.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-field">
+<h2 id="frobenius-cubic-field">The auxiliary cubic field has class number one</h2>
+<p>Let</p>
+\[
+ K=\mathbb Q(\theta),\qquad \theta^3+3\theta+2=0,
+ \qquad \alpha=-6+2\theta-3\theta^2.
+ \tag{FC.8}
+\]
+<p>The rational root test makes \(T^3+3T+2\) irreducible. Reduction by this relation gives \(\alpha^3-51\alpha+142=0\). Since \(\alpha\notin\mathbb Q\), this is its minimal polynomial. The two polynomial discriminants are \(-216\) and \(-13824\); only the primes 2 and 3 occur.</p>
+<p>We first verify directly that \(\mathcal O_K=\mathbb Z[\theta]\). Write</p>
+\[
+ \begin{aligned}
+ T(a,b,c)&amp;=\operatorname{Tr}(a+b\theta+c\theta^2)=3a-6c,\\
+ S(a,b,c)&amp;=3a^2-12ac+3b^2+6bc+9c^2,\\
+ N(a,b,c)&amp;=\operatorname{N}(a+b\theta+c\theta^2)\\
+ &amp;=a^3-6a^2c+3ab^2+6abc+9ac^2-2b^3-6bc^2+4c^3.
+ \end{aligned}\tag{FC.9}
+\]
+<p>Here \(S\) is the second elementary symmetric function of the three embeddings. The characteristic polynomial of \((a+b\theta+c\theta^2)/p\) is</p>
+\[
+ Z^3-\frac{T(a,b,c)}p Z^2
+ +\frac{S(a,b,c)}{p^2}Z-\frac{N(a,b,c)}{p^3}.
+ \tag{FC.10}
+\]
+<p>If a prime \(p\) divided the index of \(\mathbb Z[\theta]\), there would be an algebraic integer of this form with \(0\le a,b,c&lt;p\) and \((a,b,c)\ne(0,0,0)\). The index squared divides 216, so only \(p=2,3\) need consideration. At \(p=2\), integral trace forces \(a=0\), and the three remaining nonzero pairs \((b,c)=(1,0),(0,1),(1,1)\) give \(S\equiv3,1,2\pmod4\). At \(p=3\), the nonzero triples satisfying \(9\mid S\), together with their norms modulo 27, are exactly</p>
+\[
+\begin{array}{c|rrrrrrrr}
+ (a,b,c)&amp;(0,0,1)&amp;(0,0,2)&amp;(0,1,1)&amp;(0,2,2)&amp;(1,0,1)&amp;(1,1,1)&amp;(2,0,2)&amp;(2,2,2)\\\hline
+ N\bmod27&amp;4&amp;5&amp;23&amp;22&amp;8&amp;9&amp;10&amp;18.
+\end{array}\tag{FC.11}
+\]
+<p>None has integral norm after division by 27. This excludes both primes from the index, proving the integral-basis assertion.</p>
+<p>The field has one real and two complex embeddings, because \(3T^2+3&gt;0\) on the real line. Minkowski’s ideal-class bound is</p>
+\[
+ \frac4\pi\frac{3!}{3^3}\sqrt{216}
+ =\frac{16\sqrt6}{3\pi}&lt;5.
+ \tag{FC.12}
+\]
+<p>For example \(\sqrt6&lt;5/2\), \(\pi&gt;3\) already give the strict upper bound \(40/9&lt;5\). Every ideal class therefore has a representative of integral norm at most four. The classical bound is <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf">Milne, <em>Algebraic Number Theory</em>, version 3.08, Theorem 4.3, printed p. 70</a>.</p>
+<p>Modulo two the defining polynomial is \(T(T+1)^2\); modulo three it is \((T-1)^3\). There are exactly two prime ideals above two, each of norm two, and one above three, of norm three. They are all principal, as witnessed by</p>
+\[
+ N(\theta)=-2,\qquad N(\theta+1)=2,
+ \qquad N(\theta^2-\theta+3)=3.
+ \tag{FC.13}
+\]
+<p>The first two principal primes are distinct, since an ideal cannot contain both \(\theta\) and \(\theta+1\). A prime ideal of norm four cannot occur: the displayed quotient \(\mathcal O_K/2\mathcal O_K\) has only the two degree-one residue fields. Thus every ideal of norm at most four factors into these principal primes. The class number is one.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-units">
+<h2 id="frobenius-cubic-units">An explicit unit lemma with 405 finite cases</h2>
+<p>Take \(\theta\) to be the real root of (FC.8), and put</p>
+\[
+ U=1+\theta-\theta^2.
+ \tag{FC.14}
+\]
+<p>Formula (FC.9) gives \(N(U)=1\), so \(U\) is a unit. Direct rational evaluation of the defining cubic gives</p>
+\[
+ -\frac35&lt;\theta&lt;-\frac{59}{100},
+ \qquad \frac1{25}&lt;U&lt;\frac1{16}.
+ \tag{FC.15}
+\]
+<p>We prove \(\mathcal O_K^\times=\{\pm U^j:j\in\mathbb Z\}\). Given any unit, change its sign to make its real embedding positive, and multiply by a power of \(U\) to place its real value \(\eta\) in \([U,1)\). The norm is then \(+1\), and each complex embedding has absolute value \(\eta^{-1/2}&lt;5\). Write \(\eta=a+b\theta+c\theta^2\) with integers \(a,b,c\).</p>
+<p>The nonreal roots of the defining cubic have the form \(\beta=-\theta/2+it\), \(\overline\beta\), where \(t^2=3+3\theta^2/4\). Put \(k=b-c\theta\). The imaginary part of \(a+b\beta+c\beta^2\) is \(tk\), so</p>
+\[
+ |k|&lt;\frac5{\sqrt3}&lt;3.
+ \tag{FC.16}
+\]
+<p>The real embedding and the real part of the complex embedding are</p>
+\[
+ \eta=a+k\theta+2c\theta^2,
+ \qquad \Re(\eta^\beta)=a-\frac{\theta k}2-3c-c\theta^2.
+ \tag{FC.17}
+\]
+<p>Subtracting and applying (FC.15)–(FC.16) gives</p>
+\[
+ \begin{aligned}
+ |c|&amp;&lt;\frac{1+5+(3/2)(3/5)3}{3(1+(59/100)^2)}&lt;3,\\
+ |b|&amp;&lt;3+2\cdot\frac35&lt;5,\\
+ |a|&amp;&lt;1+4\cdot\frac35+2\cdot\frac9{25}&lt;5.
+ \end{aligned}\tag{FC.18}
+\]
+<p>Integrality gives \(|c|\le2\), \(|a|,|b|\le4\). Substitution in the explicit integer norm (FC.9), for all \(5\cdot9\cdot9=405\) triples in this box, gives precisely</p>
+\[
+ \{(a,b,c): |a|,|b|\le4,\ |c|\le2,\ N(a,b,c)=1\}
+ =\{(1,0,0),(1,1,-1)\}.
+ \tag{FC.19}
+\]
+<p>This small finite lemma is reproduced by the verifier using the determinant of the multiplication matrix, independently of the displayed norm formula. It is also specified by the following exhaustive integer loop:</p>
+<pre><code>solutions = []
+for a in range(-4, 5):
+    for b in range(-4, 5):
+        for c in range(-2, 3):
+            if N(a, b, c) == 1:
+                solutions.append((a, b, c))
+assert solutions == [(1, 0, 0), (1, 1, -1)]</code></pre>
+<p>The two elements are \(1,U\). The interval \([U,1)\) excludes 1, so the normalized unit is \(U\). Undoing the normalization proves the asserted full unit group. In particular, no unverified fundamental-unit computation is used.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-descent">
+<h2 id="frobenius-cubic-descent">The descent has only four candidate square classes</h2>
+<p>For a finite rational point \(P=(X,Y)\) of (FC.6), define</p>
+\[
+ \delta(P)=[X-\alpha]\in K^\times/K^{\times2},
+ \qquad \delta(O)=1.
+ \tag{FC.20}
+\]
+<p>There is no rational point with \(Y=0\), since the cubic in (FC.6) is irreducible. We recall directly why \(\delta\) is a homomorphism with kernel \(2E(\mathbb Q)\). If a line meets the cubic in three points, evaluation of its intersection polynomial at \(\alpha\) shows that the product of the three quantities \(X_i-\alpha\) is a square. Tangencies are included by intersection multiplicity; the vertical-line case is immediate. This proves the homomorphism property under the chord-and-tangent group law.</p>
+<p>Conversely suppose \(X-\alpha=\gamma^2\) in \(K\). If \(\alpha_i\) and \(r_i\) are the three conjugates of \(\alpha\) and \(\gamma\), change the sign of \(\gamma\) so that \(r_1r_2r_3=-Y\). Put \(s_1=r_1+r_2+r_3\), \(s_2=r_1r_2+r_1r_3+r_2r_3\). These are rational. The point</p>
+\[
+ Q=(X+s_2,-Y-s_1s_2)
+ \tag{FC.21}
+\]
+<p>lies on \(E\), and its tangent has slope \(-s_1\); direct substitution using \(r_i^2=X-\alpha_i\) and \(\sum\alpha_i=0\) gives \(2Q=P\). These polynomial identities are checked symbolically by the verifier. Thus (FC.20) embeds \(E(\mathbb Q)/2E(\mathbb Q)\) into \(K^\times/K^{\times2}\). This is the elementary cubic-field form of classical 2-descent; <a href="https://www.mathe2.uni-bayreuth.de/stoll/talks/short-course-descent.pdf">Stoll, <em>Descent on elliptic curves</em>, §1.1</a>, gives the general Kummer-map framework.</p>
+<p>The norm \(N(X-\alpha)=Y^2\) is a nonzero rational square. Moreover, at every prime ideal above a rational prime \(p\ne2,3\), the valuation of \(X-\alpha\) is even. To see this, first suppose \(v_p(X)&lt;0\). The equation of \(E\) gives \(2v_p(Y)=3v_p(X)\), so \(v_p(X)\) is even; integrality of \(\alpha\) then gives an even valuation for \(X-\alpha\). If \(v_p(X)\ge0\) and a prime ideal divides \(X-\alpha\), use</p>
+\[
+ Y^2=(X-\alpha)(X^2+\alpha X+\alpha^2-51).
+ \tag{FC.22}
+\]
+<p>The second factor reduces to \(3\alpha^2-51\), which is a unit at that prime ideal because the discriminant of the minimal polynomial of \(\alpha\) has no prime divisor other than 2 and 3. Hence the first factor has even valuation as well.</p>
+<p>Class number one and the unit lemma now make every possible class a product, with exponents zero or one, of</p>
+\[
+ -1,\quad U,\quad \theta,\quad\theta+1,
+ \quad\pi:=\theta^2-\theta+3.
+ \tag{FC.23}
+\]
+<p>The norm-square condition forces the exponent of \(\pi\) to be zero, the exponents of \(\theta\) and \(\theta+1\) to agree, and the exponent of \(-1\) to equal that common exponent. Therefore there are only four candidate classes:</p>
+\[
+ 1,\quad A=-\theta(\theta+1),\quad U,
+ \quad AU=-3\theta-5\theta^2.
+ \tag{FC.24}
+\]
+</section>
+
+<section aria-labelledby="frobenius-cubic-local">
+<h2 id="frobenius-cubic-local">Nine parity rows exclude every nontrivial class</h2>
+<p>Suppose \(\delta(P)=[d]\), with \(d=A,U,AU\). Clearing denominators in \(X-\alpha=d\gamma^2\) yields integers \(a,b,c,w\), with \(w\ne0\) and \(\gcd(a,b,c,w)=1\), such that</p>
+\[
+ X-\alpha=d\frac{(a+b\theta+c\theta^2)^2}{w^2}.
+ \tag{FC.25}
+\]
+<p>Equate the coefficients of \(\theta\) and \(\theta^2\), using (FC.8). The result is \(Q_1=Q_2=0\), with the following explicit quadratic forms:</p>
+\[
+\begin{array}{c|l}
+d&amp;\text{quadratic equations}\\\hline
+A&amp;Q_1=-a^2+5b^2-21c^2+6ab+10ac-14bc+2w^2\\
+ &amp;Q_2=-a^2+3b^2-7c^2-2ab+6ac+10bc-3w^2\\[2pt]
+U&amp;Q_1=a^2-b^2-5c^2+8ab-2ac-28bc+2w^2\\
+ &amp;Q_2=-a^2+4b^2-14c^2+2ab+8ac-2bc-3w^2\\[2pt]
+AU&amp;Q_1=-3a^2+19b^2-87c^2+30ab+38ac-78bc+2w^2\\
+ &amp;Q_2=-5a^2+15b^2-39c^2-6ab+30ac+38bc-3w^2.
+\end{array}\tag{FC.26}
+\]
+<p>All mixed-term coefficients are even, so each value modulo four depends only on the parities of the variables. A primitive integer vector has at least one odd coordinate. The following table exhausts the nonzero parity vectors satisfying both equations modulo two:</p>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>\((a,b,c,w)\bmod2\)</th><th>\((Q_1,Q_2)\bmod4\)</th></tr></thead><tbody>
+<tr><td>\(A\)</td><td>\((0,1,1,0)\)</td><td>\((2,2)\)</td></tr>
+<tr><td>\(A\)</td><td>\((1,0,1,0)\)</td><td>\((0,2)\)</td></tr>
+<tr><td>\(A\)</td><td>\((1,1,0,0)\)</td><td>\((2,0)\)</td></tr>
+<tr><td>\(U\)</td><td>\((0,1,1,0)\)</td><td>\((2,0)\)</td></tr>
+<tr><td>\(U\)</td><td>\((1,0,1,1)\)</td><td>\((0,2)\)</td></tr>
+<tr><td>\(U\)</td><td>\((1,1,0,1)\)</td><td>\((2,2)\)</td></tr>
+<tr><td>\(AU\)</td><td>\((0,1,1,0)\)</td><td>\((2,2)\)</td></tr>
+<tr><td>\(AU\)</td><td>\((1,0,1,0)\)</td><td>\((0,2)\)</td></tr>
+<tr><td>\(AU\)</td><td>\((1,1,0,0)\)</td><td>\((2,0)\)</td></tr>
+</tbody></table></div>
+<p>No row gives \((0,0)\) modulo four. Thus none of the three nontrivial candidate classes is the image of a rational point. We conclude that</p>
+\[
+ E(\mathbb Q)/2E(\mathbb Q)=0.
+ \tag{FC.27}
+\]
+</section>
+
+<section aria-labelledby="frobenius-cubic-points">
+<h2 id="frobenius-cubic-points">The full rational point set</h2>
+<p>The Mordell–Weil theorem makes \(E(\mathbb Q)\) a finitely generated abelian group. Hence (FC.27) forces its rank to be zero and its torsion order to be odd. This is the only global finiteness theorem needed; see <a href="https://www.mathe2.uni-bayreuth.de/stoll/talks/short-course-descent.pdf">Stoll, §1, printed p. 2</a>.</p>
+<p>The model (FC.6) has good reduction at 5 and 7. Direct counts give</p>
+\[
+ \#E(\mathbb F_5)=3,\qquad \#E(\mathbb F_7)=9.
+ \tag{FC.28}
+\]
+<p>For transparency, the numbers of affine points over each successive \(X\)-coordinate are \((0,0,0,2,0)\) modulo five and \((2,2,0,2,2,0,0)\) modulo seven; include the point at infinity. Reduction at a good prime is injective on torsion of order prime to that prime. Applying this at 5 and 7 shows that the rational torsion order divides 3: the first count allows only 3 and a possible 5-primary part, and the second excludes the latter. The reduction statement is the first corollary under “Reduction of torsion points” in <a href="https://public.websites.umich.edu/asnowden/teaching/2013/679/L08.html">Snowden, <em>Elliptic curves over DVRs</em></a>.</p>
+<p>The point \(P=(3,4)\) belongs to \(E(\mathbb Q)\). Its tangent slope is \((3\cdot3^2-51)/(2\cdot4)=-3\), and the doubling formula gives \(2P=(3,-4)=-P\). Thus \(P\) has order three, proving (FC.7). This point determination is an algebraic descent computation. It uses neither an analytic rank calculation nor an assertion of the Birch–Swinnerton-Dyer conjecture.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-group">
+<h2 id="frobenius-cubic-group">A congruence excludes every cyclic cubic group</h2>
+<p>The discriminant of (FC.4) is</p>
+\[
+ \operatorname{disc}(P_u)=-27u^2(u^2+6u+1).
+ \tag{FC.29}
+\]
+<p>For rational \(u\ne0\), it is nonzero: \(u^2+6u+1=0\) has the irrational roots \(-3\pm2\sqrt2\). Its square class is \(-3(u^2+6u+1)\). Write \(u=a/b\) with coprime integers \(a,b\), \(b\ne0\). If this square class were trivial, there would be a rational number \(w\) satisfying</p>
+\[
+ w^2=-3(a^2+6ab+b^2).
+ \tag{FC.30}
+\]
+<p>Since its square is an integer, \(w\) is an integer. Modulo three, (FC.30) gives \(3\mid w\); division by three then gives \(a^2+b^2\equiv0\pmod3\). The only way a sum of two squares is zero modulo three is that both are zero. Hence \(3\mid a,b\), contrary to coprimality.</p>
+<p>Thus every irreducible cubic in the theorem has nonsquare discriminant. A transitive subgroup of \(S_3\) is \(C_3\) or \(S_3\), and it lies in \(A_3\) exactly when the discriminant is a square. The exact group is therefore \(S_3\). The affine substitution (FC.4) preserves the splitting field and root action, so this proves the stated group for \(H_3\). Direct factorization yields the two cases in (FC.2), completing every defined rational shape.</p>
+</section>
+
+<section aria-labelledby="frobenius-cubic-verification">
+<h2 id="frobenius-cubic-verification">Dependencies, attribution and exact verification</h2>
+<p>The construction supplied here is the specific rational-root reduction (FC.4)–(FC.6), the explicit descent over \(\mathbb Q(\theta)\), and the congruence excluding square discriminants. The proof invokes the classical Minkowski ideal-class bound, Mordell–Weil finite generation, elementary cubic-field 2-descent, and good-reduction injection for prime-to-residue-characteristic torsion. The homomorphism and halving steps of the descent are proved above. Araci–Acikgoz supplies the polynomial convention, not the irreducibility or group conclusion.</p>
+<p>The three-point rational set is consistent with the existing database identification <a href="https://www.lmfdb.org/EllipticCurve/Q/54/a/2">LMFDB 54.a2, Cremona 54a3</a>, whose short model is (FC.6). The database is an identification and comparison source; no rank, point-completeness or class-group output is imported into this proof.</p>
+<p>The companion files are <code>scripts/check_frobenius_cubic_complete.py</code> and <code>content/named-updates/2026-12-10-important/frobenius-cubic-certificates.json</code>. Run</p>
+<pre><code>python scripts/check_frobenius_cubic_complete.py</code></pre>
+<p>The standard-library script checks the cubic transformation, curve identity and discriminant as polynomial identities; derives the halving identities symbolically; checks the 33 possible integral-basis corrections at 2 and 3; proves the displayed norm formula by a symbolic determinant; checks all 405 bounded unit candidates; reconstructs the four norm-square candidates; derives the three pairs of quadratic forms by multiplication in \(\mathbb Q[T]/(T^3+3T+2)\); checks every primitive parity row and every primitive residue vector modulo four; and checks the two reduction counts and the order-three point. The rational inequalities underlying the finite bounds are checked exactly. Every finite lemma used in this note is therefore reproducible with integer and rational arithmetic. The arbitrary-rational-parameter conclusion follows from the complete descent, not from testing a finite list of shapes.</p>
+<p>Prepared and source-checked on 10 December 2026 in the Atlas’s local date. Original exposition and contributed application: Khai-Hoan Nguyen-Dang. Classical results retain the attribution given above; the new application is presented as an unrefereed complete proof.</p>
+</section>

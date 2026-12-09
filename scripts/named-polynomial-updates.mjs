@@ -360,7 +360,22 @@ const editions=[
    dateLabel:'10 December 2026',
    title:'Stern seeds and Newman pentanomials: every positive power substitution',
    relatedChapters:['euler','arithmetic','binary-stern-arithmetic','quadrinomial-and-stern-groups'],
-   description:'Irreducibility and exact Galois groups for every positive power substitution in six Stern seeds, including an unrestricted Newman pentanomial family and the precise cyclotomic correction.'}
+   description:'Irreducibility and exact Galois groups for every positive power substitution in six Stern seeds, including an unrestricted Newman pentanomial family and the precise cyclotomic correction.'},
+  {folder:'2026-12-10-important',manifest:'lommel-half-even-complete.json',slug:'lommel-half-even-complete-groups',
+   dateLabel:'10 December 2026',
+   title:'Lommel polynomials: every even index at order one half',
+   relatedChapters:['round2-orthogonal'],
+   description:'Complete irreducibility and exact signed Galois groups at every even index, with an explicit integer determinant classification and a full-wreath progression.'},
+  {folder:'2026-12-10-important',manifest:'elliptic-all-levels.json',slug:'elliptic-all-levels-groups',
+   dateLabel:'10 December 2026',
+   title:'Elliptic division and modular polynomials: complete groups at every level',
+   relatedChapters:['modular'],
+   description:'Two unrestricted integer families give irreducible division and modular polynomials at every torsion level, with exact root actions and the mixed-level quadratic correction.'},
+  {folder:'2026-12-10-important',manifest:'frobenius-cubic-complete.json',slug:'frobenius-cubic-complete-groups',
+   dateLabel:'10 December 2026',
+   title:'Frobenius–Euler cubics: every rational shape',
+   relatedChapters:['guide'],
+   description:'Complete rational-shape irreducibility and exact cubic groups, proved by an explicit elliptic-curve descent with every finite input verified.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -405,8 +420,10 @@ export async function applyNamedUpdates(context){
     ['coordinate-double-discriminant','Coordinate double discriminants'],
     ['cube-root-taylor-polynomials','Cube-root Taylor polynomials'],
     ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
+    ['elliptic-primitive-all-levels-two-families','Elliptic division polynomials at every level'],
     ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
     ['first-order-reed-muller-weights','First-order Reed–Muller weight enumerators'],
+    ['frobenius-euler-cubic-rational-shapes','Frobenius–Euler cubics at every rational shape'],
     ['gauss-lobatto-legendre','Gauss–Lobatto node polynomials'],
     ['gauss-radau-legendre','Gauss–Radau node polynomials'],
     ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
@@ -428,6 +445,8 @@ export async function applyNamedUpdates(context){
     ['legendre-parity','Legendre polynomials: full signed groups'],
     ['line-polynomials-of-finite-fano-problems','Line polynomials of finite Fano problems'],
     ['ljunggrenmills-quadrinomials','Ljunggren–Mills quadrinomials'],
+    ['lommel-half-even-all-indices','Lommel polynomials at every even index'],
+    ['modular-polynomials-all-levels-two-families','Modular polynomials at every level'],
     ['yamamura-logarithmic-taylor','Logarithmic Taylor polynomials'],
     ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
     ['matching-rectangular-strips-two-to-ten','Matching polynomials in nine complete rectangular strips'],
