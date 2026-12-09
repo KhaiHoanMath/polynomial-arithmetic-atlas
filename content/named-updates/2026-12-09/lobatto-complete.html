@@ -1,0 +1,158 @@
+<section aria-labelledby="lobatto-complete-theorem">
+<h2 id="lobatto-complete-theorem">Gauss–Lobatto residuals in every degree</h2>
+<p>The two endpoints of a Gauss–Lobatto rule are rational. Its remaining nodes are the zeros of a Legendre derivative. After removing the central zero when parity forces one, their arithmetic has a uniform answer.</p>
+<p><strong>Theorem.</strong> For every integer \(m\ge1\) and \(\delta\in\{0,1\}\), put</p>
+\[h_{m,\delta}(X)=\frac{P'_{2m+\delta+1}(X)}{X^\delta}.\]
+<p>This degree-\(2m\) polynomial is irreducible over \(\mathbb Q\). Its Galois group on its nonzero roots is \(C_2\wr S_m\), and the group on the \(m\) distinct root squares is \(S_m\). Consequently, for every \(N\ge3\), the node polynomial \((X^2-1)P'_N(X)\) has precisely its displayed rational endpoint factors, its central factor when \(N\) is even, and one irreducible residual of degree \(2\lfloor(N-1)/2\rfloor\). Restoring the rational factors preserves the splitting field. For \(N=1,2\), the derivatives are \(1\) and \(3X\); after the forced factors are removed the residual is constant, and all nodes are rational.</p>
+<p>The irreducibility statement is Theorem 1.5 of Khai-Hoan Nguyen-Dang’s <a href="https://arxiv.org/abs/2611.35364v1"><em>Arithmetic of Jacobi polynomials</em>, version 1, 26 November 2026</a>. Its proof through the local moment and real resultant estimates has been independently checked. Corollary 1.7 of that preprint gives the full group eventually for every fixed derivative order. The unrefereed Atlas proof below makes the first-derivative group statement valid in <em>every</em> degree, by combining the same local-cycle method with an explicit finite bridge and the remaining small cases. This is a complete first-derivative theorem; it does not assert all-degree maximality for arbitrary higher derivatives or over arbitrary number fields.</p>
+<p>All roots used below are simple. The Legendre derivative has its noncentral roots in \((-1,1)\), and \(P'_N(\pm1)\ne0\). These standard orthogonality and derivative facts fix the endpoint and parity conventions; see <a href="https://dlmf.nist.gov/18.9.E15">DLMF 18.9.15</a>.</p>
+</section>
+
+<section aria-labelledby="lobatto-resultant-criterion">
+<h2 id="lobatto-resultant-criterion">Why the residual cannot factor</h2>
+<p>Write \(n=2m+\delta\), so the derivative is \(f=P'_{n+1}=C_n^{3/2}\), and set</p>
+\[S=2n+3,\qquad A=\frac{n+1}{n+2},\qquad A_{\le m}=\prod_{p\le m}p^{v_p(A)},\qquad
+\Psi_m(S)=\sum_{p\le m}\lfloor\log_pS\rfloor\log p.\]
+<p>The product defining \(A_{\le m}\) retains negative valuations. It is a positive rational number and need not be at most one. For example, \(m=4,\delta=0\) gives \(A=9/10\) but \(A_{\le m}=9/2\).</p>
+<p>The exact criterion needed here is the specialization \(r=1\) of Nguyen-Dang’s Theorem 3.4:</p>
+\[m\ge4,\qquad
+m\log4>\Psi_m(S)+\log(8\sqrt m)+\log(m+1)+\log A_{\le m}
+\quad\Longrightarrow\quad h_{m,\delta}\text{ is irreducible}.\tag{GL.1}\]
+<p>Here is the resultant comparison behind this criterion. Choose a positive rational scalar \(\kappa\) making \(H=\kappa f/X^\delta\) primitive integral. If \(H=FG\) were a nontrivial integral factorization, take positive leading coefficients and \(d=\deg F\le\deg G\), so \(d\le m\). Let</p>
+\[R=\operatorname{Res}(F,G),\qquad R_{\mathrm{odd}}=\frac{|R|}{2^{v_2(R)}}.\]
+<p>The roots are distinct, so this is a nonzero integer with a well-defined odd part. Its upper bound comes from rational moments; its lower bound comes from the separation forced by orthogonality on the real interval.</p>
+<h3>The local upper bound includes roots at infinity</h3>
+<p>Move the interval endpoints to \(-1,0\) and normalize</p>
+\[Q(T)=\frac{P_n^{(1,1)}(2T+1)}{n+1},\qquad
+I(g)=\int_{-1}^{0}g(t)(-t)(1+t)\,dt,\qquad
+V(T)=I_t\!\left(\frac{Q(T)-Q(t)}{T-t}\right).\]
+<p>The integral is a rational linear functional on polynomial coefficients, so it also makes sense over a finite extension of \(\mathbb Q_p\). Orthogonality gives \(I(Qg)=0\) for \(\deg g&lt;n\). At every root \(\alpha\) of \(Q\), the polynomial second-kind identity gives</p>
+\[\alpha(\alpha+1)Q'(\alpha)V(\alpha)
+=-\frac1{(n+1)(n+2)}.\tag{GL.2}\]
+<p>This is Lemma 2.3 of the preprint at parameters \((1,1)\), derived there from the classical Jacobi differential equation and norm formula. The moments needed have denominators among integers at most \(S\).</p>
+<p>For arbitrary roots, use the nonnegative projective distance</p>
+\[\Delta_p(z,w)=v_p(z-w)-\min\{v_p(z),0\}-\min\{v_p(w),0\}.\]
+<p>For a primitive polynomial, its cross-factor resultant valuation is the sum of these distances. If a root is integral, (GL.2) bounds its complete row of distances by the valuation of the constant minus the smallest moment valuation. For a nonintegral root \(z\), put \(b=z^{-1}\). The quotient \(Q_0(t)/(1-bt)\), where \(Q_0\) is a primitive local normalization, has integral coefficients by coefficient recursion. Repeated orthogonality gives \(I(q)=b^nI(t^nq)\). After reversing the root identity, this provides the same row bound, in fact with the additional saving \(v_p(b)\). This is the projective moment argument of Lemmas 2.2–2.4; no integral-root assumption is made.</p>
+<p>Since the denominator of \(Q\) divides \(n+1\), those lemmas give the particularly useful bound</p>
+\[\sum_{w\ne z}\Delta_p(z,w)\le D_p,
+\qquad D_p=\lfloor\log_pS\rfloor+v_p(A).\tag{GL.3}\]
+<p>Indeed the local normalization contributes at most \(2v_p(n+1)\), while the constant in (GL.2) contributes \(-v_p(n+1)-v_p(n+2)\). Their sum is \(v_p(A)\). The central factor, when present, becomes \(2T+1\); it has Gauss norm one at every prime. Removing it only deletes nonnegative root distances, so (GL.3) remains valid for the residual.</p>
+<p>Every odd prime \(p&gt;m\) contributes zero to \(v_p(R)\). To see this, use \(n&lt;2p\), \(p^2&gt;S\), and the differential equation for \(f\). A repeated reduced root away from \(0,1,-1\) would have multiplicity at least \(p\). Parity supplies its distinct negative with the same multiplicity, contradicting the degree bound. In each of the four remaining classes \(0,1,-1,\infty\), the total root-valuation sum is at most one. The required coefficients are</p>
+\[[X^\delta]f=\frac{(-1)^m(2m+2\delta+1)!!}{2^m m!},\qquad
+\operatorname{lc}(f)=\frac{(2n+1)!!}{n!},\qquad
+f(1)=\frac{(n+1)(n+2)}2.\tag{GL.4}\]
+<p>For \(p&gt;m\), their valuations are at most one: the central odd numerator lies below \(3p\); the leading numerator lies below \(5p\), with the denominator removing one copy of \(p\) when necessary; and the two endpoint factors contain at most one multiple of \(p\). Passing to primitive normalization cannot increase these valuations. In a primitive integral factor, each class sum is a nonnegative integer. A total at most one cannot be positive in both factors. Thus the factors share no projective residue class, and their cross distances vanish. This proves the large-prime exclusion without overlooking endpoint or reciprocal roots.</p>
+<p>Summing (GL.3) over the \(d\) roots of the smaller factor, and excluding those large primes, gives</p>
+\[\frac{\log R_{\mathrm{odd}}}{d}
+\le\Psi_m(S)+\log A_{\le m}-D_2\log2.\tag{GL.5}\]
+<h3>The real lower bound cancels the binary contribution</h3>
+<p>The energy</p>
+\[E(x)=(1-x^2)f'(x)^2+n(n+3)f(x)^2\]
+<p>satisfies \(E'(x)=6x f'(x)^2\). Its minimum is at zero. The central coefficient in (GL.4), together with the elementary central-binomial estimate, therefore gives a uniform root-derivative lower bound \(\gamma\) with</p>
+\[\frac{\gamma}{f(1)}&gt;\frac{\sqrt m}{m+1}.\]
+<p>Apply the real resultant estimate of Lemma 2.6. Its Vandermonde bound comes from the Chebyshev basis on \([-1,1]\). Its binary bookkeeping uses the coefficient contents of \(F(2T+1)\) and \(G(2T+1)\), together with their endpoint values and the same local row bound \(D_2\). It yields</p>
+\[\frac{\log R_{\mathrm{odd}}}{d}
+&gt;m\log4-\log(8\sqrt m)-\log(m+1)-D_2\log2.\tag{GL.6}\]
+<p>The binary terms in (GL.5) and (GL.6) cancel exactly. The remaining incompatibility is (GL.1). The complete local and real estimates are in the preprint, Lemmas 2.2–2.7 and Theorem 3.4, pp. 9–18; the specialization above records the signs, normalization and endpoint conditions needed for this family.</p>
+</section>
+
+<section aria-labelledby="lobatto-irreducibility-completion">
+<h2 id="lobatto-irreducibility-completion">Completing the irreducibility argument in all degrees</h2>
+<p>The infinite range already begins at \(m=200\). Hanson’s least-common-multiple estimate, as used in Lemma 2.7 of the preprint, gives</p>
+\[\Psi_m(S)&lt;(m+\sqrt S)\log3.\]
+<p>Also \(S\le4m+5\) and \(A_{\le m}\le n+1\le2m+2\). Hence a sufficient inequality is</p>
+\[m\log(4/3)&gt;\sqrt{4m+5}\log3+\log(8\sqrt m)+\log\bigl(2(m+1)^2\bigr).\tag{GL.7}\]
+<p>Divide the right side by \(m\). Each summand decreases for \(m\ge200\). At \(m=200\), use \(\sqrt{805}&lt;29\), \(\log3&lt;11/10\), \(\log(8\sqrt{200})&lt;5\), and \(\log(2\cdot201^2)&lt;12\). The resulting bound is \(489/2000&lt;2/7&lt;\log(4/3)\). This proves (GL.7) for every \(m\ge200\), without extrapolation from tested degrees. Hanson’s input is <a href="https://doi.org/10.4153/CMB-1972-007-7">Theorem 1, p. 33</a>.</p>
+<p>For \(1\le m&lt;200\), the criterion is checked using integers alone. Put</p>
+\[U=\prod_{p\le m}p^{v_p(n+1)},\qquad
+V_0=\prod_{p\le m}p^{v_p(n+2)},\qquad
+Z=\prod_{p\le m}p^{\lfloor\log_p(2n+3)\rfloor}.\]
+<p>For \(m\ge4\), (GL.1) is equivalent to</p>
+\[16^m V_0^2&gt;64m(m+1)^2Z^2U^2.\tag{GL.8}\]
+<p>Exactly 318 of the 398 pairs \((m,\delta)\) satisfy this comparison. For the other 80 pairs, the certificate reconstructs the primitive derivative residual from</p>
+\[\sum_{k=0}^{m}
+\frac{(-1)^k(2n+2-2k)!}{k!(n+1-k)!(n-2k)!}\,X^{n-2k-\delta},\tag{GL.9}\]
+<p>then removes its integer content. A rational factor of degree at most \(m\) would reduce, at every good prime, to a product of some of the irreducible finite-field factors. The possible subset sums of their degrees must therefore have a common positive member at most \(m\). The recorded reductions have no such common member.</p>
+<p>The companion files <code>lobatto-core-certificates.json</code> and <code>check_lobatto_complete.py</code> make this finite step independently reproducible. The verifier checks primality, coefficient reconstruction, degree preservation, every factor product, pairwise distinctness, and irreducibility of each factor by the Frobenius criterion. It verifies 254 reductions and 1301 irreducible finite-field factors, using primes at most 317. It uses Python’s standard library and does not call a number-field Galois routine. These checks complete the finite part of a proof whose infinite part is (GL.7).</p>
+</section>
+
+<section aria-labelledby="lobatto-local-cycles">
+<h2 id="lobatto-local-cycles">From root squares to supported cycles</h2>
+<p>The quadratic transformations <a href="https://dlmf.nist.gov/18.7.E15">DLMF 18.7.15</a> and <a href="https://dlmf.nist.gov/18.7.E16">18.7.16</a>, followed by Jacobi reflection, identify \(h_{m,\delta}(X)\), up to a nonzero rational scalar, with</p>
+\[J_m(1-2X^2),\qquad J_m=P_m^{(\delta-1/2,1)}.\tag{GL.10}\]
+<p>Irreducibility of \(h_{m,\delta}\) implies irreducibility of \(J_m\). Its roots are rational affine functions of the squared roots of \(h\), so its group is exactly the action on opposite pairs. Put \(r=2\delta+1\), which is either 1 or 3.</p>
+<p>Let \(p\) be an odd prime satisfying</p>
+\[2m+r&lt;p\le4m+r,\qquad
+d=2m+1-\frac{p-r}{2},\qquad 2d&lt;p.\tag{GL.11}\]
+<p>The Jacobi coefficient formula isolates one occurrence of \(p\): in the integral normalization from Proposition 5.2, the first products \(2k+2\delta-1\) are units, while the second products \(2m+r+2k\) first encounter \(p\) at \(k_0=(p-r)/2-m\). Thus the reduction has degree \(k_0-1=m-d\), its constant coefficient is a unit, and its leading coefficient has valuation one. Both endpoint values are units. Its differential equation shows that the reduction is squarefree, because its degree is less than \(p\).</p>
+<p>The reciprocal polynomial therefore has an Eisenstein factor of degree \(d\), while the other roots lift in an unramified extension. After the quadratic substitution in (GL.10), the isolated factor has degree \(2d&lt;p\). Tame inertia supplies a <em>single</em> \(2d\)-cycle, fixing every other root. On opposite pairs it is a single \(d\)-cycle; its \(d\)-th power flips precisely those \(d\) pairs. This is the local mechanism of Nguyen-Dang’s Lemma 5.1 and Proposition 5.2, pp. 29–30.</p>
+<p>Two elementary group facts now suffice. If a transitive group preserves blocks of size \(b\), any single \(d\)-cycle with \(d&gt;b\) forces \(b\mid d\). A block containing a fixed point is fixed as a set; it cannot also contain a moved orbit of length greater than its size. Once the group is primitive, a nontrivial cycle with at least three fixed points gives \(A_m\) by <a href="https://doi.org/10.1017/S000497271300049X">Jones, Corollary 1.3, p. 160</a>. An even-length cycle then gives \(S_m\). Jones’s theorem uses the classification of finite simple groups.</p>
+<p>Finally, an odd proper value \(1\le d&lt;m\) supplies the full sign kernel. Its inertia power gives an odd-weight vector with nonempty proper support in \(\mathbb F_2^m\). Conjugating by lifts of \(S_m\) gives all coordinate permutations. Adding a vector to its image under a transposition exchanges one supported and one unsupported coordinate, producing \(e_i+e_j\). These vectors span the even-weight subspace; the original odd vector supplies the remaining coset. The kernel is therefore all of \(\mathbb F_2^m\), and the full group is \(C_2\wr S_m\).</p>
+</section>
+
+<section aria-labelledby="lobatto-all-degree-group">
+<h2 id="lobatto-all-degree-group">The group argument covers every degree</h2>
+<h3>The infinite range</h3>
+<p>For \(m\ge10^6\), use every prime in \(2m+20&lt;p&lt;3m\). For both \(r=1\) and \(r=3\), (GL.11) holds and</p>
+\[m/2&lt;d\le m-8.\]
+<p>Write \(L=\log m\). The explicit estimates in Proposition 5.7 give more than \(0.84m/L\) eligible primes, and more than \(0.4m/L\) in each reduced class modulo 4 or 6. A block size \(b\mid m\), \(2\le b\le m/2\), would force every eligible prime into</p>
+\[p\equiv2+r\pmod{2b}.\tag{GL.12}\]
+<p>If this class is not reduced, its prime would divide \(2b\le m\), which is impossible. For \(b=2,3\), another reduced class supplies a prime contradicting (GL.12). For \(4\le b\le m^{1/4}\), the short-interval Brun–Titchmarsh bound gives fewer than \(0.75m/L\) primes in the forced class. For \(b&gt;m^{1/4}\), counting integers already gives fewer than \(0.25m/L\). Every block size is excluded. Both odd classes modulo four occur, so the resulting cycle lengths include both parities. The preceding group argument proves the full wreath product.</p>
+<p>These numerical bounds are precisely the \(D=2\) estimates of Proposition 5.7. That proposition states \(|r|&lt;D\); its proof uses this restriction only to ensure that the long cycles leave at least nine fixed points. For the present \(r=3\), they leave at least eight, which is sufficient. The prime counts and the treatment of reduced classes are unchanged. The primary estimates are <a href="https://doi.org/10.1215/ijm/1552442669">Bennett–Martin–O’Bryant–Rechnitzer, Corollary 1.7, pp. 433–434</a>, and <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), p. 121</a>.</p>
+<h3>A finite bridge with consecutive cycle lengths</h3>
+<p>The table supplies two primes \(p,q=p+2\) for each interval. Throughout that interval, \(p&gt;2m+20\) and \(q&lt;3m\). The two long cycle lengths differ by one, so no nontrivial block size can divide both. Each leaves at least three fixed points, and their opposite parities give both the odd permutation on pairs and the odd proper sign vector.</p>
+<div class="table-wrap"><table><thead><tr><th>Range of \(m\)</th><th>\(p\)</th><th>\(q\)</th></tr></thead><tbody>
+<tr><td>210–298</td><td>617</td><td>619</td></tr><tr><td>299–430</td><td>881</td><td>883</td></tr><tr><td>431–634</td><td>1289</td><td>1291</td></tr><tr><td>635–928</td><td>1877</td><td>1879</td></tr><tr><td>929–1354</td><td>2729</td><td>2731</td></tr><tr><td>1355–2014</td><td>4049</td><td>4051</td></tr><tr><td>2015–2929</td><td>5879</td><td>5881</td></tr><tr><td>2930–4303</td><td>8627</td><td>8629</td></tr><tr><td>4304–6400</td><td>12821</td><td>12823</td></tr><tr><td>6401–9580</td><td>19181</td><td>19183</td></tr><tr><td>9581–14320</td><td>28661</td><td>28663</td></tr><tr><td>14321–21439</td><td>42899</td><td>42901</td></tr><tr><td>21440–32140</td><td>64301</td><td>64303</td></tr><tr><td>32141–48154</td><td>96329</td><td>96331</td></tr><tr><td>48155–72193</td><td>144407</td><td>144409</td></tr><tr><td>72194–108274</td><td>216569</td><td>216571</td></tr><tr><td>108275–162394</td><td>324809</td><td>324811</td></tr><tr><td>162395–243514</td><td>487049</td><td>487051</td></tr><tr><td>243515–365188</td><td>730397</td><td>730399</td></tr><tr><td>365189–547690</td><td>1095401</td><td>1095403</td></tr><tr><td>547691–821395</td><td>1642811</td><td>1642813</td></tr><tr><td>821396–999999</td><td>2463947</td><td>2463949</td></tr>
+</tbody></table></div>
+<p>For \(6\le m\le209\), the verifier enumerates primes in (GL.11), excludes every possible block size using \(d&gt;b\Rightarrow b\mid d\), and checks the remaining cycle and sign conditions. It also covers \(m=5,\delta=0\). This requires only trial division and integer arithmetic. The case \(m=8,r=1\) illustrates why the full block test is useful: lengths \(8,6,3,2\) occur; \(d=6\) excludes blocks of size four and \(d=3\) excludes blocks of size two.</p>
+<h3>The small residuals</h3>
+<p>For \(m=1\), irreducibility gives the quadratic group \(C_2\). For \(m=2,\delta=1\), the quotient group is \(S_2\), and \(p=11\) gives \(d=1\), hence the full sign kernel. For \(m=2,\delta=0\), the residual is proportional to \(21X^4-14X^2+1\). Its squared roots are \((7\pm2\sqrt7)/21\). Over \(K=\mathbb Q(\sqrt7)\), neither is a square because its norm is \(1/21\); their product is not a square either, because neither \(1/21\) nor \(1/147\) is a rational square. Their square classes are independent, giving degree eight and the full wreath group.</p>
+<p>For \(m=3,\delta=0\), the primes 11 and 13 give \(d=2\) and \(d=1\). For \(m=3,\delta=1\), the prime 13 gives a transposition on the irreducible cubic quotient. The residual is \(715X^6-1001X^4+385X^2-35\); its monic reduction modulo 29 is</p>
+\[(X-3)(X+3)(X-9)(X+9)(X^2+19).\]
+<p>The quadratic is irreducible and the reduction is squarefree. Frobenius is therefore a single transposition on the six roots. Since it commutes with negation, it flips one opposite pair, supplying the full sign kernel.</p>
+<p>For \(m=4,\delta=0\), primes 11, 13 and 17 give a four-cycle, a three-cycle and a one-pair flip. For \(m=4,\delta=1\), primes 13 and 19 give the four-cycle and flip. The squared-root polynomial in this latter case is</p>
+\[4199T^4-7956T^3+4914T^2-1092T+63;\]
+<p>its monic reduction modulo five is \((T+2)(T^3+4T^2+3T+1)\), with irreducible cubic, so a three-cycle occurs as well. A subgroup of \(S_4\) containing both a four-cycle and a three-cycle has order divisible by 12; it cannot be the index-two subgroup \(A_4\), since a four-cycle is odd. Thus it is \(S_4\), and the flip gives full signs.</p>
+<p>Finally, for \(m=5,\delta=1\), the irreducible degree-five quotient is primitive. Its polynomial is</p>
+\[52003T^5-124355T^4+106590T^3-39270T^2+5775T-231.\]
+<p>Modulo 211 its monic normalization factors as</p>
+\[(T+91)(T+80)(T+45)(T^2+66T+7),\]
+<p>with irreducible quadratic and distinct factors. This supplies a transposition, so the primitive group is \(S_5\). The prime 23 gives \(d=1\), completing the sign kernel. The companion verifier checks all three displayed modular factorizations and all local prime conditions. The small cases, finite bridge and uniform argument together cover every \(m\ge1\).</p>
+</section>
+
+<section aria-labelledby="narayana-a-complete">
+<h2 id="narayana-a-complete">Corollary: every type-A Narayana residual</h2>
+<p>Use the catalogue’s normalization</p>
+\[N_n(U)=\frac1n\sum_{k=0}^{n-1}\binom nk\binom n{k+1}U^k,
+\qquad n\ge3.\]
+<p>For even \(n\), remove the factor \(U+1\); for odd \(n\), remove no factor. In both cases the residual is irreducible over \(\mathbb Q\), and its Galois group on its \(2m\) roots is \(C_2\wr S_m\), where \(m=\lfloor(n-1)/2\rfloor\). The pairs in this action are reciprocal pairs.</p>
+<p>This is a direct corollary of the theorem above, with all normalization and pole conditions explicit. The Jacobi binomial expansion <a href="https://dlmf.nist.gov/18.5.E8">DLMF 18.5.8</a> and derivative formula <a href="https://dlmf.nist.gov/18.9.E15">18.9.15</a> give</p>
+\[N_n(U)=\frac{(1-U)^{n-1}}n
+ P_{n-1}^{(1,1)}\!\left(\frac{1+U}{1-U}\right)
+ =\frac{2(1-U)^{n-1}}{n(n+1)}
+ P'_n\!\left(\frac{1+U}{1-U}\right).\tag{NA.1}\]
+<p>To check the first equality directly, the factors \((x-1)/2\) and \((x+1)/2\) in the Jacobi binomial formula become \(U/(1-U)\) and \(1/(1-U)\). Clearing the denominator gives precisely the two binomial coefficients in the displayed definition.</p>
+<p>Write \(n=2m+\delta+1\). After removing the central factor, (NA.1) reads</p>
+\[\frac{N_n(U)}{(1+U)^\delta}
+=\frac2{n(n+1)}(1-U)^{2m}
+ h_{m,\delta}\!\left(\frac{1+U}{1-U}\right).\tag{NA.2}\]
+<p>The maps \(x=(1+U)/(1-U)\) and \(U=(x-1)/(x+1)\) are inverse rational maps. No root is lost: \(h_{m,\delta}(-1)\ne0\), so the right side has degree \(2m\), and its value at \(U=1\) is a nonzero multiple of the leading coefficient of \(h\). Equivalently, \(N_n(0)=1\) and \(N_n(1)=\binom{2n}{n}/(n+1)&gt;0\). These facts also ensure that a factorization pulls back in either direction without an extra pole factor. Thus (NA.2) preserves irreducibility, splitting fields and the permutation action on roots.</p>
+<p>The central root \(x=0\) corresponds exactly to \(U=-1\), and it is simple. Negation \(x\mapsto-x\) becomes \(U\mapsto U^{-1}\), explaining the reciprocal pairs. The boundary cases \(N_1=1\) and \(N_2=1+U\) have constant residuals. The normalization is also recorded in <a href="https://ajc.maths.uq.edu.au/pdf/95/ajc_v95_p160.pdf">Liu–Liu–Ma–Zhang, <em>Variants of the Euler operator and Eulerian polynomials</em>, §3.2, p. 169</a>. That paper is cited for the normalization; the rational transformation is the direct Jacobi identity just proved.</p>
+</section>
+
+<section aria-labelledby="legendre-derivative-disjointness">
+<h2 id="legendre-derivative-disjointness">Corollary: no common nonzero roots</h2>
+<p>Every two distinct members of \(\{P_N,P'_N:N\ge1\}\) have disjoint nonzero root sets. This is the conclusion of Nguyen-Dang’s Corollary 6.2. Here it follows directly from the two complete irreducibility theorems and a coefficient comparison.</p>
+<p>Remove the forced zero from each odd polynomial. A shared nonzero root would force two irreducible residuals over \(\mathbb Q\) to be constant multiples. They would have equal degree, say \(2m\). For that degree there are exactly four possibilities. The classical Legendre coefficient formula gives</p>
+\[-\frac{[X^{N-2}]P_N}{[X^N]P_N}=\frac{N(N-1)}{2(2N-1)}.\]
+<p>Differentiation multiplies this ratio by \((N-2)/N\); division of an odd polynomial by \(X\) leaves the relevant ratio unchanged. Thus the negative coefficient of \(X^{2m-2}\) in the monic residual is as follows:</p>
+<div class="table-wrap"><table><thead><tr><th>Residual</th><th>Coefficient ratio</th></tr></thead><tbody>
+<tr><td>\(P'_{2m+1}\)</td><td>\(c=m(2m-1)/(4m+1)\)</td></tr>
+<tr><td>\(P_{2m}\)</td><td>\(a=m(2m-1)/(4m-1)\)</td></tr>
+<tr><td>\(P'_{2m+2}/X\)</td><td>\(d=m(2m+1)/(4m+3)\)</td></tr>
+<tr><td>\(P_{2m+1}/X\)</td><td>\(b=m(2m+1)/(4m+1)\)</td></tr>
+</tbody></table></div>
+<p>For every \(m\ge1\), these satisfy \(c&lt;a&lt;d&lt;b\). The outer inequalities follow from the denominators, and the middle one is</p>
+\[d-a=\frac{2m}{(4m-1)(4m+3)}&gt;0.\]
+<p>No two monic residuals can therefore coincide. The remaining residuals \(P_1/X=1\), \(P'_1=1\) and \(P'_2/X=3\) are constant and have no nonzero roots. This completes the argument, including the lowest indices. A common zero is possible only at the origin, precisely when both polynomials are odd.</p>
+</section>

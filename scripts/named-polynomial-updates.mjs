@@ -226,9 +226,14 @@ const editions=[
    description:'Full symmetric groups for every nonzero twist index, including arithmetic and geometric groups for the variable-meridian-trace family.'},
   {folder:'2026-12-09',manifest:'legendre-complete.json',slug:'legendre-complete-groups',
    dateLabel:'9 December 2026',
-   title:'Legendre polynomials: irreducibility and full signed groups',
-   relatedChapters:['guide','new-review','source-audit'],
-   description:'An independently checked exposition of Deng’s irreducibility proof and Nguyen-Dang’s full signed Galois-group theorem in every degree.'},
+   title:'Legendre and type-B Narayana polynomials: complete groups',
+   relatedChapters:['guide','new-review','source-audit','euler','combinatorial'],
+   description:'Complete irreducibility and full signed Galois groups for Legendre residuals and their type-B Narayana transforms, with separate attribution.'},
+  {folder:'2026-12-09',manifest:'lobatto-complete.json',slug:'lobatto-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Gauss–Lobatto and type-A Narayana polynomials: complete groups',
+   relatedChapters:['guide','euler','combinatorial'],
+   description:'Irreducibility and the full signed Galois group in every positive residual degree, with a complete finite bridge and precise parity conventions.'},
   {folder:'2026-12-09',manifest:'fano-all-planes.json',slug:'fano-all-planes-groups',
    dateLabel:'9 December 2026',
    title:'Finite Fano problems: complete generic Galois groups',
@@ -241,9 +246,9 @@ export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
-    'guide':'The Legendre dependency chain was independently checked on 9 December 2026. See <a href="legendre-complete-groups.html">the complete all-degree proof</a> for Deng’s irreducibility theorem and Nguyen-Dang’s full signed Galois group, with exact finite witnesses and separate attribution.',
-    'new-review':'The earlier Legendre assessment is superseded by <a href="legendre-complete-groups.html">the complete proof audit of 9 December 2026</a>. Both irreducibility and the full signed Galois group are now established throughout that entry’s scope; both underlying sources remain preprints.',
-    'source-audit':'For the current Legendre assessment, see <a href="legendre-complete-groups.html">the complete proof audit of 9 December 2026</a>. Its independently checked dependency chain supersedes the earlier provisional assessment below.'
+    'guide':'The Legendre and first-derivative dependency chains were checked on 9 December 2026. See the complete proofs for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a> and <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>. They establish irreducibility and full signed groups in every stated degree, with exact finite witnesses and separate attribution.',
+    'new-review':'The earlier provisional assessments are superseded for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a> and <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>. The 9 December 2026 proof checks cover irreducibility and the full signed group throughout those entries’ scopes. The underlying manuscripts and the additional Atlas group completion remain unrefereed.',
+    'source-audit':'For the current assessments, see <a href="legendre-complete-groups.html">the complete Legendre proof audit</a> and <a href="lobatto-complete-groups.html">the complete first-derivative proof</a>, dated 9 December 2026. Their checked dependency chains and Narayana corollaries supersede the earlier provisional assessments of those families below.'
   };
   for(const [slug,notice]of Object.entries(auditNotices)){
     const file=`named-polynomials/notes/${slug}.html`;
@@ -276,6 +281,7 @@ export async function applyNamedUpdates(context){
     ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
     ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
     ['first-order-reed-muller-weights','First-order Reed–Muller weight enumerators'],
+    ['gauss-lobatto-legendre','Gauss–Lobatto node polynomials'],
     ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
     ['goncarov-independent-nodes','Gončarov polynomials'],
     ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
@@ -294,6 +300,8 @@ export async function applyNamedUpdates(context){
     ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
     ['multiple-hermite-independent-centers','Multiple Hermite polynomials'],
     ['nanningas-even-index-polynomials-in-the-fermat-family','Nanninga polynomials'],
+    ['narayana-polynomials-type-a','Narayana polynomials: type A'],
+    ['narayana-polynomials-type-b','Narayana polynomials: type B'],
     ['necklace-generic-levels','Necklace polynomials: generic levels'],
     ['necklace-at-six-times-a-prime','Necklace polynomials: noncyclotomic residuals'],
     ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials'],

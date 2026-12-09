@@ -30,7 +30,7 @@ export function validateDiagrams(diagrams,articles,references) {
   ids.add(d.id);
   for(const field of ['title','summary','scope','body','checked'])if(typeof d[field]!=='string'||!d[field].trim())fail(d,`missing ${field}`);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.checked??''))fail(d,'invalid checked date');
-  if(!['Classical','Published','Claimed','Conditional'].includes(d.status))fail(d,`invalid status ${d.status}`);
+  if(!['Classical','Published','Proved','Claimed','Conditional'].includes(d.status))fail(d,`invalid status ${d.status}`);
   if(!d.placements?.length)fail(d,'missing canonical placement');
   const placements=new Set();
   for(const p of d.placements??[]){

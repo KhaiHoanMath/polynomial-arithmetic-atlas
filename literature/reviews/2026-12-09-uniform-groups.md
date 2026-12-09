@@ -1,7 +1,8 @@
 # Complete-family Galois arguments reviewed on 9 December 2026
 
 This review records the mathematical checks behind the new all-size Heron
-chapter, the uniform Fano proof, and the checked Riley, Legendre and hypercube arguments. A
+chapter, the uniform Fano proof, and the checked Riley, Legendre, Gauss–Lobatto,
+Narayana and hypercube arguments. A
 catalogue label **Proved** refers to the complete argument supplied in the
 notes. It does not change an unrefereed manuscript into a refereed publication.
 
@@ -310,3 +311,104 @@ have group S_321489. `check_fano_cubic_degree.py` independently recomputes the
 classical top-Chern coefficient with integer arithmetic; this check verifies
 the degree, while the group is proved by the uniform argument. The line-only
 chapter remains as an independent explicit construction.
+
+## Gauss–Lobatto residuals in every degree
+
+For every `m >= 1` and `delta in {0,1}`, the polynomial
+`P'_(2m+delta+1)(X)/X^delta` is irreducible over the rationals. Its group is
+`C_2 wr S_m` on the `2m` noncentral roots and `S_m` on their squares. Thus the
+full Gauss–Lobatto node polynomial has only its endpoint factors, its central
+factor when forced by parity, and the single stated irreducible residual.
+The lowest derivatives `P'_1=1` and `P'_2=3X` have constant residuals.
+
+The irreducibility is Nguyen-Dang, *Arithmetic of Jacobi polynomials*,
+arXiv:2611.35364v1, Theorem 1.5. The checked dependency chain is Lemmas
+2.2–2.7, Theorem 3.4 at derivative order one, Section 3.2.3 and Appendix C.
+The projective moment calculation treats reciprocal roots explicitly. For
+primes above the folded degree, the differential equation and the valuations
+at zero, both endpoints and infinity exclude every cross-factor collision.
+The same binary row bound appears in the real and local resultant estimates
+and cancels exactly. A monotone explicit inequality proves the infinite
+range `m >= 200`.
+
+The new Atlas group completion strengthens the preprint's eventual
+first-derivative statement to every degree. The local calculation is Lemma
+5.1 and Proposition 5.2, with squared-root Jacobi parameters
+`(delta-1/2,1)`. Proposition 5.7's prime estimates also apply to the second
+parity parameter `r=3`: the cycles leave at least eight fixed points rather
+than nine, which is still enough for Jones, Corollary 1.3. Every potential
+block size is excluded, and an odd proper inertia-flip vector supplies all
+independent signs. This is an application of the existing local-cycle method,
+not a claim to a new general method.
+
+`scripts/check_lobatto_complete.py` uses only Python's standard library.
+It reconstructs the primitive derivative residuals and verifies the complete
+finite data in `lobatto-core-certificates.json`:
+
+| Finite input | Verified extent |
+| --- | --- |
+| Exact resultant inequalities | 318 parameter pairs |
+| Remaining irreducibility cases | 80 parameter pairs |
+| Finite-field reductions | 254, at primes at most 317 |
+| Individually certified irreducible factors | 1301 |
+| Small-degree group conditions | 409 parameter tests |
+| Consecutive-prime intervals | 22 intervals covering `210 <= m < 10^6` |
+| Exceptional modular witnesses | Three, at primes 29, 5 and 211 |
+
+The verifier proves each recorded finite-field factor irreducible using the
+Frobenius criterion and checks its product. The possible degrees of a rational
+factor have empty intersection across the recorded good reductions. The
+uniform proof supplies all degrees outside those finite ranges. Separate
+readings checked the complete local/real argument, the infinite prime counts,
+the finite bridge, every small group exception and the sign kernel.
+
+The all-degree group completion is an unrefereed Atlas proof recorded on
+9 December 2026. Its named primary inputs retain exact theorem and page
+locators in the public chapter. It makes no all-degree assertion for every
+higher derivative and no claim about arbitrary extensions of the constants.
+
+## The two Narayana corollaries and their conventions
+
+For type A the catalogue uses
+`N_n(U) = (1/n) sum binom(n,k) binom(n,k+1) U^k`, from `k=0` to `n-1`.
+Writing `n=2m+delta+1`, its residual after division by `(1+U)^delta`
+is the fractional-linear transform of the Gauss–Lobatto residual, multiplied
+by `2(1-U)^(2m)/(n(n+1))`. The forced factor occurs exactly for even `n`.
+
+For type B the catalogue uses `B_n(U) = sum binom(n,k)^2 U^k`.
+Writing `n=2m+delta`, its residual after division by `(1+U)^delta` is
+`(1-U)^(2m) L_n((1+U)/(1-U))`. The forced factor occurs exactly for odd `n`.
+
+Both transformations and their inverses are defined at every residual root.
+The original residuals are nonzero at `X=-1`, and the transformed residuals
+are nonzero at `U=1`; degree and splitting fields are preserved. The map sends
+`X -> -X` to `U -> 1/U`. Each Narayana residual is therefore irreducible with
+full reciprocal-pair group `C_2 wr S_m` throughout its catalogue scope. These
+are corollaries by classical rational substitutions, not new methods.
+
+The exact identities follow from DLMF 18.5.8 and 18.9.15. Liu, Liu, Ma and
+Zhang, *Variants of the Euler operator and Eulerian polynomials*,
+*Australasian Journal of Combinatorics* 95(1) (2026), 160–171, Section 3.2,
+printed p. 169, supplies the two coefficient normalizations. The earlier
+catalogue phrase attributing a Jacobi transformation to that section has been
+corrected: that paper supplies the definitions, not the transformation or
+Galois theorem.
+
+The complete update now covers ten catalogue records. The proof index adds
+Gauss–Lobatto and both Narayana types, bringing the results-at-a-glance list
+to 47 families. The nine first-method highlights remain unchanged.
+
+The active orthogonal-polynomial article, its Legendre proof diagram and three
+question records have been reconciled with these conclusions. The question
+records use the site's existing “Settled” status; the diagram distinguishes
+a proved mathematical statement from its sources' unrefereed publication
+status. The separate Kaneko–Zagier diagram retains its own review status.
+
+The common-root corollary also follows completely. For a fixed residual degree
+2m, the only four possibilities are P_(2m), P_(2m+1)/X, P'_(2m+1), and
+P'_(2m+2)/X. Their monic X^(2m−2) coefficients are different: the negatives
+are, in increasing order, m(2m−1)/(4m+1), m(2m−1)/(4m−1),
+m(2m+1)/(4m+3), and m(2m+1)/(4m+1). A common nonzero root would force
+two irreducible residuals to be associates, which is impossible. Constants
+have no roots. This checks the second assertion of Nguyen-Dang, Corollary 6.2,
+printed p. 42, directly from the two audited irreducibility theorems.
