@@ -26,6 +26,12 @@ even-weight space. Quadratic-subfield theory then gives an exhaustive exact
 group formula using two integer square tests. An additional dyadic calculation
 gives the full wreath product at all indices congruent to four modulo eight.
 
+The fourth-order Lommel equation is classical: Watson (1922), §9.61,
+equation (6), p. 297, records it and credits Hurwitz and Nielsen. The chapter
+derives this specialization directly and uses it to bound residual cluster
+multiplicities before isolating the supported inertia element. The equation
+itself is not claimed as a new identity.
+
 The checker verifies the recurrence and differential identities through the
 finite bridge, 67 Newton polygons, five modular factorizations with 13
 irreducible factors, small signed groups, dyadic congruences and independent
@@ -69,6 +75,12 @@ the explicit later attribution by Cojocaru–Grant–Jones are recorded. The
 parameter families here are applications of those established tools, with no
 claim of historical priority. In particular the proof does not claim that
 arbitrary non-CM curves have the same maximal image.
+
+Daniels, *An infinite family of Serre curves*, JNT 155 (2015), Theorem 1.6,
+studies the related surface `Y²+XY=X³+u`. The rational change
+`X=x/4`, `Y=(2y+1−2x)/16` sends the second family to
+`u=(12t+1)/256`. This earlier surface is explicitly credited; the proof of
+every integer parameter here is the independent argument in the chapter.
 
 ## Frobenius–Euler cubic
 
