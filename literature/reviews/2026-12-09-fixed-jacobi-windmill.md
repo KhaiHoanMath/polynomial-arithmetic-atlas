@@ -122,6 +122,19 @@ Frobenius witnesses.
   expansions* (2011), equation (18), p. 4,
   https://doi.org/10.2971/jeos.2011.11059: the Zernike–Jacobi identity.
 
+## Earlier Zernike conjecture identified
+
+Predrag (Peđa) Terzić, *Irreducible Polynomials* (January 2022; author-uploaded
+22 February 2022), Claim 0.32, p. 3, explicitly conjectures irreducibility of
+R_N^3(X)/X^3 for every odd N > 3. The author-uploaded full text is at
+https://www.researchgate.net/publication/358232354_Irreducible_Polynomials .
+The order-three theorem proves precisely this conjectural family, by taking
+N=2n+3, and additionally supplies the full signed Galois group. The integer
+polynomial is primitive because its value at one is one, so the Q-irreducibility
+statement agrees with the original formulation over Z. This attribution is
+now included in the proof and current catalogue record. It does not claim
+that the conjecture had no intervening solution.
+
 ## Existing theorems independently audited
 
 The Catalan and central-binomial all-degree statements are attributed to the
