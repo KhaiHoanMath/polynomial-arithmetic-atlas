@@ -1,0 +1,143 @@
+<h2 id="fano-lines-theorem">Lines on generic complete intersections: the full group in every finite case</h2>
+<p>For a generic complete intersection with finitely many lines, its line polynomial records those lines through a separating coordinate. The group is the full symmetric group in every multidegree except the two classical surface cases. The proof below establishes the missing transposition uniformly, without an upper bound on the number of lines.</p>
+<p>Let \(s\ge1\), let \(d_1,\ldots,d_s\ge2\), and suppose</p>
+\[
+ \sum_{i=1}^s(d_i+1)=2(n-1).
+ \tag{F1}
+\]
+<p>Let \(F_1,\ldots,F_s\) be homogeneous forms of degrees \(d_1,\ldots,d_s\) in \(n+1\) variables, with all coefficients algebraically independent over \(\mathbb Q\). Write \(E=\mathbb Q(\boldsymbol c)\) for their coefficient field. Their common zero locus in \(\mathbb P^n\) has a finite reduced scheme of \(N\) lines. Choose affine Plücker coordinates on a chart containing these generic lines, and choose a rational linear form \(\ell\) that separates them. Define</p>
+\[
+ P_{\boldsymbol d}(T)=\prod_{L\subset V(F_1,\ldots,F_s)}(T-\ell(L)).
+ \tag{F2}
+\]
+<p>Such a chart and linear form exist: avoiding a chart boundary and avoiding equality on two distinct lines are open conditions. The polynomial belongs to \(E[T]\), and its root permutation action is exactly the action on the lines.</p>
+<p><strong>Theorem.</strong> The polynomial \(P_{\boldsymbol d}\) is irreducible over \(E\), and remains irreducible over \(\mathbb C(\boldsymbol c)\). Its arithmetic and geometric Galois groups, in their actions on its \(N\) roots, are</p>
+\[
+ \operatorname{Gal}(P_{\boldsymbol d})=
+ \begin{cases}
+ W(E_6),&\boldsymbol d=(3),\ n=3,\ N=27,\\
+ W(D_5)=C_2^4\rtimes S_5,&\boldsymbol d=(2,2),\ n=4,\ N=16,\\
+ S_N,&\text{in every other case satisfying (F1)}.
+ \end{cases}
+ \tag{F3}
+\]
+<p>This statement concerns independent generic coefficients in characteristic zero. It does not assign these groups to every numerical complete intersection, or to families constrained by additional symmetries. Changing the separating coordinate in (F2) does not change the group.</p>
+
+<h3>Attribution and proof status</h3>
+<p><strong>Author of the Atlas argument:</strong> Khai-Hoan Nguyen-Dang. This chapter expands and verifies the all-degree line argument already stated in the Atlas. It is an unrefereed Atlas proof, reviewed here on 9 December 2026.</p>
+<p>The established inputs have distinct roles. Harris proves the cubic-surface group and full symmetry for lines on single hypersurfaces of degree \(2n-3\), \(n\ge4\). Hashimoto–Kadets prove alternating-group containment for every nonexceptional finite Fano problem, and determine the Weyl group for two quadrics. Yahl supplies a transposition, with certified computations, for every nonexceptional finite Fano problem with \(N\lt75000\). His theorem covers the finite collection of small-dimensional cases used below. The Atlas contribution is the explicit block construction and the two-line incidence argument that supply a transposition for every remaining line multidegree. The local-double-point approach to monodromy is classical; no historical-priority claim for that method is made.</p>
+<p>The argument is specific to <em>lines</em>. It does not prove full symmetry for all finite problems of higher-dimensional linear spaces.</p>
+
+<h3>The incidence cover and its derivative</h3>
+<p>Work over \(\mathbb C\). Let \(B=\prod_i H^0(\mathbb P^n,\mathcal O(d_i))\) be the affine coefficient space, and let</p>
+\[
+ I=\{(\boldsymbol F,L)\in B\times\operatorname{Gr}(2,n+1):
+          F_i|_L=0\text{ for every }i\}.
+\]
+<p>Restriction to a fixed line is surjective in every degree. Thus \(I\) is a vector bundle over the Grassmannian, so it is smooth and irreducible. By (F1), its dimension is \(\dim B\). The projection \(\pi:I\to B\) is proper because the Grassmannian is projective. The general fiber is finite and reduced, by the standard Fano-scheme dimension theorem; the explicit invertible derivative below also shows directly that \(\pi\) is dominant and generically étale. Irreducibility of \(I\) proves transitivity and the claimed irreducibility of the separating polynomial.</p>
+<p>The published monodromy results also use products of projective coefficient spaces. On a chart where one chosen coefficient of each form is nonzero, passing to \(B\) simply adjoins the independent scaling parameters of the equations. Their function-field extension is purely transcendental, and rescaling does not change the contained lines. The cited group bounds therefore apply over the coefficient field used here.</p>
+<p>Fix a line with coordinates \(X,Y\), and choose normal coordinates \(u_1,\ldots,u_{n-1}\). A neighboring line is the graph \(u_j=v_j(X,Y)\), where each \(v_j\) is linear. If the tuple contains the fixed line, write its first normal terms as</p>
+\[
+ F_i=\sum_{j=1}^{n-1}u_jh_{ij}(X,Y)+
+              \text{terms of normal degree at least two}.
+\]
+<p>Every \(h_{ij}\) is a freely chosen binary form of degree \(d_i-1\). The derivative in the line coordinates is the square map</p>
+\[
+ A:\bigoplus_{j=1}^{n-1}H^0(\mathbb P^1,\mathcal O(1))
+      \longrightarrow\bigoplus_{i=1}^sH^0(\mathbb P^1,\mathcal O(d_i)),
+ \qquad
+ (v_j)_j\longmapsto\left(\sum_jh_{ij}v_j\right)_i.
+ \tag{F4}
+\]
+<p>Both spaces have dimension \(2(n-1)\). The line is unramified for \(\pi\) precisely when \(\det A\ne0\). The special form of (F4) matters: its entries are multiplication by binary forms, rather than independently chosen entries of an arbitrary square matrix.</p>
+
+<h2 id="fano-lines-double-point">An explicit line of multiplicity two</h2>
+<p>We first construct an invertible map of the form (F4). Index the output monomials of a degree-\(d\) equation by their \(Y\)-exponent \(0,\ldots,d\). A column containing \(X^{d-1-j}Y^j\) in that equation and zero elsewhere covers the two exponents \(j,j+1\), by multiplication by \(X\) and \(Y\).</p>
+<p>For each odd degree \(d\), use columns supported only in its equation, with starting exponents \(0,2,\ldots,d-1\). These columns cover its \(d+1\) output monomials exactly once. The number of even degrees is even, because their contributions \(d_i+1\) are the odd summands in (F1). Pair them. For a pair of even degrees \((d,e)\), use private columns starting at \(0,2,\ldots,d-2\) in the first equation and \(1,3,\ldots,e-1\) in the second, and add one shared column</p>
+\[
+ \begin{pmatrix}Y^{d-1}\\ X^{e-1}\end{pmatrix}.
+ \tag{F5}
+\]
+<p>The private columns cover exponents \(0,\ldots,d-1\) in the first equation and \(1,\ldots,e\) in the second. Modulo their images, multiplication of (F5) by \(X\) covers the missing exponent \(0\) in the second equation, and multiplication by \(Y\) covers the missing exponent \(d\) in the first. Each block is invertible. The total number of columns is \(\sum_i(d_i+1)/2=n-1\), as required.</p>
+<p><strong>If a degree \(d\ge3\) occurs:</strong> choose an odd such equation, or place an even such equation first in its even-degree pair. Change its starting exponent \(0\) to \(1\). The columns starting at \(1\) and \(2\) now have the one-dimensional kernel</p>
+\[
+ (v_j,v_k)=(Y,-X).
+ \tag{F6}
+\]
+<p>Every other kernel coordinate is zero. The only missing output is \(X^d\) in the selected equation: exponent \(0\) has disappeared, and exponent \(2\) has been covered twice. In an even-degree pair the shared column still supplies the two remaining boundary exponents, so the same description holds. Add the term \(u_k^2X^{d-2}\) to that equation. It does not change \(A\), but along (F6) its quadratic contribution is \(X^d\), which is nonzero in the cokernel.</p>
+<p><strong>If every equation is a quadric:</strong> the number of equations is even. In one pair use the following two rows and three columns, and keep all other blocks invertible:</p>
+\[
+ (h_{ij})=
+ \begin{pmatrix}
+ Y&0&Y\\
+ 0&Y&X
+ \end{pmatrix}.
+ \tag{F7}
+\]
+<p>Its kernel is spanned by \((Y,X,-Y)\). Its image is the five-dimensional subspace missing \(X^2\) in the first equation. Adding \(u_2^2\) to that equation gives precisely the missing \(X^2\) along the kernel.</p>
+<p>In both cases the derivative has corank one and the quadratic term in its kernel direction is nonzero in its cokernel. Eliminate the invertible directions by the analytic implicit-function theorem. The remaining equation has a nonzero quadratic term; varying the coefficient of the missing pure monomial \(X^d\) changes its constant term independently. The local map is therefore a simple fold, analytically equivalent to</p>
+\[
+ (t,z_2,\ldots,z_{\dim B})\longmapsto
+ (t^2,z_2,\ldots,z_{\dim B}).
+ \tag{F8}
+\]
+<p>Its critical component maps onto a branch divisor. This proves the existence of a line of multiplicity two. It does not yet prove that its local permutation is a single transposition on the entire fiber: another line might ramify over the same branch value. We now rule out that possibility generically.</p>
+
+<h2 id="fano-lines-unique-branch">Why a general branch value has only one ramified line</h2>
+<h3>Two skew lines: independent determinant conditions</h3>
+<p>Fix two skew lines \(L,M\), with disjoint coordinate pairs \((X,Y)\) and \((U,V)\). The condition that a degree-\(d_i\) form vanish on both lines imposes \(2(d_i+1)\) independent linear equations. Thus tuples containing both form an affine space of codimension \(4(n-1)\) in \(B\). This is also the dimension of the space of ordered pairs of skew lines.</p>
+<p>In this restricted coefficient space let \(\Delta_L,\Delta_M\) be the determinants (F4) at the two lines. The only coefficient variables appearing in both determinants are the four coefficients of \(XU,XV,YU,YV\) in each <em>quadratic</em> equation. Indeed a first derivative at \(L\) uses a monomial with \(d_i-1\) variables from \(X,Y\) and one normal variable; to be a first derivative at \(M\) as well requires \(d_i=2\). Denote these shared variables by \(S\). All other variables used by the two determinants are disjoint.</p>
+<p>Any irreducible common factor of \(\Delta_L\) and \(\Delta_M\) must belong to \(\mathbb C[S]\). To see this, take the degree in any variable used by only one determinant. The other determinant has degree zero in that variable, so every factor of it does too.</p>
+<p><strong>When some equation has degree at least three:</strong> the invertible block construction has at least two private columns in that equation. Assign to them the two normal directions toward \(M\). Set all shared coefficients \(S\) to zero; the block construction still gives \(\Delta_L\ne0\). Since \(\Delta_L\) is homogeneous of degree \(2(n-1)\) in the coefficient variables, it contains a monomial of that full degree using only unshared variables, with a nonzero constant coefficient. A factor depending only on \(S\) would divide this constant coefficient, and must therefore be constant. Thus \(\Delta_L,\Delta_M\) are relatively prime.</p>
+<p><strong>When all equations are quadrics and \(s\ge4\):</strong> choose a pair \(J\) of equation rows. In the invertible construction, its block has three normal columns. Use the two directions toward \(M\) for two of these columns; the third is an additional normal direction. Set all unshared coefficients to their block-construction values, with zero entries from the designated rows to all other blocks. After ordering rows and columns, the full matrix has the form</p>
+\[
+ \begin{pmatrix}B_J(S_J)&0\\ *&D\end{pmatrix},
+ \tag{F9}
+\]
+<p>where \(D\) is a fixed invertible matrix and \(B_J\) is a \(6\)-by-\(6\) matrix depending only on the shared variables in the two designated rows. The lower-left block may contain all the other shared variables, but it does not affect the determinant. The determinant of \(B_J\) is not identically zero, because assigning its remaining shared coefficients the original construction values makes the whole matrix invertible.</p>
+<p>If a polynomial \(P(S)\) divided both determinants, then after this specialization it would divide the nonzero polynomial \(\det B_J(S_J)\det D\). Hence \(P\) could depend only on the shared variables in \(J\). Repeat the specialization with a disjoint pair \(J'\) of equation rows. The same \(P\) could depend only on \(S_{J'}\). These variable sets are disjoint, so \(P\) is constant. This proves relative primality also in the all-quadrics case. The excluded case \(s=2\) is exactly the classical intersection of two quadrics.</p>
+<p>Two nonzero relatively prime polynomials in an affine polynomial ring have common zero locus of codimension at least two. Therefore, for fixed skew lines, simultaneous ramification imposes at least two conditions in addition to containing the lines. Varying the ordered pair adds back exactly the \(4(n-1)\) parameters already subtracted. The locus in \(B\) with two distinct ramified skew lines has dimension at most \(\dim B-2\).</p>
+
+<h3>Two intersecting lines: the dimension estimate</h3>
+<p>An ordered pair of distinct intersecting lines has dimension \(3n-2\): choose the first line, a point on it, and a second line through that point. Restrictions to their union agree at the intersection point. Thus a degree-\(d_i\) equation containing the union imposes \(2(d_i+1)-1\) independent conditions. The locus of tuples containing such a pair has codimension at least</p>
+\[
+ \bigl(4(n-1)-s\bigr)-(3n-2)
+ =n-2-s
+ =\frac12\sum_i(d_i-1)-1.
+ \tag{F10}
+\]
+<p>The sum in (F10) is a positive even integer. If it is at least six, the codimension is at least two, even without imposing ramification. If it is two, the only types are the exceptional cubic surface and two quadrics. If it is four, the complete list and its enumerative degrees are:</p>
+<table><thead><tr><th>Multidegree</th><th>Ambient space</th><th>Number of lines</th><th>Published group</th></tr></thead><tbody>
+<tr><td>\((5)\)</td><td>\(\mathbb P^4\)</td><td>2,875</td><td>\(S_{2875}\)</td></tr>
+<tr><td>\((3,3)\)</td><td>\(\mathbb P^5\)</td><td>1,053</td><td>\(S_{1053}\)</td></tr>
+<tr><td>\((2,4)\)</td><td>\(\mathbb P^5\)</td><td>1,280</td><td>\(S_{1280}\)</td></tr>
+<tr><td>\((2,2,3)\)</td><td>\(\mathbb P^6\)</td><td>720</td><td>\(S_{720}\)</td></tr>
+<tr><td>\((2,2,2,2)\)</td><td>\(\mathbb P^7\)</td><td>512</td><td>\(S_{512}\)</td></tr>
+</tbody></table>
+<p>All five lie below Yahl's bound; the hypersurface case is also Harris's theorem. These published cases close the small-dimensional boundary of the uniform argument. They are not an extrapolation from a finite numerical sample.</p>
+
+<h3>The transposition and the complete group</h3>
+<p>Now suppose \(\sum_i(d_i-1)\ge6\). The fold constructed in (F8) lies on a critical component whose image is a divisor. A general point of that divisor avoids both loci of codimension at least two just computed. Its fiber therefore has exactly one ramified line, and that line is a simple double point.</p>
+<p>The fiber is finite. If it contained a positive-dimensional family of lines, every point on that family would have a nonzero vertical tangent vector and hence would be ramified. Taking two distinct members would contradict the preceding exclusions. Properness of \(\pi\) then gives a finite map on a neighborhood of the chosen branch value. All its other points are unramified. A small loop around the divisor exchanges the two local branches in (F8) and fixes every other line: its permutation is a single transposition.</p>
+<p>Hashimoto–Kadets give \(A_N\subseteq G\) for this nonexceptional problem. Adjoining a transposition to \(A_N\) gives \(S_N\), proving (F3) geometrically in every remaining case. The arithmetic group contains the geometric group and is a subgroup of \(S_N\), so it too is \(S_N\).</p>
+<p>For the two exceptions the cited geometric groups are \(W(E_6)\) and \(W(D_5)\). Every arithmetic automorphism preserves intersection of lines, and the corresponding incidence configurations have these same automorphism groups. This gives the matching arithmetic upper bounds and proves (F3) in the exceptional cases as well.</p>
+
+<h3>Degrees, examples and the higher-plane boundary</h3>
+<p>The number \(N\) can be computed without constructing the line polynomial. The Debarre–Manivel formula, recorded as Hashimoto–Kadets Theorem 3.3 and Yahl Theorem 2, gives</p>
+\[
+ N=[x^ny^{n-1}]\,
+ (x-y)\prod_{i=1}^s\prod_{j=0}^{d_i}
+              \bigl(jx+(d_i-j)y\bigr).
+ \tag{F11}
+\]
+<p>For example, types \((3,5)\) and \((4,4)\) in \(\mathbb P^6\) have \(N=136125\) and \(N=111616\), respectively. The theorem proves \(S_{136125}\) and \(S_{111616}\), and its proof applies to every further multidegree satisfying (F1); these examples are not a degree cutoff.</p>
+<p>For \(r\)-planes with \(r\ge2\), the derivative uses forms in \(r+1\) variables, so the binary-form construction in this chapter does not apply directly. The <a href="fano-all-planes-groups.html">companion duality proof</a> supplies the complete theorem in every plane dimension, extending the published alternating containment and bounded-degree symmetric results.</p>
+
+<h3>Primary references</h3>
+<ul>
+<li>J. Harris, <a href="https://doi.org/10.1215/S0012-7094-79-04635-0"><em>Galois groups of enumerative problems</em></a>, Duke Mathematical Journal 46 (1979), 685–724, §III.1: lines on hypersurfaces and the classical transposition approach.</li>
+<li>S. Hashimoto and B. Kadets, <a href="https://arxiv.org/pdf/2002.04580"><em>38406501359372282063949 &amp; all that: Monodromy of Fano Problems</em></a>, arXiv:2002.04580v2; published <a href="https://doi.org/10.1093/imrn/rnaa275">International Mathematics Research Notices (2022)</a>. Theorem 1.1, equivalently Theorems 5.6 and 6.4: alternating containment; Theorem 1.2 and Theorem 7.2: two quadrics; Theorem 3.3: degree formula. The line cases use Theorem 5.6 directly.</li>
+<li>T. Yahl, <a href="https://arxiv.org/pdf/2209.07010"><em>Computing Galois groups of Fano problems</em></a>, arXiv:2209.07010v2; <a href="https://doi.org/10.1016/j.jsc.2023.02.004">Journal of Symbolic Computation 119 (2023), 81–89</a>. Theorem 7, preprint p. 8, and Table 2, p. 9: full symmetry below 75,000; §§3–4: simple double zeros and their certified isolation; Theorem 2: the degree formula.</li>
+</ul>
+
+<p>The <a href="fano-all-planes-groups.html">companion duality proof</a> now supplies the complete theorem for every higher-plane dimension as well. The binary-form construction above remains an independent proof of the line case.</p>

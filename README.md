@@ -164,6 +164,11 @@ python3 scripts/research_stern_hexadecimal_certificates.py
 python3 scripts/research_binary_stern_certificates.py
 python3 scripts/research_balanced_symmetric_degenerations.py
 python3 scripts/research_heron_certificates.py
+python3 scripts/check_heron_monodromy_identities.py
+python3 scripts/check_heron_heptagon_certificate.py
+python3 scripts/check_fano_line_blocks.py
+python3 scripts/check_fano_cubic_degree.py
+python3 scripts/check_legendre_complete.py
 python3 scripts/research_quadrinomial_inertia_certificates.py
 python3 scripts/research_hall_odd_degenerations.py
 python3 scripts/research_jack_coprime_shapes.py

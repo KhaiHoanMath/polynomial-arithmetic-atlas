@@ -1,0 +1,193 @@
+<section aria-labelledby="riley-complete">
+<h2 id="riley-complete">Riley polynomials of twist knots in every degree</h2>
+<p><strong>Theorem.</strong> For an integer \(q\ne0\), define
+\[
+P_0(u)=1,\qquad P_1(u)=1-u,\qquad
+P_{q+1}(u)=(u^2+2)P_q(u)-P_{q-1}(u),
+\tag{RT.1}
+\]
+where the recurrence is used in both directions. Put
+\[
+d=\begin{cases}2q-1,&amp;q&gt;0,\\-2q,&amp;q&lt;0.\end{cases}
+\]
+Then \(P_q\) is irreducible over \(\mathbb Q\), has degree \(d\), and has Galois group \(S_d\) in its action on the roots. The case \(q=1\) is the linear polynomial \(1-u\), with group \(S_1\). The constant polynomial \(P_0=1\) is excluded.</p>
+<p>The irreducibility theorem is due to Hoste and Shanahan, <a href="https://doi.org/10.1142/S0218216501001049"><em>Trace fields of twist knots</em>, Theorem 1</a>. The group proof below is the Atlas argument of Khai-Hoan Nguyen-Dang, first presented here on 6 December 2026 and checked again on 9 December 2026. It remains an <strong>unrefereed Atlas proof</strong>. Its scope is every nonzero integer \(q\); it does not depend on a bounded computation. The passage from local root multiplicities to a symmetric group is classical: <a href="https://www.jstage.jst.go.jp/article/jmath1948/47/1/47_1_31/_pdf/-char/ja">Kondo, Theorem 1, p. 31, and Lemma 4, p. 35</a>, give the relevant transposition-inertia criterion. No priority claim for that method is made.</p>
+<p>The normalization is important because knot presentations use several different signs and indices. In <a href="https://www.numdam.org/item/10.1016/j.crma.2012.10.013.pdf">Morifuji, §2, pp. 922–923</a>, the meridians have matrices
+\[
+\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\qquad
+\begin{pmatrix}1&amp;0\\-u&amp;1\end{pmatrix},
+\]
+and the knot is \(J(2,2q)\). His polynomial \(\phi_q\) is exactly \(P_q\). Its displayed eigenvalue formula gives (RT.1), and Lemma 2.1 states irreducibility, the signed degree formula, and leading coefficient \(\pm1\), with the appropriate credit to Hoste–Shanahan and Riley. For example,
+\[
+P_{-1}=u^2+u+1,\qquad P_2=1-2u+u^2-u^3.
+\]
+The first has group \(S_2\); the second has group \(S_3\).</p>
+<p>For comparison with <a href="https://arxiv.org/pdf/2009.04637">Le–Palmer, equation (3), p. 4</a>, their degree-indexed polynomials satisfy
+\[
+\Lambda_d(z)=P_q(-z).
+\tag{RT.2}
+\]
+Indeed their two parity subsequences have the same recurrence and the initial values \(\Lambda_1=z+1\), \(\Lambda_2=z^2-z+1\), and \(\Lambda_{-1}=\Lambda_0=1\). Thus the group theorem answers their Question 5.2 for every degree, in the stated normalization. The corresponding intermediate-field question will follow at the end.</p>
+
+<h3>A Laurent identity valid for positive and negative twists</h3>
+<p>Set
+\[
+h=4q-1,\qquad u=v-v^{-1}.
+\]
+The key identity, in \(\mathbb Z[v,v^{-1}]\), is
+\[
+(v^2+1)v^{2q-1}P_q(v-v^{-1})
+ =(v+1)-(v-1)v^h.
+\tag{RT.3}
+\]
+To verify it without any restriction on the sign of \(q\), divide the right side by \((v^2+1)v^{2q-1}\). The resulting rational function is
+\[
+\frac{v(v+1)}{v^2+1}v^{-2q}
+ -\frac{v-1}{v^2+1}v^{2q}.
+\]
+As a sequence in \(q\), each summand satisfies the second-order recurrence whose coefficient is
+\[
+v^2+v^{-2}=(v-v^{-1})^2+2.
+\]
+The values at \(q=0,1\) are \(1\) and \(1-v+v^{-1}\). The recurrence determines the sequence in both directions, proving (RT.3). In particular, negative exponents when \(q&lt;0\) introduce no additional assumption: throughout the local analysis, \(v\) lies in the multiplicative group.</p>
+<p>The map \(v\mapsto u=v-v^{-1}\) is a degree-two map. Every finite \(u\) has a preimage with \(v\ne0\), since its preimages solve \(v^2-uv-1=0\). In odd characteristic its only finite ramification points are \(v^2=-1\). Those two points must be treated separately; dividing by \(v^2+1\) there would lose precisely the information needed for the proof.</p>
+</section>
+
+<section aria-labelledby="riley-local-inertia">
+<h2 id="riley-local-inertia">Every finite inertia group is trivial or a transposition</h2>
+<p><strong>Local multiplicity lemma.</strong> For every rational prime \(p\), the reduction of \(P_q\) over \(\overline{\mathbb F}_p\) is either squarefree or has exactly one double root and all its other roots simple. It is squarefree for \(p=2\) and for every prime dividing \(h=4q-1\).</p>
+<p>The leading coefficient is \(-1\) for \(q&gt;0\) and \(1\) for \(q&lt;0\), as follows immediately by induction from (RT.1) and \(P_{-1}=u^2+u+1\). Thus reduction modulo a prime never changes the degree. All multiplicities below concern the full reduced polynomial.</p>
+
+<h3>Characteristic two</h3>
+<p>In characteristic two, (RT.3) has a factor \(v+1\) on each side. Cancelling it in the Laurent polynomial ring gives
+\[
+v^{2q-1}P_q(v-v^{-1})=\frac{1-v^h}{v+1}.
+\tag{RT.4}
+\]
+The integer \(h\) is odd, so every nonzero root of \(1-v^h\) is simple, also when \(h&lt;0\). At \(v=1\), the numerator has a simple zero and division by \(v+1\) removes that zero. Consequently the right side has only simple zeros on the multiplicative group and is nonzero at \(v=1\).</p>
+<p>Moreover \(P_q(0)=1\) in characteristic two: evaluation of the recurrence at zero gives \(P_{q+1}(0)=P_{q-1}(0)\), with both initial values equal to one. Every root of the reduced \(P_q\) therefore lifts to a point \(v\ne1\), where the map to \(u\) is unramified. A multiple root would give a multiple zero on the left of (RT.4), contradicting the right side. This proves squarefreeness at two.</p>
+
+<h3>Odd characteristic away from the two branch points</h3>
+<p>Now work over \(\overline{\mathbb F}_p\) with \(p\) odd. The right side of (RT.3) takes the values \(2\) and \(-2\) at \(v=1\) and \(v=-1\), respectively. Neither point lies above a root of \(P_q\). At every other point define
+\[
+R(v)=v^h\frac{v-1}{v+1}.
+\]
+Its logarithmic derivative is
+\[
+\frac{R'(v)}{R(v)}
+ =\frac{h(v-v^{-1})+2}{v^2-1}
+ =\frac{h(v^2-1)+2v}{v(v^2-1)}.
+\tag{RT.5}
+\]
+At a point above a root of \(P_q\), (RT.3) gives \(R=1\), so \(R\) itself is a unit in the local ring.</p>
+<p>Suppose first that \(v^2+1\ne0\). Both the change of variable and the prefactors in (RT.3) are units or unramified there. If the corresponding root of \(P_q\) has multiplicity \(r\), then \(R-1\) has order \(r\) at this point. A multiple root forces \(R'=0\), and (RT.5) therefore gives
+\[
+hu+2=0.
+\tag{RT.6}
+\]
+If \(p\mid h\), this is impossible. Otherwise there is only one possible value, \(u=-2/h\). At a point over this value, the numerator \(hu+2\) has a simple zero, because \(h\ne0\) and \(du/dv\ne0\). Thus \(R'\) has order exactly one.</p>
+<p>This order statement proves that \(r\le2\) even in positive characteristic. For any local function \(f\) vanishing to order \(r\), differentiation gives \(\operatorname{ord}(f')\ge r-1\); if the leading derivative vanishes in characteristic \(p\), its order can increase, not decrease. Applying this inequality to \(f=R-1\) gives \(r-1\le1\). Hence a multiple root away from the branch points is exactly double, and every such root has the same value \(-2/h\).</p>
+
+<h3>The branch points \(v^2=-1\)</h3>
+<p>Let \(v_0^2=-1\), and suppose that \(u_0=v_0-v_0^{-1}\) is a root of multiplicity \(r\) of the reduced polynomial. In odd characteristic,
+\[
+\operatorname{ord}_{v_0}(u-u_0)=2,
+\qquad \operatorname{ord}_{v_0}(v^2+1)=1.
+\]
+The first assertion can be checked directly from \(du/dv=1+v^{-2}\) and \(d^2u/dv^2=-2v^{-3}\). Equation (RT.3) now gives
+\[
+\operatorname{ord}_{v_0}(R-1)=1+2r,
+\quad\text{and hence}\quad
+\operatorname{ord}_{v_0}(R')\ge2r.
+\tag{RT.7}
+\]
+On the other hand, the denominator in the last expression of (RT.5) is a unit at \(v_0\). Its numerator
+\[
+h(v^2-1)+2v
+\]
+is a nonzero polynomial of degree at most two: its coefficient of \(v\) is \(2\ne0\). Since \(R\) is a unit, the order of \(R'\) is at most two. Thus \(r\le1\). No multiple root occurs at either branch point.</p>
+<p>This also completes the argument at primes dividing \(h\): (RT.6) excludes an unramified multiple root, while (RT.7) excludes a ramified one. We have proved the local multiplicity lemma for every prime, with no omitted congruence class or sign of \(q\). One further consequence is squarefreeness at every prime dividing \(h^2+1\). Indeed at an odd such prime the sole candidate \(-2/h\) satisfies \(u^2+4=0\), so it lies over a branch point already excluded. The prime two was treated separately.</p>
+
+<h3>From root clusters to the full symmetric group</h3>
+<p>Let \(L_q\) be the splitting field of \(P_q\) over \(\mathbb Q\), and write \(G_q\) for its Galois group. Multiplying the polynomial by \(-1\) when necessary makes it monic, so all of its roots are algebraic integers. Choose a prime of \(L_q\) above a rational prime \(p\). An inertia automorphism acts trivially on the residue field, and therefore preserves each set of roots with the same reduction.</p>
+<p>A simple reduced root has exactly one root above it in this list; inertia must fix that root. By the local lemma there can be at most one remaining set, containing exactly two roots. The inertia group therefore acts faithfully as a subgroup of the symmetric group on those two roots. It is either trivial or generated by their transposition. At two it is trivial, because the reduction is squarefree. This argument does not assume that the polynomial discriminant is squarefree, or that a power basis is an integral basis.</p>
+<p>Let \(N\) be the subgroup of \(G_q\) generated by all finite inertia groups, including their conjugates. It is normal, and its fixed field is unramified at every finite rational prime. A nontrivial number field cannot have absolute discriminant one, by Minkowski's discriminant bound. Thus \(L_q^N=\mathbb Q\) and \(N=G_q\): the whole group is generated by transpositions.</p>
+<p>Finally, the published irreducibility theorem makes \(G_q\) transitive on its \(d\) roots. A transitive subgroup generated by transpositions is \(S_d\). One direct proof places an edge between the two letters exchanged by each generating transposition. The orbits are the connected components, and edge transpositions generate every permutation of a connected component. Transitivity leaves one component. This proves the parabolic group theorem, including the one-vertex case \(d=1\).</p>
+</section>
+
+<section aria-labelledby="riley-variable-trace">
+<h2 id="riley-variable-trace">The variable-meridian-trace family has the same geometric group</h2>
+<p>Let \(t\) be an independent meridian trace and define, again for every integer \(q\),
+\[
+\begin{aligned}
+H_0(t,u)&amp;=1,\\
+H_1(t,u)&amp;=t^2-3-u,\\
+H_{q+1}(t,u)&amp;=A(t,u)H_q(t,u)-H_{q-1}(t,u),\\
+A(t,u)&amp;=u^2+(4-t^2)u+2.
+\end{aligned}
+\tag{RT.8}
+\]
+<strong>Variable-trace theorem.</strong> For every \(q\ne0\), the polynomial \(H_q\) is irreducible over \(\mathbb Q(t)\), has degree \(d\) as above, and has arithmetic and geometric groups
+\[
+\operatorname{Gal}_u(H_q/\mathbb Q(t))
+ =\operatorname{Gal}_u(H_q/\overline{\mathbb Q}(t))=S_d.
+\tag{RT.9}
+\]
+The splitting field over \(\mathbb Q(t)\) has algebraic constant field \(\mathbb Q\). The statement concerns transcendental \(t\); particular rational trace values can have smaller groups.</p>
+
+<h3>Normalization and degree</h3>
+<p>The recurrence follows from <a href="https://arxiv.org/pdf/2002.12576">Yoon, arXiv:2002.12576v2, §2.2, equations (4)–(6), pp. 6–7</a>. In his matrices the meridian eigenvalues are \(m,m^{-1}\), so \(t=m+m^{-1}\), while the lower-left entry of the second matrix is \(-u\). His commutator trace is \(A(t,u)\). With his convention \(S_0=0\), \(S_1=1\), the polynomial is
+\[
+S_{q+1}(A)-\bigl[u^2-(u+1)(t^2-5)\bigr]S_q(A).
+\]
+It satisfies (RT.8) with the displayed initial values. The product trace used in the broader two-bridge catalogue is instead \(\operatorname{tr}(ab)=t^2-2-u\); it is not Yoon's commutator variable.</p>
+<p>For \(q&gt;0\), induction in (RT.8) gives degree \(2q-1\) and leading coefficient \(-1\) in \(u\). For the negative direction, first compute
+\[
+H_{-1}=u^2+(5-t^2)u+5-t^2.
+\]
+The rearranged recurrence \(H_{q-1}=AH_q-H_{q+1}\) then gives degree \(-2q\) and leading coefficient \(1\) for every \(q&lt;0\). These leading coefficients are constant, so every specialization of \(t\) preserves the degree. In particular,
+\[
+H_q(2,u)=P_q(u).
+\tag{RT.10}
+\]
+After changing the sign for \(q&gt;0\), the polynomial is monic over \(\mathbb Q[t]\). A factorization over \(\mathbb Q(t)\) would have monic factors over \(\mathbb Q[t]\); specialization at \(t=2\) would preserve both positive degrees and contradict irreducibility of \(P_q\). This proves the generic irreducibility.</p>
+<p>The same specialization gives the arithmetic group \(S_d\). Since \(P_q\) is separable, each of its roots lifts uniquely to a root of \(H_q\) in \(L_q[[t-2]]\). The group \(\operatorname{Gal}(L_q/\mathbb Q)=S_d\) acts coefficientwise on these series, permutes the lifted roots, and acts faithfully on the field they generate over \(\mathbb Q(t)\): a nontrivial permutation of the constant terms cannot fix all the lifted roots. It therefore embeds into the generic root-permutation group, which is already a subgroup of \(S_d\). The arithmetic group is exactly \(S_d\).</p>
+
+<h3>The trace-zero specialization</h3>
+<p>Determining the geometric group requires an additional argument about constants. At trace zero use \(u=v+v^{-1}-2\), a different substitution from (RT.3). The recurrence and its initial values give
+\[
+H_q(0,v+v^{-1}-2)
+ =-\frac{v^{2q}-v^{1-2q}}{v-1}.
+\tag{RT.11}
+\]
+Here \(A(0,v+v^{-1}-2)=v^2+v^{-2}\), so the same two-exponential verification proves (RT.11) for positive and negative \(q\). Put
+\[
+N_0=|4q-1|=2d+1.
+\]
+The zeros in the multiplicative group are exactly the nontrivial \(N_0\)-th roots of unity. The value at \(v=1\), interpreted by cancellation, is \(-(4q-1)\ne0\). Inversion pairs the remaining roots without a fixed point, because \(N_0\) is odd. Distinct inverse pairs give distinct values of \(v+v^{-1}-2\). Thus (RT.11) supplies all \(d\) distinct roots of \(H_q(0,u)\); trace zero is another good specialization.</p>
+<p>Its splitting field is exactly
+\[
+K_0=\mathbb Q(\zeta_{N_0}+\zeta_{N_0}^{-1})
+ =\mathbb Q(\zeta_{N_0})^+.
+\tag{RT.12}
+\]
+Every root belongs to this field, and the root coming from a primitive \(N_0\)-th root of unity generates it. Consequently \(K_0\) is unramified at every finite prime not dividing \(N_0\). On the other hand the parabolic splitting field \(K_2=L_q\) is unramified at every prime dividing \(N_0\): these primes divide \(h\), and the local lemma proves squarefreeness of \(P_q\) modulo each of them.</p>
+<p>It follows that \(K_0\cap K_2\) is unramified at every finite prime. At a prime dividing \(N_0\) this follows from its containment in \(K_2\); at every other prime it follows from containment in \(K_0\). Minkowski's bound therefore gives
+\[
+K_0\cap K_2=\mathbb Q.
+\tag{RT.13}
+\]</p>
+
+<h3>Why the two specializations determine the constant field</h3>
+<p>Let \(L\) be the generic splitting field over \(\mathbb Q(t)\), and let \(C\) be its algebraic constant field. At either \(a=0\) or \(a=2\), all specialized roots are simple, so Hensel lifting realizes \(L\) as a subfield of
+\[
+K_a((t-a)).
+\]
+An element of this Laurent-series field algebraic over \(\mathbb Q\) must be a constant in \(K_a\). For instance, differentiate its separable minimal polynomial over \(\mathbb Q\): its formal derivative with respect to \(t-a\) is zero, and in characteristic zero the kernel of this derivation on Laurent series is exactly \(K_a\). Thus each realization embeds \(C\) into \(K_a\).</p>
+<p>The field \(C/\mathbb Q\) is normal, because \(L/\mathbb Q(t)\) is a splitting field. Hence its image in a fixed algebraic closure of \(\mathbb Q\) is unchanged by choosing a different \(\mathbb Q\)-embedding. We may therefore view \(C\) as a subfield of both \(K_0\) and \(K_2\). Equation (RT.13) gives \(C=\mathbb Q\). The generic splitting field is regular, so extending the constants to \(\overline{\mathbb Q}\) preserves the full arithmetic group. This proves (RT.9). It also proves absolute irreducibility of \(H_q\), since its geometric group is transitive.</p>
+<p>For a small illustration, \(q=-1\) gives \(P_{-1}=u^2+u+1\) and \(K_2=\mathbb Q(\sqrt{-3})\). At trace zero, \(H_{-1}(0,u)=u^2+5u+5\) and \(K_0=\mathbb Q(\sqrt5)\). Their intersection is rational. The argument above establishes the same separation in every degree from ramification, without evaluating any discriminant of growing size.</p>
+
+<h3>Intermediate fields and the scope of the conclusion</h3>
+<p>If \(\alpha\) is a root of \(P_q\) and \(d\ge2\), the subgroup fixing \(\alpha\) is the usual point stabilizer \(S_{d-1}\) in \(S_d\), which is maximal. Therefore \(\mathbb Q(\alpha)\) has no field strictly between it and \(\mathbb Q\). Together with (RT.2), this answers <a href="https://arxiv.org/pdf/2009.04637">Le–Palmer, §5.1, Questions 5.1–5.2, p. 21</a>, for all twist degrees. Their published paper is <em>Pacific Journal of Mathematics</em> <strong>319</strong> (2022), 153–179; the page locators here refer to the inspected arXiv v2.</p>
+<p>Both dedicated twist-knot catalogue entries therefore have a complete irreducibility and Galois-group determination. The broader family of all two-bridge Riley polynomials remains a separate partial problem. The earlier finite Frobenius and reduction certificates provide checks on examples; the uniform conclusions here rest on (RT.3)–(RT.13), the published irreducibility theorem, and the classical local-to-global argument.</p>
+</section>

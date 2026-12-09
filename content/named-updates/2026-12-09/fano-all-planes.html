@@ -1,0 +1,181 @@
+<h2 id="fano-all-planes-theorem">Finite Fano problems: irreducibility and the full group in every dimension</h2>
+<p><strong>Theorem at a glance.</strong> For a generic complete intersection of degrees at least two whose scheme of projective \(r\)-planes is nonempty and finite, \(r\ge1\), the separating-coordinate polynomial is irreducible and its arithmetic and geometric groups are the full symmetric group. The only exceptions are the classical \(W(E_6)\) action on the 27 lines of a cubic surface and the \(W(D_{2r+3})\) action on the \(2^{2r+2}\) maximal \(r\)-planes of two quadrics in \(\mathbb P^{2r+2}\).</p>
+<p><strong>Author:</strong> Khai-Hoan Nguyen-Dang. <strong>Proof status:</strong> new, unrefereed Atlas argument recorded on 9 December 2026. The proof covers every finite generic problem in the stated scope; it is not inferred from a bounded computation.</p>
+<p>The geometric mechanism is classical projective duality: a general tangent hyperplane to a projective variety with a hypersurface dual has one contact point. For the Fano bundle, the associated projective-bundle map contracts tensors that use too few variables, so that mechanism cannot be applied without further work. The key calculation below proves that these smaller-support tensors cannot occur at the generic point of a ramification divisor, except in the two classical exceptional families. A reduced-Jacobian calculation then gives a single transposition, and the published alternating containment gives the full group.</p>
+<p>Harris, Hashimoto–Kadets and Yahl supply the earlier monodromy results. Spandaw supplies a close projective-bundle/discriminant predecessor for very ample vector bundles, and Tevelev supplies the precise biduality theorem used here. Tevelev also records the corresponding one-hypersurface support inequality in his criterion for generic isotropic subspaces. The argument below applies these ideas to divisorial ramification; it makes no claim that the inequality, duality or transposition principle is new.</p>
+<h3>The generic family and its line or plane polynomial</h3>
+<p>Work over \(k=\mathbb C\). Let \(r\ge1\), \(v=r+1\), \(m=n-r\), and let \(V\) be a vector space of dimension \(n+1=v+m\). Let \(d_1,\ldots,d_s\ge2\), and suppose the general Fano scheme of \(r\)-planes on the complete intersection of these degrees is nonempty and finite. Equivalently, in the notation of the standard Debarre–Manivel theorem,</p>
+\[
+ M:=vm=\sum_i\binom{d_i+v-1}{v-1},\qquad n-2r-s\ge0.
+\tag{1}
+\]
+<p>Let \(G=\operatorname{Gr}(v,V)\), of dimension \(M\), with tautological bundle \(\mathcal S\), and let</p>
+\[
+ \mathcal E=\bigoplus_i\operatorname{Sym}^{d_i}\mathcal S^*,
+ \quad B=\bigoplus_i\operatorname{Sym}^{d_i}V^*,
+ \quad H=\dim B.
+\]
+<p>Thus \(\operatorname{rank}\mathcal E=M=\dim G\). Restriction gives a surjective bundle map \(B\otimes\mathcal O_G\to\mathcal E\). The incidence</p>
+\[
+ I=\{(F,L)\in B\times G:F|_L=0\}
+\]
+<p>is a vector bundle over \(G\), smooth and irreducible of dimension \(H\). Its projection \(\pi:I\to B\) is proper, dominant, generically finite and generically étale. Denote its degree by \(N\). If \(N=1\), the separating polynomial is linear and its group is \(S_1\), so assume \(N&gt;1\) in the argument that follows.</p>
+<p><strong>Theorem.</strong> The arithmetic and geometric Galois groups are \(S_N\) for every such problem except:</p>
+<ul>
+<li>\((d_1,\ldots,d_s)=(3)\), \(r=1,n=3\), where the group is \(W(E_6)\);</li>
+<li>\((d_1,\ldots,d_s)=(2,2)\), \(n=2r+2\), where the group is \(W(D_{2r+3})\).</li>
+</ul>
+<p>Here the group acts on the \(N\) geometric planes. Choose affine Plücker coordinates on a chart containing them and a rational linear form \(\ell\) that separates them. The corresponding polynomial \(\prod_L(T-\ell(L))\) is irreducible over the rational function field of the independent coefficients, remains irreducible over \(\mathbb C(\boldsymbol c)\), and has exactly this root permutation group. Particular numerical coefficient choices can have smaller groups. The proof below supplies a transposition and then uses Hashimoto–Kadets' published alternating containment.</p>
+<h3>The critical-cokernel incidence</h3>
+<p>For a fixed \(L\in G\), choose coordinates \(x_1,\ldots,x_v\) on \(L\) and \(m\) normal coordinates \(u_1,\ldots,u_m\). A neighboring plane is the graph \(u_j=\phi_j(x)\), with \(\phi_j\in L^*\). If \(F|_L=0\), write</p>
+\[
+ F_i=\sum_{j=1}^m u_j h_{ij}(x)+O(u^2),
+ \qquad h_{ij}\in\operatorname{Sym}^{d_i-1}L^*.
+\]
+<p>All first-normal coefficients \(h_{ij}\) are independent. The vertical derivative is</p>
+\[
+ A_{F,L}:(L^*)^m\longrightarrow
+            \bigoplus_i\operatorname{Sym}^{d_i}L^*,
+ \quad
+ (\phi_j)\longmapsto\left(\sum_jh_{ij}\phi_j\right)_i.
+\tag{2}
+\]
+<p>It is square of size \(M\). Consider the incidence</p>
+\[
+ J=\{(F,L,[\lambda]):
+ F|_L=0,\quad
+ 0\ne\lambda\in\mathcal E_L^*,\quad
+ \lambda A_{F,L}=0\}.
+\tag{3}
+\]
+<p>Over a critical pair \((F,L)\), its fiber is \(\mathbb P((\operatorname{coker}A)^*)\), of dimension \(\operatorname{corank}A-1\).</p>
+<p>In characteristic zero identify \(\mathcal E_L^*\) with \(\bigoplus_i\operatorname{Sym}^{d_i}L\) by the perfect polarization pairing. For a tuple \(\lambda=(\lambda_i)\), let \(U_\lambda\subset L\) be its <strong>essential-variable space</strong>, the smallest \(U\) such that every \(\lambda_i\in\operatorname{Sym}^{d_i}U\). It is equivalently the image of the contraction map</p>
+\[
+ C_\lambda:
+ \bigoplus_i\operatorname{Sym}^{d_i-1}L^*
+ \longrightarrow L,\qquad
+ h\longmapsto\sum_i(h_i\mathbin{\lrcorner}\lambda_i).
+\tag{4}
+\]
+<p>Indeed, if this image is contained in \(U\), every linear form annihilating \(U\) contracts every \(\lambda_i\) to zero. In characteristic zero this means that each \(\lambda_i\) involves only variables from \(U\). The converse is immediate. The tuple is called <strong>concise in \(L\)</strong> when \(U_\lambda=L\).</p>
+<p>Suppose \(\dim U_\lambda=w\), \(1\le w\le v\). Choose \(L\) (\(M\) parameters), \(U\subset L\) (\(w(v-w)\) parameters), and a projective tuple concise in \(U\) (an open set of dimension \(M_w-1\), where \(M_w=\sum_i\binom{d_i+w-1}{w-1}\)). The conditions \(F|_L=0\) impose \(M\) independent linear equations on \(F\). For each normal direction \(j\), the equation \(\lambda A=0\) is exactly \(C_\lambda((h_{ij})_i)=0\), which imposes \(w\) independent equations. These involve disjoint freely chosen first-normal coefficient sets for different \(j\), and are independent of \(F|_L=0\). Consequently this stratum of \(J\) has dimension</p>
+\[
+ H-M-mw+M+w(v-w)+M_w-1
+ =H-1-c_w,
+\quad
+ c_w=w(m-v+w)-M_w.
+\tag{5}
+\]
+<p>For \(w=v\), \(c_v=0\); the concise stratum is an irreducible vector bundle of dimension \(H-1\).</p>
+<h2 id="fano-support-dimension">Strict dimension loss for every nonconcise stratum</h2>
+<p><strong>Relation to the earlier dimension criterion.</strong> For one hypersurface, the inequality \(c_w\ge0\) is exactly the inequality in <a href="https://arxiv.org/pdf/math/0112028">Tevelev, §4.3, Proposition 4.15(a), printed pp. 58–59</a>, after putting his \(k=v\), ambient vector dimension \(v+m\), and \(i=v-w\). His Lemma 4.16 gives the associated growth estimate. That argument establishes existence of generic isotropic subspaces. Here the sum over the degrees and its strictness outside the two exceptional families are used to exclude nonconcise cokernels from every divisorial critical component. The inequality itself is an established input, not a claimed new method.</p>
+<p>For a positive integer \(x\), put</p>
+\[
+ f_d(x)=\frac1x\binom{d+x-1}{d}
+       =\frac{(x+1)\cdots(x+d-1)}{d!}.
+\]
+<p>Equation (1) gives \(m=\sum_i f_{d_i}(v)\), and</p>
+\[
+ \frac{c_w}{w}
+ =\sum_i\bigl(f_{d_i}(v)-f_{d_i}(w)\bigr)-(v-w).
+\tag{6}
+\]
+<p>For \(v&gt;w\ge1\),</p>
+\[
+ \frac{f_2(v)-f_2(w)}{v-w}=\frac12,
+ \qquad
+ \frac{f_3(v)-f_3(w)}{v-w}=\frac{v+w+3}{6}.
+\tag{7}
+\]
+<p>The difference \(f_d(v)-f_d(w)\) strictly increases with \(d\ge2\). To verify this rather than assume a convexity statement, use</p>
+\[
+ f_{d+1}(x)-f_d(x)=\frac{x-1}{d+1}f_d(x).
+\]
+<p>The function \((x-1)f_d(x)\) is strictly increasing on the positive integers, so its value at \(v\) exceeds its value at \(w\).</p>
+<p>It follows that \(c_w&gt;0\) for every \(w&lt;v\) in each nonexceptional case:</p>
+<ul>
+<li>If \(s\ge3\), the sum of the slopes in (7) is at least \(s/2&gt;1\).</li>
+<li>If \(s=2\) and some degree is at least three, the sum is at least \(1/2+(v+w+3)/6&gt;1\). If both degrees are two, it equals one: this is precisely the two-quadrics exception.</li>
+<li>If \(s=1,d=3\), the slope exceeds one unless \(v=2,w=1\), the cubic-surface line case.</li>
+<li>If \(s=1,d\ge4\), strict increase in \(d\) gives a slope greater than one, including \(v=2,w=1\).</li>
+<li>The remaining \(s=1,d=2\) cannot satisfy the nonempty finite hypothesis: (1) gives \(m=(v+1)/2\), whereas \(n-2r-1=m-v&lt;0\) for \(v\ge2\).</li>
+</ul>
+<p>Thus outside the stated exceptions,</p>
+\[
+ \dim J=H-1,\qquad
+ \dim J_{\rm nonconcise}\le H-2.
+\tag{8}
+\]
+<p>These are strict integer dimension bounds, not asymptotic estimates.</p>
+<p>Let \(R\) be any divisorial component of the critical locus of \(\pi\). It has dimension \(H-1\). If its generic corank were \(k\ge2\), its inverse image in \(J\) would have dimension \(H-1+(k-1)\ge H\), contradicting (8). Therefore its generic corank is one. The unique cokernel line over its generic point is concise, again by (8). This proves existence of the needed structured corank-one matrices on divisorial critical components without prescribing a matrix witness.</p>
+<h3>Some critical divisor must dominate a base divisor</h3>
+<p>Let \(E=k(B)\), \(F=k(I)\), and let \(Y\) be the normalization of \(B\) in \(F\). It is finite over \(B\), because \(B\) is an affine variety over a field and normalization in a finite field extension is finite. The map \(I\to B\) factors through \(Y\): a function integral over a local base ring is integral over each normal local ring of \(I\) containing that ring, hence regular there. The induced \(I\to Y\) is proper, birational and surjective.</p>
+<p>By <a href="https://stacks.math.columbia.edu/tag/0BFP">Stacks, Lemma 33.17.3(2), Tag 0BFP</a>, it is an isomorphism over a neighborhood of every codimension-one point of the normal \(Y\). One can also see this directly: the inverse image of a divisor is a proper closed subset of the irreducible \(H\)-dimensional \(I\), hence has dimension at most \(H-1\). Its fiber above the generic point of that divisor is therefore zero-dimensional. Properness makes the map finite near that point; a finite birational map onto a normal scheme is an isomorphism.</p>
+<p>If \(Y\to B\) were unramified at every codimension-one point, <a href="https://stacks.math.columbia.edu/tag/0BMB">purity of the branch locus, Stacks Lemma 58.21.4</a>, would make it finite étale. But \(B(\mathbb C)\) is affine complex space, hence simply connected. Riemann existence would give degree one for the connected cover \(Y\), contrary to \([F:E]=N&gt;1\). Thus \(Y\to B\), and therefore \(\pi\), has a critical divisor \(R\) mapping onto a divisor \(D\subset B\). By the dimension estimate above, its generic corank is one and its generic cokernel is concise.</p>
+<h3>Concise tensors give a smooth embedded image</h3>
+<p>Consider the proper map</p>
+\[
+ \tau:\mathbb P(\mathcal E^*)
+      =\mathbb P\!\left(\bigoplus_i\operatorname{Sym}^{d_i}\mathcal S\right)
+       \longrightarrow\mathbb P(B^*)
+       =\mathbb P\!\left(\bigoplus_i\operatorname{Sym}^{d_i}V\right),
+\tag{9}
+\]
+<p>and let \(Z\) be its reduced image. The image is irreducible. The locus \(Z^\circ\) where the tuple's essential-variable space has dimension exactly \(v\) is open: this is the rank-\(v\) locus of the contraction matrix, and all tuples in \(Z\) have rank at most \(v\). On this locus the image of the contraction map recovers \(L\), and gives a regular map to the Grassmannian (use the nonzero rank-\(v\) minors as Plücker coordinates). It recovers the original tuple as well. Hence \(\tau\) is an isomorphism from the concise locus of \(\mathbb P(\mathcal E^*)\) onto \(Z^\circ\), which is smooth of dimension \(2M-1\).</p>
+<p>For an explicit tangent check, a first-order change \(\phi:L\to V/L\) contributes to each \(\lambda_i\) a term in \((V/L)\otimes\operatorname{Sym}^{d_i-1}L\). If all these terms vanish, each normal component of \(\phi\) contracts all the \(\lambda_i\) to zero, so conciseness forces \(\phi=0\). The remaining fiber tangent is then zero in projective space. Thus no merely set-theoretic injectivity is being used: the concise locus is immersed, indeed identified with the open smooth image just described.</p>
+<h2 id="fano-duality-branch">The conormal variety identifies the ramified plane uniquely</h2>
+<p>Let \(\mathcal C_Z\subset\mathbb P(B^*)\times\mathbb P(B)\) be the projective conormal variety, the closure of tangent hyperplanes along \(Z^\circ\). At \((L,[\lambda])\) concise, a form tuple \([F]\) is tangent precisely when</p>
+\[
+ F|_L=0,\qquad \lambda A_{F,L}=0.
+\tag{10}
+\]
+<p>To check the first condition, tangent variations of \(\lambda\), together with the equation \(F(\lambda)=0\), force \(F\) to annihilate all of \(\mathcal E_L^*\). Tangent variations of \(L\) then give exactly the second condition. More precisely, \((J_{\rm concise}\cap\{F\ne0\})/\mathbb G_m\), where the scalar acts on \(F\), is the conormal variety restricted over \(Z^\circ\). Its closure is \(\mathcal C_Z\); boundary contact tensors need not be concise.</p>
+<p>This conormal variety is irreducible of dimension \(H-2\). The lift of the noncontracted critical divisor \(R\) just constructed is dense in the affine conormal incidence by the equal dimension \(H-1\). Therefore its image \(D\) is the affine cone over \(Z^*\), and \(Z^*\subset\mathbb P(B)\) is a hypersurface.</p>
+<p>Characteristic-zero projective biduality, <a href="https://arxiv.org/pdf/math/0112028">Tevelev, §1.2, Theorem 1.7 and equation (1.1)</a>, gives</p>
+\[
+ \mathcal C_Z=\mathcal C_{Z^*}
+\]
+<p>after exchanging the factors. Over the smooth locus of the dual hypersurface, the latter conormal fiber is its unique projective normal vector. Hence the projection \(\mathcal C_Z\to Z^*\) is generically one-to-one and birational; on suitable dense open subsets it is an isomorphism. This is exactly Tevelev's Theorem 1.10(b), which does not assume that \(Z\) is smooth everywhere.</p>
+<p>It follows that over a general branch value there is only one concise critical pair \((L,[\lambda])\). The nonconcise incidence has dimension at most \(H-2\), so its image cannot contain a dense part of the branch divisor. Thus there is exactly one ramified plane over a general point of \(D\).</p>
+<h2 id="fano-simple-ramification">Reduced ramification gives a single transposition</h2>
+<p>The remaining issue is the ramification index. A unique ramified plane might, in principle, have index larger than two. Conciseness also excludes this possibility.</p>
+<p>At a general critical pair, the square matrix \(A\) has corank one. Let \(0\ne k=(k_1,\ldots,k_m)\) span its kernel, with each \(k_j\in L^*\), and let \(\lambda\) span its cokernel. The derivative of its determinant is, up to a nonzero scalar,</p>
+\[
+ D(\det)_A(\delta A)=\lambda(\delta A(k)).
+ \tag{11}
+\]
+<p>This is the adjugate formula: a corank-one matrix has adjugate a nonzero multiple of the outer product of its kernel and cokernel vectors. Choose \(j\) with \(k_j\ne0\). Since \(\lambda\) is concise, not all the contractions \(k_j\mathbin{\lrcorner}\lambda_i\) vanish. Choose one nonzero contraction and a binary or multivariable form \(\delta h_{ij}\) pairing nontrivially with it. Varying the freely available first-normal coefficient \(h_{ij}\) then gives</p>
+\[
+ \lambda(\delta A(k))
+ =\lambda_i(k_j\,\delta h_{ij})\ne0.
+ \tag{12}
+\]
+<p>This variation stays in \(I\): it changes the term \(u_jh_{ij}\) and keeps \(F|_L=0\). Therefore the determinant vanishes to order one along the critical divisor. In local coordinates on the smooth incidence, it is the Jacobian of \(\pi\), up to a unit. At a noncontracted divisorial point the map is finite, and in characteristic zero a ramification index \(e\) contributes \(e-1\) to that Jacobian divisor. Thus \(e-1=1\), and \(e=2\).</p>
+<p>A general point of the branch divisor has a finite fiber. A positive-dimensional fiber would contain infinitely many critical planes, each with a nontrivial cokernel, contradicting the uniqueness proved above. Properness makes the map finite on a neighborhood of this value. Its one ramified plane has index two, and every other point is unramified. A small loop therefore exchanges exactly two planes: it is a <strong>single transposition</strong>.</p>
+<p>Hashimoto–Kadets' alternating containment now gives \(S_N\). Over the rational generic coefficient field, the arithmetic group contains this geometric \(S_N\) and therefore is the same group. Irreducibility follows from the irreducible incidence. For the cubic surface and two-quadric families, the established geometric Weyl groups are also arithmetic: arithmetic preserves the intersection configuration, which supplies the same Weyl-group upper bound.</p>
+<h3>A local Hessian check of the same conclusion</h3>
+<p>The conormal description gives an independent consistency check. Write the local restriction equations as \(g(z,F)=0\), so \(A=D_zg\). If \(\lambda(D_z^2g(k,k))=0\), keep \(F\) fixed and take \(\delta z=k\). One can solve</p>
+\[
+ \delta\lambda\cdot A=-\lambda\cdot(D_zA[k]),
+\]
+<p>because the right side annihilates \(\ker A\), which is the exact solvability condition. The solution is unique modulo \(\lambda\), as required for \([\lambda]\). This would give a nonzero vertical tangent to the conormal projection. Its generic isomorphism excludes such a tangent. Thus the quadratic obstruction is nonzero; the implicit-function theorem again gives the ordinary local fold \(t\mapsto t^2\). The determinant argument above is sufficient for the proof.</p>
+<h3>A concrete higher-plane consequence</h3>
+<p>A general cubic hypersurface in \(\mathbb P^8\) contains \(321489\) projective three-planes. The complete theorem gives arithmetic and geometric group \(S_{321489}\), beyond the bound in Yahl’s published theorem. The enumerative degree comes from the classical top-Chern formula: it is the coefficient</p>
+\[
+[x_1^8x_2^7x_3^6x_4^5]\;
+\prod_{i&lt;j}(x_i-x_j)
+\prod_{a_1+\cdots+a_4=3}(a_1x_1+\cdots+a_4x_4)=321489,
+\]
+<p>where the second product runs over nonnegative integer quadruples. The repository’s <code>check_fano_cubic_degree.py</code> recomputes this coefficient using exact integer multiplication. This verifies the classical degree used in the example; the Galois group follows from the uniform proof above.</p>
+<h3>What has been completed</h3>
+<p>The theorem applies to every nonempty finite generic Fano problem with \(r\ge1\), including all higher-plane dimensions and all multidegrees satisfying (1). The cubic-surface and two-quadric exceptions remain explicit. The earlier all-degree line argument is an independent elementary proof when \(r=1\); the present argument resolves the remaining higher-plane scope. No upper bound on \(N\), ambient dimension, number of equations or their degrees is used.</p>
+<h3>Primary sources and attribution</h3>
+<ul>
+<li>S. Hashimoto and B. Kadets, <a href="https://arxiv.org/pdf/2002.04580"><em>38406501359372282063949 &amp; all that: Monodromy of Fano Problems</em></a>, arXiv:2002.04580v2; <a href="https://doi.org/10.1093/imrn/rnaa275">International Mathematics Research Notices 2022:5, 3349–3370</a>. Theorems 1.1, 5.6 and 6.4 give alternating containment; Theorem 1.2 and Theorem 7.2 give the two-quadric Weyl groups. Theorems 3.1 and 3.3 record the Debarre–Manivel dimension and degree formulas.</li>
+<li>J. Harris, <a href="https://doi.org/10.1215/S0012-7094-79-04635-0"><em>Galois groups of enumerative problems</em></a>, Duke Mathematical Journal 46:4 (1979), 685–724, §III.1: the cubic-surface group, hypersurface line groups and the classical transposition approach.</li>
+<li>T. Yahl, <a href="https://arxiv.org/pdf/2209.07010"><em>Computing Galois groups of Fano problems</em></a>, arXiv:2209.07010v2; <a href="https://doi.org/10.1016/j.jsc.2023.02.004">Journal of Symbolic Computation 119 (2023), 81–89</a>. Theorem 7, preprint p. 8, gives full symmetry below 75,000. This is an established predecessor; its numerical bound is not an assumption of the proof above.</li>
+<li>E. Tevelev, <a href="https://arxiv.org/pdf/math/0112028"><em>Projectively Dual Varieties</em></a>, arXiv:math/0112028v1, §1.2, Theorem 1.7 and equation (1.1), printed p. 4: biduality and equality of conormal varieties. Theorem 1.10(b), printed p. 6: birational conormal projection when the dual is a hypersurface, without a global smoothness assumption on the original variety. Section 4.3, Proposition 4.15(a), printed pp. 58–59, and Lemma 4.16 contain the one-hypersurface dimension inequality and its growth estimate.</li>
+<li>J. G. Spandaw, <a href="https://arxiv.org/pdf/alg-geom/9507006"><em>A Noether–Lefschetz theorem for vector bundles</em></a>, Propositions 7–8, pp. 3–4: the established projective-bundle and discriminant approach for very ample vector bundles, including distinct Morse critical values and the block-Hessian comparison. The Fano bundle here is not assumed very ample; the strict support-dimension calculation above is needed to remove its contracted locus from divisorial ramification.</li>
+<li>Stacks Project, <a href="https://stacks.math.columbia.edu/tag/0BFP">Lemma 33.17.3(2), Tag 0BFP</a>: a proper birational morphism is an isomorphism near codimension-one normal points. <a href="https://stacks.math.columbia.edu/tag/0BMB">Lemma 58.21.4, Tag 0BMB</a>: purity of the branch locus.</li>
+<li>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/LEC.pdf"><em>Lectures on Étale Cohomology</em></a>, version 2.21, Theorem 3.4, p. 28: Riemann existence, applied to the simply connected affine coefficient space.</li>
+</ul>

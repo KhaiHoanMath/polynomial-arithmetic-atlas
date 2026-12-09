@@ -1,0 +1,322 @@
+<section aria-labelledby="tutte-hypercube-theorem">
+<h2 id="tutte-hypercube-theorem">Hypercube Tutte polynomials in every dimension</h2>
+<p><strong>Theorem (Jacob Noel).</strong> Let \(Q_n\) be the graph on \(\mathbf F_2^n\) joining two vectors when they differ in one coordinate, and let \(n\ge2\). For every field \(k\) of characteristic zero, the Tutte polynomial \(T_{Q_n}(X,Y)\) is absolutely irreducible. Its arithmetic and geometric Galois groups, acting on its \(2^n-1\) roots in \(X\), are both
+\[
+\operatorname{Gal}_X(T_{Q_n}/k(Y))=S_{2^n-1}.
+\tag{TH.1}
+\]
+In particular the splitting field over \(\mathbb Q(Y)\) has constant field \(\mathbb Q\).</p>
+<p>The group theorem is <a href="https://doi.org/10.5281/zenodo.22857279">Noel, <em>Full symmetric Tutte monodromy: hypercubes, uniform matroids, and density criteria</em>, Theorem 1.1</a>, in the Zenodo preprint dated 20 September 2026. The complete argument below explains and independently checks its proof in §§2–7. The irreducibility theorem is due to Merino, de Mier and Noy: see <a href="https://web.mat.upc.edu/marc.noy/uploads/2013/05/Tutte-irreducible.pdf">Theorem 1 and the following paragraph, printed p. 299</a>, where irreducibility over \(\mathbb C[X,Y]\) is stated explicitly. Noel's manuscript remains an unrefereed preprint; its theorem and proof retain his attribution.</p>
+<p>The argument works in every dimension and uses no finite list of computed Tutte polynomials. Its main task is to rule out a partition of the roots into smaller blocks preserved by the Galois group. Expansions at infinity constrain the sums within such blocks. Reduction modulo two then supplies a linear action that excludes the remaining possibilities. A separate local construction produces a branch point where exactly two roots meet.</p>
+
+<h3>Parameters and changes of variables</h3>
+<p>The cube has
+\[
+M=2^n\text{ vertices},\qquad E=n2^{n-1}\text{ edges},\qquad
+N=M-1,\qquad \sigma=E-N>0.
+\]
+For an edge set \(A\), let \(c(A)\) be the number of components, including isolated vertices, and put \(r(A)=M-c(A)\). The shifted Tutte polynomial and the reduced random-cluster polynomial are
+\[
+\begin{aligned}
+R(U,v)&=T_{Q_n}(U+1,v+1)
+ =\sum_{A\subseteq E(Q_n)}U^{N-r(A)}v^{|A|-r(A)},\\
+\widehat Z(Q,v)&=v^NR(Q/v,v)
+ =\sum_{A\subseteq E(Q_n)}Q^{c(A)-1}v^{|A|}.
+\end{aligned}
+\tag{TH.2}
+\]
+They are monic of degree \(N\) in the root variable. Over \(v\ne0\), the changes \(v=Y-1\) and \(Q=v(X-1)\) preserve the splitting field and its root action. Since the cycle matroid of \(Q_n\) is connected, the irreducibility theorem makes both arithmetic and geometric monodromy transitive.</p>
+<p>We use the integers
+\[
+g=\gcd(N,E)=\gcd(N,n),\qquad L=N/g,\qquad h=\sigma/g,
+\qquad D=E/g=L+h.
+\tag{TH.3}
+\]
+Thus \(g\) is odd and \(\gcd(L,h)=1\). To describe the characteristic-two action, write
+\[
+n=am,\qquad a=2^{v_2(n)},\qquad m\text{ odd},\qquad q=2^a,
+\]
+so \(N=q^m-1\) and \(g=\gcd(N,m)\).</p>
+
+<h3>The arithmetic facts needed later</h3>
+<p>Noel's <a href="https://doi.org/10.5281/zenodo.22857279">Lemma 2.1, p. 7</a>, gives
+\[
+\ell\mid g\Longrightarrow v_\ell(N)>v_\ell(g),\qquad
+q-1\mid L,\qquad \operatorname{ord}_L(q)=m.
+\tag{TH.4}
+\]
+It also supplies an odd prime \(p\mid L\) such that
+\[
+p>g,\qquad \operatorname{ord}_p(q)=m,\qquad v_p(L)=v_p(N).
+\tag{TH.5}
+\]
+Here is why these statements have no exceptional cube dimensions. If \(\ell\mid g\), then \(f=\operatorname{ord}_\ell(q)\) divides both \(m\) and \(\ell-1\). The odd-prime lifting-the-exponent identity gives
+\[
+v_\ell(q^m-1)=v_\ell(q^f-1)+v_\ell(m)>v_\ell(m)\ge v_\ell(g).
+\]
+When \(\ell\mid q-1\), the same identity shows that removing \(g\) from \(N\) leaves exactly the \(\ell\)-part of \(q-1\), proving \(q-1\mid L\).</p>
+<p>If \(m>1\), the Bang–Zsigmondy primitive-divisor theorem supplies a prime \(p\) with \(\operatorname{ord}_p(q)=m\). The exceptional exponents in that theorem do not occur because \(m>1\) is odd. Then \(p>m\ge g\), so its full part in \(N\) remains in \(L\). If \(m=1\), then \(g=1\), \(q\ge4\), and any prime dividing \(q-1=L\) works. Finally, \(p\mid L\mid q^m-1\) forces \(\operatorname{ord}_L(q)=m\). These are the only prime-existence inputs in the proof.</p>
+</section>
+
+<section aria-labelledby="tutte-hypercube-density">
+<h2 id="tutte-hypercube-density">Density defects and the roots at infinity</h2>
+<p>For an edge set \(A\), define its density defect by
+\[
+\delta(A)=Er(A)-N|A|.
+\]
+The useful inequality is stronger than nonnegativity:
+\[
+\delta(A)\ge\sigma
+\quad\text{if }\varnothing\ne A\text{ and }r(A)<N,
+\quad\text{with equality exactly for a single edge.}
+\tag{TH.6}
+\]
+This is Noel's Proposition 3.5, obtained there from restricted edge-connectivity. For the cube, the required graph estimate has the following direct proof.</p>
+
+<h3>A direct proof of the cube estimate</h3>
+<p>If \(S\) is a vertex set of the cube, the number \(e(S)\) of edges induced by \(S\) satisfies
+\[
+e(S)\le\frac{|S|\log_2|S|}{2}.
+\tag{TH.7}
+\]
+Induct on the dimension and split \(S\) into its two coordinate slices, of sizes \(b\le c\). The cross edges contribute at most \(b\), and the induction hypothesis reduces (TH.7) to
+\[
+b\log_2 b+c\log_2 c+2b\le(b+c)\log_2(b+c).
+\]
+With \(t=b/(b+c)\), this is the binary entropy inequality
+\(-t\log_2t-(1-t)\log_2(1-t)\ge2t\) for \(0\le t\le1/2\), which follows from concavity and the values at the endpoints. The convention \(0\log 0=0\) handles an empty slice.</p>
+<p>Consequently the edge boundary obeys
+\[
+|\partial S|=n|S|-2e(S)\ge |S|(n-\log_2|S|).
+\]
+Replace \(S\) by its complement if needed. On \(2\le |S|\le2^{n-1}\), the right side is concave as a function of \(|S|\); its endpoint values are \(2n-2\) and \(2^{n-1}\ge2n-2\). Hence every cut with at least two vertices on either side has at least \(2n-2\) edges. An adjacent pair attains equality.</p>
+<p>Now consider a connected component \(H\) of a nonspanning edge set, omitting isolated vertices. Write \(v_H\) and \(e_H\) for its numbers of vertices and edges. If \(v_H=2\), it is one edge and its defect is \(\sigma\). If \(3\le v_H\le M-2\), the boundary estimate gives
+\[
+e_H\le1+\frac n2(v_H-2),\qquad
+\delta(H)-\sigma=E(v_H-2)-N(e_H-1)\ge\frac n2(v_H-2)>0.
+\]
+If \(v_H=M-1\), then \(e_H\le E-n\), so
+\(\delta(H)-\sigma\ge M-n-1>0\). The case \(v_H=M\) would be spanning and is excluded. Defects add over components, and \(\sigma>0\). This proves (TH.6), including its equality statement.</p>
+
+<h3>The full polar part of each root</h3>
+<p>Set
+\[
+\Phi(W,z)=z^{hN}R(z^{-h}W,z^{-L})
+ =\sum_A z^{\delta(A)/g}W^{N-r(A)}.
+\tag{TH.8}
+\]
+The empty set contributes \(W^N\). A spanning set contributes a term independent of \(W\), with exponent \(L(E-|A|)\). The full edge set contributes \(1\); every proper spanning set has positive defect. By (TH.6),
+\[
+\Phi(W,z)=W^N+C(z^L)+Ez^hW^{N-1}+z^{h+1}B(W,z),\qquad C(0)=1,
+\tag{TH.9}
+\]
+with integral polynomials \(C,B\). In particular the initial polynomial at \(z=0\) is \(W^N+1\). Terms from spanning sets may precede \(z^h\), which is why they must be retained in \(C\).</p>
+<p>Choose \(\gamma(z^L)\in\mathbb Q[[z^L]]\) with \(\gamma(0)=1\) and \(\gamma(z^L)^N=C(z^L)\). For each \(\eta^N=-1\), simple-root Hensel lifting produces a unique branch, and substitution into (TH.9) gives
+\[
+W_\eta(z)=\eta\gamma(z^L)-\frac ENz^h+O(z^{h+1}),
+\qquad U_\eta=z^{-h}W_\eta.
+\tag{TH.10}
+\]
+Thus all negative powers of \(z\) in \(U_\eta\) come from the same series \(\gamma(z^L)z^{-h}\), multiplied by \(\eta\). This common polar part will control sums over blocks. The calculation is Noel's Proposition 3.7 and Corollary 3.8, pp. 13–14.</p>
+<p>Since \(N\) is odd, label \(\eta_j=-\zeta_N^j\) by \(j\in\mathbb Z/N\). The local splitting field at \(v=\infty\) is exactly
+\[
+\mathbb Q(\zeta_N)((z)),\qquad z^L=v^{-1}.
+\tag{TH.11}
+\]
+Indeed all branches lie there; their valuations force ramification index at least \(L\), and the residues of their ratios contain every \(\zeta_N^j\). The containing extension has degree \(L\varphi(N)\), so these lower bounds give equality. Constant automorphisms and substitutions \(z\mapsto\xi z\), \(\xi^L=1\), therefore put the affine group
+\[
+D_{N,g}=\{j\mapsto uj+gb:
+ u\in(\mathbb Z/N)^\times,\ b\in\mathbb Z/L\}
+\tag{TH.12}
+\]
+inside arithmetic monodromy. Choose its infinity inertia generator \(S\) to act as \(j\mapsto j+g\). This is Proposition 3.9, p. 15.</p>
+</section>
+
+<section aria-labelledby="tutte-hypercube-two-places">
+<h2 id="tutte-hypercube-two-places">Comparing infinity with reduction modulo two</h2>
+<p>Two local descriptions are useful only if their permutations act on the same labeled roots. Noel's Lemma 5.1 and Proposition 5.6, pp. 17–20, establish that compatibility through integral power series.</p>
+
+<h3>Integral branches and the Gauss valuation</h3>
+<p>Embed the coefficient field of (TH.11) into \(\mathbb Q_2(\zeta_N)\), and let \(\mathcal O=\mathbb Z_2[\zeta_N]\). This is an unramified dyadic coefficient ring with residue field \(\mathbf F_{2^n}\). Since \(N\) is odd, the initial roots of \(W^N+1\) remain distinct modulo two and their derivatives are units. Hensel lifting in \(\mathcal O[[z]]\) gives
+\[
+W_j\in\mathcal O[[z]],\qquad W_j(0)=-\zeta_N^j.
+\]
+Both \(W_j\) and \(W_j-W_{j'}\), for \(j\ne j'\), have unit constant coefficient.</p>
+<p>There are two relevant height-one primes in this ring. The prime \((z)\) describes infinity. At the prime \((2)\), the variable \(z\) is a unit, and the residue field of \(\mathcal O[[z]]_{(2)}\) is \(\mathbf F_{2^n}((z))\). Its restriction to \(\mathbb Q(v)\), with \(v=z^{-L}\), is the dyadic Gauss valuation:
+\[
+v_2^{\mathrm G}\!\left(\sum_i a_iv^i\right)=\min_i v_2(a_i).
+\]
+To see this, divide by the minimum power of two and reduce. Distinct powers of \(v\) become distinct Laurent powers of \(z\), so the resulting polynomial cannot vanish.</p>
+<p>The roots \(U_j=z^{-h}W_j\) and all their differences are units at \((2)\). The discriminant is therefore a unit. For a monic polynomial with unit discriminant over a henselian discrete valuation ring, reduction identifies the decomposition group with the Galois group of the residual splitting field, preserving the root permutations; inertia is trivial. This is the usual finite étale lifting principle, stated in Noel's Lemma 2.3 and in the <a href="https://stacks.math.columbia.edu/tag/04GK">Stacks Project, Lemma 10.153.7</a>.</p>
+<p>The substitution \(z\mapsto\xi z\) producing \(S\) preserves \((2)\) as well as \((z)\). Hensel uniqueness gives
+\[
+\xi^{-h}W_\eta(\xi z)=W_{\xi^{-h}\eta}(z),
+\]
+so it permutes the global roots and preserves the chosen dyadic valuation. In particular, the original infinity inertia \(S\) belongs to this dyadic decomposition group. This is the required compatibility; the two local permutations have not been chosen independently.</p>
+
+<h3>The residual roots form a vector space</h3>
+<p>Translations by \(\mathbf F_2^n\) act on the edge subsets of the cube. For prescribed \(c(A)\) and \(|A|\), every nontrivial orbit has even size. The invariant edge subsets are precisely the unions of complete direction classes. Choosing \(d\) directions gives \(2^{n-d}\) components and \(d2^{n-1}\) edges. Thus, coefficient by coefficient,
+\[
+\widehat Z(Q,v)\equiv
+\sum_{d=0}^n\binom ndQ^{2^{n-d}-1}v^{d2^{n-1}}\pmod2.
+\tag{TH.13}
+\]
+Put \(\kappa=a2^{n-1}\), so \(E=m\kappa\). Lucas's theorem, applied to \(n=am\), rewrites the polynomial after restoring its zero root as
+\[
+A_n(Q,v):=Q\overline{\widehat Z}(Q,v)
+ =\sum_{j=0}^m\binom mjv^{\kappa(m-j)}Q^{q^j}.
+\tag{TH.14}
+\]
+This is a \(q\)-linearized polynomial: it is additive and commutes with multiplication by \(\mathbf F_q\). Its derivative is \(v^E\), so over \(\mathbf F_q(v)\) it has \(q^m\) distinct roots. They form an \(m\)-dimensional \(\mathbf F_q\)-vector space \(V\); the roots of the reduced Tutte cover are \(V\setminus\{0\}\).</p>
+<p>In random-cluster coordinates the integral roots are \(Q_j=z^{-D}W_j\). Reduction at \((2)\), followed by taking the coefficient of \(z^{-D}\), gives a linear isomorphism
+\[
+\ell:V\longrightarrow\mathbf F_{q^m},\qquad
+\ell(x)=(z^Dx)|_{z=0}.
+\tag{TH.15}
+\]
+Its nonzero values are exactly the distinct reductions of \(-\zeta_N^j\). Under this isomorphism, \(S\) is multiplication by \(\overline\xi^{-D}=\overline\xi^{-h}\), an element of order \(L\). The residual splitting field contains \(\mathbf F_q\), since ratios of scalar multiples of a nonzero root recover these constants. Both the scalar structure and the action of \(S\) are therefore defined on the residual root set itself.</p>
+
+<h3>A regular unipotent element</h3>
+<p>At \(v=1\), equation (TH.14) becomes
+\[
+A_n(Q,1)=(\operatorname{Fr}_q+\mathrm{id})^{\circ m}(Q),
+\qquad \operatorname{Fr}_q(x)=x^q.
+\tag{TH.16}
+\]
+For \(0\le j\le m\), the kernel of \((\operatorname{Fr}_q+\mathrm{id})^{\circ j}\) has dimension \(j\). Hence \(\operatorname{Fr}_q+\mathrm{id}\) has one nilpotent Jordan block on the root space, and arithmetic Frobenius acts as the regular unipotent matrix \(J_m(1)\). The specialization is separable because \(A_{n,Q}(Q,1)=1\). Good specialization supplies an element \(F\) of the residual Galois group with this action, and the same dyadic decomposition group lifts it to arithmetic monodromy.</p>
+<p>We have therefore obtained one actual subgroup
+\[
+K=\langle S,F\rangle\le G^{\mathrm{ar}}
+\]
+acting \(\mathbf F_q\)-linearly on \(V\setminus\{0\}\), where \(S\) is multiplication of order \(L\) and \(F\) has one Jordan block. In particular \(F\) has power-of-two order and a one-dimensional fixed space. No special relative choice of their bases is required.</p>
+</section>
+
+<section aria-labelledby="tutte-hypercube-blocks">
+<h2 id="tutte-hypercube-blocks">Why no nontrivial blocks survive</h2>
+<p>A block system is a partition of the roots preserved by arithmetic monodromy. Transitivity makes all its blocks have the same size \(b\); write \(k=N/b\) for their number. We prove that \(b>1\) forces \(k=1\), which is precisely primitivity.</p>
+
+<h3>Every nonsingleton block has a translation stabilizer</h3>
+<p>First work with the affine action (TH.12). Let \(I=\langle S\rangle=g\mathbb Z/N\), and let \(I_B\) be the setwise stabilizer of a block \(B\). For \(x\in B\),
+\[
+B\cap Ix=I_Bx.
+\tag{TH.17}
+\]
+Indeed, if \(\tau x\in B\), then \(\tau B\) intersects \(B\), so the two blocks agree. In particular, a block with trivial \(I_B\) contains at most one point from each of the \(g\) translation orbits.</p>
+<p>Noel's Lemma 6.4, pp. 22–23, strengthens this under (TH.4): every nonsingleton affine-invariant block has nontrivial \(I_B\). We include the valuation argument because it is essential when \(g>1\).</p>
+<p>Suppose \(I_B=1\). Write \(J_r\) for its unique representative in a residue class \(r\bmod g\), and let \(C\) be the set of residues met. The sets of residues obtained from translation orbits of blocks form a partition of \(\mathbb Z/g\) preserved by all units. Let \(H_C\) be the unit stabilizer of \(C\), and \(H_r\) the stabilizer of \(r\in C\). Then \(H_r\le H_C\), since a unit fixing \(r\) sends \(C\) to an intersecting part.</p>
+<p>If \(H_C\) fixes \(C\) pointwise, all \(H_r\) are equal. Put \(M_r=g/\gcd(r,g)\); then
+\[
+H_r=\ker\bigl((\mathbb Z/g)^\times\longrightarrow(\mathbb Z/M_r)^\times\bigr).
+\]
+For odd \(g\), these kernels distinguish the divisors \(M_r\): at each odd prime power the successive reduction kernels strictly decrease, including the first reduction modulo the prime. Thus all residues in \(C\) have the same greatest common divisor with \(g\). Units act transitively on residues with that gcd. A unit taking one member of \(C\) to another must preserve \(C\), contradicting pointwise fixation unless \(C\) is a singleton.</p>
+<p>Otherwise a unit in \(H_C\), after taking a suitable power, has a prime-length orbit \(P>1\) on some \(r\in C\). Its order modulo \(M_r\) is \(P\), and therefore its order modulo some prime-power factor \(\ell^d\) of \(M_r\) is \(P\). Write
+\[
+\nu=v_\ell(g),\qquad \mu=v_\ell(r),\qquad d=\nu-\mu>0.
+\]
+Choose a lift \(u\in(\mathbb Z/N)^\times\), preserving the specified residue modulo \(M_r\), such that
+\[
+v_\ell(u^P-1)=d,\qquad \beta=v_\ell(u-1)<d.
+\tag{TH.18}
+\]
+If \(P=\ell\), the order condition gives \(\beta=d-1\), and lifting the exponent gives (TH.18). If \(P\ne\ell\), then \(\beta=0\); among the lifts modulo \(\ell^{d+1}\), exactly one has \(P\)-th power one, so choose another. This extra digit is available because \(v_\ell(N)>\nu\ge d\). The Chinese remainder theorem retains the other required residues. Changing the original multiplier by a unit fixing \(r\) keeps it in \(H_C\), so \(u\) still preserves \(C\).</p>
+<p>Multiplication by \(u\) sends \(B\) to an \(I\)-translate of itself. Consequently one common \(\tau\in g\mathbb Z/N\) satisfies
+\[
+J_{ur'}=uJ_{r'}+\tau\pmod N\qquad(r'\in C).
+\]
+Iterate around the \(P\)-cycle of \(r\):
+\[
+(1+u+\cdots+u^{P-1})\bigl((u-1)J_r+\tau\bigr)=0\pmod N.
+\tag{TH.19}
+\]
+The first factor has \(\ell\)-valuation \(d-\beta\). The second has valuation \(\beta+\mu<\nu\), because \(J_r\equiv r\pmod g\) and \(\tau\) is divisible by \(g\). Their product has valuation \(d+\mu=\nu<v_\ell(N)\), contradicting (TH.19). Hence \(C\), and then \(B\), must be a singleton whenever \(I_B=1\).</p>
+
+<h3>Block sums force their number to divide \(g\)</h3>
+<p>A nontrivial element of \(I_B\) multiplies every phase \(\eta_j\) in \(B\) by the same nontrivial root of unity. Therefore \(\sum_{j\in B}\eta_j=0\). By (TH.10), the centered sum
+\[
+\Theta_B=N\sum_{j\in B}U_j+bE
+\]
+has no pole at the chosen infinity place. All blocks satisfy this when \(b>1\), by the preceding argument.</p>
+<p>The polynomial \(\prod_B(T-\Theta_B)\) has coefficients in \(\mathbb Q(v)\), since arithmetic monodromy permutes the blocks. Its coefficients are integral over \(\mathbb Z[v]\), because the roots \(U_j\) satisfy a monic integral polynomial. Since \(\mathbb Z[v]\) is integrally closed, those coefficients lie in \(\mathbb Z[v]\). They have no pole at infinity, so they are constant. Thus each \(\Theta_B\) is an algebraic constant.</p>
+<p>Geometric monodromy fixes algebraic constants and is transitive on the roots, hence on the blocks. All the \(\Theta_B\) are equal. Their sum is zero, because the coefficient of \(U^{N-1}\) in \(R\) is \(E\), so every \(\Theta_B=0\). Consequently
+\[
+\sum_{j\in B}U_j=-\frac Ek\in\mathbb Z,
+\qquad k\mid E,\qquad k\mid N,\qquad k\mid g.
+\tag{TH.20}
+\]
+The integer assertion follows again from integrality. This is the block-trace argument of Theorem 7.1 and Corollary 7.2, pp. 24–25. If \(g=1\), it already proves primitivity.</p>
+
+<h3>The fixed line makes inertia transitive on blocks</h3>
+<p>Suppose \(g>1\). Choose \(p\) from (TH.5). Under (TH.15), let \(\Pi\) be the \(p\)-primary subgroup of \(\langle S\rangle\). It is the full \(p\)-primary subgroup of \(\mathbf F_{q^m}^{\times}\). The formula
+\[
+|\operatorname{GL}_m(q)|=q^{m(m-1)/2}\prod_{i=1}^m(q^i-1)
+\]
+and \(\operatorname{ord}_p(q)=m\) show that \(\Pi\) is a Sylow \(p\)-subgroup of \(\operatorname{GL}_m(q)\), and hence of \(K=\langle S,F\rangle\).</p>
+<p>Its normalizer in \(\operatorname{GL}_m(q)\) has odd order. Indeed, the characteristic order-\(p\) subgroup of \(\Pi\) generates the field algebra \(\mathbf F_{q^m}\). A normalizer must normalize this algebra, so it is a multiplication followed by a power of \(q\)-Frobenius. It therefore lies in \(\Gamma L_1(q^m)\), of order \(m(q^m-1)\), which is odd. Also \(q-1\mid L\), so the scalar group \(Z=\mathbf F_q^{\times}\) lies in \(\langle S\rangle\). These are Noel's Lemma 5.7, p. 21.</p>
+<p>By (TH.20), \(k\le g<p\), so \(\Pi\) acts trivially on the \(k\) blocks. Let \(J\) be the kernel of the block action of \(K\). The Frattini argument gives
+\[
+K=J\,N_K(\Pi):
+\]
+any conjugate of \(\Pi\) is a Sylow subgroup of \(J\) and can be conjugated back within \(J\). Hence \(K/J\) has odd order. The element \(F\), whose order is a power of two, fixes every block setwise.</p>
+<p>Each block has odd size because \(N\) is odd. Every nontrivial orbit of \(\langle F\rangle\) has even size, so each block contains a nonzero fixed vector of \(F\). The fixed space is a line, whose nonzero vectors form one orbit of the scalar group \(Z\). Mapping a fixed vector to its block is a surjective \(Z\)-equivariant map. Thus \(Z\), and therefore \(S\), is transitive on the blocks. This is Proposition 7.3 and Corollary 7.4, pp. 25–26.</p>
+
+<h3>The affine action gives the final contradiction</h3>
+<p>Let \(B_0\) be the block containing the label zero and write \(B_i=S^iB_0\), with \(i\in\mathbb Z/k\). Since \(S\) is transitive on blocks, \(k\mid L\). Every unit multiplier fixes \(B_0\), and the relation \(M_uSM_u^{-1}=S^u\) implies that it sends \(B_i\) to \(B_{ui}\).</p>
+<p>Choose an integer \(t\) coprime to \(k\) for which \(u=1+gt\) is coprime to \(N\). This is possible by the Chinese remainder theorem: at each prime of the odd integer \(N\), at most two residues for \(t\) are forbidden. For \(x\in B_i\), multiplication by \(u\) also equals translation by \(gtx\). Thus
+\[
+ui\equiv i+tx\pmod k,
+\qquad x\equiv gi\pmod k.
+\]
+Apply this to the label \(x=1\). It forces \(\gcd(k,g)=1\). Together with \(k\mid g\), this gives \(k=1\), as required. This is the needed part of Noel's Theorem 6.2, p. 22, and completes his Proposition 7.5.</p>
+</section>
+
+<section aria-labelledby="tutte-hypercube-transposition">
+<h2 id="tutte-hypercube-transposition">One simple collision and the full symmetric group</h2>
+<p>It remains to exhibit one geometric transposition. A repeated root alone would not suffice: several pairs might collide at the same parameter. The construction in Noel's Proposition 4.1, pp. 15–16, establishes both a double root and the absence of every other collision in that fiber.</p>
+<p>Choose the prime \(p\mid N\), \(p\nmid g\), from (TH.5). Write \(\epsilon=v_p(N)\), \(N_0=N/p^\epsilon\), and choose \(\pi\) with \(\pi^h=p\). Work over the strict henselization of the valuation ring of \(\mathbb Q_p(\pi)\). Define
+\[
+\begin{aligned}
+F(u,v)&=\pi^{\epsilon hN}
+ R(\pi^{-\epsilon h}u,\pi^{-\epsilon L}v),\\
+G(u,v)&=\pi^{-\epsilon h}F_u(u,v).
+\end{aligned}
+\tag{TH.21}
+\]
+Both are integral. The density expansion shows why dividing the derivative is legitimate: the empty-set derivative is divisible by \(p^\epsilon\), the singleton terms have exactly the displayed scaling factor, and all other nonspanning terms have strictly higher defect. Spanning terms disappear upon differentiation.</p>
+<p>The reductions are
+\[
+\overline F=u^N+v^\sigma,
+\qquad
+\overline G=u^{N-2}\bigl(N_0u+E(N-1)\bigr).
+\tag{TH.22}
+\]
+Since \(p\nmid g=\gcd(N,E)\), the numbers \(E\), \(\sigma\), \(N_0\), and \(N-1\) are units. There is exactly one nonzero candidate \(\bar u_c=-E(N-1)/N_0\) for a common zero. Choose \(\bar v\ne0\) with \(\bar v^\sigma=-\bar u_c^N\). The Jacobian determinant of \((\overline F,\overline G)\) there is
+\[
+-\sigma N_0\bar u_c^{N-2}\bar v^{\sigma-1}\ne0.
+\]
+Multivariable Hensel lifting gives a common zero \((u_*,v_*)\). At this point \(F_v\) and \(G_u\) are units, and
+\(F_{uu}=\pi^{\epsilon h}G_u\ne0\). Thus \(u_*\) is exactly a double root of \(F(u,v_*)\).</p>
+<p>This monic polynomial has unit constant coefficient, so all its roots are units. Any repeated root must reduce to a nonzero common zero of (TH.22), necessarily \(\bar u_c\). But \(\bar u_c\) is a simple root of \(\overline G(u,\bar v)\). Hensel uniqueness gives only one root of \(G(u,v_*)\) reducing to it, even after passing to algebraic valued extensions. Therefore the fiber has exactly one repeated root.</p>
+<p>Put \(t=v-v_*\) and separate that double root by Hensel factorization. Over the local characteristic-zero field, the quadratic factor has the form
+\[
+x^2+a(t)x+b(t),\qquad a(0)=b(0)=0.
+\]
+Since \(F_v(u_*,v_*)\ne0\), we have \(b'(0)\ne0\). Its discriminant \(a(t)^2-4b(t)\) therefore has a simple zero. The other roots remain separate, so local inertia interchanges exactly these two branches.</p>
+<p>Undoing the dilation gives a nonzero branch value \(v_{\mathrm{br}}=\pi^{-\epsilon L}v_*\) of \(R\). It is a zero of the nonzero polynomial \(\operatorname{disc}_U R\in\mathbb Z[v]\), hence is algebraic over \(\mathbb Q\). The resulting transposition consequently lies in geometric monodromy.</p>
+
+<h3>Completion of the proof</h3>
+<p>Write \(H=G^{\mathrm{geo}}\triangleleft G^{\mathrm{ar}}=\Gamma\), and let \(\tau\in H\) be this transposition. Form a graph whose vertices are the roots and whose edges are all pairs interchanged by conjugates \(\gamma\tau\gamma^{-1}\), \(\gamma\in\Gamma\). Its connected components are a \(\Gamma\)-invariant block system. Arithmetic primitivity and the existence of an edge imply that the graph is connected. Edge transpositions of a connected graph generate the full symmetric group, and every one of these transpositions belongs to \(H\) by normality. Thus
+\[
+S_N\le H\le\Gamma\le S_N,
+\]
+proving (TH.1). This is Noel's Lemma 7.7 and the proof of Theorem 1.1, p. 27.</p>
+<p>The equality of arithmetic and geometric groups makes the splitting extension regular over \(\mathbb Q\). Extending the constant field therefore preserves \(S_N\), giving the result over every characteristic-zero \(k(Y)\). The parameter \(Y\) is transcendental throughout: particular rational specializations can have smaller groups.</p>
+
+<h3>Sources and review scope</h3>
+<ul>
+<li><a href="https://doi.org/10.5281/zenodo.22857279">Jacob Noel, Zenodo v1, 20 September 2026</a>: Theorem 1.1; Lemma 2.1; Propositions 3.3, 3.5, 3.7 and 3.9; Corollary 3.8; Proposition 4.1; Lemma 5.1 and Propositions 5.2–5.6; Lemma 5.7; Theorem 6.2 and Lemma 6.4; Theorem 7.1 and §§7.2–7.4. These form the complete dependency chain for the hypercube theorem.</li>
+<li><a href="https://web.mat.upc.edu/marc.noy/uploads/2013/05/Tutte-irreducible.pdf">C. Merino, A. de Mier and M. Noy, <em>Irreducibility of the Tutte polynomial of a connected matroid</em>, J. Combin. Theory Ser. B 83 (2001), 298–304</a>: Theorem 1 and the following paragraph on p. 299 give absolute irreducibility.</li>
+<li><a href="https://doi.org/10.1007/BF01692444">K. Zsigmondy, <em>Zur Theorie der Potenzreste</em>, Monatshefte für Mathematik und Physik 3 (1892), 265–284</a>: the primitive-divisor theorem used through Noel's Lemma 2.1. The exceptional cases are checked above.</li>
+<li><a href="https://stacks.math.columbia.edu/tag/04GK">Stacks Project, Lemma 10.153.7</a>: finite étale algebras over a henselian local ring and their residue algebras, the standard lifting input behind the good-reduction comparisons.</li>
+</ul>
+<p>The 9 December 2026 review checked the complete hypercube argument, including the common local root labeling, the affine valuation argument, the Sylow normalizer and fixed-line step, and uniqueness of the double root. The cube density estimate was also rederived directly above. No high-dimensional computation or finite-range extrapolation is needed. The theorem and the two-place method belong to Noel; this chapter supplies an independently checked exposition. It makes no claim about all connected matroids or about the other theorems in the same preprint.</p>
+</section>

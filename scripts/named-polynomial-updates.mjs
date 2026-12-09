@@ -202,11 +202,56 @@ const editions=[
    title:'Perron trinomials: prime-power common divisors and exact groups',
    relatedChapters:['arithmetic','perron-ramification-completions','perron-common-seventeen','perron-two-common-primes'],
    supersedes:['perron-two-common-primes'],
-   description:'Further complete symmetric-group ranges from explicit local ramification, transposition blocks and unconditional discriminant bounds.'}
+   description:'Further complete symmetric-group ranges from explicit local ramification, transposition blocks and unconditional discriminant bounds.'},
+  {folder:'2026-12-09',manifest:'heron-uniform.json',slug:'heron-uniform-monodromy',
+   dateLabel:'9 December 2026',
+   title:'Generalized Heron polynomials: Galois groups in every size',
+   relatedChapters:['additional','heron-galois-groups'],
+   supersedes:['heron-galois-groups'],
+   description:'A uniform proof of the exact arithmetic and geometric groups for every cyclic polygon, with semicyclic and signed-area companion theorems.'},
+  {folder:'2026-12-09',manifest:'tutte-hypercube.json',slug:'tutte-hypercube-monodromy',
+   dateLabel:'9 December 2026',
+   title:'Hypercube Tutte polynomials: the full group in every dimension',
+   relatedChapters:['geometric'],
+   description:'An independently checked exposition of Jacob Noel’s theorem: absolute irreducibility and full symmetric monodromy for every hypercube dimension.'},
+  {folder:'2026-12-09',manifest:'fano-lines-uniform.json',slug:'fano-lines-uniform-groups',
+   dateLabel:'9 December 2026',
+   title:'Finite line-Fano problems: the complete generic groups',
+   relatedChapters:['round2-geometry'],
+   description:'A complete proof in every line multidegree, with the two classical Weyl exceptions and a unique simple branch point in all other cases.'},
+  {folder:'2026-12-09',manifest:'riley-complete.json',slug:'riley-twist-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Twist-knot Riley polynomials: complete groups for every twist',
+   relatedChapters:['round2-geometry'],
+   description:'Full symmetric groups for every nonzero twist index, including arithmetic and geometric groups for the variable-meridian-trace family.'},
+  {folder:'2026-12-09',manifest:'legendre-complete.json',slug:'legendre-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Legendre polynomials: irreducibility and full signed groups',
+   relatedChapters:['guide','new-review','source-audit'],
+   description:'An independently checked exposition of Deng’s irreducibility proof and Nguyen-Dang’s full signed Galois-group theorem in every degree.'},
+  {folder:'2026-12-09',manifest:'fano-all-planes.json',slug:'fano-all-planes-groups',
+   dateLabel:'9 December 2026',
+   title:'Finite Fano problems: complete generic Galois groups',
+   relatedChapters:['round2-geometry','fano-lines-uniform-groups'],
+   supersedes:['fano-lines-uniform-groups'],
+   description:'A uniform proof of irreducibility and exact arithmetic and geometric groups for every finite generic Fano problem, with the two classical Weyl exceptions.'}
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
+  const auditNotices={
+    'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
+    'guide':'The Legendre dependency chain was independently checked on 9 December 2026. See <a href="legendre-complete-groups.html">the complete all-degree proof</a> for Deng’s irreducibility theorem and Nguyen-Dang’s full signed Galois group, with exact finite witnesses and separate attribution.',
+    'new-review':'The earlier Legendre assessment is superseded by <a href="legendre-complete-groups.html">the complete proof audit of 9 December 2026</a>. Both irreducibility and the full signed Galois group are now established throughout that entry’s scope; both underlying sources remain preprints.',
+    'source-audit':'For the current Legendre assessment, see <a href="legendre-complete-groups.html">the complete proof audit of 9 December 2026</a>. Its independently checked dependency chain supersedes the earlier provisional assessment below.'
+  };
+  for(const [slug,notice]of Object.entries(auditNotices)){
+    const file=`named-polynomials/notes/${slug}.html`;
+    const old=context.pages[file]();
+    context.pages[file]=()=>once(old,/<div class="container (?:narrow page-content|named-page named-prose named-note-page)">/,
+      opening=>opening+`<aside class="named-latest-result"><p><strong>Updated proof assessment.</strong> ${notice}</p></aside>`,`${slug} proof assessment`);
+  }
+
   const orthogonal=context.pages['named-polynomials/notes/round2-orthogonal.html']();
   context.pages['named-polynomials/notes/round2-orthogonal.html']=()=>once(orthogonal,
     /<p>These first criteria use Jones’s classification\. The <a href="#proof-round2-orthogonal--classical-boros-moll-group-proof">classical-proof appendix<\/a> later in this chapter proves the conditional all-index theorem, and hence these group conclusions, without the classification of finite simple groups\.<\/p>/,
@@ -239,8 +284,11 @@ export async function applyNamedUpdates(context){
     ['heun-spectral','Heun spectral polynomials'],
     ['higher-order-eulerian-polynomials-of-stirling-permutations','Higher-order Eulerian polynomials'],
     ['heun-higher-order','Higher-order Heun–Van Vleck polynomials'],
+    ['higher-plane-polynomials-of-finite-fano-problems','Higher-plane polynomials of finite Fano problems'],
     ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs'],
     ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics'],
+    ['legendre-parity','Legendre polynomials: full signed groups'],
+    ['line-polynomials-of-finite-fano-problems','Line polynomials of finite Fano problems'],
     ['ljunggrenmills-quadrinomials','Ljunggren–Mills quadrinomials'],
     ['yamamura-logarithmic-taylor','Logarithmic Taylor polynomials'],
     ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
@@ -251,6 +299,8 @@ export async function applyNamedUpdates(context){
     ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials'],
     ['perron-s-dominant-coefficient-trinomials','Perron trinomials'],
     ['polynomials-with-stern-number-coefficients','Polynomials with Stern-number coefficients'],
+    ['riley-polynomials-of-twist-knots','Riley polynomials of twist knots'],
+    ['riley-twist-variable-meridian-trace','Riley polynomials with variable meridian trace'],
     ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
     ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
     ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
@@ -317,10 +367,13 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' Proof audited. '+math(row.review)+b,`${row.id} review`);
       article=article.replace(/data-review="[^"]*"/,'data-review="Proof audited"');
       article=article.replace(/data-contribution="([^"]*)"/,(_,old)=>{
-        const categories=JSON.parse(old.replaceAll('&quot;','"').replaceAll('&amp;','&'));
+        const removed=row.removeContributions??[];
+        if(removed.some(label=>label!=='Proposed theorem'))throw Error('Invalid retired contribution label');
+        const categories=JSON.parse(old.replaceAll('&quot;','"').replaceAll('&amp;','&')).filter(label=>!removed.includes(label));
         if(!categories.includes('Proof in these notes'))categories.push('Proof in these notes');
         return `data-contribution="${esc(JSON.stringify(categories))}"`;
       });
+      if(row.removeContributions?.includes('Proposed theorem'))article=article.replace(/<span class="named-status status-proposed-theorem">Proposed theorem<\/span>\s*/g,'');
       if(!article.includes('>Proof in these notes</span>'))article=article.replace('<div class="named-attribution">','<div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span>');
       article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${old} ${esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
       // "Proved" requires the whole recorded scope; a new subfamily can change
@@ -346,7 +399,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     if(expected!==null)throw Error(`Unclosed mathematical expression in ${update.proofFiles[i]}`);
   }
   const headings=[...bodies.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
-  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete proofs for the parameter ranges stated below, with primary-source attribution and exact finite certificates.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
+  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete statements and proofs, with precise parameter ranges and primary-source attribution.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');
@@ -365,7 +418,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     pages[file]=()=>insertSection(old,continuation);
   }
 
-  const summary=`<section class="container narrow page-content"><h2>${esc(edition.heading??title)}</h2><p>${math(update.summary)}</p><ul>${update.entries.map(r=>`<li><a href="../named-polynomials.html#item-${r.id}">${esc(r.title)}</a>: ${math(r.summary)}</li>`).join('')}</ul><p><a href="${relativePage}">Complete statements, proofs and exact certificates</a>.</p><p>The conclusions apply to the displayed parameters. The broader family entries retain their remaining open or partial scopes.</p></section>`;
+  const summary=`<section class="container narrow page-content"><h2>${esc(edition.heading??title)}</h2><p>${math(update.summary)}</p><ul>${update.entries.map(r=>`<li><a href="../named-polynomials.html#item-${r.id}">${esc(r.title)}</a>: ${math(r.summary)}</li>`).join('')}</ul><p><a href="${relativePage}">Complete statements, proofs and source comparisons</a>.</p><p>The hypotheses, parameter ranges and base fields are specified in each statement.</p></section>`;
   for(const name of ['proofs','contributions','review']){
     const file=`named-polynomials/${name}.html`;
     let old=pages[file]();

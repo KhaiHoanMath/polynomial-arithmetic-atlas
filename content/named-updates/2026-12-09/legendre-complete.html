@@ -1,0 +1,311 @@
+<section aria-labelledby="legendre-complete-theorem">
+<h2 id="legendre-complete-theorem">Legendre polynomials: irreducibility and the complete group in every degree</h2>
+<p>Normalize the Legendre polynomial by \(P_N(1)=1\), and remove its zero root when \(N\) is odd. For every \(m\ge1\) and \(\delta\in\{0,1\}\), put
+\[
+L_{2m+\delta}(X)=P_{2m+\delta}(X)/X^\delta.
+\]
+Then \(L_{2m+\delta}\) is irreducible over \(\mathbb Q\), and its Galois group on its \(2m\) roots is
+\[
+W_m=C_2\wr S_m=(C_2)^m\rtimes S_m.
+\tag{LC.1}
+\]
+The group on the \(m\) distinct squares of the roots is \(S_m\). Thus every permutation of the opposite root pairs occurs, and the two roots in each pair can be interchanged independently.</p>
+<p><strong>Attribution and review scope.</strong> The irreducibility proof below is Zikang Deng's <a href="https://arxiv.org/abs/2609.22336v2"><em>A proof of the irreducibility conjecture for Legendre polynomials</em>, Theorem 1.1 and §§2–6</a>, revised 27 September 2026. The complete group calculation is Khai-Hoan Nguyen-Dang's <a href="https://arxiv.org/abs/2611.35364v1"><em>Arithmetic of Jacobi polynomials</em>, Theorem 5.9 and §§5.1–5.3</a>, dated 26 November 2026. Both sources are preprints. The atlas checks this specific proof chain, including the older theorems it invokes and the finite comparisons connecting its uniform ranges; it does not certify every theorem in either manuscript. No new theorem or method is claimed for this exposition.</p>
+<p>The argument has two distinct parts. Deng rules out a factorization by estimating the same integer resultant at the finite primes and at the real roots. Once irreducibility is known, Nguyen-Dang uses primes that supply a single supported inertia cycle. A prime-counting argument excludes every nontrivial block system, and an odd proper set of sign changes supplies the full wreath product.</p>
+<p>The Delannoy normalization
+\[
+D_N(T)=\sum_{j=0}^N\binom Nj\binom{N+j}{j}T^j=P_N(2T+1)
+\]
+has the same conclusion after dividing by \((2T+1)^\delta\). The substitution \(X=2T+1\) is invertible over \(\mathbb Q\), so it preserves the splitting field and permutation group. The paired roots in this coordinate are \(T\) and \(-1-T\).</p>
+</section>
+
+<section aria-labelledby="legendre-binary-resultant">
+<h2 id="legendre-binary-resultant">A hypothetical factorization and its odd resultant</h2>
+<p>Write \(N=2m+\delta\), and let \(s_2(a)\) denote the sum of the binary digits of a nonnegative integer \(a\). Set
+\[
+\kappa=2^{v_2(N!)}=2^{2m-s_2(m)},\qquad
+M_N(X)=\kappa L_N(X).
+\]
+The usual factorial coefficient formula shows that \(M_N\in\mathbb Z[X]\), with odd leading coefficient. Since \(M_N(1)=\kappa\), its coefficients have greatest common divisor one. These assertions are Deng's Lemma 2.1, pp. 6–7.</p>
+<p>Wahab's binary Newton polygon is the essential local input. If \(N=q_1+\cdots+q_s\), with distinct decreasing powers of two \(q_i\), then the vertices of the Newton polygon of \(P_N(2T+1)\) are
+\[
+(0,0),\ (q_1,1),\ (q_1+q_2,2),\ldots,(N,s).
+\tag{LC.2}
+\]
+Each edge has height one. Consequently its roots form an irreducible factor over \(\mathbb Q_2\) of degree \(q_i\). This is <a href="https://doi.org/10.1215/S0012-7094-52-01917-0">Wahab, Theorem 3.1</a>, also stated in <a href="https://faculty.bard.edu/cullinan/papers/legendre.pdf">Cullinan–Hajir, Theorem 7.3</a>.</p>
+<p>A root \(\alpha\) belonging to an edge of length \(q_i\ge2\) satisfies
+\[
+v_2(1-\alpha)=1-1/q_i<1.
+\]
+Because \(1+\alpha=2-(1-\alpha)\), its negative belongs to the same edge. The corresponding factor is therefore even. The edge of length one, when present, accounts precisely for the zero root. It follows that every rational factor of \(M_N\) is even.</p>
+<p>If \(M_N\) were reducible, Gauss's lemma would give
+\[
+M_N(X)=A(X^2)B(X^2),\qquad H(T)=A(T)B(T),
+\]
+where \(A,B\in\mathbb Z[T]\) are primitive, have positive odd leading coefficients \(a,b\), and have degrees
+\[
+1\le k=\deg A\le e=\deg B,\qquad k+e=m.
+\]
+The binary digits of \(m\) are partitioned between \(k\) and \(e\), so
+\[
+s_2(m)=s_2(k)+s_2(e).
+\tag{LC.3}
+\]
+All roots \(t_i\) of \(A\) and \(u_j\) of \(B\) are distinct and lie in \((0,1)\). Thus
+\[
+R=\operatorname{Res}_T(A,B)\ne0,\qquad
+\mathcal R=\frac{|R|}{2^{v_2(R)}}\in\mathbb Z_{>0}.
+\tag{LC.4}
+\]
+The rest of the irreducibility proof obtains incompatible upper and lower bounds for \(\mathcal R\).</p>
+</section>
+
+<section aria-labelledby="legendre-local-resultant">
+<h2 id="legendre-local-resultant">The upper bound at the odd primes</h2>
+<p>The classical auxiliary polynomial
+\[
+U_N(X)=\sum_{j=1}^N\frac{P_{j-1}(X)P_{N-j}(X)}j
+\]
+satisfies
+\[
+(1-X^2)(P_N'U_N-P_NU_N')=1-P_N^2,
+\qquad
+U_N(X)=\frac12\int_{-1}^1\frac{P_N(X)-P_N(t)}{X-t}\,dt.
+\tag{LC.5}
+\]
+The integral is an identity between polynomials with rational coefficients. Deng derives the formulas in Lemma 3.2, pp. 8–9. The classical polynomial part is <a href="https://dlmf.nist.gov/14.7.E4">DLMF 14.7.4</a>; the derivation uses <a href="https://dlmf.nist.gov/14.2.E10">the Wronskian 14.2.10</a> and <a href="https://dlmf.nist.gov/14.12.E13">Neumann's integral 14.12.13</a>, with the factor \(N!\) converting Olver's normalization as specified in <a href="https://dlmf.nist.gov/14.7.E6">14.7.6</a>. At a root \(\alpha\) of \(P_N\), the first identity becomes
+\((1-\alpha^2)P_N'(\alpha)U_N(\alpha)=1\).</p>
+
+<h3>Roots inside and outside the valuation ring</h3>
+<p>Fix an odd prime \(p\), normalize \(v_p(p)=1\), and put \(h_p=\lfloor\log_p(2N-1)\rfloor\). The coefficients of \(P_N\) are \(p\)-integral. If \(v_p(\alpha)\ge0\), then \(1-\alpha^2\) is a unit: reduction to \(\alpha=\pm1\) would contradict \(P_N(\pm1)=(\pm1)^N\). The displayed sum defining \(U_N\) has denominators at most \(N\), so
+\[
+v_p(P_N'(\alpha))\le\lfloor\log_pN\rfloor\le h_p.
+\tag{LC.6}
+\]</p>
+<p>The roots of negative valuation need a different argument. Put \(\beta=\alpha^{-1}\), \(\rho=v_p(\beta)>0\), and
+\[
+\widehat P_N(Y)=Y^NP_N(1/Y),\qquad
+\widehat U_N(Y)=Y^{N-1}U_N(1/Y).
+\]
+At \(Y=\beta\), the reciprocal form of (LC.5) gives
+\[
+(1-\beta^2)\widehat P_N'(\beta)\widehat U_N(\beta)=\beta^{2N-1}.
+\tag{LC.7}
+\]
+In a finite extension containing \(\beta\), let \(I(t^j)=0\) for odd \(j\), and \(I(t^j)=1/(j+1)\) for even \(j\), extended linearly. Since \(P_N(1/\beta)=0\), the quotient
+\[
+q(t)=P_N(t)/(1-\beta t)
+\]
+is a polynomial of degree \(N-1\) with integral coefficients. Indeed, polynomial division gives each coefficient recursively as a coefficient of \(P_N\) plus \(\beta\) times the preceding coefficient.</p>
+<p>Orthogonality gives \(I(t^jP_N)=0\) for \(j<N\). Applying it to
+\(q-\beta^Nt^Nq=P_N\sum_{j=0}^{N-1}\beta^jt^j\) yields
+\[
+\widehat U_N(\beta)=-\beta^NI(q)
+ =-\beta^{2N}I(t^Nq).
+\]
+The nonzero moments on the right have denominators at most \(2N-1\): the apparent final degree \(2N-1\) is odd and contributes zero. Therefore
+\[
+v_p(\widehat U_N(\beta))\ge2N\rho-h_p,
+\qquad
+v_p(\widehat P_N'(\beta))\le h_p-\rho<h_p.
+\tag{LC.8}
+\]
+This reciprocal orthogonality argument is the point that prevents roots outside the valuation ring from escaping the resultant estimate.</p>
+
+<h3>From derivative bounds to a resultant bound</h3>
+<p>For two distinct roots define their nonnegative chordal valuation distance by
+\[
+\Delta_p(\alpha,\gamma)=v_p(\alpha-\gamma)
+ -\min(v_p(\alpha),0)-\min(v_p(\gamma),0)\ge0.
+\]
+Multiplicativity of the Gauss norm identifies the total distance from one root to all the others with the appropriate derivative valuation: use \(P_N'\) for an integral root and \(\widehat P_N'\) for a nonintegral root. Thus (LC.6)–(LC.8) bound this total by \(h_p\). Removing the zero root in odd degree can only decrease it. Since
+\(\operatorname{Res}_X(A(X^2),B(X^2))=R^2\), summing only across the two factors gives
+\[
+2v_p(R)=\sum_{\alpha\in Z(A(X^2))}\sum_{\gamma\in Z(B(X^2))}
+\Delta_p(\alpha,\gamma)\le2k h_p.
+\tag{LC.9}
+\]
+Nonnegativity is essential here: it permits passage from all roots to the subset in the other factor. This proves Deng's Theorem 3.1.</p>
+<p>Deng's Theorem 3.5 strengthens (LC.9): for \(N\ge64\), no odd prime \(p>m\) divides \(R\). Here \(N<2p\) and \(2N<p^2\). Writing \(N=\lambda p+r\), with \(\lambda\in\{0,1\}\) and \(0\le r<p\), the Legendre recurrence gives
+\[
+\overline P_N=X^{\lambda p}\overline P_r.
+\]
+The polynomial \(\overline P_r\) is squarefree. A multiple root away from \(\pm1\), of multiplicity \(2\le s<p\), contradicts the lowest coefficient in the differential equation
+\((1-X^2)y''-2Xy'+r(r+1)y=0\); the endpoint values exclude \(\pm1\). Hence every unit root of \(P_N\) has derivative a unit and has chordal distance zero from every other root.</p>
+<p>The factorial formulas also give valuation at most one for both the leading coefficient and constant coefficient of \(M_N\) at such \(p\). If both integral factors had a root of negative valuation, their leading coefficients would both be divisible by \(p\), by the Gauss norm formula. If both had a root of positive valuation, their constant coefficients would both be divisible by \(p\). Both are impossible. Cross-factor roots of opposite valuation signs have distance zero. These observations exhaust the possibilities and prove \(v_p(R)=0\).</p>
+<p>Consequently, with
+\[
+D_N=\prod_{\substack{p\le m\\p\text{ odd prime}}}p^{\lfloor\log_p(2N-1)\rfloor},
+\]
+we have \(\mathcal R\mid D_N^k\). If \(q=\lfloor\sqrt{2N-1}\rfloor\), then
+\[
+D_N\mid\operatorname{lcm}(1,\ldots,m)\operatorname{lcm}(1,\ldots,q).
+\]
+To see this prime by prime, a power \(p^r\le2N-1\le4m+1\), with \(p\ge5\) and \(r\ge2\), has \(p^{r-1}\le m\) and \(p\le q\). For \(p=3\), the powers through \(3^3\) already fit below \(m\ge32\); for \(r\ge4\), use \(3^{r-2}\le m\) and \(3^2\le q\). Hanson's <a href="https://doi.org/10.4153/CMB-1972-007-7">Theorem 1</a>, \(\operatorname{lcm}(1,\ldots,a)<3^a\), now gives
+\[
+\frac{\log\mathcal R}{k}<(m+\sqrt{2N-1})\log3.
+\tag{LC.10}
+\]</p>
+</section>
+
+<section aria-labelledby="legendre-real-resultant">
+<h2 id="legendre-real-resultant">The real lower bound and completion of irreducibility</h2>
+<p>Return to the binary factorization. A squared root belonging to the binary digit \(u\) of \(m\) has
+\(v_2(1-t)=2-1/u\). The digits used by \(A\) and \(B\) are disjoint. Therefore, with \(d=2k-s_2(k)\),
+\[
+A(1)=2^d,\qquad a>A(1),\qquad v_2(R)\le ed.
+\tag{LC.11}
+\]
+The first equality follows from the root valuations, the odd leading coefficient and \(A(1)B(1)=\kappa\). The strict inequality follows because \(A(1)=a\prod_i(1-t_i)\) and every \(t_i\in(0,1)\). For the last inequality, different binary digits give different values of \(v_2(1-t_i)\) and \(v_2(1-u_j)\), so
+\(v_2(t_i-u_j)=\min(v_2(1-t_i),v_2(1-u_j))\le v_2(1-t_i)\).</p>
+<p>The Legendre differential equation gives a lower bound at every positive root. Its energy
+\[
+E_N(x)=(1-x^2)P_N'(x)^2+N(N+1)P_N(x)^2
+\]
+satisfies \(E_N'(x)=2xP_N'(x)^2\). Put
+\(\gamma^2=E_N(0)\). At a positive root \(\alpha\),
+\[
+|P_N'(\alpha)|>\frac{\gamma}{\sqrt{1-\alpha^2}}.
+\]
+The elementary central-binomial bound \(4^{-m}\binom{2m}{m}\ge1/(2\sqrt m)\) gives \(\gamma>\sqrt m\) in both parities. Differentiating \(\kappa P_N(x)=x^\delta H(x^2)\) at \(\alpha=\sqrt{t_i}\) then yields
+\[
+|H'(t_i)|>
+\frac{\kappa\gamma}{2t_i^{(\delta+1)/2}\sqrt{1-t_i}}
+\ge\kappa\gamma.
+\tag{LC.12}
+\]</p>
+<p>Let \(V_A=\prod_{i<j}(t_i-t_j)^2\). The resultant identity and (LC.11)–(LC.12) give
+\[
+|R|=\frac{a^{e-k}}{V_A}\prod_i|H'(t_i)|,
+\qquad
+\mathcal R>\frac{(2^{2e-s_2(e)}\gamma)^k}{V_A}.
+\tag{LC.13}
+\]
+The Vandermonde product is bounded using the shifted Chebyshev polynomials \(T_j(2t-1)\). Their absolute values are at most one on \([0,1]\), and their leading coefficients are \(2^{2j-1}\) for \(j\ge1\). Hadamard's determinant inequality therefore gives
+\[
+V_A\le\frac{k^k}{2^{2(k-1)^2}}.
+\]
+Using \(2^{s_2(e)}\le e+1\), \(\gamma>\sqrt m\), and \(4k(e+1)\le(m+1)^2\), (LC.13) becomes
+\[
+\frac{\log\mathcal R}{k}>
+m\log4-\log\!\left(\frac{4(m+1)^2}{\sqrt m}\right).
+\tag{LC.14}
+\]
+This is Deng's §5, pp. 16–18.</p>
+
+<h3>Why the two estimates cover every degree</h3>
+<p>For \(N\ge256\), hence \(m\ge128\), the lower bound (LC.14) exceeds (LC.10). It suffices to check positivity of
+\[
+f(x)=x\log(4/3)-\sqrt{4x+1}\log3
+-\log4-2\log(x+1)+\tfrac12\log x
+\]
+for \(x\ge128\). At \(128\), the elementary rational bounds
+\(\log(4/3)>2/7\), \(\log3<11/10\), \(\log2<7/10\), \(\sqrt{513}<23\), and \(4\cdot129^2/\sqrt{128}<2^{13}\) give
+\[
+f(128)>\frac{256}{7}-\frac{253}{10}-\frac{91}{10}
+=\frac{76}{35}>0.
+\]
+Moreover \(f'(x)>2/7-1/10-2/129>0\) for \(x\ge128\). Thus a factorization is impossible in the entire infinite range.</p>
+<p>The remaining degrees have an exact finite completion, Deng's §6. Cullinan–Hajir's <a href="https://faculty.bard.edu/cullinan/papers/legendre.pdf">Theorem 1.9(b)</a> gives irreducibility through original degree \(121\). Their Corollary 3.4(b), the Holt–Wahab criterion, covers \(p-4\le N\le p+3\) for an odd prime \(p\). Among \(122\le N\le255\), this leaves exactly the following values. Direct integer multiplication in the definition of \(D_N\) gives the strict bounds in the second column:</p>
+<div class="table-scroll"><table><thead><tr><th>Original degree \(N\)</th><th>Exponent \(r_N\) with \(D_N&lt;2^{r_N}\)</th></tr></thead><tbody>
+<tr><td>122</td><td>97</td></tr>
+<tr><td>143, 144</td><td>109</td></tr>
+<tr><td>185, 186</td><td>146</td></tr>
+<tr><td>203, 204, 205</td><td>159</td></tr>
+<tr><td>206</td><td>166</td></tr>
+<tr><td>215, 216, 217</td><td>172</td></tr>
+<tr><td>218</td><td>179</td></tr>
+<tr><td>245, 246</td><td>186</td></tr>
+</tbody></table></div>
+<p>In every row, \(r_N\le2m-13\). Meanwhile \(4(m+1)^2/\sqrt m<2^{13}\) for \(32\le m\le127\), so (LC.14) gives \(\mathcal R>2^{k(2m-13)}\), contrary to \(\mathcal R\le D_N^k\). These exact comparisons complete Deng's irreducibility theorem. The finite check closes a specified gap below the uniform threshold; it is not an extrapolation from sampled degrees.</p>
+</section>
+
+<section aria-labelledby="legendre-full-group">
+<h2 id="legendre-full-group">From local cycles to the full signed group</h2>
+<p>Put \(\epsilon=2\delta-1\), and replace each opposite pair of roots by its common square. Nguyen-Dang uses the integral normalization
+\[
+J_m^\epsilon(T)=\sum_{j=0}^m\binom mj
+\prod_{k=1}^m(2j+2k+\epsilon)T^j,
+\qquad
+J_m^\epsilon(-X^2)=(-2)^m m!L_{2m+\delta}(X).
+\tag{LC.15}
+\]
+Irreducibility of \(L_{2m+\delta}\) implies irreducibility of \(J_m^\epsilon\), because any factorization of the latter would remain a factorization after \(T=-X^2\). Its Galois group is therefore transitive.</p>
+
+<h3>A cycle that fixes every root outside its support</h3>
+<p>If \(p\) is prime and
+\[
+2m+\delta<p\le4m+\epsilon,\qquad
+d=2m+1-\frac{p-\epsilon}{2},
+\tag{LC.16}
+\]
+then \(1\le d\le m\). The group on the nonzero Legendre roots contains a single \(2d\)-cycle, fixing all the other roots. Its action on the opposite pairs is a single \(d\)-cycle, and its \(d\)th power flips exactly those \(d\) pairs. This is Nguyen-Dang's Lemma 5.10.</p>
+<p>Here the support assertion is as important as the cycle length. The coefficients of \(J_m^\epsilon\) have valuation zero before index \(k_0=(p-\epsilon)/2-m\), and valuation one from that index onward. Thus its reduction has degree \(m-d\). This reduction is squarefree, by the Jacobi differential equation and the unit endpoint values; all multiplicities under consideration are less than \(p\). The reciprocal polynomial has a factor of degree \(d\) that is Eisenstein, while all remaining roots lift in an unramified extension. For \(J_m^\epsilon(-X^2)\), the Eisenstein factor has degree \(2d<p\). Its inertia is tame and cyclic, hence acts as a single \(2d\)-cycle and fixes the unramified roots. Negation commutes with this cycle and is its unique fixed-point-free involution on the support, namely its \(d\)th power. This proves every part of the assertion.</p>
+
+<h3>Excluding blocks in the infinite range</h3>
+<p>For \(m\ge10^6\), use all primes
+\[
+2m+20<p<3m.
+\]
+Their lengths in (LC.16) satisfy \(m/2<d\le m-9\). If a transitive group preserves blocks of size \(b\), with \(1<b<m\), a single cycle longer than \(m/2\) forces \(b\mid d\): a block meeting both a fixed point and the support would have to contain the whole cycle, which is too long. Since \(b\mid m\), the eligible primes would all obey
+\[
+p\equiv2+\epsilon\pmod{2b}.
+\tag{LC.17}
+\]</p>
+<p>Nguyen-Dang's Proposition 5.7 rules this out quantitatively. In the present \(D=2\) case, the number \(T\) of eligible primes is greater than \(0.84m/\log m\). For \(b=2\) or \(3\), a different reduced residue class above the same odd class contains more than \(0.4m/\log m\) eligible primes. These bounds follow from <a href="https://doi.org/10.1215/ijm/1552442669">Bennett–Martin–O'Bryant–Rechnitzer, Corollary 1.7, pp. 433–434</a>:
+\[
+\left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|
+<0.027\frac{x}{\log^2x}
+\quad(x\ge10^6,\ q\le10^5,\ (a,q)=1).
+\tag{LC.18}
+\]
+Only the small moduli \(2,4,6\) are needed here.</p>
+<p>For \(4\le b\le m^{1/4}\), the short-interval Brun–Titchmarsh inequality of <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan, Theorem 2, equation (1.10), p. 121</a>, and \(\varphi(2b)\ge4\), give
+\[
+T<\frac{2m}{\varphi(2b)\log(m/(2b))}
+\le\frac{m}{2(3\log m/4-\log2)}
+<0.75\frac m{\log m}.
+\]
+For \(b>m^{1/4}\), merely counting integers in (LC.17) gives
+\[
+T\le\frac m{2b}+1<0.25\frac m{\log m}.
+\]
+Both contradict the lower bound. The numerical inequalities hold at \(10^6\), using \(13.8<\log(10^6)<13.82\), and become stronger thereafter. The group on the pairs is therefore primitive.</p>
+<p>It contains a nontrivial single cycle with at least nine fixed points. <a href="https://doi.org/10.1017/S000497271300049X">Jones's Corollary 1.3, p. 160</a>, implies that it contains \(A_m\). This theorem uses the classification of finite simple groups. Finally, (LC.18) supplies a prime \(p\equiv\epsilon+2\pmod4\) in the interval, for which \(d\) is even. Its cycle is odd, so the group is \(S_m\).</p>
+
+<h3>The finite bridge for the group on pairs</h3>
+<p>For \(m<10^6\), the conclusion conditional on irreducibility is already part of Cullinan–Hajir's Theorem 1.9(a), whose published calculation reaches \(10^9\). A much smaller exact check suffices for the bridge used here. Their Theorem 1.7 applies when a prime \(\ell\) satisfies
+\[
+\frac{m+1}{2}<\ell<m-2
+\]
+and either \(2\ell+\epsilon\) is prime or \(2(2m+1-\ell)+\epsilon\) is prime. The first condition covers every integer \(\ell+3\le m\le2\ell-2\). The following prime lists give overlapping intervals covering \(26\le m<10^6\), except for the nine explicitly listed values in the negative-sign case:</p>
+\[
+\begin{array}{c|l}
+\epsilon&\ell\text{ with }\ell,2\ell+\epsilon\text{ prime}\\\hline
+-1&19,31,37,79,139,271,499,967,1867,3709,7411,14737,\\
+&29347,58687,117361,234571,469009,937777\\
++1&23,41,53,89,173,293,509,1013,2003,3911,7691,15269,\\
+&30449,60779,121403,242681,485123,970061
+\end{array}
+\tag{LC.19}
+\]
+<p>For \(\epsilon=-1\) and \(m=73,74,\ldots,81\), respectively, use
+\[
+\ell=41,43,61,41,41,43,47,41,43.
+\]
+Then \(2(2m+1-\ell)-1\) is respectively
+\(211,211,179,223,227,227,223,239,239\), always prime. All interval endpoints and primalities are exact integer checks; trial division suffices, since every integer tested is below two million. The remaining \(m\le25\) are included in Cullinan–Hajir's Theorem 1.9(b). Thus the finite bridge has no conjectural prime-distribution assumption.</p>
+
+<h3>Recovering all independent sign changes</h3>
+<p>Let \(\Gamma\le\mathbf F_2^m\rtimes S_m\) be the group on the nonzero Legendre roots. We have proved that its projection to \(S_m\) is onto. For every \(m\ge4\), Cullinan–Hajir's Lemma 2.2 supplies a prime as in (LC.16) with \(d\) odd and \(d<m\). Explicitly, their lemma says that the interval \([x,2x-5]\) contains primes in both odd classes modulo four for every integer \(x\ge9\). Take \(x=2m+3+\epsilon\) and \(p\equiv\epsilon\pmod4\). The endpoint congruences give exactly the required inequalities. This is Nguyen-Dang's Lemma 5.11.</p>
+<p>The \(d\)th power of the resulting \(2d\)-cycle is a kernel vector \(v\in\mathbf F_2^m\) of odd weight with nonempty proper support. If \(i\) is in its support and \(j\) outside, conjugating by a lift of \((ij)\in S_m\) and adding gives
+\[
+v+(ij)v=e_i+e_j.
+\]
+Conjugation supplies all even-weight vectors. Together with the odd-weight vector \(v\), these span \(\mathbf F_2^m\). The sign kernel is full, proving \(\Gamma=W_m\).</p>
+<p>The small cases are explicit. For \(m=1\), the two polynomials are proportional to \(3X^2-1\) and \(5X^2-3\), both with group \(C_2\). For \((m,\epsilon)=(2,-1),(3,-1),(3,1)\), the primes \(7,11,13\), respectively, give \(d=1\). The remaining polynomial, \((m,\epsilon)=(2,1)\), is proportional to \(63X^4-70X^2+15\). Its squared roots
+\[
+y_\pm=\frac{35\pm2\sqrt{70}}{63}
+\]
+have independent squareclasses in \(\mathbb Q(\sqrt{70})\): each has nonsquare rational norm \(5/21\), and their product \(5/21\) is not a square in that quadratic field, since neither \(5/21\) nor \(1/294\) is a rational square. Its splitting field has degree eight over \(\mathbb Q\), giving \(C_2\wr S_2\). This completes (LC.1) in every degree.</p>
+</section>

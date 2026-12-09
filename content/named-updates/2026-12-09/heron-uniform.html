@@ -1,0 +1,313 @@
+<h2 id="heron-uniform-theorem">Generalized Heron polynomials: the groups in every polygon size</h2>
+<p>The generalized Heron polynomial records all algebraic values of a cyclic polygon's squared area when its side lengths are prescribed. Its degree and irreducibility are classical. The argument here determines its full splitting group for every number of sides, including the two independent blocks that occur for an even number of sides.</p>
+<p>Let \(n\ge3\), let \(s_1,\ldots,s_n\) be algebraically independent squared side lengths, and write \(\alpha_n(Z,\boldsymbol s)\) for the monic generalized Heron polynomial, normalized by \(Z=16A^2\). Here \(A\) is oriented area; the algebraic family includes nonconvex and complex configurations. Put</p>
+\[
+ d_n=\frac n2\binom{n-1}{\lfloor(n-1)/2\rfloor}-2^{n-2}.
+ \tag{U1}
+\]
+<p><strong>Theorem.</strong> The polynomial \(\alpha_n\) is absolutely irreducible in \(Z,s_1,\ldots,s_n\), and has degree \(d_n\) in \(Z\). Its arithmetic group over \(\mathbb Q(\boldsymbol s)\) and geometric group over \(\mathbb C(\boldsymbol s)\) are both</p>
+\[
+ G_n=
+ \begin{cases}
+ S_{d_n},&n\text{ odd},\\
+ (S_e\times S_e)\rtimes C_2=S_e\wr C_2,
+       &n\text{ even},\quad e=d_n/2.
+ \end{cases}
+ \tag{U2}
+\]
+<p>In the even case, the involution exchanges <em>two blocks of \(e\) roots</em>. After adjoining \(p=\sqrt{s_1\cdots s_n}\), the polynomial has two irreducible factors of degree \(e\), and the group on their combined roots is \(S_e\times S_e\). This is also the group over the full side-length field \(\mathbb Q(a_1,\ldots,a_n)\), where \(s_i=a_i^2\), and over its complex analogue. For odd \(n\), adjoining all side lengths leaves \(S_{d_n}\) unchanged.</p>
+<table><thead><tr><th>Number of sides</th><th>Degree \(d_n\)</th><th>Group over independent squared lengths</th></tr></thead><tbody>
+<tr><td>3</td><td>1</td><td>\(1\)</td></tr>
+<tr><td>4</td><td>2</td><td>\(C_2\)</td></tr>
+<tr><td>5</td><td>7</td><td>\(S_7\)</td></tr>
+<tr><td>6</td><td>14</td><td>\((S_7\times S_7)\rtimes C_2\)</td></tr>
+<tr><td>7</td><td>38</td><td>\(S_{38}\)</td></tr>
+<tr><td>8</td><td>76</td><td>\((S_{38}\times S_{38})\rtimes C_2\)</td></tr>
+<tr><td>9</td><td>187</td><td>\(S_{187}\)</td></tr>
+<tr><td>10</td><td>374</td><td>\((S_{187}\times S_{187})\rtimes C_2\)</td></tr>
+</tbody></table>
+<p>These are statements over rational function fields in independent parameters. Particular numerical side lengths may yield reducible polynomials, repeated roots or smaller groups.</p>
+
+<h3>Provenance and proof status</h3>
+<p><strong>Author:</strong> Khai-Hoan Nguyen-Dang.</p>
+<p>This is a new, unrefereed Atlas argument recorded on 9 December 2026. Robbins' construction and the results of Maley–Robbins–Roskies supply the defining polynomial, the degree in (U1), and the even-polygon factorization. Möbius supplies the classical differential area and radius identities. Varfolomeev proves the pentagon group and related field identities. The earlier Atlas chapter supplies independent exact pentagon and hexagon certificates. The proof below gives a uniform group argument for all sizes; it does not make an absolute historical-priority claim.</p>
+<p>The central step is to recover a ramified configuration from a branch value and its normal vector. This proves that each genuine branch divisor exchanges just two configurations. Boundary valuations and a Kummer calculation then show that these exchanges connect all roots in odd size and connect precisely the two classical blocks in even size. The resulting product of symmetric groups is independent on those blocks.</p>
+
+<h3>The configuration cover and absolute irreducibility</h3>
+<p>Work first over \(k=\mathbb C\). Let \(R\) be the square of the circumradius, and use the vertex quotients \(q_i\). Set</p>
+\[
+ X=\mathbb G_m\times
+       \{(q_1,\ldots,q_n)\in\mathbb G_m^n:\prod_iq_i=1\},
+ \qquad q_n=(q_1\cdots q_{n-1})^{-1}.
+\]
+<p>The standard parametrization, Maley–Robbins–Roskies equations (3)–(4), is</p>
+\[
+ s_i=R(2-q_i-q_i^{-1})=-R\frac{(q_i-1)^2}{q_i},\qquad
+ Z=-R^2\left(\sum_i(q_i-q_i^{-1})\right)^2.
+ \tag{U3}
+\]
+<p>Simultaneous inversion \(\iota(q_i)=q_i^{-1}\), \(\iota(R)=R\), reverses orientation and fixes both the squared lengths and \(Z\). Write</p>
+\[
+ E=k(s_1,\ldots,s_n),\qquad
+ F=k(R,q_1,\ldots,q_{n-1}),\qquad K=F^{\langle\iota\rangle}.
+\]
+<p>Restrict \(X\) to the open set \(U\) where every \(q_i\ne1\). It maps to the base torus \(B=\mathbb G_m^n\) with coordinates \(s_i\). The map is dominant and generically finite. Indeed, away from \(q_i=\pm1\), put \(u_i=(q_i-1)/(q_i+1)\). Then</p>
+\[
+ d\log s_i=d\log R+u_i^{-1}d\log q_i,
+ \qquad \sum_i d\log q_i=0.
+ \tag{U4}
+\]
+<p>Its Jacobian is a unit times \(f=\sum_i u_i\). This function is nonzero: at \(q_1=\cdots=q_{n-1}=t\), \(q_n=t^{-(n-1)}\), it tends to \(n-2\) as \(t\) tends to infinity. Thus the \(s_i\) are independent and \(F/E\) is finite.</p>
+<p>For completeness, absolute irreducibility follows directly from the same parametrization. Over \(\mathbb Q\), the kernel of (U3) on \(\mathbb Q[Z,s_1,\ldots,s_n]\) is the defining principal ideal \((\alpha_n)\). Extension of scalars to \(\mathbb C\) preserves this kernel, while the target remains the integral domain \(\mathbb C[R^{\pm1},q_1^{\pm1},\ldots,q_{n-1}^{\pm1}]\). The extended ideal is therefore prime. Monicity gives irreducibility over both rational function fields, and the classical degree theorem gives \([E(Z):E]=d_n\).</p>
+<p>The finite cover used below is the normalization of \(B\) in \(K\); call it \(Y\to B\). The affine configuration map \(U\to B\) need not itself be finite. Working with normalization allows configurations that approach \(R=0\) or \(R=\infty\) to be accounted for.</p>
+
+<h2 id="heron-area-recovery">Recovering the configuration from the area field</h2>
+<p>We first identify the function field of this cover. This prevents a hidden multiplicity between a polygon configuration and its squared-area value. Choose</p>
+\[
+ W=\mathrm iR\sum_i(q_i-q_i^{-1}),\qquad W^2=Z.
+\]
+<p>Direct differentiation of (U3), using \(\sum_i d\log q_i=0\), gives</p>
+\[
+ dW=-\mathrm i\sum_i u_i^{-1}\,ds_i.
+ \tag{U5}
+\]
+<p>To check the identity, write \(v_i=q_i-q_i^{-1}\). The two elementary identities \(v_i/u_i=q_i+q_i^{-1}+2\) and \(-(s_i/R)/u_i=v_i\) turn the right-hand side into \(dW+2\mathrm iR\sum_i d\log q_i=dW\).</p>
+<p>Each derivation \(\partial/\partial s_i\) extends uniquely through the finite separable extension \(E(Z)/E\). Consequently</p>
+\[
+ D_i:=\frac{\partial Z}{\partial s_i}\in E(Z),\qquad
+ D_i=-\frac{2\mathrm iW}{u_i}.
+\]
+<p>Since \(u_i^2=s_i/(s_i-4R)\), these identities give explicit recovery formulas:</p>
+\[
+ R=\frac{s_i(D_i^2+4Z)}{16Z},\qquad
+ u_i=-\frac{2\mathrm iW}{D_i},\qquad
+ q_i=\frac{1+u_i}{1-u_i}.
+ \tag{U6}
+\]
+<p>These are function-field identities, so the proper loci where a displayed denominator vanishes do not affect them. They prove \(F=E(Z,W)\). Inversion sends \(W\) to \(-W\), so this extension of \(E(Z)\) has degree exactly two. Therefore</p>
+\[
+ K=E(Z),\qquad [K:E]=d_n.
+ \tag{U7}
+\]
+<p>The area-variation identity is classical. Möbius already derives \(\partial A/\partial a=2r\cos\theta\), where \(a=r\sin\theta\) is a half-side, in his 1828 paper (collected-works reprint, p. 437). With \(s=4a^2\), \(q=e^{2\mathrm i\theta}\) and the orientation convention \(W=-4A\), this is exactly (U5). His pp. 434–435 also relate squared area to squared circumradius through derivatives. Varfolomeev's 2003 paper, §3, Lemma 6, constructs vertex-motion derivations, and his 2004 paper, §2, Corollary 4 and equation (21), recovers a pentagon diagonal from the circumradius field. We have written out the field reconstruction in (U6)–(U7) to fix the precise cover used below; the differential technique is an established input.</p>
+
+<h3>Squared circumradius has the same root field</h3>
+<p>The configuration also admits a direct reconstruction from \(R\) and its derivatives. Put \(r_i=\partial R/\partial s_i\in E(R)\). Summing the relations \(d\log q_i=\frac{s_i}{R^2v_i}\,dR-\frac{ds_i}{Rv_i}\), and using \(s_i/(Rv_i)=-u_i\), gives</p>
+\[
+ dR=-\sum_i\frac{ds_i}{f v_i},\qquad
+ r_i=-\frac1{f v_i},\qquad
+ \frac{v_i}{v_j}=\frac{r_j}{r_i},\qquad f=\sum_i u_i.
+\]
+<p>Thus every \(v_i\) belongs to \(E(R,v_j)\), and \(q_i=(2-s_i/R+v_i)/2\). Since \(v_j^2=s_j(s_j-4R)/R^2\), this proves \(F=E(R,v_j)\), a quadratic extension on which inversion negates \(v_j\). Hence</p>
+\[
+ K=E(R)=E(Z),\qquad
+ Z=-s_j(s_j-4R)\left(\sum_i\frac{r_j}{r_i}\right)^2.
+\]
+<p>The derivation uses only that \(\prod_iq_i\) is constant, so it applies to both cyclic and semicyclic configurations. Their squared-circumradius minimal polynomials therefore have the same degrees, splitting fields and generic groups as their squared-area polynomials. This is a differential reconstruction consequence, with the earlier Möbius and Varfolomeev results credited above. It does not by itself certify that every numerical specialization preserves the field identity.</p>
+
+<h3>Reduced critical ramification</h3>
+<p>The critical equation also has a geometric precedent. In real angle coordinates \(q_i=e^{2\mathrm i\epsilon_i\theta_i}\), one has \(u_i=\mathrm i\epsilon_i\tan\theta_i\). Thus \(f=0\) is the condition \(\sum_i\epsilon_i\tan\theta_i=0\) used by Panina–Zhukova, §3, Lemma 3.1, to detect a collision of cyclic configurations. The following calculation establishes the reduced complex ramification divisor needed for the Galois argument.</p>
+<p>For the main argument assume \(n\ge5\); the triangle and quadrilateral formulas are recalled below. On the open set \(q_i\ne\pm1\), the critical equation from (U4) is \(f=\sum_i u_i=0\). With \(q_n=(q_1\cdots q_{n-1})^{-1}\),</p>
+\[
+ \frac{\partial f}{\partial\log q_i}
+ =\frac{2q_i}{(1+q_i)^2}
+  -\frac{2q_n}{(1+q_n)^2}\quad(i\lt n).
+ \tag{U8}
+\]
+<p>The equality \(x/(1+x)^2=y/(1+y)^2\) is equivalent to \((x-y)(1-xy)=0\). Thus at a singular point of the critical hypersurface all \(q_i\) belong to one inverse pair \(\{q,q^{-1}\}\). If \(m\) of them equal \(q\), then</p>
+\[
+ f=(2m-n)\frac{q-1}{q+1}.
+\]
+<p>Because \(q\ne\pm1\), singularity requires even \(n\) and \(m=n/2\). The singular locus has dimension at most one in the \(q\)-torus. A critical hypersurface component has dimension \(n-2\), which is larger. Hence \(f\) has no repeated factor, and its Jacobian divisor is reduced. The \(n-1\) logarithmic \(q\)-columns in (U4) are independent, so the differential has rank exactly \(n-1\) along that divisor.</p>
+<p>At a critical divisor that maps onto a divisor of the base, the map is finite near its generic point. In characteristic zero, a ramification index \(r\) contributes \(r-1\) to the Jacobian divisor. Reducedness therefore gives \(r=2\). Inversion is free on this open set, so passing to \(K\) leaves the ramification index unchanged. A contracted critical divisor is not a branch divisor of the finite cover and is not counted as one.</p>
+
+<h2 id="heron-branch-normal">A branch normal determines the ramified configuration</h2>
+<p>Ramification index two alone is insufficient: several different points might ramify over the same divisor, giving a product of transpositions. We now exclude that possibility.</p>
+<p>Choose a general smooth point \(\boldsymbol s\) of an interior branch divisor, and let \([w_1:\cdots:w_n]\) be its normal direction in the \(s\)-coordinates. At any ramified lift, set \(v_i=q_i-q_i^{-1}\). Differentiating (U3) gives</p>
+\[
+ ds_i=(s_i/R)dR-Rv_i\,d\log q_i.
+\]
+<p>The differential image is the tangent hyperplane of the branch divisor. The relations \(\sum_i d\log q_i=0\) therefore imply</p>
+\[
+ w_i v_i=c\ne0\quad\text{for every }i.
+\]
+<p>Using \(v_i^2=s_i(s_i-4R)/R^2\), we obtain</p>
+\[
+ w_i^2s_i(s_i-4R)=c^2R^2.
+ \tag{U9}
+\]
+<p>The branch value and its normal recover \(R\): subtracting the equations for \(i,j\) gives</p>
+\[
+ 4R(w_i^2s_i-w_j^2s_j)
+   =w_i^2s_i^2-w_j^2s_j^2.
+ \tag{U10}
+\]
+<p>Some coefficient on the left is nonzero. Otherwise all \(w_i^2s_i\) would agree, and (U9) would force all \(s_i\) to agree. The full diagonal has codimension \(n-1\), so it cannot contain a branch divisor.</p>
+<p>Once \(R\) is recovered, each sum \(q_i+q_i^{-1}=2-s_i/R\) is known. For two ramified lifts with this same normal, the equations \(w_iv_i=c\) make every ratio \(v_i'/v_i\) equal to one common sign. Thus the lifts agree either coordinate by coordinate or after simultaneous inversion. They give the same point of \(Y\).</p>
+<p>There is therefore exactly one ramified geometric point over a general interior branch value, and its index is two. Its inertia in the \(d_n\)-root action is a <strong>single transposition</strong>. The argument works separately on each branch component; it requires no assertion that the global discriminant is irreducible.</p>
+
+<h2 id="heron-boundary">Boundary valuations: the missing configurations create no extra squared-area branching</h2>
+<p>We must inspect every valuation above a divisor of \(B\), including those outside the visible affine configuration space. At such a valuation every \(s_i\) is a unit, and</p>
+\[
+ q_i^2-(2-s_i/R)q_i+1=0.
+ \tag{U11}
+\]
+<p>This equation separates the possibilities into finite nonzero \(R\), \(R=0\), and \(R=\infty\).</p>
+<table><thead><tr><th>Position of the configuration</th><th>Generic image or condition</th><th>Ramification in \(K/E\)</th></tr></thead><tbody>
+<tr><td>Finite nonzero \(R\), all \(q_i\ne\pm1\)</td><td>Critical equation \(\sum_i u_i=0\), or an ordinary point</td><td>A single transposition, or none</td></tr>
+<tr><td>Finite nonzero \(R\), exactly one \(q_i=-1\)</td><td>Ordinary point of \(U\)</td><td>None</td></tr>
+<tr><td>At least two \(q_i=-1\)</td><td>Source codimension at least two</td><td>Cannot dominate a base divisor</td></tr>
+<tr><td>\(R=0\)</td><td>Even \(n\); a balanced equality of products of squared lengths</td><td>None</td></tr>
+<tr><td>\(R=\infty\)</td><td>A signed-length hyperplane after adjoining \(a_i^2=s_i\)</td><td>The orientation involution removes the quadratic ramification</td></tr>
+</tbody></table>
+<p><strong>Finite nonzero radius.</strong> If the valuation of \(R\) is zero, (U11) makes each \(q_i\) a unit, and (U3) makes \(q_i-1\) a unit. The valuation has a center \(x\) in \(U\). Its residue field is finite over that of the base divisor, and contains the residue field of \(x\). Thus \(x\) has transcendence degree \(n-1\), hence codimension one in \(U\). Since \(U\) is smooth, its local ring there is the valuation DVR. In particular, an exceptional valuation centered in higher codimension cannot have been missed.</p>
+<p>If exactly one \(q_j=-1\), its differential is \(ds_j=4\,dR\). The remaining logarithmic \(q\)-directions have nonzero coefficients, and the product relation determines the omitted direction. The differential has full rank. Two or more equalities \(q_i=-1\) impose at least two conditions and cannot dominate a base divisor.</p>
+<p><strong>Zero radius.</strong> If \(R\) has positive valuation, (U11) forces each \(q_i\) to be a large branch of order \(-v(R)\) or a small branch of order \(v(R)\). Since their product is one, \(n\) must be even, with exactly \(n/2\) large branches. Let \(I\) index them. Their expansions are</p>
+\[
+ q_i^{\mathrm{large}}=-\frac{s_i}{R}
+       \left(1-\frac{2R}{s_i}+O(R^2)\right),\qquad
+ q_i^{\mathrm{small}}=-\frac R{s_i}
+       \left(1+\frac{2R}{s_i}+O(R^2)\right).
+\]
+<p>Consequently the product equation becomes</p>
+\[
+ 1=\frac{\prod_{i\in I}s_i}{\prod_{i\notin I}s_i}
+ \left[1+2R\left(\sum_{i\notin I}s_i^{-1}
+                   -\sum_{i\in I}s_i^{-1}\right)+O(R^2)\right].
+ \tag{U12}
+\]
+<p>The image is the irreducible torus divisor \(\prod_I s_i=\prod_{I^c}s_i\). The displayed linear coefficient does not vanish identically there: \((1,6)\) versus \((2,3)\) has equal products and unequal inverse sums, and matching entries extend this example to larger balanced partitions. The formal implicit-function theorem solves \(R\) with a simple zero in the local base. Every \(q_i\) then belongs to that same local Laurent-series field. The configuration extension is unramified; its quotient is unramified as well.</p>
+<p><strong>Infinite radius.</strong> Adjoin \(a_i\) with \(a_i^2=s_i\). This is an étale cover of \(B\), so it does not change local ramification indices. Put \(u=1/R\) and \(t^2=u\). The quadratic branches are</p>
+\[
+ q_i=\exp\left(2\mathrm i\epsilon_i\arcsin(a_i t/2)\right),
+ \qquad \epsilon_i\in\{1,-1\}.
+\]
+<p>Taking the formal logarithm of the product equation and dividing by its factor \(t\) gives</p>
+\[
+ 0=\sum_i\epsilon_i a_i
+       +\frac u{24}\sum_i\epsilon_i a_i^3+O(u^2).
+ \tag{U13}
+\]
+<p>The image is \(H_\epsilon:\sum_i\epsilon_i a_i=0\). The cubic sum is not identically zero on this hyperplane for \(n\ge3\): three entries \(1,1,-2\) already show nonvanishing on the ambient hyperplane, and its torus part is dense. The implicit-function theorem therefore solves \(u\) with a simple zero.</p>
+<p>To identify inertia precisely, complete the strict henselian local base DVR at a general point of \(H_\epsilon\), and denote its fraction field by \(K_0\). Its residue field is algebraically closed. The local configuration field is exactly \(K_0(t)\), with \(t^2=u\): all \(q_i\) lie in this field, and \(q_i-1=\mathrm i\epsilon_i a_i t+O(t^2)\) has nonzero linear coefficient. The automorphism \(t\mapsto-t\) inverts every \(q_i\), so it restricts to \(\iota\). It preserves the valuation and acts trivially on the residue field; it is the entire quadratic inertia group. Its invariant local field is \(K_0\). Thus the squared-area cover \(K/E\) is unramified here.</p>
+<p>These cases exhaust the valuations above divisors inside \(B\). The use of the normalized configuration field matters: a raw area discriminant can have a cubic factor because the area coordinate has a singular local image, even though the normalized cover has ramification index two. The pentagon and hexagon discriminant cubes in the earlier certificate are consistent with this calculation.</p>
+
+<h2 id="heron-etale-quotient">Transpositions, torus covers and the Kummer obstruction</h2>
+<p>Let \(L/E\) be the normal closure of \(K/E\), let \(G=\operatorname{Gal}(L/E)\), and let \(N\) be the normal subgroup generated by inertia over all divisors inside \(B\). We have proved that its generators are single transpositions. Draw an edge between two roots whenever one of these generators exchanges them. The connected components are the \(N\)-orbits, and</p>
+\[
+ N=\prod_{\text{components }C}S_C.
+ \tag{U14}
+\]
+<p>This is an actual product of independently acting symmetric groups, because each edge transposition is supported in its own component.</p>
+<p>The normalization of \(B\) in \(L^N\) is unramified in codimension one. <a href="https://stacks.math.columbia.edu/tag/0BMB">Purity of the branch locus</a> makes it finite étale. By <a href="https://www.jmilne.org/math/CourseNotes/LEC.pdf">Riemann existence, Theorem 3.4</a>, finite étale covers of \((\mathbb C^\times)^n\) correspond to finite topological covers. Its fundamental group is \(\mathbb Z^n\), so every connected finite cover is Galois with abelian group. Therefore \(L^N/E\) is abelian.</p>
+<p>Set \(H=\operatorname{Gal}(L/K)\). The number of \(N\)-orbits in the root action is</p>
+\[
+ [G:NH]=[K\cap L^N:E].
+ \tag{U15}
+\]
+<p>We use this intersection formula; no assumption that \(L^N\) lies in the root field is needed. It remains to determine its possible abelian étale subfields.</p>
+<p>A cyclic degree-\(m\) étale extension of the base torus has a Kummer generator \(v\) satisfying \(v^m=\prod_i s_i^{b_i}\), with \(0\le b_i\lt m\). One can see this directly: Kummer theory first gives \(v^m=g\in E^\times\); étaleness makes every divisor valuation of \(g\) a multiple of \(m\). The Laurent polynomial ring is a UFD, so removing an \(m\)-th power leaves a unit, hence a constant times a torus monomial. Constants have \(m\)-th roots in \(\mathbb C\).</p>
+<p>If such a generator belongs to \(K\), it belongs to \(F\). Put \(Q=q_1\cdots q_{n-1}\). Substitution of (U3) gives</p>
+\[
+ \prod_i s_i^{b_i}
+ =(-R)^{\sum_i b_i}
+   \frac{\prod_{i\lt n}(q_i-1)^{2b_i}(Q-1)^{2b_n}}
+        {\prod_{i\lt n}q_i^{b_i+b_n}}.
+ \tag{U16}
+\]
+<p>The divisors \(q_i=1\) and \(Q=1\) are distinct for \(n\ge3\). Their valuations, followed by those at \(q_i=0\) and \(R=0\), impose</p>
+\[
+ 2b_i\equiv0\pmod m,\qquad
+ b_i+b_n\equiv0\pmod m\ (i\lt n),\qquad
+ \sum_i b_i\equiv0\pmod m.
+ \tag{U17}
+\]
+<p>All \(b_i\) must agree. Apart from the zero vector, the only possibility is even \(m\), every \(b_i=m/2\), and even \(n\). This monomial has order two in \(E^\times/E^{\times m}\), so it cannot define an exact cyclic degree greater than two. The only possible nontrivial cyclic étale subfield is therefore</p>
+\[
+ E(p),\qquad p^2=s_1\cdots s_n,
+\]
+<p>and it occurs only for even \(n\). In that case it really lies in \(K\), because</p>
+\[
+ p=R^{n/2}\prod_i(q_i-1),\qquad p^2=\prod_i s_i,
+ \qquad \iota(p)=p.
+ \tag{U18}
+\]
+<p>Apply this to the abelian field \(K\cap L^N\). In odd size it has no nontrivial cyclic quotient and equals \(E\). In even size every nontrivial cyclic quotient must be the single quadratic extension \(E(p)\). Its Galois group has exponent at most two and at most one index-two subgroup, hence order at most two. Conversely, \(E(p)/E\) is étale over \(B\), so every inertia generator fixes \(p\). The intersection is exactly \(E(p)\).</p>
+<p>By (U15), \(N\) has one orbit in odd size and two in even size. In the first case (U14) gives \(G=N=S_{d_n}\). In the second, transitivity of \(G\) makes the two orbits equally large and supplies an element exchanging them. Equation (U14) gives the whole product \(S_e\times S_e\), so \(G\) is the full two-block wreath product. This proves (U2) geometrically.</p>
+
+<h3>Arithmetic descent and the full side-length field</h3>
+<p>The arithmetic group contains the geometric group. For odd \(n\), the latter is already the full symmetric group. For even \(n\), the classical conjugate factorization over \(\mathbb Q(\boldsymbol s,p)\) gives the matching upper bound \((S_e\times S_e)\rtimes C_2\). Thus arithmetic and geometric groups agree.</p>
+<p>Let \(T=E(a_1,\ldots,a_n)\). This is a Galois étale torus extension, so \(L\cap T\) is unramified over the torus and every inertia subgroup fixes it. Thus \(\operatorname{Gal}(LT/T)\cong\operatorname{Gal}(L/(L\cap T))\) contains \(N\), including all its conjugate transpositions. For odd \(n\), this is already \(S_{d_n}\). For even \(n\), the base contains \(p=a_1\cdots a_n\), which prevents exchange of the two factors, while surviving inertia supplies \(S_e\times S_e\). This proves the full side-field assertion, including independence of the two splitting fields. An intersection calculation with the root field alone would not suffice to establish that splitting-field independence.</p>
+<p>The two small sizes follow directly from Heron and Brahmagupta. Writing \(\sigma_i\) for the elementary symmetric functions of the squared lengths,</p>
+\[
+ \alpha_3=Z-4\sigma_2+\sigma_1^2,\qquad
+ \alpha_4=(Z-4\sigma_2+\sigma_1^2)^2-64\sigma_4.
+\]
+<p>The first has degree one. In the second, \(\sigma_4=s_1s_2s_3s_4\) is nonsquare over either squared-length field and becomes a square over the full side-length field. These give precisely the first two rows of the theorem.</p>
+
+<h2 id="heron-semi">Companion theorem for semicyclic polygons</h2>
+<p>A semicyclic \((n+1)\)-gon has one diameter as an edge; its other \(n\) squared side lengths are independent. Maley–Robbins–Roskies, Theorem 3, define its monic polynomial \(\alpha'_n(Z,\boldsymbol s)\) and prove its degree</p>
+\[
+ d'_n=\frac n2\binom{n-1}{\lfloor(n-1)/2\rfloor}.
+\]
+<p><strong>Corollary.</strong> For every \(n\ge2\), the polynomial \(\alpha'_n\) is absolutely irreducible and its arithmetic and geometric group is \(S_{d'_n}\). The same group holds after adjoining all side lengths. The first degrees are \(1,3,6,15,30,70\) for \(n=2,3,4,5,6,7\), respectively.</p>
+<p>Here are all the changes needed in the proof. The configuration equations (U3) remain valid, but \(\prod_iq_i=-1\), so \(q_n=-Q^{-1}\). Inversion still acts, and the differential recovery (U5)–(U7) is unchanged. The prime-kernel argument gives absolute irreducibility using this rational configuration space.</p>
+<p>The critical hypersurface is now smooth for every \(n\ge3\). A singular point would again require equally many elements of an inverse pair, whose product would be one, contrary to \(\prod_iq_i=-1\). The normal reconstruction (U9)–(U10) therefore gives single transpositions, including the two small sizes \(n=3,4\).</p>
+<p>The infinite-radius boundary is absent: (U11) would make all \(q_i\) reduce to one, contradicting their product. The zero-radius boundary still requires even \(n\), but its image is \(\prod_I s_i=-\prod_{I^c}s_i\). Formula (U12), with right-hand product equal to \(-1\), again has a generically nonzero linear coefficient; \((1,6)\) versus \((-2,3)\), with matching pairs appended, verifies nonvanishing. Thus it remains unramified.</p>
+<p>For the Kummer calculation, replace the prime factor \(Q-1\) in (U16) by \(Q+1\); a nonzero constant sign has no effect. The congruences (U17) are unchanged. For even \(n\), the sole possible quadratic generator in \(F\) is represented by</p>
+\[
+ p=R^{n/2}\prod_i(q_i-1),\qquad
+ p^2=-\prod_i s_i,
+ \qquad\iota(p)=-p.
+\]
+<p>It is anti-invariant and does not belong to \(K\). Thus \(K\cap L^N=E\) in both parities. The transposition subgroup is transitive, giving \(S_{d'_n}\). Étale side-length base change preserves these generators, so the group does not drop. Finally, \(n=2\) is the right-triangle identity \(\alpha'_2=Z-4s_1s_2\), with trivial group.</p>
+
+<h2 id="heron-signed">The signed-area extension for cyclic polygons</h2>
+<p>The same boundary analysis determines the polynomial in signed area itself. Let \(D=d_n\) and retain \(G_n\) from (U2). Then \(\alpha_n(W^2,\boldsymbol s)\), of degree \(2D\), is absolutely irreducible over the squared-length parameters, and its arithmetic and geometric groups are</p>
+\[
+ C_2^D\rtimes G_n,
+ \tag{U19}
+\]
+<p>where \(G_n\) permutes the \(D\) sign coordinates through its action on squared-area roots. For odd \(n\), this is the full signed permutation group \(C_2^D\rtimes S_D\). For even \(n\), it is the group obtained from two copies of \(C_2^e\rtimes S_e\) by allowing their exchange.</p>
+<p>Irreducibility follows from \(F=E(Z,W)=E(W)\) and \([F:E]=2D\). To obtain the full sign kernel, use a general point of the hyperplane \(H_\epsilon\) from (U13). Only \(\epsilon\) and \(-\epsilon\) define that same hyperplane, and the implicit equation gives exactly one unoriented infinite-radius configuration above it. Its two orientations are exchanged by \(t\mapsto-t\). Indeed, (U13) and the expansion of \(q_i-q_i^{-1}\) give</p>
+\[
+ W=\frac13\left(\sum_i\epsilon_i a_i^3\right)t+O(t^3),
+\]
+<p>with nonzero leading coefficient at a general point.</p>
+<p>No other configuration ramifies over this generic divisor. Its normal in squared-length coordinates satisfies \(w_i=\epsilon_i/(2a_i)\), hence \(w_i^2s_i=1/4\) for every \(i\). If an interior critical point lay above it, (U9) would force all \(s_i\) to agree. That does not hold generically on \(H_\epsilon\). Finite-radius orientation fixed points also lie over the full diagonal, and the zero-radius branches are unramified. Thus this inertia element flips exactly one sign pair.</p>
+<p>The signed group maps onto \(G_n\), with kernel contained in \(C_2^D\). Conjugating this one-coordinate flip by the transitive squared-area group gives the flip of every coordinate. They generate all of \(C_2^D\), proving (U19). The arithmetic upper bound is the same signed-root permutation group, so arithmetic descent is immediate.</p>
+<p>Over the full side-length field, odd \(n\) retains \(C_2^D\rtimes S_D\). For even \(n\), the two factors remain separate and the group is</p>
+\[
+ (C_2^e\rtimes S_e)\times(C_2^e\rtimes S_e).
+\]
+<p>All coordinate flips and the interior transpositions survive the étale base change, while the product of the side lengths prevents block exchange. This signed-area corollary concerns cyclic polygons; no signed-area group is asserted here for the semicyclic companion.</p>
+
+<h2 id="heron-heptagon-check">An independent exact check at the first new size</h2>
+<p>A separate elimination calculation checks the first polygon size beyond the earlier Atlas certificates. Take side lengths \((1,2,3,4,5,6,8)\), put \(u=1/R\), and set \(c_i=2-a_i^2u\). Starting with \(P_1(T)=T-c_1\), define</p>
+\[
+ P_{m+1}(T)=\operatorname{Res}_X\!\left(P_m(X),
+ X^2-c_{m+1}TX+T^2+c_{m+1}^2-4\right).
+\]
+<p>The roots of \(P_m\) are products \(q_1^{\epsilon_1}\cdots q_m^{\epsilon_m}\) plus their inverses, with simultaneous sign reversal identified. The quadratic inside the resultant is the elementary multiplication relation for these two possible next products. Polygon closure gives \(P_6(c_7)=0\).</p>
+<p>Exact integer calculation gives \(P_6(c_7)=u^{32}h(u)\), where \(h\) is primitive of degree 38. The removed factor is the zero-reciprocal-radius degeneration. The complete coefficients and modular factors are supplied in the machine-readable certificate. All three reductions below preserve degree and are squarefree.</p>
+<table><thead><tr><th>Prime</th><th>Irreducible factor degrees of \(h\)</th><th>Group information</th></tr></thead><tbody>
+<tr><td>179</td><td>38</td><td>Irreducibility and transitivity</td></tr>
+<tr><td>367</td><td>1, 37</td><td>A 37-cycle; the point stabilizer is transitive on the other roots</td></tr>
+<tr><td>281</td><td>1, 2, 3, 5, 27</td><td>The 135th power is a single transposition</td></tr>
+</tbody></table>
+<p>The first two rows give a primitive group of degree 38, and the last gives a transposition. The usual conjugate-transposition graph argument therefore proves \(\operatorname{Gal}(h/\mathbb Q)=S_{38}\). The certificate verifier reconstructs the elimination polynomial and independently checks every modular factor by multiplication and Rabin's irreducibility criterion.</p>
+<p>This is a certificate for the <em>circumradius reciprocal</em> at one specified set of side lengths. The uniform theorem above is proved independently by ramification and Kummer theory. No conclusion about preservation of the area-field reconstruction at this particular numerical specialization is needed for this check.</p>
+
+<h2 id="heron-sources">References and verification scope</h2>
+<ul>
+<li>A. F. Möbius, <em>Ueber die Gleichungen, mittelst welcher aus den Seiten eines in einem Kreis zu beschreibenden Vielecks der Halbmesser des Kreises und die Fläche des Vielecks gefunden werden</em>, <em>Journal für die reine und angewandte Mathematik</em> <strong>3</strong> (1828), 5–34. <a href="https://doi.org/10.1515/crll.1828.3.5">DOI</a>; <a href="https://www.e-rara.ch/download/pdf/5633526.pdf">collected-works reprint</a>, <em>Gesammelte Werke</em> I (1885), 405–438. Reprint p. 437 gives the area derivative with respect to a half-side; pp. 434–435 give the radius-derivative argument and rational recovery of squared area.</li>
+
+<li>F. M. Maley, D. P. Robbins and J. Roskies, <em>On the areas of cyclic and semicyclic polygons</em>, <em>Advances in Applied Mathematics</em> <strong>34</strong> (2005), 669–689. <a href="https://doi.org/10.1016/j.aam.2004.09.008">DOI</a>; <a href="https://arxiv.org/pdf/math/0407300v1">author text</a>. Theorems 1–2, printed pp. 2–3, give the cyclic defining polynomial, degree and even factorization; Theorem 3, p. 4, gives the semicyclic polynomial and degree; equations (3)–(4), p. 5, give the common parametrization.</li>
+<li>V. V. Varfolomeev, <em>Inscribed polygons and Heron polynomials</em>, <em>Sbornik: Mathematics</em> <strong>194</strong> (2003), 311–331. <a href="https://doi.org/10.1070/SM2003v194n03ABEH000718">DOI</a>; <a href="https://www.mathnet.ru/eng/sm718">publisher record and text</a>. §3, Lemma 6, p. 319, constructs the vertex-motion derivation; pp. 326–327 discuss the configuration Jacobian and the Galois-group problem.</li>
+<li>V. V. Varfolomeev, <em>Galois groups of the Heron–Sabitov polynomials for inscribed pentagons</em>, <em>Sbornik: Mathematics</em> <strong>195</strong> (2004), 149–162. <a href="https://doi.org/10.1070/SM2004v195n02ABEH000798">DOI</a>; <a href="https://www.mathnet.ru/eng/sm798">publisher record and English text</a>. §2, Theorem 2 and Corollary 6 give the pentagon groups; Corollary 4 and equation (21) give differential field reconstruction. Theorem 3 treats the signed square-root extensions. These are pentagon results.</li>
+<li>G. Panina and A. Zhukova, <em>Morse index of a cyclic polygon</em>, <em>Central European Journal of Mathematics</em> <strong>9</strong> (2011), 364–377. <a href="https://doi.org/10.2478/s11533-011-0011-5">DOI</a>; <a href="https://arxiv.org/pdf/1007.2740">author preprint, v2</a>. §3, Lemma 3.1, preprint p. 5, differentiates the angle-closure equation and records the vanishing tangent-sum condition for a collision. This is a precedent for the critical equation, rather than a Galois-group theorem.</li>
+<li>M. Fedorchuk and I. Pak, <em>Rigidity and polynomial invariants of convex polytopes</em>, <em>Duke Mathematical Journal</em> <strong>129</strong> (2005), 371–404. <a href="https://doi.org/10.1215/S0012-7094-05-12926-X">DOI</a>; <a href="https://www.math.ucla.edu/~pak/papers/pp16.pdf">author text</a>. Theorem 1.4 and §8 prove Robbins' degree formula by a different route.</li>
+<li>I. Pak, <em>The area of cyclic polygons: recent progress on Robbins' conjectures</em>, <em>Advances in Applied Mathematics</em> <strong>34</strong> (2005), 690–696. <a href="https://www.math.ucla.edu/~pak/papers/ppss3.pdf">author text</a>. §5 records Varfolomeev's pentagon result and identifies extension of the Galois calculation to general sizes as a direction for further work.</li>
+<li><em>SGA 1</em>, Exposé X, Théorème 3.1, gives purity of the branch locus; the form used here is also <a href="https://stacks.math.columbia.edu/tag/0BMB">Stacks Project, Lemma 58.21.4, Tag 0BMB</a>. Exposé XII, Théorème 5.1, gives Riemann existence: <a href="https://arxiv.org/pdf/math/0206203">electronic edition</a>, printed p. 251, marginal original p. 333. See also J. S. Milne, <em>Lectures on Étale Cohomology</em>, v2.21, Theorem 3.4, p. 28, and Example 7.9(a) for Kummer theory: <a href="https://www.jmilne.org/math/CourseNotes/LEC.pdf">lecture notes</a>.</li>
+</ul>
+<p>The proof is uniform in \(n\). Its conclusions come from the configuration identities, valuation classification, purity and the explicit Kummer congruences. The companion exact identity verifier (<code>scripts/check_heron_monodromy_identities.py</code>) checks the algebraic and formal-series calculations; it does not replace the geometric ramification and purity arguments. The earlier <a href="heron-galois-groups.html">exact pentagon and hexagon certificates</a> remain useful independent checks of the first nontrivial groups; a finite collection of specializations is not used to infer the all-size theorem. The literature review distinguishes the classical degree and reconstruction inputs from the additional uniform monodromy argument.</p>
