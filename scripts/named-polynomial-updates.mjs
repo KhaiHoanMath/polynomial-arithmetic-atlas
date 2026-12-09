@@ -453,7 +453,8 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   }
   catalogue=catalogue.replace(/\d+ proof chapters/,`${chapterCount} proof chapters`);
   const entryCount=[...catalogue.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)].length;
-  catalogue=catalogue.replace(/\b\d+ scoped entries\b/g,`${entryCount} scoped entries`).replace(/<strong>\d+ entries<\/strong>/,`<strong>${entryCount} entries</strong>`);
+  catalogue=catalogue.replace(/\b\d+ scoped entries\b/g,`${entryCount} scoped entries`).replace(/<strong>\d+ entries<\/strong>/,`<strong>${entryCount} entries</strong>`)
+    .replace(/\b\d+ records count specified parameter regimes and normalizations, not \d+ distinct families\b/,`${entryCount} records count specified parameter regimes and normalizations, not ${entryCount} distinct families`);
   pages['named-polynomials.html']=()=>catalogue;
 
   const bodies=await Promise.all(update.proofFiles.map(file=>{
