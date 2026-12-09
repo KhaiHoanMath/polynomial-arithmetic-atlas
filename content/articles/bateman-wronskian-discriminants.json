@@ -1,0 +1,139 @@
+[
+  {
+    "id": "bateman-wronskian-discriminants",
+    "title": "Bateman Wronskian congruence and local discriminants",
+    "kind": "method",
+    "subject": "galois",
+    "level": "Advanced",
+    "field": "Q and Q_p, p odd",
+    "status": "Website proof",
+    "checked": "2026-12-09",
+    "summary": "A comparison with a smaller Bateman polynomial controls cancellation in a derivative. An integral divided-power Wronskian congruence on the first root cluster, together with a separate second-cluster calculation, gives the exact local discriminant valuation and squareclass.",
+    "questionsAnswered": [
+      "How can one find a derivative valuation when several terms may cancel?",
+      "How does a terminating hypergeometric identity produce a uniform coefficient congruence?",
+      "What information beyond a Newton polygon determines a local discriminant squareclass?"
+    ],
+    "prerequisites": [
+      "newton-polygons",
+      "discriminants"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>A Newton polygon determines the valuations of roots, but it need not determine the valuations of the derivatives at those roots. Several terms of the derivative can have the same least valuation and cancel. The Bateman proof avoids this difficulty by comparing the polynomial with a smaller member of the same family.</p><p>For degrees \\(p^u+p^v\\), the comparison is a Wronskian whose coefficients become divisible by \\(p^u\\) after multiplication by the corresponding factorial. A classical terminating transformation supplies an exact specialization. The additional digitwise estimate controls how that specialization changes when the larger degree is shifted by \\(p^u\\). The comparison isolates the derivative on the first Newton root cluster; a separate coefficient-block calculation handles the second. Together they determine the discriminant.</p><p>This article isolates that construction from the public atlas proof. Its scope is the terminating \\({}_2F_2\\) Bateman family and odd primes with \\(u&gt;v\\geq1\\). It does not claim a new Whipple transformation or a general theorem that Wronskian comparisons are new.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equations (BTA2)–(BTA9), with the preceding small-offset identity (BS6)"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "The precise coefficient congruence",
+        "body": "<p>Use the normalization</p><p>\\[Z_n(X)=\\sum_{j=0}^n c_j(n)X^j,\\qquad c_j(n)=(-1)^j\\frac{(n+j)!}{(n-j)!(j!)^3}.\\]</p><p>Thus \\(Z_n={}_2F_2(-n,n+1;1,1;X)\\), and its divided-power coefficients are the integers</p><p>\\[A_j(n)=j!c_j(n)=(-1)^j\\binom nj\\binom{n+j}{j}.\\]</p><p>Fix an odd prime \\(p\\), let \\(Q=p^u\\), \\(P=p^v\\), \\(u&gt;v\\geq1\\), and put \\(N=Q+P\\). With \\(\\theta=X\\,d/dX\\), form</p><p>\\[W=(\\theta Z_N)Z_P-Z_N\\theta Z_P=\\sum_{j=1}^{Q+2P}w_jX^j.\\]</p><p>The comparison lemma is</p><p>\\[\\boxed{\\quad v_p(w_j)\\geq u-v_p(j!)\\quad(1\\leq j\\leq Q+2P).\\quad}\\]</p><p>Equivalently, every integer \\(j!w_j\\) is divisible by \\(p^u\\). This factorial is essential: the theorem is about the divided-power coefficients, not ordinary coefficientwise divisibility of a polynomial in \\(\\mathbb Z_p[X]\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equation (BTA3) and its proof"
+          }
+        ]
+      },
+      {
+        "id": "transform",
+        "title": "Start from an integer-valued specialization",
+        "body": "<p>Write \\(j^{\\underline{k}}=j(j-1)\\cdots(j-k+1)\\), with \\(j^{\\underline0}=1\\), and define the finite numerator</p><p>\\[T_a(j,N)=\\sum_{k=0}^a(j-2k)c_k(a)(j^{\\underline{k}})^3\\prod_{r=k}^{a-1}(j-1-r-N)(j-r+N).\\]</p><p>If \\(D_a(j,N)\\) is the same product with \\(r=0,\\ldots,a-1\\), first regard \\(c_j(N)=(-1)^j\\prod_{r=-j+1}^{j}(N+r)/(j!)^3\\) as a polynomial in \\(N\\). Coefficient convolution gives \\(w_j=c_j(N)T_a(j,N)/D_a(j,N)\\) for comparison with \\(Z_a\\), interpreted after cancellation. This interpretation also covers \\(j&gt;N\\), where the uncancelled quotient would contain a zero denominator.</p><p>Whipple’s classical very-well-poised transformation gives the polynomial identity</p><p>\\[T_a(j,a)=j^{\\underline{2a+1}}\\sum_{k=0}^a(-1)^k\\binom ak\\binom{a+k}{k}\\binom{j+k}{k}.\\]</p><p>The sum is integral at every nonnegative integer \\(j\\). Hence the specialization contains a falling-factorial divisor with an integer-valued quotient. The transformation is recorded explicitly in Marcovecchio’s formula (8); the atlas uses it with parameters \\(A=-j\\), \\(B=C=-j\\), \\(D=-a\\), \\(E=a+1\\), and clears the factors before specializing singular integer parameters.</p><p>The remaining task is substantial: retain enough of this divisibility when \\(a=P\\) and the second argument changes from \\(P\\) to \\(P+Q\\). That is the purpose of the next estimate.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equation (BTA2); preceding small-offset equation (BS6)"
+          },
+          {
+            "key": "Marcovecchio2018Simultaneous",
+            "locator": "§3, formula (8), p. 5; Whipple transformation"
+          }
+        ]
+      },
+      {
+        "id": "digits",
+        "title": "Control the change one base-p digit at a time",
+        "body": "<p>For \\(j\\leq2P\\), subtract the identically zero comparison at \\(N=P\\). The elementary coefficient estimate</p><p>\\[v_p\\bigl(A_l(Q+P)-A_l(P)\\bigr)\\geq u-v_p(l)\\qquad(1\\leq l\\leq2P)\\]</p><p>enters the integer convolution \\(j!w_j=\\sum_k\\binom jk(j-2k)A_k(P)(A_{j-k}(N)-A_{j-k}(P))\\). The multiplier and the valuation of \\(A_k(P)\\) restore the possible loss \\(v_p(j-k)\\), making every summand divisible by \\(p^u\\).</p><p>For \\(j&gt;2P\\), put \\(\\mathcal J=j^{\\underline{2P+1}}\\) and \\(S=v_p(\\mathcal J)\\). The \\(k\\)-th numerator summand, \\(k&lt;P\\), is \\(C_kD_k(N)\\), where</p><p>\\[C_k=(-1)^k(j-2k)\\frac{(P+k)!}{(P-k)!}\\binom jk^3.\\]</p><p>The factors of \\(D_k(P)\\) lie in the two integer intervals \\([j-2P,j-P-k-1]\\) and \\([j+1,j+P-k]\\). Let \\(d=v_p(D_k(P))\\) and let \\(m\\) be the greatest valuation of one of these factors. All factors are at most \\(Q+3P\\leq2Q\\), so \\(m\\leq u\\). Shifting them by \\(\\pm Q\\) gives</p><p>\\[v_p\\bigl(D_k(P+Q)-D_k(P)\\bigr)\\geq d+u-m.\\]</p><p>The useful digit count is exact. At level \\(L=p^s\\), \\(s\\leq v\\), write \\(t=j\\bmod L\\), \\(b=k\\bmod L\\). The contribution to \\(v_p(C_k)+d-S\\) is</p><p>\\[\\mathbf1_{b&gt;0}+2\\mathbf1_{t&lt;b}-\\mathbf1_{t\\leq b}+\\mathbf1_{t\\equiv2b\\pmod L}\\geq0.\\]</p><p>For levels above \\(v\\), the interval defining \\(\\mathcal J\\) contains at most one multiple of \\(p^s\\). A factor of \\(D_k(P)\\) offsets this possible loss through level \\(m\\); each remaining level loses at most one. Therefore</p><p>\\[v_p(C_k)+d-S\\geq-\\bigl(u-\\max(v,m)\\bigr).\\]</p><p>Combined with the shifted-product bound, this shows that every changed summand has valuation at least \\(S\\). The \\(k=P\\) summand does not change. The Whipple specialization then gives \\(v_p(T_P(j,Q+P))\\geq S\\). Cancelling the explicit factorial prefactor proves the comparison congruence through the full range \\(j\\leq Q+2P\\). The low and high ranges use different estimates; neither is omitted.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Proof of (BTA3), especially (BTA4)–(BTA7)"
+          }
+        ]
+      },
+      {
+        "id": "roots",
+        "title": "Read the derivatives on both root clusters",
+        "body": "<p>Set \\(h_u=(Q-1)/(p-1)\\), \\(h_v=(P-1)/(p-1)\\). The Newton polygon has vertices</p><p>\\[(0,0),\\quad(Q,-h_u),\\quad(Q+P,-h_u-h_v).\\]</p><p>It gives \\(Q\\) roots \\(\\alpha\\) of valuation \\(h_u/Q\\) and \\(P\\) roots \\(\\beta\\) of valuation \\(h_v/P\\). At the first cluster, the congruence makes the term \\(w_Q\\alpha^Q\\) uniquely least in \\(W(\\alpha)\\). Its valuation is exactly \\(u\\): the main contribution to \\(w_Q\\) is \\(Qc_Q(N)\\), and \\(v_p(w_Q-Qc_Q(N))\\geq3u-h_u-2v&gt;u-h_u\\). Also \\(Z_P(\\alpha)\\) is a unit. Since \\(Z_N(\\alpha)=0\\), the Wronskian identity yields</p><p>\\[v_p(Z_N'(\\alpha))=u-\\frac{h_u}{Q}.\\]</p><p>For the second cluster, group coefficient indices into blocks modulo \\(P\\). After multiplication by \\(j/P\\), every nonmultiple of \\(P\\) lies strictly above the least valuation. Of the two endpoints, only the final one survives at that valuation. Thus</p><p>\\[v_p(Z_N'(\\beta))=v-\\frac{h_v}{P}-h_u+\\frac{Qh_v}{P}.\\]</p><p>This is the point of the comparison: root valuations alone were insufficient, whereas the auxiliary polynomial controls cancellation and supplies exact derivative valuations.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equations (BTA8)–(BTA9) and the coefficient-of-degree-Q calculation"
+          }
+        ]
+      },
+      {
+        "id": "discriminant",
+        "title": "Keep the unit as well as its valuation",
+        "body": "<p>The discriminant product over the two clusters gives</p><p>\\[v_p(\\operatorname{disc}Z_N)=Qu+Pv-(Q+2P-1)h_u-(P-1)h_v.\\]</p><p>For the squareclass, factor locally as \\(Z_N=HJ\\), with constant terms one and degrees \\(Q,P\\). The same leading-term calculations give \\(\\alpha H'(\\alpha)/(-Q)\\equiv1\\) and \\(\\beta J'(\\beta)/(-P)\\equiv1\\) in the respective residue fields. Taking norms leaves units in \\(1+p\\mathbb Z_p\\), which are squares because \\(p\\) is odd. The two factor classes are \\([\\operatorname{disc}H]=[(-1)^{(Q-1)/2}p^u]\\) and \\([\\operatorname{disc}J]=[(-1)^{(P-1)/2}p^v]\\): the leading-coefficient powers in the norm formula are even because \\(Q\\) and \\(P\\) are odd. The cross-resultant is already squared. Consequently</p><p>\\[\\boxed{[\\operatorname{disc}Z_{p^u+p^v}]=[(-1)^{(p^u+p^v-2)/2}p^{u+v}]\\quad\\text{in }\\mathbb Q_p^\\times/(\\mathbb Q_p^\\times)^2.}\\]</p><p>The valuation formula uses the rational normalization stated above and can be negative. An integral or monic rescaling changes the valuation by an even amount and preserves the squareclass.</p><p>If \\(u+v\\) is odd, this discriminant is nonsquare, so the separate irreducibility and alternating-containment results give \\(S_N\\). If \\(u+v\\) is even, the displayed local class does not by itself determine the global group. The case \\(v=0\\) has a separate small-offset proof, equation (BS1) with \\(a=1\\); it is not included in the high-index argument above.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equation (BTA1) and its local norm proof; (BS1) for v=0"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "Compare the added step with its predecessors",
+        "body": "<p>Whipple’s transformation supplies the terminating identity. Honda congruences and the Schur–Carlitz theory already control important prime-index changes of ordinary classical polynomials. Dwork’s theory and its later developments also compare truncated hypergeometric series and their logarithmic derivatives. Theorem 3.2 in Beukers–Vlasenko explicitly credits its truncation-ratio statement to Mellit–Vlasenko (2016). These are real predecessors of the general strategy.</p><p>A particularly close public comparison is Sai Smaran S B’s Legendre Wronskian in Remark 6.3 of Hexagon:2612.00230v1. There, a second-order differential equation, Schur reduction, and termwise integration give a congruence for a weighted Wronskian at degrees \\((p-1)/2\\) and \\((p^2-1)/2\\). The atlas therefore claims no priority for using a Wronskian to improve a \\(p\\)-adic estimate.</p><p>The specific construction isolated here is the full divided-power coefficient bound for \\(Z_{p^u+p^v}\\) compared with \\(Z_{p^v}\\), proved by the terminating specialization and the shifted-factor digit count, and then used to compute derivative norms on both root clusters. Dividing coefficients by factorials does not preserve products, so an ordinary Legendre Wronskian congruence cannot simply be carried across that transformation.</p><p>The cited comparisons support this precise contribution and its stated scope. They do not establish an unrestricted historical first claim for all related congruences. More general index patterns are outside the public theorem summarized here.</p>",
+        "citations": [
+          {
+            "key": "Marcovecchio2018Simultaneous",
+            "locator": "§3, formula (8), p. 5"
+          },
+          {
+            "key": "Zuber1995Honda",
+            "locator": "Proposition 2 and §III(b)"
+          },
+          {
+            "key": "BeukersVlasenko2021DworkII",
+            "locator": "Theorem 3.2 and the following logarithmic-derivative congruence, author v3 p. 5"
+          },
+          {
+            "key": "SaiSmaran2026Bala",
+            "locator": "Remark 6.3, pp. 17–18; Hexagon v1"
+          },
+          {
+            "key": "NguyenDang2026AtlasBateman",
+            "locator": "Equations (BTA2)–(BTA9)"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "newton-polygons",
+        "relation": "Refines the output of",
+        "why": "The root valuations are supplemented by derivative valuations and unit squareclasses."
+      },
+      {
+        "id": "discriminants",
+        "relation": "Provides an explicit construction for",
+        "why": "A comparison Wronskian makes the discriminant product over roots computable."
+      },
+      {
+        "id": "permutation-groups",
+        "relation": "Feeds into",
+        "why": "The nonsquare discriminant gives a symmetric group only after irreducibility and alternating containment have been established."
+      }
+    ],
+    "questions": []
+  }
+]

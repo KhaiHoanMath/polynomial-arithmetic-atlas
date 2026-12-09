@@ -1,0 +1,133 @@
+[
+  {
+    "id": "chern-flow-packets",
+    "title": "Building positive intersection models with Chern flow",
+    "kind": "method",
+    "subject": "multivariate",
+    "level": "Advanced",
+    "field": "Any field k",
+    "status": "Public preprint",
+    "checked": "2026-12-09",
+    "summary": "Canonical rows and co-rows group non-generated line factors into generated bundles. A balance condition on the flag states absorbs the remaining kernels, producing positive intersection models for complete nonsymmetric polynomial packets.",
+    "questionsAnswered": [
+      "How can a divided-difference formula become a positive intersection model?",
+      "Which terminal Chern factors compensate for non-generated kernels?",
+      "What does the construction add to classical Bott–Samelson and incidence methods?"
+    ],
+    "prerequisites": [
+      "multivariate-newton-polytopes"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "Turn a divided-difference formula into a positive intersection model",
+        "body": "<p>A divided-difference formula can express a polynomial as a pushforward on a flag tower. That alone does not make its coefficients mixed intersections of semiample divisors: the formula may contain line bundles that are not globally generated. Those factors must be assembled into suitable bundles before positivity theorems apply.</p><p>Khai-Hoan Nguyen-Dang and Zhenpeng Wang give such an assembly for homogeneous Lascoux, Lascoux-atom and positive Grothendieck packets. A particular reduced word groups quotient factors into generated row bundles and historical upper factors into generated co-row bundles. For the remaining kernel factors, terminal top Chern classes supply a balance condition on the actual flag states. Whitney's formula then replaces the entire product by the top Chern class of one globally generated bundle.</p><p>The added construction is this explicit combination of row generation, terminal balance and Chern-factor absorption. Bott–Samelson towers, their state diagrams, divided-difference pushforwards and Whitney's formula are earlier tools. The resulting criterion applies to balanced weighted operator words as well as the three named packets.</p><p>A packet places the different excess-degree components in one homogeneous polynomial: if \\(Q_k(x)\\) has degree \\(d+k\\), choose \\(L\\) at least as large as the last occurring index and use \\(\\sum_k Q_k(x)z^{L-k}\\). The coefficient inequalities then compare layers as well as entries within one layer. Throughout, factorial normalization means \\(N(\\sum_\\gamma a_\\gamma x^\\gamma)=\\sum_\\gamma a_\\gamma x^\\gamma/\\gamma!\\). It changes coefficients, while leaving the exponent support unchanged.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "§§3–4, Propositions 3.6 and 3.9, Lemma 4.6 and Theorem 4.7; Appendix B, Proposition B.1"
+          }
+        ]
+      },
+      {
+        "id": "tower",
+        "title": "Group factors along canonical rows",
+        "body": "<p>Work over any field \\(k\\). On \\(B=\\prod_{j=1}^n\\mathbf P^{m_j}_k\\times\\mathbf P^{m_z}_k\\), let \\(L_j,M\\) be the hyperplane line bundles and put \\(E=\\bigoplus_jL_j\\), \\(h_j=c_1(L_j)\\), \\(z=c_1(M)\\). Start with the quotient flag \\(F_j^{(0)}=\\bigoplus_{i\\le j}L_i\\).</p><p>For \\(u\\in S_n\\), set \\(c_a=\\#\\{b>a:u^{-1}(a)>u^{-1}(b)\\}\\). The word</p><p>\\[r(u)=B_{n-1}\\cdots B_1,\\qquad B_a=(a,a+1,\\ldots,a+c_a-1)\\]</p><p>is reduced. At a step of color \\(i\\), projectivize the rank-two kernel of \\(F_{i+1}\\to F_{i-1}\\), using quotient projectivization. Its tautological sequence is \\(0\\to S_t\\to K_t\\to Q_t\\to0\\). Replace \\(F_i\\) by \\(F_{i+1}/S_t\\). Every prefix \\(F_j\\) remains a quotient of \\(E\\), hence generated; the individual \\(S_t,Q_t\\) need not be generated.</p><p>After the first \\(t\\) steps of row \\(B_a\\), the unchanged lower prefix gives a filtration</p><p>\\[0\\longrightarrow Q_{a,t}\\longrightarrow G_{a,t}\\longrightarrow G_{a,t-1}\\longrightarrow0,\\qquad G_{a,t}=\\ker(F_{a+t-1}\\to F_{a-1}).\\]</p><p>At row completion, restriction of \\(E\\twoheadrightarrow F_{a+c_a-1}\\) gives an actual surjection \\(\\bigoplus_{j\\ge a}L_j\\twoheadrightarrow G_a\\). Thus</p><p>\\[c_{c_a}(G_a\\otimes M)=\\prod_{t=1}^{c_a}(q_{a,t}+z),\\qquad q_{a,t}=c_1(Q_{a,t}).\\]</p><p>The completed bundle is thereafter pulled back, never redefined using later flag states. For atoms, define at row start \\(C_{a,t}=\\ker(F_{a+t}\\to F_a)\\). It is a quotient of \\(\\bigoplus_{j>a}L_j\\); its filtration uses the old upper lines \\(R_{a+1},\\ldots,R_{a+c_a}\\). These are exactly the historical factors needed by the atom operators.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "§3.1; Propositions 3.6 and 3.9, equations (3.25)–(3.32); Lemma 3.10"
+          }
+        ]
+      },
+      {
+        "id": "balance",
+        "title": "Absorb kernel factors at the correct flag states",
+        "body": "<p>A vertex records a rank and the last time that prefix was created. Passive pullbacks represent the same vertex; different creations of the same rank remain distinct. At step \\(t\\), of color \\(i_t\\), the exact sequence</p><p>\\[0\\longrightarrow S_t\\longrightarrow F_{i_t+1}^{\\mathrm{old}}\\longrightarrow F_{i_t}^{\\mathrm{new}}\\longrightarrow0\\]</p><p>gives an edge from the new smaller prefix to the old larger one. Let \\(\\epsilon_t\\ge0\\) be its integral multiplicity. For a terminal partition \\(\\mu\\), put \\(d_j=\\mu_j-\\mu_{j+1}\\), with \\(\\mu_{n+1}=0\\), and supply \\(d_j\\) copies of the final rank-\\(j\\) prefix.</p><p>For each vertex \\(v\\), let \\(r_v\\) be this terminal supply and define</p><p>\\[b_v=r_v+\\sum_{t:\\,\\operatorname{target}(t)=v}\\epsilon_t-\\sum_{t:\\,\\operatorname{source}(t)=v}\\epsilon_t.\\]</p><p>The hypothesis is \\(b_v\\ge0\\) at every vertex. Summing the exact-sequence identities in \\(K^0\\), then taking top Chern classes, gives</p><p>\\[\\prod_t c_1(S_t)^{\\epsilon_t}\\prod_jc_j(F_j^{\\mathrm{final}})^{d_j}=c_{\\mathrm{top}}\\!\\left(\\bigoplus_vF_v^{\\oplus b_v}\\right).\\]</p><p>The right side belongs to an actual generated direct sum. This argument asserts equality of classes, not an isomorphism reconstructed from \\(K^0\\).</p><p>For canonical rows and \\(\\epsilon_t=1\\), every nonfinal created state receives an edge before its next replacement. A final rank-\\(j\\) state needs one supplied copy precisely when its last color-\\(j\\) occurrence follows the last color-\\((j-1)\\) occurrence. Consequently the staircase \\(\\mu=(n-1,\\ldots,1,0)\\), for which \\(d_j=1\\) when \\(j<n\\), always balances the graph. Arbitrary weights require the explicit balance hypothesis; terminal supply cannot repair a deficit at an earlier state.</p><p>For example, suppose generated bundles of ranks one, two and three fit into \\(0\\to K_2\\to F_2\\to F_1\\to0\\) and \\(0\\to K_3\\to F_3\\to F_2\\to0\\). The kernels may be negative line bundles. Nevertheless, the supplied factor \\(c_1(F_1)\\) gives \\(c_1(F_1)c_1(K_2)c_1(K_3)=c_3(F_3)\\). The graph criterion performs this absorption simultaneously when several such compatible sequences meet. Compatibility belongs to the actual bundles, not merely their ranks.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Proposition 4.1; Definitions 4.3–4.4; Lemma 4.6; Proposition B.1"
+          }
+        ]
+      },
+      {
+        "id": "pushforward",
+        "title": "The reusable operator criterion",
+        "body": "<p>Write \\(\\partial_i f=(f-s_if)/(x_i-x_{i+1})\\) and</p><p>\\[\\Gamma_i^{(\\epsilon,z)}f=\\partial_i\\!\\left(x_{i+1}^{\\epsilon}(x_i+z)f\\right),\\qquad P_{u,\\boldsymbol\\epsilon,\\mu}=\\Gamma_{i_1}^{(\\epsilon_1,z)}\\cdots\\Gamma_{i_\\ell}^{(\\epsilon_\\ell,z)}x^\\mu.\\]</p><p>The rightmost operator acts first. The classical rank-two Gysin formula sends \\(s_t^\\epsilon(q_t+z)\\Phi(q_t,s_t)\\) to this divided difference evaluated at the old roots. Iteration expresses \\(P(h,z)\\) as the pushforward of all row factors, kernel factors and terminal prefix classes.</p><p>Under the preceding balance condition, define</p><p>\\[V=\\left(\\bigoplus_vF_v^{\\oplus b_v}\\right)\\oplus\\bigoplus_{a:c_a>0}(G_a\\otimes M).\\]</p><p>Every summand is generated, and Theorem 4.7 gives</p><p>\\[\\boxed{\\rho_*c_{\\mathrm{top}}(V)=P_{u,\\boldsymbol\\epsilon,\\mu}(h,z).}\\]</p><p>The rank is \\(\\ell+|\\mu|+\\sum_t\\epsilon_t\\), while the tower has relative dimension \\(\\ell\\), so both sides have degree \\(|\\mu|+\\sum_t\\epsilon_t\\). Atom packets use the co-row bundles \\(C_a\\otimes M\\) and terminal prefixes instead; Proposition 5.7 gives their parallel formula.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Lemma 3.3, Proposition 3.5 and Theorem 4.7, equations (4.14)–(4.17); Proposition 5.7"
+          }
+        ]
+      },
+      {
+        "id": "incidence",
+        "title": "Extract the normalized coefficients",
+        "body": "<p>Suppose \\(\\Xi(h)=\\rho_*c_R(V)=\\sum_\\gamma\\xi_\\gamma h^\\gamma\\) is supported in the chosen projective-space box \\(\\mathbf m\\). Choose a generating sequence \\(0\\to K\\to W\\otimes\\mathcal O_X\\to V\\to0\\), adding zero generators if necessary. On \\(p:Z=\\mathbf P_X(K^\\vee)\\to X\\), the tautological class \\(H\\) is globally generated because \\(K^\\vee\\) is a quotient of \\(W^\\vee\\otimes\\mathcal O_X\\). The variety \\(Z\\) is integral.</p><p>With \\(q=\\dim W-1\\), the projective-bundle formula gives \\(p_*H^q=c_R(V)\\). Therefore</p><p>\\[\\int_Z(\\rho p)^*h^\\alpha H^q=\\xi_{\\mathbf m-\\alpha}.\\]</p><p>Differentiating the divisor-volume polynomial of \\(Z\\) \\(q\\) times in the \\(H\\)-variable and setting that variable to zero produces</p><p>\\[\\mathcal D_{\\mathbf m}N(\\Xi)=\\sum_\\gamma\\xi_\\gamma\\frac{x^{\\mathbf m-\\gamma}}{(\\mathbf m-\\gamma)!}.\\]</p><p>It is an actual realizable-volume polynomial over \\(k\\). Here realizable volume allows a nonnegative rational multiple of the normalized intersection polynomial of semiample Cartier divisors on an integral projective variety. Exact derivative and restriction closure are established inputs. The construction uses a projective bundle of evaluation kernels; it does not require a general section of \\(V\\) to have an integral zero locus.</p><p>All exponent caps include the extra \\(z\\)-coordinate. Coefficients outside the box are zero, and the displayed integral uses \\(|\\alpha|=\\dim X-R\\). Thus the dimensions and factorials match the extracted polynomial exactly. No limiting approximation is involved. In characteristic zero the nonzero polynomial also has a smooth integral realization; zero outputs are allowed in the volume class.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Proposition 2.8, equations (2.20)–(2.23)"
+          },
+          {
+            "key": "CidRuiz2026MixedSegre",
+            "locator": "Proposition 6.2, pp. 22–23: earlier evaluation-kernel incidence construction"
+          },
+          {
+            "key": "GrundHuhMichalekSuessWang2025Volume",
+            "locator": "Definition 1.1, Theorem 1.3 and Remark 1.14; Proposition 2.8 and Corollary 5.6"
+          }
+        ]
+      },
+      {
+        "id": "packets",
+        "title": "Why the three source families fit",
+        "body": "<p>The source operators are</p><p>\\[\\mathcal K_i f=\\partial_i(x_i(x_{i+1}+z)f),\\quad \\overline{\\mathcal K}_i=\\mathcal K_i-z\\,\\mathrm{id},\\quad \\mathcal D_i f=\\partial_i((x_{i+1}+z)f).\\]</p><p>On a common finite exponent box, reciprocal complementation followed by variable reversal changes the index \\(i\\) to \\(n-i\\) and converts these operator types respectively to</p><p>\\[\\Pi_i f=\\partial_i((x_i+z)f),\\qquad \\overline\\Pi_i f=(x_{i+1}+z)\\partial_i f,\\qquad \\Gamma_i^{(1,z)}f.\\]</p><p>Matching the caps at each step preserves word order. For a partition \\(\\lambda\\), a common \\(x\\)-cap \\(A=\\lambda_1\\) converts its monomial to the dominant partition \\((A-\\lambda_n,\\ldots,A-\\lambda_1)\\). The reciprocal Lascoux packet uses generated quotient rows; atoms use co-rows. The positive Grothendieck packet starts with the staircase, whose terminal classes provide the required kernel balance.</p><p>Applying the incidence construction to these exact reciprocal identities yields the factorial normalizations of the original packets. Differentiation extracts homogeneous layers and removes excess homogenizing padding. The result applies to the ordinary type-A families, including normalized key and Schubert polynomials. For a general balanced weighted word the theorem realizes its <em>finite dual</em>; it does not assert that arbitrary complementation preserves volume polynomials or that the original weighted polynomial itself has a volume model.</p><p>More explicitly, reciprocal complementation uses \\(R_{A,r}f=(x_1\\cdots x_n)^A z^r f(x_1^{-1},\\ldots,x_n^{-1},z^{-1})\\). Each source step increases the \\(z\\)-cap by one and preserves the common \\(x\\)-cap. Inserting these successive caps between the operators proves the word identity without reversing multiplication. Variable reversal then restores a dominant terminal partition. These cap and order checks are essential: the argument is a specified operator identity, rather than an appeal to positivity of arbitrary reciprocal polynomials.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Lemma 5.2; Propositions 5.3–5.4, 5.5–5.8 and 5.9–5.10; §5.4"
+          }
+        ]
+      },
+      {
+        "id": "antecedents",
+        "title": "What is added to the earlier geometry",
+        "body": "<p>Magyar's Bott–Samelson incidence graph already distinguishes initial states and creation stages, including the condition that no intervening occurrence has changed a color. Its geometric models give character and tableau formulas. Oetjen obtains factorial Schur and Grothendieck classes through Bott–Samelson pushforwards and localization. These precedents preclude claiming a first flag-tower, state-graph or divided-difference construction.</p><p>Cid-Ruiz's evaluation-kernel incidence and the exact volume-preserver theorem supply the final positivity passage. Whitney's formula supplies the general Chern-flow identity. The added step here is the specific generated-bundle model: canonical rows and co-rows handle line factors that are not individually generated, and the balanced terminal prefixes absorb the remaining kernels. It produces one positive intersection model for a complete homogeneous packet and gives a checkable criterion for other weighted words. This is a contribution of <strong>Khai-Hoan Nguyen-Dang and Zhenpeng Wang</strong>; no unrestricted historical-first claim is needed.</p>",
+        "citations": [
+          {
+            "key": "Magyar1998BottSamelson",
+            "locator": "§1.3, incidence graph and Theorem 4, pp. 610–611; §§3–4 for character formulas"
+          },
+          {
+            "key": "Oetjen2021BottSamelson",
+            "locator": "Theorem 1.2; Theorems 4.1 and 7.3; Appendix A"
+          },
+          {
+            "key": "CidRuiz2026MixedSegre",
+            "locator": "Proposition 6.2"
+          },
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Propositions 3.6 and 3.9, Lemma 4.6, Theorem 4.7 and Proposition 5.7"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "finite-matroid-chern-certificates",
+        "relation": "Compare with",
+        "why": "A different construction in the same joint paper produces inverse-Chern certificates even for nonrepresentable tropical bundles."
+      },
+      {
+        "id": "mixed-content-splitting",
+        "relation": "Compare support and positivity",
+        "why": "The mixed-content construction determines support, while the generated-bundle model proves intersection positivity for its specified packets."
+      }
+    ],
+    "questions": []
+  }
+]

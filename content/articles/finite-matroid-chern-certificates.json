@@ -1,0 +1,171 @@
+[
+  {
+    "id": "finite-matroid-chern-certificates",
+    "title": "Finite matroid certificates for Chern moments",
+    "kind": "method",
+    "subject": "multivariate",
+    "level": "Advanced",
+    "field": "Real Chow algebras of smooth projective toric varieties",
+    "status": "Public preprint",
+    "checked": "2026-12-09",
+    "summary": "Finite generating witnesses for a tropical toric bundle produce a weighted matroid. Passing to its dual gives an inverse-Chern presentation to which the established combinatorial projective-bundle Hodge theorem applies, even without representability.",
+    "questionsAnswered": [
+      "How can global generation supply a positivity certificate when no algebraic vector bundle is available?",
+      "Why must maximum-weight witness bases be replaced by minimum-weight dual bases?",
+      "How does the certificate control all joint Chern moments rather than just one sequence of numbers?"
+    ],
+    "prerequisites": [
+      "multivariate-newton-polytopes"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>A globally generated algebraic bundle has an evaluation sequence: finitely many sections give a surjection from a trivial bundle, and its kernel supplies an inverse Chern series. For a tropical toric bundle with a nonrepresentable matroid, there is no such algebraic kernel to use. The definition of global generation still provides a basis of generating witnesses on each cone.</p><p>Khai-Hoan Nguyen-Dang and Zhenpeng Wang turn these finitely many local witnesses into a single weighted matroid. Its dual supplies precisely the cone map and inverse-Chern coefficients required by Larson–Partida’s projective-bundle theorem. The construction works on the original smooth projective fan and requires no representability hypothesis.</p><p>The added method is this explicit passage from generating witnesses to a positive inverse-Chern certificate. The Hodge theorem applied to the certificate is Larson–Partida’s; the subsequent descent of Lefschetz structures is also an established input. Their roles remain separate from the new comparison.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "arXiv v4, §7.2, Proposition 7.5 and Theorem 7.6, p. 49"
+          },
+          {
+            "key": "LarsonPartida2026ProjectiveBundles",
+            "locator": "Introduction, p. 3; Theorem 3.9, p. 17"
+          }
+        ]
+      },
+      {
+        "id": "setting",
+        "title": "The data supplied by global generation",
+        "body": "<p>Let \\(\\Sigma\\) be a smooth complete projective fan of dimension \\(d\\), pure and full-dimensional in \\(N_{\\mathbb R}\\), with lattice \\(N\\), dual lattice \\(M=N^\\vee\\), and real Chow algebra \\(A=A^\\bullet(X_\\Sigma)_{\\mathbb R}\\). A rank-\\(r\\) Kaveh–Manon bundle is described by a finite loopless matroid \\(M_0\\) of rank \\(r\\) and an integral piecewise-linear map into its Bergman fan. On each full-dimensional cone \\(\\sigma\\), an adapted basis \\(B_\\sigma\\) gives characters \\(u_{\\sigma,b}\\in M\\). Write \\(v_e(x)\\) for the matroid-coordinate functions.</p><p>With the minimum-on-circuits convention, the adapted coordinates satisfy</p><p>\\[v_b(x)=\\langle u_{\\sigma,b},x\\rangle,\\qquad v_e(x)=\\min_{b\\in C_{B_\\sigma}(e)\\setminus\\{e\\}}v_b(x)\\quad(e\\notin B_\\sigma,\\ x\\in\\sigma).\\]</p><p>Global generation allows \\(B_\\sigma\\) to be chosen so that each \\(u_{\\sigma,b}\\) satisfies \\(\\langle u_{\\sigma,b},v_\\rho\\rangle\\le v_b(v_\\rho)\\) at every ray generator of the fan. These are finite witnesses. On a different cone, each \\(v_b\\) is a minimum of linear functions, so the ray inequalities extend to every \\(x\\in N_{\\mathbb R}\\). Equality holds on \\(\\sigma\\).</p>",
+        "citations": [
+          {
+            "key": "KavehManon2024TropicalBundles",
+            "locator": "arXiv v2, Proposition 3.7, p. 15; Definition 4.1, p. 16; Theorem 6.5, p. 24"
+          },
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "§7.1, equations (7.1)–(7.4); Lemma 7.3, pp. 47–48"
+          }
+        ]
+      },
+      {
+        "id": "witness-matroid",
+        "title": "Put all the witnesses in one finite matroid",
+        "body": "<p>Retain the cone in each witness label. Define</p><p>\\[G_0=\\{(\\sigma,b):\\sigma\\text{ maximal},\\ b\\in B_\\sigma\\},\\qquad p(\\sigma,b)=b,\\qquad u_{(\\sigma,b)}=u_{\\sigma,b}.\\]</p><p>Give \\(G_0\\) the matroid \\(P\\) with rank function \\(\\operatorname{rk}_P(S)=\\operatorname{rk}_{M_0}(p(S))\\). This restricts the original matroid to the elements used and duplicates parallel elements when one element has witnesses on several cones. Its rank is still \\(r\\), because each \\(I_\\sigma=\\{(\\sigma,b):b\\in B_\\sigma\\}\\) is a basis. Distinct witnesses for the same element can have different characters; keeping them distinct is essential.</p><p>The adapted basis \\(B_\\sigma\\) maximizes the total \\(v_e(x)\\)-weight when \\(x\\in\\sigma\\): every allowed single-element exchange replaces a basis element by one of no greater weight. The matroid basis-exchange property then excludes any improvement by another basis. For any basis \\(H\\) of \\(P\\), the map \\(p\\) is injective on \\(H\\), and</p><p>\\[\\sum_{g\\in H}\\langle u_g,x\\rangle\\le\\sum_{e\\in p(H)}v_e(x)\\le\\sum_{b\\in B_\\sigma}v_b(x)=\\sum_{g\\in I_\\sigma}\\langle u_g,x\\rangle.\\]</p><p>Thus one globally defined collection of linear character weights has a prescribed maximizing basis throughout each cone. Add two zero-weight loops to \\(P\\); they do not change its rank or these comparisons, and ensure that its dual has rank \\(s=|G|-r\\ge2\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Lemmas 7.3–7.4, equation (7.6), and Proposition 7.5, pp. 48–49"
+          }
+        ]
+      },
+      {
+        "id": "dual",
+        "title": "Duality gives the required sign convention",
+        "body": "<p>Set \\(Q=P^*\\) and \\(J_\\sigma=G\\setminus I_\\sigma\\). The complement of a maximum-weight basis of \\(P\\) is a minimum-weight basis of \\(Q\\), since all complementary pairs have the same total ground-set weight. Consequently the integral linear map</p><p>\\[\\phi_*:N_{\\mathbb R}\\longrightarrow\\mathbb R^G,\\qquad x\\longmapsto(\\langle u_g,x\\rangle)_{g\\in G}\\]</p><p>sends \\(\\sigma\\) into the minimum-basis normal cone at \\(J_\\sigma\\) of the base polytope of \\(Q\\). The same containment holds on faces, so this is a map of fans of the required kind.</p><p>This dualization has a concrete purpose. Larson–Partida’s relation convention uses the characters on a minimum basis. Applying their theorem to the original maximum bases with the same signs would give the wrong coefficients. The certificate uses the dual matroid and keeps its relative generator \\(+\\xi\\); it does not repair the sign by declaring \\(-\\xi\\) positive.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Lemma 7.1 and Proposition 7.5, pp. 48–49"
+          },
+          {
+            "key": "BergetEurSpinkTseng2023Tautological",
+            "locator": "arXiv v4, Remark 3.3 and Lemma 3.5, p. 13; Definition 3.9, pp. 14–15"
+          }
+        ]
+      },
+      {
+        "id": "finite-check",
+        "title": "What can be checked from the finite data",
+        "body": "<p>The certificate does not ask for infinitely many separate tests. Once the proposed maximizing bases and characters have been listed, each possible basis exchange gives one linear inequality. On a maximal cone it is enough to check that inequality on its finitely many rays. Fundamental circuits can be recovered from a rank or independence oracle for the matroid. Thus the combinatorial part is an explicit finite verification even when no matrix represents the matroid.</p><p>More precisely, a proposed basis \\(I_\\sigma\\) is maximizing throughout \\(\\sigma\\) exactly when</p><p>\\[\\langle u_b-u_e,v_\\rho\\rangle\\ge0\\qquad\\bigl(\\rho\\in\\sigma(1),\\ e\\notin I_\\sigma,\\ b\\in C_{I_\\sigma}(e)\\setminus\\{e\\}\\bigr).\\]</p><p>Loops impose no exchange conditions. In the constructed presentation these inequalities have already been proved by the generating-witness argument. They also give a direct way to verify a supplied presentation without repeating that argument.</p><p>The auxiliary certificate is not canonical: different witness bases, repeated labels and zero-weight padding may produce different matroids and monic presentation ranks. The intrinsic moment algebra below depends only on the original Chern classes in the fixed coefficient algebra, not on those choices. This separates a practical certificate from the invariant it certifies.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Proposition 7.11, p. 52; witness independence in Proposition 7.7, p. 50"
+          }
+        ]
+      },
+      {
+        "id": "inverse",
+        "title": "Obtain the inverse Chern series",
+        "body": "<p>The equivariant Chern series of the original bundle on \\(\\sigma\\) is the product of \\(1+u_g t\\) over \\(I_\\sigma\\). Define the certificate series on that cone by the complementary product:</p><p>\\[C^T(t)|_\\sigma=\\prod_{g\\in I_\\sigma}(1+u_gt),\\qquad K^T(t)|_\\sigma=\\prod_{g\\in J_\\sigma}(1+u_gt).\\]</p><p>These expressions agree on overlaps: optimal bases on a common face are connected by exchanges of equal restricted character weights. Their product is the globally defined expression</p><p>\\[K^T(t)C^T(t)=\\prod_{g\\in G}(1+u_gt).\\]</p><p>This product is generally not \\(1\\) equivariantly. In ordinary Chow, every positive-degree global character vanishes. Only after passing to \\(A\\) do we obtain</p><p>\\[\\boxed{K(t)C(t)=1,\\qquad K(t)=1+k_1t+\\cdots+k_st^s.}\\]</p><p>The finite polynomial \\(K\\), the matroid \\(Q\\), and the fan map form the certificate. No exact sequence of tropical bundles and no realization of \\(Q\\) as a linear matroid have been assumed. The ordinary inverse identity follows from a verified equivariant identity, rather than a formal choice of coefficients whose positivity has yet to be shown.</p>",
+        "citations": [
+          {
+            "key": "KavehManon2024TropicalBundles",
+            "locator": "Definition 5.3, p. 20"
+          },
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Theorem 7.6, equations (7.7)–(7.8), p. 49"
+          }
+        ]
+      },
+      {
+        "id": "hodge",
+        "title": "Apply the existing Hodge theorem",
+        "body": "<p>The certificate defines the monic projective-bundle algebra</p><p>\\[B_E=A[\\xi]/(\\xi^s+k_1\\xi^{s-1}+\\cdots+k_s),\\qquad \\deg_{B_E}(a\\xi^{s-1})=\\deg_A(a)\\quad(a\\in A^d).\\]</p><p>Larson–Partida’s theorem gives this algebra Poincaré duality, Hard Lefschetz and the Hodge–Riemann relations for \\(L+t\\xi\\), where \\(L\\) is ample and \\(t&gt;0\\). The class \\(\\xi\\) lies in the closure of this cone. Their theorem also treats several such presentations simultaneously, so certificates for \\(E_1,\\ldots,E_m\\) on the same fan give a joint algebra \\(B\\) with one variable \\(\\xi_i\\) and one monic relation for each bundle.</p><p>The elementary extraction recurrence for a monic relation now reads</p><p>\\[\\pi_*(\\xi_i^{s_i-1+a})=c_a(E_i).\\]</p><p>Indeed, its generating series is \\(K_i(t)^{-1}=C_i(t)\\). This explains why inverse Chern coefficients, rather than the original coefficients with an arbitrary sign, were needed. The certificate supplies the hypotheses of the Hodge theorem; it does not replace its proof.</p>",
+        "citations": [
+          {
+            "key": "LarsonPartida2026ProjectiveBundles",
+            "locator": "Theorem 1.4, p. 3; Theorem 3.9, p. 17"
+          },
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Lemma 6.5 and Proposition 7.7, pp. 40 and 50"
+          }
+        ]
+      },
+      {
+        "id": "moments",
+        "title": "Descend to the intrinsic joint moments",
+        "body": "<p>To retain all joint Chern intersections, define a homogeneous functional on \\(A[z_1,\\ldots,z_m]\\) by</p><p>\\[\\Lambda_C(az^\\alpha)=\\deg_A\\!\\left(a\\prod_i c_{\\alpha_i}(E_i)\\right)\\quad(\\deg a+|\\alpha|=d),\\]</p><p>and set it to zero in other degrees. Its multiplication annihilator consists of polynomials \\(p\\) with \\(\\Lambda_C(pq)=0\\) for every \\(q\\). The moment algebra is \\(R_C=A[z]/\\operatorname{Ann}(\\Lambda_C)\\). Here \\(z_i^a\\) records the index \\(a\\) of a Chern class; it does not mean \\(c_1(E_i)^a\\).</p><p>Let \\(\\eta=\\prod_i\\xi_i^{s_i-1}\\). The extraction recurrence identifies \\(R_C\\), with its marked generators, with \\(B/\\operatorname{Ann}_B(\\eta)\\). Successive boundary descent transfers the Hodge structure to this quotient, of formal dimension \\(d\\). Annihilator reconstruction and Lefschetz descent are established methods; the new certificate makes them applicable to these tropical Chern data.</p><p>For nef classes \\(H_j\\), the resulting polynomial</p><p>\\[\\sum_{|\\alpha|+|\\beta|=d}\\deg_A\\!\\left(\\prod_i c_{\\alpha_i}(E_i)\\prod_jH_j^{\\beta_j}\\right)\\frac{x^\\alpha y^\\beta}{\\alpha!\\beta!}\\]</p><p>is Lorentzian, with zero allowed. In particular, for one rank-\\(r\\) bundle, \\(d\\ge r\\), and ample \\(H\\), the numbers \\(a_i=\\deg_A(c_i(E)H^{d-i})\\) satisfy \\(a_i\\ge0\\) and \\(a_i^2\\ge a_{i-1}a_{i+1}\\). This proves the Kaveh–Manon Chern-number conjecture through the constructed certificate.</p>",
+        "citations": [
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "Propositions 6.4, 6.6, 6.8 and 7.7; Corollary 7.8, pp. 39–41 and 50–51"
+          },
+          {
+            "key": "HofscheierKhovanskiiMonin2024ToricBundles",
+            "locator": "Theorems 7.15–7.16: annihilator reconstruction"
+          },
+          {
+            "key": "AminiHuhLarson2025Lefschetz",
+            "locator": "arXiv v2, §4.2, Lemma 4.5, p. 30: boundary descent"
+          },
+          {
+            "key": "KavehManon2024TropicalBundles",
+            "locator": "Conjecture 1.7, p. 4"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "Scope and relation to earlier work",
+        "body": "<p>Kaveh–Manon supplies the tropical bundles, Chern classes and global-generation criterion. Larson–Partida supplies the positive projective-bundle theorem and already proves an inverse-series terminal quotient statement in Proposition 3.4. Its introduction explicitly asks how its classes compare with Kaveh–Manon global generation. The finite witness matroid, the dual minimum-basis map and the compatible inverse-Chern identity answer that specific comparison.</p><p>The conclusion covers globally generated Kaveh–Manon bundles on a smooth projective fan, including nonrepresentable matroids. It gives a Hodge algebra in the latter case; a geometric volume realization does not follow merely from this certificate. The Hodge structure on the full moment algebra also does not automatically pass to the apolar algebra of a polynomial obtained by keeping only a few divisor directions. Reconstructing the full algebra from that scalar polynomial requires enough directions to span its degree-one part.</p><p>The hypotheses refer to the Kaveh–Manon construction from ordinary finite matroids and integral apartment data. The argument does not assert the same comparison for nontrivially valuated matroids or every other definition of a tropical vector bundle. Global generation supplies the global linear witnesses; an arbitrary piecewise-linear assignment without those witnesses does not provide this certificate.</p>",
+        "citations": [
+          {
+            "key": "LarsonPartida2026ProjectiveBundles",
+            "locator": "Introduction, p. 3; Proposition 3.4, pp. 15–16"
+          },
+          {
+            "key": "NguyenDangWang2026ChernFlow",
+            "locator": "§1.4; Proposition 7.7 and its following scope paragraph, pp. 8–9 and 50"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "chern-flow-packets",
+        "relation": "Compare with",
+        "why": "Generated algebraic bundles give actual positive intersection models; the finite matroid certificate also covers nonrepresentable tropical data."
+      },
+      {
+        "id": "multivariate-newton-polytopes",
+        "relation": "Uses polyhedral data",
+        "why": "A dual matroid base polytope organizes the minimum-basis cones in the certificate."
+      }
+    ],
+    "questions": []
+  }
+]

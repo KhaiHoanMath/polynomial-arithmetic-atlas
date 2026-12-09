@@ -1,0 +1,170 @@
+[
+  {
+    "id": "mixed-content-splitting",
+    "title": "Constructing hook-Schur witnesses by flow and straightening",
+    "kind": "method",
+    "subject": "multivariate",
+    "level": "Advanced",
+    "field": "Z[X,Y]",
+    "status": "Public preprint",
+    "checked": "2026-12-09",
+    "summary": "An exact minimum-cut formula allocates the second content block. A terminating sequence of downward moves then repairs the complementary row lengths into a partition, preserving every prefix bound and producing a hook-Schur nonvanishing witness.",
+    "questionsAnswered": [
+      "How can one decide whether a specified monomial occurs in a supersymmetric Schur polynomial?",
+      "Why must the two content blocks satisfy mixed inequalities?",
+      "How can a feasible binary matrix be converted into an intermediate partition without losing its constraints?"
+    ],
+    "prerequisites": [
+      "multivariate-newton-polytopes"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The construction and its scope",
+        "body": "<p>In the positive convention, a supersymmetric Schur polynomial splits into ordinary and skew Schur factors:</p><p>\\[S_\\lambda(X;Y)=\\sum_{\\mu\\subseteq\\lambda}s_\\mu(X)s_{\\lambda'/\\mu'}(Y).\\]</p><p>To certify a monomial, one must find an intermediate partition \\(\\mu\\) supporting both prescribed contents. Separate tests for the two alphabets can miss their interaction through this unknown shape.</p><p>Dang Tuan Hiep and Khai-Hoan Nguyen-Dang give a uniform construction in Theorem 3.1 of their December 2026 revision. First, a network produces a binary allocation matrix. Its complementary row lengths need not form a partition. A second step repairs precisely that defect while retaining the content and every required prefix bound. The resulting partition certifies a positive summand in the displayed expansion.</p><p>The method highlighted here is this combined splitting construction. Hook tableaux, integral network flows, ordinary Kostka dominance and the skew-Schur support criterion are established inputs. The source is version 3, which replaces the earlier insufficient pure-block criterion.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "arXiv:2507.22528v3, Proposition 2.1, Theorem 3.1 and Example 4.1"
+          }
+        ]
+      },
+      {
+        "id": "criterion",
+        "title": "Input, output and the mixed inequalities",
+        "body": "<p>Let \\(X=(x_1,\\ldots,x_k)\\), \\(Y=(y_1,\\ldots,y_\\ell)\\), and let \\(\\lambda\\) be a partition, padded with zeros. Its conjugate is \\(\\lambda'\\). The contents \\(a\\in\\mathbb N^k\\) and \\(b\\in\\mathbb N^\\ell\\) specify the desired monomial \\(X^aY^b\\). Here \\(\\mathbb N\\) includes zero. Sort each content separately and put</p><p>\\[A_p=\\sum_{i=1}^p a_i^\\downarrow,\\qquad B_q=\\sum_{j=1}^q b_j^\\downarrow,\\qquad A_0=B_0=0.\\]</p><p>Define the diagram quantity</p><p>\\[\\rho_\\lambda(p,q)=\\sum_{i=1}^p\\lambda_i+\\sum_{i>p}\\min(\\lambda_i,q).\\]</p><p>It counts the boxes in the union of the first \\(p\\) rows and first \\(q\\) columns. The exact feasibility test is</p><p>\\[|a|+|b|=|\\lambda|,\\qquad A_p+B_q\\leq\\rho_\\lambda(p,q)\\quad(0\\leq p\\leq k,\\ 0\\leq q\\leq\\ell).\\]</p><p>When these conditions hold, the construction returns \\(\\mu\\subseteq\\lambda\\), with at most \\(k\\) rows, such that \\([X^a]s_\\mu&gt;0\\) and \\([Y^b]s_{\\lambda'/\\mu'}&gt;0\\). Conversely, such a partition implies every displayed inequality. The size condition and the inequality at \\((k,\\ell)\\) already force the usual hook condition \\(\\lambda_{k+1}\\leq\\ell\\). Empty alphabets reduce to classical Kostka dominance; the network below describes the case \\(k,\\ell&gt;0\\).</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 1.1, pp. 3–4; Theorem 3.1, pp. 10–13"
+          }
+        ]
+      },
+      {
+        "id": "necessity",
+        "title": "Why each mixed bound is necessary",
+        "body": "<p>Suppose an intermediate partition \\(\\mu\\) already supports the two contents. Put \\(d_i=\\lambda_i-\\mu_i\\). Ordinary dominance gives \\(A_p\\leq\\sum_{i\\leq p}\\mu_i\\). The skew support criterion gives \\(B_q\\leq\\sum_i\\min(d_i,q)\\), because \\(d_i\\) are the column lengths after transposition. Combining the two bounds yields</p><p>\\[A_p+B_q\\leq\\sum_{i\\leq p}\\bigl(\\mu_i+\\min(d_i,q)\\bigr)+\\sum_{i&gt;p}\\min(d_i,q)\\leq\\rho_\\lambda(p,q).\\]</p><p>The final inequality uses \\(\\mu_i+d_i=\\lambda_i\\) and \\(d_i\\leq\\lambda_i\\). Thus the union of rows and columns records a genuine compatibility obstruction. The difficult direction is the converse: construct one partition that satisfies all these conditions at once. The flow and straightening procedure supplies that direction without searching through the partitions inside \\(\\lambda\\).</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 3.1, necessity proof, p. 10"
+          }
+        ]
+      },
+      {
+        "id": "network",
+        "title": "Encode the cumulative bounds in one chain",
+        "body": "<p>Set \\(m=\\max(k,\\ell(\\lambda))\\), \\(L_p=\\sum_{i\\leq p}\\lambda_i\\), and \\(U_p=L_p-A_p\\). Pure \\(X\\)-inequalities ensure \\(U_p\\geq0\\). Use a source \\(s\\), a sink \\(t\\), label vertices \\(y_j\\), row vertices \\(R_i\\), and chain vertices \\(V_1,\\ldots,V_k\\). The directed arcs and capacities are:</p><table><thead><tr><th>Arc</th><th>Capacity</th><th>Purpose</th></tr></thead><tbody><tr><td>\\(s\\to y_j\\)</td><td>\\(b_j^\\downarrow\\)</td><td>Prescribe each label count</td></tr><tr><td>\\(y_j\\to R_i\\), all \\(i,j\\)</td><td>\\(1\\)</td><td>Use a label at most once in a row</td></tr><tr><td>\\(R_i\\to V_i\\), \\(i\\leq k\\)</td><td>\\(\\lambda_i\\)</td><td>Bound the row allocation</td></tr><tr><td>\\(V_p\\to V_{p+1}\\), \\(p&lt;k\\)</td><td>\\(U_p\\)</td><td>Bound the total in the first \\(p\\) rows</td></tr><tr><td>\\(V_k\\to t\\)</td><td>\\(U_k\\)</td><td>Impose the last prefix bound</td></tr><tr><td>\\(R_i\\to t\\), \\(i&gt;k\\)</td><td>\\(\\lambda_i\\)</td><td>Allocate the remaining rows</td></tr></tbody></table><p>Flow conservation makes the flow through the \\(p\\)th chain exit equal to the allocation in the first \\(p\\) rows. The chain therefore imposes all cumulative constraints simultaneously, even when the numbers \\(U_p\\) are not increasing.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 3.1, Step 1, pp. 10–12, equations (22)–(26)"
+          }
+        ]
+      },
+      {
+        "id": "cut",
+        "title": "Compute every obstruction through an exact minimum cut",
+        "body": "<p>The key calculation is</p><p>\\[\\boxed{\\min\\operatorname{cap}(S,T)=|b|+\\min_{0\\leq p\\leq k,\\ 0\\leq q\\leq\\ell}\\bigl(\\rho_\\lambda(p,q)-A_p-B_q\\bigr).}\\]</p><p>For an arbitrary cut, let \\(q\\) count its label vertices on the source side, and let \\(p\\) be the largest index of a chain vertex on that side, or zero if none occurs. The source arcs contribute at least \\(|b|-B_q\\). The last chain exit contributes \\(U_p\\), with \\(U_0=0\\). For each row after \\(p\\), either its row-capacity arc or its \\(q\\) incoming unit arcs cross the cut. These rows contribute at least \\(\\sum_{i&gt;p}\\min(\\lambda_i,q)\\).</p><p>Equality is attainable for every pair \\((p,q)\\): take the first \\(q\\) label vertices, the first \\(p\\) chain and row vertices, and precisely those later rows with \\(\\lambda_i\\leq q\\). Thus the formula is exact. The mixed inequalities make its value \\(|b|\\), since \\((p,q)=(0,0)\\) contributes zero to the minimum. Integral max-flow now saturates every source arc.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 3.1, equation (23) and its proof, pp. 11–12"
+          },
+          {
+            "key": "Gale1957Flows",
+            "locator": "Feasibility theorem and minimum-cut theorem, pp. 1075–1078"
+          }
+        ]
+      },
+      {
+        "id": "matrix",
+        "title": "What the flow certifies, and what it leaves unresolved",
+        "body": "<p>Write \\(c_{ij}\\in\\{0,1\\}\\) for the flow from \\(y_j\\) to \\(R_i\\), and \\(d_i=\\sum_jc_{ij}\\). Then</p><p>\\[\\sum_i c_{ij}=b_j^\\downarrow,\\qquad d_i\\leq\\lambda_i,\\qquad\\sum_{i\\leq p}d_i\\leq U_p\\quad(p\\leq k).\\]</p><p>The total capacity entering the sink is</p><p>\\[U_k+\\sum_{i&gt;k}\\lambda_i=|\\lambda|-|a|=|b|.\\]</p><p>Every sink arc is consequently saturated, so \\(d_i=\\lambda_i\\) for \\(i&gt;k\\). The complementary lengths \\(\\widetilde\\mu_i=\\lambda_i-d_i\\) are nonnegative, vanish after row \\(k\\), have total \\(|a|\\), and satisfy the desired dominance bounds. They may still fail to be weakly decreasing. That remaining shape condition is the reason a feasible flow alone does not finish the proof.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 3.1, equations (24)–(27), p. 12"
+          }
+        ]
+      },
+      {
+        "id": "straightening",
+        "title": "Repair the partition without breaking feasibility",
+        "body": "<p>If \\(\\widetilde\\mu_i&lt;\\widetilde\\mu_{i+1}\\), necessarily \\(i&lt;k\\), and</p><p>\\[d_i-d_{i+1}=\\lambda_i-\\lambda_{i+1}+\\widetilde\\mu_{i+1}-\\widetilde\\mu_i&gt;0.\\]</p><p>Some column therefore has \\((c_{ij},c_{i+1,j})=(1,0)\\). Replace that pair by \\((0,1)\\). The column count is unchanged. The recipient row has a vacant place because \\(\\widetilde\\mu_{i+1}&gt;0\\). Only the \\(i\\)th cumulative row sum changes, and it decreases by one, so every prefix upper bound remains valid. Rows after \\(k\\) remain unchanged.</p><p>The integer potential \\(\\Phi=\\sum_{i=1}^k i\\,d_i\\) increases by one at every move and is bounded by \\(k|b|\\). The procedure terminates. At termination, the complement is a partition \\(\\mu\\), and all earlier constraints still hold. This preservation argument is the added step that converts a linear allocation problem into a valid Schur splitting.</p><p>For a small illustration, take \\(\\lambda=(4,4,4)\\), \\(a=(2,2,2)\\), and \\(b=(3,2,1)\\). A binary matrix with rows \\((1,0,0)\\), \\((1,1,1)\\), \\((1,1,0)\\) has the correct column sums and satisfies all prefix bounds. Its complementary lengths are \\((3,1,2)\\), which are not a partition. Move the last entry of the second row into the third row. The new row sums are \\((1,2,3)\\), so the complement becomes \\((3,2,1)\\). Its first two row lengths sum to five, improving the previous lower bound of four, while the column counts remain exactly \\((3,2,1)\\).</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 3.1, Step 2, p. 12"
+          }
+        ]
+      },
+      {
+        "id": "witness",
+        "title": "Read the two witnesses from the repaired matrix",
+        "body": "<p>The prefix bounds give \\(\\sum_{i\\leq p}\\mu_i\\geq A_p\\), and \\(|\\mu|=|a|\\). Ordinary Kostka dominance proves \\([X^a]s_\\mu&gt;0\\). For the other alphabet, the column lengths of \\(\\lambda'/\\mu'\\) are \\(d_i\\), and the binary matrix gives</p><p>\\[B_q=\\sum_i\\sum_{j=1}^q c_{ij}\\leq\\sum_i\\min(d_i,q).\\]</p><p>The classical skew-Schur support criterion proves \\([Y^b]s_{\\lambda'/\\mu'}&gt;0\\). Thus \\(\\mu\\), accompanied by the allocation matrix, is an explicit certificate for a positive summand. The matrix itself need not be a semistandard tableau; the ordinary and skew support theorems are the final stated inputs.</p><p>The network has polynomial size. On feasible input, \\(|b|\\leq m\\ell\\), since the matrix has \\(m\\ell\\) binary entries. The bound of \\(k|b|\\) straightening moves is therefore polynomial even when the numerical partition parts are encoded in binary.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Lemma 2.2; Theorem 3.1, Step 3; Remark 3.2, p. 13"
+          },
+          {
+            "key": "McNamara2008Necessary",
+            "locator": "Proposition 3.1, author p. 4: extremal Schur constituents of a skew Schur function"
+          }
+        ]
+      },
+      {
+        "id": "precedents",
+        "title": "What the construction adds to the closest earlier methods",
+        "body": "<p>Gale’s matrix application already allocates prescribed column demands to rows of bounded capacity, and Ryser’s theorem characterizes prescribed binary matrix margins. The present network adds nested bounds on cumulative row allocations. Its exact cut calculation produces the mixed diagram inequalities; the subsequent moves repair the complementary partition while preserving those bounds.</p><p>Adve–Robichaux–Yong provides another close algorithmic precedent: an indicator polytope for a fixed diagram, with integral feasibility equivalent to a flagged, column-injective tableau. Its constraints impose prefix conditions within each diagram column. Here the unknown intermediate partition requires a different repair: preserve the prescribed content and cumulative total row bounds while making \\(\\lambda-d\\) weakly decreasing.</p><p>Castillo–Cid-Ruiz–Mohammadi–Montaño already proves discrete-polymatroid supports for double Schubert polynomials. Together with classical stabilization to double Stanley functions, this supplies an earlier route to the structural SNP phenomenon. The contribution singled out here is the explicit mixed-content splitting algorithm and its certificate, not a claim to have invented network integrality, polymatroids or saturation.</p>",
+        "citations": [
+          {
+            "key": "Gale1957Flows",
+            "locator": "§3, pp. 1079–1082: bounded row capacities and column demands"
+          },
+          {
+            "key": "Ryser1957BinaryMatrices",
+            "locator": "Theorem 2.1, pp. 372–373"
+          },
+          {
+            "key": "AdveRobichauxYong2021Vanishing",
+            "locator": "§2.2, indicator polytope; Theorems 2.23 and 2.27"
+          },
+          {
+            "key": "CastilloEtAl2023DoubleSchubert",
+            "locator": "Theorem A"
+          },
+          {
+            "key": "KnutsonMillerShimozono2006Quiver",
+            "locator": "§6.1, Proposition 6.5; arXiv:math/0308142v2, author pp. 48–49"
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Keep the consequences and limitations explicit",
+        "body": "<p>Taking \\(r_\\lambda(I\\sqcup\\overline J)=\\rho_\\lambda(|I|,|J|)\\) identifies the support with the integer bases of an explicit integral polymatroid. Standard polymatroid theory then supplies the Newton polytope and its vertices. These consequences extend the reach of the splitting theorem without constituting separate methods.</p><p>Pure-block tests are insufficient. For \\(\\lambda=(2,2)\\), \\(k=1\\), \\(\\ell=2\\), the content \\((2;0,2)\\) satisfies them, but its mixed bound fails: \\(2+2&gt;\\rho_\\lambda(1,1)=3\\). Indeed, \\(S_{(2,2)}(x;y_1,y_2)=y_1y_2(x+y_1)(x+y_2)\\) contains no \\(x^2y_2^2\\).</p><p>The theorem decides coefficient positivity; it does not compute every coefficient. The paper proves Lorentzianity for the normalized polynomial in the rectangular-hook case, with general Lorentzianity still conjectural. Those distinct claims should not be inferred merely from saturated support.</p>",
+        "citations": [
+          {
+            "key": "HiepNguyenDang2026MixedDominance",
+            "locator": "Theorem 1.1; Example 4.1; Proposition 4.1 and Conjecture 4.1"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "multivariate-newton-polytopes",
+        "relation": "Constructs support witnesses for",
+        "why": "Mixed inequalities describe the integral support, and the algorithm produces the intermediate partition certifying a monomial."
+      },
+      {
+        "id": "chern-flow-packets",
+        "relation": "Distinguish support from positivity",
+        "why": "A support theorem alone does not imply Lorentzianity; generated-bundle models establish stronger positivity under their own hypotheses."
+      }
+    ],
+    "questions": []
+  }
+]

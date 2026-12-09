@@ -3,11 +3,31 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 8 December
-2026 contains 68 articles, 121 questions, 414 references, and 20 connected diagrams
+methods, examples, and annotated sources. The edition updated on 9 December
+2026 contains 79 articles, 121 questions, 477 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
+
+## Method contributions · 9 December 2026
+
+The [methods page](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html#new-methods)
+explains twelve additional proof constructions in the public work of Khai-Hoan
+Nguyen-Dang and his coauthors,
+with exact hypotheses, derivations and predecessor comparisons. The review adds
+articles on the Jacobi two-endpoint resultant comparison, the Laguerre Padé
+factor inequality, Pasternack’s signed folded moments, Bateman’s divided-power
+Wronskian, and the constrained multiple-Hermite cubic deformation. The four earlier
+entries receive sharper statements and attribution. Three further articles explain
+mixed-content Schur splitting with Dang Tuan Hiep, and Chern-flow bundle assembly
+and finite-matroid Chern certificates with Zhenpeng Wang.
+
+The [public review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/review.html#review-of-method-contributions)
+covers every one of the 39 highlighted families. The detailed
+[editorial record](literature/reviews/2026-12-09-methods.md) gives the decisive
+literature comparisons, the additional public-paper inventory, and the completed
+verification scope. A new theorem is not automatically classified as a new method;
+classical inputs and the specific added construction are distinguished explicitly.
 
 ## Build and check
 
@@ -23,8 +43,8 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 479 scoped family records and 81 proof chapters. The
-latest continuation adds four chapters with complete statements, proofs,
+The current edition has 479 scoped family records and 85 proof chapters. The
+8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:
 
 - [Borisov abc-polynomials](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-small-offset-groups.html):

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "two-endpoint-resultants",
+    "title": "Two endpoints in a resultant comparison",
+    "kind": "method",
+    "subject": "criteria",
+    "level": "Advanced",
+    "field": "Q",
+    "status": "Preprint theorem",
+    "checked": "2026-12-09",
+    "summary": "For the four Kaneko–Zagier Jacobi families, local root-separation bounds and a real inequality at both endpoints remove the unknown valuation shares of a hypothetical factor. The resulting resultant estimate is uniform in its degree.",
+    "questionsAnswered": [
+      "How can a resultant comparison work without knowing the endpoint values of a hypothetical factor?",
+      "What does the differential equation add to a Newton-polygon estimate?",
+      "Why must the two endpoints be combined before the factor data are eliminated?"
+    ],
+    "prerequisites": [
+      "foundations",
+      "newton-polygons",
+      "orthogonal-families"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>Suppose an integer polynomial factors as \\(H=AB\\). A resultant comparison bounds the same nonzero integer \\(|\\operatorname{Res}(A,B)|\\) in two ways: from the real positions of the roots and from their distances at each prime. Deng uses this strategy for Legendre polynomials. Nguyen-Dang’s Jacobi preprint develops the following refinement for the four Kaneko–Zagier families.</p><p>The local bounds at \\(2\\) and \\(3\\) depend on how much of each endpoint valuation belongs to \\(A\\). Those shares are unknown. The proof retains them, uses both endpoint values to bound the leading coefficient of \\(A\\), and only then minimizes the combined expression. The minimum depends on the whole polynomial and the factor degree, so no factorization is needed to evaluate it.</p><p>Two steps make this possible: a differential-equation estimate with a digit-sum error for the local root distances, and a coupled endpoint inequality that eliminates the unknown shares. These are the contributions isolated here. The source is a preprint; the statement below retains its four specific parameter choices.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "§§4.3–4.4, Propositions 4.6–4.7; arXiv:2611.35364v1"
+          },
+          {
+            "key": "Deng2026Legendre",
+            "locator": "§5, Proposition 5.2, Lemmas 5.3–5.5 and Theorem 5.1",
+            "note": "The earlier real and local resultant comparison for Legendre polynomials."
+          }
+        ]
+      },
+      {
+        "id": "setting",
+        "title": "Normalize before comparing",
+        "body": "<p>Fix \\(n\\ge2\\), \\(\\lambda,\\mu\\in\\{-1,1\\}\\), and put</p>\\[ \\alpha=\\lambda/3,\\qquad \\beta=\\mu/2,\\qquad y_n(t)=P_n^{(\\alpha,\\beta)}(1-2t). \\]<p>All roots lie in \\((0,1)\\) and are simple. Let</p>\\[ \\kappa_n=2^{\\,n+v_2(n!)}3^{\\,n+v_3(n!)},\\qquad g_n=\\operatorname{cont}(\\kappa_n y_n),\\qquad \\gamma_n=\\kappa_n/g_n,\\qquad H_n=\\gamma_n y_n. \\]<p>The content is the positive gcd of the integer coefficients. Lemma 4.1 shows that \\(H_n\\) is primitive and its leading coefficient is prime to \\(6\\). Removing the content matters: it changes the real derivative bound.</p><p>Assume that \\(H_n=AB\\), with \\(A,B\\in\\mathbb Z[t]\\), \\(k=\\deg A\\), \\(e=\\deg B=n-k\\), and \\(1\\le k\\le n/2\\). Write</p>\\[ R=|\\operatorname{Res}(A,B)|,\\qquad a=|\\operatorname{lc}(A)|,\\qquad R^{(6)}=\\frac{R}{2^{v_2(R)}3^{v_3(R)}}. \\]<p>Separability gives \\(R>0\\). Define the endpoint shares</p>\\[ D_{2,A}=v_2(A(0)),\\quad D_{3,A}=v_3(A(1)), \\qquad D_{p,n}=D_{p,A}+D_{p,B}. \\]<p>The totals are known without finding \\(A\\) or \\(B\\):</p>\\[ D_{2,n}=n+\\sum_{j=1}^{n}v_2(3j+\\lambda),\\qquad D_{3,n}=n+\\sum_{j=1}^{n}v_3(2j+\\mu). \\]<p>Here every valuation is normalized by \\(v_p(p)=1\\). Both factors have leading coefficients that are units at \\(2\\) and \\(3\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "§4.1, equation (4.1) and Lemma 4.1; §4.4, equations (4.15)–(4.17)"
+          }
+        ]
+      },
+      {
+        "id": "local-bounds",
+        "title": "Control the extra closeness of roots",
+        "body": "<p>Let \\(s_p(m)\\) be the sum of the base-\\(p\\) digits of \\(m\\), and put \\(\\delta=(\\mu+1)/2\\). Proposition 4.6 gives</p>\\[ \\begin{aligned} v_2(R)&\\le \\min(eD_{2,A},kD_{2,B})        +\\frac{ke}{2}+\\frac{k}{2}s_2(n),\\\\ v_3(R)&\\le \\min(eD_{3,A},kD_{3,B})        +\\frac{ke}{3}+\\frac{k}{6}s_3(2n+\\delta). \\end{aligned} \\]<p>These local bounds hold for every factor degree. The error after the displayed bilinear terms is \\(O(k\\log n)\\), uniformly in the four families.</p><p><strong>Where the bounds come from.</strong> At \\(2\\), use the coordinate \\(z=t\\); at \\(3\\), use \\(z=1-t\\). The endpoint coefficient formulas put every root in \\(v_p(z)\\ge1\\). Differentiating the Jacobi differential equation gives a recurrence for</p>\\[ u_j=z^{j-1}\\frac{P^{(j)}(z)}{P'(z)},\\qquad h=\\min(1,v_p(z)-1). \\]<p>It yields \\(v_2(u_j)\\ge\\lfloor j/2\\rfloor h\\) and \\(v_3(u_j)\\ge\\lfloor(j+\\delta)/3\\rfloor h\\). Taylor expansion at \\(z\\), together with the valuation of \\(j!\\), then bounds how close a second root \\(w\\) can be:</p>\\[ v_p(w-z)-\\min(v_p(w),v_p(z)) \\le \\frac1p+\\frac{(\\rho_p-v_p(z))_+}{p}, \\qquad \\rho_p=\\frac{p}{p-1}, \\]<p>when the endpoint valuations are equal. When they differ, the left side is zero. The notation \\(u_+=\\max(u,0)\\) records only valuations below the reference level \\(\\rho_p\\).</p><p>The coefficient valuations and the Newton polygon bound the total deficits, with each sum taken over all \\(n\\) roots of \\(y_n\\):</p>\\[ \\sum_i(2-v_2(t_i))_+\\le s_2(n),\\qquad \\sum_i\\left(\\frac32-v_3(1-t_i)\\right)_+  \\le \\frac12s_3(2n+\\delta). \\]<p>Indeed, subtracting the reference line from the coefficient polygon gives a convex polygon ending at height zero and lying above the negative digit-sum bound. Its total upward variation is therefore at most that bound. Summing the root-distance estimates over pairs with one root in each factor proves the two inequalities. The term involving minimum valuations is at most both \\(eD_{p,A}\\) and \\(kD_{p,B}\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "Proposition 4.6 and its proof, equations (4.10)–(4.14)"
+          }
+        ]
+      },
+      {
+        "id": "coupling",
+        "title": "Use both endpoints in the real bound",
+        "body": "<p>Let \\(t_1,\\ldots,t_k\\in(0,1)\\) be the roots of \\(A\\). The factorization and its derivative give the exact identity</p>\\[ R=a^{n-2k}  \\frac{\\prod_{i=1}^{k}|H_n'(t_i)|}       {\\prod_{i<j}|t_i-t_j|^2}. \\]<p>With \\((u)_m=u(u+1)\\cdots(u+m-1)\\) and \\((u)_0=1\\), put</p>\\[ C_n=\\frac{(\\alpha+1)_n(\\beta+1)_n}            {n!(\\alpha+\\beta+2)_{n-1}}>0. \\]<p>The Jacobi identity in Lemma 2.1 and positivity of the Gaussian quadrature weights give \\(|H_n'(t_i)|\\ge2\\gamma_n\\sqrt{C_n}\\). A Chebyshev–Hadamard bound for the Vandermonde product therefore yields</p>\\[ R\\ge a^{n-2k}(2\\gamma_n\\sqrt{C_n})^k           k^{-k}2^{\\,2(k-1)^2}. \\]<p>The endpoint values retain useful information about \\(a\\). Hölder’s inequality gives</p>\\[ \\left(\\prod_i t_i\\right)^{1/k} +\\left(\\prod_i(1-t_i)\\right)^{1/k}\\le1. \\]<p>Since \\(|A(0)|=a\\prod_i t_i\\) and \\(|A(1)|=a\\prod_i(1-t_i)\\), it follows that</p>\\[ a^{1/k}\\ge |A(0)|^{1/k}+|A(1)|^{1/k}           \\ge e^U+e^V,\\qquad U=\\frac{D_{2,A}\\log2}{k},\\quad V=\\frac{D_{3,A}\\log3}{k}. \\]<p>This is where the two local calculations meet. Using separate rough bounds for the endpoint shares would lose the coupling needed in the next step.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "Lemma 2.1, equation (2.3); Lemma 2.5; proof of Proposition 4.7, equation (4.21)"
+          }
+        ]
+      },
+      {
+        "id": "elimination",
+        "title": "Eliminate the unknown shares",
+        "body": "<p>Set \\(x=k/n\\), \\(T_2=D_{2,n}\\log2/n\\), and \\(T_3=D_{3,n}\\log3/n\\). The local minimum terms have an exact expression:</p>\\[ \\frac{\\min(eD_{2,A},kD_{2,B})\\log2}{kn}    =\\min(U,T_2)-xU, \\]<p>and likewise at \\(3\\). After the real lower bound and the two local upper bounds are combined, all dependence on the shares is contained in</p>\\[ \\Phi_x(U,V)=(1-2x)\\log(e^U+e^V)+x(U+V)            -\\min(U,T_2)-\\min(V,T_3). \\]<div class=\"math-block theorem\"><p class=\"block-label\">The minimization step</p><p>For \\(0\\le x\\le1/2\\), the function \\(\\Phi_x\\) attains its global minimum at \\((U,V)=(T_2,T_3)\\).</p></div><div class=\"math-block proof\"><p><strong>Proof.</strong> Hold \\(V\\) fixed. Away from \\(U=T_2\\), the derivative is</p>\\[ \\frac{\\partial\\Phi_x}{\\partial U}= \\begin{cases} (1-2x)\\dfrac{e^U}{e^U+e^V}+x-1\\le -x,&U<T_2,\\\\[4pt] (1-2x)\\dfrac{e^U}{e^U+e^V}+x\\ge x,&U>T_2. \\end{cases} \\]<p>Thus moving \\(U\\) to \\(T_2\\) never increases the function. The same argument moves \\(V\\) to \\(T_3\\). Continuity handles the two corners.</p></div><p>The minimum is taken over all real shares, so it applies in particular to the integral valuations allowed by a factorization. It replaces unknown data from \\(A\\) and \\(B\\) by the known totals \\(D_{2,n}\\) and \\(D_{3,n}\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "Proof of Proposition 4.7, immediately after equation (4.21)"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "The resulting factor-independent estimate",
+        "body": "<p>Define</p>\\[ L_n=\\log(e^{T_2}+e^{T_3}),\\qquad E=\\tfrac12\\log2+\\tfrac13\\log3,\\qquad J_n=\\tfrac12s_2(n)\\log2+\\tfrac16s_3(2n+\\delta)\\log3. \\]<div class=\"math-block theorem\"><p class=\"block-label\">Preprint proposition (Nguyen-Dang, Proposition 4.7)</p><p>Every factorization in the setting above satisfies</p>\\[ \\begin{aligned} \\frac{\\log R^{(6)}}{k}\\ge{}&  \\log(2\\gamma_n\\sqrt{C_n})-J_n+(n-2k)L_n\\\\ &-(n-k)(T_2+T_3+E)  +\\frac{2(k-1)^2}{k}\\log2-\\log k. \\end{aligned} \\]</div><p>The right side depends on \\(n,k,\\lambda,\\mu\\), but no longer on the coefficients or endpoint valuations of a hypothetical factor. Retaining the Vandermonde term makes the estimate uniform for every \\(1\\le k\\le n/2\\).</p><p>Irreducibility still requires an upper bound for the contribution from primes \\(p\\ge5\\). Proposition 4.5 supplies it, together with the content estimate. The resulting lower and upper asymptotic constants are approximately \\(0.5991078130\\) and \\(0.3362006358\\), respectively, with a strict gap greater than \\(1/4\\). This proves eventual irreducibility. Proposition 4.8 keeps the finite terms to give an exact criterion; §4.6 and Appendix B supply the further estimates and finite verifications used in the all-degree claim.</p><p>The endpoint elimination itself neither determines a Galois group nor proves the comparison for arbitrary rational Jacobi parameters. Those questions require their own local estimates and group arguments.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "Propositions 4.5 and 4.7–4.8, equations (4.19)–(4.23); §4.6 and Appendix B"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "Relation to earlier methods",
+        "body": "<p><strong>Resultant comparison.</strong> Deng’s Legendre argument is the direct starting point. It already combines derivative estimates, a Chebyshev–Hadamard bound and local valuations of a factor resultant. Its dyadic decomposition determines the relevant endpoint valuation from the factor degree. The Jacobi argument above instead permits unknown shares at two different primes and eliminates them after coupling the endpoints.</p><p><strong>Values at two integers.</strong> Bonciocat, Bonciocat, Bugeaud and Cipu already give irreducibility criteria using the prime factorizations of two polynomial values and the geometry of the roots. Their Apollonius-circle argument constrains the ratio of two factor values by admissible divisors. The contribution isolated here is the particular coupling with local cross-resultant bounds and the minimization of the unknown shares.</p><p><strong>Newton polygons for these families.</strong> Cullinan and Gajek-Leonard compute Newton polygons of Kaneko–Zagier lifts and obtain irreducibility cases from them. The local step above also uses a Newton polygon, but needs the differential-equation bound for the extra closeness of roots and a digit-sum estimate for the total exceptional valuations.</p><p>The method entry therefore attributes a specific refinement to Nguyen-Dang, with the earlier comparison, endpoint criteria and Newton-polygon work credited separately. It does not assign the invention of resultant or two-value irreducibility arguments to this preprint.</p>",
+        "citations": [
+          {
+            "key": "Deng2026Legendre",
+            "locator": "§5, Proposition 5.2, Lemmas 5.3–5.5 and Theorem 5.1"
+          },
+          {
+            "key": "BonciocatEtAl2022Apollonius",
+            "locator": "Theorem 1.2 and its proof in §2, pp. 4 and 8–9 of arXiv:2103.15479v1",
+            "note": "The published article renumbers the main criterion as Theorem 1."
+          },
+          {
+            "key": "CullinanGajekLeonard2016",
+            "locator": "Theorems 1–2 and their irreducibility corollaries"
+          },
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "§1.4 and §§4.3–4.5"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "orthogonal-families",
+        "relation": "Applies to",
+        "why": "The four Kaneko–Zagier families are fixed rational specializations of Jacobi polynomials."
+      },
+      {
+        "id": "newton-polygons",
+        "relation": "Refines with a differential equation",
+        "why": "The polygon controls endpoint valuation deficits; the differential equation bounds the extra closeness of roots."
+      },
+      {
+        "id": "integer-values",
+        "relation": "Connects to",
+        "why": "Two integer endpoint values constrain the leading coefficient of each hypothetical factor."
+      }
+    ],
+    "questions": []
+  }
+]

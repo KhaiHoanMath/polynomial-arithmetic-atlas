@@ -145,3 +145,57 @@ The owner explicitly authorized public publication of the scoped named-polynomia
 The original research exposition and contributed arguments are credited to Khai-Hoan Nguyen-Dang. Cited theorems retain their source authors. Original contributions, proposed proofs, independent proofs, corollaries and finite certificates are classified separately from irreducibility and group status. A missing search result does not establish historical priority; the contribution register states the comparison actually completed.
 
 The catalogue uses Proved / Claimed / Partial / Open / Not determined for the two mathematical columns. These are scoped determination labels, not the four publication-aware question labels used by the original articles. In particular, a complete unrefereed proof in the companion is not automatically a settled published question. Generic parameter results, arithmetic versus geometric groups, removed factors and finite certificate ranges must remain explicit in summaries and linked articles.
+
+## Method contributions and exact predecessor comparisons · 9 December 2026
+
+Rechecked the proof mechanisms in all 39 families listed under “New results at
+a glance”, and inspected additional polynomial-related public papers. The
+methods index now contains twelve scoped constructions: nine from public
+preprints and three from existing website proofs. The four earlier entries
+retain their sharper hypotheses and attribution; eight articles are added.
+
+The website constructions are Pasternack signed folded moments followed by
+one-branch degree saturation, the uniform Bateman divided-power Wronskian
+congruence followed by both local root-cluster calculations, and the
+multiple-Hermite distant-center cubic branch separation. The preprint additions
+are the Jacobi two-endpoint resultant comparison, the Laguerre complementary
+Padé factor inequality, mixed-content Schur splitting with Dang Tuan Hiep,
+and Chern-flow bundle assembly and finite-matroid Chern certificates with
+Zhenpeng Wang. Joint authorship is explicit. The method articles identify the
+added construction and the exact established inputs.
+
+The Schur entry uses the corrected arXiv:2507.22528v3 statement; separate
+pure-block inequalities are insufficient. The Chern entries use
+arXiv:2609.02850v4. Generated algebraic models, finite factorial duals and
+combinatorial Hodge certificates retain their distinct hypotheses and
+conclusions. Hodge descent, volume preservation, incidence constructions and
+classical flow theory receive their original attribution.
+
+The public review records precise reasons for not promoting other inspected
+mechanisms. It also checks the complete public weak-orthogonality manuscript
+against Parlett–Strang, Benitez Monsalve and Kostant–Wallach–Colarusso, retaining
+credit for the new dimension and scheme results without another method card.
+The integral-basis periodicity citation now uses its verified journal record. The cubic-trinomial paper's two nonzero transverse identities are
+verified and credited as additional formulas, but the earlier satellite and
+holonomic-factor construction precludes an unsupported general method-priority
+claim. For Kummer–Artin–Schreier–Witt, a small exact example disproves a stronger
+printed coefficient inclusion inherited from Kedlaya. The review supplies a
+weaker sufficient convergence estimate and withholds a method card pending a
+complete corrected proof audit. This is not a counterexample to the main
+lifting theorem. Neither decision describes the paper's new results as old.
+
+All 59 exact-arithmetic workflow scripts passed with the workflow's actual
+arguments. All 55 existing JavaScript tests passed. Additional checks include
+the stated Pasternack bridge and Bateman coefficient/discriminant ranges,
+52,377 direct hook-tableau content checks, and all 16 rational components of
+the cubic-trinomial certificates. The latter two checks and outputs are saved
+beside the dated review. Finite checks supplement the supplied proofs; the
+review does not claim to have rerun every archived external computation or
+audited every theorem in the author's arithmetic-geometry work.
+
+The completed edition contains 79 articles, 121 questions, 477 references,
+20 diagrams, 12 subject hubs, 479 scoped family records and 85 proof chapters.
+Build checks validate citations, rendered mathematics and local destinations.
+The public review contains the full 39-family assessment and the wider
+section-specific source comparisons. The two 8 December reviews remain dated
+historical records with links to the superseding review.

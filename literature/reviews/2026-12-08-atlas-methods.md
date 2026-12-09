@@ -1,5 +1,7 @@
 # Method review of the atlas's named-polynomial contributions
 
+> Historical review. The [9 December 2026 review](2026-12-09-methods.md) supersedes the method-selection decision below after closer proof and predecessor comparisons. This dated record is preserved.
+
 Date: 8 December 2026
 
 ## Scope and decision

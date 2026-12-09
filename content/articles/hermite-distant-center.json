@@ -1,0 +1,135 @@
+[
+  {
+    "id": "hermite-distant-center",
+    "title": "Separating Hermite branch values with a distant center",
+    "kind": "method",
+    "subject": "galois",
+    "level": "Advanced",
+    "field": "C(a₁,…,aᵣ) and Q(a₁,…,aᵣ)",
+    "status": "Website proof",
+    "checked": "2026-12-09",
+    "summary": "A third center provides a constrained deformation of multiple Hermite polynomials. Coincident branch values agree through quadratic order, but an explicit cubic term separates them and produces one geometric transposition.",
+    "questionsAnswered": [
+      "How can coincident branch values be separated while preserving a prescribed polynomial family?",
+      "Why does a third-order calculation matter when the first two orders agree?",
+      "How are roots escaping to infinity excluded from the new ramification?"
+    ],
+    "prerequisites": [
+      "critical-points-monodromy",
+      "permutation-groups"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>Several simple ramification points may lie above the same parameter value. A loop about that value then gives a product of transpositions. To obtain one transposition, the branch values must be separated. An arbitrary perturbation of the coefficients may leave the polynomial family being studied.</p><p>The multiple-Hermite proof provides a deformation that preserves every prescribed multiplicity: move a third center far away, and use its reciprocal as the small parameter. The first two changes of a branch value are the same at every critical point above the original value. The cubic term remembers the critical point’s position, and its explicit coefficient is nonzero for every pair of distinct points.</p><p>The additional construction consists of that uniform cubic separation and the accompanying control of the roots near the distant center. It applies to all positive multiplicities. Heat conjugation, the implicit-function theorem and local transposition monodromy are classical inputs.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "“Geometric symmetric groups for every Hermite multi-index with at least three centers”, equations (5)–(9)"
+          }
+        ]
+      },
+      {
+        "id": "setting",
+        "title": "Keep the multiplicities fixed",
+        "body": "<p>Let \\(D_X=d/dX\\) and \\(\\mathcal T=\\exp(-D_X^2/4)\\), whose series terminates on every polynomial. The monic multiple-Hermite family in this normalization is</p><p>\\[H_{\\boldsymbol n}(X;\\boldsymbol a)=\\mathcal T\\prod_{i=1}^r(X-a_i)^{n_i},\\qquad n_i\\geq1,\\qquad N=\\sum_i n_i.\\]</p><p>The centers \\(a_i\\) are independent parameters. Fix positive integers \\(a,b,c\\), put \\(M=a+b\\), and start with</p><p>\\[P(X,u)=\\mathcal T[X^a(X-u)^b].\\]</p><p>The public proof establishes that its compact root curve is smooth and irreducible, of genus \\((a-1)(b-1)\\). Projection to \\(u\\) has degree \\(M\\) and \\(M\\) distinct simple poles. These facts will supply simple finite critical points; the method does not require the two-center geometric group to be symmetric.</p><p>Add the third center through</p><p>\\[F(X,u,s)=\\mathcal T[X^a(X-u)^b(1-sX)^c].\\]</p><p>For \\(s\\ne0\\), this equals \\((-s)^cH_{a,b,c}(X;0,u,1/s)\\). The roots therefore belong to exactly the required three-center family. Translating the variable removes a common center, so \\(u\\) and \\(1/s\\) represent the two independent center differences. Restoring the common translation adjoins one purely transcendental parameter and leaves the Galois group unchanged. The classical conjugation identity \\(\\mathcal T X\\mathcal T^{-1}=L:=X-D_X/2\\) gives the convenient expansion \\(F=(1-sL)^cP\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Preceding “A smooth two-center curve”; three-center proof, equations (5)–(6)"
+          },
+          {
+            "key": "VanAsscheCoussement2001Multiple",
+            "locator": "§3.4, author pp. 15–16: classical family and raising-operator framework"
+          }
+        ]
+      },
+      {
+        "id": "critical-points",
+        "title": "Identify the data at each critical point",
+        "body": "<p>The heat/Euler identity is</p><p>\\[P_{XX}-2XP_X-2uP_u+2MP=0.\\]</p><p>At a critical point \\((x,u_0)\\), one has \\(P=P_X=0\\). Smoothness gives \\(P_u\\ne0\\), and \\(u_0\\ne0\\) because \\(P(X,0)\\) is an ordinary Hermite polynomial with simple roots. Hence</p><p>\\[P_{XX}=2u_0P_u\\ne0.\\]</p><p>Every finite ramification point is simple. Riemann–Hurwitz gives \\(2(a-1)(b-1)-2+2(a+b)=2ab&gt;0\\) such points. This counts critical points; their branch values need not yet be distinct.</p><p>Two identities determine the required deformation coefficients:</p><p>\\[P_{Xu}=2(x-u_0)P_u,\\qquad P_{XXX}=4xu_0P_u+2u_0P_{Xu}.\\]</p><p>For the first, set \\(Q=\\mathcal T[X^a(X-u)^{b-1}]\\). Then \\(P_u=-bQ\\) and \\(P=(X-u-D_X/2)Q\\); at the critical point this gives \\(Q_X=2(x-u_0)Q\\). The second identity follows by differentiating the heat/Euler equation. All displayed identities here are evaluated at the same critical point.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Three-center proof, “The two-center critical points”, equations (1)–(4)"
+          }
+        ]
+      },
+      {
+        "id": "cubic",
+        "title": "The first term that separates the branches",
+        "body": "<p>The Jacobian of \\((F,F_X)\\) with respect to \\((u,X)\\) at \\((x,u_0,0)\\) has determinant \\(P_uP_{XX}\\ne0\\). The implicit-function theorem supplies unique convergent critical branches \\(X(s),u(s)\\). Expanding \\((1-sL)^cP\\) and using the preceding identities gives</p><p>\\[\\begin{aligned}X(s)&=x-\\frac c2s-\\frac{cx}{4}s^2+O(s^3),\\\\u(s)&=u_0+\\frac{cu_0}{4}s^2+\\frac{cu_0(x+u_0)}6s^3+O(s^4).\\end{aligned}\\]</p><p>The calculation uses the noncommuting operator \\(L=X-D_X/2\\). For example, \\(L^2P=(X^2-1/2)P-XP_X+P_{XX}/4\\); the derivative terms cannot be discarded. If \\(v=P_u\\) and \\(r=P_{Xu}\\), the cubic equation is \\(u_3v-cxu_0v/3+cu_0r/12=0\\), which gives the displayed coefficient after substituting \\(r=2(x-u_0)v\\). The source supplies the complete operator expansion.</p><p>For points \\((x_i,u_0)\\) above one original branch value, the relevant coefficients are:</p><table><thead><tr><th>Order in \\(s\\)</th><th>Coefficient of \\(u_i(s)\\)</th><th>Dependence on the critical point</th></tr></thead><tbody><tr><td>One</td><td>\\(0\\)</td><td>The same for every point</td></tr><tr><td>Two</td><td>\\(cu_0/4\\)</td><td>The same above the fixed value \\(u_0\\)</td></tr><tr><td>Three</td><td>\\(cu_0(x_i+u_0)/6\\)</td><td>Distinguishes the points</td></tr></tbody></table><p>Consequently</p><p>\\[\\boxed{u_i(s)-u_j(s)=\\frac{cu_0(x_i-x_j)}6s^3+O(s^4).}\\]</p><p>The leading coefficient is nonzero: \\(c\\geq1\\), \\(u_0\\ne0\\), and \\(x_i\\ne x_j\\). Every initially coincident pair therefore separates for sufficiently small nonzero \\(s\\). There are only finitely many points, so one sufficiently small choice works for all pairs; initially distinct values remain distinct by continuity.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Three-center proof, equations (7)–(9), including the coefficient calculation following (8)"
+          }
+        ]
+      },
+      {
+        "id": "far-roots",
+        "title": "Account for the roots near the distant center",
+        "body": "<p>The limit \\(F(X,u,0)=P(X,u)\\) loses \\(c\\) degrees. A local calculation near finite roots alone would leave those missing roots uncontrolled. For the monic three-center polynomial, translate \\(X=s^{-1}+Y\\) and use the exact identity</p><p>\\[s^{a+b}H_{a,b,c}(s^{-1}+Y;0,u,1/s)=\\mathcal T_Y[(1+sY)^a(1+s(Y-u))^bY^c].\\]</p><p>At \\(s=0\\), the right side is the ordinary Hermite polynomial \\(h_c(Y)=\\mathcal T_Y(Y^c)\\), independent of \\(u\\). Its roots are simple. The \\(c\\) roots in this distant cluster are thus analytic and unramified near every finite branch value under consideration.</p><p>The other \\(M\\) roots lie near the original two-center roots. Those away from its critical points remain simple; the critical points have just been separated and remain simple ramification points. All \\(M+c\\) roots are accounted for. A fiber at one separated branch value consequently has exactly one double root and every other root simple. Its local monodromy is one transposition.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Three-center proof, “Coincident branch values separate”, after equation (9)"
+          }
+        ]
+      },
+      {
+        "id": "group",
+        "title": "What completes the geometric group theorem",
+        "body": "<p>The earlier arithmetic theorem in the same notes gives \\(S_{a+b+c}\\) over the rational function field of three independent centers. The geometric group is a normal subgroup of that arithmetic group. Since the construction gives one transposition, normality gives every conjugate transposition and hence the entire symmetric group.</p><p>This yields \\(S_N\\) both geometrically and arithmetically for three independent centers. For \\(r&gt;3\\), keep the first two centers and coalesce the remaining ones into a third with multiplicity \\(n_3+\\cdots+n_r\\). The specialization is monic, preserves degree and has a separable generic specialized polynomial. Its symmetric geometric group embeds into the original group. Thus</p><p>\\[G_{\\mathrm{geom}}=G_{\\mathrm{arith}}=S_N\\qquad(r\\geq3).\\]</p><p>The equality also gives constant field \\(\\mathbb Q\\). The construction proves the needed geometric transposition; the arithmetic classification, normality and specialization are separate stated inputs. The theorem concerns independent centers and does not classify every numerical specialization.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Preceding “Arithmetic groups”; final paragraphs of the three-center theorem"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "The precise relation to earlier perturbation methods",
+        "body": "<p>Van Assche–Coussement gives the classical multiple-Hermite formulas and raising framework. Van Assche–Vuerinckx, Proposition 3.1, is a closer precedent for distant centers: for symmetric real centers and equal multiplicities, sufficiently separated centers put the real zeros into three disjoint intervals. That theorem concerns zero location, whereas the present calculation separates complex branch values of a parameter projection.</p><p>For a holomorphic germ with an isolated critical point, classical Morse perturbation allows a freely chosen small linear perturbation to make the nearby critical points nondegenerate with distinct values; see Żołądek’s Lemma 4.1. This supplies the general perspective. It does not show that the particular path \\(\\mathcal T[X^a(X-u)^b(1-sX)^c]\\), constrained by fixed multiplicities, separates the values. Here the first two orders fail to distinguish points above the same value. The uniform nonzero cubic coefficient, together with the distant-root calculation, supplies the required step within that constrained family.</p><p>The method highlighted is this explicit third-center construction already proved in the atlas. No broader priority claim is made for perturbation theory, distant-center limits or transposition monodromy.</p>",
+        "citations": [
+          {
+            "key": "VanAsscheCoussement2001Multiple",
+            "locator": "§3.4, author pp. 15–16"
+          },
+          {
+            "key": "VanAsscheVuerinckx2018Hermite",
+            "locator": "§3.1, Proposition 3.1 and proof, p. 185; §3 for raising identities"
+          },
+          {
+            "key": "Zoladek2006Monodromy",
+            "locator": "2006 edition, Chapter 4, §1, Lemma 4.1, p. 58"
+          },
+          {
+            "key": "NguyenDang2026AtlasMultipleHermite",
+            "locator": "Three-center proof, equations (5)–(9) and the distant-root argument"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "critical-points-monodromy",
+        "relation": "Supplies a constrained construction for",
+        "why": "A specific family-preserving deformation isolates one double root, even when several initial ramification points share a value."
+      },
+      {
+        "id": "orthogonal-families",
+        "relation": "Applies to",
+        "why": "The classical multiple-Hermite raising operators give the allowed distant-center deformation."
+      },
+      {
+        "id": "permutation-groups",
+        "relation": "Uses",
+        "why": "The geometric subgroup is normal in the separately known arithmetic symmetric group."
+      }
+    ],
+    "questions": []
+  }
+]

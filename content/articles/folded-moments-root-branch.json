@@ -1,0 +1,169 @@
+[
+  {
+    "id": "folded-moments-root-branch",
+    "title": "Folded moments and one root branch",
+    "kind": "method",
+    "subject": "multivariate",
+    "level": "Advanced",
+    "field": "C[X,u] and C(u)",
+    "status": "Website proof",
+    "checked": "2026-12-09",
+    "summary": "For Pasternack’s centered Gram pencil, a signed moment decomposition controls the folded roots between positive integer parameters. Integer fibres complete the continuation of one real root branch, which meets a line often enough to force absolute irreducibility.",
+    "questionsAnswered": [
+      "How can continued orthogonality help prove irreducibility over a parameter field?",
+      "What keeps a root branch simple when the original measure changes sign?",
+      "How can one branch force an entire plane polynomial to be irreducible?"
+    ],
+    "prerequisites": [
+      "multivariate-irreducibility",
+      "orthogonal-families"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>The Pasternack proof in the atlas combines an explicit sign calculation with a geometric irreducibility argument. The parameter may leave the usual positive orthogonality range. After folding opposite roots by \\(Z=X^2\\), the continued moment functional separates into positive atoms on \\(Z>0\\) and a single signed measure on \\(Z\\le0\\). This arrangement gives positive orthogonality or quasi-orthogonality of order at most one, however many integer parameters have been crossed.</p><p>The folded roots consequently stay real and simple between integers; the integer-grid factorizations control the crossings themselves. One positive root can then be followed through enough prescribed points of a line to force its irreducible component to have the full degree.</p><p>The contribution is this sign-controlled continuation and its use to prove absolute irreducibility for the Pasternack–Gram pencil. The recurrence, the initial moment functional, folding, quasi-orthogonality and the degree bound are established ingredients, credited below.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "Absolute irreducibility in every degree, equations (P5.3)–(P5.13)"
+          }
+        ]
+      },
+      {
+        "id": "setting",
+        "title": "The polynomial and the conclusion",
+        "body": "<p>Use the monic recurrence</p>\\[ H_0=1,\\quad H_1=X,\\qquad H_{j+1}=XH_j+\\frac{j^2(j^2-u^2)}{4j^2-1}H_{j-1}. \\]<p>This is the centered Gram normalization of Pasternack’s polynomial. It lies in \\(\\mathbb Q[X,u^2]\\), is monic in \\(X\\), and has total degree \\(n\\). Write</p>\\[ H_n(X,u)=X^\\epsilon Q_m(X^2,u),\\qquad \\epsilon=n\\bmod2,\\quad m=\\lfloor n/2\\rfloor,\\qquad R_n=H_n/X^\\epsilon. \\]<div class=\"math-block theorem\"><p class=\"block-label\">Website theorem</p><p>For every \\(n\\ge2\\), \\(R_n\\) is irreducible in \\(\\mathbb C[X,u]\\). Hence it is irreducible over \\(\\mathbb C(u)\\) and over \\(\\mathbb Q(u)\\). Its total degree is \\(N=n-\\epsilon\\).</p></div><p>The parameter is free. This statement concerns a polynomial over a function field; the integer specializations used in the proof have explicit factorizations. The residuals at \\(n=0,1\\) are units.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "Equations (P5.1)–(P5.2) and the absolute-irreducibility theorem"
+          },
+          {
+            "key": "Koelink1996ContinuousHahn",
+            "locator": "§1, equations (1.3)–(1.5)",
+            "note": "Classical Pasternack normalization and orthogonality."
+          }
+        ]
+      },
+      {
+        "id": "signed-moments",
+        "title": "Put the change of sign on one side of zero",
+        "body": "<p>Define the polynomial moment functional by</p>\\[ L_u(e^{tX})=\\frac{\\sinh(ut)}{u\\sinh t}. \\]<p>For a positive integer \\(r\\), it is the uniform average over \\(r-1,r-3,\\ldots,1-r\\). The usual Gram orthogonality at all sufficiently large integers therefore implies \\(L_u(H_jH_k)=0\\) for \\(j\\ne k\\), identically in \\(u\\): each side is a polynomial in \\(u^2\\).</p><p>When \\(|v|<1\\), the polynomials \\(i^{-j}H_j(iY,v)\\) have positive recurrence coefficients. Favard’s theorem gives a positive symmetric measure on the real \\(Y\\)-axis. Its image under \\(Y\\mapsto-Y^2\\) is a positive measure \\(\\rho_v\\) of infinite support on \\((-\\infty,0]\\), with</p>\\[ L_v(f(X^2))=\\int f(Z)\\,d\\rho_v(Z). \\]<p>Now let \\(u>0\\) be nonintegral, and write \\(u=v+2k\\), where \\(-1<v<1\\), \\(v\\ne0\\), and \\(k\\ge0\\). Telescoping the hyperbolic sine gives the exact folded measure</p>\\[ L_u(f(X^2))=\\int f(Z)\\,d\\mu_u(Z),\\qquad \\mu_u=\\frac2u\\sum_{j=0}^{k-1}\\delta_{(u-1-2j)^2}       +\\frac vu\\,\\rho_v. \\]<p>Every atom displayed in the sum is strictly positive in location; when the sum is nonempty, the smallest unsquared location is \\(v+1>0\\). Thus \\(\\mu_u\\) is positive if \\(v>0\\), while \\(Z\\mu_u\\) is positive if \\(v<0\\). Multiplying by \\(Z\\) changes the sign of the negative-axis part while preserving the sign of the positive atoms.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "The moment functional, equations (P5.3)–(P5.8)"
+          },
+          {
+            "key": "Koelink1996ContinuousHahn",
+            "locator": "Equation (1.5) and the following historical discussion, p. 889; arXiv version, p. 3",
+            "note": "The initial orthogonality range and moment theory predate the atlas."
+          },
+          {
+            "key": "CostasSantosSanchezLara2009Extensions",
+            "locator": "Author version v5, §2, equations (4)–(6), pp. 5–6",
+            "note": "Earlier continuation through continuous Hahn contour orthogonality."
+          }
+        ]
+      },
+      {
+        "id": "uniform-root-control",
+        "title": "Keep quasi-orthogonality of order at most one",
+        "body": "<p>Even and odd degree require different measures. The precise choices are:</p><div class=\"table-wrap\"><table><thead><tr><th>Case</th><th>Positive measure</th><th>Degrees orthogonal to \\(Q_m\\)</th></tr></thead><tbody><tr><td>\\(n\\) even, \\(v>0\\)</td><td>\\(\\mu_u\\)</td><td>\\(0,\\ldots,m-1\\)</td></tr><tr><td>\\(n\\) odd, \\(v<0\\)</td><td>\\(Z\\mu_u\\)</td><td>\\(0,\\ldots,m-1\\)</td></tr><tr><td>\\(n\\) even, \\(v<0\\)</td><td>\\(Z\\mu_u\\)</td><td>\\(0,\\ldots,m-2\\)</td></tr><tr><td>\\(n\\) odd, \\(v>0\\)</td><td>\\(Z^2\\mu_u\\)</td><td>\\(0,\\ldots,m-2\\)</td></tr></tbody></table></div><p>All four measures have infinite support and all moments. For \\(m\\ge2\\), a monic real polynomial orthogonal to degrees at most \\(m-2\\) has the form \\(P_m+cP_{m-1}\\), where the \\(P_j\\) are the monic orthogonal polynomials of that positive measure and \\(c\\in\\mathbb R\\). Strict interlacing gives \\(m\\) distinct real roots. The case \\(m=1\\) is immediate.</p><p>Consequently every folded root is real and simple for every positive nonintegral \\(u\\). The orthogonality deficit is at most one and does not grow with the number \\(k\\) of parameter shifts. This uniformity is what the branch argument needs.</p><p>At an integer \\(1\\le r\\le n\\), the recurrence coefficient with index \\(r\\) vanishes and gives</p>\\[ H_n(X,r)= \\prod_{j=0}^{r-1}\\bigl(X-(r-1-2j)\\bigr)\\,T_{n-r}(X). \\]<p>Every nonzero root of the tail is simple and purely imaginary; when \\(n-r\\) is odd, the tail also has a simple root at zero. It meets the real grid only at zero, which is double exactly when \\(n\\) is even and \\(r\\) is odd. Folding makes that a simple \\(Z\\)-root; in odd degree the forced central root has already been removed. Thus the folded roots remain real and simple at integers too. For integers \\(r>n\\), ordinary positive real orthogonality gives the same conclusion.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "The folded roots are real and simple; equation (P5.9)"
+          },
+          {
+            "key": "TcheutiaJoosteKoepf2018Quasi",
+            "locator": "Lemma 1.1, p. 2; §4.3, Theorems 4.9–4.10, pp. 23–24",
+            "note": "The linear-combination criterion and earlier continuous Hahn parameter-shift results."
+          },
+          {
+            "key": "CostasSantosSanchezLara2009Extensions",
+            "locator": "Author version v5, Proposition 3 and Remark 4, p. 8",
+            "note": "The integer-grid factor and continuous Hahn tail."
+          }
+        ]
+      },
+      {
+        "id": "branch",
+        "title": "Follow one root through the grids",
+        "body": "<p>Order the folded roots increasingly. Their simplicity makes each one a real-analytic function of \\(u>0\\). In even degree,</p>\\[ Q_m(0,u)= \\prod_{j=1}^{m} \\frac{(2j-1)^2((2j-1)^2-u^2)}{4(2j-1)^2-1}; \\]<p>its positive parameter zeros are \\(1,3,\\ldots,2m-1\\), all simple. In odd degree, \\(Q_m(0,u)\\) has degree at most \\(m\\) in \\(u^2\\). Its signs at \\(u=r\\) are \\((-1)^{\\lfloor r/2\\rfloor}\\), so it has exactly one simple positive zero in each interval \\((2j-1,2j)\\), \\(1\\le j\\le m\\).</p><p>These are the only places where a folded root can change sign. Counting the positive roots on the integer grids shows that the largest folded root is positive for \\(u>1\\) in even degree and for \\(u\\ge2\\) in odd degree. Its positive square root \\(x(u)\\) is therefore a simple real root of \\(R_n\\) on a connected interval, and</p>\\[ x(r)=r-1\\quad(2\\le r\\le n),\\qquad \\lim_{u\\downarrow1}x(u)=0\\quad(n\\ \\text{even}). \\]<p>A simple root belongs to only one absolute irreducible factor. That factor cannot change along the connected branch: a change would require two factors to vanish at the same point, making the \\(X\\)-root multiple. The limiting endpoint in even degree is included by continuity; it need not itself be a simple \\(X\\)-root.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "A positive root branch, equations (P5.10)–(P5.12)"
+          }
+        ]
+      },
+      {
+        "id": "degree",
+        "title": "Let the line determine the degree",
+        "body": "<p>The restriction to the line \\(X=u-1\\) is</p>\\[ R_n(u-1,u)= \\frac{2^n}{\\binom{2n}{n}}\\, \\frac{\\prod_{j=1}^{n}(u-j)}{(u-1)^\\epsilon}. \\]<p>It is nonzero and has exactly \\(N=n-\\epsilon\\) distinct zeros. The branch just constructed meets all of them, including the limiting point \\(u=1\\) when \\(n\\) is even.</p><div class=\"math-block proof\"><p><strong>Degree argument.</strong> Let \\(A\\) be the irreducible factor containing the branch. Then \\(A(u-1,u)\\) vanishes at those \\(N\\) points. If \\(A\\) were proper, its total degree would be less than \\(N\\), so its restriction to the line would have to be identically zero. The line would then divide \\(A\\), hence \\(R_n\\), contradicting the displayed nonzero restriction. Therefore \\(A\\) is the whole polynomial up to a nonzero scalar.</p></div><p>Monicity in \\(X\\) excludes a nonconstant factor depending only on \\(u\\); Gauss’s lemma gives the corresponding function-field statements. The geometric degree argument is elementary. The work specific to this proof is keeping one branch simple and positive through every required specialization.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "The line-intersection argument, equation (P5.13)"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "What is retained from the literature",
+        "body": "<p>The moment functional and the initial orthogonality range are classical; Koelink’s historical account credits the earlier Bateman, Pasternack, Carlitz and Stieltjes work. Costas-Santos and Sánchez-Lara give the continuous Hahn continuation and the integer-grid factorization. Symmetric continuous Hahn polynomials can also be folded to Wilson polynomials, as recorded explicitly by Koornwinder and by Cunden, Mezzadri, O’Connell and Simm.</p><p>Wilson orthogonality already admits a continuous part and finitely many atoms for certain negative parameters. In its classical positive-measure extension, the negative parameter must have positive sums with the other three. Here the Wilson parameters are \\(((1+u)/2,(1-u)/2,1/2,0)\\) in even degree and \\(((1+u)/2,(1-u)/2,1/2,1)\\) in odd degree. The required sums fail for arbitrary positive \\(u\\). The added step is therefore the explicit sign repair and its uniform root control, rather than folding or the introduction of atoms.</p><p>Tcheutia, Jooste and Koepf study quasi-orthogonality produced by continuous Hahn parameter shifts. Their order depends on the shifts. For the specialized pencil here, the signed decomposition places all negative mass on one side of zero; the table above therefore keeps the required order at most one for every positive nonintegral parameter. This is a construction for these Pasternack polynomials, not an extension of their theorem to every continuous Hahn family.</p><p>The website proof then uses that uniform root control to place all points of one line section on the same irreducible component. This combined construction is the method highlighted here. Determining the full signed Galois group requires the further inertia, prime-cycle and finite arguments in the source chapter.</p>",
+        "citations": [
+          {
+            "key": "Koelink1996ContinuousHahn",
+            "locator": "§1, especially equation (1.5) and the subsequent historical account"
+          },
+          {
+            "key": "CostasSantosSanchezLara2009Extensions",
+            "locator": "Author version v5, §2, equations (4)–(6); Proposition 3 and Remark 4"
+          },
+          {
+            "key": "CundenEtAl2019Moments",
+            "locator": "§6.2, equations (6.16)–(6.17), p. 1119",
+            "note": "Earlier even/odd continuous Hahn to Wilson folding."
+          },
+          {
+            "key": "Koornwinder2018Quadratic",
+            "locator": "§2.4, Example 2.10, equations (2.29)–(2.30), author p. 11"
+          },
+          {
+            "key": "KoekoekSwarttouw1996Askey",
+            "locator": "§1.1, equation (1.1.3), printed p. 23; mixed Wilson orthogonality"
+          },
+          {
+            "key": "TcheutiaJoosteKoepf2018Quasi",
+            "locator": "§4.3, Theorems 4.9–4.10, pp. 23–24"
+          },
+          {
+            "key": "NguyenDang2026AtlasPasternack",
+            "locator": "Equations (P5.7)–(P5.13); subsequent full-group theorem"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "multivariate-irreducibility",
+        "relation": "Supplies a construction for",
+        "why": "A simple real branch forces one absolute irreducible component to have the total degree."
+      },
+      {
+        "id": "orthogonal-families",
+        "relation": "Uses and extends",
+        "why": "The signed continuation preserves enough root control outside the initial positive orthogonality range."
+      },
+      {
+        "id": "reciprocity",
+        "relation": "Connects to",
+        "why": "Folding opposite root pairs isolates the real-root argument; the signed Galois group is a separate step."
+      }
+    ],
+    "questions": []
+  }
+]

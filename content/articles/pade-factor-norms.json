@@ -1,0 +1,143 @@
+[
+  {
+    "id": "pade-factor-norms",
+    "title": "Padé resultants and truncated prime valuations",
+    "kind": "method",
+    "subject": "criteria",
+    "level": "Advanced",
+    "field": "Q",
+    "status": "Preprint method",
+    "checked": "2026-12-09",
+    "summary": "The complementary exponential Padé polynomial turns a hypothetical Laguerre factor into a nonzero integer resultant. Truncated local valuations and a complex root-gap estimate give a uniform factor obstruction.",
+    "questionsAnswered": [
+      "How can a Padé approximation constrain a factor whose roots are unknown?",
+      "Why retain the minimum of a root valuation and the exponential convergence threshold?",
+      "How does the resultant comparison reduce to the factor degree and constant term?"
+    ],
+    "prerequisites": [
+      "newton-polygons",
+      "archimedean-criteria"
+    ],
+    "sections": [
+      {
+        "id": "contribution",
+        "title": "The additional construction",
+        "body": "<p>A local estimate at an algebraic root is difficult to use uniformly when the root and its number field are unknown. A hypothetical rational factor supplies one piece of exact data: the product of its roots is an integer. The Laguerre construction turns the complementary exponential Padé polynomial into a nonzero integer resultant and compresses the local estimates into a quantity depending only on the factor’s degree and constant term.</p><p>The essential quantity is a truncated prime-valuation sum. Each prime contributes its actual constant-term valuation until the degree-dependent threshold is reached. Comparing the resulting lower bound with a complex integral estimate cancels the large constant-term contribution. What remains is a uniform obstruction to the existence of small-degree factors.</p><p>Padé approximation, nonzero integer norms, the exponential convergence radius and the product formula are classical. The highlighted step is their particular assembly into the factor inequality of Proposition 3.9. A later public preprint explicitly adapts this construction to binomial factorial moments.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 3.9, pp. 24–26, equations (3.14)–(3.22)"
+          },
+          {
+            "key": "VanRijn2026FactorialPreprint",
+            "locator": "§4, p. 10, paragraph preceding Lemma 14 and Lemma 14(5)"
+          }
+        ]
+      },
+      {
+        "id": "criterion",
+        "title": "The factor inequality and its exact scope",
+        "body": "<p>Use the monic normalization</p><p>\\[H_{n,s}(X)=\\sum_{j=0}^n\\binom nj(s)_{n-j}X^j,\\qquad (s)_k=s(s+1)\\cdots(s+k-1).\\]</p><p>Let \\(n\\geq3\\) and \\(s\\geq1\\) be integers. Suppose that \\(G\\in\\mathbb Q[X]\\) is a monic factor of degree \\(d\\geq1\\), and put \\(K=|G(0)|\\). Gauss’s lemma gives \\(G\\in\\mathbb Z[X]\\), and \\(K>0\\). Write \\(\\omega(K)\\) for the number of its distinct prime divisors and define</p><p>\\[T_d(K)=\\sum_{p\\mid K}\\min\\!\\left\\{v_p(K),\\frac{d}{p-1}\\right\\}\\log p.\\]</p><p>If \\(\\rho_0>0\\) is the unique solution of \\(\\log\\rho_0+\\rho_0=-1\\), the source proves</p><p>\\[\\boxed{\\log\\!\\bigl(\\rho_0(n+1)\\bigr)<\\frac{T_d(K)}d+\\frac{\\omega(K)\\log s}{n+1}.}\\]</p><p>When \\(s\\geq n+2\\), a second estimate gives</p><p>\\[\\boxed{\\frac{\\log s+\\log n}{2}-\\log2-\\frac12<\\frac{T_d(K)}d+\\frac{\\omega(K)\\log s}{n+1}.}\\]</p><p>The factor need not be irreducible. These are necessary conditions for any such factor, including the whole polynomial. Irreducibility requires a further contradiction for every possible proper degree; it does not follow from writing down this inequality alone.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Definition (1.1); Corollary 2.8, p. 11; Proposition 3.9, (3.14)–(3.16)"
+          }
+        ]
+      },
+      {
+        "id": "complement",
+        "title": "Construct a nonzero integer from the factor",
+        "body": "<p>Put \\(r=s-1\\), \\(P(Z)=H_{n,s}(-Z)\\) and \\(Q(Z)=H_{r,n+1}(Z)\\), with \\(H_{0,n+1}=1\\). The classical complementary Padé identity is</p><p>\\[e^Z\\frac{P(Z)}{n!}=\\sum_{j\\geq0}\\binom{n+r-j}{n}\\frac{Z^j}{j!}=\\frac{Q(Z)}{r!}+O(Z^{n+r+1}).\\]</p><p>The generalized binomial coefficients in the middle series are integers, and those with \\(r+1\\leq j\\leq n+r\\) vanish. Differentiating this relation and comparing the leading coefficient gives</p><p>\\[PQ'-P'Q-PQ=(-1)^{n+1}Z^{n+r}.\\]</p><p>A common root of \\(P\\) and \\(Q\\) would therefore be zero, but \\(P(0)\\ne0\\). Thus the complementary polynomial does not vanish at any root of \\(P\\).</p><p>Write the roots of \\(G\\) as \\(-M_1,\\ldots,-M_d\\). The polynomial \\((-1)^dG(-Z)\\) is monic and integral. Consequently</p><p>\\[\\mathcal R=\\operatorname{Res}\\bigl((-1)^dG(-Z),Q(Z)\\bigr)=\\prod_{i=1}^dQ(M_i)\\in\\mathbb Z\\setminus\\{0\\}.\\]</p><p>This makes the local comparison independent of a chosen irreducible factor field. The Wronskian identity is used to prove nonvanishing before any norm estimate is made.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 3.9, equations (3.17)–(3.18), pp. 24–25"
+          },
+          {
+            "key": "CullinanScheel2022",
+            "locator": "§1, equations (1.0.1)–(1.0.6), author pp. 1–2: the classical exponential Padé/Laguerre connection"
+          }
+        ]
+      },
+      {
+        "id": "local",
+        "title": "Retain both local valuation regimes",
+        "body": "<p>Fix a prime \\(p\\), extend \\(v_p\\) with \\(v_p(p)=1\\), and take a root with \\(e=v_p(M_i)>0\\). The number \\(e\\) may be fractional. If \\(s_p(r)\\) denotes the sum of the base-\\(p\\) digits of \\(r\\), the estimate needed is</p><p>\\[v_p(Q(M_i))\\geq(n+s)e-(n+1)\\min\\!\\left\\{e,\\frac1{p-1}\\right\\}-\\frac{s_p(r)}{p-1}.\\]</p><p>For \\(e>1/(p-1)\\), the exponential series converges at \\(M_i\\). Because \\(P(M_i)=0\\), the Padé relation expresses \\(Q(M_i)/r!\\) as a tail starting at degree \\(n+s\\). Legendre’s formula then gives the stronger bound \\((n+s)e-(n+s_p(r))/(p-1)\\).</p><p>For \\(0<e\\leq1/(p-1)\\), including the convergence boundary, the proof instead uses the finite polynomial expansion of \\(Q\\). For \\(0\\leq j\\leq r\\),</p><p>\\[je-v_p(j!)\\geq r\\!\\left(e-\\frac1{p-1}\\right).\\]</p><p>After adding \\(v_p(r!)=(r-s_p(r))/(p-1)\\), this is exactly the stated bound in the second regime. It also covers \\(r=0\\).</p><p>The local threshold is classical. What matters here is keeping the minimum through the factor norm:</p><p>\\[\\sum_{i:e_i>0}\\min\\!\\left\\{e_i,\\frac1{p-1}\\right\\}\\leq\\min\\!\\left\\{v_p(K),\\frac d{p-1}\\right\\},\\qquad e_i=v_p(M_i).\\]</p><p>The two upper bounds follow respectively from \\(\\sum_i e_i=v_p(K)\\) and from having at most \\(d\\) roots. Moreover \\(p^{s_p(r)/(p-1)}\\leq r+1=s\\): if \\(r\\) has digits \\(a_j\\), concavity gives \\(p^{a_j/(p-1)}\\leq a_j+1\\), while \\(\\prod_j(a_j+1)\\leq r+1\\) counts digitwise bounded integers.</p><p>All roots and all \\(Q(M_i)\\) are algebraic integers. Roots of valuation zero and primes not dividing \\(K\\) therefore make nonnegative contributions that can be omitted. Summing gives</p><p>\\[\\log|\\mathcal R|\\geq(n+s)\\log K-(n+1)T_d(K)-d\\,\\omega(K)\\log s.\\]</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 3.9, equations (3.19)–(3.21), p. 25"
+          },
+          {
+            "key": "Roy2019AdelicExponential",
+            "locator": "Lemma 3.1, equations (3.2)–(3.4), author pp. 10–11: the earlier exponential cutoff"
+          }
+        ]
+      },
+      {
+        "id": "complex",
+        "title": "Compare with the complementary integral",
+        "body": "<p>The same \\(Q\\) has a gamma-integral representation. For \\(R_i=|M_i|>s\\), it yields</p><p>\\[|Q(M_i)|\\leq\\frac{R_i^r}{n!}\\int_0^\\infty t^ne^{-t}(1+t/R_i)^r\\,dt\\leq\\frac{R_i^{n+s}}{(R_i-r)^{n+1}}.\\]</p><p>Corollary 2.8 supplies the uniform root gap \\(R_i-r>\\rho_0(n+1)\\). Multiplying over the factor roots, using \\(\\prod_iR_i=K\\), gives</p><p>\\[\\log|\\mathcal R|<(n+s)\\log K-d(n+1)\\log\\!\\bigl(\\rho_0(n+1)\\bigr).\\]</p><p>The term \\((n+s)\\log K\\) occurs on both sides of the comparison and cancels. Division by \\(d(n+1)\\) proves the first factor inequality. Strictness remains valid when \\(r=0\\), because the root-gap estimate is strict.</p><p>For \\(s\\geq n+2\\), the source replaces the exponential majorant by the tangent-line bound</p><p>\\[\\log(1+x)\\leq\\phi(v)+\\frac{x}{1+v},\\qquad\\phi(v)=\\log(1+v)-\\frac{v}{1+v}\\leq\\frac{v^2}{2}.\\]</p><p>With \\(v=\\sqrt{(n+1)/r}\\leq1\\), the corresponding denominator is greater than \\(\\sqrt{sn}/(2\\sqrt{\\mathrm e})\\), where \\(\\mathrm e\\) is the base of natural logarithms. The same cancellation gives the second inequality. This improvement is what makes the obstruction effective when the parameter grows with the degree.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Corollary 2.8; Proposition 3.9, p. 26, especially (3.22)"
+          }
+        ]
+      },
+      {
+        "id": "use",
+        "title": "What the inequality contributes to irreducibility",
+        "body": "<p>The bound retains substantially more information than the number of prime divisors alone. Once \\(v_p(K)\\geq d/(p-1)\\), larger valuations at that prime do not increase its contribution. The available prime contribution can therefore be bounded using only \\(\\log K\\), \\(d\\) and explicit prime estimates.</p><p>For example, Lemma 3.15 uses the root annulus and this factor inequality to prove that, when \\(\\log n\\geq10000\\), \\(s\\geq n^{5/2}\\) and \\(A=\\log(s+n)/\\log n\\), every rational factor has</p><p>\\[d>\\frac{n}{16A}.\\]</p><p>The paper combines this lower bound with a separate root-energy argument and the finite-fibre trace bound to obtain uniform eventual irreducibility. Those inputs remain distinct. Proposition 3.9 itself is a uniform obstruction for the positive integral family; it does not enumerate the eventual theorem’s finite exceptional set, establish its emptiness, or classify the Galois group.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Lemma 3.15, p. 29; Proposition 3.21, p. 32"
+          }
+        ]
+      },
+      {
+        "id": "earlier-work",
+        "title": "Earlier methods and a documented later use",
+        "body": "<p>Cullinan–Scheel already identifies the exponential Padé pair with negative-integral Laguerre polynomials and studies its arithmetic through Newton polygons and group criteria. The Padé identification is therefore an input to this construction.</p><p>Roy’s adelic approximation work provides a closer methodological comparison. Lemma 3.1 separates the same exponential convergence regimes, and Proposition 11.1 uses truncated local factors together with the product formula. The complex/local comparison and clipping at the exponential radius are established techniques.</p><p>The additional step in Proposition 3.9 is the uniform obstruction attached to an arbitrary rational factor: the complementary resultant is nonzero, the sum over unknown roots is bounded by \\(T_d(|G(0)|)\\), and the complex denominator cancels the main constant-term term. The resulting inequality depends on explicit polynomial and factor data, without unspecified constants depending on an unknown algebraic root.</p><p>Van Rijn’s public preprint supplies direct evidence that this construction transfers beyond its original family. The paragraph before Lemma 14 explicitly attributes its resultant/local-estimate comparison to Nguyen-Dang’s Proposition 3.9. Lemma 14(5) retains the truncated sum and the prime-count loss for binomial factorial moments. This supports the attribution of the specific construction; it is not an independent verification of that preprint’s entire theorem. The bibliography records a discrepancy between the served PDF’s version label and its record URL.</p>",
+        "citations": [
+          {
+            "key": "CullinanScheel2022",
+            "locator": "§1, equations (1.0.1)–(1.0.6); §2"
+          },
+          {
+            "key": "Roy2019AdelicExponential",
+            "locator": "Lemma 3.1, pp. 10–11, and Proposition 11.1, pp. 25–27, arXiv v1"
+          },
+          {
+            "key": "NguyenDang2026UniformLaguerre",
+            "locator": "Proposition 3.9, pp. 24–26"
+          },
+          {
+            "key": "VanRijn2026FactorialPreprint",
+            "locator": "§4, p. 10, introduction and Lemma 14(5); PDF served by the v1 record, accessed 9 December 2026"
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "id": "finite-fibre-traces",
+        "relation": "Complements",
+        "why": "The trace criterion restricts the parameter range; the Padé inequality restricts possible factor degrees within it."
+      },
+      {
+        "id": "laguerre",
+        "relation": "Applies to",
+        "why": "The negative-integral Laguerre family supplies the complementary Padé pair."
+      },
+      {
+        "id": "archimedean-criteria",
+        "relation": "Combines with local arithmetic",
+        "why": "A gamma integral and a uniform root gap give the complex side of the nonzero integer-resultant comparison."
+      }
+    ],
+    "questions": []
+  }
+]
