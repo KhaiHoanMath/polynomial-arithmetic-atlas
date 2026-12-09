@@ -4,10 +4,67 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 9 December
-2026 contains 76 articles, 120 questions, 456 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 473 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
+
+## Complete fixed families · 9 December 2026
+
+The five fixed Jacobi pairs `(a,0)` and `(0,a)`, `1 <= a <= 5`, are now
+proved irreducible in every positive degree. Their exact groups are `S_n`,
+except `C_3` at `(a,n)=(4,3)`. The corresponding Zernike residuals are also
+irreducible in every degree, with group `C_2 wr S_n` except `C_4` at `(2,2)`
+and `C_2^3 semidirect C_3` at `(4,3)`. The latter has order 24 and is isomorphic
+to `C_2 x A_4`.
+
+The complete statements and proofs are in the
+[Radau](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/radau-endpoint-complete-groups.html),
+[parameter two](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-two-zero-complete-groups.html),
+[parameter three](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-three-zero-complete-groups.html),
+[parameter four](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-four-zero-complete-groups.html), and
+[parameter five](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jacobi-five-zero-complete-groups.html)
+chapters. They include explicit infinite-range inequalities, exact finite
+certificates, and separate proofs of every signed group and exception. The
+finite irreducibility bridges contain 924 modular reductions and 3,989
+certified factors. Two separately scoped catalogue records are Proved; the
+unrestricted Jacobi and Zernike records remain Partial.
+
+The [unbounded windmill theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/windmill-unbounded-groups.html)
+determines the exact alternating or symmetric group of `(1+pX)^n+X` for every
+odd prime `p`, whenever `n > 2`, `n = 2 mod 8`, and every prime divisor of
+`n-1` is `3` or `5 mod 8`. It includes all degrees `33^s+1`, `s >= 1`, and
+the uniformly symmetric degrees `65^(2s+1)+1`, `s >= 0`. The separate
+[degree-34 chapter](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/windmill-thirty-four.html)
+proves an explicit alternating example, including the required 53-digit prime
+by a recursive Pocklington certificate.
+
+The current edition also retains the concurrent Taylor, Radau, Kaneko–Zagier,
+and Tutte completions. Independent audits supply fuller proof and computation
+records for the Catalan and central-binomial sequences, all four Kaneko–Zagier
+families, and normalized rational geometric-sum pencils. These audits are
+attributed to the existing manuscripts, with their unrefereed status retained.
+See the [review record](literature/reviews/2026-12-09-fixed-jacobi-windmill.md).
+
+The ten additional verification programs are:
+
+```sh
+python3 scripts/check_radau_endpoint_complete.py
+python3 scripts/check_jacobi02_complete.py
+python3 scripts/check_jacobi03_complete.py
+python3 scripts/check_jacobi04_complete.py
+python3 scripts/check_jacobi05_complete.py
+python3 scripts/check_taylor_complete.py
+python3 scripts/check_kaneko_zagier_complete.py
+python3 scripts/check_normalized_geometric_complete.py
+python3 scripts/check_windmill_thirty_four.py
+python3 scripts/check_windmill_unbounded.py
+```
+
+The five fixed Jacobi and two windmill checkers use only the standard library.
+The Taylor verifier uses `python-flint`; the KZ driver documents its pinned
+original source scripts and independent recomputation in `scripts/kaneko_zagier/`.
+All ten programs run in the publication and validation workflows.
 
 ## Method contributions · 9 December 2026
 
@@ -44,7 +101,7 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 479 scoped family records and 85 proof chapters. The
+The current edition has 485 scoped family records and 110 proof chapters. The
 8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:
 

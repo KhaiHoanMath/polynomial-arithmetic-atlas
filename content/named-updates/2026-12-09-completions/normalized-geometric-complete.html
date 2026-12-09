@@ -1,0 +1,257 @@
+<section aria-labelledby="normalized-geometric-theorem">
+<h2 id="normalized-geometric-theorem">Every normalized rational polynomial coefficient</h2>
+<p>Write
+\[
+ A_d(X)=X+X^2+\cdots+X^{d-1},\qquad
+ F_{d,H}(X,Y)=X^d+H(Y)\bigl(Y+A_d(X)\bigr).
+\tag{NG.1}
+\]
+The parameter \(Y\) is transcendental. A polynomial \(H\) is <em>normalized</em> when \(H(0)=1\).</p>
+<p><strong>Complete theorem.</strong> For every integer \(d\ge3\) and every \(H\in\mathbb Q[Y]\) with \(H(0)=1\), the polynomial \(F_{d,H}\) is absolutely irreducible and
+\[
+ \operatorname{Gal}(F_{d,H}/\overline{\mathbb Q}(Y))
+ =\operatorname{Gal}(F_{d,H}/\mathbb Q(Y))=S_d.
+\tag{NG.2}
+\]
+The action is the natural action on all \(d\) roots. The splitting field is regular over \(\mathbb Q\). The same geometric and arithmetic groups occur after extending the constant field to any characteristic-zero field. There is no bound on \(d\), \(\deg H\), the coefficients, or their denominators.</p>
+<p>The theorem and the two discriminant obstructions below are due to Khai-Hoan Nguyen-Dang, in the supplied manuscript <em>Galois groups of geometric-sum pencils</em>, Theorem 1.1 and §§2.1–2.2. The present chapter gives the complete proof, with an independent audit dated 9 December 2026. This is an <strong>unrefereed proof</strong>; the audit is not a new discovery or a claim of journal publication. The constant case is the classical geometric-sum calculation of <a href="https://mathoverflow.net/questions/74989/a-family-of-polynomials-with-symmetric-galois-group/75367">Elkies</a>. The sole classification input is <a href="https://arxiv.org/pdf/1209.5169">Jones, Theorem 1.2(2), p. 2</a>, which records Müller's classification of primitive groups containing a cycle with one fixed point. That input uses the classification of finite simple groups.</p>
+<p>The hypothesis on the coefficient field matters. For arbitrary \(H\in\mathbb C[Y]\), the proof gives the precise possible projective exception stated below; it does not settle every complex coefficient. The polynomial hypothesis also matters: the normalized rational function \(H=1/(1-Y)\) gives
+\[
+ F_{d,H}=(1+X+\cdots+X^{d-1})
+ \left(X+\frac{Y}{1-Y}\right),
+\]
+which is reducible.</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-irreducibility">
+<h2 id="normalized-geometric-irreducibility">Absolute irreducibility over every field</h2>
+<p><strong>Proposition.</strong> Let \(k\) be any field, \(d\ge3\), and \(0\ne H\in k[Y]\). Then \(F_{d,H}\) is absolutely irreducible, with the unique exception
+\[
+ d=3,\qquad H=Y,\qquad
+ F_{3,Y}=(X+Y)(X^2+Y).
+\tag{NG.3}
+\]
+This factorization remains the exceptional factorization in every characteristic.</p>
+<p><strong>Proof.</strong> Replace \(k\) by its algebraic closure and put \(q=d-1\). If \(H\) is a nonzero constant, the polynomial is linear in \(Y\) with an invertible coefficient and is irreducible. Suppose \(m=\deg H\ge1\), and use the valuation at infinity on \(k(Y)\), normalized by \(v(Y)=-1\). The lower Newton polygon in \(X\) has vertices
+\[
+ (0,-m-1),\qquad(q,-m),\qquad(d,0).
+\tag{NG.4}
+\]
+There are \(q\) roots of valuation \(-1/q\) and one root of valuation \(-m\), counted with multiplicity. In a monic factor, let \(u\) roots have the first valuation and let \(v_0\in\{0,1\}\) record the second. The constant coefficient has the integral valuation \(-u/q-mv_0\), so \(q\mid u\). A proper factorization therefore has a linear factor.</p>
+<p>Its root \(B\in k(Y)\) belongs to \(k[Y]\), because \(F_{d,H}\) is monic and \(k[Y]\) is integrally closed. It is the root of valuation \(-m\), so \(\deg B=m\). Set \(E=Y+B+\cdots+B^q\). The equation \(F_{d,H}(B,Y)=0\) is
+\[
+ HE=-B^d. \tag{NG.5}
+\]
+We have \(\deg E=mq\). Any zero \(a\) of \(E\) is a zero of \(B\) by (NG.5), and then the definition of \(E\) gives \(a=0\). Hence \(E=cY^{mq}\) for some \(c\ne0\), and \(B(0)=0\). Differentiating at zero gives \(B'(0)=-1\), so \(B\) has a simple zero there, including in positive characteristic. Taking orders at zero in (NG.5) gives
+\[
+ \operatorname{ord}_0(H)+mq=d.
+\]
+Since \(q=d-1\ge2\), this forces \(m=1\). Thus \(B=-Y\). But
+\[
+ E=Y^2-Y^3+\cdots+(-Y)^q
+\]
+has order exactly two at zero, whereas \(E=cY^q\). Therefore \(q=2\), and (NG.5) gives \(H=Y\). Conversely, (NG.3) is the displayed factorization, and its two factors are absolutely irreducible, being linear in \(Y\). This proves the proposition. In particular, every normalized coefficient is covered by absolute irreducibility. \(\square\)</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-inertia">
+<h2 id="normalized-geometric-inertia">The long cycle and the small finite collisions</h2>
+<p>For the group argument, work first over \(\mathbb C\), assume \(H(0)=1\), and put \(q=d-1\). Statements over other algebraically closed characteristic-zero fields follow by embedding the finitely generated coefficient field into \(\mathbb C\) and extending algebraically closed constants.</p>
+<h3>Infinity gives a cycle fixing one root</h3>
+<p>For nonconstant \(H\), the two Newton segments (NG.4) yield \(q\) branches with \(X^q\sim-Y\) and one branch with \(X\sim-H(Y)\). Substituting \(Y=t^{-q}\), \(X=t^{-1}U\), the initial equation of the first branches is \(U^q+1=0\). Its roots are simple. Hensel lifting gives \(q\) Puiseux expansions, and a generator of inertia permutes their leading coefficients cyclically. The large branch is unramified: substituting \(X=HU\), dividing by \(H^d\), and reducing at infinity gives \(U^q(U+1)\), whose root \(-1\) is simple. Thus inertia at infinity is a \(q\)-cycle fixing the large root.</p>
+<p>Absolute irreducibility makes the group transitive. The stabilizer of the fixed root contains this \(q\)-cycle and therefore acts transitively on all remaining roots. The group is doubly transitive, hence primitive.</p>
+<h3>A finite collision moves at most four roots</h3>
+<p>Fix a finite value \(y\) with \(yH(y)\ne0\), write \(h=H(y)\), and let \(f(X)=F_{d,H}(X,y)\). With
+\[
+ a=h-1,\qquad b=h(y-1),\qquad c=hy,
+\]
+we have
+\[
+ Q(X)=(X-1)f(X)=X^{d+1}+aX^d+bX-c.
+\]
+Direct calculation gives
+\[
+ \begin{aligned}
+ ((d+1)X+da)Q-X(X+a)Q'
+ &=dbX^2+\bigl((d-1)ab-(d+1)c\bigr)X-dac,\\
+ Q''&=dX^{d-2}\bigl((d+1)X+(d-1)a\bigr).
+ \end{aligned}
+\tag{NG.6}
+\]
+The quadratic on the first right side is nonzero, since \(c\ne0\). All multiple roots of \(Q\) are zeros of it. Zero itself is not a root of \(Q\). The second identity shows that a nonzero root has multiplicity at most three. At a triple root, differentiation of the first identity makes the quadratic and its derivative vanish; this uses up the quadratic's two multiplicities, so no other multiple root occurs. Dividing out the artificial factor \(X-1\) can only reduce these multiplicities.</p>
+<p>The roots of \(f\) therefore have either one cluster of size at most three or two clusters of size two. Local inertia is cyclic in characteristic zero and acts within these clusters. Its possible cycle types are
+\[
+ 1,\qquad(2),\qquad(3),\qquad(2,2).
+\tag{NG.7}
+\]
+In particular, an odd inertia permutation at such a point is a single transposition. A primitive group containing a transposition is \(S_d\): the connected components of the graph of all its conjugate transpositions are blocks, so primitivity makes that graph connected and its edge transpositions generate \(S_d\).</p>
+<h3>The normalized constant case</h3>
+<p>If \(H\) is constant, it is 1. Put \(g=1+X+\cdots+X^d\), so \(F_{d,1}=g-1+Y\). Differentiating \((X-1)g=X^{d+1}-1\) gives
+\[
+ g+(X-1)g'=(d+1)X^d,\qquad
+ 2g'+(X-1)g''=d(d+1)X^{d-1}.
+\]
+A critical point \(\alpha\) is neither zero nor one, and the second identity gives \(g''(\alpha)\ne0\). Its critical value \(c=g(\alpha)\) is nonzero, and the first identity and geometric-sum relation give
+\[
+ c=(d+1)\alpha^d,\qquad
+ \alpha=\frac{(d+1)(c-1)}{dc}.
+\]
+The critical values are distinct. Every finite branch inertia is therefore a transposition; these generate the monodromy of the connected polynomial cover. The group is \(S_d\). This is Elkies's geometric-sum argument, also presented in <a href="https://arxiv.org/pdf/2510.05658">Goodall–Jouve–Sereni, Lemma 4.6</a>.</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-discriminant">
+<h2 id="normalized-geometric-discriminant">Two exact discriminant obstructions</h2>
+<p>There is a polynomial \(\mathcal D_d(h,Y)\in\mathbb Z[h,Y]\) such that
+\[
+ \operatorname{disc}_X\bigl(X^d+h(Y+A_d(X))\bigr)
+   =h^q\mathcal D_d(h,Y).
+\tag{NG.8}
+\]
+Write \(s=(-1)^{q(q-1)/2}\), and let \(R_H=\mathcal D_d(H(Y),Y)\). The needed identities are
+\[
+ \begin{aligned}
+ \mathcal D_d(0,Y)&=(-1)^{dq/2}d^dY^q,\\
+ \mathcal D_d(1,0)&=s d^{d-2},\\
+ \gcd(H,R_H)&=1,\qquad R_H(0)=s d^{d-2},\\
+ \deg R_H&=mq+q-1,\qquad
+ \operatorname{lc}(R_H)=s q^q h_m^q
+ \quad(m=\deg H\ge1,\ h_m=\operatorname{lc}H).
+ \end{aligned}
+\tag{NG.9}
+\]
+For completeness, the initial polynomial at \(h=0\), after setting \(X=h^{1/d}Z\), is \(Z^d+Y\). Its discriminant gives the first identity and the exact factor \(h^q\) in (NG.8). At \((h,Y)=(1,0)\), the roots are zero and the nonidentity \(d\)-th roots of unity; differentiating \((X^d-1)/(X-1)\) at these roots gives the second identity. At a zero \(\alpha\) of \(H\) of order \(e\), normalization implies \(\alpha\ne0\). The initial equation after \(X=(Y-\alpha)^{e/d}Z\) is \(Z^d+u\alpha=0\), with \(u\ne0\). All root differences have valuation \(e/d\), so the full discriminant has order exactly \(eq\). This proves the coprimality in (NG.9) and shows that inertia there is the \(e\)-th power of a \(d\)-cycle. Finally, at infinity the pairwise differences of the \(q\) small roots contribute \(s q^qY^{q-1}\), and their differences from the large root contribute \(H^{2q}\). Dividing by \(H^q\) gives the last line of (NG.9).</p>
+<p>If \(d\) is odd, or if \(m\) is odd, the degree \(mq+q-1\) is odd. Then \(R_H\) has an odd-order zero. By (NG.9), this is away from \(YH=0\). The sign of local inertia is the parity of the discriminant order, so (NG.7) gives a transposition and the group is \(S_d\). It remains to handle even \(d\) and even \(m\).</p>
+<h3>The finite-algebra norm obstruction</h3>
+<p><strong>Lemma.</strong> Let \(k\) have characteristic zero, let \(d\ge4\) be even, and let \(H\in k[Y]\) satisfy \(H(0)=1\). If \(q=d-1\) is not a square in \(k\), then \(R_H\) is not a square over the algebraic closure of \(k\), and the geometric group is \(S_d\).</p>
+<p><strong>Proof.</strong> The constant case is already settled. Suppose that \(R_H\) is a geometric square. Its value at zero is \(s d^{d-2}\), so normalize a square root of \(R_H/s\) to have constant coefficient \(d^{(d-2)/2}\). Comparing coefficients successively in its square shows that every coefficient lies in \(k\). Thus
+\[
+ R_H=sV^2,\qquad V\in k[Y].
+\tag{NG.10}
+\]
+Because \(q\) is odd, the first identity of (NG.9) is \(\mathcal D_d(0,Y)=-sd^dY^q\). In the finite algebra \(B=k[Y]/(H)\), equation (NG.10) gives
+\[
+ \left(\frac{V}{d^{d/2}Y^{(q-1)/2}}\right)^2=-Y.
+\tag{NG.11}
+\]
+Division by \(Y\) is legitimate because \(H(0)=1\). Take the algebra norm, defined as the determinant of multiplication on the finite-dimensional \(k\)-vector space \(B\). It is multiplicative even when \(H\) has repeated factors. The constant coefficient of the monic polynomial \(H/h_m\) gives
+\[
+ N_{B/k}(-Y)=1/h_m.
+\]
+Consequently \(h_m\) is a square in \(k\). Comparing leading coefficients in (NG.10) and (NG.9) then gives
+\[
+ \operatorname{lc}(V)^2=q^q h_m^q.
+\]
+As \(q\) is odd, this forces \(q\) to be a square in \(k\), a contradiction. A nonsquare \(R_H\) has an odd-order zero away from \(YH=0\), so the inertia argument proves \(S_d\). \(\square\)</p>
+<h3>A polynomial square coefficient cannot give a square residual</h3>
+<p><strong>Lemma.</strong> If \(d\ge4\) is even and \(A\in\mathbb C[Y]\), then
+\[
+ \mathcal D_d(A(Y)^2,Y)
+ \text{ is not a square in }\mathbb C(Y).
+\tag{NG.12}
+\]
+No normalization is needed in this lemma.</p>
+<p><strong>Proof.</strong> First take number-field coefficients and suppose that \(\mathcal D_d(A^2,Y)=sV^2\). A rational square root of a polynomial is a polynomial, and its coefficients are algebraic by comparison from the leading coefficient downward; enlarge the number field \(k\) to contain them. Since \(q=d-1\ge3\) is odd, choose an odd rational prime \(p\mid q\). Choose a place of \(k\) over \(p\), with uniformizer \(\pi\), residue field \(\kappa\), and integer-normalized valuation \(v\). Write
+\[
+ \mathcal D_d(h,Y)=\sum_{i=0}^q c_i(Y)h^i,
+ \qquad L_q(Y)=c_q(Y).
+\]
+The universal discriminant has the following properties:
+\[
+ \begin{aligned}
+ L_q(Y)&=\operatorname{disc}_X(A_d(X)+Y),\\
+ \deg c_i&\le q-1\quad(i\ge1),\qquad
+ c_0(Y)=-sd^dY^q,\\
+ \overline{L_q}(Y)&=sY^{q-2}\quad\text{in }\kappa[Y].
+ \end{aligned}
+\tag{NG.13}
+\]
+Here bars denote reduction. For the first equality, let \(h\) tend to infinity: one root is asymptotic to \(-h\), and the others tend to the roots of \(A_d+Y\). The full discriminant has top \(h\)-degree \(2q\), with the stated coefficient, and (NG.8) removes \(h^q\). A monic degree-\(d\) discriminant has degree \(q\) in its constant coefficient, with top term \((-1)^{dq/2}d^d(hY)^q\). This proves the remaining degree bounds and the formula for \(c_0\).</p>
+<p>To check the reduction formula directly, \(p\mid q\) gives
+\[
+ \overline{A_d'}(X)=\frac{1-X^q}{(X-1)^2}.
+\]
+This is a degree-\(q-2\) polynomial with leading coefficient \(-1\). Every root \(\beta\), with multiplicity, satisfies \(\beta^q=1\) and \(\overline{A_d}(\beta)=0\). This includes \(\beta=1\), where \(A_d(1)=q=0\). The resultant formula for the discriminant therefore gives \(\overline{L_q}=sY^{q-2}\). This argument also covers \(p^2\mid q\); no squarefreeness of \(1-X^q\) is assumed.</p>
+<p>If \(A=0\), equation (NG.12) is immediate from the odd degree \(q\) of \(c_0\). Otherwise extend \(v\) to the Gauss valuation on \(k[Y]\), the minimum of the coefficient valuations, and put \(t=v(A)\).</p>
+<p>If \(t\ge0\), then \(A\) and \(H=A^2\) are integral. Since \(\mathcal D_d(H,Y)=sV^2\) is integral, \(V\) is integral too. If \(\overline H\) has positive degree \(m'\), then \(m'\) is even and at least two. By (NG.13), the unique term of largest degree in \(\mathcal D_d(\overline H,Y)\) has degree
+\[
+ qm'+q-2.
+\]
+This exceeds both \((q-1)m'+q-1\), the upper bound for every lower positive power of \(h\), and \(q\), the degree of \(c_0\). The resulting degree is odd, contradicting the reduced square equation. If \(\overline H\) is constant, including zero, the degree is instead exactly \(q\), with nonzero leading coefficient \(-sd^d\); it is again odd. Thus \(t\ge0\) is impossible.</p>
+<p>If \(t&lt;0\), the term \(L_qH^q\) uniquely has the smallest Gauss valuation \(2qt\): the coefficients \(c_i\) are integral, \(L_q\) has valuation zero by (NG.13), and every lower power of \(H\) has larger valuation. Hence \(v(V)=qt\). Put
+\[
+ A_* =\pi^{-t}A,\qquad V_* =\pi^{-qt}V.
+\]
+Both have Gauss valuation zero. Divide the square equation by \(\pi^{2qt}\) and reduce. After cancelling \(s\), it becomes
+\[
+ Y^{q-2}\overline{A_*}^{\,2q}=\overline{V_*}^{\,2}.
+\tag{NG.14}
+\]
+The left side has odd order at \(Y=0\), since \(q-2\) is odd and \(\overline{A_*}\ne0\); the right side has even order. This contradiction proves the lemma over number fields, including at ramified places and for arbitrary denominators.</p>
+<p>Finally suppose that complex polynomials \(A,V\) contradicted the lemma. Fix their degrees and equate coefficients in \(\mathcal D_d(A^2,Y)=sV^2\). These are finitely many polynomial equations over \(\mathbb Q\). A complex solution means that their ideal is proper, so the weak Nullstellensatz over \(\overline{\mathbb Q}\) gives a solution with algebraic coefficients. Those coefficients lie in a number field, contradicting the result just proved. This proves (NG.12). \(\square\)</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-completion">
+<h2 id="normalized-geometric-completion">Completing the group in every rational case</h2>
+<p>For every normalized complex polynomial \(H\), the full discriminant of \(F_{d,H}\) is nonsquare. Indeed, odd \(d\) and the constant case already have group \(S_d\). For even \(d\), equations (NG.8)–(NG.9) give
+\[
+ \operatorname{disc}_X F_{d,H}=H^qR_H,
+ \qquad q\text{ odd},\qquad\gcd(H,R_H)=1.
+\]
+If this were a square in \(\mathbb C(Y)\), every zero of both \(H\) and \(R_H\) would have even multiplicity. Constants are squares over \(\mathbb C\), so \(H=A^2\) and \(R_H\) would both be squares, contradicting (NG.12). The geometric group therefore contains an odd permutation.</p>
+<p>For nonconstant \(H\), this primitive group also contains a \((d-1)\)-cycle. By Jones's Theorem 1.2(2), a primitive group of degree \(d\) containing such a cycle, and not containing \(A_d\), is in one of the following classes: an affine group of prime-power degree; \(\operatorname{PSL}_2(p)\) or \(\operatorname{PGL}_2(p)\) on \(p+1\) points for a prime \(p\ge5\); or \(M_{11},M_{12},M_{24}\) in degrees \(12,12,24\), respectively.</p>
+<p>We only need even \(d\), since odd \(d\) was already settled. An affine group of even degree \(2^a\) embeds in \(\operatorname{AGL}_a(2)\), including its possible field automorphisms, which are \(\mathbb F_2\)-linear. For \(a\ge3\), every translation is a product of \(2^{a-1}\) transpositions and every linear transvection is a product of \(2^{a-2}\) transpositions. Translations and transvections generate the affine group, so it consists of even permutations. In degree four, a transitive subgroup containing a three-cycle is \(A_4\) or \(S_4\), and the odd permutation selects \(S_4\). The listed Mathieu groups and \(\operatorname{PSL}_2(p)\) are nonabelian simple, so their sign homomorphisms are trivial. Finally, a group containing \(A_d\) and an odd permutation is \(S_d\).</p>
+<p>The only possible proper geometric group is consequently
+\[
+ d=p+1,\qquad p\ge5\text{ prime},\qquad
+ G=\operatorname{PGL}_2(p)
+\tag{NG.15}
+\]
+in its natural action on \(\mathbb P^1(\mathbb F_p)\). If \(H\in\mathbb Q[Y]\), the finite-algebra norm lemma rules this out, because \(q=p\) is not a square in \(\mathbb Q\). This proves geometric \(S_d\) in every normalized rational case. The arithmetic group is a subgroup of \(S_d\) containing the geometric group, so it is also \(S_d\), and the constant field is \(\mathbb Q\). The proof of (NG.2) is complete.</p>
+<h3>What is proved over other coefficient fields</h3>
+<p>For every characteristic-zero field \(k\) and normalized \(H\in k[Y]\), the splitting field is regular over \(k\). To verify this even in the possible case (NG.15), note that \(S_d\) and \(\operatorname{PGL}_2(p)\) are self-normalizing in their respective symmetric groups. For the projective group, compose a normalizing permutation with a projective transformation so that it fixes \(\infty,0,1\). It normalizes the stabilizer of \(\infty\) and its unique Sylow-\(p\) subgroup, the translations of \(\mathbb F_p\). Fixing zero then makes it additive, and fixing one makes it the identity. Since the geometric group is normal in the arithmetic group, self-normalization forces equality and proves regularity.</p>
+<p>Thus a proper group can occur only in (NG.15), with \(\sqrt p\in k\), and with \(H\) a nonsquare polynomial of positive even degree. In particular, every normalized polynomial over an odd-degree number field or an imaginary quadratic field has group \(S_d\). Every normalized complex polynomial with \(d\ne p+1\) for an odd prime \(p\ge5\) also has group \(S_d\), as does every normalized polynomial square. Whether the exceptional projective case occurs over \(\mathbb C\) remains unresolved in this chapter. The earlier finiteness theorem and degree bounds for possible complex exceptions retain their separate proofs in <a href="geometric.html">the geometric-sum chapter</a>.</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-tutte">
+<h2 id="normalized-geometric-tutte">Thick-edge cycles and every uniform parallel extension</h2>
+<p><strong>Corollary.</strong> Let \(k\) have characteristic zero, and let \(d,j,m\ge1\). Replace the successive edges of a cycle on \(d+1\) vertices by parallel bundles of sizes
+\[
+ m,\ldots,m,mj.
+\]
+The two-edge cycle is allowed when \(d=1\). Its Tutte polynomial is irreducible as a polynomial in \(X\) over \(\overline k(Y)\), and its geometric and arithmetic groups are \(S_d\). When \(m=1\), its group in the other variable is \(S_j\). These are complete statements for all three positive integer parameters.</p>
+<p><strong>Proof.</strong> Put \(S_j(Y)=1+Y+\cdots+Y^{j-1}\). For one thick edge, deletion–contraction gives
+\[
+ \begin{aligned}
+ T_{d,j}(X,Y)
+ &=X^d+S_j(Y)\bigl(Y+A_d(X)\bigr)\\
+ &=S_d(X)S_j(Y)+X^d+Y^j-1
+ =T_{j,d}(Y,X).
+ \end{aligned}
+\tag{NG.16}
+\]
+The first formula is <a href="https://arxiv.org/pdf/2510.05658">Goodall–Jouve–Sereni, §4.4, equation (9)</a>. For \(d\ge3\), (NG.2) applies to the rational normalized coefficient \(H=S_j\). For \(d=1\) the polynomial is linear. For \(d=2\), the discriminant of \(X^2+S_j(Y)(X+Y)\) is \(S_j(S_j-4Y)\). If \(j=1\), it is \(1-4Y\). If \(j&gt;1\), the polynomial \(S_j\) has simple nonzero roots in characteristic zero, and no such root is a root of \(S_j-4Y\). The discriminant is therefore nonsquare. This proves the degree-two case. Symmetry in (NG.16) gives the assertion for the other variable.</p>
+<p>For a loopless rank-\(d\) matroid \(M\), let \(M^{[m]}\) be its uniform \(m\)-fold parallel extension. Grouping subsets by the original elements whose bundles they meet gives
+\[
+ T_{M^{[m]}}(X,Y)
+ =S_m(Y)^d\,
+ T_M\left(1+\frac{X-1}{S_m(Y)},Y^m\right).
+\tag{NG.17}
+\]
+Indeed, the sum of the weights of all nonempty subsets of an \(m\)-element bundle is \(\sum_{b=1}^m\binom mb(Y-1)^b=Y^m-1=(Y-1)S_m(Y)\); inserting this in the rank expansion of \(T_M\) yields (NG.17).</p>
+<p>Let \(L/\mathbb C(t)\) split \(T_{d,j}(X,t)\). At \(t=0\), the polynomial is \(X S_d(X)\), which is squarefree, so \(L\) is unramified at zero. Every nontrivial intermediate field of the cyclic extension \(\mathbb C(t^{1/m})/\mathbb C(t)\) is totally ramified there. Hence
+\[
+ L\cap\mathbb C(t^{1/m})=\mathbb C(t).
+\]
+The substitution \(t=Y^m\) preserves the geometric group. The affine change of \(X\) in (NG.17) is invertible over \(\mathbb C(Y)\), so the group remains \(S_d\). This transitive group also proves irreducibility. Extension of algebraically closed constants preserves the geometric result; the arithmetic upper bound is already \(S_d\). This proves the corollary over every characteristic-zero field. \(\square\)</p>
+<p>Goodall–Jouve–Sereni's Theorems 4.9 and 4.11 give specified one-thick-edge ranges. The corollary here removes those restrictions on the cycle size and the thickness, by the normalized-coefficient theorem. It does not prove the symmetric-group conjecture for every connected matroid or for every independently chosen parallel-multiplicity vector.</p>
+</section>
+
+<section aria-labelledby="normalized-geometric-verification">
+<h2 id="normalized-geometric-verification">Sources and exact verification</h2>
+<p>The proof is uniform. The accompanying exact-arithmetic script <code>scripts/check_normalized_geometric_complete.py</code> checks the collision identities, the universal discriminant identities and coefficient bounds in explicit degrees, the residue formula at primes dividing \(d-1\), and the thick-edge Tutte identities. These checks detect sign, index and normalization errors; they are supplementary to the proofs above and do not replace the arguments for unbounded parameters.</p>
+<ul>
+<li>Khai-Hoan Nguyen-Dang, <em>Galois groups of geometric-sum pencils</em>, supplied manuscript, Theorem 1.1, §§2.1–2.2 and Corollary 5.1. The finite-algebra norm and residue-discriminant arguments, and their combination with the group classification, are the author's unrefereed proof; this chapter is a checked exposition.</li>
+<li><a href="https://arxiv.org/pdf/1209.5169">Gareth A. Jones, <em>Primitive permutation groups containing a cycle</em>, Theorem 1.2(2), p. 2</a>; published in <em>Bulletin of the Australian Mathematical Society</em> <strong>89</strong> (2014), 159–165, <a href="https://doi.org/10.1017/S000497271300049X">DOI 10.1017/S000497271300049X</a>. This is the complete list used in the group argument; Jones credits Müller for the one-fixed-point case.</li>
+<li><a href="https://mathoverflow.net/questions/74989/a-family-of-polynomials-with-symmetric-galois-group/75367">Noam D. Elkies, <em>A family of polynomials with symmetric Galois group</em>, MathOverflow answer, 2011</a>. This supplies the predecessor for the normalized constant coefficient.</li>
+<li><a href="https://arxiv.org/pdf/2510.05658">Andrew Goodall, Florent Jouve and Jean-Sébastien Sereni, <em>On the irreducibility and monodromy of Tutte polynomials</em>, arXiv:2510.05658v1</a>, Lemma 4.6; §4.4, equation (9); Theorems 4.9 and 4.11. These are the inspected geometric-sum and one-thick-edge comparisons. The general connected-matroid symmetric-group conjecture is Conjecture 1.1 of that version.</li>
+</ul>
+</section>

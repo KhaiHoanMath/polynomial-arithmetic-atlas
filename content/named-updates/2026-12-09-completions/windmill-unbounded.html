@@ -1,0 +1,190 @@
+<section aria-labelledby="windmill-unbounded-theorem">
+<h2 id="windmill-unbounded-theorem">Complete windmill groups for unbounded blade counts</h2>
+<p>Let \(n&gt;2\) be an integer satisfying
+\[
+ n\equiv2\pmod8,
+ \qquad
+ r\equiv3\text{ or }5\pmod8
+ \quad\text{for every prime }r\mid n-1.
+\tag{WU.1}
+\]
+For any odd prime \(p\), the graph \(K_1\vee(nK_p)\) has independence polynomial
+\[
+ I_{n,p}(X)=(1+pX)^n+X.
+\tag{WU.2}
+\]
+Here each peripheral clique has \(p\) vertices; its maximal clique through the additional central vertex has \(p+1\) vertices.</p>
+<p><strong>Complete theorem.</strong> For every degree \(n\) satisfying (WU.1) and every odd prime \(p\), the polynomial \(I_{n,p}\) is irreducible over \(\mathbb Q\). Define
+\[
+ \Gamma_{n,p}=pn^n+(n-1)^{n-1}.
+\]
+Then its exact Galois group, in its natural degree-\(n\) action, is
+\[
+ \operatorname{Gal}_{\mathbb Q}(I_{n,p})=
+ \begin{cases}
+ A_n,&\Gamma_{n,p}\text{ is an integer square},\\
+ S_n,&\Gamma_{n,p}\text{ is not an integer square}.
+ \end{cases}
+\tag{WU.3}
+\]
+If \(p\mid n-1\), the second case always holds.</p>
+<p>The degree restriction defines an unbounded set. In particular, (WU.3) holds for each of
+\[
+ n=9^s+1,\quad25^s+1,\quad33^s+1,\quad65^s+1
+ \qquad(s\ge1),
+\tag{WU.4}
+\]
+with every odd prime \(p\). More generally, it holds for \(n=(ab)^s+1\), where \(a,b\) are primes both congruent to \(3\pmod8\), or both congruent to \(5\pmod8\); equality \(a=b\) is allowed. There is no degree or prime-size cutoff.</p>
+<p>A subfamily has a uniform symmetric answer without a square test:
+\[
+ \boxed{\operatorname{Gal}_{\mathbb Q}
+ \bigl((1+pX)^{65^{2s+1}+1}+X\bigr)
+ =S_{65^{2s+1}+1}\qquad(s\ge0,\ p\text{ an odd prime}).}
+\tag{WU.5}
+\]
+Indeed, \(65^{2s+1}+1\) is divisible by \(3\), so \(\Gamma_{n,p}\equiv-1\pmod3\) and cannot be a square. The degree-thirty-four theorem and its explicit certified \(A_{34}\) example are the first \(33^s+1\) case.</p>
+<p><strong>Attribution and scope.</strong> This is an unrefereed atlas deduction combining the classical prime-constant irreducibility argument, local decomposition groups, a quadratic-reciprocity obstruction, and the Jones–Müller classification of primitive groups containing a cycle with one fixed point. The local and reciprocity arguments are proved below. The deduction supplies a complete unbounded family within the windmill entry; the entry with unrestricted blade count remains partial. No claim of historical priority is made.</p>
+</section>
+
+<section aria-labelledby="windmill-unbounded-local">
+<h2 id="windmill-unbounded-local">Irreducibility and double transitivity for every odd prime</h2>
+<p>Put \(q=n-1\). The rational substitutions
+\[
+ y=(1+pX)^{-1},\qquad X=\frac{1-y}{py}
+\]
+give the identity
+\[
+ py^n I_{n,p}\left(\frac{1-y}{py}\right)
+ =p+y^{n-1}-y^n=-f_{n,p}(y),
+ \qquad f_{n,p}(y)=y^n-y^{n-1}-p.
+\tag{WU.6}
+\]
+Neither substitution loses a root: \(f_{n,p}(0)=-p\ne0\) and \(I_{n,p}(-1/p)=-1/p\ne0\). The two root sets, splitting fields and permutation actions are therefore identified.</p>
+<p>Every root \(y\) of \(f_{n,p}\) satisfies \(|y|&gt;1\), because otherwise
+\[
+ p=|y^{n-1}(y-1)|\le2,
+\]
+contrary to \(p\ge3\). If this monic integral polynomial had two nonconstant monic integral factors, the absolute value of each factor's constant term would be the product of the moduli of its roots, hence an integer greater than one. Their product has absolute value \(p\), a prime. Gauss's lemma thus proves irreducibility over \(\mathbb Q\).</p>
+<p>There is also a uniform local proof of double transitivity, including when \(p\mid q\). Reduction modulo \(p\) gives
+\[
+ \overline f_{n,p}=y^q(y-1).
+\]
+Hensel's lemma separates a root \(\alpha\in\mathbb Z_p\), with \(\alpha\equiv1\pmod p\), from a monic factor \(E\in\mathbb Z_p[y]\) of degree \(q\), with \(E\equiv y^q\pmod p\). Since
+\[
+ f_{n,p}=(y-\alpha)E,\qquad E(0)=p/\alpha,
+\]
+the factor \(E\) is Eisenstein. It is irreducible over \(\mathbb Q_p\).</p>
+<p>Let \(G\) be the global Galois group and choose a place above \(p\) in its splitting field. The corresponding decomposition group \(D_p\subseteq G\) fixes \(\alpha\), since \(\alpha\in\mathbb Q_p\), and is transitive on the other \(q\) roots, since \(E\) is irreducible over \(\mathbb Q_p\). Thus the stabilizer \(G_\alpha\) is transitive on the remaining roots. Global irreducibility makes \(G\) transitive on all roots, so \(G\) is doubly transitive and primitive. This conclusion does not require tame ramification or a \(q\)-cycle.</p>
+<p>These irreducibility and double-transitivity arguments hold for every \(n\ge2\) and odd prime \(p\). The degree condition (WU.1) is used in the later steps that identify the group exactly.</p>
+</section>
+
+<section aria-labelledby="windmill-unbounded-transpositions">
+<h2 id="windmill-unbounded-transpositions">Odd discriminant valuation away from the coefficient prime</h2>
+<p>We prove the local fact needed for the primes dividing \(q\). Suppose throughout this section that \(n\) is even. Differentiation gives
+\[
+ f_{n,p}'(y)=y^{n-2}(ny-q).
+\tag{WU.7}
+\]
+Let \(\ell\ne p\) be a prime. If \(\ell\mid n\), the only zero of the derivative modulo \(\ell\) is zero; the same holds if \(\ell\mid q\). In either case \(f_{n,p}(0)=-p\ne0\pmod\ell\), so the reduction is squarefree. In particular the reduction at \(2\) is squarefree.</p>
+<p>If \(\ell\nmid nq\), a repeated root can only be
+\[
+ \beta=q/n\in\mathbb F_\ell^\times.
+\]
+At this point
+\[
+ f_{n,p}''(\beta)=n\beta^{n-2}\ne0\pmod\ell.
+\]
+Consequently there is at most one repeated root, and if it occurs its multiplicity is exactly two. Such a prime \(\ell\) is odd.</p>
+<p>Suppose now that \(v_\ell(\operatorname{Disc}(f_{n,p}))\) is odd. The reduction cannot be squarefree, so it has exactly the double root just described. Hensel's lemma gives
+\[
+ f_{n,p}=UV\quad\text{in }\mathbb Z_\ell[y],
+\]
+where \(U\) is monic of degree two, \(\overline U=(y-\beta)^2\), and \(\overline V\) is squarefree and relatively prime to \(\overline U\). The discriminant product identity yields
+\[
+ \operatorname{Disc}(f_{n,p})
+ =\operatorname{Disc}(U)\operatorname{Disc}(V)
+   \operatorname{Res}(U,V)^2.
+\]
+Both \(\operatorname{Disc}(V)\) and \(\operatorname{Res}(U,V)\) are \(\ell\)-adic units. Hence \(v_\ell(\operatorname{Disc}(U))\) is odd. The quadratic factor splits over the ramified quadratic extension \(\mathbb Q_\ell(\sqrt{\operatorname{Disc}(U)})\), while all roots of \(V\) lie in an unramified extension. The nontrivial quadratic inertia element swaps exactly the two roots of \(U\) and fixes all roots of \(V\). It is a transposition in \(G\).</p>
+<p>A primitive permutation group containing a transposition is \(S_n\). To see this directly, form the graph whose edges are the pairs swapped by all conjugates of that transposition. Its connected components are blocks for the group. Primitivity and the existence of an edge make this graph connected. The edge transpositions of a connected graph generate the full symmetric group, and all those transpositions lie in \(G\). We have proved the implication
+\[
+ \ell\ne p,\quad v_\ell(\operatorname{Disc}(f_{n,p}))\text{ odd}
+ \quad\Longrightarrow\quad G=S_n.
+\tag{WU.8}
+\]</p>
+</section>
+
+<section aria-labelledby="windmill-unbounded-discriminant">
+<h2 id="windmill-unbounded-discriminant">The discriminant and a reciprocity obstruction</h2>
+<p>For even \(n\), the resultant calculation from (WU.7) is
+\[
+\begin{aligned}
+ \operatorname{Res}(f_{n,p},y^{n-2})&=p^{n-2},\\
+ \operatorname{Res}(f_{n,p},ny-q)
+ &=n^n f_{n,p}(q/n)=-\Gamma_{n,p}.
+\end{aligned}
+\]
+Therefore
+\[
+ \operatorname{Disc}(f_{n,p})
+ =(-1)^{n/2+1}p^{n-2}\Gamma_{n,p}.
+\tag{WU.9}
+\]
+Under (WU.1), \(n/2\) is odd, so this discriminant is the positive integer \(p^{n-2}\Gamma_{n,p}\).</p>
+<p>Assume \(p\mid q\), and put
+\[
+ a=n/2,\qquad B=\Gamma_{n,p}/p.
+\]
+Since \(p\nmid n\), the two terms in \(\Gamma_{n,p}=pn^n+q^q\) have \(p\)-adic valuations one and \(qv_p(q)&gt;1\), respectively. Thus
+\[
+ v_p(\Gamma_{n,p})=1,\qquad p\nmid B.
+\tag{WU.10}
+\]
+Moreover, \(a\equiv1\pmod4\), \(q\equiv-1\pmod a\), and \(q\) is odd. Reducing \(pB=\Gamma_{n,p}\) modulo \(a\) gives
+\[
+ B\equiv-p^{-1}\pmod a.
+\tag{WU.11}
+\]
+Here \(p\) is invertible modulo \(a\), since it divides \(n-1\). In particular \(\gcd(B,a)=1\).</p>
+<p>Write \(\left(\frac{u}{v}\right)\) for the Jacobi symbol when \(v\) is odd and positive. Quadratic reciprocity and its supplementary laws give
+\[
+ \left(\frac{B}{a}\right)
+ =\left(\frac{-p^{-1}}{a}\right)
+ =\left(\frac{-p}{a}\right)
+ =\left(\frac{p}{a}\right)
+ =\left(\frac{a}{p}\right)
+ =\left(\frac{2}{p}\right)
+ =-1.
+\tag{WU.12}
+\]
+For clarity, the inverse and \(p\) have the same Jacobi symbol because its nonzero values are \(\pm1\). The sign \(-1\) in the numerator contributes \(1\), and the reciprocity sign is also \(1\), because \(a\equiv1\pmod4\). Since \(2a=n\equiv1\pmod p\), the symbol of \(a\) modulo \(p\) equals that of \(2^{-1}\), hence that of \(2\). Finally, every prime divisor \(p\) of \(q\) is \(3\) or \(5\pmod8\), exactly the two odd residue classes for which \(2\) is a quadratic nonresidue.</p>
+<p>A square integer coprime to \(a\) has Jacobi symbol \(1\). Thus \(B\) is not a square. Some prime \(\ell\) occurs to odd exponent in its factorization. This prime differs from \(p\) by (WU.10), and it is odd because \(\Gamma_{n,p}\), \(p\), and \(B\) are odd. Equation (WU.9) shows that \(v_\ell(\operatorname{Disc}(f_{n,p}))\) is odd as well. The local argument (WU.8) proves
+\[
+ G=S_n\qquad\text{whenever }p\mid n-1.
+\tag{WU.13}
+\]
+This is a uniform proof for every exceptional coefficient prime, including the primes that cause wild ramification in the degree-\(q\) factor. No search over those primes is needed.</p>
+</section>
+
+<section aria-labelledby="windmill-unbounded-cycle">
+<h2 id="windmill-unbounded-cycle">The remaining primes and the exact group</h2>
+<p>Assume \(p\nmid q\). The Eisenstein factor \(E\) constructed above gives a totally ramified extension of \(\mathbb Q_p\) of degree \(q\), prime to \(p\). It is tame. Its normal closure is tame as well. Over the maximal unramified extension, \(E\) is still Eisenstein, so inertia is transitive on its \(q\) roots. Tame inertia is cyclic, and a generator of its image is a single \(q\)-cycle. It fixes the remaining root \(\alpha\).</p>
+<p>The global group is primitive by the decomposition-group argument. <a href="https://arxiv.org/pdf/1209.5169">Jones, <em>Primitive permutation groups containing a cycle</em>, Theorem 1.2(2), p. 2</a>, lists every primitive group containing an \((n-1)\)-cycle and not containing \(A_n\). The possible degrees are a prime power in the affine case, a prime plus one in the projective case, or \(12,24\) in the Mathieu cases. Jones attributes the one-fixed-point case to Müller.</p>
+<p>None of these degrees can satisfy (WU.1). An even prime power is a power of two, whereas \(n&gt;2\) and \(n\equiv2\pmod8\). Also \(q=n-1\equiv1\pmod8\) and \(q&gt;1\), but every prime divisor of \(q\) is \(3\) or \(5\pmod8\); hence \(q\) cannot itself be prime. Finally, neither \(12\) nor \(24\) is \(2\pmod8\). Jones's theorem therefore proves
+\[
+ A_n\subseteq G\qquad(p\nmid n-1).
+\tag{WU.14}
+\]
+Together with (WU.13), this establishes alternating containment for every odd prime \(p\).</p>
+<p>The factor \(p^{n-2}\) in (WU.9) is a square. Thus the discriminant is a rational square exactly when \(\Gamma_{n,p}\) is an integer square. The Vandermonde product in the roots is a square root of the discriminant; a permutation fixes it exactly when it is even. Consequently \(G\subseteq A_n\) precisely in the square case. With the alternating containment already proved, this gives (WU.3). Equations (WU.4)–(WU.5) follow from the stated elementary congruences, completing all the claimed parameter ranges.</p>
+<p>The classification theorem is the only finite-simple-group classification input. The arguments for irreducibility, double transitivity, local transpositions, the exceptional coefficient primes, and the discriminant decision are supplied in full. In particular, the proof does not apply a general trinomial alternating-containment theorem whose hypotheses exclude the exponent \(n-1\).</p>
+</section>
+
+<section aria-labelledby="windmill-unbounded-checks">
+<h2 id="windmill-unbounded-checks">Exact checks and references</h2>
+<p>The standard-library script <code>scripts/check_windmill_unbounded.py</code> checks the degree condition and the Jacobi obstruction for every prime dividing \(n-1\) at the first seven admissible degrees. Six of these ten cases also have explicit odd-valuation witnesses away from the coefficient prime, with their double-root conditions checked exactly. The stored data in <code>content/named-updates/2026-12-09-completions/windmill-unbounded-certificates.json</code> record these finite examples. The proof for unbounded degrees and all odd primes is the argument above; these computations are supplementary checks, not an extrapolation. The separate thirty-four-blade chapter supplies an explicit alternating example with a complete recursive primality certificate.</p>
+<ul>
+<li><a href="https://arxiv.org/pdf/1209.5169">Gareth A. Jones, <em>Primitive permutation groups containing a cycle</em>, Theorem 1.2(2), p. 2</a>; <em>Bulletin of the Australian Mathematical Society</em> <strong>89</strong> (2014), 159–165, <a href="https://doi.org/10.1017/S000497271300049X">DOI 10.1017/S000497271300049X</a>. This is the precise group-classification input. Its proof discussion credits Müller for the case of one fixed point and records the dependence on the classification of finite simple groups.</li>
+<li><a href="https://matwbn.icm.edu.pl/ksiazki/aa/aa82/aa8211.pdf">S. D. Cohen, A. Movahhedi and A. Salinier, <em>Double transitivity of Galois groups of trinomials</em>, <em>Acta Arithmetica</em> <strong>82</strong> (1997), 1–15</a>, §5, Example 1, <a href="https://doi.org/10.4064/aa-82-1-1-15">DOI 10.4064/aa-82-1-1-15</a>. This supplies the surrounding prime-constant trinomial context; the particular local and reciprocity arguments used here are written out above.</li>
+</ul>
+</section>

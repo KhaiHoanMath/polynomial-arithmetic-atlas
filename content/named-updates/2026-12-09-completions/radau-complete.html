@@ -1,0 +1,163 @@
+<section aria-labelledby="radau-complete-theorem">
+<h2 id="radau-complete-theorem">The complete Gauss–Radau theorem</h2>
+<p><strong>Theorem.</strong> For every integer \(n\ge1\), the interior-node polynomial \(P_n^{(1,0)}(X)\) for Gauss–Radau quadrature with the right endpoint prescribed is irreducible over \(\mathbb Q\), and</p>
+\[\operatorname{Gal}(P_n^{(1,0)}/\mathbb Q)=S_n.\tag{GR.1}\]
+<p>The same conclusions hold for \(P_n^{(0,1)}\), which corresponds to prescribing the left endpoint. The full node polynomials have respectively the factorizations \((X-1)P_n^{(1,0)}(X)\) and \((X+1)P_n^{(0,1)}(X)\); the added rational root does not change the splitting field. The convention \(S_1=1\) includes the linear case.</p>
+<p><strong>Second theorem.</strong> For every \(n\ge1\), the azimuth-one Zernike residual</p>
+\[\frac{R_{2n+1}^{1}(X)}X
+ =P_n^{(0,1)}(2X^2-1)
+ =(-1)^nP_n^{(1,0)}(1-2X^2)\tag{GR.2}\]
+<p>is irreducible over \(\mathbb Q\), and its group on its \(2n\) roots is the full wreath product \(C_2\wr S_n\). The blocks are the opposite pairs. This settles every degree for the fixed azimuthal order one; the catalogue’s broader Zernike entry, in which that order also varies, retains its partial status.</p>
+<p>Nguyen-Dang’s <a href="https://arxiv.org/html/2611.35364v1#S1.Thmtheorem3">Theorem 1.3</a> proves eventual irreducibility and the eventual symmetric group for each fixed unequal nonnegative integral Jacobi parameter pair. The argument below completes the pair \((1,0)\). It uses the Jacobi moment and resultant estimates from his §§2–3, with a sharper specialization at the endpoint whose value is one, a finite bridge verified independently, and the classical prime-interval theorem of Nagura. The Zernike argument then determines the complete sign kernel. These are unrefereed Atlas proofs; they do not establish the all-parameter Jacobi or Zernike classifications.</p>
+</section>
+
+<section aria-labelledby="radau-local-moments">
+<h2 id="radau-local-moments">The endpoint normalization and local root distances</h2>
+<p>By Jacobi reflection, it is enough to work with</p>
+\[g_n(X)=P_n^{(0,1)}(X),\qquad
+Q_n(T)=g_n(2T+1)
+ =\sum_{k=0}^{n}\binom nk\binom{n+k+1}{k}T^k.\tag{GR.3}\]
+<p>In particular \(Q_n\in\mathbb Z[T]\) and \(Q_n(0)=g_n(1)=1\). Standard Jacobi orthogonality gives distinct roots of \(g_n\) in \((-1,1)\). We use the <a href="https://dlmf.nist.gov/18.5.E7">finite Jacobi expansion</a>, reflection, and the differential equation</p>
+\[(1-X^2)g_n''+(1-3X)g_n'+n(n+2)g_n=0.\tag{GR.4}\]
+<p>Let \(I(h)=\int_{-1}^{0}h(t)(t+1)\,dt\). Its moments are \(I(t^j)=(-1)^j/((j+1)(j+2))\), and orthogonality says \(I(t^jQ_n)=0\) for \(0\le j&lt;n\). Define</p>
+\[V_n(T)=I_t\left(\frac{Q_n(T)-Q_n(t)}{T-t}\right).\]
+<p>The Jacobi root identity, specialized at \((a,b)=(0,1)\), is</p>
+\[z(z+1)Q_n'(z)V_n(z)=-1
+ \qquad\bigl(Q_n(z)=0\bigr).\tag{GR.5}\]
+<p>The sign in this formula comes from moving the integration interval to \([-1,0]\). It is the specialization of <a href="https://arxiv.org/html/2611.35364v1#S2.SS3">Nguyen-Dang, Lemma 2.3</a>: its factorial ratio is exactly one. Unlike a normalization by \(P_n^{(1,0)}(1)=n+1\), (GR.3) introduces no denominator.</p>
+<p>For a prime \(p\), normalize \(v_p(p)=1\), put \(S=2n+2\), and write \(L_p=\lfloor\log_pS\rfloor\). The consecutive factors in each moment denominator cannot both be divisible by \(p\). Thus, through degree \(2n-1\), every moment has valuation at least \(-L_p\). For roots of a primitive polynomial, define the nonnegative projective distance</p>
+\[\Delta_p(z,w)=v_p(z-w)-\min\{v_p(z),0\}-\min\{v_p(w),0\}.\]
+<p>The root identity and the moment estimate give, for every root \(z\) of \(Q_n\),</p>
+\[\sum_{w\ne z}\Delta_p(z,w)\le L_p.\tag{GR.6}\]
+<p>Here is why this also includes roots outside the valuation ring. At an integral root, the row sum is \(v_p(Q_n'(z))\); the coefficients of \(V_n\) have valuation at least \(-L_p\), so (GR.5) gives the bound. At a nonintegral root put \(b=1/z\), \(r=v_p(b)&gt;0\), and \(q(t)=Q_n(t)/(1-bt)\). Its coefficients are integral, and orthogonality gives \(I(q)=b^nI(t^nq)\). If \(\widehat V(T)=T^{n-1}V_n(1/T)\), then \(\widehat V(b)=-b^{2n}I(t^nq)\), whose valuation is at least \(2nr-L_p\). Reversing (GR.5) now bounds the derivative of the reciprocal polynomial by \(L_p-r\), which is stronger than (GR.6). This is the projective moment argument of <a href="https://arxiv.org/html/2611.35364v1#S2.SS2">Lemma 2.2</a>, with its reciprocal-root step made explicit.</p>
+<p>For a primitive factorization \(H=FG\), the valuation of \(\operatorname{Res}(F,G)\) is the sum of these distances between roots in different factors. Therefore (GR.6) bounds it by \(dL_p\), where \(d\) is the smaller factor degree. At odd primes the substitution \(X=2T+1\) preserves this statement. At two we will retain the affine change and account for its coefficient contents.</p>
+</section>
+
+<section aria-labelledby="radau-resultant-comparison">
+<h2 id="radau-resultant-comparison">A resultant criterion with no endpoint loss</h2>
+<p>Write \(n=2m+\delta\), where \(\delta\in\{0,1\}\), and put</p>
+\[b_m=4^{-m}\binom{2m}{m},\qquad
+(A_0,D_0)=(1,1),\qquad (A_1,D_1)=(n,n+1),\qquad
+c=\frac4{3\sqrt3}.\]
+<p>Rodrigues’ formula, or coefficient extraction in \((1-t)(1-t^2)^n\) followed by reflection, gives</p>
+\[|g_n(0)|=b_m\frac{A_\delta}{D_\delta},\qquad
+\operatorname{lc}(g_n)=2^{-n}\binom{2n+1}{n}.\tag{GR.7}\]
+<p>In particular the central value is never zero. The elementary estimate \(b_m\ge1/(2\sqrt m)\) follows by induction, using \(b_1=1/2\) and \(b_{m+1}/b_m=(2m+1)/(2m+2)\).</p>
+<h3>The prime degrees and their predecessors</h3>
+<p>If \(n+1=p\) is prime, the coefficients of</p>
+\[P_{p-1}^{(1,0)}(2T+1)
+ =\sum_{k=0}^{p-1}\binom p{p-1-k}\binom{p+k}{k}T^k\]
+<p>satisfy Eisenstein’s criterion at \(p\): the constant is \(p\), every nonleading coefficient is divisible by \(p\), and the leading coefficient is a unit. If \(n=p\) is an odd prime, Lucas’ congruence in the Jacobi binomial expansion gives \(g_p(X)\equiv X^p\pmod p\), while (GR.7) gives \(v_p(g_p(0))=1\). Multiplication by a power of two makes this an integral Eisenstein polynomial. The case \(n=2\) is already covered by \(n+1=3\); \(n=1\) is linear.</p>
+<h3>Excluding every large odd prime from a factor resultant</h3>
+<p>We may now assume that both \(n\) and \(n+1\) are composite. Set \(M=m+1\). For an odd prime \(p&gt;M\), one has \(n+1&lt;2p\), \(p^2&gt;2n+2\), and \(p\nmid n(n+1)\). Write \(n=\epsilon p+j\), where \(\epsilon\in\{0,1\}\). Then \(j+1&lt;p\), and Lucas’ congruence gives</p>
+\[\overline{g_n}(X)=X^{\epsilon p}\overline{g_j}(X).\tag{GR.8}\]
+<p>For completeness, in the binomial expansion the only surviving coefficient ranges are \(0\le k\le j\) and, when \(\epsilon=1\), \(p\le k\le p+j\). Their sum contains the factor \(2^{-p}((X+1)^p+(X-1)^p)=X^p\). The two endpoint values of \(g_j\) are units. Its differential equation shows that every root away from the endpoints is simple: a root of multiplicity \(2\le h&lt;p\) would leave the nonzero lowest coefficient \((1-z^2)h(h-1)\) in that equation.</p>
+<p>Thus zero is the only possible multiple residue class among finite roots. Formula (GR.7) shows that the valuations of both the central and leading coefficients of \(g_n\) are at most one. Indeed, in the central binomial coefficient each relevant factorial lies below \(2p\); for the leading binomial coefficient the numerator lies below \(4p\), and the two denominator factorials remove two copies of \(p\) whenever \(n\ge p\). The factors \(n,n+1\) are units. These statements remain true after primitive normalization, since \(g_n(1)=1\).</p>
+<p>In any primitive integral factor the total positive root valuation, and the total negative root valuation with its sign reversed, are nonnegative integers. A total at most one cannot be positive in both factors. Consequently the factors cannot share the zero residue class or the infinity class; no other class contains two roots. Every cross distance vanishes. Hence</p>
+\[p&gt;M\quad\Longrightarrow\quad
+v_p\!\left(\operatorname{Res}(F,G)\right)=0.\tag{GR.9}\]
+<h3>The real estimate and cancellation at two</h3>
+<p>Let \(\lambda=n(n+2)\), and define</p>
+\[E(X)=(1-X^2)g_n'(X)^2+\lambda g_n(X)^2.\]
+<p>The differential equation gives \(E'(X)=2(-1+2X)g_n'(X)^2\), so the minimum is at \(X=1/2\). Integrating the inequality for \(E'/E\) between zero and one half gives \(E(1/2)\ge(16/27)E(0)\). Therefore, at every root \(\alpha\),</p>
+\[|g_n'(\alpha)|&gt;\gamma,
+\qquad \gamma=c\sqrt m\frac{A_\delta}{D_\delta}.\tag{GR.10}\]
+<p>The strict inequality uses \(\alpha\ne0\), so \(1-\alpha^2&lt;1\); the central-value estimate and \(\sqrt{n(n+2)}\ge2m\) give the displayed choice of \(\gamma\).</p>
+<p>Suppose \(H=\kappa g_n=FG\) is a primitive integral factorization, with positive leading coefficients and \(1\le d=\deg F\le e=\deg G\). Since \(g_n\in\mathbb Z[1/2][X]\) and \(g_n(1)=1\), \(\kappa\) is a power of two. Put \(R=\operatorname{Res}(F,G)\) and \(R_o=|R|/2^{v_2(R)}\). The Chebyshev–Hadamard estimate on \([-1,1]\) is</p>
+\[\prod_{i&lt;j}(\alpha_i-\alpha_j)^2
+ \le d^d2^{-(d-1)(d-2)}.\]
+<p>Apply this to the roots of \(F\). In the derivative formula for the resultant, use (GR.10), then remove the binary valuation by (GR.6). To spell out the normalization: if \(c_F,c_G\) are the minimum binary coefficient valuations of \(F(2T+1),G(2T+1)\), the affine resultant formula gives \(v_2(R)\le ec_F+dc_G-de+dL_2\). Both endpoint values of \(F\) are nonzero integers divisible by \(2^{c_F}\), which gives \(\operatorname{lc}(F)&gt;2^{c_F}\). Also \(c_F+c_G=\log_2\kappa\), because \(Q_n\) is integral with constant coefficient one. Combining these statements gives</p>
+\[\frac{\log R_o}{d}
+ &gt;(n-3)\log2-\log d+\log\gamma-L_2\log2
+ \ge n\log2-\log\frac{8m}{\gamma}-L_2\log2.\tag{GR.11}\]
+<p>This is the real-resultant argument of <a href="https://arxiv.org/html/2611.35364v1#S2.SS4">Lemma 2.6</a> with endpoint value one. On the other hand, (GR.6) and (GR.9) give</p>
+\[\frac{\log R_o}{d}\le
+\Psi_M(S)-L_2\log2,
+\qquad \Psi_M(S)=\sum_{p\le M}\lfloor\log_pS\rfloor\log p.\tag{GR.12}\]
+<p>The binary terms cancel. Define the integer</p>
+\[Z_n=\prod_{p\le m+1}p^{\lfloor\log_p(2n+2)\rfloor}.\]
+<p>We have proved the exact sufficient criterion</p>
+\[\boxed{\;4^nA_\delta^2&gt;108mD_\delta^2Z_n^2
+\quad\Longrightarrow\quad g_n\text{ is irreducible}.\;}\tag{GR.13}\]
+<p>The prime and prime-predecessor cases were already proved separately. The constant 108 is exact: it is \(64/c^2\). No floating-point logarithm occurs in (GR.13).</p>
+</section>
+
+<section aria-labelledby="radau-irreducibility-all-degrees">
+<h2 id="radau-irreducibility-all-degrees">Completing irreducibility in every degree</h2>
+<p>We first prove a bound for the whole infinite range. Hanson’s <a href="https://doi.org/10.4153/CMB-1972-007-7">Theorem 1, p. 33</a> states that \(\operatorname{lcm}(1,\ldots,B)&lt;3^B\). For \(B\ge9\) and \(S\le5B\), grouping the higher prime powers gives</p>
+\[\Psi_B(S)&lt;(B+\sqrt S)\log3.\tag{GR.14}\]
+<p>Indeed, if \(l=\lfloor\log_pB\rfloor\) and \(k=\lfloor\log_pS\rfloor\), then \(p^l\ge5\) and \(S&lt;5p^{l+1}\le p^{2l+1}\). Thus \(k\le l+\lfloor k/2\rfloor\), and the corresponding prime-power product divides the product of the least common multiples up to \(B\) and \(\lfloor\sqrt S\rfloor\). This is the elementary estimate in Nguyen-Dang’s Lemma 2.7.</p>
+<p>For \(m\ge110\), take \(B=M=m+1\). Then \(S\le4m+4\le5M\), and \(\gamma&gt;3\sqrt m/8\), because \(c&gt;3/4\) and \(A_\delta/D_\delta&gt;1/2\). A sufficient inequality for (GR.11) and (GR.12) to conflict is</p>
+\[m\log(4/3)&gt;
+ (1+2\sqrt{m+1})\log3+\log\frac{64\sqrt m}{3}.\tag{GR.15}\]
+<p>After division by \(m\), each term on the right decreases. At \(m=110\), use \(\sqrt{111}&lt;11\), \(\log3&lt;11/10\), and \(\log(704/3)&lt;6\). The right side is less than \(313/10\), whereas the left side exceeds \(220/7&gt;313/10\), using \(\log(4/3)&gt;2/7\). All these inequalities have rational proofs: for the logarithmic upper bounds one may use the first seven terms of the exponential series and \(e&gt;8/3\). Thus every \(n\ge220\) is covered by an argument valid for all subsequent degrees.</p>
+<p>For \(1\le n\le219\), the two Eisenstein cases account for 93 degrees, and (GR.13) accounts for another 102 degrees. Exactly the following 24 remain:</p>
+\[8,9,14,15,20,21,24,25,26,27,32,33,
+34,35,38,39,44,45,48,62,63,64,65,84.\]
+<p>The certificate reconstructs</p>
+\[g_n(1-2T)=\sum_{k=0}^{n}(-1)^k\binom nk\binom{n+k+1}{k}T^k\tag{GR.16}\]
+<p>over the integers. At each recorded good prime its reduction is factored into distinct monic irreducible polynomials. A rational factor of degree at most \(n/2\) would have to have a degree equal to a subset sum of the factor degrees at every recorded prime. The intersection of those sets is empty in each of the 24 cases. For example, at \(n=8\), the degree patterns \((1,1,6)\) modulo 19 and \((3,5)\) modulo 23 have no common positive subset sum at most four.</p>
+<p>The companion <code>radau-certificates.json</code> contains every finite-field factor. The standard-library program <code>scripts/check_radau_endpoint_complete.py</code> checks primality, the coefficient formula, preservation of degree, every factor product, squarefreeness, and every factor’s irreducibility by the Frobenius criterion. It independently verifies 63 reductions and 232 irreducible finite-field factors. The finite partition and all integer inequalities are recomputed. This completes irreducibility in every degree.</p>
+</section>
+
+<section aria-labelledby="radau-full-symmetric-groups">
+<h2 id="radau-full-symmetric-groups">The full symmetric group in every degree</h2>
+<p>For the group proof return to \(f=P_n^{(1,0)}\), whose splitting field is the same as that of \(g_n\). Let \(p\) be an odd prime with</p>
+\[\frac{2(n+1)}3&lt;p\le n-3.\tag{GR.17}\]
+<p>The leading coefficient is a \(p\)-adic unit: the valuation of \(\binom{2n+1}{n}\) is \(2-1-1=0\). Lucas’ congruence gives \(\bar f=X^p\overline{P_{n-p}^{(1,0)}}\). The residual factor is squarefree and has nonzero constant coefficient. Its degree \(j=n-p\) satisfies \(j&lt;p/2\); the central-value formula and both endpoint values are therefore units. Meanwhile (GR.7) gives \(v_p(f(0))=1\).</p>
+<p>Hensel factorization separates an Eisenstein factor of degree \(p\) from an unramified factor of degree \(n-p\). Its local inertia group has order divisible by \(p\); an element of order \(p\) is a single \(p\)-cycle because \(n&lt;2p\). Irreducibility gives transitivity. A nontrivial block system would have both block size and block number less than \(p\), so this \(p\)-cycle would have to act trivially on the blocks and within them, a contradiction. The group is primitive. Jordan’s classical theorem, with \(p\le n-3\), gives \(A_n\).</p>
+<p>The <a href="https://dlmf.nist.gov/18.16.E19">Jacobi discriminant formula, DLMF 18.16.19</a>, yields</p>
+\[\operatorname{disc} f
+ =2^{-n(n-1)}\prod_{h=1}^{n}
+ h^{h-2n+2}(h+1)^{h-1}h^{h-1}(n+h+1)^{n-h}.\tag{GR.18}\]
+<p>Under (GR.17), the only multiples of \(p\) among these bases occur at \(h=p,p-1,p,2p-n-1\). Their total contribution is</p>
+\[(p-2n+2)+(p-2)+(p-1)+(2n+1-2p)=p.\]
+<p>No base is divisible by \(p^2\). Thus the discriminant is not a square, and the group is \(S_n\). This specializes the wild-inertia argument of <a href="https://arxiv.org/html/2611.35364v1#S5.SS6">Nguyen-Dang’s Lemma 5.16</a> to a larger prime interval; all its local assertions have just been checked directly.</p>
+<p><a href="https://doi.org/10.3792/pja/1195570997">Nagura’s theorem, p. 180</a>, supplies a prime between \(x\) and \(6x/5\) for every real \(x\ge25\). Set \(x=2(n+1)/3\). For \(n\ge37\), the upper endpoint \(4(n+1)/5\) is at most \(n-3\), so (GR.17) holds. For \(14\le n\le36\), except \(n=19\), suitable primes are checked directly by the verifier.</p>
+<p>For the remaining degrees the following squarefree factor patterns give the complete group. In the third column a power of Frobenius is a transposition: there is exactly one factor of degree two, and every other degree is odd. In the second column the pattern \((1,n-1)\) supplies an \((n-1)\)-cycle. Together with transitivity this makes the group doubly transitive, hence primitive; a primitive group containing a transposition is \(S_n\). Degrees two and three need only the transposition.</p>
+<div class="table-wrap"><table><thead><tr><th>\(n\)</th><th>Prime with pattern \((1,n-1)\)</th><th>Prime and transposition pattern</th></tr></thead><tbody>
+<tr><td>2</td><td>Not needed</td><td>7: \((2)\)</td></tr>
+<tr><td>3</td><td>Not needed</td><td>17: \((1,2)\)</td></tr>
+<tr><td>4</td><td>13</td><td>23: \((1,1,2)\)</td></tr>
+<tr><td>5</td><td>17</td><td>47: \((1,1,1,2)\)</td></tr>
+<tr><td>6</td><td>19</td><td>83: \((1,2,3)\)</td></tr>
+<tr><td>7</td><td>47</td><td>37: \((1,1,2,3)\)</td></tr>
+<tr><td>8</td><td>53</td><td>43: \((1,2,5)\)</td></tr>
+<tr><td>9</td><td>23</td><td>41: \((2,7)\)</td></tr>
+<tr><td>10</td><td>73</td><td>29: \((1,2,7)\)</td></tr>
+<tr><td>11</td><td>29</td><td>37: \((1,2,3,5)\)</td></tr>
+<tr><td>12</td><td>67</td><td>31: \((1,2,9)\)</td></tr>
+<tr><td>13</td><td>31</td><td>127: \((2,11)\)</td></tr>
+<tr><td>19</td><td>73</td><td>61: \((1,2,3,13)\)</td></tr>
+</tbody></table></div>
+<p>All 24 required modular factorizations are verified from their full coefficients by the same standard-library program. Finally \(n=1\) is linear. This completes (GR.1).</p>
+</section>
+
+<section aria-labelledby="zernike-azimuth-one-complete">
+<h2 id="zernike-azimuth-one-complete">Zernike polynomials of azimuthal order one</h2>
+<p>Set \(F_n(Y)=P_n^{(1,0)}(1-2Y)\). The theorem just proved gives its group \(S_n\). The binomial coefficient formula is</p>
+\[F_n(Y)=\sum_{j=0}^{n}(-1)^j
+ \binom{n+1}{j+1}\binom{n+j+1}{j}Y^j.\tag{GR.19}\]
+<p>Let \(n\ge2\), and choose a prime with</p>
+\[n+2&lt;p&lt;2n+2,\qquad \ell=2n+2-p.\tag{GR.20}\]
+<p>Then \(1\le\ell&lt;n\), and \(\ell\) is odd. Every first binomial coefficient in (GR.19) is a \(p\)-adic unit. In the second binomial coefficient exactly one numerator factor becomes divisible by \(p\) when \(j\ge k_0=p-n-1\). Thus the coefficient valuations are zero for \(j&lt;k_0\) and one for \(j\ge k_0\). The reduction has degree \(n-\ell\), is squarefree by the Jacobi equation, and is nonzero at zero. Its endpoint values come from \(P_n^{(1,0)}(1)=n+1\) and \(P_n^{(1,0)}(-1)=(-1)^n\), both units.</p>
+<p>The reciprocal of \(F_n(X^2)\) consequently has a Newton edge from \((0,1)\) to \((2\ell,0)\), followed by a horizontal edge. Its first factor is Eisenstein of degree \(2\ell\). Since \(p\) is odd and \(\ell&lt;n&lt;p\), this extension is tame. The remaining roots are unramified: the reduced nonzero roots are simple, and taking their square roots adds only unramified extensions at an odd prime. Tame inertia therefore gives a single \(2\ell\)-cycle, fixing every other root.</p>
+<p>The global group \(G\) of \(F_n(X^2)\) is contained in \(C_2\wr S_n\), and its action on the \(n\) root squares maps onto \(S_n\). The \(\ell\)-th power of the inertia cycle flips exactly \(\ell\) opposite pairs. It is an odd-weight, nonconstant vector in the sign kernel \(G\cap\mathbb F_2^n\). Conjugation by lifts of \(S_n\) supplies every coordinate permutation of that vector. Adding it to a conjugate that exchanges one supported and one unsupported coordinate gives \(e_i+e_j\). These vectors span the even-weight subspace; the original odd vector supplies the other coset. The sign kernel is all of \(\mathbb F_2^n\). Therefore</p>
+\[G=C_2\wr S_n.\tag{GR.21}\]
+<p>This action is transitive on all \(2n\) roots, so it also proves irreducibility of the quadratic composition; that irreducibility was not assumed in the kernel argument.</p>
+<p>For \(n\ge23\), Nagura applied at \(x=n+2\) supplies (GR.20), because \(6(n+2)/5&lt;2n+2\). The verifier supplies primes for every \(2\le n\le22\). When \(n=1\), the residual is \(3X^2-2\), with group \(C_2\). The classical <a href="https://nuhagphp.univie.ac.at/janssen/data/p202.pdf">Zernike–Jacobi identity, Janssen’s equation (18), p. 4</a>, and Jacobi reflection give (GR.2), completing the stated Zernike family.</p>
+</section>
+
+<section aria-labelledby="radau-sources-and-scope">
+<h2 id="radau-sources-and-scope">Sources, added steps and verification scope</h2>
+<p>The Jacobi orthogonality, coefficient, reflection and discriminant identities are classical. The comparison of real and finite-prime factor resultants follows Deng’s Legendre approach and Nguyen-Dang’s Jacobi extension. The extra steps here are the normalization \(P_n^{(0,1)}(1)=1\), the exact local constant \(-1\), cancellation of the binary term without an endpoint factor, the cutoff \(n=220\), the finite completion, and the all-degree wild-prime and Zernike sign arguments. We make no claim that the underlying resultant, Newton-polygon, inertia or permutation-group methods are new.</p>
+<ul>
+<li><a href="https://arxiv.org/html/2611.35364v1">Khai-Hoan Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, arXiv:2611.35364v1 (26 November 2026)</a>: Lemmas 2.2–2.7 give the projective moment and real-resultant estimates; §3.1 supplies the central-value and Lucas calculations; §5.6 supplies the unequal-parameter wild-inertia argument. Theorem 1.3 asserts eventual results, which the present specialization completes in every degree.</li>
+<li><a href="https://dlmf.nist.gov/18.5">NIST Digital Library of Mathematical Functions, §18.5</a>: the finite Jacobi expansions. The differential equation and discriminant formula are also displayed explicitly above, so their normalization is fixed.</li>
+<li><a href="https://doi.org/10.4153/CMB-1972-007-7">Denis Hanson, <em>On the product of the primes</em>, Canadian Mathematical Bulletin 15 (1972), 33–37</a>: Theorem 1, p. 33, the least-common-multiple bound.</li>
+<li><a href="https://doi.org/10.3792/pja/1195570997">Jitsuro Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy 28 (1952), 177–181</a>: the theorem on p. 180, with the proof completed on p. 181, including the interval \((x,6x/5)\) for \(x\ge25\).</li>
+<li><a href="https://doi.org/10.1017/S000497271300049X">Gareth A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bulletin of the Australian Mathematical Society 89 (2014), 159–165</a>: Theorem 1.1, Jordan’s classical prime-cycle theorem. The proof here uses that classical theorem, not the later classification of all primitive groups containing an arbitrary cycle.</li>
+<li><a href="https://doi.org/10.2971/jeos.2011.11059">A. J. E. M. Janssen, <em>Computation of Hopkins’ 3-circle integrals using Zernike expansions</em>, Journal of the European Optical Society – Rapid Publications 6 (2011), 11059</a>: equation (18), p. 4, gives \(R_n^a(\rho)=\rho^aP_{(n-a)/2}^{(0,a)}(2\rho^2-1)\).</li>
+</ul>
+<p>The finite verifier uses exact integers and finite fields. Its successful finite checks supply the explicitly listed missing cases; the unbounded conclusions follow from the inequalities and local arguments above. Neither a numerical root approximation nor a Galois-group software oracle is used.</p>
+</section>

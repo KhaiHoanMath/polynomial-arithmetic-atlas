@@ -1,0 +1,155 @@
+<section aria-labelledby="jacobi-five-zero-complete">
+<h2 id="jacobi-five-zero-complete">The complete fixed pair (5,0)</h2>
+<p><strong>Theorem.</strong> For every integer \(n\ge1\), the Jacobi polynomials \(P_n^{(5,0)}\) and \(P_n^{(0,5)}\) are irreducible over \(\mathbb Q\), and their Galois groups on their \(n\) roots are \(S_n\). There are no exceptional degrees.</p>
+<p><strong>Zernike theorem.</strong> For every \(n\ge1\),</p>
+\[\frac{R_{2n+5}^{5}(X)}{X^5}
+ =P_n^{(0,5)}(2X^2-1)
+ =(-1)^nP_n^{(5,0)}(1-2X^2)\tag{J5.1}\]
+<p>is irreducible over \(\mathbb Q\), with complete group \(C_2\wr S_n\) on its \(2n\) roots. The blocks are the opposite pairs.</p>
+<p>The proof below retains the prime divisors of two possible quadratic central numerators. Their cost cancels against the derivative estimate in the resultant argument. For the group argument, a larger prime interval supplies a degree-\(p\) Newton edge even when the leading coefficient is not a unit. The total discriminant valuation remains odd in that larger interval. An explicit five-prime bound avoids both central numerators. These are unrefereed Atlas proofs for the fixed pair \((5,0)\) and fixed azimuthal order five; the catalogue entries allowing arbitrary integral parameters retain their broader scope.</p>
+</section>
+
+<section aria-labelledby="jacobi-five-zero-resultants">
+<h2 id="jacobi-five-zero-resultants">Two central numerators and their exact cost</h2>
+<p>By reflection it is enough to prove irreducibility for \(g_n=P_n^{(0,5)}\). Set</p>
+\[Q_n(T)=g_n(2T+1)
+ =\sum_{j=0}^{n}\binom nj\binom{n+j+5}{j}T^j.\tag{J5.2}\]
+<p>This polynomial is integral and \(Q_n(0)=g_n(1)=1\). Jacobi orthogonality places all \(n\) simple roots of \(g_n\) in \((-1,1)\). For \(I(h)=\int_{-1}^{0}h(t)(t+1)^5\,dt\), its moments are</p>
+\[I(t^j)=\frac{120(-1)^j}{(j+1)(j+2)(j+3)(j+4)(j+5)(j+6)}.\]
+<p>Nguyen-Dang’s <a href="https://arxiv.org/html/2611.35364v1#S2.SS3">Lemma 2.3</a>, specialized at \((a,b)=(0,5)\), gives the exact identity</p>
+\[z(z+1)Q_n'(z)V_n(z)=-1,\qquad
+V_n(T)=I_t\!\left(\frac{Q_n(T)-Q_n(t)}{T-t}\right),
+\quad Q_n(z)=0.\tag{J5.3}\]
+<p>Expanding the weight \((t+1)^5\) as a polynomial shows that every moment through degree \(2n-1\) has \(p\)-adic valuation at least \(-L_p\), where \(L_p=\lfloor\log_p(2n+6)\rfloor\). The projective moment argument therefore gives</p>
+\[\sum_{w\ne z}\Delta_p(z,w)\le L_p,\qquad
+\Delta_p(z,w)=v_p(z-w)-\min\{v_p(z),0\}-\min\{v_p(w),0\}.\tag{J5.4}\]
+<p>This includes nonintegral roots. The reciprocal-root calculation and the equality between a primitive factor resultant valuation and the sum of cross distances are proved explicitly in the <a href="radau-endpoint-complete-groups.html#radau-local-moments">Radau chapter</a>. Thus a factor of degree \(d\) contributes at most \(dL_p\) to the valuation of a factor resultant.</p>
+<p>Write \(n=2m+\delta\), with \(\delta\in\{0,1\}\), and define</p>
+\[W_0(n)=\frac{n^2+11n-2}{2},\qquad
+W_1(n)=\frac{n^2+n-32}{2},\qquad
+b_m=4^{-m}\binom{2m}{m}.\tag{J5.5}\]
+<p>Both \(W_i(n)\) are integers. The first is positive in positive degrees. The second never vanishes at an integer, because the discriminant of \(n^2+n-32\) is \(129\), which is not a square. For \(n\ge2\), put</p>
+\[(A,D,E)=
+\begin{cases}
+\bigl(2W_0(n),(m+1)(m+2),W_0(n)\bigr),&\delta=0,\\
+\bigl(n|W_1(n)|,(m+1)(m+2)(m+3),|W_1(n)|\bigr),&\delta=1.
+\end{cases}\tag{J5.6}\]
+<p>Coefficient extraction from \((1+t)^5(1-t^2)^n\) gives</p>
+\[|g_n(0)|=b_m\frac AD,\qquad
+\operatorname{lc}(g_n)=2^{-n}\binom{2n+5}{n},\qquad
+g_n(-1)=(-1)^n\binom{n+5}{5}.\tag{J5.7}\]
+<p>Indeed, in even degree the central-binomial-normalized numerator is \(-2(2m^2+11m-1)=-2W_0(n)\). In odd degree it is \(n(-2m^2-3m+15)=-nW_1(n)\), with the denominator displayed in (J5.6). In particular zero is never a root.</p>
+<p>Take \(M=m+5\). If \(p&gt;M\) is prime, then \(p\ge7\), \(n+5&lt;2p\), and \(p^2&gt;2n+6\), so \(L_p\le1\). The leading coefficient and the value at \(-1\) have valuations at most one. The denominator \(D\) is a unit. In even degree the central value has valuation at most one unless \(p\mid W_0(n)\). In odd degree the additional factor \(n\) is a unit unless \(n=p\), when the central binomial coefficient is a unit; therefore the central value again has valuation at most one unless \(p\mid W_1(n)\).</p>
+<p>For \(p\le n\), write \(n=p+j\). Since \(j+5&lt;p\), the Jacobi binomial expansion and Lucas’ congruence give</p>
+\[\overline{g_n}(X)=X^p\overline{g_j}(X).\tag{J5.8}\]
+<p>The residual has unit endpoint values. Its differential equation makes each nonendpoint root simple, since its degree is below \(p\). If the central and leading valuations are at most one, two primitive rational factors cannot share the zero or infinity residue class: each factor’s total positive root valuation, and total negative root valuation with its sign reversed, is a nonnegative integer, whereas the total available is at most one. All other residue classes are already simple. For \(p&gt;n\), the degree is below \(p\); the differential equation permits repeated finite roots only at the endpoints, and their valuations, together with the leading valuation, give the same exclusion.</p>
+<p>Thus the only odd primes above \(M\) that need be retained in a hypothetical factor resultant divide \(E\). Their row bounds are at most one, so the product of their contributions, after division by the smaller factor degree, is bounded by the radical of \(E\), and hence by \(E\) itself. Repeated prime factors in a central numerator cause no problem.</p>
+<h3>The real derivative bound and cancellation at two</h3>
+<p>The Jacobi equation is</p>
+\[(1-X^2)g_n''+(5-7X)g_n'+n(n+6)g_n=0.\]
+<p>For \(\lambda=n(n+6)\), the energy \(\mathcal E=(1-X^2)g_n'^2+\lambda g_n^2\) satisfies \(\mathcal E'=2(-5+6X)g_n'^2\). Its minimum is at \(5/6\). Integrating \(\mathcal E'/\mathcal E\) from zero to that point gives</p>
+\[\mathcal E(5/6)\ge\frac{6^{12}}{11^{11}}\mathcal E(0).\]
+<p>The central value is nonzero, and \(b_m\ge1/(2\sqrt m)\). Therefore every root \(\alpha\) satisfies</p>
+\[|g_n'(\alpha)|&gt;\gamma,\qquad
+\gamma=c_5\sqrt m\,\frac AD,\qquad
+c_5=\frac{6^6}{11^5\sqrt{11}}&gt;\frac1{12}.\tag{J5.9}\]
+<p>The strict inequality uses \(1-\alpha^2&lt;1\), and \(\sqrt{n(n+6)}\ge2m\).</p>
+<p>Let \(R_o\) be the odd part of the nonzero integer resultant of two primitive factors, and let \(d\) be the smaller factor degree. The real Chebyshev–Hadamard lower bound and binary-content cancellation from the <a href="radau-endpoint-complete-groups.html#radau-resultant-comparison">endpoint-one resultant argument</a> give</p>
+\[n\log2-\log\frac{8m}{\gamma}-L_2\log2
+ &lt;\frac{\log R_o}{d}
+ \le\log B_n+\log E-L_2\log2,\qquad
+B_n=\prod_{p\le m+5}p^{\lfloor\log_p(2n+6)\rfloor}.\tag{J5.10}\]
+<p>The binary cancellation is valid because \(g_n(1)=1\): the primitive integral normalization introduces only a power of two, and the two endpoint values bound each factor’s leading coefficient after the affine substitution. In particular, no endpoint denominator is omitted. Squaring the resulting sufficient inequality gives the exact criterion</p>
+\[\boxed{\;6^{12}\,4^nA^2&gt;
+64\cdot11^{11}\,mD^2E^2B_n^2
+\quad\Longrightarrow\quad g_n\text{ is irreducible}.\;}\tag{J5.11}\]
+</section>
+
+<section aria-labelledby="jacobi-five-zero-all-degrees">
+<h2 id="jacobi-five-zero-all-degrees">The infinite estimate and finite completion</h2>
+<p>In even degree \(A/E=2\) and \(D\le6m^2\); in odd degree \(A/E=n\ge2m\) and \(D\le24m^3\). Hence, in both cases,</p>
+\[\frac{\gamma}{E}&gt;\frac1{144m^{3/2}}.\tag{J5.12}\]
+<p>For \(m\ge210\), Hanson’s least-common-multiple bound and the prime-power estimate (GR.14) give</p>
+\[\log B_n&lt;(m+5+2\sqrt{m+2})\log3.\]
+<p>Indeed, \(2n+6\le4m+8=4(m+2)\) and \(2n+6\le5(m+5)\), so all hypotheses of that estimate hold. A sufficient contradiction in (J5.10) is</p>
+\[m\log(4/3)&gt;(5+2\sqrt{m+2})\log3
+ +\log(1152m^{5/2}).\tag{J5.13}\]
+<p>The right side divided by \(m\) decreases for \(m\ge210\). At \(m=210\), use \(\sqrt{212}&lt;15\), \(\log3&lt;11/10\), and \(\log762048000&lt;21\). The right side is then less than \(119/2\), whereas the left side exceeds \(420/7=60\). These logarithmic estimates follow from \(\log(4/3)&gt;2/7\), \(e&gt;8/3\), and \((8/3)^{21}&gt;762048000\). Thus every \(n\ge420\) is covered.</p>
+<p>For the finite bridge, \(n=p\ge7\) prime gives Eisenstein at \(p\): (J5.8) reduces to \(X^p\), and \(W_1(p)\equiv-16\pmod p\) makes the central valuation one. If \(n+5=p\) is prime, then</p>
+\[P_{p-5}^{(5,0)}(2T+1)=
+\sum_{j=0}^{p-5}\binom p{p-5-j}\binom{p+j}{j}T^j\]
+<p>is Eisenstein at \(p\), since the constant \(\binom p5\) has valuation one, every nonleading coefficient is divisible by \(p\), and the leading coefficient is a unit.</p>
+<p>Among \(1\le n\le419\), one degree is linear, 157 satisfy these Eisenstein criteria, and 166 further degrees satisfy (J5.11). The remaining 95 degrees, all at most 216, are enumerated in <code>jacobi05-certificates.json</code>. Full squarefree modular factorizations exclude every possible proper rational factor degree by intersecting their factor-degree subset sums. The standard-library verifier <code>scripts/check_jacobi05_complete.py</code> reconstructs the integer coefficients, verifies every factor product and each factor’s irreducibility by the Frobenius criterion, checks degree preservation, and recomputes the finite partition and the exact inequalities. It checks 300 modular reductions and 1,345 irreducible finite-field factors. Together with (J5.13), these finite certificates prove irreducibility in every degree.</p>
+</section>
+
+<section aria-labelledby="jacobi-five-zero-wider-primes">
+<h2 id="jacobi-five-zero-wider-primes">A larger interval for the wild cycle</h2>
+<p>Put \(f=P_n^{(5,0)}\). A good prime for the group argument satisfies</p>
+\[\frac{n+5}{2}&lt;p\le n-3,\qquad
+p\nmid W_0(n)W_1(n).\tag{J5.14}\]
+<p>This interval can contain a prime only in degrees for which \(p&gt;5\). It implies \(n&lt;2p\), \(p^2&gt;2n+5\), and \(j=n-p\ge3\) with \(j+5&lt;p\). Lucas’ congruence gives \(\bar f=X^p\overline{P_j^{(5,0)}}\). The residual central binomial factors and denominators are units. If \(n\) is even, \(j\) is odd and its remaining central numerator involves \(W_1(j)\equiv W_1(n)\pmod p\); if \(n\) is odd, it involves \(W_0(j)\equiv W_0(n)\pmod p\). Thus the residual has nonzero constant coefficient. The original central value has valuation one, by (J5.7) and the avoidance condition.</p>
+<p>It follows that the Newton polygon starts with the edge \((0,1)\) to \((p,0)\). All intermediate coefficients are divisible by \(p\), and the coefficient of \(X^p\) is a unit. Subsequent coefficient valuations are nonnegative, so this edge remains a lower edge even if the leading coefficient has positive valuation. It gives an irreducible, totally ramified degree-\(p\) factor over \(\mathbb Q_p\). In the local splitting field, inertia has order divisible by \(p\); Cauchy’s theorem supplies an element of order \(p\). Because the full polynomial has degree less than \(2p\), that element is a single \(p\)-cycle. No assertion that all the remaining roots are unramified is needed here.</p>
+<p>The already proved irreducibility gives transitivity. Since \(p&gt;n/2\), a nontrivial block system would have both its block size and number of blocks below \(p\), which the \(p\)-cycle cannot preserve. The group is primitive. Jordan’s prime-cycle theorem, with \(p\le n-3\), gives \(A_n\).</p>
+<p>The <a href="https://dlmf.nist.gov/18.16.E19">Jacobi discriminant formula</a> specializes to</p>
+\[\operatorname{disc}f
+=2^{-n(n-1)}\prod_{h=1}^{n}
+h^{2h-2n+1}(h+5)^{h-1}(n+h+5)^{n-h}.\tag{J5.15}\]
+<p>There are no multiples of \(p^2\) among the bases. The terms at \(h=p,p-5,2p-n-5\) contribute</p>
+\[(2p-2n+1)+(p-6)+(2n+5-2p)=p.\]
+<p>If \(3p\le2n+5\), there is one additional contribution \(2n+5-3p\), at \(h=3p-n-5\); if equality holds, that contribution is zero. Consequently</p>
+\[v_p(\operatorname{disc}f)
+=p+\max\{2n+5-3p,0\}
+=\begin{cases}
+p,&3p&gt;2n+5,\\
+2n+5-2p,&3p\le2n+5.
+\end{cases}\tag{J5.16}\]
+<p>Both possibilities are odd. Hence a prime satisfying (J5.14) proves the full group \(S_n\), including the portion of the interval where the leading coefficient is not a unit.</p>
+</section>
+
+<section aria-labelledby="jacobi-five-zero-prime-count">
+<h2 id="jacobi-five-zero-prime-count">Five primes avoid both quadratic numerators</h2>
+<p>We prove that every \(n\ge256\) has at least five primes in \(((n+5)/2,n-3]\). Let \(\theta(x)=\sum_{p\le x}\log p\), \(a=(n+5)/2\), and \(b=n-3\). Ramaré–Rumely’s <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Theorem 2, p. 398</a>, at modulus one, gives</p>
+\[\max_{1\le y\le x}|\theta(y)-y|\le2.072\sqrt x
+\qquad(1\le x\le10^{10}).\tag{J5.17}\]
+<p>For \(b\le10^{10}\), apply the same maximum bound at the common upper endpoint \(x=b\) to both \(a\) and \(b\). Then</p>
+\[\theta(b)-\theta(a)
+\ge\frac{n-11}{2}-4.144\sqrt b
+&gt;\frac{n-11}{2}-5\sqrt n
+&gt;5\log n.\tag{J5.18}\]
+<p>For the last inequality, the difference \((n-11)/2-5\sqrt n-5\log n\) is positive at 256 because \(\log256&lt;6\), and its derivative for \(n\ge256\) is at least \(83/256&gt;0\). The estimate \(\log256&lt;6\) follows from \((8/3)^6&gt;256\) and \(e&gt;8/3\).</p>
+<p>For \(b\ge10^{10}\), Ramaré–Rumely’s Theorem 1 and its modulus-one example on the same page give \(\max_{1\le y\le b}|\theta(y)-y|\le0.000213b\). Thus</p>
+\[\theta(b)-\theta(a)
+\ge\frac{n-11}{2}-0.000426(n-3)
+&gt;\frac n3&gt;5\log n.\tag{J5.19}\]
+<p>The first strict inequality holds throughout this range; the second already holds at 256 and increases thereafter. The maximum form of the theorem handles the case when \(a\) and \(b\) are on opposite sides of \(10^{10}\). Since every prime counted has logarithm below \(\log n\), (J5.18)–(J5.19) supply at least five distinct primes.</p>
+<p>They cannot all divide \(W_0(n)W_1(n)\). Each exceeds \((n+5)/2\), whereas</p>
+\[\left(\frac{n+5}{2}\right)^5&gt;W_0(n)W_1(n)
+\qquad(n\ge256).\tag{J5.20}\]
+<p>Indeed, after multiplying by 32, the difference between the two sides is</p>
+\[n^5+17n^4+154n^3+1434n^2+5957n+2613&gt;0.\]
+<p>If all five distinct primes divided the positive integer \(W_0(n)W_1(n)\), their product would be at most that integer, a contradiction. At least one therefore satisfies (J5.14). This proves \(S_n\) in every degree from 256 onward.</p>
+<p>Below 256, the verifier finds a good prime directly in 241 degrees. The remaining degrees are</p>
+\[2,3,4,5,6,7,8,9,10,11,12,13,18.\]
+<p>Twenty-four exact modular factorizations supply an \((n-1)\)-cycle for each listed \(n\ge4\), and a transposition for every listed degree. A transitive group with an \((n-1)\)-cycle is doubly transitive, and a primitive group containing a transposition is \(S_n\). Degrees two and three need only transitivity and the transposition. Degree one is linear. Thus the quotient group is \(S_n\) in every positive degree.</p>
+</section>
+
+<section aria-labelledby="zernike-azimuth-five-complete">
+<h2 id="zernike-azimuth-five-complete">Every azimuth-five signed group</h2>
+<p>Let \(F_n(Y)=P_n^{(5,0)}(1-2Y)\). The quotient group on its roots is \(S_n\), and</p>
+\[F_n(Y)=\sum_{j=0}^{n}(-1)^j
+\binom{n+5}{j+5}\binom{n+j+5}{j}Y^j.\tag{J5.21}\]
+<p>For \(n\ge3\), choose a prime satisfying</p>
+\[n+6&lt;p&lt;2n+6,\qquad\ell=2n+6-p.\tag{J5.22}\]
+<p>Then \(0&lt;\ell&lt;n\) is odd. The coefficient valuations in (J5.21) are zero for \(j&lt;p-n-5\) and one thereafter. The reduction has degree \(n-\ell\), nonzero endpoint values, and simple roots by the Jacobi equation. The reciprocal of \(F_n(X^2)\) has the Newton edge from \((0,1)\) to \((2\ell,0)\), followed by a horizontal edge. Its first factor is Eisenstein of degree \(2\ell\), and it is tame because \(p\) is odd and \(\ell&lt;p\). The remaining roots are unramified: the reduced nonzero roots are simple, and their square roots lift unramified at an odd prime.</p>
+<p>Inertia supplies a single \(2\ell\)-cycle. Its \(\ell\)-th power flips exactly \(\ell\) opposite pairs, an odd-weight nonconstant vector in the sign kernel. The quotient \(S_n\) permutes its coordinates. Subtracting two conjugates that exchange a supported and an unsupported coordinate gives each vector \(e_i+e_j\); these span the even-weight subspace. The original odd vector supplies the remaining coset. Thus the kernel is \(\mathbb F_2^n\), and the full group is \(C_2\wr S_n\). This action is transitive on all \(2n\) roots, so it also proves irreducibility of the composition.</p>
+<p>Nagura applied at \(x=n+6\) supplies (J5.22) for every \(n\ge19\). The sixteen degrees from three through 18 have explicit prime witnesses in the verifier. For \(n=2\), use instead</p>
+\[F_2(X^2)=36X^4-56X^2+21
+\equiv17(X+4)(X+15)(X^2+6)\pmod{19}.\tag{J5.23}\]
+<p>The quadratic is irreducible, and the factorization is squarefree. Frobenius is a single transposition on the four roots, hence flips exactly one opposite pair. The quotient \(S_2\) supplies the other flip by conjugation, proving the full group \(C_2\wr S_2\). At \(n=1\), the residual \(7X^2-6\) is irreducible with group \(C_2\). This completes the Zernike theorem in every degree.</p>
+</section>
+
+<section aria-labelledby="jacobi-five-zero-sources">
+<h2 id="jacobi-five-zero-sources">Sources and verification scope</h2>
+<p>The established inputs are Nguyen-Dang’s <a href="https://arxiv.org/html/2611.35364v1">Lemmas 2.2–2.7 and Theorem 1.3</a>, the classical <a href="https://dlmf.nist.gov/18.5">Jacobi coefficient identities</a>, <a href="https://dlmf.nist.gov/18.16.E19">DLMF 18.16.19</a> for the discriminant, <a href="https://doi.org/10.4153/CMB-1972-007-7">Hanson’s Theorem 1, p. 33</a>, <a href="https://doi.org/10.3792/pja/1195570997">Nagura’s theorem on p. 180</a>, <a href="https://doi.org/10.1017/S000497271300049X">Jordan’s theorem as stated in Jones, Theorem 1.1, p. 159</a>, and <a href="https://nuhagphp.univie.ac.at/janssen/data/p202.pdf">Janssen’s Zernike identity, equation (18), p. 4</a>. The prime-counting bridge uses Olivier Ramaré and Robert Rumely, <em>Primes in arithmetic progressions</em>, Mathematics of Computation 65 (1996), 397–425, <a href="https://doi.org/10.1090/S0025-5718-96-00669-2">Theorems 1–2, p. 398</a>, including the explicitly stated modulus-one constants.</p>
+<p>The added steps specialize the endpoint-one method, retain and cancel the two central-numerator costs, establish the enlarged Newton interval without assuming a unit leading coefficient, evaluate its extra discriminant term, and supply the explicit five-prime avoidance argument. The finite verifier uses exact integer arithmetic, full finite-field factors, and prime witnesses. All infinite degrees follow from the displayed inequalities and local arguments; no numerical root approximation or Galois-group oracle is used.</p>
+</section>

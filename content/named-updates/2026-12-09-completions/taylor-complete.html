@@ -1,0 +1,528 @@
+<section aria-labelledby="taylor-complete-theorem">
+<h2 id="taylor-complete-theorem">Central-binomial and Catalan sections: complete arithmetic groups</h2>
+<p>For every integer \(n\ge1\), define
+\[
+C_n(X)=\sum_{j=0}^n\binom{2j}{j}X^j,\qquad
+P_n(X)=\sum_{j=0}^n c_jX^j,\qquad
+c_j=\frac1{j+1}\binom{2j}{j}.
+\]
+Both polynomials are irreducible over \(\mathbb Q\). Their complete Galois groups, acting on their \(n\) roots, are
+\[
+\operatorname{Gal}_{\mathbb Q}(C_n)=
+\begin{cases}
+A_n,&n=2r(r+1)\text{ for an integer }r\ge1,\\
+S_n,&\text{otherwise},
+\end{cases}
+\qquad
+\operatorname{Gal}_{\mathbb Q}(P_n)=S_n.
+\tag{TC.1}
+\]
+The degree-one group \(S_1\) is trivial. Thus the first alternating central-binomial degrees are \(4,12,24,40,60\); there are no exceptional Catalan degrees.</p>
+<p><strong>Attribution and proof status.</strong> Catalan irreducibility is Shin-ichiro Seki's <a href="https://arxiv.org/abs/2609.10526v1">Theorem 1.1</a>. The all-degree central-binomial classification and Catalan symmetric-group theorem are Khai-Hoan Nguyen-Dang's <a href="https://hexagonmath.org/2610.00527v3">Theorems D and E, with §§3–5 and Appendix A.3</a>. Both sources are preprints. Nguyen-Dang attributes the earlier central-binomial irreducibility theorem and the two-cycle block strategy to Dongsheng Wei; that predecessor attribution is retained. The atlas supplies an independently checked exposition of these two proof chains, with all finite completion steps specified. It does not claim the all-degree theorems or their main methods as new atlas results.</p>
+<p>The additional verification consists of an exact Catalan irreducibility certificate for every degree below \(320\), an explicit prime-product threshold \(1600\), and simpler Frobenius witnesses for central-binomial degrees \(10,12,24\). The source prime tables and the remaining finite witnesses have also been recomputed. The proofs below establish every degree; the computations close explicitly bounded initial ranges.</p>
+</section>
+
+<section aria-labelledby="taylor-group-tools">
+<h2 id="taylor-group-tools">The permutation-group and prime inputs</h2>
+<p>We use three elementary consequences of standard permutation-group results.</p>
+<ol>
+<li>A transitive group containing an \((n-1)\)-cycle is primitive. The block containing the fixed point is invariant under that cycle; if it contains any other point, it contains the entire support.</li>
+<li>A primitive group containing a transposition is \(S_n\). Join two points when their transposition is a conjugate of the given transposition. The connected components form a block system. Primitivity makes this graph connected, and the edge transpositions generate \(S_n\).</li>
+<li>If a primitive group contains a single \(d\)-cycle with \(2\le d\le n/2\), it contains \(A_n\). The <a href="https://doi.org/10.1017/S0004972700036832">Jordan–Marggraff theorem, in Levingston–Taylor, Theorem A</a>, gives \((n-d+1)\)-transitivity, hence at least \((d+1)\)-transitivity. Conjugating \((1\,2\,\ldots\,d)\) gives \((1\,2\,\ldots\,d-1\,d+1)\); their quotient is a 3-cycle. The group is already 3-transitive, so it contains every 3-cycle, and these generate \(A_n\).</li>
+</ol>
+<p>We also need the following consequence of <a href="https://journals.sns.it/index.php/annaliscienze/article/download/298/291/517">Müller's Theorem 3.3, pp. 374–375</a>. Suppose \(n>64\), \(G\le S_n\) is transitive, and \(J\) is a nonempty set such that
+\[
+\frac n2<j<n-\sqrt n\quad(j\in J).
+\]
+Assume \(G\) contains a permutation of cycle type \((j)(n-j)\) for every \(j\in J\), and, for every factorization \(n=mr\) with \(2\le m\le r\), some \(j\in J\) is divisible by neither \(m\) nor \(r\). Then
+\[
+A_n\subseteq G.
+\tag{TC.2}
+\]
+Indeed, a permutation with two point orbits has one or two orbits on any system of \(r\) blocks of size \(m\). In the two-orbit case \(m\mid j\); in the one-orbit case \(r\mid j\). Thus the assumed divisibility exclusions imply primitivity. Put \(k=n-j\), so \(\sqrt n<k<n/2\). In Müller's classification, the affine possibilities have \(k=1,4\), or \(k=p\) with \(n=p^e\), apart from degrees at most \(25\); none satisfies these inequalities. The non-natural almost simple possibilities have \(k=1\) or \(k=n/2\), apart from degrees at most \(24\). The remaining product actions have \(n=r^2\) and both cycle lengths divisible by \(r\). Applying the classification to every \(j\in J\) contradicts the hypothesis for \(n=r\cdot r\). This proves (TC.2). This particular input uses the classification of finite simple groups.</p>
+<p>Write
+\[
+\theta(x;q,a)=\sum_{\substack{p\le x\\p\equiv a\pmod q}}\log p.
+\]
+For the moduli \(q=1,4,6,12\), the unconditional <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Ramaré–Rumely Theorems 1 and 2, p. 398</a>, give
+\[
+\max_{1\le t\le x}\left|\theta(t;q,a)-\frac{t}{\varphi(q)}\right|
+\le
+\begin{cases}
+2.072\sqrt x,&1\le x\le10^{10},\\
+\varepsilon_q x/\varphi(q),&x\ge10^{10},
+\end{cases}
+\tag{TC.3}
+\]
+where \((a,q)=1\), \(\varepsilon_1=0.000213\), and \(\varepsilon_4=\varepsilon_6=\varepsilon_{12}=0.004560\). The maximum is part of the published statement. Applying it to both interval endpoints with their common upper endpoint handles intervals crossing \(10^{10}\).</p>
+<p>The other analytic input is the <a href="https://doi.org/10.1112/S0025579300004708">Montgomery–Vaughan short-interval Brun–Titchmarsh inequality, Theorem 2, equation (1.10), p. 121</a>:
+\[
+\pi(x+y;q,a)-\pi(x;q,a)
+<\frac{2y}{\varphi(q)\log(y/q)}
+\quad\text{if }x>0,\ y>q,\ (a,q)=1.
+\tag{TC.4}
+\]
+All numerical comparisons below are strict rational comparisons after the indicated elementary logarithm bounds.</p>
+</section>
+
+<section aria-labelledby="central-binomial-irreducibility">
+<h2 id="central-binomial-irreducibility">Central-binomial irreducibility in every degree</h2>
+<p>Put
+\[
+B_{s,n}(X)=\sum_{j=0}^n\frac{(s)_j}{j!}X^j.
+\]
+Expanding \(B_{s,n}(1-Y)\) and summing its coefficients gives
+\[
+B_{s,n}(1-Y)=\frac{(s+1)_n}{n!}
+\sum_{j=0}^n(-1)^j\binom nj\frac{s}{s+j}Y^j.
+\]
+For \(s=1/2\), therefore,
+\[
+C_n((1-Y)/4)=\frac{(3/2)_n}{n!}\,T_n(Y),\qquad
+T_n(Y)=\sum_{j=0}^n\frac{(-1)^j\binom nj}{2j+1}Y^j.
+\tag{TC.5}
+\]
+The affine substitution is invertible over \(\mathbb Q\), so it preserves irreducibility, splitting fields and the root permutation group.</p>
+<p>Let \(n<p\le2n+1\) be prime and set \(j=(p-1)/2\). Every binomial coefficient \(\binom ni\) is a \(p\)-adic unit. The unique nonunit coefficient of \(T_n\) is its coefficient of \(Y^j\), with valuation \(-1\). If \(j<n\), the Newton polygon has the vertices
+\[
+(0,0),\quad(j,-1),\quad(n,0).
+\tag{TC.6}
+\]
+Both edges have height one. The local factorization has exactly two irreducible factors, of degrees \(j\) and \(n-j\): a root on an edge of length \(e\) has valuation with denominator \(e\), so its degree is at least \(e\), and the edge has exactly \(e\) roots. If \(j=n\), the single edge gives irreducibility directly.</p>
+<p>For \(n\ge5\), <a href="https://ramanujan.sirinudi.org/Volumes/published/ram24.html">Ramanujan's strengthened Bertrand theorem, §2, equation (17)</a>, supplies two distinct primes in \((n+\tfrac12,2n+1]\). Their indices \(j\) are distinct and at least \(n/2\). If neither index equals \(n\), their unordered pairs \(\{j,n-j\}\) are disjoint. A proper rational factor would have to have a degree belonging to both pairs, which is impossible. Degree \(2\) uses the single edge at \(p=5\), degree \(3\) the single edge at \(p=7\), and degree \(4\) the incompatible degree sets \(\{2\}\) and \(\{1,3\}\) at \(p=5,7\). Degree \(1\) is immediate. This proves irreducibility for all \(n\ge1\).</p>
+<p>For \(n<p<2n\), the same polygon supplies an inertia permutation of cycle type \((j)(n-j)\). To justify the simultaneous cycles, pass to the maximal unramified extension of \(\mathbb Q_p\): its value group is still \(\mathbb Z\), so each height-one edge remains irreducible. Inertia is therefore transitive on each edge's roots. The local splitting group embeds in \(S_n\) and \(p>n\), so the extension is tame and inertia is cyclic. Its generator has exactly these two cycles.</p>
+</section>
+
+<section aria-labelledby="central-binomial-full-group">
+<h2 id="central-binomial-full-group">Alternating containment for all central-binomial sections</h2>
+<h3>The finite bridge from degree \(65\)</h3>
+<p>The following table supplies three prime indices \(j_i=(p_i-1)/2\) that are pairwise coprime and satisfy
+\[
+n/2<j_i<n-\sqrt n
+\]
+throughout each indicated interval. For every \(n=mr\) with \(m,r>1\), each divisor \(m,r\) divides at most one of the three indices. At least one index is divisible by neither. Irreducibility and (TC.2) give \(A_n\subseteq\operatorname{Gal}_{\mathbb Q}(C_n)\).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Degrees \(n\)</th><th>Primes \(p_1,p_2,p_3\)</th></tr></thead>
+<tbody>
+<tr><td>65–101</td><td>103, 107, 113</td></tr>
+<tr><td>101–165</td><td>167, 179, 181</td></tr>
+<tr><td>166–261</td><td>263, 293, 307</td></tr>
+<tr><td>262–477</td><td>479, 487, 491</td></tr>
+<tr><td>477–885</td><td>887, 907, 911</td></tr>
+<tr><td>879–1665</td><td>1667, 1697, 1699</td></tr>
+<tr><td>1666–3201</td><td>3203, 3229, 3251</td></tr>
+<tr><td>3200–6267</td><td>6269, 6271, 6287</td></tr>
+<tr><td>6253–12327</td><td>12329, 12343, 12347</td></tr>
+<tr><td>12322–24405</td><td>24407, 24419, 24421</td></tr>
+<tr><td>24405–48485</td><td>48487, 48491, 48497</td></tr>
+<tr><td>48484–96485</td><td>96487, 96497, 96527</td></tr>
+<tr><td>96484–192339</td><td>192341, 192343, 192347</td></tr>
+<tr><td>192334–383757</td><td>383759, 383777, 383791</td></tr>
+<tr><td>383758–766229</td><td>766231, 766247, 766277</td></tr>
+<tr><td>766230–1530621</td><td>1530623, 1530647, 1530709</td></tr>
+</tbody></table></div>
+<p>These are Nguyen-Dang's Table 1, with all primalities, gcds and endpoints recomputed. For a row \([u,v]\), it suffices to check
+\[
+u>64,\qquad u>j_{\max},\qquad
+(u-j_{\max})^2>u,\qquad v<2j_{\min}.
+\]
+The ranges have no gaps and cover every degree \(65\le n\le1530621\).</p>
+
+<h3>The uniform prime argument for \(n\ge10^6\)</h3>
+<p>Let \(L=\log n\), and let \(\mathcal P\) be the primes
+\[
+3n/2<p\le7n/4,\qquad p\equiv11\pmod{12}.
+\]
+Their indices \(j=(p-1)/2\) are coprime to \(6\) and lie between \(n/2\) and \(n-\sqrt n\). Applying (TC.3) with upper endpoint \(7n/4\), and using \(4.144\sqrt{7/4}<5.5\), gives
+\[
+\theta(7n/4;12,11)-\theta(3n/2;12,11)\ge0.057n.
+\]
+Indeed, the lower-\(x\) branch is at least \(n/16-5.5\sqrt n\), and the upper-\(x\) branch at least \((1/16-0.003990)n\). Since \(L>13.8\) and \(\log(7/4)<0.56\),
+\[
+|\mathcal P|>\frac{0.0547n}{L}.
+\tag{TC.7}
+\]</p>
+<p>Fix \(n=mr\) with \(2\le m\le r\). A divisor divisible by \(2\) or \(3\) cannot divide \(j\). Otherwise the condition \(m\mid j\), together with \(p\equiv11\pmod{12}\), puts \(p\) in one reduced residue class modulo \(12m\). Since \(m\le\sqrt n\), (TC.4) gives
+\[
+\#\{p\in\mathcal P:m\mid j\}
+<\frac{n}{8\varphi(m)\log(n/(48m))}.
+\]
+For \(m=5\) this is \(<0.052n/L\). For \(7\le m\le100\), use \(\varphi(m)\ge6\) to obtain \(<0.0541n/L\). For \(m>100\), \(m\) is odd and
+\[
+\varphi(m)\ge\sqrt m>10;
+\]
+the inequality follows by multiplying \((p-1)p^{a/2-1}>1\) over its odd prime-power factors. Since \(\varphi(m)\) is even, \(\varphi(m)\ge12\), and the bound is \(<0.048n/L\). These comparisons use
+\[
+\log240<5.49,\quad\log4800<8.48,\quad\log48<3.88,\quad L>13.8.
+\]
+For the larger divisor, a direct count in one residue class gives
+\[
+\#\{p\in\mathcal P:r\mid j\}
+\le\frac{n}{48r}+1
+\le\frac{\sqrt n}{48}+1
+<\frac{0.00031n}{L}.
+\]
+The last comparison holds at \(10^6\), and its ratio to \(n/L\) decreases thereafter. The two forbidden sets have total size less than \(0.05441n/L\), strictly less than (TC.7). Thus a suitable index exists for every factor pair, and (TC.2) proves alternating containment for all \(n\ge10^6\).</p>
+
+<h3>The degrees below \(65\)</h3>
+<p>Outside \(n=6,10,12,24\), the following primes give \(n+1<p\le2n-3\) and \(\gcd(n,j)=1\), where \(j=(p-1)/2>n/2\).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Degrees \(n\)</th><th>\(p\)</th><th>\(j\)</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>7</td><td>3</td></tr>
+<tr><td>7–9</td><td>11</td><td>5</td></tr>
+<tr><td>11</td><td>19</td><td>9</td></tr>
+<tr><td>13–21</td><td>23</td><td>11</td></tr>
+<tr><td>22</td><td>31</td><td>15</td></tr>
+<tr><td>23</td><td>43</td><td>21</td></tr>
+<tr><td>25–45</td><td>47</td><td>23</td></tr>
+<tr><td>43–64</td><td>83</td><td>41</td></tr>
+</tbody></table></div>
+<p>The two inertia cycle lengths \(j,n-j\) are coprime, so powers isolate each cycle. The long cycle forces primitivity: a block meeting both its support and a fixed point would contain the whole support, larger than any proper block; otherwise the support is a union of blocks, whose size would divide both \(j\) and \(n\). The short cycle has \(2\le n-j<n/2\), and the preceding short-cycle criterion gives \(A_n\).</p>
+<p>For \(n=6,10,12,24\), the prime \(2n-1\) gives an \((n-1)\)-cycle and hence primitivity. The following squarefree reductions of \(C_n\) supply the additional cycles:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>\(n\)</th><th>Reduction prime</th><th>Irreducible factor degrees</th><th>Isolated cycle</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>5</td><td>1, 2, 3</td><td>2-cycle</td></tr>
+<tr><td>10</td><td>31</td><td>1, 2, 3, 4</td><td>3-cycle</td></tr>
+<tr><td>12</td><td>37</td><td>1, 1, 3, 7</td><td>3-cycle</td></tr>
+<tr><td>24</td><td>71</td><td>3, 5, 8, 8</td><td>3-cycle</td></tr>
+</tbody></table></div>
+<p>Dedekind's theorem gives permutations with these factor degrees. An appropriate power kills all cycles except the indicated one. The degree-six group is \(S_6\); the other three groups contain \(A_n\). In degrees \(2,3\), transitivity already gives alternating containment. In degree \(4\), inertia at \(7\) gives a 3-cycle, and a transitive subgroup of \(S_4\) containing a 3-cycle contains \(A_4\). We have therefore proved \(A_n\subseteq\operatorname{Gal}_{\mathbb Q}(C_n)\) in every degree.</p>
+</section>
+
+<section aria-labelledby="central-binomial-discriminant">
+<h2 id="central-binomial-discriminant">The exact symmetric–alternating distinction</h2>
+<p>If \(n\ge3\) is odd, any Bertrand prime \(n<p<2n\) gives a two-cycle inertia permutation of sign \((-1)^{n-2}=-1\). Hence the group is \(S_n\).</p>
+<p>For even \(n\), the discriminant square class decides the answer. Put \(a_n=(s)_n/n!\). The differential identity
+\[
+(1-X)B_{s,n}'(X)-sB_{s,n}(X)=-(n+s)a_nX^n
+\]
+and \(B_{s,n}(1)=(s+1)_n/n!\) give
+\[
+\operatorname{Disc}(B_{s,n})
+=(-1)^{n(n-1)/2}s(n+s)^{n-1}a_n^{\,n-2}.
+\tag{TC.8}
+\]
+For completeness, at each root \(\alpha\) the differential identity gives
+\(B_{s,n}'(\alpha)=-(n+s)a_n\alpha^n/(1-\alpha)\).
+Multiplying these values, using
+\(\prod\alpha=(-1)^n/a_n\) and
+\(\prod(1-\alpha)=(n+s)/s\), gives
+\(\prod B_{s,n}'(\alpha)=s(n+s)^{n-1}\), and the usual derivative formula gives (TC.8).</p>
+<p>Scaling the variable and multiplying a degree-\(n\) polynomial by a nonzero rational number change its discriminant by a rational square. At \(s=1/2\), (TC.8) therefore yields
+\[
+[\operatorname{Disc}(C_n)]
+=[(-1)^{n/2}(2n+1)]\qquad(n\text{ even}).
+\tag{TC.9}
+\]
+This is a rational square precisely when \(2n+1=(2r+1)^2\), equivalently \(n=2r(r+1)\), with \(r\ge1\); such an \(n\) is automatically divisible by four. A separable polynomial has Galois group contained in \(A_n\) exactly when its discriminant is a square. Combining this with alternating containment proves the central-binomial assertion in (TC.1).</p>
+</section>
+
+<section aria-labelledby="catalan-local-structure">
+<h2 id="catalan-local-structure">Catalan roots: a tame cycle and a reflection congruence</h2>
+<p>Work with the monic reciprocal
+\[
+Q_n(X)=X^nP_n(1/X)=X^n+X^{n-1}+2X^{n-2}+\cdots+c_n.
+\]
+Its roots are nonzero, and reversal preserves the splitting field and the root permutation group. Since
+\[
+\frac{c_j}{c_{j-1}}=4-\frac6{j+1},
+\]
+the Eneström–Kakeya bound gives
+\[
+|\alpha|\le4-\frac6{n+1}<4
+\quad(Q_n(\alpha)=0).
+\tag{TC.10}
+\]</p>
+<p>Fix \(n+1<p\le2n\), and put \(k=(p-1)/2\), \(d=n-k\), so \(1\le d<n/2\). The factorial formula gives
+\[
+v_p(c_j)=
+\begin{cases}0,&j\le k,\\1,&k<j\le n.\end{cases}
+\]
+Modulo \(p\), coefficient comparison yields
+\[
+\overline Q_n=X^d\overline Q_k,\qquad
+2\overline Q_k(X)=X^{k+1}-(X-4)^{k+1}.
+\tag{TC.11}
+\]
+For the second identity, compare the coefficient of \(X^{k-j}\) using
+\(2c_j\equiv-(-4)^{j+1}\binom{k+1}{j+1}\pmod p\). Multiplication by the corresponding sum gives
+\[
+\overline Q_k(X)\bigl(X^{k+1}+(X-4)^{k+1}\bigr)
+=2(X^p+X-4).
+\tag{TC.12}
+\]
+The right side has derivative \(2\), so \(\overline Q_k\) is squarefree and has nonzero constant term. Each of its roots satisfies
+\[
+\gamma^p=4-\gamma.
+\tag{TC.13}
+\]</p>
+<p>Hensel's lemma separates \(Q_n=A_pB_p\) into monic factors with reductions \(X^d\) and \(\overline Q_k\). The first factor is Eisenstein because its constant term has valuation one; its degree \(d<p\) makes its splitting field tame. The second factor splits over an unramified extension. Inertia is cyclic and transitive on the first factor's \(d\) roots, and fixes the other roots. Thus the Galois group contains a single \(d\)-cycle.</p>
+<p>The same argument gives the exact local discriminant valuation
+\[
+v_p(\operatorname{Disc}(P_n))=d-1.
+\tag{TC.14}
+\]
+At a root \(\alpha\) of \(A_p\), the leading term \(d\alpha^{d-1}\) in \(A_p'(\alpha)\) has valuation \((d-1)/d\); all other terms have larger valuation. The discriminant of \(B_p\) and the resultant of \(A_p,B_p\) are units. Multiplying the derivative values proves (TC.14). The reflection identity (TC.13), used below for both factors and blocks, is the structural input from Seki's §4.1.</p>
+</section>
+
+<section aria-labelledby="catalan-complete-irreducibility">
+<h2 id="catalan-complete-irreducibility">A complete Catalan irreducibility proof</h2>
+<h3>The annulus and the product of large primes</h3>
+<p>This is Seki's resultant argument, with its finite steps specified. Set \(r=31/8\) and
+\[
+\Delta_n=r^{n+1}+\sum_{j=1}^n
+\frac{6c_{n-j}}{n-j+2}\,r^j.
+\]
+The exact inequality \(\Delta_{320}<4c_{320}\) is one integer comparison after multiplication by \(8^{321}\). Moreover
+\[
+\Delta_{n+1}=r\Delta_n+r(4c_n-c_{n+1}),\qquad
+\frac{c_{n+1}}{c_n}\ge\frac{641}{161}\quad(n\ge320),
+\]
+and \(r(8-641/161)<4(641/161)\). Induction gives \(\Delta_n<4c_n\) for all \(n\ge320\). The identity
+\[
+(4-X)Q_n(X)=4c_n+\sum_{j=1}^n
+\frac{6c_{n-j}}{n-j+2}X^j-X^{n+1}
+\]
+then excludes a root of modulus at most \(r\), by the triangle inequality. Together with (TC.10), this proves
+\[
+\frac{31}{8}<|\alpha|<4\qquad(n\ge320).
+\tag{TC.15}
+\]</p>
+<p>Put
+\[
+\Pi_n=\prod_{\substack{n+1<p\le2n\\p\ {\rm prime}}}p.
+\]
+We need the uniform bound
+\[
+\Pi_n>2^{6n/5}\qquad(n\ge320).
+\tag{TC.16}
+\]
+For \(320\le n<1600\), this is verified exactly as \(\Pi_n^5>2^{6n}\). For \(n\ge1600\), apply (TC.3) at the common endpoint \(2n\). If \(2n\le10^{10}\), it gives
+\[
+\log\Pi_n\ge n-1-4.144\sqrt{2n}>n-1-6\sqrt n>0.84n.
+\]
+If \(2n\ge10^{10}\), it gives
+\(\log\Pi_n\ge(1-0.000852)n-1>0.84n\).
+Finally \(0.84>(6/5)\log2\), since \(\log2<0.7\). This supplies an explicit analytic threshold and proves (TC.16).</p>
+
+<h3>Trace congruences force a reflection-symmetric factor</h3>
+<p>Suppose \(n\ge320\) and \(Q_n=FG\), where \(F,G\in\mathbb Z[X]\) are monic and nonconstant. Initially choose \(\deg F\le n/2\). For any monic factor \(H\), define
+\[
+D_H=2\deg H-\sum_{H(\alpha)=0}\alpha\in\mathbb Z.
+\]
+Since the sum of all roots is \(-1\),
+\[
+D_F+D_G=2n+1.
+\tag{TC.17}
+\]
+At every prime in \(\Pi_n\), the Eisenstein factor \(A_p\) belongs entirely to one rational factor. If \(p\nmid F(0)\), then \(\overline F\mid\overline Q_k\). Its roots are permuted by Frobenius, so (TC.13) gives their sum as \(2\deg F\), and \(D_F\equiv0\pmod p\). If \(p\mid F(0)\), then \(p\nmid G(0)\), because \(v_p(Q_n(0))=1\); applying the preceding argument to \(G\) gives \(D_F\equiv2n+1\pmod p\). Consequently
+\[
+\Pi_n\mid D_F(2n+1-D_F).
+\tag{TC.18}
+\]
+The root bound (TC.10) gives \(-n<D_F<3n\), and hence
+\[
+|D_F(2n+1-D_F)|<3n(n+1)<2^{6n/5}<\Pi_n.
+\]
+The middle inequality holds at \(n=320\) by an exact comparison and persists because its polynomial ratio is \((n+2)/n<2<2^{6/5}\). Thus \(D_F=0\) or \(2n+1\). Relabel the factors so that \(D_F=0\), \(D_G=2n+1\).</p>
+<p>No prime in \(\Pi_n\) divides \(2n+1\). The two alternatives above now force \(p\nmid F(0)\) and \(p\mid G(0)\) for every such prime. Therefore
+\[
+4^{\deg G}>|G(0)|\ge\Pi_n>4^{3n/5},
+\qquad \deg F<2n/5.
+\tag{TC.19}
+\]
+For each of these primes, Frobenius and (TC.13) preserve the roots of \(\overline F\) under \(X\mapsto4-X\). Thus
+\[
+\overline F(4-X)=(-1)^{\deg F}\overline F(X).
+\]
+Write \(F(X+2)=X^e+a_1X^{e-1}+\cdots+a_e\). Every odd-index coefficient \(a_i\) is divisible by \(\Pi_n\). Its roots have modulus \(<6\), so
+\[
+|a_i|<\binom ei6^i<7^e<7^{2n/5}<2^{6n/5}<\Pi_n.
+\]
+It follows that every such coefficient vanishes. We have proved the exact identity
+\[
+F(4-X)=(-1)^eF(X).
+\tag{TC.20}
+\]</p>
+
+<h3>The final integer resultant</h3>
+<p>Let \(W(X)=X^2-4X+16\). For a root \(\alpha\) of \(F\), (TC.20) makes \(4-\alpha\) another root of \(F\). Set
+\[
+a=16-|\alpha|^2,\qquad b=16-|4-\alpha|^2.
+\]
+By (TC.15), both numbers lie in \((0,1)\), and direct expansion gives
+\[
+|W(\alpha)|^2=a^2-ab+b^2<1.
+\tag{TC.21}
+\]
+The roots of \(W\) have modulus \(4\), so \(F\) and \(W\) have no common root. Since both are monic integral polynomials,
+\[
+0<|\operatorname{Res}(F,W)|
+=\prod_{F(\alpha)=0}|W(\alpha)|<1,
+\]
+contradicting integrality. This proves irreducibility for \(n\ge320\).</p>
+<p>For \(1\le n<320\), the accompanying certificate gives, for every degree, reductions whose possible proper factor degrees have empty intersection. There are \(1390\) retained modular witnesses, all at primes at most \(137\); degree \(1\) needs none. Because \(Q_n\) is monic, a rational factor would reduce to a factor of the same degree at every prime, even when a reduction has repeated factors. The verifier recomputes the complete irreducible degree multiplicities and takes every subset sum, with multiplicities included. The empty intersections prove irreducibility in all \(319\) initial degrees. Combined with the argument above, this establishes Seki's theorem in every degree with all finite steps explicit.</p>
+</section>
+
+<section aria-labelledby="catalan-prime-interval">
+<h2 id="catalan-prime-interval">Primes needed for Catalan primitivity</h2>
+<p>Let \(I_n=(n+1,4n/3]\). For \(n\ge1000\), the interval contains a prime in each reduced residue class modulo \(4\) and modulo \(6\). Indeed, (TC.3), used at the common endpoint \(u=4n/3\), gives for either modulus
+\[
+\theta(u;q,a)-\theta(n+1;q,a)\ge
+\begin{cases}
+n/6-1/2-5\sqrt n,&u\le10^{10},\\
+(1/6-0.006080)n-1/2,&u\ge10^{10}.
+\end{cases}
+\tag{TC.22}
+\]
+Here \(4.144\sqrt{4/3}<24/5<5\). Both expressions are positive for \(n\ge1000\).</p>
+<p>For \(n\ge16384=2^{14}\), the same estimate with \(q=1\) gives
+\[
+\frac{\theta(4n/3)-\theta(n+1)}n>
+\frac13-\frac1{16384}-\frac3{80}.
+\]
+Since \(\log n>9\), \(\log(4/3)<3/10\), and \(\log n/\log(4n/3)>30/31\),
+\[
+\pi(I_n)\frac{\log n}{n}>
+\frac{30}{31}\left(\frac13-\frac1{16384}-\frac3{80}\right)
+=\frac{72689}{253952}>\frac27.
+\tag{TC.23}
+\]</p>
+<p>The following finite table supplies the remaining degrees. In each row all primes belong to \(I_n\) throughout the stated range, the integers \((p-1)/2\) have greatest common divisor one, and both odd residue classes modulo four occur.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Degrees \(n\)</th><th>Primes</th></tr></thead>
+<tbody>
+<tr><td>33–39</td><td>41, 43</td></tr>
+<tr><td>40–45</td><td>47, 53</td></tr>
+<tr><td>46–57</td><td>59, 61</td></tr>
+<tr><td>55–69</td><td>71, 73</td></tr>
+<tr><td>67–81</td><td>83, 89</td></tr>
+<tr><td>82–105</td><td>107, 109</td></tr>
+<tr><td>105–135</td><td>137, 139</td></tr>
+<tr><td>136–177</td><td>179, 181</td></tr>
+<tr><td>172–225</td><td>227, 229</td></tr>
+<tr><td>220–281</td><td>283, 293</td></tr>
+<tr><td>280–357</td><td>359, 373</td></tr>
+<tr><td>348–459</td><td>461, 463</td></tr>
+<tr><td>451–597</td><td>599, 601</td></tr>
+<tr><td>598–785</td><td>787, 797</td></tr>
+<tr><td>775–1029</td><td>1031, 1033</td></tr>
+<tr><td>1030–1365</td><td>1367, 1373</td></tr>
+<tr><td>1359–1787</td><td>1789, 1811</td></tr>
+<tr><td>1788–2379</td><td>2381, 2383</td></tr>
+<tr><td>2377–3165</td><td>3167, 3169</td></tr>
+<tr><td>3165–4215</td><td>4217, 4219</td></tr>
+<tr><td>4194–5571</td><td>5573, 5591</td></tr>
+<tr><td>5514–7347</td><td>7349, 7351</td></tr>
+<tr><td>7344–9779</td><td>9781, 9787, 9791</td></tr>
+<tr><td>9757–13005</td><td>13007, 13009</td></tr>
+<tr><td>13000–17325</td><td>17327, 17333</td></tr>
+</tbody></table></div>
+<p>This is Nguyen-Dang's Table 3. A row \([u,v]\) is checked by \(v+1<p\), \(3p\le4u\), the gcd, the two residue classes and trial-division primality. The intervals cover every integer from \(33\) through \(17325\), overlapping the analytic range.</p>
+</section>
+
+<section aria-labelledby="catalan-primitivity">
+<h2 id="catalan-primitivity">Every Catalan Galois action is primitive from degree \(33\)</h2>
+<h3>Excluding three or more blocks</h3>
+<p>Suppose \(n\ge33\) and \(G=\operatorname{Gal}_{\mathbb Q}(Q_n)\) preserves blocks of size \(2\le m\le n/3\). Irreducibility makes \(G\) transitive, so \(m\mid n\). A single \(d\)-cycle with \(d>m\) forces its support to be a union of whole blocks: a block meeting both the support and a fixed point is invariant and would contain the entire support, larger than \(m\). Consequently \(m\mid d\).</p>
+<p>For every prime \(p\in I_n\), the local cycle has
+\[
+d=n-(p-1)/2>n/3\ge m.
+\]
+Thus \(m\mid(p-1)/2\), or
+\[
+p\equiv1\pmod{2m}\qquad(p\in I_n).
+\tag{TC.24}
+\]
+For \(33\le n<16384\), the gcd-one table contradicts this. For \(n\ge16384\), the residue classes \(3\bmod4\) and \(5\bmod6\) exclude \(m=2,3\).</p>
+<p>For \(m\ge4\), put \(y=(n-3)/3\), the length of \(I_n\), and \(M=y/(2n^{3/5})\). If \(m\le M\), then \(y/(2m)\ge n^{3/5}>1\), so (TC.4), with \(\varphi(2m)\ge4\), would give
+\[
+\pi(I_n)<\frac{2y}{\varphi(2m)\log(y/(2m))}
+\le\frac{5y}{6\log n}
+<\frac{5n}{18\log n}
+<\frac{2n}{7\log n},
+\]
+contrary to (TC.23). If \(m>M\), the progression in (TC.24) contains fewer than \(n^{3/5}+1\) integers in \(I_n\). But
+\[
+(n^{-2/5}+n^{-1})\log n<\frac27
+\qquad(n\ge16384):
+\]
+the left side is decreasing, and at the initial point it is less than
+\(10(1/40+1/16384)=2053/8192<2/7\).
+This again contradicts (TC.23). Hence no block system with at least three blocks exists.</p>
+
+<h3>Excluding two blocks by the sums of their roots</h3>
+<p>Suppose there are two blocks, each of size \(n/2\), with root sums \(A,B\). Then
+\[
+A+B=-1,\qquad T=AB\in\mathbb Z,\qquad |T|<4n^2.
+\tag{TC.25}
+\]
+The product is a Galois-invariant algebraic integer, and the size bound follows from (TC.10).</p>
+<p>Fix a prime \(n+1<p\le2n\) and a prime of the splitting field above it. Let \(R\) be the set of \(d\) roots of positive valuation. If \(d>1\), the inertia \(d\)-cycle has fixed points and therefore cannot interchange the two blocks; its orbit \(R\) lies in one block. The same containment is immediate for \(d=1\). The decomposition group preserves the nonempty set \(R\), so it preserves that block and hence both blocks.</p>
+<p>An arithmetic Frobenius lift permutes the unit roots within each block. If a block has \(h\) unit roots and their reductions sum to \(S\), the permutation gives \(S^p=S\), while (TC.13) gives \(S^p=4h-S\). Thus \(S=2h\). The two unit-root counts are \(n/2\) and \(n/2-d\), so the reductions of \(A,B\) are \(n,n-2d\), in some order. Therefore
+\[
+T\equiv n(n-2d)=n(p-1-n)\equiv-n(n+1)\pmod p.
+\tag{TC.26}
+\]</p>
+<p><a href="https://doi.org/10.3792/pja/1195570997">Nagura's theorem, p. 180</a>, gives a prime between \(x\) and \(6x/5\) for every \(x\ge25\). Apply it three times starting at \(n+1\). Since \(n\ge33\), this produces distinct primes
+\[
+n+1<p_1<p_2<p_3<(6/5)^3(n+1)<2n,
+\qquad
+p_1p_2p_3>(n+1)^3>5n^2+n.
+\]
+By (TC.26), their product divides the integer \(T+n(n+1)\), whose absolute value is less than \(5n^2+n\). Hence \(T=-n(n+1)\). Equations (TC.25) make \(A,B\) the two distinct rational numbers \(n,-n-1\). Transitivity requires an element interchanging the blocks and their sums, which is impossible for distinct rational sums. Thus the two-block case is excluded, and \(G\) is primitive for every \(n\ge33\).</p>
+</section>
+
+<section aria-labelledby="catalan-complete-group">
+<h2 id="catalan-complete-group">The symmetric group in every Catalan degree</h2>
+<p>For \(n\ge33\), the finite table and (TC.22) supply a prime \(p\in I_n\) with \(p\equiv2n+1\pmod4\). Its inertia cycle has even length
+\[
+d=\frac{2n+1-p}{2},\qquad 2\le d<n/2.
+\]
+Primitivity and the short-cycle criterion give \(A_n\subseteq G\). An even-length cycle is odd, so \(G=S_n\).</p>
+<p>For \(3\le n\le32\), the following table gives squarefree reductions of the monic polynomial \(Q_n\). At the prime \(p\), the factor degrees are \((1,n-1)\). At \(q\), they are the displayed partition \(\lambda_q\), with exactly one quadratic factor and all other degrees odd.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>\(n\)</th><th>\(p\)</th><th>\(q\)</th><th>\(\lambda_q\)</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>5</td><td>5</td><td>1, 2</td></tr>
+<tr><td>4</td><td>2</td><td>7</td><td>1, 1, 2</td></tr>
+<tr><td>5</td><td>3</td><td>53</td><td>2, 3</td></tr>
+<tr><td>6</td><td>5</td><td>19</td><td>1, 2, 3</td></tr>
+<tr><td>7</td><td>23</td><td>53</td><td>2, 5</td></tr>
+<tr><td>8</td><td>47</td><td>29</td><td>1, 1, 1, 2, 3</td></tr>
+<tr><td>9</td><td>41</td><td>23</td><td>1, 1, 2, 5</td></tr>
+<tr><td>10</td><td>61</td><td>7</td><td>1, 2, 7</td></tr>
+<tr><td>11</td><td>37</td><td>7</td><td>1, 1, 2, 7</td></tr>
+<tr><td>12</td><td>103</td><td>37</td><td>2, 5, 5</td></tr>
+<tr><td>13</td><td>53</td><td>37</td><td>1, 1, 1, 1, 2, 7</td></tr>
+<tr><td>14</td><td>53</td><td>37</td><td>1, 2, 11</td></tr>
+<tr><td>15</td><td>47</td><td>107</td><td>1, 2, 3, 9</td></tr>
+<tr><td>16</td><td>211</td><td>127</td><td>1, 2, 13</td></tr>
+<tr><td>17</td><td>53</td><td>7</td><td>1, 2, 3, 11</td></tr>
+<tr><td>18</td><td>53</td><td>7</td><td>1, 1, 2, 3, 11</td></tr>
+<tr><td>19</td><td>59</td><td>13</td><td>1, 2, 3, 13</td></tr>
+<tr><td>20</td><td>191</td><td>13</td><td>1, 1, 2, 3, 13</td></tr>
+<tr><td>21</td><td>73</td><td>7</td><td>1, 2, 9, 9</td></tr>
+<tr><td>22</td><td>139</td><td>59</td><td>1, 2, 5, 7, 7</td></tr>
+<tr><td>23</td><td>83</td><td>97</td><td>1, 1, 2, 5, 7, 7</td></tr>
+<tr><td>24</td><td>73</td><td>79</td><td>2, 7, 15</td></tr>
+<tr><td>25</td><td>127</td><td>83</td><td>1, 1, 2, 21</td></tr>
+<tr><td>26</td><td>13</td><td>59</td><td>1, 1, 1, 2, 21</td></tr>
+<tr><td>27</td><td>421</td><td>5</td><td>1, 2, 3, 21</td></tr>
+<tr><td>28</td><td>281</td><td>5</td><td>1, 1, 2, 3, 21</td></tr>
+<tr><td>29</td><td>97</td><td>13</td><td>1, 1, 2, 25</td></tr>
+<tr><td>30</td><td>379</td><td>179</td><td>2, 9, 19</td></tr>
+<tr><td>31</td><td>113</td><td>149</td><td>2, 29</td></tr>
+<tr><td>32</td><td>311</td><td>97</td><td>1, 2, 29</td></tr>
+</tbody></table></div>
+<p>The \((n-1)\)-cycle forces primitivity. Raising the second Frobenius permutation to the least common multiple of its odd cycle lengths gives a transposition. Hence \(G=S_n\). The table is Nguyen-Dang's Table 4, and every squarefreeness and factor-degree assertion is checked independently by the verifier. Finally \(Q_1=X+1\) has trivial group, and \(Q_2=X^2+X+2\) has discriminant \(-7\) and group \(S_2\). This completes the Catalan assertion in (TC.1).</p>
+</section>
+
+<section aria-labelledby="taylor-exact-verification">
+<h2 id="taylor-exact-verification">Exact verification and limits of the review</h2>
+<p>The repository contains <code>scripts/check_taylor_complete.py</code> and its <code>content/named-updates/2026-12-09-completions/taylor-finite-certificates.json</code>. It checks all \(319\) initial Catalan degrees, all \(1280\) prime-product comparisons from degree \(320\) through \(1599\), both prime interval covers, every small-degree Frobenius witness, and the exact annulus base. Primality of the listed witnesses is verified by trial division. The analytic constants are verified with rational enclosures for logarithms, obtained from the convergent series for \(2\operatorname{arctanh}z\) after reduction to the interval \([1,2]\).</p>
+<p>For finite-field calculations, the checker uses exact polynomial arithmetic over \(\mathbb F_p\). It separates root multiplicities and determines factor degrees by successive gcds with \(X^{p^j}-X\); it does not invoke a Galois-group routine or assume a numerical factorization. The irreducibility certificates allow repeated factors and include their multiplicities. All Frobenius certificates separately require squarefree, degree-preserving reduction.</p>
+<p>The reviewed scope is precisely the two families in (TC.1) over \(\mathbb Q\), in every positive degree. The verification covers the required parts of Seki's v1 and Nguyen-Dang's v3, together with the cited published inputs. It does not change either source's publication status or certify unrelated theorems in those manuscripts.</p>
+</section>

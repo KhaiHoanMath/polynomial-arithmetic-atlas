@@ -1,0 +1,324 @@
+<section aria-labelledby="kaneko-zagier-complete-theorem">
+<h2 id="kaneko-zagier-complete-theorem">The complete four-family theorem</h2>
+<p><strong>Theorem (Nguyen-Dang).</strong> For every \(n\ge1\) and every \(\lambda,\mu\in\{-1,1\}\), the polynomial
+\[
+ J_n^{\lambda,\mu}(X)=P_n^{(\lambda/3,\mu/2)}(1+2X)
+ =\sum_{j=0}^n
+ \binom{n+\lambda/3}{n-j}
+ \binom{n+\lambda/3+\mu/2+j}{j}X^j
+ \tag{KZ.1}
+\]
+is irreducible over \(\mathbb Q\), and its group on all \(n\) roots is \(S_n\), with \(S_1=1\). Rational affine changes of variable and nonzero rational scalar multiples preserve these conclusions.</p>
+<p>This is Theorem 1.1 of <a href="https://arxiv.org/html/2611.35364v1">Khai-Hoan Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, arXiv:2611.35364v1, 26 November 2026</a>. It answers the conjecture of Mahlburg–Ono (2004), p. 40, in the four Jacobi normalizations identified by Cullinan–Hajir (2017), §§1–2. The proof and its finite inputs were independently audited for this chapter on 9 December 2026. The theorem remains an <strong>unrefereed preprint theorem</strong>; the audit records a checked complete argument and does not claim a new discovery or journal publication.</p>
+<p>The degree-zero polynomial is a nonzero constant and is not part of the irreducibility assertion. In the modular interpretation the forced elliptic factors must first be removed. This theorem concerns the Kaneko–Zagier lift, not the distinct zero polynomials of Eisenstein series. The latter retain their separate open questions.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-local-resultants">
+<h2 id="kaneko-zagier-local-resultants">Primitive normalization and the finite-prime estimates</h2>
+<p>Put \(\alpha=\lambda/3\), \(\beta=\mu/2\), \(c=\alpha+\beta\), and
+\[
+ y_n(t)=P_n^{(\alpha,\beta)}(1-2t),\quad
+ \kappa_n=2^{n+v_2(n!)}3^{n+v_3(n!)},\quad
+ g_n=\operatorname{cont}(\kappa_ny_n),\quad H_n=\kappa_ny_n/g_n.
+\]
+The coefficient formula shows that \(H_n\) is primitive integral, its leading coefficient is a unit at two and three, and \(g_n\) is prime to six. Suppose it factors as \(H_n=AB\), where \(A,B\) are primitive integral, \(1\le k=\deg A\le e=\deg B\), and \(k+e=n\). Write
+\[
+ R=|\operatorname{Res}(A,B)|,\qquad
+ R^{(6)}=R/(2^{v_2(R)}3^{v_3(R)}).
+\]</p>
+<h3>Moments and the derivative identity</h3>
+<p>Let \(I\) be integration against the probability measure proportional to \(t^\alpha(1-t)^\beta\,dt\) on \([0,1]\). Its moments and the Jacobi constant are
+\[
+ \mu_j=I(t^j)=\frac{(\alpha+1)_j}{(c+2)_j},\qquad
+ C_n=\frac{(\alpha+1)_n(\beta+1)_n}{n!(c+2)_{n-1}}>0.
+ \tag{KZ.2}
+\]
+Define \(Q_n(t)=I_s((y_n(t)-y_n(s))/(t-s))\). Integration by parts in the Jacobi equation, followed by orthogonality, gives
+\[
+ (c+1)y_n^2+t(1-t)(y_n'Q_n-y_nQ_n')
+   +(\alpha-ct)y_nQ_n=C_n.
+ \tag{KZ.3}
+\]
+The normalization can also be checked at an endpoint. At a root \(z\), this becomes \(z(1-z)y_n'(z)Q_n(z)=C_n\). The full derivation, including its constant, is <a href="https://arxiv.org/html/2611.35364v1#S2.SS1">Lemma 2.1 of the source</a>.</p>
+<p>For a primitive polynomial, the projective distance
+\[
+ \delta_p(z,w)=v_p(z-w)-\min(v_p(z),0)-\min(v_p(w),0)
+\]
+has nonnegative values, and a factor resultant has valuation equal to the sum of the cross-factor distances. The identity (KZ.3) bounds every row of this sum by the valuation of its right side minus the minimum moment valuation through degree \(2n-1\). Nonintegral roots are included: put \(b=1/z\) and \(q(t)=H_n(t)/(1-bt)\). Then \(q\) has integral coefficients, orthogonality gives \(I(q)=b^nI(t^nq)\), and the reciprocal companion has value \(-b^{2n}I(t^nq)\). Reversing (KZ.3) gives the same row bound, improved by \(v_p(b)\). Thus there is no omitted assumption that all roots are integral.</p>
+<h3>The simultaneous content and moment calculation</h3>
+<p>For \(p\ge5\), \(q=p^h\), let \(a,b\) be the least residues of \(\alpha,\beta\) modulo \(q\), write \(a+b=dq+c_q\), and set \(s=n\bmod q\). Define
+\[
+ E_a=\mathbf1_{s+a\ge q},\quad E_b=\mathbf1_{s+b\ge q},
+ \quad E_c=\mathbf1_{s+c_q\ge q},
+\]
+\[
+ m_q=\mathbf1_{E_a=E_b=1,\ d+E_c=1},\quad
+ \eta_q=\mathbf1_{c_q=q-1},\quad
+ b_q^*=\begin{cases}0&c_q=q-1,\\1-d&c_q\ne q-1,\end{cases}
+\]
+\[
+ e_q=\eta_q+E_a+E_b-E_c+b_q^*-2m_q.
+ \tag{KZ.4}
+\]
+At every level, \(m_q,e_q\in\{0,1\}\) and \(m_q+e_q\le1\). Indeed, the contribution of \(\binom{z}{j}\) at level \(q\) is \(\mathbf1_{j\bmod q>z\bmod q}\). Applying this to both coefficient binomials shows that their minimum is \(m_q\), including when \(n<q\). The contribution to \(v_p(C_n)\) is \(\eta_q+E_a+E_b-E_c\), while a moment loses at most \(b_q^*\). If \(d=0\), then \(E_c\ge\max(E_a,E_b)\); if \(d=1\), then \(E_c\le\min(E_a,E_b)\). These two cases and the exceptional case \(c_q=q-1\) give the asserted bounds for \(e_q\). They are Lemma 4.2 of the source, with all terms shown here.</p>
+<p>Put \(M=12n+5\) and \(E_p(n)=\sum_{p^h\le M}e_{p^h}\). All cleared numerator factors relevant to the preceding calculations are at most \(M\). Primitive normalization changes the right side of (KZ.3) by \((\kappa_n/g_n)^2\). The row bound therefore gives
+\[
+ v_p(R)\le kE_p(n)\quad(p\ge5).
+ \tag{KZ.5}
+\]
+For \(n\ge11\), every \(p>n\) contributes zero. To see this, each endpoint value and the leading coefficient of \(y_n\) has valuation at most one: its numerator is a product of \(n<p\) terms in a progression of step prime to \(p\), and every term is below \(12n+5<p^2\). Removing content cannot increase those valuations. The reduced Jacobi equation forbids a multiple root away from 0 and 1, since its degree is less than \(p\). Two primitive factors cannot both meet an endpoint or infinity, since that would require total valuation at least two there. Their homogeneous reductions have no common projective root, so their resultant is a unit. Consequently
+\[
+ \frac{\log R^{(6)}}k\le S_n,\qquad
+ S_n=\sum_{5\le p\le n} E_p(n)\log p.
+ \tag{KZ.6}
+\]</p>
+<h3>The primes two and three</h3>
+<p>Let \(s_p(a)\) denote the sum of the base-\(p\) digits, and put \(\delta=(\mu+1)/2\). The endpoint coefficients show that all roots satisfy \(v_2(t)\ge1\) and \(v_3(1-t)\ge1\). If
+\[
+ D_{2,A}=v_2(A(0)),\quad D_{3,A}=v_3(A(1))
+\]
+and similarly for \(B\), then
+\[
+ \begin{aligned}
+ v_2(R)&\le \min(eD_{2,A},kD_{2,B})+\frac{ke}{2}+\frac{k}{2}s_2(n),\\
+ v_3(R)&\le \min(eD_{3,A},kD_{3,B})+\frac{ke}{3}+\frac{k}{6}s_3(2n+\delta).
+ \end{aligned}
+ \tag{KZ.7}
+\]
+Here is the local mechanism, which is needed for every factor degree. At \(p=2\) use \(z=t,b=\alpha\); at \(p=3\) use \(z=1-t,b=\beta\). For a root with \(r=v_p(z)\), let \(h=\min(1,r-1)\) and \(u_j=z^{j-1}P^{(j)}(z)/P'(z)\). Differentiating the Jacobi equation gives
+\[
+ u_{m+2}=-\frac{b+1+m-(c+2+2m)z}{1-z}u_{m+1}
+ -\frac{z(n-m)(n+m+c+1)}{1-z}u_m.
+\]
+Starting with \(u_0=0,u_1=1\), induction yields
+\[
+ v_2(u_j)\ge\lfloor j/2\rfloor h,\qquad
+ v_3(u_j)\ge\lfloor(j+\delta)/3\rfloor h.
+\]
+Legendre's factorial formula bounds the normalized Taylor coefficients and gives, for a second root of the same valuation,
+\[
+ v_p(w-z)-r\le \frac1p+
+ \frac{(p/(p-1)-r)_+}{p}.
+ \tag{KZ.8}
+\]
+If the valuations differ there is no excess beyond their minimum. The exact monic coefficient valuations at two have the form \(2(n-j)+\Psi(j)\), where \(\Psi(n)=0\) and \(\Psi(j)\ge-s_2(n)\). At three they are \(3(n-j)/2+\Phi(j)/2\), where \(\Phi(n)=0\) and \(\Phi(j)\ge-s_3(2n+\delta)\). The positive variation of the lower Newton polygon therefore bounds the total root deficits by \(s_2(n)\) and \(s_3(2n+\delta)/2\), respectively. Summing (KZ.8) over cross-factor pairs proves (KZ.7). This also explains why its error is a digit-sum error rather than a term proportional to \(n\). The coefficient formulas and the two floor inductions are displayed in <a href="https://arxiv.org/html/2611.35364v1#S4.SS3">Proposition 4.6 of the source</a>.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-real-resultants">
+<h2 id="kaneko-zagier-real-resultants">The real resultant inequality</h2>
+<p>All roots of \(y_n\) lie in \((0,1)\). Gaussian quadrature in (KZ.3) gives \(|y_n'(z)|\ge2\sqrt{C_n}\) at every root: the positive quadrature weight is at most one and \(z(1-z)\le1/4\). Also \(C_n\ge1/3\). For the latter bound, \(C_1=(\alpha+1)(\beta+1)\ge1/3\), and
+\[
+ \frac{C_{m+1}}{C_m}
+ =1+\frac{\alpha\beta}{(m+1)(m+c+1)}.
+\]
+When \(\alpha\beta<0\), \(C_1\ge2/3\) and each ratio is at least \(1-1/(6m(m+1))\); the product is at least \(5/6\). The other two sign choices have increasing \(C_n\).</p>
+<p>Write
+\[
+ \begin{aligned}
+ D_2&=n+\sum_{j=1}^n v_2(3j+\lambda),&
+ T_2&=D_2\log2/n,\\
+ D_3&=n+\sum_{j=1}^n v_3(2j+\mu),&
+ T_3&=D_3\log3/n,\\
+ L&=\log(e^{T_2}+e^{T_3}),&
+ E&=\tfrac12\log2+\tfrac13\log3,\\
+ J&=\tfrac12s_2(n)\log2+\tfrac16s_3(2n+\delta)\log3.
+ \end{aligned}
+\]
+The endpoint identities give \(D_2=D_{2,A}+D_{2,B}\) and \(D_3=D_{3,A}+D_{3,B}\). The Chebyshev–Hadamard bound for \(k\) points in \([0,1]\) is
+\[
+ \prod_{i<j}|t_i-t_j|^2\le k^k2^{-2(k-1)^2}.
+\]
+For \(a=|\operatorname{lc}(A)|\), the derivative formula for the resultant now gives
+\[
+ R\ge a^{n-2k}
+ \left(2\frac{\kappa_n}{g_n}\sqrt{C_n}\right)^k
+ k^{-k}2^{2(k-1)^2}.
+\]
+The endpoint factors provide an additional lower bound:
+\[
+ a^{1/k}\ge |A(0)|^{1/k}+|A(1)|^{1/k}
+ \ge \exp(D_{2,A}\log2/k)+\exp(D_{3,A}\log3/k).
+\]
+The first inequality is Hölder applied to the \(k\) roots and their complements.</p>
+<p>Subtract (KZ.7) before optimizing how the factors share the endpoint valuations. With \(x=k/n\), \(U=D_{2,A}\log2/k\), and \(V=D_{3,A}\log3/k\), the relevant expression is
+\[
+ (1-2x)\log(e^U+e^V)+x(U+V)
+ -\min(U,T_2)-\min(V,T_3).
+\]
+For \(0\le x\le1/2\), it decreases in each coordinate below its corresponding \(T_i\), and increases above it. Its minimum occurs at \((T_2,T_3)\). This eliminates the unknown endpoint shares and proves
+\[
+ \begin{aligned}
+ \frac{\log R^{(6)}}k\ge{}&
+ \log\left(2\frac{\kappa_n}{g_n}\sqrt{C_n}\right)-J
+ +(n-2k)L\\
+ &-(n-k)(T_2+T_3+E)
+ +\frac{2(k-1)^2}{k}\log2-\log k.
+ \end{aligned}
+ \tag{KZ.9}
+\]
+No bounded-degree or asymptotic restriction on \(k\) occurs. This is the exact inequality used in both the infinite and finite parts below.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-infinite-irreducibility">
+<h2 id="kaneko-zagier-infinite-irreducibility">An explicit contradiction for every \(n\ge250000\)</h2>
+<p>Set \(L_*=\log(4+3\sqrt3)\) and \(N=250000\). The endpoint identities and the elementary digit bound \(s_p(a)\le(p-1)(1+\log_pa)\) give
+\[
+ nL\ge nL_*-\log(6n+3),\qquad
+ J\le\tfrac12\log(2n)+\tfrac13\log(6n+3).
+\]
+They also give \(|T_2-T_3|<3/10\) for \(n\ge N\). Thus the coefficient
+\[
+ T_2+T_3+E-2L+2\log2
+ =E-2\log\cosh((T_2-T_3)/2)
+\]
+is greater than \(1/2\). In (KZ.9) the remaining \(k\)-dependent terms have positive sum, since \(k/2-\log k\ge1-\log2>0\). Combining with (KZ.6) and simplifying the endpoint errors yields the necessary condition
+\[
+ S_n+\log g_n\ge n(L_*-E)-6\log(12n).
+ \tag{KZ.10}
+\]
+The simplification is §B.1.1 in the proof of Proposition B.1 of the source; the error before replacement by \(6\log(12n)\) is
+\[
+ \tfrac43\log(6n+3)+\log(3n+1)+2\log(3n)
+ +\tfrac12\log(2n)+\tfrac12\log3+4\log2,
+\]
+which is smaller for every \(n\ge2\). Its difference from \(6\log(12n)\) is positive at two and has positive derivative.</p>
+<p>The content and good-prime sum must be estimated together. Let
+\[
+ T_0(n)=\sum_{p\ge5}(m_p+\mathbf1_{p\le n}e_p)\log p,\qquad
+ H(M)=\sum_{\substack{p^h\le M\\h\ge2}}\log p,
+\]
+where \(m_p,e_p\) are the first-level indicators in (KZ.4), not the full content valuation. The minimum of the full coefficient valuation is bounded by the first-level minimum plus two for each higher level. Consequently
+\[
+ S_n+\log g_n\le T_0(n)+3H(12n+5).
+ \tag{KZ.11}
+\]
+Every first-level coefficient in \(T_0\) is at most one. Put \(r=2\lambda+3\mu\). For primes \(p\ge13\), its exact support is as follows. In the first residue class \(p\equiv3+2\lambda\pmod6\), and for each \(\ell=\lfloor n/p\rfloor\ge1\), it is
+\[
+ \left(\frac{6n+r}{6\ell+1},\frac n\ell\right]
+ \ \cup\
+ \left(\frac n{\ell+1},\frac{2n+\mu}{2\ell+1}\right].
+\]
+In the other reduced class the interval is
+\[
+ \left(\frac n{\ell+1},\frac{3n+\lambda}{3\ell+1}\right].
+\]
+For \(p>n\), the two classes contribute respectively
+\[
+ \left(n,\frac{3n+\lambda}{2}\right],
+ \qquad
+ \left(\frac{6n+r}{5},2n+\mu\right].
+\]
+These intervals follow by substituting \(a=(p+\lambda)/3\) or \((2p+\lambda)/3\), and \(b=(p+\mu)/2\), into (KZ.4). Primes 5, 7, and 11 cost at most \(\log385\).</p>
+<p>Retain \(\ell=1,\ldots,6\); the discarded primes lie below \(n/7\). Half the total coefficient of \(n\) in the retained lengths is
+\[
+ \frac{180556377763}{157066509600}<\frac{23}{20}.
+\]
+All constant endpoint shifts and the three small primes cost less than 12. The following estimates are <a href="https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf">Bennett–Martin–O’Bryant–Rechnitzer, Corollary 1.7 and Theorem 1.9</a>:
+\[
+ \begin{aligned}
+ |\theta(x;6,a)-x/2|&\le2.072\sqrt x
+ &&(1\le x\le4\cdot10^{13}),\\
+ |\theta(x;6,a)-x/2|&<0.024x/\log x
+ &&(x\ge10^6),
+ \end{aligned}
+\]
+for \(a=1,5\). The retained endpoints have total square-root error below \(61\sqrt n\) for \(N\le n\le10^{13}\). Above that range their total is below \(23n\), their minimum is at least \(n/7\), and the relative error is below \(0.021n\). Hanson's bound \(\operatorname{lcm}(1,\ldots,B)<3^B\) bounds the discarded primes by \((n/7)\log3\) and gives \(H(12n+5)<11\sqrt n\). Therefore
+\[
+ S_n+\log g_n<
+ \left(\frac{23}{20}+\frac{\log3}{7}\right)n+12+
+ \begin{cases}
+ 95\sqrt n,&N\le n\le10^{13},\\
+ 0.021n+33\sqrt n,&n>10^{13}.
+ \end{cases}
+ \tag{KZ.12}
+\]
+The estimates include all prime powers, both endpoint shifts, and the content.</p>
+<p>Finally \(L_*-E>3/2\). At \(n=N\), the upper bound in (KZ.12), together with the error \(6\log(12n)\), divided by \(n\), is less than
+\[
+ \frac{23}{20}+\frac{11}{70}+\frac{19}{100}
+ +\frac{102}{250000}
+ =\frac{1310357}{875000}<\frac32.
+\]
+The error decreases thereafter. In the second range the corresponding bound is below \(23/20+11/70+22/1000<4/3\). Both contradict (KZ.10). This proves irreducibility in every degree \(n\ge250000\). The rational endpoint inequalities and their monotonicity hypotheses are checked in the companion verifier; this is an infinite-range proof, not a finite extrapolation.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-finite-irreducibility">
+<h2 id="kaneko-zagier-finite-irreducibility">The complete finite bridge</h2>
+<p>The original source cites Cullinan–Hajir's irreducibility computation through modular index \(10^5\), which covers all four signs through degree 8332. The present verification reconstructs that entire range independently and then recomputes the remaining finite inequalities in two independent ways.</p>
+<p>For \(1810\le n\le250000\), let \(Q(n)=\sum_{p^h\le12n+5,\ p\ge5,\ h\ge2}\log p\), and define
+\[
+ \begin{aligned}
+ c_2&=216n+48v_2(n!)-24s_2(n)-27D_2-192,\\
+ c_3&=48v_3(n!)-22n-21D_3-8s_3(2n+\delta),\\
+ \Delta_n&=(c_2\log2+c_3\log3-21n\log7)/48-T_0(n)-3Q(n).
+ \end{aligned}
+\]
+Weighted AM–GM with weights \(7/16,9/16\) in (KZ.9) shows that
+\[
+ |D_2\log2-D_3\log3|\le0.9n,\qquad\Delta_n>0
+ \tag{KZ.13}
+\]
+exclude every proper factor degree. In detail, the first condition gives \(E-2\log\cosh((T_2-T_3)/2)>1/2\), making the remaining factor-degree term positive; the AM–GM lower bound for \(L\) gives exactly the displayed coefficients \(c_2,c_3\).</p>
+<p>Both programs certify the stronger inequality \(\Delta_n>n/1000\), using only integer arithmetic and outward bounds for logarithms. One uses the positive series for \(\log((1+t)/(1-t))\) and difference arrays over residue intervals. The other uses binary logarithms by repeated squaring and updates the first-level sum only at primes dividing \(n(3n+\lambda)(2n+\mu)(6n+2\lambda+3\mu)\). Thus the second implementation does not share the first implementation's interval enumeration or logarithm routine.</p>
+<div class="table-wrap"><table><thead><tr><th>Degree range</th><th>Four-sign cases</th><th>Smallest certified \(\Delta_n/n\)</th><th>Largest certified endpoint gap divided by \(n\)</th></tr></thead><tbody>
+<tr><td>\(1810\le n\le8332\)</td><td>26,092</td><td>0.001531</td><td>0.263956</td></tr>
+<tr><td>\(8333\le n\le250000\)</td><td>966,672</td><td>0.136734</td><td>0.262378</td></tr>
+</tbody></table></div>
+<p>The displayed margins are the outward rounded rational bounds from the independent repeated-squaring verifier. They are not floating-point evidence.</p>
+<p>For \(1\le n\le1809\), the exact coefficient ratio in the normalization with constant coefficient one is
+\[
+ \frac{c_{j+1}}{c_j}
+ =\frac{(j-n)(6(n+j+1)+2\lambda+3\mu)}
+ {2(j+1)(3(j+1)+\lambda)}.
+ \tag{KZ.14}
+\]
+If \(p=6(n+h)+2\lambda+3\mu\) is prime, the first \(h\) coefficients are units and the remaining coefficients have valuation one. The last Newton edge has width \(n-h+1\) and height one, so any smaller rational factor has degree at most \(h-1\) when \(2(h-1)<n\). Starting with this bound, or \(n/2\) when no such prime is used, the verifier intersects the possible factor degrees from squarefree full-degree reductions. Each modular factor-degree multiplicity is reconstructed from \(\gcd(f,X^{p^j}-X)\); no rational factorization or Galois-group oracle is required. Every positive candidate disappears. This verifies all 7,236 parameter-degree cases with 15,930 modular reductions. Together with (KZ.13) and the infinite argument, irreducibility is proved for all four signs and every positive degree.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-full-groups">
+<h2 id="kaneko-zagier-full-groups">The symmetric group in every degree</h2>
+<p>The irreducibility just proved makes the Galois group transitive. Put \(r=2\lambda+3\mu\). For an odd prime
+\[
+ 6n+60<p<9n,\qquad p\equiv r\pmod6,
+\]
+the integral Jacobi coefficient products have valuations zero up to an index \(k_0-1\), then one from index \(k_0=(p-r)/6-n\) onwards. The reciprocal polynomial has one Eisenstein factor of degree
+\[
+ d_p=2n+1-(p-r)/6,\qquad n/2<d_p\le n-9.
+ \tag{KZ.15}
+\]
+Its remaining reduction is squarefree: both Jacobi endpoints are units and the degree is below \(p\), so the differential equation rules out every multiple reduced root. The remaining roots are unramified. Since \(d_p<p\), the Eisenstein extension is tame; inertia is a single \(d_p\)-cycle. This is Proposition 5.2 of the source with all its hypotheses satisfied by the displayed interval.</p>
+<p>For \(n\ge10^6\), the number \(T\) of these primes satisfies
+\[
+ T>0.84\,\frac{3n}{2\log n}.
+ \tag{KZ.16}
+\]
+This follows by subtracting the two endpoint estimates from BMOR Corollary 1.7,
+\[
+ |\pi(x;q,a)-\operatorname{Li}(x)/\varphi(q)|
+ <0.027x/\log^2x\qquad(x\ge10^6,\ q\le10^5),
+\]
+and discarding the first 60 integers. Only moduli at most 18 are needed in the small-block cases below.</p>
+<p>If there were blocks of size \(b\), with \(1<b<n\), a cycle of length \(d_p>n/2\) would force \(b\mid d_p\). Indeed, a block meeting a fixed point and a moved point would be invariant and contain the entire cycle, exceeding the allowed block size; consequently all blocks meeting the cycle lie inside its support. Since \(b\mid n\), every eligible prime would then satisfy
+\[
+ p\equiv6+r\pmod{6b}.
+\]
+For \(b=2,3\), BMOR gives more than \(0.4n/\log n\) primes in a different reduced residue class above \(r\bmod6\), a contradiction. If \(\gcd(6+r,6b)>1\), the forced class contains no eligible prime: any prime in it would divide \(6+r\), whereas all eligible primes exceed \(6n>11\ge|6+r|\). In the remaining cases the class is reduced. For \(4\le b\le n^{1/4}\), the short-interval Brun–Titchmarsh inequality bounds the count in the forced class by less than \(0.75\cdot3n/(2\log n)\), contradicting (KZ.16). For \(b>n^{1/4}\), even counting all integers in that class gives at most \(n/(2b)+1<0.25n/\log n\). Thus the group is primitive. All threshold comparisons are rational inequalities at \(10^6\) followed by monotonicity, as checked by the verifier.</p>
+<p>Jones's <a href="https://arxiv.org/pdf/1209.5169">Corollary 1.3</a> now gives \(A_n\): the cycle in (KZ.15) fixes at least nine points. BMOR also supplies a prime in the other lift \(p\equiv r+6\pmod{12}\). Its \(d_p\) is even, so its cycle is odd and the group is \(S_n\). Jones's arbitrary-cycle theorem uses the classification of finite simple groups; that dependency is part of this proof.</p>
+<p>For \(n<10^6\), the exact verifier uses <a href="https://faculty.bard.edu/cullinan/papers/supersingular_final.pdf">Cullinan–Hajir, Theorem 1.6</a>. If \(\ell=12n+6+r=p+6q\) with primes \(p,q\) and \(n/2<q<n-2\), their theorem gives \(S_n\) under irreducibility. A sieve verifies such a pair for 3,999,945 parameter-degree cases. The eight linear and quadratic cases are immediate. In the remaining 43 cases, one good prime has factor degrees \((1,n-1)\), and another has exactly one even-degree factor, of degree two. Their Frobenius elements yield an \((n-1)\)-cycle and a transposition. Transitivity with the first is double transitivity; a primitive group containing the second is \(S_n\). Every squarefree reduction and factor-degree pattern is recomputed from (KZ.14). These cases partition all four signs and all \(n<10^6\), completing the theorem.</p>
+</section>
+
+<section aria-labelledby="kaneko-zagier-verification-sources">
+<h2 id="kaneko-zagier-verification-sources">Verification and attribution</h2>
+<p>The complete verifier is <code>scripts/check_kaneko_zagier_complete.py</code>. Its eight supporting files are pinned, unchanged copies from the author's <a href="https://github.com/KhaiHoanMath/arithmetic-of-jacobi-polynomials/tree/4dcebb408099c46e16258b0129e8d108299f3a93/verification">Jacobi verification repository, commit 4dcebb408099c46e16258b0129e8d108299f3a93</a>. Their SHA256 digests are checked before execution. The finite irreducibility routine uses FLINT for polynomial arithmetic; both interval verifiers and the finite Galois checks use the Python standard library. All finite inputs above have been replayed, including both independent middle-range calculations and the rational cutoff constants.</p>
+<p>The author's Lean development takes the finite inequalities in Appendix B.2 as an explicit computational hypothesis. Recomputing those inequalities supplies the mathematical finite input; this chapter does not describe the entire proof as a Lean-kernel verification. Likewise, the infinite statements use the displayed inequalities and cited group and prime-distribution theorems, rather than extrapolating from finite data.</p>
+<ul>
+<li><a href="https://doi.org/10.4064/aa113-1-4">K. Mahlburg and K. Ono, <em>Arithmetic of certain hypergeometric modular forms</em>, Acta Arithmetica 113 (2004), 39–55</a>: conjecture on p. 40 and the original infinite irreducibility families.</li>
+<li><a href="https://doi.org/10.1090/proc/13212">J. Cullinan and F. Hajir, <em>Algebraic properties of Kaneko–Zagier lifts of supersingular polynomials</em>, Proceedings of the AMS 145 (2017), 2291–2304</a>: §§1–2 identify the four Jacobi normalizations; Theorems 1.5–1.6 give the nonsquare discriminant and prime-pair group criterion; Remark 4.6 records the earlier finite irreducibility computation.</li>
+<li><a href="https://arxiv.org/abs/2611.35364v1">K.-H. Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, arXiv:2611.35364v1 (26 November 2026)</a>: Theorem 1.1; Lemmas 2.1–2.2; §4, Appendix B, and Theorem 5.12. This is the source of the complete theorem and its resultant proof.</li>
+<li><a href="https://doi.org/10.1215/ijm/1552442669">M. A. Bennett, G. Martin, K. O’Bryant and A. Rechnitzer, <em>Explicit bounds for primes in arithmetic progressions</em>, Illinois Journal of Mathematics 62 (2018), 427–532</a>: Corollary 1.7 and Theorem 1.9, with the precise constants and ranges used above.</li>
+<li><a href="https://doi.org/10.1017/S000497271300049X">G. A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bulletin of the Australian Mathematical Society 89 (2014), 159–165</a>: Corollary 1.3.</li>
+<li><a href="https://doi.org/10.4153/CMB-1972-007-7">D. Hanson, <em>On the product of the primes</em>, Canadian Mathematical Bulletin 15 (1972), 33–37</a>: Theorem 1.</li>
+<li><a href="https://doi.org/10.1112/S0025579300004708">H. L. Montgomery and R. C. Vaughan, <em>The large sieve</em>, Mathematika 20 (1973), 119–134</a>: Theorem 2, equation (1.10), the short-interval Brun–Titchmarsh estimate.</li>
+</ul>
+<p>The catalogue marks the two mathematical assertions proved in precisely the four-family scope. The article and review record preserve the preprint provenance and the distinction between the original theorem, the classical inputs, and this independent audit.</p>
+</section>

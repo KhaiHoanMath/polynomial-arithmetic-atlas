@@ -17,7 +17,7 @@ function insertSection(html,section){
 function newCatalogueEntry(row,sources,math){
   if(!row.definition||!row.field||!row.topic||!row.insertBefore)throw Error('A new entry needs a definition, field, topic and insertion point: '+row.id);
   const refs=sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('');
-  return `<article class="named-entry" id="item-${row.id}" data-named-entry data-search="${esc(plain([row.title,row.definition,row.topic].join(' ')))}" data-topic="${esc(row.topic)}" data-outcome="Irreducible in stated scope" data-irr="Proved" data-gal="Proved" data-review="Proof audited" data-contribution="${esc(JSON.stringify(['Proof in these notes']))}"><div class="named-definition"><p class="named-topic">${esc(row.topic)}</p><h2><a href="#item-${row.id}">${esc(row.title)}</a></h2><p>${math(row.definition)}</p><p class="named-field"><strong>Base field</strong> ${math(row.field)}</p></div><div class="named-result"><h3>Irreducibility / factorization</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-result"><h3>Galois group</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-entry-footer"><div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span><span class="named-author">Khai-Hoan Nguyen-Dang</span><details><summary>Contribution and attribution</summary><p></p></details></div><p class="named-proof-links"><strong>Proof notes:</strong></p><details class="named-references"><summary>References and review scope</summary><ul>${refs}</ul><p><strong>Review record:</strong></p></details></div></article>`;
+  return `<article class="named-entry" id="item-${row.id}" data-named-entry data-search="${esc(plain([row.title,row.definition,row.topic].join(' ')))}" data-topic="${esc(row.topic)}" data-outcome="Irreducible in stated scope" data-irr="Proved" data-gal="Proved" data-review="Proof audited" data-contribution="${esc(JSON.stringify(['Proof in these notes']))}"><div class="named-definition"><p class="named-topic">${esc(row.topic)}</p><h2><a href="#item-${row.id}">${esc(row.title)}</a></h2><p>${math(row.definition)}</p><p class="named-field"><strong>Base field</strong> ${math(row.field)}</p></div><div class="named-result"><h3>Irreducibility / factorization</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-result"><h3>Galois group</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-entry-footer"><div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span><details><summary>Contribution and attribution</summary><p></p></details></div><p class="named-proof-links"><strong>Proof notes:</strong></p><details class="named-references"><summary>References and review scope</summary><ul>${refs}</ul><p><strong>Review record:</strong></p></details></div></article>`;
 }
 
 const editions=[
@@ -285,16 +285,66 @@ const editions=[
    dateLabel:'9 December 2026',
    title:'Rational binomial sections: an effective eventual classification',
    relatedChapters:['guide','central-binomial-complete-groups','half-integral-taylor-complete-groups'],
-   description:'A checked explicit threshold, exact alternating-or-symmetric group over every number field, and exact leading constant for the exceptional degree count.'}
+   description:'A checked explicit threshold, exact alternating-or-symmetric group over every number field, and exact leading constant for the exceptional degree count.'},
+  {folder:'2026-12-09-completions',manifest:'radau-complete.json',slug:'radau-endpoint-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Gauss–Radau and azimuth-one Zernike polynomials: complete groups',
+   relatedChapters:['guide','legendre-complete-groups','lobatto-complete-groups'],
+   description:'Irreducibility and full symmetric groups for every Gauss–Radau degree, with full signed groups for every azimuth-one Zernike residual.'},
+  {folder:'2026-12-09-completions',manifest:'jacobi02-complete.json',slug:'jacobi-two-zero-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'The Jacobi pair (2,0) and azimuth-two Zernike polynomials',
+   relatedChapters:['guide','radau-endpoint-complete-groups'],
+   description:'Complete irreducibility and exact groups for the Jacobi pair (2,0) and azimuth-two Zernike residuals, including the unique cyclic quartic exception.'},
+  {folder:'2026-12-09-completions',manifest:'jacobi03-complete.json',slug:'jacobi-three-zero-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'The Jacobi pair (3,0) and azimuth-three Zernike polynomials',
+   relatedChapters:['guide','radau-endpoint-complete-groups','jacobi-two-zero-complete-groups'],
+   description:'Irreducibility and exact full groups in every degree for the fixed Jacobi pair (3,0), its reflection and the azimuth-three Zernike residuals.'},
+  {folder:'2026-12-09-completions',manifest:'jacobi04-complete.json',slug:'jacobi-four-zero-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'The Jacobi pair (4,0) and azimuth-four Zernike polynomials',
+   relatedChapters:['guide','radau-endpoint-complete-groups','jacobi-two-zero-complete-groups','jacobi-three-zero-complete-groups'],
+   description:'Complete irreducibility and exact groups in every degree, including the cyclic cubic quotient and its degree-six signed group of order twenty-four.'},
+  {folder:'2026-12-09-completions',manifest:'jacobi05-complete.json',slug:'jacobi-five-zero-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'The Jacobi pair (5,0) and azimuth-five Zernike polynomials',
+   relatedChapters:['guide','radau-endpoint-complete-groups','jacobi-four-zero-complete-groups'],
+   description:'Irreducibility and full groups in every degree, proved by endpoint-one resultants, a wider wild-prime interval and explicit avoidance of both quadratic central numerators.'},
+  {folder:'2026-12-09-completions',manifest:'taylor-complete.json',slug:'catalan-central-binomial-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Catalan and central-binomial Taylor polynomials: complete groups',
+   relatedChapters:['arithmetic','source-audit','new-review'],
+   description:'Complete all-degree irreducibility and exact symmetric or alternating Galois groups for Catalan and central-binomial sections, with every finite input checked.'},
+  {folder:'2026-12-09-completions',manifest:'normalized-geometric-complete.json',slug:'normalized-geometric-complete-groups',
+   dateLabel:'9 December 2026',
+   title:'Normalized geometric-sum pencils: every rational polynomial coefficient',
+   relatedChapters:['geometric','source-audit','new-review'],
+   description:'Absolute irreducibility and full arithmetic and geometric symmetric groups for every normalized rational polynomial coefficient, with complete thick-edge cycle corollaries.'},
+  {folder:'2026-12-09-completions',manifest:'kaneko-zagier-complete.json',slug:'kaneko-zagier-independent-audit',
+   dateLabel:'9 December 2026',
+   title:'Kaneko–Zagier polynomials: the complete four-family theorem',
+   relatedChapters:['guide','source-audit','new-review','legendre-complete-groups'],
+   description:'The complete four-family irreducibility and symmetric-group theorem, with an audited all-degree argument and both independent exact finite verifications.'},
+  {folder:'2026-12-09-completions',manifest:'windmill-thirty-four.json',slug:'windmill-thirty-four',
+   dateLabel:'9 December 2026',
+   title:'Thirty-four-blade windmill polynomials: every odd prime',
+   relatedChapters:['geometric'],
+   description:'Complete irreducibility and exact alternating-or-symmetric groups for every odd prime, including an explicit alternating example with an elementary primality certificate.'},
+  {folder:'2026-12-09-completions',manifest:'windmill-unbounded.json',slug:'windmill-unbounded-groups',
+   dateLabel:'9 December 2026',
+   title:'Windmill polynomials: complete groups in unbounded degrees',
+   relatedChapters:['geometric','windmill-thirty-four'],
+   description:'An exact all-prime alternating-or-symmetric classification in unbounded degree families, with a uniform symmetric subfamily and an explicit reciprocity proof at every wild coefficient prime.'}
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
-    'guide':'The Legendre and first-derivative dependency chains were checked on 9 December 2026. See the complete proofs for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a> and <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>. They establish irreducibility and full signed groups in every stated degree, with exact finite witnesses and separate attribution.',
-    'new-review':'The earlier provisional assessments are superseded for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a> and <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>. The 9 December 2026 proof checks cover irreducibility and the full signed group throughout those entries’ scopes. The underlying manuscripts and the additional Atlas group completion remain unrefereed.',
-    'source-audit':'For the current assessments, see <a href="legendre-complete-groups.html">the complete Legendre proof audit</a> and <a href="lobatto-complete-groups.html">the complete first-derivative proof</a>, dated 9 December 2026. Their checked dependency chains and Narayana corollaries supersede the earlier provisional assessments of those families below.'
+    'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',
+    'new-review':'The earlier provisional assessments are superseded in the scopes proved in the complete chapters for <a href="legendre-complete-groups.html">Legendre</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto</a>, <a href="kaneko-zagier-independent-audit.html">Kaneko–Zagier</a>, <a href="catalan-central-binomial-complete-groups.html">Catalan and central-binomial sections</a>, and <a href="normalized-geometric-complete-groups.html">normalized rational geometric-sum pencils</a>. These 9 December 2026 audits include all required finite inputs. The manuscripts remain unrefereed. New complete fixed-parameter proofs for <a href="radau-endpoint-complete-groups.html">Gauss–Radau and Zernike</a> are separately attributed; unrestricted parameter entries keep their stated partial scope.',
+    'source-audit':'The current complete proof audits are <a href="legendre-complete-groups.html">Legendre</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto</a>, <a href="kaneko-zagier-independent-audit.html">the four Kaneko–Zagier families</a>, <a href="catalan-central-binomial-complete-groups.html">Catalan and central-binomial sections over the rationals</a>, and <a href="normalized-geometric-complete-groups.html">normalized rational geometric-sum pencils</a>. Their checked dependency chains, dated 9 December 2026, supersede earlier provisional assessments only in those exact scopes. Preprint provenance and broader unresolved questions remain explicit.'
   };
   for(const [slug,notice]of Object.entries(auditNotices)){
     const file=`named-polynomials/notes/${slug}.html`;
@@ -335,6 +385,7 @@ export async function applyNamedUpdates(context){
     ['gauss-lobatto-legendre','Gauss–Lobatto node polynomials'],
     ['gauss-radau-legendre','Gauss–Radau node polynomials'],
     ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
+    ['geometric-sum-pencils-with-a-polynomial-common-coefficient','Geometric-sum pencils with normalized rational coefficients'],
     ['goncarov-independent-nodes','Gončarov polynomials'],
     ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
     ['halllittlewood-jack-and-macdonald-polynomials-in-higher-rank','Hall–Littlewood, Jack and Macdonald polynomials'],
@@ -344,6 +395,7 @@ export async function applyNamedUpdates(context){
     ['heun-higher-order','Higher-order Heun–Van Vleck polynomials'],
     ['higher-plane-polynomials-of-finite-fano-problems','Higher-plane polynomials of finite Fano problems'],
     ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs'],
+    ['jacobi-endpoint-orders-one-to-five','Jacobi polynomials at endpoint parameters one through five'],
     ['kaneko-zagier','Kaneko–Zagier polynomials'],
     ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics'],
     ['legendre-parity','Legendre polynomials: full signed groups'],
@@ -369,8 +421,10 @@ export async function applyNamedUpdates(context){
     ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
     ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials'],
     ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions'],
+    ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill graph independence polynomials'],
+    ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions'],
     ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials: two rows'],
-    ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions']
+    ['zernike-orders-one-to-five','Zernike polynomials at orders one through five']
   ];
   for(const [id] of contributions){
     if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
