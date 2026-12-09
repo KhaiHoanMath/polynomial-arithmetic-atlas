@@ -64,6 +64,13 @@ def evaluate(a, x):
     return result
 
 
+def compose(a, b):
+    result = [0]
+    for coefficient in reversed(a):
+        result = add(mul(result, b), [coefficient])
+    return result
+
+
 def prime(n):
     if n < 2:
         return False
@@ -124,18 +131,36 @@ def point_count(a, p):
     return 1 + sum(by_x), by_x
 
 
-def check_count_rows(row, a_polynomials, inv):
+def check_count_rows(row, a_polynomials, inv, parity_coverage=False):
     for witness in row["point_counts"]:
         p = witness["prime"]
         assert prime(p)
-        # Certify the reduction is constant for ALL integer parameters.
-        assert all(all(c % p == 0 for c in a[1:]) for a in a_polynomials)
-        a = [a[0] % p for a in a_polynomials]
-        assert inv["delta"][0] % p != 0
+        modulus = witness.get("parameter_modulus", 1)
+        residue = witness.get("parameter_residue", 0)
+        assert modulus >= 1 and 0 <= residue < modulus
+        # Certify the reduction is constant for EVERY parameter in this
+        # residue class by the exact substitution t=residue+modulus*u.
+        substitution = [residue, modulus]
+        specialized = [compose(a, substitution) for a in a_polynomials]
+        assert all(all(c % p == 0 for c in a[1:]) for a in specialized)
+        a = [a[0] % p for a in specialized]
+        assert evaluate(inv["delta"], residue) % p != 0
         actual, by_x = point_count(a, p)
         assert actual == witness["count"]
         assert by_x == witness["affine_counts_by_x"]
         COUNTS["point_counts"] += 1
+    if parity_coverage:
+        at2 = [w for w in row["point_counts"] if w["prime"] == 2]
+        at3 = [w for w in row["point_counts"] if w["prime"] == 3]
+        assert sorted((w["parameter_modulus"], w["parameter_residue"])
+                      for w in at2) == [(2, 0), (2, 1)]
+        assert len(at3) == 1 and at3[0].get("parameter_modulus", 1) == 1
+        for witness in at2:
+            assert witness["count"] % 3 != 0
+            assert gcd(witness["count"], at3[0]["count"]) == 1
+            assert (3 - witness["count"]) % 5 in (2, 3)
+        assert (4 - at3[0]["count"]) % 5 in (2, 3)
+        return
     counts = {x["prime"]: x["count"] for x in row["point_counts"]}
     # These are the divisibility obstructions when Proposition 21 applies.
     # The families' mod-5 surjectivity is proved separately below, without
@@ -189,8 +214,22 @@ def check_families(data):
             assert residue["value"] not in values
             COUNTS["uniform_nonpower_residue_checks"] += 1
         assert {r["exponent"] for r in row["nonpower_residues"]} == {2}
-        check_count_rows(row, a, inv)
+        check_count_rows(row, a, inv, parity_coverage=True)
         check_division_polynomials(row, inv)
+        # If a rational root x exists for psi2^2, z=2x is a rational
+        # root of the monic integral cubic 2*psi2^2(z/2), hence an integer.
+        # Its eight residues below are nonzero, for all integer parameters.
+        scaled_two_division = [scale(c, Fraction(2, 2**k))
+                               for k, c in enumerate(row["psi2_squared"])]
+        assert scaled_two_division == row["scaled_two_division_cubic"]
+        assert scaled_two_division[-1] == [1]
+        assert all(all(c % 8 == 0 for c in coefficient[1:])
+                   for coefficient in scaled_two_division)
+        residues = [evaluate([coefficient[0] for coefficient in scaled_two_division], z) % 8
+                    for z in range(8)]
+        assert residues == row["scaled_two_division_residues_mod8"]
+        assert 0 not in residues
+        COUNTS["uniform_two_division_irreducibility_checks"] += 1
         for example in row["valuation_examples"]:
             value = evaluate(delta, example["parameter"])
             assert value == example["discriminant"]
@@ -257,14 +296,13 @@ def lower(t, n):
 def check_mod5_frobenius_generation():
     """All relative positions of the two constant Frobenius conjugacy classes.
 
-    Frobenius at 2 has characteristic polynomial (T-1)(T-2), so it can be
-    conjugated to diag(1,2).  At 3 the trace is 2 or 3 modulo 5, with
+    Frobenius at 2 has eigenvalues (1,2) or (-1,-2), so it can be
+    conjugated to diag(1,2) or its negative.  At 3 the trace is 2 or 3, with
     determinant 3.  Enumerating ALL matrices with those invariants provides
     an independent finite certificate of the written projective argument.
     """
     n = 5
     identity = (1, 0, 0, 1)
-    a = (1, 0, 0, 2)
     all_gl = {g for g in product(range(n), repeat=4)
               if (g[0]*g[3] - g[1]*g[2]) % n}
     assert len(all_gl) == 480
@@ -281,16 +319,17 @@ def check_mod5_frobenius_generation():
                     projective_order = k
                     break
             assert projective_order == 6 and bpower == (3, 0, 0, 3)
-            generated = {identity}
-            queue = [identity]
-            for g in queue:
-                for h in (a, b):
-                    gh = mmul(g, h, n)
-                    if gh not in generated:
-                        generated.add(gh)
-                        queue.append(gh)
-            assert generated == all_gl
-            COUNTS["mod5_relative_frobenius_generations"] += 1
+            for a in ((1, 0, 0, 2), (4, 0, 0, 3)):
+                generated = {identity}
+                queue = [identity]
+                for g in queue:
+                    for h in (a, b):
+                        gh = mmul(g, h, n)
+                        if gh not in generated:
+                            generated.add(gh)
+                            queue.append(gh)
+                assert generated == all_gl
+                COUNTS["mod5_relative_frobenius_generations"] += 1
 
 
 def check_matrix_lemmas(data):

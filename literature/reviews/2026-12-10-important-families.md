@@ -36,15 +36,17 @@ discriminant determinants. The unbounded assertion is proved in the text.
 For every integer `t`, the curves
 
 ```text
-y²+y = x³−x+6t
-y²+y = x³+x²+66t
+y²+y = x³−x+3t
+y²+y = x³+x²+3t
 ```
 
 are Serre curves. The proof first verifies semistability and excludes signed-square and cube
 discriminants, using a residue modulo eight and two elementary coprime-factor
-arguments. This verifies the small-prime hypotheses at two and three in
-Serre's Proposition 21. Exact small point counts exclude every exceptional
-prime other than five. At five, the projective Frobenius orders four and six
+arguments. A direct obstruction modulo eight proves that the two-torsion
+cubics are irreducible, and their nonsquare discriminants give the full
+mod-two image. The noncube arguments verify the hypothesis at three in
+Serre's Proposition 21. Complete parity cases at two and constant point
+counts at three exclude every remaining exceptional prime other than five. At five, the projective Frobenius orders four and six
 force the full projective image, and the sixth Frobenius power supplies the
 whole scalar center. No unverified fifth-power condition is used.
 

@@ -5,17 +5,17 @@
 This note proves the assertions below for **every integer** parameter in these two families:
 
 \[
- E_t:y^2+y=x^3-x+6t,\qquad
- E'_t:y^2+y=x^3+x^2+66t.
+ E_t:y^2+y=x^3-x+3t,\qquad
+ E'_t:y^2+y=x^3+x^2+3t.
 \]
 
 The proof does not require a squarefree discriminant, a search bound on the parameter, or a conjecture. It combines established results of Serre, Tate, and Jones with explicit congruences and elementary matrix arguments. No historical priority is claimed for the general method or for the seed curves at \(t=0\).
 
-**Essential audit correction.** Serre's 1972 Proposition 21 does not apply to every semistable curve without an additional small-prime hypothesis. At \(\ell=2,3,5\), it requires a bad prime whose discriminant valuation is not divisible by \(\ell\). The congruence and elementary descents below establish that hypothesis independently for 2 and 3. At 5 a separate Frobenius argument proves surjectivity without using that proposition. This closes the full parameter ranges displayed above without imposing additional congruences on \(t\).
+**Essential audit correction.** Serre's 1972 Proposition 21 does not apply to every semistable curve without an additional small-prime hypothesis. At \(\ell=2,3,5\), it requires a bad prime whose discriminant valuation is not divisible by \(\ell\). The congruence and elementary descents below establish the valuation facts needed at 2 and 3. We prove the mod-2 image directly from an irreducible cubic, use Proposition 21 at 3 and all primes at least 7, and prove the mod-5 image with a separate Frobenius argument. This closes the full parameter ranges displayed above without imposing additional congruences on \(t\).
 
 ## 1. Invariants, minimality, and the necessary valuations
 
-Put \(s=24t+1\) and \(r=264t+1\). The standard integral Weierstrass invariants are
+Put \(s=r=12t+1\). The standard integral Weierstrass invariants are
 
 | Model | \(b_2\) | \(b_4\) | \(b_6\) | \(b_8\) | \(c_4\) | \(\Delta\) |
 |---|---:|---:|---:|---:|---:|---|
@@ -25,7 +25,7 @@ Put \(s=24t+1\) and \(r=264t+1\). The standard integral Weierstrass invariants a
 In particular,
 
 \[
- \Delta'_t=-(264t+1)(7128t+43).
+ \Delta'_t=-(12t+1)(324t+43).
 \]
 
 Both discriminants are \(5\pmod8\); the first is \(1\pmod3\) and the second is \(2\pmod3\). Thus both models are nonsingular and have good reduction at 2 and 3. Every bad prime \(q\) is at least 5 and satisfies \(q\nmid c_4\). The model is minimal there, since a change lowering the discriminant valuation would lower the valuation of \(c_4\) by a positive multiple of four, which is impossible for an integral model with unit \(c_4\). Unit \(c_4\) and nonunit discriminant give multiplicative reduction. Hence these models are globally minimal and semistable.
@@ -64,22 +64,36 @@ For \(\ell=2\), all even valuations would make the discriminant a square or minu
 
 ## 2. Surjectivity at every prime, including 2, 3, and 5
 
-The source used here is [Serre 1972, §5.4.1, Proposition 21, printed p. 306, proof pp. 306–307](https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf#page=49). It states that, for a semistable elliptic curve over \(\mathbb Q\), if the mod-\(\ell\) image is proper and either \(\ell\ge7\) or some bad valuation \(v_q(j)\) is not divisible by \(\ell\), then the representation has Jordan–Hölder characters \(1\) and the mod-\(\ell\) cyclotomic character. The small-prime hypothesis is explicit in part (b) of the statement. Since \(v_q(j)=-v_q(\Delta)\) at our bad primes, Section 1 verifies it at 2 and 3.
+**The mod-2 image.** More generally, for any integer constant term \(n\), the 2-division cubics of \(y^2+y=x^3-x+n\) and \(y^2+y=x^3+x^2+n\) are
 
-Consequently, any exceptional prime \(\ell\ne5\) would divide \(\#E(\mathbb F_p)\) at every good prime \(p\ne\ell\): the Frobenius trace would be \(1+p\pmod\ell\).
+\[
+ 4X^3-4X+4n+1,\qquad 4X^3+4X^2+4n+1.
+\]
 
-Direct counting on the constant reductions gives
+A rational root would make \(z=2X\) a rational root of the respective monic integer polynomial
 
-| Model | \(\#E(\mathbb F_2)\) | \(\#E(\mathbb F_3)\) | \(\#E(\mathbb F_{11})\) |
+\[
+ z^3-4z+8n+2,\qquad z^3+2z^2+8n+2.
+\]
+
+Thus \(z\) is an integer. Modulo 2 it must be even, but at an even \(z\) either polynomial is \(2\pmod8\), a contradiction. The cubics are irreducible. Their discriminant squareclass is the elliptic discriminant, which is \(5\pmod8\), so their Galois group is \(S_3\), proving the full mod-2 image.
+
+**Other primes apart from 5.** The source used here is [Serre 1972, §5.4.1, Proposition 21, printed p. 306, proof pp. 306–307](https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf#page=49). It states that, for a semistable elliptic curve over \(\mathbb Q\), if the mod-\(\ell\) image is proper and either \(\ell\ge7\) or some bad valuation \(v_q(j)\) is not divisible by \(\ell\), then the representation has Jordan–Hölder characters \(1\) and the mod-\(\ell\) cyclotomic character. The small-prime hypothesis is explicit in part (b) of the statement. Since \(v_q(j)=-v_q(\Delta)\) at our bad primes, Section 1 verifies it at 3.
+
+Consequently, any exceptional prime \(\ell=3\) or \(\ell\ge7\) would divide \(\#E(\mathbb F_p)\) at every good prime \(p\ne\ell\): the Frobenius trace would be \(1+p\pmod\ell\).
+
+Direct counting gives complete parity coverage at 2 and constant reductions at 3:
+
+| Model | \(\#E(\mathbb F_2)\), even \(t\) | \(\#E(\mathbb F_2)\), odd \(t\) | \(\#E(\mathbb F_3)\) |
 |---|---:|---:|---:|
-| \(E_t\) | 5 | 7 | not needed |
-| \(E'_t\) | 5 | 6 | 9 |
+| \(E_t\) | 5 | 1 | 7 |
+| \(E'_t\) | 5 | 1 | 6 |
 
-The coefficients \(6t\) vanish modulo 2 and 3; \(66t\) vanishes modulo 2, 3, and 11. For verification, the numbers of affine points above successive \(x\)-coordinates are respectively \((2,2)\), \((2,2,2)\), \((2,1,2)\), and, for the second model over \(\mathbb F_{11}\), \((2,2,2,0,0,0,0,0,0,0,2)\). Add the point at infinity.
+The constant terms vanish modulo 3. Modulo 2 their value is the parity of \(t\). The numbers of affine points above successive \(x\)-coordinates at 2 are \((2,2)\) for even \(t\) and \((0,0)\) for odd \(t\), in both families. At 3 the respective lists are \((2,2,2)\) and \((2,1,2)\). Add the point at infinity. These are exhaustive residue classes, not a sample of parameters.
 
-For the first family, \(\ell=2\) is excluded by the count at 3, \(\ell=3\) by the count at 2, and \(\ell\ge7\) would divide both 5 and 7. For the second, \(\ell=2\) is excluded by the count at 11, \(\ell=3\) by the count at 2, and \(\ell\ge7\) would divide both 5 and 6.
+The prime \(\ell=3\) is excluded by the count 1 or 5 at 2. For every \(\ell\ge7\), the counts at 2 and 3 are coprime, so they cannot both be divisible by \(\ell\).
 
-**The separate mod-5 argument.** Let \(G\subseteq\operatorname{GL}_2(\mathbb F_5)\) be either image. Frobenius at 2 has trace \(-2\equiv3\) and determinant 2; its eigenvalues are 1 and 2, so its projective order is 4. Frobenius at 3 has determinant 3 and trace 2 or 3. Writing that matrix as \(B\), Cayley–Hamilton gives \(B^3=B-I\) or \(B^3=B+I\), respectively, and in either case \(B^6=3I\). Neither \(B^2\) nor \(B^3\) is scalar, so its projective order is 6.
+**The separate mod-5 argument.** Let \(G\subseteq\operatorname{GL}_2(\mathbb F_5)\) be either image. Frobenius at 2 has trace \(-2\) or \(+2\) and determinant 2. Its eigenvalues modulo 5 are \(1,2\) or \(3,4\), respectively; the eigenvalue ratio has order 4 in either case. Frobenius at 3 has determinant 3 and trace 2 or 3. Writing that matrix as \(B\), Cayley–Hamilton gives \(B^3=B-I\) or \(B^3=B+I\), respectively, and in either case \(B^6=3I\). Neither \(B^2\) nor \(B^3\) is scalar, so its projective order is 6.
 
 Under the classical exceptional isomorphism \(\operatorname{PGL}_2(\mathbb F_5)\simeq S_5\), an order-four element is a 4-cycle, and an order-six element has cycle type \((3,2)\). A subgroup containing both is transitive: an intransitive subgroup containing the 4-cycle would have an orbit of size four and a fixed point, but the order-six element has no fixed point. Transitivity of prime degree implies primitivity. Cubing the order-six element gives a transposition, and a primitive subgroup containing a transposition is the full symmetric group. For completeness, the last assertion follows by taking the graph of all conjugate transposition edges: its connected components form a block system, and the edge transpositions of a connected graph generate the full symmetric group. Thus the projective image is all \(S_5\). Finally \(B^6=3I\) supplies the whole scalar center, because 3 generates \(\mathbb F_5^\times\). Therefore \(G=\operatorname{GL}_2(\mathbb F_5)\).
 
@@ -180,7 +194,7 @@ Both actions are transitive. At conductor levels, \(H_N(d)\) has index two in th
 
 ## 5. Additional audit observations and attribution
 
-There are infinitely many distinct \(j\)-invariants in each parameter family. Equality of the two discriminant values within the first family would give either equal parameters or \(t+u=-1/12\); within the second, it would give either equal parameters or \(t+u=-70/7128\). The nontrivial alternatives are impossible for integers. Equality of a \(j\)-invariant across the families would imply \(\Delta_t=27\Delta'_u\), impossible modulo 3.
+There are infinitely many distinct \(j\)-invariants in each parameter family. Equality of the two discriminant values within the first family would give either equal parameters or \(t+u=-1/6\); within the second, it would give either equal parameters or \(t+u=-35/162\). The nontrivial alternatives are impossible for integers. Equality of a \(j\)-invariant across the families would imply \(\Delta_t=27\Delta'_u\), impossible modulo 3. The member \(E_{154}\) of the first family has discriminant \(-92307563=-37^2\cdot67427\), illustrating that squarefreeness is unnecessary.
 
 The universal cubic resolvent of the monic 3-division quartic is
 
@@ -194,4 +208,4 @@ The seed curves \(y^2+y=x^3-x\) and \(y^2+y=x^3+x^2\) are classical: see Serre 1
 
 ### Independent exact arithmetic checks performed
 
-The invariant formulas, both elementary descent identities and their residue obstructions, and all five family point counts were recomputed directly. An additional exhaustive mod-5 check fixes the first Frobenius matrix as \(\operatorname{diag}(1,2)\) and runs over all 20 matrices of trace 2 and determinant 3, and all 20 of trace 3 and determinant 3: each pair generates all 480 matrices of \(\operatorname{GL}_2(\mathbb F_5)\). The conjugation identity was checked for every invertible matrix with unit lower-left entry and every parameter modulo 8 and modulo 9: 8,192 and 26,244 cases respectively. Direct subgroup enumeration independently gave \(\langle U(1),V(1)\rangle=\operatorname{SL}_2(\mathbb Z/8)\) of order 384 and \(\operatorname{SL}_2(\mathbb Z/9)\) of order 648. These finite checks support the identities; the all-parameter and all-level conclusions follow from the proofs above.
+The invariant formulas, both elementary descent identities and their residue obstructions, both 2-division cubics and all eight of their residues modulo 8, and all six family point-count cases were recomputed directly. An additional exhaustive mod-5 check fixes the first Frobenius matrix as either \(\operatorname{diag}(1,2)\) or its negative and runs over all 20 matrices of trace 2 and determinant 3, and all 20 of trace 3 and determinant 3: each of these 80 pairs generates all 480 matrices of \(\operatorname{GL}_2(\mathbb F_5)\). The conjugation identity was checked for every invertible matrix with unit lower-left entry and every parameter modulo 8 and modulo 9: 8,192 and 26,244 cases respectively. Direct subgroup enumeration independently gave \(\langle U(1),V(1)\rangle=\operatorname{SL}_2(\mathbb Z/8)\) of order 384 and \(\operatorname{SL}_2(\mathbb Z/9)\) of order 648. These finite checks support the identities; the all-parameter and all-level conclusions follow from the proofs above.

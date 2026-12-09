@@ -3,8 +3,8 @@
 <p>Two classical polynomial constructions on elliptic curves admit a complete answer in the following two integer-parameter families:</p>
 \[
  \begin{aligned}
- E^{A}_t &amp;: y^2+y=x^3-x+6t,\\
- E^{B}_t &amp;: y^2+y=x^3+x^2+66t,
+ E^{A}_t &amp;: y^2+y=x^3-x+3t,\\
+ E^{B}_t &amp;: y^2+y=x^3+x^2+3t,
  \end{aligned}
  \qquad t\in\mathbb Z.
  \tag{EC.1}
@@ -74,8 +74,8 @@
  \quad\text{for every good }p\ne\ell.
  \tag{EC.7}
 \]
-<p>The valuation condition for \(2,3,5\) is essential. We verify it for two and three, and give a separate Frobenius proof at five. See <a href="https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf">Serre, <em>Propriétés galoisiennes des points d’ordre fini des courbes elliptiques</em>, Proposition 21, pp. 306–307</a>.</p>
-<p>For the two families, set \(s=24t+1\) and \(r=264t+1\), respectively. Direct invariant calculations give</p>
+<p>The valuation condition for \(2,3,5\) is essential. We prove the image at two directly, verify the valuation condition at three, and give a separate Frobenius proof at five. See <a href="https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf">Serre, <em>Propriétés galoisiennes des points d’ordre fini des courbes elliptiques</em>, Proposition 21, pp. 306–307</a>.</p>
+<p>For the two families, set \(s=12t+1\) and \(r=12t+1\), respectively. Direct invariant calculations give</p>
 \[
  \begin{array}{c|c|c}
  &amp;c_4&amp;\Delta\\\hline
@@ -98,17 +98,23 @@
 \]
 <p>It follows that \(b&gt;0\). The two positive factors are coprime, since their gcd is \(\gcd(b,16)=1\). Thus \(b=u^2\) and \(27u^4-36u^2+16=v^2\) for odd \(u\). But the left side is seven modulo sixteen, which is not a square. This contradiction proves the claim.</p>
 <p><strong>The second discriminant is never a cube.</strong> For every odd integer \(r\), the integers \(r\) and \(27r+16\) are coprime. If their negative product were a cube, both signed factors would be cubes: \(r=a^3\), \(27r+16=b^3\). Then \(b^3\equiv16\equiv7\pmod9\), impossible because the cube residues are \(0,1,8\). Hence some bad prime in each family has discriminant valuation not divisible by three.</p>
-<p>The good reductions at two and three are independent of \(t\); for the second family, reduction at eleven is independent of \(t\) as well. Direct point counts give</p>
+<p><strong>The image at two.</strong> More generally, replace the constant term \(3t\) in either model by any integer \(n\). A rational root \(x\) of the two-torsion cubic would give a rational root \(z=2x\) of one of the monic integer polynomials</p>
+\[
+ z^3-4z+8n+2,\qquad z^3+2z^2+8n+2.
+ \tag{EC.9c}
+\]
+<p>Such a root \(z\) must be an integer. Reduction modulo two makes it even, but either expression is then two modulo eight, a contradiction. Both cubics are therefore irreducible. For our models their discriminants are \(4\Delta\), which is not a square because \(\Delta\equiv5\pmod8\). Their Galois group is consequently \(S_3=\mathrm{GL}_2(\mathbb F_2)\).</p>
+<p>The reductions at three are independent of \(t\), and those at two depend only on its parity. Direct point counts in all parameter residue classes give</p>
 \[
  \begin{array}{c|cc|c}
- &amp;\#E(\mathbb F_2)&amp;\#E(\mathbb F_3)&amp;\text{additional count}\\\hline
- E^A_t&amp;5&amp;7&amp;\text{not needed}\\
- E^B_t&amp;5&amp;6&amp;\#E(\mathbb F_{11})=9.
+ &amp;\#E(\mathbb F_2),\ t\text{ even}&amp;\#E(\mathbb F_2),\ t\text{ odd}&amp;\#E(\mathbb F_3)\\\hline
+ E^A_t&amp;5&amp;1&amp;7\\
+ E^B_t&amp;5&amp;1&amp;6.
  \end{array}
  \tag{EC.10}
 \]
-<p>Since \(v_q(j)=-v_q(\Delta)\) at every bad prime, the preceding nonpower arguments verify Serre’s valuation hypotheses for \(\ell=2,3\). For \(\ell=2\), use the odd count at three in the first family and at eleven in the second. For \(\ell=3\), use the count five at two. For \(\ell\ge7\), the coprime counts at two and three contradict (EC.7). This proves surjectivity at every prime except possibly five.</p>
-<p><strong>The image at five.</strong> Frobenius at two has trace \(-2\) and determinant two, so modulo five its eigenvalues are one and two. Its projective order is four. Frobenius at three has determinant three and trace \(u=2\) or \(u=3\) modulo five. If \(z\) is the ratio of its two eigenvalues, then</p>
+<p>Since \(v_q(j)=-v_q(\Delta)\) at every bad prime, the preceding noncube arguments verify Serre’s valuation hypothesis for \(\ell=3\). Neither possible count at two is divisible by three. For \(\ell\ge7\), the coprime counts at two and three contradict (EC.7). Together with the direct proof at two, this proves surjectivity at every prime except possibly five.</p>
+<p><strong>The image at five.</strong> Frobenius at two has trace \(-2\) when \(t\) is even and \(2\) when \(t\) is odd, and determinant two. Modulo five its eigenvalues are one and two in the first case and three and four in the second. In either case its projective order is four. Frobenius at three has determinant three and trace \(u=2\) or \(u=3\) modulo five. If \(z\) is the ratio of its two eigenvalues, then</p>
 \[
  z+z^{-1}=u^2/3-2=1,
  \qquad z^2-z+1=0.
@@ -121,7 +127,7 @@
  B^6=3I.
  \tag{EC.11b}
 \]
-<p>Since three generates \(\mathbb F_5^\times\), the image contains the entire scalar center. Together with its full projective image, this proves that it is \(\mathrm{GL}_2(\mathbb F_5)\). As an independent finite certificate, diagonalize Frobenius at two as \(\operatorname{diag}(1,2)\); the verifier enumerates all forty possible Frobenius-at-three matrices of the two stated traces and determinant three and checks that each pair generates all 480 matrices. This check needs no choice of a relative Frobenius eigenbasis.</p>
+<p>Since three generates \(\mathbb F_5^\times\), the image contains the entire scalar center. Together with its full projective image, this proves that it is \(\mathrm{GL}_2(\mathbb F_5)\). As an independent finite certificate, diagonalize Frobenius at two as \(\operatorname{diag}(1,2)\) or \(\operatorname{diag}(3,4)\); the verifier enumerates all forty possible Frobenius-at-three matrices of the two stated traces and determinant three for each sign, and checks that each of the eighty pairs generates all 480 matrices. This check needs no choice of a relative Frobenius eigenbasis.</p>
 <p>For \(E_{389}\) and \(E_{5077}\), the discriminants are prime, their \(c_4\)-invariants are units at the unique bad prime, and the bad valuation is one. Thus Serre’s small-prime hypotheses all hold directly. Their counts are respectively \(5,6\) at two and three, with \(\#E_{389}(\mathbb F_5)=9\), and \(5,7\) at two and three. The same divisibility contradiction proves every prime image is full.</p>
 <p>All curves in the theorem have a bad prime at which \(j\) has negative valuation, so \(j\) is not an algebraic integer and the curves have no complex multiplication. Finally, removing an odd square factor from \(\Delta\equiv5\pmod8\) preserves that residue. This proves \(d\equiv5\pmod8\), \(3\nmid d\), and \(|d|&gt;1\), as used in the theorem.</p>
 </section>
@@ -199,26 +205,26 @@
  E_{43}&amp;3X^4+4X^3+3X+1\\
  E_{389}&amp;3X^4+4X^3-12X^2+3X-3\\
  E_{5077}&amp;3X^4-42X^2+75X-49\\
- E^A_t&amp;3X^4-6X^2+3(24t+1)X-1\\
- E^B_t&amp;3X^4+4X^3+3(264t+1)X+(264t+1).
+ E^A_t&amp;3X^4-6X^2+3(12t+1)X-1\\
+ E^B_t&amp;3X^4+4X^3+3(12t+1)X+(12t+1).
  \end{array}
  \tag{EC.18}
 \]
 <p>At level five, the division polynomial has degree twelve and group \(\mathrm{GL}_2(\mathbb F_5)/\{\pm I\}\) of order 240. The modular polynomial has degree six and group \(\mathrm{PGL}_2(\mathbb F_5)\simeq S_5\), of order 120, in its degree-six action. At level \(74\) for \(E_{37}\), the quadratic correction is present: the division degree is 2052 and the group order is 2733264; the modular degree is 114 and the group order is 151848.</p>
-<p>For a nonsquarefree example, \(E^A_{77}\) has \(\Delta=-92307563=-37^2\cdot67427\), with \(67427\) prime. Its fundamental discriminant is therefore \(d=-67427\), and the mixed-level correction starts at \(N=134854\). No squarefree-discriminant hypothesis is imposed.</p>
+<p>For a nonsquarefree example, \(E^A_{154}\) has \(\Delta=-92307563=-37^2\cdot67427\), with \(67427\) prime. Its fundamental discriminant is therefore \(d=-67427\), and the mixed-level correction starts at \(N=134854\). No squarefree-discriminant hypothesis is imposed.</p>
 <p>A quadratic twist multiplies the torsion representation by a quadratic scalar character. This disappears in both quotient actions. Equivalently, after passing to short Weierstrass form, the isomorphism with a twist changes \(x\) by a nonzero rational scaling; in general Weierstrass coordinates it is a rational affine change. Thus primitive division polynomials for twists have the same splitting fields, and the modular polynomials are unchanged because \(j\) is unchanged. The theorem therefore extends to all quadratic twists without requiring the twisted curve itself to satisfy the semistability argument.</p>
-<p>Both parameter families contain infinitely many distinct \(j\)-invariants. In the first, equality of discriminants at two integer parameters forces either equality of parameters or \(t+u=-1/12\), which is impossible. In the second, the alternative reflection would give \(t+u=-70/7128\), again impossible. The two families have disjoint \(j\)-sets: equality would give \(\Delta_A=27\Delta_B\), contradicting \(3\nmid\Delta_A\).</p>
+<p>Both parameter families contain infinitely many distinct \(j\)-invariants. In the first, equality of discriminants at two integer parameters forces either equality of parameters or \(t+u=-1/6\), which is impossible. In the second, the alternative reflection would give \(t+u=-35/162\), again impossible. The two families have disjoint \(j\)-sets: equality would give \(\Delta_A=27\Delta_B\), contradicting \(3\nmid\Delta_A\).</p>
 </section>
 
 <section aria-labelledby="elliptic-all-level-sources">
 <h2 id="elliptic-all-level-sources">Attribution and exact verification</h2>
 <p>The maximality of the classical seeds \(E_{37}\) and \(E_{43}\) is not a new discovery. Serre treats them in §§5.5.6–5.5.7 of his 1972 paper and gives the all-level description for \(E_{37}\) in §5.6. Cojocaru–Grant–Jones explicitly list both as Serre curves near the beginning of <a href="https://www.alinacarmencojocaru.com/cojocaru-grant-jones-2011.pdf"><em>One-parameter families of elliptic curves over \(\mathbb Q\) with maximal Galois representations</em>, Proc. London Math. Soc. 103 (2011), 654–675</a>.</p>
-<p>The Atlas deduction here is the explicit assembly of the two unrestricted integer progressions, the elementary noncube arguments, the explicit mod-five Frobenius proof, the local proof of the seventy-two condition, and the complete polynomial consequences at every level. It includes the mixed-level quadratic correction, both action kernels, the full factorization of the nonprimitive polynomial, and quadratic twists. No claim of historical priority is made for the parameter progressions or these consequences.</p>
+<p>The Atlas deduction here is the explicit assembly of the two unrestricted integer progressions, the two-torsion obstruction modulo eight, the elementary noncube arguments, the explicit mod-five Frobenius proof, the local proof of the seventy-two condition, and the complete polynomial consequences at every level. It includes the mixed-level quadratic correction, both action kernels, the full factorization of the nonprimitive polynomial, and quadratic twists. No claim of historical priority is made for the parameter progressions or these consequences.</p>
 <ul>
 <li><a href="https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf">Jean-Pierre Serre, <em>Propriétés galoisiennes des points d’ordre fini des courbes elliptiques</em></a>, Invent. Math. 15 (1972), 259–331: Proposition 21, pp. 306–307; the seed examples and their all-level relation in §§5.5–5.6.</li>
 <li><a href="https://homepages.math.uic.edu/~ncjones/almostall.pdf">Nathan Jones, <em>Almost all elliptic curves are Serre curves</em></a>, Trans. Amer. Math. Soc. 362 (2010), 1547–1570: Lemma 5, and §4 with §5.3, equation (27).</li>
 <li><a href="https://wstein.org/edu/Fall2003/252/references/darmon-diamond-taylor/Darmon-Diamond-Taylor-Fermats_Last_Theorem.pdf">Henri Darmon, Fred Diamond and Richard Taylor, <em>Fermat’s Last Theorem</em></a>, author version of 24 May 2000: Tate uniformization in §1.1, and the local representation in §2.2, Proposition 2.12.</li>
 <li><a href="https://math.mit.edu/classes/18.783/2025/LectureNotes5.pdf">Andrew V. Sutherland, 18.783 Lecture 5</a>, 18 September 2025: division polynomials and the multiplication-by-\(N\) isogeny.</li>
 </ul>
-<p>The standard-library verifier <code>scripts/check_elliptic_all_levels.py</code> independently calculates the Weierstrass invariants, point counts, the noncube identities and residue obstructions, small division polynomials and factor degrees, and finite matrix identities used in the proof. Its checks concern exact finite inputs. The unbounded assertion rests on the written argument and the cited theorems, not on a scan through parameters or torsion levels. The certificate data are in <code>content/named-updates/2026-12-10-important/elliptic-all-levels-certificates.json</code>.</p>
+<p>The standard-library verifier <code>scripts/check_elliptic_all_levels.py</code> independently calculates the Weierstrass invariants, every parameter residue class needed for the point counts, the two-torsion obstruction modulo eight, the noncube identities and residue obstructions, small division polynomials and factor degrees, and finite matrix identities used in the proof. Its checks concern exact finite inputs. The unbounded assertion rests on the written argument and the cited theorems, not on a scan through parameters or torsion levels. The certificate data are in <code>content/named-updates/2026-12-10-important/elliptic-all-levels-certificates.json</code>.</p>
 </section>

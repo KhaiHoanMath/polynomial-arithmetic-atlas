@@ -21,8 +21,8 @@ The latest continuation adds three independently reviewed proof chapters.
   Every index congruent to four modulo eight has the full wreath product.
   [Complete even-index theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/lommel-half-even-complete-groups.html).
 - **Elliptic division and modular polynomials at every level.** For every
-  integer `t`, both `y²+y=x³−x+6t` and
-  `y²+y=x³+x²+66t` give irreducible primitive division polynomials and
+  integer `t`, both `y²+y=x³−x+3t` and
+  `y²+y=x³+x²+3t` give irreducible primitive division polynomials and
   irreducible specialized classical modular polynomials at every `N>=2`.
   Their exact matrix-quotient groups include the single mixed-level quadratic
   relation; all quadratic twists and two additional classical curves are
@@ -216,7 +216,7 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 497 scoped family records and 115 proof chapters. The
+The current edition has 501 scoped family records and 118 proof chapters. The
 8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:
 
