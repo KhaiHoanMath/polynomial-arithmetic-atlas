@@ -2,6 +2,7 @@
 // Authored updates are build inputs. Only their rendered HTML enters dist/.
 import {readFile} from 'node:fs/promises';
 import {selectedFamilyEditions,applySelectedFamilyNotices} from './selected-family-editions.mjs';
+import {continuationEditions,applyContinuationNotices} from './continuation-editions.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -439,12 +440,14 @@ const editions=[
    relatedChapters:['lommel-half-even-complete-groups', 'round2-orthogonal'],
    supersedes:['lommel-half-even-complete-groups'],
    description:'Irreducibility and exact groups on squares and noncentral roots in both parities at orders one half, one and three halves.'},
-  ...selectedFamilyEditions
+  ...selectedFamilyEditions,
+  ...continuationEditions
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   await applySelectedFamilyNotices(context);
+  applyContinuationNotices(context);
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
     'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',
@@ -498,7 +501,7 @@ export async function applyNamedUpdates(context){
   }
   for(const [slug,section,note] of [
     ['round2-orthogonal','classical-and-basic-lommel-polynomials','See the <a href="lommel-three-orders.html">classification at orders ½, 1 and ³⁄₂</a> for both parities in every index.'],
-    ['round2-orthogonal','cesaro-polynomials-and-derivatives-of-geometric-sums','The <a href="binomial-truncations-through-fifteen.html#five-c-ces">first derivative</a> and the <a href="second-derivative-groups.html#sel-gr-main">second derivative</a> now have complete classifications in all degrees. The <a href="middle-derivative-irreducibility.html#sel-tr-main">middle-derivative theorem</a> gives a further variable-degree irreducibility range. The <a href="binomial-truncations-through-fifteen.html#five-c-mobius">classification through residual degree fifteen</a> remains valid.'],
+    ['round2-orthogonal','cesaro-polynomials-and-derivatives-of-geometric-sums','The <a href="binomial-truncations-through-fifteen.html#five-c-ces">first derivative</a> and the <a href="second-derivative-groups.html#sel-gr-main">second derivative</a> have complete classifications in all degrees. The <a href="middle-derivative-irreducibility.html#sel-tr-main">middle-derivative theorem</a> also gives irreducibility of every positive-degree third derivative. Its <a href="third-derivative-prime-offsets.html#cont-thm-main">three prime-offset families</a> now have complete groups, and every index from 6 through 150 is certified. At even indices the <a href="third-derivative-even-block-exclusions.html">uniform block exclusions</a> leave only systems with both block size and block count at least four. The unrestricted third-derivative group problem remains open; the <a href="binomial-truncations-through-fifteen.html#five-c-mobius">classification through residual degree fifteen</a> remains valid.'],
     ['combinatorial','independence-and-domination-on-stars-and-windmills','For the independence polynomial with an odd prime clique size, see the <a href="windmill-all-odd-primes.html">classification for every blade count of at least two</a>.'],
     ['combinatorial','local-expansions-and-constant-fields-of-generic-q-eulerian-families','The <a href="shareshian-wachs-complete.html">two Shareshian–Wachs theorems</a> now cover every index with the parameter indeterminate.'],
     ['geometric','exact-quadratic-tests-for-normalized-geometric-sum-pencils-over-complex-constants','The <a href="geometric-sum-all-coefficients.html#five-g-theorem">all-degree proof</a> excludes every possible projective exception for normalized polynomial coefficients.']
@@ -561,6 +564,7 @@ export async function applyNamedUpdates(context){
       ['narayana-polynomials-type-a','Narayana polynomials of type A'],
       ['narayana-polynomials-type-b','Narayana polynomials of type B'],
       ['necklace-generic-levels','Necklace polynomials at a generic level'],
+      ['ore-scalar-pencil','Ore scalar pencils in every rank and coefficient support'],
       ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials with an indeterminate parameter'],
       ['riley-polynomials-of-twist-knots','Riley polynomials for all twist knots'],
       ['riley-twist-variable-meridian-trace','Riley polynomials for all twist knots with variable meridian trace'],
@@ -583,6 +587,12 @@ export async function applyNamedUpdates(context){
       ['second-derivatives-geometric-sums','Second derivatives of geometric sums in every degree'],
       ['gegenbauer-order-two','Order-two Gegenbauer polynomials after removing the central zero'],
       ['gould-hopper-orders-through-three-thousand','Gould–Hopper residuals with m ≥ 65 and orders 2–3000'],
+      ['gould-hopper-expanded-regions','Gould–Hopper residuals in the expanded degree, index and order ranges'],
+      ['gould-hopper-folded-three-four','Gould–Hopper folded cubics and quartics in every order, including y = 1'],
+      ['gould-hopper-prime-order-quadratic','Gould–Hopper folded quadratics of every prime order in residues zero and one'],
+      ['cubic-step-exponential-residuals','Cubic-step exponential residuals at every folded degree congruent to two modulo four'],
+      ['factorial-trinomials-prime-index','Factorial trinomials of every prime index in residues zero and one'],
+      ['third-derivatives-prime-offsets','Third geometric derivatives at three prime offsets and every index through 150'],
       ['elliptic-primitive-all-levels-two-families','Elliptic division polynomials at all levels for the specified curves and their twists'],
       ['frobenius-euler-cubic-rational-shapes','Frobenius–Euler cubics at every admissible rational shape'],
       ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs with unequal parts'],
@@ -611,6 +621,7 @@ export async function applyNamedUpdates(context){
       ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
       ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
       ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
+      ['third-derivatives-geometric-sums','Third geometric derivatives: all-index irreducibility and partial group classification'],
       ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials at odd indices'],
       ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
       ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
@@ -679,6 +690,10 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     }
     const pattern=new RegExp(`<article\\b[^>]*\\bid="item-${row.id}"[^>]*>[\\s\\S]*?<\\/article>`,'g');
     catalogue=once(catalogue,pattern,article=>{
+      if(row.catalogueTitle)article=once(article,/<h2><a href="#[^"]+">[\s\S]*?<\/a><\/h2>/,
+        `<h2><a href="#item-${row.id}">${esc(row.catalogueTitle)}</a></h2>`,`${row.id} title`);
+      if(row.catalogueDefinition)article=once(article,/(<div class="named-definition">[\s\S]*?<\/h2>)<p>[\s\S]*?<\/p>/,
+        (_,heading)=>heading+`<p>${math(row.catalogueDefinition)}</p>`,`${row.id} definition`);
       if(row.field)article=once(article,/<p class="named-field">[\s\S]*?<\/p>/,`<p class="named-field"><strong>Base field</strong> ${math(row.field)}</p>`,`${row.id} base field`);
       for(const [key,label]of [['irreducibility','Irreducibility / factorization'],['galois','Galois group']]){
         if(!row[key])continue;

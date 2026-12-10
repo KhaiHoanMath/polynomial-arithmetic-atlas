@@ -331,3 +331,23 @@ change journal-publication metadata or the status of third-party claims.
 The website publishes rendered pages and assets, with verification source
 and necessary build inputs retained in GitHub. The new verification job is
 a required dependency of deployment.
+
+
+### Ore and further polynomial families · 10 December 2026
+
+The [continuation review](literature/reviews/2026-12-10-ore-and-extensions.md)
+records the audit of the second supplied archive and its accompanying summary.
+All 52 archive hashes matched. The all-rank Ore proof was independently read
+twice; the other chapters were reviewed with their exact finite certificates
+and primary literature. Nine required programs and the 900-case diagnostic
+passed. The uniform proofs and external published inputs are identified
+separately from those computations.
+
+The revision adds eleven pages and seven scoped records, expanding the
+existing Ore record to every rank. The current totals are 518 catalogue
+records, 157 proof chapters, 476 references and 263 HTML pages. All-index
+third-derivative irreducibility is now an explicit corollary of the earlier
+middle-derivative theorem. Full group conclusions are restricted to their
+proved ranges; the broad third-derivative, Gould–Hopper and sine/cosine
+records retain Partial group status. Standalone chapter notation, equation
+numbers, author references and links to earlier results were checked.

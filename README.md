@@ -4,16 +4,59 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 10 December
-2026 contains 76 articles, 120 questions, 474 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 476 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
+
+## Ore and further polynomial families · 10 December 2026
+
+The [reviewed continuation](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/polynomial-arithmetic-continuation.html)
+adds ten proof chapters and a scope guide. The current website has **518 scoped
+catalogue records, 157 proof chapters and 263 HTML pages**.
+
+- **Ore scalar pencils:** every coefficient support and rank, including
+  composite reduced rank. The geometric group is `GL_h(q^e)`, the arithmetic
+  group is its relative semilinear extension by `Gal(F_(q^e)/F_q)`, and the
+  exact constant field is `F_(q^e)`. Projective, affine and decomposition
+  consequences are proved with their exceptional linear cases stated.
+- **Third geometric derivatives:** irreducibility at every positive residual
+  degree follows from the earlier middle-derivative theorem. Exact groups
+  are determined at `n=p+1,p+2,p+3` for every prime `p>=5`, and at every
+  `6<=n<=150`. The sextic at `n=10` has `PGL_2(5)` in its degree-six action.
+  The unrestricted group entry remains Partial.
+- **Gould–Hopper folded degrees three and four:** every integer order and
+  every residue, including the specialization `y=1`, have the full stated
+  arithmetic group, exact constants and diagonal geometric group.
+- **Larger Gould–Hopper regions:** for `m>=65`, the exact arithmetic rule
+  holds at every order whenever `m<=78,193,976` or `n<=4*10^18`. It also
+  holds for `d<=1,500,000` when both `(d<=5000 or d odd or m even)` and
+  `(d<=200000 or 3 does not divide d or 3 divides m)` hold. The core group
+  alone is determined for every `d<=1,500,000`, without those two additional
+  conditions. The full unrestricted group problem remains Partial.
+- **Prime-index factorial trinomials:** both residues zero and one are
+  classified at every prime, including the single exceptional sextic with
+  group `S_3 x C_2`. Their Gould–Hopper counterparts have the full group
+  at every prime in those two residues.
+- **Cubic-step exponential sections:** both residues zero and one have
+  complete groups at every folded degree `m=2 mod 4`. Exact local
+  discriminant formulas also hold at every prime-step index, with separate
+  dyadic sine/cosine formulas and precisely scoped global consequences.
+
+The [certificate guide](scripts/continuation_families/README.md) identifies
+nine required programs and the optional 900-case diagnostic. All ten passed
+in the review. Both CI workflows now run the same collection, and publication
+requires its success. The Ore theorem has a written proof with no finite
+computational input. Published prime-gap computations remain cited external
+inputs. See the [review record](literature/reviews/2026-12-10-ore-and-extensions.md)
+for proof checks, source versions and editorial corrections.
 
 ## Selected polynomial families · 10 December 2026
 
 The [revised manuscript](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/selected-polynomial-families.html)
 adds fifteen proof chapters and a scope and verification guide. The catalogue
-now contains 511 scoped entries and 146 proof chapters.
+in that edition contained 511 scoped entries and 146 proof chapters; the
+continuation below extends it to 518 entries and 157 chapters.
 
 - Gutkin residuals, order-two Gegenbauer residuals, and Boros–Moll polynomials
   have complete irreducibility and group statements, including the exceptional

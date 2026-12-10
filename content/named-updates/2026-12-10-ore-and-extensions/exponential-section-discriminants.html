@@ -1,0 +1,76 @@
+<p class="named-proof-overview"><a href="polynomial-arithmetic-continuation.html">Polynomial arithmetic: complete theorems and further deductions</a> · Chapter 4. The theorem and equation numbers agree with the revised manuscript.</p>
+<h2 id="cont-sec-prime-sections">4. Exact local discriminants of exponential sections</h2>
+<p><strong>Notation and scope.</strong> We use the polynomial discriminant and normalize every local valuation by \(v_p(p)=1\). The symbols \([a]_p\) denote classes in \(\mathbb Q_p^\times/\mathbb Q_p^{\times2}\); the unsubscripted classes in the dyadic section are at \(p=2\). The digit sum \(s_p(m)\) is taken in base \(p\). The local formulas hold at every stated index. Their global group corollaries also use the <a href="taylor.html">exact sign-kernel criterion for sine and cosine sections</a>, with \(C_2^m\rtimes S_m\) acting on \(m\) pairs of roots.</p>
+<p>For a prime \(p\), integers \(m\ge1\) and \(0\le r<p\), put <span class="named-equation">\[N=pm+r,\qquad A=N!,\qquad
+ F_{m,r}^{(p)}(Y)=\sum_{j=0}^m\frac{A}{(pj+r)!}Y^j,
+ \qquad D_{m,r}^{(p)}=\operatorname{disc}(F_{m,r}^{(p)}).\]</span> These monic polynomials generalize the folded sine and cosine sections. For a nonzero \(p\)-adic number \(a\), write \([a]_p\) for its class in \(\mathbb Q_p^\times/\mathbb Q_p^{\times2}\).</p>
+<div id="cont-ps-disc" class="theorem math-block">
+<p><strong>Theorem 4.1</strong>.  <em>The polynomial \(F_{m,r}^{(p)}\) is separable, and for every indicated \(p,m,r\), <span class="named-equation">\[v_p(D_{m,r}^{(p)})
+ =m\bigl(v_p((pm+r)!)-1\bigr)
+ =m\left(\frac{pm-s_p(m)}{p-1}-1\right),\]</span> where \(s_p(m)\) is the sum of the base-\(p\) digits of \(m\). For odd \(p\), its complete local square class is <span class="named-equation">\[[D_{m,r}^{(p)}]_p
+ =\left[(-1)^{m(m+1)/2}
+              \left(\frac{(pm+r)!}{p\,r!}\right)^m\right]_p.\]</span> In particular, when \(p\equiv3\pmod4\) and \(m\equiv2\pmod4\), the discriminant is not a rational square.</em></p>
+</div>
+<p>The proof uses a classical congruence of Fleck; see [<a href="#cont-ref-17">17</a>, Section 1]. We include the elementary divisibility argument, so no unproved congruence is required. The new deduction here is the logarithmic-derivative identity at every root of the section.</p>
+<div id="cont-ps-fleck" class="lemma math-block">
+<p><strong>Lemma 4.2</strong>.  <em>For \(k\ge1\) and any residue \(r\) modulo \(p\), <span class="named-equation">\[v_p\left(\sum_{j\equiv r\, (p)}(-1)^j\binom kj\right)
+       \ge\left\lfloor\frac{k-1}{p-1}\right\rfloor.\]</span> Consequently, if <span class="named-equation">\[E_r(X)=\sum_{j\ge0}\frac{X^{pj+r}}{(pj+r)!},\]</span> then \(e^{-X}E_r(X)\in X^r\mathbb Z_p[[X]]\), and the quotient by \(X^r\) has unit constant coefficient \(1/r!\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In \(R=\mathbb Z[Z]/(Z^p-1)\), let \(I=(1-Z)\). The binomial theorem gives \(I^p\subseteq pI\). Indeed, after replacing \(Z^p\) by 1, the coefficients of \((1-Z)^p\) are divisible by \(p\), and their quotient polynomial vanishes at \(Z=1\). Inductively, <span class="named-equation">\[I^{1+a(p-1)}\subseteq p^aI\qquad(a\ge0).\]</span> The coefficient of \(Z^r\) in \((1-Z)^k\) reduced modulo \(Z^p-1\) is the sum in the statement. Taking \(a=\lfloor(k-1)/(p-1)\rfloor\) proves its divisibility. The coefficient of \(X^k\) in \(e^{-X}E_r(X)\) is this same sum, up to sign, divided by \(k!\). Legendre’s formula gives <span class="named-equation">\[v_p(k!)=\frac{k-s_p(k)}{p-1}
+       \le\left\lfloor\frac{k-1}{p-1}\right\rfloor.\]</span> This proves integrality. Its first nonzero coefficient is \(1/r!\). ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#cont-ps-disc">4.1</a>.</em> Write \(F=F_{m,r}^{(p)}\) and <span class="named-equation">\[S(X)=X^rF(X^p),\qquad R_r(X)=\frac{E_r'(X)}{E_r(X)}.\]</span> For \(r\ge1\), \(E_r'=E_{r-1}\), and Lemma <a href="#cont-ps-fleck">4.2</a> shows that \(XR_r\in\mathbb Z_p[[X]]\). For \(r=0\), \(E_0'=E_{p-1}\), and the same lemma shows \(R_0\in X^{p-1}\mathbb Z_p[[X]]\). The quotient has only exponents congruent to \(-1\) modulo \(p\). Since \(S\) truncates \(AE_r\) at degree \(N\), the series <span id="cont-ps-completion"></span><span class="named-equation">\[
+ H(X^p)=\frac{S(X)R_r(X)-S'(X)}{X^{N+p-1}}\tag{4.1}\]</span> belongs to \(\mathbb Z_p[[X^p]]\). To see its first coefficient, subtract the omitted tail \(AX^{N+p}/(N+p)!+\cdots\) from \(AE_r\). One obtains <span class="named-equation">\[H(0)=\frac{p(m+1)N!}{(N+p)!}
+     =\prod_{\substack{1\le a\le p\\a\ne p-r}}(N+a)^{-1}
+       \in\mathbb Z_p^\times.\]</span> For odd \(p\), Wilson’s theorem gives \(H(0)\equiv-1\pmod p\).</p>
+<p>Every root \(\beta\) of \(F\) satisfies \(v_p(\beta)\ge1\). Indeed each factorial ratio \(A/(pj+r)!\) contains \(m-j\) multiples of \(p\), so \(p^{-m}F(pY)\) is monic integral over \(\mathbb Z_p\). The series \(H\) therefore converges at every root, with \(H(\beta)\) a unit. Taking \(X^p=\beta\) in <a href="#cont-ps-completion">(4.1)</a> and using <span class="named-equation">\[S'(X)=X^{r-1}\bigl(rF(X^p)+pX^pF'(X^p)\bigr)\]</span> gives <span id="cont-ps-root-derivative"></span><span class="named-equation">\[
+                 F'(\beta)=-\frac{\beta^m}{p}H(\beta).\tag{4.2}\]</span> This also proves separability. Because \(\prod\beta=(-1)^mA/r!\), taking the product over all roots yields <span class="named-equation">\[D_{m,r}^{(p)}=(-1)^{m(m-1)/2}
+       \left(\frac{A}{p\,r!}\right)^m U,
+ \qquad U=\prod_\beta H(\beta)\in\mathbb Z_p^\times.\]</span> The product is in \(\mathbb Q_p\) by Galois invariance. This proves the valuation formula. For odd \(p\), \(U\equiv(-1)^m\pmod p\); a \(p\)-adic unit is a square exactly when its residue is a square. Thus \([U]_p=[(-1)^m]_p\), which proves the square-class formula. When \(m\) is even the factorial term is a square, leaving \([(-1)^{m/2}]_p\). The final assertion follows. ◻</p>
+</div>
+<p>The theorem completely determines the indicated local invariant. It does not by itself assert irreducibility or an exact global group for all prime-step sections. The dyadic specialization below gives additional exact global groups for the four classical trigonometric and hyperbolic families.</p>
+<h3 id="cont-ta-two">The complete dyadic discriminant classes of the trigonometric sections</h3>
+<p>For \(m\ge1\) and \(\delta\in\{0,1\}\), put <span class="named-equation">\[F_{m,\delta}(Y)=\sum_{j=0}^m\frac{(2m+\delta)!}{(2j+\delta)!}Y^j,
+ \quad D_{m,\delta}=\operatorname{disc}(F_{m,\delta}),
+ \quad A=(2m+\delta)!.\]</span> Let \(s_2(m)\) count the ones in the binary expansion of \(m\).</p>
+<div id="cont-ta-valuation" class="theorem math-block">
+<p><strong>Theorem 4.3</strong>.  <em>For every \(m\ge1\) and \(\delta\in\{0,1\}\), <span class="named-equation">\[v_2(D_{m,\delta})=m\bigl(2m-1-s_2(m)\bigr).\]</span> More precisely, in \(\mathbb Q_2^\times/\mathbb Q_2^{\times2}\), <span class="named-equation">\[[D_{m,\delta}]=
+ \begin{cases}
+ 1,&m\equiv0\pmod4,\\
+ [3],&m\equiv2\pmod4,\\
+ [(-1)^{(m-1)/2}3^\delta A/2],&m\text{ odd}.
+ \end{cases}\]</span> Consequently the folded polynomial has Galois group \(S_m\) at all \(m\equiv2\pmod4\). For every odd \(m\), the classes \(D_{m,\delta}\) and \(\pm A\) are distinct over \(\mathbb Q\). If \(m\) is odd and \(s_2(m)\) is even, both \(F_{m,\delta}(X^2)\) and \(F_{m,\delta}(-X^2)\) have the full group \(C_2^m\rtimes S_m\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The power series \(\tanh X\) belongs to \(X\mathbb Z_2[[X^2]]\) and has linear coefficient one. To see this without any assertion about Bernoulli denominators, write it as <span class="named-equation">\[\frac{(1-e^{-2X})/2}{(1+e^{-2X})/2}.\]</span> Both series have coefficients in \(\mathbb Z_2\), because \(v_2(2^{k-1}/k!)=s_2(k)-1\ge0\) for \(k\ge1\), and the denominator has constant coefficient one. Its parity follows formally from \(\tanh(-X)=-\tanh X\). Inverting \(\tanh X/X\) also gives \(X\coth X\in\mathbb Z_2[[X^2]]\).</p>
+<p>For \(N=2m\), let <span class="named-equation">\[C(X)=A\sum_{j=0}^m\frac{X^{2j}}{(2j)!},\qquad S=C'.\]</span> The series <span class="named-equation">\[H_0(X^2)=\frac{C(X)\tanh X-S(X)}{X^{N+1}}\]</span> belongs to \(\mathbb Z_2[[X^2]]\). Indeed the numerator vanishes through degree \(N-1\), by the identity \(\cosh X\tanh X=\sinh X\), and is odd. For \(N=2m+1\), instead let <span class="named-equation">\[S(X)=A\sum_{j=0}^m\frac{X^{2j+1}}{(2j+1)!},\qquad C=S'.\]</span> Then <span class="named-equation">\[H_1(X^2)=\frac{S(X)\coth X-C(X)}{X^{N+1}}
+                  \in\mathbb Z_2[[X^2]]\]</span> by \(\sinh X\coth X=\cosh X\). Direct expansion of the first three terms gives <span class="named-equation">\[\begin{array}{c|ccc}
+ &h_0&h_1&h_2\\ \hline
+\delta=0&\dfrac1{N+1}&-\dfrac1{(N+1)(N+3)}&
+ \dfrac{N+6}{3(N+1)(N+3)(N+5)}\\[5pt]
+\delta=1&\dfrac1{N+2}&-\dfrac1{3(N+2)(N+4)}&
+ \dfrac{N+9}{45(N+2)(N+4)(N+6)}
+\end{array}\]</span> where \(H_\delta(Y)=h_0+h_1Y+h_2Y^2+\cdots\). In particular \(h_0\) is odd and \(h_2\in2\mathbb Z_2\). These expansions also follow by subtracting the omitted tails of \(A\cosh X\) and \(A\sinh X\).</p>
+<p>Every root \(\beta\) of \(F_{m,\delta}\) has \(v_2(\beta)\ge1\). Indeed the coefficient of \(Y^j\) is divisible by \(2^{m-j}\), since the corresponding factorial ratio contains \(m-j\) even integers. The polynomial \(2^{-m}F_{m,\delta}(2Y)\) is monic integral over \(\mathbb Z_2\). Thus each \(H_\delta\) converges at every root. Substitution in its defining identity, with \(X^2=\beta\), gives in both cases <span class="named-equation">\[F_{m,\delta}'(\beta)
+                    =-\frac{\beta^m}{2}H_\delta(\beta).\]</span> In the odd case use \(S'=F(X^2)+2X^2F'(X^2)\). Every \(H_\delta(\beta)\) is a unit. The roots are consequently simple, and multiplication gives <span id="cont-ta-norm"></span><span class="named-equation">\[
+ D_{m,\delta}=(-1)^{m(m-1)/2}(A/2)^m\mathcal U,
+ \qquad \mathcal U=\prod_{F_{m,\delta}(\beta)=0}H_\delta(\beta)
+                  \in\mathbb Z_2^\times.\tag{4.3}\]</span> Here the signs cancel because \(\prod\beta=(-1)^mA\). Legendre’s factorial valuation formula now proves the asserted valuation.</p>
+<p>To determine \(\mathcal U\bmod8\), terms of degree at least three in \(H_\delta(\beta)\) can be dropped since \(v_2(\beta)\ge1\). Put \(a_1=N(N-1)\). The factorial ratios also give <span class="named-equation">\[F_{m,\delta}(Y)\equiv Y^{m-1}(Y+a_1)\pmod8.\]</span> For the omitted coefficients, the product of four consecutive integers already has valuation at least three. The product of a polynomial evaluated at the roots is its resultant with \(F\), so reduction modulo eight yields <span class="named-equation">\[\mathcal U\equiv h_0^{m-1}(h_0-a_1h_1+a_1^2h_2)
+                \equiv h_0^{m-1}(h_0-a_1h_1)\pmod8.\]</span> The second congruence uses \(2\mid a_1\) and \(2\mid h_2\). Inserting the displayed coefficients gives respectively <span class="named-equation">\[\mathcal U\equiv
+ (N+1)^{-m}\left(1+\frac{N(N-1)}{N+3}\right),\qquad
+ (N+2)^{-m}\left(1+\frac{N(N-1)}{3(N+4)}\right)\pmod8.\]</span> These reduce to <span class="named-equation">\[\mathcal U\equiv
+ \begin{cases}
+ 1,&m\equiv0\pmod4,\\
+ 5,&m\equiv2\pmod4,\\
+ 3^\delta,&m\text{ odd}.
+ \end{cases}\]</span> A dyadic unit is a square precisely when it is one modulo eight. Together with <a href="#cont-ta-norm">(4.3)</a>, this proves the squareclass formulas.</p>
+<p>We use the previously established Atlas theorem[<a href="#cont-ref-18">18</a>]: the folded group contains \(A_m\), and the full signed group occurs when the discriminant and the signed root product are distinct nontrivial rational square classes. Its proof is given in the cited Taylor chapter. The local formulas above are independent of this prior input. The class \([3]\) is nontrivial, so the folded group is \(S_m\) when \(m\equiv2\pmod4\). For odd \(m\), the class of \(\pm A D_{m,\delta}\) is \([\pm(-1)^{(m-1)/2}2\cdot3^\delta]\), which has odd valuation. If \(s_2(m)\) is even, \(D_{m,\delta}\) itself also has odd valuation. Both signed factorial classes \([\pm A]\) are nontrivial: for \(m\ge2\), Bertrand’s theorem gives a prime \(m<q<2m\) occurring exactly once in \(A=(2m+\delta)!\); for \(m=1\), the two factorials are \(2\) and \(6\). Thus the two independent sign characters in the Atlas criterion give the full wreath group for both substitutions. ◻</p>
+</div>
+<p>These formulas completely determine the local classes at two. They do not exclude a globally square discriminant at every index, and the all-index full-wreath assertion remains open here.</p>
+<h2 id="cont-verification">Verification</h2><p>The all-index formulas are proved above. The companion program <code>root/check_prime_sections.py</code> checks 700 prime-step and 200 dyadic instances as exact diagnostics. The <a href="polynomial-arithmetic-continuation.html#cont-dependencies-and-verification">verification guide</a> gives the dependencies and coverage.</p>
+<h2 id="cont-references">References</h2>
+<p id="cont-ref-17"><strong>[17]</strong> Z.-W. Sun and D. Wan, <em>On Fleck quotients</em>, Acta Arithmetica <strong>127</strong> (2007), 337–363. <a href="https://arxiv.org/abs/math/0603462" class="uri">https://arxiv.org/abs/math/0603462</a>.</p>
+<p id="cont-ref-18"><strong>[18]</strong> Khai-Hoan Nguyen-Dang, <em>Taylor sections of sine and cosine</em>, Polynomial Arithmetic Atlas, proof notes, accessed 10 December 2026. See the section “Exact sign-kernel criterion for sine and cosine sections at every degree”. <a href="taylor.html" class="uri">taylor.html</a>.</p>

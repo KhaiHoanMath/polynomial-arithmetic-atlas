@@ -83,6 +83,10 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
                for source in sorted((ROOT / "scripts/selected_families").rglob("*"))
                if source.is_file() and "__pycache__" not in source.parts)
 REMOVED.append("scripts/selected-family-editions.mjs")
+REMOVED.extend(source.relative_to(ROOT).as_posix()
+               for source in sorted((ROOT / "scripts/continuation_families").rglob("*"))
+               if source.is_file() and "__pycache__" not in source.parts)
+REMOVED.append("scripts/continuation-editions.mjs")
 REMOVED = list(dict.fromkeys(REMOVED))
 
 def check(item):

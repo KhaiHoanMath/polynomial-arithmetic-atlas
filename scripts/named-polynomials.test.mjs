@@ -44,6 +44,9 @@ test('new results distinguish whole families, subfamilies and partial records',(
   }
  }
  assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
+ assert.equal(targets.get('item-ore-scalar-pencil'),'complete-families');
+ assert.equal(targets.get('item-third-derivatives-geometric-sums'),'partial-results');
+ for(const id of ['gould-hopper-expanded-regions','gould-hopper-folded-three-four','gould-hopper-prime-order-quadratic','cubic-step-exponential-residuals','factorial-trinomials-prime-index','third-derivatives-prime-offsets'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
  for(const id of ['gutkin-billiard-polynomial-asilomar-conjecture','borosmoll-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
  for(const id of ['gegenbauer-order-two','gould-hopper-orders-through-three-thousand','second-derivatives-geometric-sums','bateman-dyadic-three-sequences','perron-prime-degree','mignotte-odd-prime-degree'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
  for(const id of ['gouldhopper-higher-hermite-polynomials','bateman-polynomials-terminating-2f2-sequence','perron-s-dominant-coefficient-trinomials','mignotte-root-separation-polynomials-at-integral-parameters'])assert.equal(targets.get('item-'+id),'partial-results');
