@@ -24,6 +24,33 @@ const visible=()=>[...d.querySelectorAll('[data-named-entry]')].filter(e=>!e.hid
 const set=(name,value)=>{form.elements.namedItem(name).value=value;form.dispatchEvent(new w.Event('change',{bubbles:true}));};
 const tick=()=>new Promise(resolve=>w.setTimeout(resolve,5));
 
+test('new results distinguish whole families, subfamilies and partial records',()=>{
+ const index=d.getElementById('new-results');
+ const groups=[...index.querySelectorAll('.named-result-group')];
+ assert.deepEqual(groups.map(g=>g.id),['complete-families','complete-subfamilies','partial-results']);
+ const targets=new Map();
+ for(const group of groups){
+  const links=group.querySelectorAll('.named-contribution-list a');
+  assert.ok(links.length>0);
+  assert.equal(Number(group.querySelector('.named-group-count').textContent),links.length);
+  assert.ok(index.querySelector(`.named-group-nav a[href="#${group.id}"]`));
+  for(const link of links){
+   const entry=d.getElementById(link.hash.slice(1));
+   assert.ok(entry?.matches('[data-named-entry]'),link.href);
+   assert.ok(!targets.has(entry.id),`Duplicate result: ${entry.id}`);
+   targets.set(entry.id,group.id);
+   const settled=entry.dataset.irr==='Proved'&&['Proved','Not applicable'].includes(entry.dataset.gal);
+   assert.equal(settled,group.id!=='partial-results',entry.id);
+  }
+ }
+ assert.equal(targets.get('item-carlitz-q-eulerian-polynomials'),'complete-families');
+ assert.equal(targets.get('item-coordinate-double-discriminant'),'complete-families');
+ assert.equal(targets.get('item-jacobi-endpoint-six-eight'),'complete-subfamilies');
+ assert.equal(targets.get('item-stern-six-seeds-all-power-compositions'),'complete-subfamilies');
+ assert.equal(targets.get('item-stern-0-1-polynomials-dilcherstolarsky'),'partial-results');
+ assert.equal(targets.get('item-yamamura-logarithmic-taylor'),'partial-results');
+});
+
 test('review totals agree with the final scoped catalogue',async()=>{
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
  const caption=[...review.window.document.querySelectorAll('caption')].find(e=>e.textContent==='Determinations in the stated scope');

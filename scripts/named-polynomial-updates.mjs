@@ -432,101 +432,139 @@ export async function applyNamedUpdates(context){
     'Pasternack classification dependency');
   const file='named-polynomials.html';
   const html=context.pages[file]();
-  // This is an index of the edition's proved contributions, not a claim that
-  // every question about a listed family has been settled. The linked records
-  // retain the exact ranges, literature comparisons and separate proof labels.
-  const contributions=[
-    ['adlermoser-burchnallchaundy-generic-kdv-integration-constants','Adler–Moser polynomials'],
-    ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
-    ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
-    ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
-    ['three-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 3/2'],
-    ['five-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 5/2'],
-    ['borisov-abc-polynomials','Borisov abc-polynomials'],
-    ['borosmoll-polynomials','Boros–Moll polynomials'],
-    ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials: every index'],
-    ['carlitz-interior-monomial-perturbations','Carlitz q-Eulerian polynomials with an added interior monomial'],
-    ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
-    ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
-    ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
-    ['constant-coefficient-geometric-sum-pencils','Constant-coefficient geometric-sum pencils'],
-    ['coordinate-double-discriminant','Coordinate double discriminants'],
-    ['cube-root-taylor-polynomials','Cube-root Taylor polynomials'],
-    ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
-    ['elliptic-primitive-all-levels-two-families','Elliptic division polynomials at every level'],
-    ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
-    ['first-order-reed-muller-weights','First-order Reed–Muller weight enumerators'],
-    ['frobenius-euler-cubic-rational-shapes','Frobenius–Euler cubics at every rational shape'],
-    ['gauss-lobatto-legendre','Gauss–Lobatto node polynomials'],
-    ['gauss-radau-legendre','Gauss–Radau node polynomials'],
-    ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
-    ['geometric-sum-pencils-with-a-polynomial-common-coefficient','Geometric-sum pencils with normalized rational coefficients'],
-    ['goncarov-independent-nodes','Gončarov polynomials'],
-    ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
-    ['halllittlewood-jack-and-macdonald-polynomials-in-higher-rank','Hall–Littlewood, Jack and Macdonald polynomials'],
-    ['heine-stieltjes-packets','Heine–Stieltjes polynomials'],
-    ['heun-spectral','Heun spectral polynomials'],
-    ['higher-order-eulerian-polynomials-of-stirling-permutations','Higher-order Eulerian polynomials'],
-    ['heun-higher-order','Higher-order Heun–Van Vleck polynomials'],
-    ['higher-plane-polynomials-of-finite-fano-problems','Higher-plane polynomials of finite Fano problems'],
-    ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs'],
-    ['jacobi-endpoint-orders-one-to-five','Jacobi polynomials at endpoint parameters one through five'],
-    ['jacobi-endpoint-seven-nine','Jacobi polynomials at endpoint parameters seven and nine'],
-    ['jacobi-endpoint-six-eight','Jacobi polynomials at endpoint parameters six and eight'],
-    ['kaneko-zagier','Kaneko–Zagier polynomials'],
-    ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics'],
-    ['legendre-parity','Legendre polynomials: full signed groups'],
-    ['line-polynomials-of-finite-fano-problems','Line polynomials of finite Fano problems'],
-    ['ljunggrenmills-quadrinomials','Ljunggren–Mills quadrinomials'],
-    ['lommel-half-even-all-indices','Lommel polynomials at every even index'],
-    ['modular-polynomials-all-levels-two-families','Modular polynomials at every level'],
-    ['yamamura-logarithmic-taylor','Logarithmic Taylor polynomials'],
-    ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
-    ['matching-rectangular-strips-two-to-ten','Matching polynomials in nine complete rectangular strips'],
-    ['multiple-hermite-independent-centers','Multiple Hermite polynomials'],
-    ['nanningas-even-index-polynomials-in-the-fermat-family','Nanninga polynomials'],
-    ['narayana-polynomials-type-a','Narayana polynomials: type A'],
-    ['narayana-polynomials-type-b','Narayana polynomials: type B'],
-    ['necklace-generic-levels','Necklace polynomials: generic levels'],
-    ['necklace-at-six-times-a-prime','Necklace polynomials: noncyclotomic residuals'],
-    ['newman-pentanomial-all-power-families','Newman pentanomials at every positive power substitution'],
-    ['nonintegral-binomial-taylor-polynomials','Nonintegral binomial Taylor polynomials: effective eventual classification'],
-    ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials'],
-    ['perron-s-dominant-coefficient-trinomials','Perron trinomials'],
-    ['polynomials-with-stern-number-coefficients','Polynomials with Stern-number coefficients'],
-    ['riley-polynomials-of-twist-knots','Riley polynomials of twist knots'],
-    ['riley-twist-variable-meridian-trace','Riley polynomials with variable meridian trace'],
-    ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
-    ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
-    ['square-root-taylor-polynomials','Square-root Taylor polynomials'],
-    ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
-    ['stern-six-seeds-all-power-compositions','Stern seeds: six complete families under every power substitution'],
-    ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials'],
-    ['strictly-convex-coefficient-pencils','Strictly convex coefficient valuations with one varying coefficient'],
-    ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions'],
-    ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill graph independence polynomials'],
-    ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions'],
-    ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials: two rows'],
-    ['zernike-orders-one-to-five','Zernike polynomials at orders one through five'],
-    ['zernike-orders-seven-nine','Zernike polynomials at orders seven and nine'],
-    ['zernike-orders-six-eight','Zernike polynomials at orders six and eight']
-  ];
-  for(const [id] of contributions){
-    if(!html.includes(`id="item-${id}"`))throw Error('Missing contribution entry: '+id);
-  }
-  const index=`<details class="named-reader named-at-glance" open><summary>New results at a glance</summary><ul class="named-contribution-list" aria-label="Polynomial families with results proved in this atlas">${contributions.map(([id,label])=>`<li><a href="#item-${id}">${esc(label)}</a></li>`).join('')}</ul></details>`;
-  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
   // Derive the review totals from the final catalogue, after every scoped update.
   const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
   const counts={irr:Object.fromEntries(statuses.map(s=>[s,0])),gal:Object.fromEntries(statuses.map(s=>[s,0]))};
   const records=[...html.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)];
+  const determinations=new Map();
   for(const [record] of records){
+    const slug=record.match(/\bid="item-([^"]+)"/)?.[1];
+    const result={};
     for(const key of ['irr','gal']){
       const status=record.match(new RegExp(`\\bdata-${key}="([^"]+)"`))?.[1];
       if(!statuses.includes(status))throw Error('Invalid final catalogue status: '+status);
       counts[key][status]++;
+      result[key]=status;
     }
+    determinations.set(slug,result);
   }
+
+  // Completeness is relative to the stated field. Read final statuses after
+  // all updates, then distinguish whole families from narrower theorems by hand.
+  const groups=[
+    {id:'complete-families',title:'Complete results for whole families',short:'Whole families',
+     description:'All indices of the named family are covered over the stated field.',
+     entries:[
+      ['adlermoser-burchnallchaundy-generic-kdv-integration-constants','Adler–Moser polynomials with independent constants'],
+      ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials with q indeterminate'],
+      ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
+      ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
+      ['constant-coefficient-geometric-sum-pencils','Constant-coefficient geometric-sum pencils'],
+      ['coordinate-double-discriminant','Coordinate double discriminants (factorization and content)'],
+      ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
+      ['first-order-reed-muller-weights','First-order binary Reed–Muller weight enumerators'],
+      ['gauss-lobatto-legendre','Gauss–Lobatto nodes for the uniform weight'],
+      ['gauss-radau-legendre','Gauss–Radau nodes for the uniform weight'],
+      ['goncarov-independent-nodes','Gončarov polynomials with independent nodes'],
+      ['halllittlewood-jack-and-macdonald-polynomials-in-higher-rank','Hall–Littlewood, Jack and Macdonald polynomials in ranks ≥ 3'],
+      ['heine-stieltjes-packets','Heine–Stieltjes polynomials across all Heun accessory values'],
+      ['heun-spectral','Heun spectral polynomials with independent parameters'],
+      ['heun-higher-order','Higher-order Heun–Van Vleck spectral polynomials'],
+      ['higher-plane-polynomials-of-finite-fano-problems','Higher-plane polynomials of finite Fano problems'],
+      ['kaneko-zagier','Kaneko–Zagier polynomials for all four sign choices'],
+      ['legendre-parity','Legendre polynomials after removing the central zero when present'],
+      ['line-polynomials-of-finite-fano-problems','Line polynomials of finite Fano problems'],
+      ['multiple-hermite-independent-centers','Multiple Hermite polynomials with independent centers (arithmetic groups)'],
+      ['narayana-polynomials-type-a','Narayana polynomials of type A'],
+      ['narayana-polynomials-type-b','Narayana polynomials of type B'],
+      ['necklace-generic-levels','Necklace polynomials at a generic level'],
+      ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials with an indeterminate parameter'],
+      ['riley-polynomials-of-twist-knots','Riley polynomials for all twist knots'],
+      ['riley-twist-variable-meridian-trace','Riley polynomials for all twist knots with variable meridian trace'],
+      ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
+      ['strictly-convex-coefficient-pencils','Strictly convex coefficient valuations with one varying coefficient']
+     ]},
+    {id:'complete-subfamilies',title:'Complete results for subfamilies',short:'Subfamilies',
+     description:'Factorization and the Galois group are known throughout the stated range.',
+     entries:[
+      ['three-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 3/2'],
+      ['five-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 5/2'],
+      ['carlitz-interior-monomial-perturbations','Carlitz q-Eulerian polynomials with an interior monomial and nonzero algebraic integer multiplier'],
+      ['cube-root-taylor-polynomials','Cube-root Taylor polynomials (s = −1/3)'],
+      ['elliptic-primitive-all-levels-two-families','Elliptic division polynomials at all levels for the specified curves and their twists'],
+      ['frobenius-euler-cubic-rational-shapes','Frobenius–Euler cubics at every admissible rational shape'],
+      ['geometric-sum-pencils-with-a-polynomial-common-coefficient','Geometric-sum pencils with H ∈ ℚ[Y] and H(0) = 1'],
+      ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs with unequal parts'],
+      ['jacobi-endpoint-orders-one-to-five','Jacobi polynomials at endpoint parameters 1–5'],
+      ['jacobi-endpoint-six-eight','Jacobi polynomials at endpoint parameters 6 and 8'],
+      ['jacobi-endpoint-seven-nine','Jacobi polynomials at endpoint parameters 7 and 9'],
+      ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics in the first dihedral family'],
+      ['lommel-half-even-all-indices','Lommel polynomials of order 1/2 at every even index'],
+      ['matching-rectangular-strips-two-to-ten','Matching polynomials of rectangular strips with offsets 2–10'],
+      ['modular-polynomials-all-levels-two-families','Modular polynomials at all levels for the specified curves and their twists'],
+      ['newman-pentanomial-all-power-families','Newman pentanomials from two reciprocal patterns under every power substitution'],
+      ['nonintegral-binomial-taylor-polynomials','Nonintegral binomial Taylor polynomials from the effective degree bound onward'],
+      ['square-root-taylor-polynomials','Square-root Taylor polynomials (s = −1/2)'],
+      ['stern-six-seeds-all-power-compositions','Stern polynomials from six seeds under every power substitution'],
+      ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions outside the exceptional hyperplanes'],
+      ['zernike-orders-one-to-five','Zernike polynomials at orders 1–5'],
+      ['zernike-orders-six-eight','Zernike polynomials at orders 6 and 8'],
+      ['zernike-orders-seven-nine','Zernike polynomials at orders 7 and 9']
+     ]},
+    {id:'partial-results',title:'Partial results',short:'Partial results',
+     description:'Factorization or the exact Galois group remains open in part of the family.',
+     entries:[
+      ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
+      ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
+      ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
+      ['borisov-abc-polynomials','Borisov abc-polynomials'],
+      ['borosmoll-polynomials','Boros–Moll polynomials'],
+      ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials at odd indices'],
+      ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
+      ['hajir-laguerre','Generalized Laguerre polynomials (Hajir’s family)'],
+      ['gouldhopper-higher-hermite-polynomials','Gould–Hopper polynomials'],
+      ['higher-order-eulerian-polynomials-of-stirling-permutations','Higher-order Eulerian polynomials at fixed orders'],
+      ['ljunggrenmills-quadrinomials','Ljunggren–Mills quadrinomials'],
+      ['yamamura-logarithmic-taylor','Logarithmic Taylor polynomials'],
+      ['mignotte-root-separation-polynomials-at-integral-parameters','Mignotte polynomials'],
+      ['nanningas-even-index-polynomials-in-the-fermat-family','Nanninga polynomials'],
+      ['necklace-at-six-times-a-prime','Necklace residuals at six times a prime'],
+      ['perron-s-dominant-coefficient-trinomials','Perron trinomials'],
+      ['polynomials-with-stern-number-coefficients','Polynomials with Stern-number coefficients'],
+      ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
+      ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials of Dilcher and Stolarsky'],
+      ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials of Klavžar, Milutinović and Petr'],
+      ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill independence polynomials for odd prime clique sizes'],
+      ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials for general partitions'],
+      ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials for two-row partitions']
+     ]}
+  ];
+  const seen=new Set();
+  const sections=groups.map(({id,title,description,entries})=>{
+    const requiresComplete=id!=='partial-results';
+    const links=entries.map(([slug,label])=>{
+      const result=determinations.get(slug);
+      if(!result)throw Error('Missing contribution entry: '+slug);
+      if(seen.has(slug))throw Error('Duplicate contribution entry: '+slug);
+      seen.add(slug);
+      const complete=result.irr==='Proved'&&['Proved','Not applicable'].includes(result.gal);
+      if(complete!==requiresComplete)throw Error('Review the result scope for '+slug);
+      return `<li><a href="#item-${slug}">${esc(label)}</a></li>`;
+    }).join('');
+    return `<section id="${id}" aria-labelledby="${id}-title" class="named-result-group">
+      <h2 id="${id}-title">${esc(title)} <span class="named-group-count">${entries.length}</span></h2>
+      <p>${esc(description)}</p>
+      <ul class="named-contribution-list">${links}</ul>
+    </section>`;
+  }).join('');
+  const jumps=groups.map(({id,short,entries})=>`<a href="#${id}">${esc(short)} (${entries.length})</a>`).join('');
+  const index=`<details class="named-reader named-at-glance" id="new-results" open>
+    <summary>New results at a glance</summary>
+    <nav class="named-group-nav" aria-label="Jump to results by scope">${jumps}</nav>
+    <div class="named-result-groups">${sections}</div>
+  </details>`;
+  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
+
   const table=`<table><caption>Determinations in the stated scope</caption><thead><tr><th>Status</th><th>Irreducibility / factorization</th><th>Galois group</th></tr></thead><tbody>${statuses.map(s=>`<tr><th scope="row">${s}</th><td>${counts.irr[s]}</td><td>${counts.gal[s]}</td></tr>`).join('')}<tr><th scope="row">Total</th><td>${records.length}</td><td>${records.length}</td></tr></tbody></table>`;
   const review=context.pages['named-polynomials/review.html']();
   context.pages['named-polynomials/review.html']=()=>once(review,/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/,table,'current determination totals');

@@ -10,9 +10,31 @@
 .named-reader>summary,.named-more-filters>summary,.named-note-toc>summary{cursor:pointer;font-weight:600}
 .named-reader[open]>summary{margin-bottom:1rem}
 .named-at-glance{max-width:none}
-.named-contribution-list{columns:3 17rem;column-gap:2rem;padding-left:1.2rem;margin:.8rem 0 .2rem;line-height:1.6}
-.named-contribution-list li{break-inside:avoid;margin:0 0 .45rem;padding-left:.1rem}
+.named-at-glance>summary{font-size:1.12rem}
+.named-group-nav{display:none}
+.named-result-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.4rem}
+.named-result-group{display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0;border-top:2px solid #58806b;padding-top:.8rem;scroll-margin-top:1rem}
+.named-result-group:last-child{border-color:#b98047}
+.named-result-group h2{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;font:400 1.65rem/1.12 var(--serif);letter-spacing:normal;margin:0;text-wrap:balance}
+.named-group-count{font:600 .88rem/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--green)}
+.named-result-group p{font-size:.9rem;color:#43594e;margin:.55rem 0 .85rem;line-height:1.45}
+.named-contribution-list{padding-left:1.1rem;margin:0;line-height:1.5;font-size:.95rem}
+.named-contribution-list li{break-inside:avoid;margin:0 0 .56rem;padding-left:.08rem;overflow-wrap:anywhere}
+.named-contribution-list li::marker{color:#6a8577}
 .named-contribution-list a{text-decoration-thickness:1px;text-underline-offset:.16em}
+.named-contribution-list a:hover{text-decoration-thickness:2px}
+@media(max-width:990px){
+  .named-group-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.35rem;margin:0 0 1rem;font-size:.9rem}
+  .named-result-groups{display:block}
+  .named-result-group{display:block}
+  .named-result-group+.named-result-group{margin-top:1.4rem}
+  .named-contribution-list{columns:2 16rem;column-gap:2rem}
+}
+@media(max-width:620px){
+  .named-at-glance{padding:.9rem 1rem}
+  .named-group-nav{display:grid;gap:.4rem}
+  .named-contribution-list{columns:1}
+}
 .named-exports{display:flex;flex-wrap:wrap;gap:.25rem .65rem;font-size:.88rem;line-height:1.8;margin:1.2rem 0 2rem}
 .named-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem;background:#fff;border:1px solid #cfdad4;border-radius:6px;padding:1.15rem;margin:1.8rem 0 0}
 .named-filters label{display:flex;flex-direction:column;gap:.35rem;font-size:.82rem;font-weight:600;flex:1 1 190px;min-width:0}
@@ -36,6 +58,8 @@
 .named-field{color:#364d41}
 .named-field strong{font-size:.78rem;display:block;margin:.8rem 0 .25rem;color:#526458}
 .named-entry .katex{font-size:1.04em}
+/* Keep wide formulas in linked records from widening the index on narrow phones. */
+@media screen and (max-width:400px){.named-entry p{overflow-x:auto}}
 .named-entry .katex-display{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.15rem 0}
 .named-entry-footer{grid-column:1/-1;padding-top:.7rem;border-top:1px solid #e5ebe4}
 .named-entry-footer .named-note{max-width:110ch;color:#42584b}
