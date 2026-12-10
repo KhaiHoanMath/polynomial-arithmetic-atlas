@@ -52,6 +52,8 @@ REMOVED = [
     "content/named-updates/2026-12-07/geometric.html",
     "content/named-updates/2026-12-07/geometric-certificates.json",
     "scripts/named-polynomial-updates.mjs",
+    "scripts/check_carlitz_irreducibility.py",
+    "scripts/check_carlitz_galois.py",
     "scripts/research_pade_certificates.py",
     "scripts/research_sparse_certificates.py",
     "scripts/verify_small_symmetric_families.py",

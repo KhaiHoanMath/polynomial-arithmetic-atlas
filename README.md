@@ -216,8 +216,20 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 501 scoped family records and 118 proof chapters. The
-8 December continuation adds four chapters with complete statements, proofs,
+The current edition has 501 scoped family records and 120 proof chapters.
+The 10 December review adds the complete generic Carlitz theorem in two linked
+chapters: [absolute irreducibility in every index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/carlitz-complete-irreducibility.html)
+and [the full arithmetic and geometric Galois groups](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/carlitz-complete-galois-groups.html).
+The residual is absolutely irreducible for every index at least three, and its
+group is the full reciprocal-pair wreath product. These are function-field
+statements; numerical specializations remain separate. The two-layer criterion,
+its integrality hypotheses, and the exact rational-base-change restriction are
+stated and proved, with counterexamples showing why those restrictions matter.
+The eight preceding completion chapters were independently rechecked, with
+small explanatory improvements to the matching, Jacobi and Lommel arguments.
+See [the dated review](literature/reviews/2026-12-10-carlitz-and-recheck.md).
+
+The 8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:
 
 - [Borisov abc-polynomials](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-small-offset-groups.html):

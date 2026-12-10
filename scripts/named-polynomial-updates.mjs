@@ -375,7 +375,18 @@ const editions=[
    dateLabel:'10 December 2026',
    title:'Frobenius–Euler cubics: every rational shape',
    relatedChapters:['guide'],
-   description:'Complete rational-shape irreducibility and exact cubic groups, proved by an explicit elliptic-curve descent with every finite input verified.'}
+   description:'Complete rational-shape irreducibility and exact cubic groups, proved by an explicit elliptic-curve descent with every finite input verified.'},
+  {folder:'2026-12-10-carlitz',manifest:'carlitz-irreducibility.json',slug:'carlitz-complete-irreducibility',
+   dateLabel:'10 December 2026',
+   title:'Carlitz q-Eulerian polynomials: irreducibility in every index',
+   relatedChapters:['combinatorial'],
+   description:'Absolute irreducibility of every Carlitz residual, a general criterion from two coefficient layers, and precisely scoped power and rational substitutions.'},
+  {folder:'2026-12-10-carlitz',manifest:'carlitz-galois.json',slug:'carlitz-complete-galois-groups',
+   dateLabel:'10 December 2026',
+   title:'Carlitz q-Eulerian polynomials: complete Galois groups',
+   relatedChapters:['combinatorial','carlitz-complete-irreducibility'],
+   supersedes:['combinatorial'],
+   description:'Full arithmetic and geometric wreath-product groups in every index, with independent reciprocal-pair flips and a complete proof using moving root valuations.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -392,6 +403,22 @@ export async function applyNamedUpdates(context){
     context.pages[file]=()=>once(old,/<div class="container (?:narrow page-content|named-page named-prose named-note-page)">/,
       opening=>opening+`<aside class="named-latest-result"><p><strong>Updated proof assessment.</strong> ${notice}</p></aside>`,`${slug} proof assessment`);
   }
+
+  const carlitzChapter='named-polynomials/notes/combinatorial.html';
+  const oldCarlitz=context.pages[carlitzChapter]();
+  context.pages[carlitzChapter]=()=>once(oldCarlitz,/<p>The distinct Carlitz polynomial[\s\S]*?<\/p>/,
+    paragraph=>paragraph.replace('After its removal the signed upper bound again agrees with the','In the earlier finite specialization comparison, after removing that factor, the signed upper bound agreed with the')+
+      `<p><strong>Current generic theorem.</strong> ${context.math('For every \\(n\\ge3\\), the Carlitz residual is absolutely irreducible and both function-field Galois groups are exactly \\(C_2\\wr S_{\\lfloor(n-1)/2\\rfloor}\\).')} The <a href="carlitz-complete-irreducibility.html">complete irreducibility proof</a> and <a href="carlitz-complete-galois-groups.html">complete group proof</a> replace the former finite index bound for this generic family. The ordinary specialization and the Shareshian–Wachs families have their separately stated scopes.</p>`,
+    'earlier Carlitz finite comparison');
+  const carlitzReviewFile='named-polynomials/review.html';
+  let carlitzReview=context.pages[carlitzReviewFile]();
+  carlitzReview=once(carlitzReview,/<tr><td>7\. Carlitz q-Eulerian polynomials<\/td>[\s\S]*?<\/tr>/,
+    `<tr><td>7. Carlitz q-Eulerian polynomials</td><td>Two boundary coefficient layers give an all-index integrality obstruction. Independent pair flips and coherent block labels along a radial interval determine the full group.</td><td>The <a href="notes/carlitz-complete-irreducibility.html">irreducibility proof</a> and <a href="notes/carlitz-complete-galois-groups.html">Galois proof</a> now complete every generic index. Newton polygons, Hensel lifting, Hermite–Biehler theory and Berkovich’s local isomorphism theorem remain attributed classical inputs. The explicit added constructions are proved in full; no unrestricted method-priority claim is made.</td></tr>`,
+    'current Carlitz proof assessment');
+  carlitzReview=once(carlitzReview,/The full-group and irreducibility bounds retain their stated ranges/,
+    'This row records the earlier local-expansion results. The <a href="notes/carlitz-complete-galois-groups.html">new Carlitz proof</a> now completes irreducibility and the full generic group at every index. The two Shareshian–Wachs families retain their separate bounds.',
+    'Carlitz and Shareshian–Wachs scope distinction');
+  context.pages[carlitzReviewFile]=()=>carlitzReview;
 
   const orthogonal=context.pages['named-polynomials/notes/round2-orthogonal.html']();
   context.pages['named-polynomials/notes/round2-orthogonal.html']=()=>once(orthogonal,
@@ -412,7 +439,7 @@ export async function applyNamedUpdates(context){
     ['five-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 5/2'],
     ['borisov-abc-polynomials','Borisov abc-polynomials'],
     ['borosmoll-polynomials','Boros–Moll polynomials'],
-    ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials'],
+    ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials: every index'],
     ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
     ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
     ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
@@ -540,6 +567,10 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       article=once(article,/(<summary>Contribution and attribution<\/summary><p>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+math(row.attribution)+b,`${row.id} attribution`);
       article=once(article,/(<p class="named-proof-links">)[\s\S]*?(<\/p>)/,whole=>whole.replace('</p>',(whole.includes('<a ')?' · ':' ')+row.sections.map(s=>`<a href="${page}#${s.id}">${esc(s.title)}</a>`).join(' · ')+'</p>'),`${row.id} proof links`);
       article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' Proof audited. '+math(row.review)+b,`${row.id} review`);
+      if(row.replaceReferences){
+        const refs=update.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.label)}</a>. ${esc(source.scope)}</li>`).join('');
+        article=once(article,/(<details class="named-references"><summary>References and review scope<\/summary><ul>)[\s\S]*?(<\/ul>)/,(_,a,b)=>a+refs+b,`${row.id} current references`);
+      }
       article=article.replace(/data-review="[^"]*"/,'data-review="Proof audited"');
       article=article.replace(/data-contribution="([^"]*)"/,(_,old)=>{
         const removed=row.removeContributions??[];
@@ -550,7 +581,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       });
       if(row.removeContributions?.includes('Proposed theorem'))article=article.replace(/<span class="named-status status-proposed-theorem">Proposed theorem<\/span>\s*/g,'');
       if(!article.includes('>Proof in these notes</span>'))article=article.replace('<div class="named-attribution">','<div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span>');
-      article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${old} ${esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
+      article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${row.search?esc(plain(row.search)):old+' '+esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
       // "Proved" requires the whole recorded scope; a new subfamily can change
       // an "Open" record to "Partial" without claiming the general conjecture.
       return article;

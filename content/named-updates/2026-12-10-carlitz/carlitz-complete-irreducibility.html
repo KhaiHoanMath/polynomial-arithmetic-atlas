@@ -1,0 +1,205 @@
+<p class="named-proof-overview">This chapter proves absolute irreducibility in every index and the precise extension to two coefficient layers. The companion chapter proves the <a href="carlitz-complete-galois-groups.html">full arithmetic and geometric Galois groups</a>. Throughout, \(q\) is an indeterminate.</p><h2 id="carlitz-irr-statement-and-normalization">Statement and normalization</h2>
+<p>For a permutation \(\pi=\pi_1\cdots\pi_n\), put \[\operatorname{Des}(\pi)=\{i\in\{1,\ldots,n-1\}:\pi_i&gt;\pi_{i+1}\},
+ \qquad
+ \operatorname{des}(\pi)=|\operatorname{Des}(\pi)|,
+ \qquad
+ \operatorname{maj}(\pi)=\sum_{i\in\operatorname{Des}(\pi)}i.\] We use the descent–major-index normalization of the Carlitz polynomial: <span class="named-equation" id="carlitz-irr-eq-def">\[\tag{CI.1}
+ C_n(T,q)=\sum_{\pi\in S_n}T^{\operatorname{des}(\pi)}q^{\operatorname{maj}(\pi)}
+          =\sum_{k=0}^{n-1}A_{n,k}(q)T^k\in\mathbb Z[q,T].\]</span> Here \(q\) is an indeterminate. In particular, \[C_n(0,q)=1,\qquad \deg_T C_n=n-1,\qquad
+ [T^{n-1}]C_n=q^{\binom n2}.\] This is the normalization described in Foata’s survey <a href="https://irma.math.unistra.fr/~foata/paper/pub117EulerUlam.pdf">Foata (2010), Sections 5–6</a>; its generating function and coefficient recurrence originate in Carlitz’s work <a href="https://oerior.uniud.it/wp-content/uploads/2018/12/Carlitz1954.pdf">Carlitz (1954)</a>.</p>
+<p>Factorization of bivariate Euler–Mahonian distributions has also been studied through its connections with multiset permutations and Dirichlet series; see Carnevale <a href="https://emis.de/ft/30228">Carnevale (2017), Introduction and Section 2</a> and Carnevale–Voll <a href="https://arxiv.org/abs/1607.01292v3">Carnevale–Voll (2018), Section 2</a>. In that work a principal question concerns unitary factors, obtained by monomial substitution into a one-variable polynomial whose roots lie on the unit circle. The theorem below determines every factor of the ordinary-permutation Carlitz family.</p>
+<p>Define <span class="named-equation" id="carlitz-irr-eq-residual">\[\tag{CI.2}
+ R_n(T,q)=
+ \begin{cases}
+ C_n(T,q),&amp;n\text{ odd},\\[2pt]
+ C_n(T,q)/(1+q^{n/2}T),&amp;n\text{ even}.
+ \end{cases}\]</span> The indicated quotient is a polynomial in \(\mathbb Z[q,T]\), as recalled below.</p>
+<div id="carlitz-irr-thm-main" class="theorem math-block">
+<p><strong>Theorem 1</strong>.  <em>For every \(n\ge3\), the polynomial \(R_n(T,q)\) is irreducible in \(\mathbb Q(q)[T]\). In fact, it is absolutely irreducible in \(\mathbb Q[q,T]\), and remains irreducible in \(K(q)[T]\) for every field \(K\) of characteristic zero.</em></p>
+<p><em>Consequently, for odd \(n\ge3\), \(C_n\) is irreducible. For even \(n\ge4\), its complete factorization over \(\mathbb Q(q)\) consists of the two distinct irreducible factors \(1+q^{n/2}T\) and \(R_n\).</em></p>
+</div>
+<p>The excluded indices are \(C_1=1\) and \(C_2=1+qT\). For example, \[C_3=1+(2q+2q^2)T+q^3T^2,\] and \[C_4=(1+q^2T)\bigl(1+(3q+4q^2+3q^3)T+q^4T^2\bigr).\]</p>
+<p>The theorem concerns a polynomial over the function field \(\mathbb Q(q)\). The classical irreducibility question for the specialization \(q=1\) is a separate question; see <a href="https://arxiv.org/abs/1607.01292v3">Carnevale–Voll (2018), Remark 2.8</a>. The proof below uses that specialization only at the single index \(20\), where its irreducibility is proved explicitly.</p>
+<h3 id="carlitz-irr-the-forced-factor">The forced factor</h3>
+<p>Write \(N=\binom n2\). Complementing all letters of a permutation changes \((\operatorname{des},\operatorname{maj})\) to \((n-1-\operatorname{des},N-\operatorname{maj})\). Reversing positions and complementing letters preserves \(\operatorname{des}=k\) and changes \(\operatorname{maj}\) to \(nk-\operatorname{maj}\). Therefore \[A_{n,n-1-k}(q)=q^{N-nk}A_{n,k}(q),\] and hence <span class="named-equation" id="carlitz-irr-eq-reciprocal">\[\tag{CI.3}
+ C_n(T,q)=q^N T^{n-1}C_n(q^{-n}/T,q).\]</span> If \(n=2h\), substitution of \(T=-q^{-h}\) makes the multiplier on the right equal to \(-1\). Thus \(C_n(-q^{-h},q)=0\).</p>
+<p>For completeness, division produces integral polynomial coefficients. Set \(r_0=1\) and recursively set \(r_k=A_{n,k}-q^h r_{k-1}\) for \(1\le k\le n-2\). The vanishing just proved gives \[C_n(T,q)=(1+q^hT)\sum_{k=0}^{n-2}r_k(q)T^k.\] In particular, <span class="named-equation" id="carlitz-irr-eq-leading">\[\tag{CI.4}
+ R_n(0,q)=1,\qquad
+ [T^{\deg_T R_n}]R_n=
+ \begin{cases}
+ q^{n(n-1)/2},&amp;n\text{ odd},\\
+ q^{n(n-2)/2},&amp;n\text{ even}.
+ \end{cases}\]</span></p>
+<h2 id="carlitz-irr-two-coefficients-at-the-newton-boundary">Two coefficients at the Newton boundary</h2>
+<p>Put \([r]_q=1+q+\cdots+q^{r-1}\) for \(r\ge1\). The Carlitz coefficient recurrence is <span class="named-equation" id="carlitz-irr-eq-carlitzrec">\[\tag{CI.5}
+ A_{n,k}(q)=[k+1]_qA_{n-1,k}(q)
+              +q^k[n-k]_qA_{n-1,k-1}(q),\]</span> where out-of-range coefficients are zero. One can obtain it by inserting the largest letter into a permutation on \(n-1\) letters. Insertions that preserve \(k\) descents increase the major index by \(0,1,\ldots,k\); insertions that increase \(k-1\) descents to \(k\) increase it by \(k,k+1,\ldots,n-1\).</p>
+<div id="carlitz-irr-lem-coeffs" class="lemma math-block">
+<p><strong>Lemma 2</strong>.  <em>Let \(e_k=k(k+1)/2\). For \(0\le k\le n-1\), <span class="named-equation" id="carlitz-irr-eq-coeffjets">\[\tag{CI.6}
+ A_{n,k}(q)=q^{e_k}\bigl(c_k+d_kq+O(q^2)\bigr),\]</span> where <span class="named-equation" id="carlitz-irr-eq-cd">\[\tag{CI.7}
+ c_k=\binom{n-1}{k},\qquad
+ d_k=(n+1)\binom{n-1}{k}-\binom{n+1}{k+1}.\]</span> Equivalently, <span class="named-equation" id="carlitz-irr-eq-theta">\[\tag{CI.8}
+ \theta_k:=\frac{d_k}{c_k}
+ =n+1-\frac{n}{k+1}-\frac{n}{n-k}
+ =\frac{(n+1)k(n-k-1)}{(k+1)(n-k)}.\]</span></em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The least sum of \(k\) distinct positive descent positions is \(e_k\), attained only by the set \(\{1,\ldots,k\}\). A permutation with this descent set consists of a decreasing initial block of \(k+1\) letters followed by an increasing block. The absence of a descent between the blocks forces the letter \(1\) to end the initial block. Choosing its other \(k\) letters gives \(c_k=\binom{n-1}{k}\).</p>
+<p>For \(1\le k\le n-2\), the unique descent set of size \(k\) and sum \(e_k+1\) is \(\{1,\ldots,k-1,k+1\}\). Write such a permutation as a decreasing block \(A\) of \(k\) letters, one letter \(b\), and an increasing block \(B\) of \(n-k-1\) letters. The two remaining conditions are \(b&gt;\min A\) and \(b&gt;\min B\). Before imposing them there are \(n\binom{n-1}{k}\) arrangements. The failures \(b&lt;\min A\) and \(b&lt;\min B\) have respectively \(\binom n{k+1}\) and \(\binom nk\) arrangements. Their intersection has \(b=1\) and \(\binom{n-1}{k}\) arrangements. Inclusion–exclusion gives \[d_k=(n+1)\binom{n-1}{k}-\binom n{k+1}-\binom nk
+     =(n+1)\binom{n-1}{k}-\binom{n+1}{k+1}.\] For \(k=0,n-1\), \(d_k=0\), in agreement with the formula. Dividing by \(c_k\) gives <a href="#carlitz-irr-eq-theta">(CI.8)</a>.&nbsp;◻</p>
+</div>
+<div id="carlitz-irr-lem-roots" class="lemma math-block">
+<p><strong>Lemma 3</strong>.  <em>All roots of \(C_n(T,q)\) lie in \(\mathbb Q((q))\). They can be indexed \(T_1,\ldots,T_{n-1}\) so that, on putting \(y_j=-1/T_j\), <span class="named-equation" id="carlitz-irr-eq-rootjet">\[\tag{CI.9}
+ y_j(q)=\frac{n-j}{j}q^j+
+ \frac{n^2(n-2j)}{j^2(j+1)(n-j+1)}q^{j+1}
+ +O(q^{j+2})\qquad(1\le j\le n-1).\]</span> In particular, the roots are distinct and <span class="named-equation" id="carlitz-irr-eq-split">\[\tag{CI.10}
+ C_n(T,q)=\prod_{j=1}^{n-1}(1+y_j(q)T).\]</span> For even \(n\), the root belonging to the forced factor is precisely \(T_{n/2}=-q^{-n/2}\), so \(y_{n/2}=q^{n/2}\).</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Fix \(j\in\{1,\ldots,n-1\}\). In \[q^{j(j-1)/2} C_n(q^{-j}U,q),\] the least exponent contributed by the \(k\)th coefficient is \[e_k-jk+\frac{j(j-1)}2
+ =\frac{(k-j)(k-j+1)}2\ge0.\] Reduction modulo \(q\) leaves \[c_{j-1}U^{j-1}+c_jU^j.\] Its nonzero root \(U_0=-c_{j-1}/c_j=-j/(n-j)\) is simple. The formal implicit function theorem, or coefficientwise Hensel lifting, gives a unique \(U_j(q)\in\mathbb Q[[q]]\) with constant coefficient \(U_0\). Thus \(T_j=q^{-j}U_j(q)\) is a root of \(C_n\). The \(n-1\) valuations \(-1,\ldots,-(n-1)\) are distinct, so these are all its roots. This also proves <a href="#carlitz-irr-eq-split">(CI.10)</a>, since both sides have constant coefficient \(1\) as polynomials in \(T\).</p>
+<p>It remains to compute one more coefficient. Write \[y_j=r_jq^j+b_jq^{j+1}+O(q^{j+2}),
+ \qquad r_j=\frac{n-j}{j}.\] In the elementary symmetric expression for \([T^k]C_n\), the unique subset of least exponent is \(\{1,\ldots,k\}\). The only different subset with exponent larger by one is \(\{1,\ldots,k-1,k+1\}\). Consequently, <span class="named-equation" id="carlitz-irr-eq-esym">\[\tag{CI.11}
+ \theta_k=\sum_{j=1}^k\frac{b_j}{r_j}
+                   +\frac{r_{k+1}}{r_k},\]</span> where \(r_n=0\) and the last summand is omitted when \(k=n-1\). Here the identity is used for \(1\le k\le n-1\). For \(2\le j\le n-1\), subtract its instance \(k=j-1\) from its instance \(k=j\) to obtain \[b_j=r_j(\theta_j-\theta_{j-1})-r_{j+1}
+                         +\frac{r_j^2}{r_{j-1}}.\] For \(j=1\), the same formula follows directly from the \(k=1\) instance, with the last term interpreted as zero and \(\theta_0=0\). From <a href="#carlitz-irr-eq-theta">(CI.8)</a>, \[r_j\theta_j=(n+1)r_{j+1},\qquad
+ r_j\theta_{j-1}=(n+1)\frac{r_j^2}{r_{j-1}}.\] It follows that \[\begin{aligned}
+ b_j
+ &amp;=n\left(\frac{n-j-1}{j+1}
+ -\frac{(n-j)^2(j-1)}{j^2(n-j+1)}\right)\\
+ &amp;=\frac{n^2(n-2j)}{j^2(j+1)(n-j+1)},
+\end{aligned}\] as required. The boundary interpretations give the same formula at \(j=1,n-1\).</p>
+<p>When \(n\) is even, the exact root \(-q^{-n/2}\) has valuation \(-n/2\). The uniqueness of that valuation identifies it with \(T_{n/2}\).&nbsp;◻</p>
+</div>
+<h2 id="carlitz-irr-an-elementary-divisibility-lemma">An elementary divisibility lemma</h2>
+<p>The following arithmetic statement supplies the uniform part of the proof.</p>
+<div id="carlitz-irr-lem-arithmetic" class="lemma math-block">
+<p><strong>Lemma 4</strong>.  <em>Let \(k\ge2\) and \(a\ge3\) be integers, and let \(\varepsilon\in\{0,1\}\). If <span class="named-equation" id="carlitz-irr-eq-integercondition">\[\tag{CI.12}
+ \frac{a(a-\varepsilon)}{k+1}-\frac{a^2}{(a-1)k+1}\in\mathbb Z,\]</span> then \((a,k,\varepsilon)=(4,5,1)\).</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Put \[m=k+1,\qquad d=(a-1)k+1,\qquad
+ r=\frac{a(a-\varepsilon)}m-\frac{a^2}d\in\mathbb Z.\] Clearing denominators shows that \(d\mid a^2m\). Since \(ak\equiv k-1\pmod d\), multiplication by \(k^2\) gives \[d\mid M:=(k-1)^2(k+1).\] Thus \(D=M/d\) is a positive integer. Both \(M\) and \(d\) are congruent to \(1\) modulo \(k\), so <span class="named-equation" id="carlitz-irr-eq-dcongruence">\[\tag{CI.13}
+ D\equiv1\pmod k.\]</span></p>
+<p><em>Case \(\varepsilon=0\).</em> Here \[r=\frac{a^2(a-2)k}{md}&gt;0.\] Since \(md\equiv1\pmod k\), integrality gives \(k\mid r\). Therefore \[k\le r&lt;\frac{a^2}{k+1},\] which implies \(a\ge k+1\). Hence \(d\ge k^2+1\), and \[0&lt;D\le\frac{(k-1)^2(k+1)}{k^2+1}&lt;k.\] Together with <a href="#carlitz-irr-eq-dcongruence">(CI.13)</a>, this forces \(D=1\). The identity \(d=M\) now gives \(a=k(k-1)\), and substitution yields \[\frac rk=\frac{k^2(k-2)}{k+1}\in\mathbb Z.\] Reducing the numerator modulo \(k+1\) gives \(k+1\mid3\). Thus \(k=2\), which gives \(a=2\), contrary to \(a\ge3\).</p>
+<p><em>Case \(\varepsilon=1\).</em> Reducing \(rmd=a(a-1)d-a^2m\) modulo \(k\) gives \(r\equiv-a\pmod k\). Consequently \[s:=\frac{r+a}{k}
+ =\frac{a(a-1)(a+k-1)}{(k+1)((a-1)k+1)}\] is a positive integer. Since \(d&gt;(a-1)k\), \[s&lt;\frac{a(a+k-1)}{k(k+1)}.\] If \(a\le k/2\), the expression on the right is less than \(1\). Therefore \(a&gt;k/2\). As \(a\) is an integer, \(a\ge(k+1)/2\), and \[d\ge\frac{k(k-1)}2+1.\] The identity \[(2k+1)\left(\frac{k(k-1)}2+1\right)-(k-1)^2(k+1)
+ =\frac{k(k+5)}2&gt;0\] shows that \(D&lt;2k+1\). By <a href="#carlitz-irr-eq-dcongruence">(CI.13)</a>, either \(D=1\) or \(D=k+1\).</p>
+<p>If \(D=1\), then \(a=k(k-1)\) and \[s=\frac{k(k^2-k-1)}{k+1}.\] The numerator is \(-1\) modulo \(k+1\), a contradiction. If \(D=k+1\), then \(d=(k-1)^2\), whence \(a=k-1\) and \[s=\frac{2(k-2)}{k+1}=2-\frac6{k+1}.\] Thus \(k+1\mid6\). Since \(a\ge3\) implies \(k\ge4\), the only possibility is \(k=5\), \(a=4\). Direct substitution confirms <a href="#carlitz-irr-eq-integercondition">(CI.12)</a> for \((a,k,\varepsilon)=(4,5,1)\).&nbsp;◻</p>
+</div>
+<h2 id="carlitz-irr-proof-of-irreducibility">Proof of irreducibility</h2>
+<p>Suppose that \(R_n\) is reducible over \(\mathbb Q(q)\). Since \(R_n\in\mathbb Z[q,T]\) has constant coefficient \(1\) in \(T\), Gauss’s lemma gives <span class="named-equation" id="carlitz-irr-eq-factor">\[\tag{CI.14}
+ R_n=FG,\qquad F,G\in\mathbb Z[q,T],\qquad
+ \deg_TF,\deg_TG&gt;0,\qquad F(0,q)=G(0,q)=1.\]</span> By Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a>, both factors split in \(\mathbb Q((q))\). Exactly one of the factors contains \(T_1\); exchange their names, if necessary, so that \(F\) does not contain it. There is then a nonempty set \(S\) of indices such that \[F(T,q)=\prod_{j\in S}(1+y_j(q)T),\qquad 1\notin S.\] For even \(n\), the central index \(n/2\) is absent from \(S\), because that root has already been removed in \(R_n\).</p>
+<p>Set \(k=\min S\ge2\). The coefficient of \(T\) in \(F\) is <span class="named-equation" id="carlitz-irr-eq-trace">\[\tag{CI.15}
+ [T]F=\sum_{j\in S}y_j(q)\in\mathbb Z[q].\]</span> Its coefficient of \(q^k\) is \((n-k)/k\). Thus \(k\mid n\). If \(k&gt;n/2\), this positive rational number is strictly less than \(1\), which is impossible. Equality \(k=n/2\) is excluded by the removal of the central root. Hence \[n=ak\quad\text{for integers }a\ge3,\ k\ge2.\]</p>
+<p>Let \(\varepsilon=1\) if \(k+1\in S\) and \(\varepsilon=0\) otherwise. Using <a href="#carlitz-irr-eq-rootjet">(CI.9)</a>, the coefficient of \(q^{k+1}\) in <a href="#carlitz-irr-eq-trace">(CI.15)</a> is \[\frac{n^2(n-2k)}{k^2(k+1)(n-k+1)}
+       +\varepsilon\frac{n-k-1}{k+1}\in\mathbb Z.\] Since \(n=ak\), this equals \[\begin{aligned}
+ &amp;\frac{a^2}{k+1}-\frac{a^2}{(a-1)k+1}
+       +\varepsilon\left(a-1-\frac{a}{k+1}\right)\\
+ &amp;\hspace{15mm}=
+ \varepsilon(a-1)+\frac{a(a-\varepsilon)}{k+1}
+                  -\frac{a^2}{(a-1)k+1}.
+\end{aligned}\] Lemma&nbsp;<a href="#carlitz-irr-lem-arithmetic">4</a> applies. It follows that <span class="named-equation" id="carlitz-irr-eq-exception">\[\tag{CI.16}
+ n=20,\qquad k=5,\qquad \varepsilon=1.\]</span> Thus a counterexample can occur only at \(n=20\).</p>
+<h3 id="carlitz-irr-the-remaining-index-20">The remaining index \(20\)</h3>
+<p>Let \(E_n(T)=C_n(T,1)\) be the ordinary Eulerian polynomial in the normalization with constant coefficient \(1\). Its generating identity is <span class="named-equation" id="carlitz-irr-eq-ordinary">\[\tag{CI.17}
+ \frac{E_n(T)}{(1-T)^{n+1}}=\sum_{r\ge0}(r+1)^nT^r.\]</span> This follows either from the Carlitz generating identity at \(q=1\) or by induction using the ordinary Eulerian recurrence. For every integer \(u\), Fermat’s theorem gives \(u^{20}\equiv u^2\pmod{19}\). Since \(E_2(T)=1+T\), reduction of <a href="#carlitz-irr-eq-ordinary">(CI.17)</a> modulo \(19\) gives \[E_{20}(T)\equiv(1+T)(1-T)^{18}\pmod{19}.\] The polynomial \[P(T):=R_{20}(T,1)=\frac{E_{20}(T)}{1+T}\] is monic of degree \(18\) and satisfies \[P(1+Y)\equiv Y^{18}\pmod{19}.\] Its constant coefficient is \[P(1)=\frac{E_{20}(1)}2=\frac{20!}2,\] which is divisible by \(19\) but not by \(19^2\). Thus \(P(1+Y)\) is \(19\)-Eisenstein, and \(P\) is irreducible over \(\mathbb Q\).</p>
+<p>A factorization <a href="#carlitz-irr-eq-factor">(CI.14)</a> at \(n=20\) would specialize to a nontrivial factorization of \(P\). Indeed, by <a href="#carlitz-irr-eq-leading">(CI.4)</a>, the leading \(T\)-coefficients of \(F\) and \(G\) multiply to \(q^{180}\). In \(\mathbb Z[q]\) each is therefore of the form \(\pm q^b\), so neither factor loses \(T\)-degree at \(q=1\). This contradiction proves irreducibility over \(\mathbb Q(q)\) for every \(n\ge3\).</p>
+<h3 id="carlitz-irr-absolute-irreducibility">Absolute irreducibility</h3>
+<p>Let \(K\) be any field of characteristic zero and suppose that \(R_n\) factors over \(K(q)\). By Gauss’s lemma over \(K[q]\), and because \(R_n(0,q)=1\), a nontrivial factor can be normalized as a polynomial \(H(T,q)\in K[q,T]\) with \(H(0,q)=1\). Inside \(K((q))[T]\), Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a> then gives \[H(T,q)=\prod_{j\in S}(1+y_j(q)T)\] for a nonempty proper subset of the residual roots. Every \(y_j\) belongs to \(\mathbb Q[[q]]\). Hence every coefficient of \(H\) belongs to both \(K[q]\) and \(\mathbb Q[[q]]\), and therefore to \(\mathbb Q[q]\). The intersection is taken inside \(K[[q]]\), with \(\mathbb Q\) identified with the prime subfield of \(K\). This contradicts the irreducibility over \(\mathbb Q(q)\) just proved. Taking \(K=\mathbb C\) proves absolute irreducibility. The distinct valuations in Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a> also prove that the even linear factor is simple. This completes the proof of Theorem&nbsp;<a href="#carlitz-irr-thm-main">1</a>.</p>
+<h2 id="carlitz-irr-a-general-criterion-from-two-coefficient-layers">A general criterion from two coefficient layers</h2>
+<p>The width-one sides of the Newton polygon give a label \(j\) for each root. Their leading coefficients alone are insufficient to force irreducibility. The decisive additional information is the next coefficient of \(y_j=-1/T_j\).</p>
+<p>An integral factor that omits the first branch has a least branch \(k\). The first coefficient of its trace forces \(k\mid n\). The next coefficient involves only branches \(k\) and \(k+1\), regardless of the degree of the factor or the number of later branches. This produces the arithmetic condition in Lemma&nbsp;<a href="#carlitz-irr-lem-arithmetic">4</a>. The divisor \(D\) in that lemma lies in one congruence class modulo \(k\), while positivity confines it to an interval containing at most two members of that class. This is the step that replaces a bounded calculation by an argument valid for arbitrary \(n\).</p>
+<p>The same mechanism gives a statement allowing arbitrary integral coefficients above the first two lower layers.</p>
+<div id="carlitz-irr-thm-criterion" class="theorem math-block">
+<p><strong>Theorem 5</strong>.  <em>Let \(n\ge3\) and \[P(T,q)=\sum_{k=0}^{n-1}a_k(q)T^k\in\mathbb Z[q,T],\qquad P(0,q)=1.\] Suppose, for every \(0\le k\le n-1\), that <span class="named-equation" id="carlitz-irr-eq-criterionjets">\[\tag{CI.18}
+ a_k(q)=q^{k(k+1)/2}\left\{
+ \binom{n-1}{k}+
+ \left((n+1)\binom{n-1}{k}-\binom{n+1}{k+1}\right)q+O(q^2)
+ \right\}.\]</span> If \(n\) is odd, then \(P\) is absolutely irreducible. If \(n\) is even, then either \(P\) is absolutely irreducible or \[P(T,q)=(1+h(q)T)Q(T,q),\] where \(h\in\mathbb Z[q]\) satisfies \(h(q)=q^{n/2}+O(q^{n/2+2})\) and \(Q\) is absolutely irreducible. The two displayed factors are distinct. If, in addition, \(a_{n-1}(q)=q^{\binom n2}\), then \(h(q)=q^{n/2}\).</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The root construction and two-term calculation in the proof of Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a> use only <a href="#carlitz-irr-eq-criterionjets">(CI.18)</a>, so \(P\) has the same first two reciprocal-root terms \(y_j=r_jq^j+b_jq^{j+1}+O(q^{j+2})\) as in <a href="#carlitz-irr-eq-rootjet">(CI.9)</a>. Consider an irreducible factor \(F\in\mathbb Z[q,T]\) normalized by \(F(0,q)=1\), and suppose that it omits branch \(1\). Let \(k\ge2\) be its least branch index. As in <a href="#carlitz-irr-proof-of-irreducibility">the irreducibility proof</a>, the case \(k&gt;n/2\) is impossible, and the case \(k&lt;n/2\) forces \(n=20\), \(k=5\), with branch \(6\) also present.</p>
+<p>We first exclude that exceptional possibility using only the two coefficient layers. At \(n=20\), \[r_5=3,\quad b_5=\frac53,\quad
+ r_6=\frac73,\quad b_6=\frac{160}{189},\quad
+ r_7=\frac{13}{7},\quad r_8=\frac32.\] The coefficient of \(T^2q^{12}\) in \(F\) is \[r_5b_6+b_5r_6+\varepsilon_7r_5r_7
+ =\frac{45}{7}+\varepsilon_7\frac{39}{7},\] where \(\varepsilon_7\) records whether branch \(7\) belongs to \(F\). Integrality forces \(\varepsilon_7=1\). If branch \(8\) also belonged to \(F\), the least coefficient of \([T^4]F\) would be \[r_5r_6r_7r_8=\frac{39}{2},\] again impossible. Hence branch \(8\) belongs to the complementary factor \(G=P/F\).</p>
+<p>The first five branch indices of \(G\) are therefore \(1,2,3,4,8\). Their sum is \(18\), and their leading product is \(5814\). Write \(u_j=b_j/r_j\). Directly from <a href="#carlitz-irr-eq-rootjet">(CI.9)</a>, or by telescoping <a href="#carlitz-irr-eq-esym">(CI.11)</a>, \[u_1+u_2+u_3+u_4=15,\qquad u_8=\frac{50}{351}.\] There is only one possible replacement of these five indices that increases their sum by one: replace \(8\) by \(9\), if \(9\) belongs to \(G\). Consequently \[[T^5q^{19}]G
+ =5814\left(15+\frac{50}{351}\right)
+       +\delta\,3876\frac{11}{9}
+ =\frac{3433490+184756\delta}{39},
+ \qquad \delta\in\{0,1\}.\] The numerator is \(8\) modulo \(13\) for either value of \(\delta\). This contradicts \(G\in\mathbb Z[q,T]\).</p>
+<p>It remains to consider \(k=n/2\), which requires even \(n\). Here \(r_k=1\), while every \(r_j\) with \(j&gt;k\) lies strictly between \(0\) and \(1\). If \(F\) contained any other branch, the least \(q\)-coefficient of its leading \(T\)-coefficient would be \[\prod_{j\in S}r_j\in(0,1),\] contradicting integrality. Thus \(F=1+y_{n/2}(q)T\) is linear, and \(h=y_{n/2}\) is an integer polynomial with the asserted expansion.</p>
+<p>We have shown that the only possible irreducible factor omitting branch \(1\) is this single central factor. Therefore there are at most two irreducible factors, and their remaining factor is irreducible. The coefficientwise descent argument in <a href="#carlitz-irr-proof-of-irreducibility">the irreducibility proof</a> makes all these irreducible factors absolutely irreducible. Distinct valuations give their distinctness.</p>
+<p>Finally, if the leading \(T\)-coefficient of \(P\) is \(q^{\binom n2}\), then \(h\) divides this monomial in \(\mathbb Z[q]\). Its initial coefficient and valuation force \(h=q^{n/2}\).&nbsp;◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 6</em>.  The second layer in <a href="#carlitz-irr-eq-criterionjets">(CI.18)</a> matters. For \(n=6\), the polynomial \[(1+q^3T)(1+5qT+q^6T^2)(1+2q^2T+q^6T^2)\] has precisely the same least \(q\)-term in every \(T\)-coefficient as \(C_6\), and the same leading monomial \(q^{15}T^5\), but has three nonconstant factors. The next boundary coefficients exclude such factorizations.</p>
+</div>
+<p>Theorem&nbsp;<a href="#carlitz-irr-thm-criterion">5</a> supplies an alternative proof of Theorem&nbsp;<a href="#carlitz-irr-thm-main">1</a>: use Lemma&nbsp;<a href="#carlitz-irr-lem-coeffs">2</a>, the monomial leading coefficient, and the forced factor from <a href="#carlitz-irr-eq-reciprocal">(CI.3)</a>. This proof takes place entirely at \(q=0\). For comparison, the next appendix gives another local check at index \(20\), this time using one additional coefficient of a single factor trace.</p>
+<div id="carlitz-irr-cor-perturbation" class="corollary math-block">
+<p><strong>Corollary 7</strong>.  <em>Let \(n\ge3\), \(1\le j\le n-2\), \(c\in\mathbb Z\setminus\{0\}\), and let \(s\) be an integer with \(s\ge j(j+1)/2+2\). Then \[C_n(T,q)+c q^sT^j\] is absolutely irreducible.</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The perturbation leaves both prescribed coefficient layers and the leading \(T\)-coefficient unchanged. Theorem&nbsp;<a href="#carlitz-irr-thm-criterion">5</a> proves the claim when \(n\) is odd. For even \(n\), reducibility would force the factor \(1+q^{n/2}T\). Evaluation at \(T=-q^{-n/2}\) gives \(c(-1)^j q^{s-nj/2}\ne0\), so that factor is absent.&nbsp;◻</p>
+</div>
+<div id="carlitz-irr-cor-algebraicintegers" class="corollary math-block">
+<p><strong>Corollary 8</strong>.  <em>Let \(K\) be a number field with ring of integers \(\mathcal O_K\). Theorem&nbsp;<a href="#carlitz-irr-thm-criterion">5</a> remains valid for \(P\in\mathcal O_K[q,T]\), with \(h\in\mathcal O_K[q]\) in the even case. In particular, its higher coefficients may be arbitrary algebraic integers. Corollary&nbsp;<a href="#carlitz-irr-cor-perturbation">7</a> also holds for every nonzero algebraic integer \(c\).</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The roots now lift in \(K((q))\), with the same rational first two coefficients. If \(F\) is a factor over \(K(q)\) normalized by \(F(0,q)=1\), then its reciprocal polynomial is a monic factor of the monic reciprocal polynomial of \(P\). Its coefficients are integral over \(\mathcal O_K[q]\) and belong to \(K(q)\). Since \(\mathcal O_K[q]\) is integrally closed, they belong to \(\mathcal O_K[q]\). Every coefficient used in the preceding obstructions is rational; membership in \(\mathcal O_K\) therefore forces membership in \(\mathbb Z\). The arithmetic classification and the exceptional-index argument apply unchanged.</p>
+<p>A normalized factor over \(\overline K(q)\) descends to \(K[q,T]\), because its coefficients lie in \(\overline K[q]\cap K[[q]]=K[q]\). This gives absolute irreducibility. When the leading coefficient is \(q^{\binom n2}\), factorization of that monomial in \(K[q]\) still forces \(h=q^{n/2}\). Finally, finitely many algebraic-integer coefficients always lie in the ring of integers of a single number field.&nbsp;◻</p>
+</div>
+<div class="remark">
+<p><em>Remark 9</em>.  The integrality assumption in Theorem&nbsp;<a href="#carlitz-irr-thm-criterion">5</a> is essential. For \(n=5\), the reducible polynomial \[\left(1+\left(4q+\frac{15}{2}q^2\right)T+q^5T^2\right)
+ \left(1+\left(\frac32q^2+\frac{19}{16}q^3\right)T+q^5T^2\right)\] has the prescribed two lower coefficients in every \(T\)-coefficient and the leading monomial \(q^{10}T^4\), but some of its higher coefficients are nonintegral. Thus prescribing these two layers over \(\mathbb Q[q]\) alone would not give the same conclusion.</p>
+</div>
+<h2 id="carlitz-irr-power-substitutions-and-the-role-of-the-newton-polygon">Power substitutions and the role of the Newton polygon</h2>
+<div id="carlitz-irr-cor-powers" class="corollary math-block">
+<p><strong>Corollary 10</strong>.  <em>For every \(n\ge3\) and every integer \(r\ge1\), the polynomial \(R_n(T,q^r)\) is absolutely irreducible. It remains irreducible over \(K(q)\) for every field \(K\) of characteristic zero.</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> A proper factor over \(K(q)\) can be normalized as \(H\in K[q,T]\) with \(H(0,q)=1\). Its coefficients are elementary symmetric functions of a subset of the series \(y_j(q^r)\), with the central index omitted when \(n\) is even. They belong to \[K[q]\cap\mathbb Q[[q^r]]=\mathbb Q[q^r]\] inside \(K[[q]]\). The complementary factor has the same property. Replacing \(q^r\) by a new variable would give a proper factorization of \(R_n\), contrary to Theorem&nbsp;<a href="#carlitz-irr-thm-main">1</a>.&nbsp;◻</p>
+</div>
+<div id="carlitz-irr-prop-basechange" class="proposition math-block">
+<p><strong>Proposition 11</strong>.  <em>Let \(n\ge3\), let \(K\) be a field of characteristic zero, and let \(r\ge1\) be an integer. Take \(c\in K^\times\) and \(B(s)\in K[s]\) with \(B(0)\ne0\) and \(\deg B\le r\). Set \(\phi(s)=cs^r/B(s)\). Then \(R_n(T,\phi(s))\) is irreducible in \(\overline K(s)[T]\). Its geometric permutation Galois group is the same as that of \(R_n(T,q)\) over \(\overline K(q)\).</em></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Let \(L\) be the splitting field over \(\overline K(q)\), embedded in \(\overline K((q))\) by Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a>. The induced discrete valuation on \(L\) has \(q\) as a uniformizer. The polynomial \[cU^r-qB(U)\] has a unit leading coefficient, all its lower coefficients are multiples of \(q\), and its constant coefficient has valuation one. It is therefore Eisenstein over \(L\). Adjoining \(s\) to \(L\) has degree \(r\), the same as \([\overline K(s):\overline K(q)]\). This proves linear disjointness. Irreducibility and the full permutation Galois group are preserved under the base change.&nbsp;◻</p>
+</div><div class="math-block example" id="carlitz-irr-base-change-bound"><p class="block-label">Why the degree bound on the denominator is necessary</p><p>The proposition assumes \(q=cs^r/B(s)\), \(cB(0)\ne0\), and \(\deg B\le r\). An arbitrary rational substitution can destroy irreducibility. For example,</p>\[
+\begin{gathered}q=\frac{8s}{3-4s-4s^2},\\[5pt]
+q^2+q+1=\left(\frac{3+4s^2}{3-4s-4s^2}\right)^2.\end{gathered}
+\]<p>The discriminant in \(T\) of \(R_3=1+(2q+2q^2)T+q^3T^2\) is \(4q^2(q^2+q+1)\). It becomes a square under this substitution, so \(R_3\) splits over \(\mathbb Q(s)\). Here the denominator has degree two while \(r=1\), precisely outside the stated hypothesis.</p></div>
+<p>The organization of the proof is related to the established method of recombining local factors by power sums and logarithmic derivatives; see <a href="https://doi.org/10.5802/jtnb.655">Belabas–van Hoeij–Klüners–Steel (2009), Sections 1–3</a>. Here the width-one Newton edges give rational Laurent branches, and the first two coefficients of a subset sum impose the explicit divisibility condition of Lemma&nbsp;<a href="#carlitz-irr-lem-arithmetic">4</a>.</p>
+<p>The Newton polygon alone does not give this conclusion. In coordinates \((\deg_T,\deg_q)\) it is \[\operatorname{Newt}(C_n)=\sum_{j=1}^{n-1}[0,(1,j)].\] Indeed, at \(T\)-degree \(k\) the least exponent of \(q\) is \(e_k\), and the reciprocal coefficient identity gives the greatest exponent \(nk-e_k\). These are exactly the lower and upper boundaries of the displayed zonotope. Consequently the polygon is integrally decomposable for \(n\ge3\), and the indecomposable-Newton-polytope criterion <a href="https://doi.org/10.1007/s00454-001-0024-0">Gao–Lauder (2001), Corollary 2</a> does not apply. The additional arithmetic information lies in the coefficients next to that boundary.</p>
+<h2 id="carlitz-irr-sec-local20">A direct local check at index 20</h2>
+<p>This appendix is independent of the Eisenstein argument. It shows that the proof can be completed entirely at \(q=0\). For \(n=20\), write \[A_{20,k}(q)=q^{e_k}(c_k+d_kq+f_kq^2+O(q^3)).\] The recurrence <a href="#carlitz-irr-eq-carlitzrec">(CI.5)</a> gives the following exact values: \[\begin{array}{c|r|r|r}
+ k&amp;c_k&amp;d_k&amp;f_k\\\hline
+ 3&amp;969&amp;14364&amp;114817\\
+ 4&amp;3876&amp;61047&amp;511803\\
+ 5&amp;11628&amp;189924&amp;1640517\\
+ 6&amp;27132&amp;453492&amp;3994218\\
+ 7&amp;50388&amp;854658&amp;7623446
+\end{array}\] For the branch \(y_5=q^5z(q)\), the reciprocal polynomial \(Y^{19}C_{20}(-1/Y,q)\), after removal of its least power of \(q\) and an invertible power of \(z\), has the expansion \[F_0(z)+qF_1(z)+q^2F_2(z)+O(q^3),\] where \[\begin{aligned}
+ F_0(z)&amp;=3876z^2-11628z,\\
+ F_1(z)&amp;=-969z^3+61047z^2-189924z+27132,\\
+ F_2(z)&amp;=-14364z^3+511803z^2-1640517z+453492.
+\end{aligned}\] Set \(z=3+\alpha q+\beta q^2+O(q^3)\). The constant term vanishes, and \[\alpha=-\frac{F_1(3)}{F_0'(3)}=\frac53,\] \[\beta=-\frac{\tfrac12F_0''(3)\alpha^2+
+                    F_1'(3)\alpha+F_2(3)}{F_0'(3)}
+       =-\frac{1805}{1836}.\] Together with Lemma&nbsp;<a href="#carlitz-irr-lem-roots">3</a>, this gives \[\begin{aligned}
+ y_5&amp;=3q^5+\frac53q^6-\frac{1805}{1836}q^7+O(q^8),\\
+ y_6&amp;=\frac73q^6+\frac{160}{189}q^7+O(q^8),\\
+ y_7&amp;=\frac{13}{7}q^7+O(q^8).
+\end{aligned}\] The exceptional case <a href="#carlitz-irr-eq-exception">(CI.16)</a> forces \(5,6\in S\). The coefficient of \(q^7\) in \(\sum_{j\in S}y_j\) is consequently \[-\frac{1805}{1836}+\frac{160}{189}
+ =-\frac{65}{476}\] if \(7\notin S\), and \[-\frac{65}{476}+\frac{13}{7}=\frac{117}{68}\] if \(7\in S\). Neither is an integer, contradicting \([T]F\in\mathbb Z[q]\) in both cases.</p>
+<div class="thebibliography"><h2 id="carlitz-irr-sources">Sources and comparisons</h2>
+
+<p>L. Carlitz, <em>\(q\)-Bernoulli and Eulerian numbers</em>, Transactions of the American Mathematical Society <strong>76</strong> (1954), 332–350. <a href="https://oerior.uniud.it/wp-content/uploads/2018/12/Carlitz1954.pdf">Accessible scan</a>.</p>
+<p>D. Foata, <em>Eulerian Polynomials: from Euler’s Time to the Present</em>, in <em>The Legacy of Alladi Ramakrishnan in the Mathematical Sciences</em>, Springer, 2010, pp.&nbsp;253–273. <a href="https://doi.org/10.1007/978-1-4419-6263-8_15">doi:10.1007/978-1-4419-6263-8_15</a>. <a href="https://irma.math.unistra.fr/~foata/paper/pub117EulerUlam.pdf">Author’s PDF</a>.</p>
+<p>A. Carnevale and C. Voll, <em>Orbit Dirichlet series and multiset permutations</em>, Monatshefte für Mathematik <strong>186</strong> (2018), 215–233. <a href="https://doi.org/10.1007/s00605-017-1128-9">doi:10.1007/s00605-017-1128-9</a>. <a href="https://arxiv.org/abs/1607.01292">arXiv:1607.01292</a>.</p>
+<p>A. Carnevale, <em>On some Euler-Mahonian distributions</em>, The Electronic Journal of Combinatorics <strong>24</strong>(3) (2017), P3.27. <a href="https://emis.de/ft/30228">Author’s article</a>.</p>
+<p>K. Belabas, M. van Hoeij, J. Klüners, and A. Steel, <em>Factoring polynomials over global fields</em>, Journal de Théorie des Nombres de Bordeaux <strong>21</strong> (2009), 15–39. <a href="https://doi.org/10.5802/jtnb.655">doi:10.5802/jtnb.655</a>.</p>
+<p>S. Gao and A. G. B. Lauder, <em>Decomposition of Polytopes and Polynomials</em>, Discrete &amp; Computational Geometry <strong>26</strong> (2001), 89–104. <a href="https://doi.org/10.1007/s00454-001-0024-0">doi:10.1007/s00454-001-0024-0</a>.</p>
+</div>
+<section aria-labelledby="carlitz-irr-verification"><h2 id="carlitz-irr-verification">Exact verification and proof status</h2><p>The all-index conclusions follow from the arithmetic lemma and the complementary-factor argument, with an independent Eisenstein closure at index 20. Finite checks supplement those proofs. The accompanying checker independently reconstructs the coefficient recurrence, enumerates permutations through index 8, checks both boundary coefficients through index 200, and lifts 19,899 branches directly. It also verifies all symbolic identities, both local closures at index 20, the 19-Eisenstein specialization, the first-layer counterexample, and the base-change counterexample above.</p><p>The arithmetic search through \(2\le k\le4000\), \(3\le a\le4000\) is an additional consistency check. The unbounded arithmetic lemma is proved above; its conclusion is not inferred from that finite search.</p><pre><code>python scripts/check_carlitz_irreducibility.py</code></pre><p>This is an unrefereed proof supplied in the Atlas and independently reviewed on 10 December 2026. The original construction and exposition are credited to Khai-Hoan Nguyen-Dang. The cited classical ingredients retain their source attribution; no claim of historical priority is made.</p></section>

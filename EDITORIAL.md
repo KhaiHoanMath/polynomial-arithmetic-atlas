@@ -240,3 +240,32 @@ states its actual use in the Laguerre Galois block-field argument.
 The release check explicitly requires the six removed article paths to return
 404. The README and current method review supersede the broader subject choices
 and numerical counts in the historical entries above.
+
+## Carlitz completion and earlier-chapter recheck · 10 December 2026
+
+The review in `literature/reviews/2026-12-10-carlitz-and-recheck.md` integrates
+the supplied all-index Carlitz irreducibility and Galois proofs. Separate
+readings checked the unbounded arithmetic lemma, both index-20 closures,
+the even-index isolated pair interchange, every radial crossing quadratic,
+and the totally split quotient used to identify one common transposition
+orbit. The complete function-field theorem upgrades the existing Carlitz
+record to Proved / Proved. Numerical specializations, including the ordinary
+Eulerian polynomials, and the Shareshian–Wachs families keep their separate
+scopes. These are unrefereed Atlas proofs, not newly certified published
+theorems, and no historical priority claim is made.
+
+The same review rechecks the eight preceding completion chapters. Small
+explanatory improvements distinguish the two matching discriminants, justify
+the Jacobi moment valuation and local cycle action, and spell out the Lommel
+complementary-cluster inertia argument. No reviewed theorem required a
+status downgrade. Primary-source attribution now explicitly retains the
+Micchelli–Sharma report of Tzimbalario's earlier equally spaced root-location
+result and describes Hermite–Biehler theory as classical.
+
+Two exact Carlitz checkers supplement the complete proofs and join the
+publication workflow without removing existing gates. All mathematical
+expressions, display equations and equation links in the two new chapters
+were compared with their source. The current catalogue has 501 scoped
+records and 120 proof chapters, with 226 HTML pages in the complete build.
+The detailed review states its finite verification ranges and its limits;
+it does not claim an independent proof audit of the whole bibliography.

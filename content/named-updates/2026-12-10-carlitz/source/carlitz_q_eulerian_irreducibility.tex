@@ -1,0 +1,853 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{MidnightBlue}{RGB}{25,53,86}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\title{Irreducibility of the Carlitz \texorpdfstring{$q$}{q}-Eulerian polynomials}
+\author{Khai-Hoan Nguyen-Dang}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C_n(T,q)=\sum_{\pi\in S_n}T^{\des(\pi)}q^{\maj(\pi)}$.
+We prove that $C_n$ is absolutely irreducible for every odd $n\ge3$,
+and that $C_n/(1+q^{n/2}T)$ is absolutely irreducible for every even
+$n\ge4$. Thus the familiar linear factor in even index is the complete
+exception to irreducibility over $\Q(q)$.
+The proof uses the first two terms of the reciprocal-root expansions
+at $q=0$. The coefficient of $T$ in a hypothetical integral factor
+imposes a two-variable divisibility condition. An elementary arithmetic
+lemma reduces that condition to the single index $n=20$, which is
+settled by a short Eisenstein argument. We also give an independent
+argument using only the two prescribed coefficient layers. The latter
+argument proves a more general irreducibility criterion that permits
+arbitrary integral changes to all higher coefficients.
+\end{abstract}
+
+\section{Statement and normalization}
+
+For a permutation $\pi=\pi_1\cdots\pi_n$, put
+\[
+ \operatorname{Des}(\pi)=\{i\in\{1,\ldots,n-1\}:\pi_i>\pi_{i+1}\},
+ \qquad
+ \des(\pi)=|\operatorname{Des}(\pi)|,
+ \qquad
+ \maj(\pi)=\sum_{i\in\operatorname{Des}(\pi)}i.
+\]
+We use the descent--major-index normalization of the Carlitz polynomial:
+\begin{equation}\label{eq:def}
+ C_n(T,q)=\sum_{\pi\in S_n}T^{\des(\pi)}q^{\maj(\pi)}
+          =\sum_{k=0}^{n-1}A_{n,k}(q)T^k\in\Z[q,T].
+\end{equation}
+Here $q$ is an indeterminate. In particular,
+\[
+ C_n(0,q)=1,\qquad \deg_T C_n=n-1,\qquad
+ [T^{n-1}]C_n=q^{\binom n2}.
+\]
+This is the normalization described in Foata's survey
+\cite[Sections 5--6]{Foata}; its generating function and coefficient
+recurrence originate in Carlitz's work \cite{Carlitz}.
+
+Factorization of bivariate Euler--Mahonian distributions has also been
+studied through its connections with multiset permutations and Dirichlet
+series; see Carnevale \cite[Introduction and Section 2]{Carnevale} and
+Carnevale--Voll \cite[Section 2]{CV}. In that work a principal question
+concerns unitary factors, obtained by monomial substitution into a
+one-variable polynomial whose roots lie on the unit circle. The theorem
+below determines every factor of the ordinary-permutation Carlitz family.
+
+Define
+\begin{equation}\label{eq:residual}
+ R_n(T,q)=
+ \begin{cases}
+ C_n(T,q),&n\text{ odd},\\[2pt]
+ C_n(T,q)/(1+q^{n/2}T),&n\text{ even}.
+ \end{cases}
+\end{equation}
+The indicated quotient is a polynomial in $\Z[q,T]$, as recalled below.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$, the polynomial $R_n(T,q)$ is irreducible in
+$\Q(q)[T]$. In fact, it is absolutely irreducible in $\Q[q,T]$,
+and remains irreducible in $K(q)[T]$ for every field $K$ of
+characteristic zero.
+
+Consequently, for odd $n\ge3$, $C_n$ is irreducible. For even
+$n\ge4$, its complete factorization over $\Q(q)$ consists of the
+two distinct irreducible factors $1+q^{n/2}T$ and $R_n$.
+\end{theorem}
+
+The excluded indices are $C_1=1$ and $C_2=1+qT$.
+For example,
+\[
+ C_3=1+(2q+2q^2)T+q^3T^2,
+\]
+and
+\[
+ C_4=(1+q^2T)\bigl(1+(3q+4q^2+3q^3)T+q^4T^2\bigr).
+\]
+
+The theorem concerns a polynomial over the function field $\Q(q)$.
+The classical irreducibility question for the specialization $q=1$
+is a separate question; see \cite[Remark 2.8]{CV}. The proof below
+uses that specialization only at the single index $20$, where its
+irreducibility is proved explicitly.
+
+\subsection*{The forced factor}
+
+Write $N=\binom n2$. Complementing all letters of a permutation
+changes $(\des,\maj)$ to $(n-1-\des,N-\maj)$. Reversing positions
+and complementing letters preserves $\des=k$ and changes $\maj$
+to $nk-\maj$. Therefore
+\[
+ A_{n,n-1-k}(q)=q^{N-nk}A_{n,k}(q),
+\]
+and hence
+\begin{equation}\label{eq:reciprocal}
+ C_n(T,q)=q^N T^{n-1}C_n(q^{-n}/T,q).
+\end{equation}
+If $n=2h$, substitution of $T=-q^{-h}$ makes the multiplier on the
+right equal to $-1$. Thus $C_n(-q^{-h},q)=0$.
+
+For completeness, division produces integral polynomial coefficients.
+Set $r_0=1$ and recursively set
+$r_k=A_{n,k}-q^h r_{k-1}$ for $1\le k\le n-2$.
+The vanishing just proved gives
+\[
+ C_n(T,q)=(1+q^hT)\sum_{k=0}^{n-2}r_k(q)T^k.
+\]
+In particular,
+\begin{equation}\label{eq:leading}
+ R_n(0,q)=1,\qquad
+ [T^{\deg_T R_n}]R_n=
+ \begin{cases}
+ q^{n(n-1)/2},&n\text{ odd},\\
+ q^{n(n-2)/2},&n\text{ even}.
+ \end{cases}
+\end{equation}
+
+\section{Two coefficients at the Newton boundary}
+
+Put $[r]_q=1+q+\cdots+q^{r-1}$ for $r\ge1$.
+The Carlitz coefficient recurrence is
+\begin{equation}\label{eq:carlitzrec}
+ A_{n,k}(q)=[k+1]_qA_{n-1,k}(q)
+              +q^k[n-k]_qA_{n-1,k-1}(q),
+\end{equation}
+where out-of-range coefficients are zero. One can obtain it by
+inserting the largest letter into a permutation on $n-1$ letters.
+Insertions that preserve $k$ descents increase the major index by
+$0,1,\ldots,k$; insertions that increase $k-1$ descents to $k$
+increase it by $k,k+1,\ldots,n-1$.
+
+\begin{lemma}\label{lem:coeffs}
+Let $e_k=k(k+1)/2$. For $0\le k\le n-1$,
+\begin{equation}\label{eq:coeffjets}
+ A_{n,k}(q)=q^{e_k}\bigl(c_k+d_kq+O(q^2)\bigr),
+\end{equation}
+where
+\begin{equation}\label{eq:cd}
+ c_k=\binom{n-1}{k},\qquad
+ d_k=(n+1)\binom{n-1}{k}-\binom{n+1}{k+1}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:theta}
+ \theta_k:=\frac{d_k}{c_k}
+ =n+1-\frac{n}{k+1}-\frac{n}{n-k}
+ =\frac{(n+1)k(n-k-1)}{(k+1)(n-k)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The least sum of $k$ distinct positive descent positions is $e_k$,
+attained only by the set $\{1,\ldots,k\}$. A permutation with this
+descent set consists of a decreasing initial block of $k+1$ letters
+followed by an increasing block. The absence of a descent between the
+blocks forces the letter $1$ to end the initial block. Choosing its
+other $k$ letters gives $c_k=\binom{n-1}{k}$.
+
+For $1\le k\le n-2$, the unique descent set of size $k$ and sum
+$e_k+1$ is $\{1,\ldots,k-1,k+1\}$. Write such a permutation as
+a decreasing block $A$ of $k$ letters, one letter $b$, and an
+increasing block $B$ of $n-k-1$ letters. The two remaining conditions
+are $b>\min A$ and $b>\min B$. Before imposing them there are
+$n\binom{n-1}{k}$ arrangements. The failures $b<\min A$ and
+$b<\min B$ have respectively $\binom n{k+1}$ and $\binom nk$
+arrangements. Their intersection has $b=1$ and
+$\binom{n-1}{k}$ arrangements. Inclusion--exclusion gives
+\[
+ d_k=(n+1)\binom{n-1}{k}-\binom n{k+1}-\binom nk
+     =(n+1)\binom{n-1}{k}-\binom{n+1}{k+1}.
+\]
+For $k=0,n-1$, $d_k=0$, in agreement with the formula.
+Dividing by $c_k$ gives \eqref{eq:theta}.
+\end{proof}
+
+\begin{lemma}\label{lem:roots}
+All roots of $C_n(T,q)$ lie in $\Q((q))$. They can be indexed
+$T_1,\ldots,T_{n-1}$ so that, on putting $y_j=-1/T_j$,
+\begin{equation}\label{eq:rootjet}
+ y_j(q)=\frac{n-j}{j}q^j+
+ \frac{n^2(n-2j)}{j^2(j+1)(n-j+1)}q^{j+1}
+ +O(q^{j+2})\qquad(1\le j\le n-1).
+\end{equation}
+In particular, the roots are distinct and
+\begin{equation}\label{eq:split}
+ C_n(T,q)=\prod_{j=1}^{n-1}(1+y_j(q)T).
+\end{equation}
+For even $n$, the root belonging to the forced factor is precisely
+$T_{n/2}=-q^{-n/2}$, so $y_{n/2}=q^{n/2}$.
+\end{lemma}
+
+\begin{proof}
+Fix $j\in\{1,\ldots,n-1\}$. In
+\[
+ q^{j(j-1)/2} C_n(q^{-j}U,q),
+\]
+the least exponent contributed by the $k$th coefficient is
+\[
+ e_k-jk+\frac{j(j-1)}2
+ =\frac{(k-j)(k-j+1)}2\ge0.
+\]
+Reduction modulo $q$ leaves
+\[
+ c_{j-1}U^{j-1}+c_jU^j.
+\]
+Its nonzero root $U_0=-c_{j-1}/c_j=-j/(n-j)$ is simple.
+The formal implicit function theorem, or coefficientwise Hensel lifting,
+gives a unique $U_j(q)\in\Q[[q]]$ with constant coefficient $U_0$.
+Thus $T_j=q^{-j}U_j(q)$ is a root of $C_n$.
+The $n-1$ valuations $-1,\ldots,-(n-1)$ are distinct, so these are
+all its roots. This also proves \eqref{eq:split}, since both sides
+have constant coefficient $1$ as polynomials in $T$.
+
+It remains to compute one more coefficient. Write
+\[
+ y_j=r_jq^j+b_jq^{j+1}+O(q^{j+2}),
+ \qquad r_j=\frac{n-j}{j}.
+\]
+In the elementary symmetric expression for $[T^k]C_n$, the
+unique subset of least exponent is $\{1,\ldots,k\}$.
+The only different subset with exponent larger by one is
+$\{1,\ldots,k-1,k+1\}$. Consequently,
+\begin{equation}\label{eq:esym}
+ \theta_k=\sum_{j=1}^k\frac{b_j}{r_j}
+                   +\frac{r_{k+1}}{r_k},
+\end{equation}
+where $r_n=0$ and the last summand is omitted when $k=n-1$.
+Here the identity is used for $1\le k\le n-1$.
+For $2\le j\le n-1$, subtract its instance $k=j-1$
+from its instance $k=j$ to obtain
+\[
+ b_j=r_j(\theta_j-\theta_{j-1})-r_{j+1}
+                         +\frac{r_j^2}{r_{j-1}}.
+\]
+For $j=1$, the same formula follows directly from the $k=1$
+instance, with the last term interpreted as zero and $\theta_0=0$.
+From \eqref{eq:theta},
+\[
+ r_j\theta_j=(n+1)r_{j+1},\qquad
+ r_j\theta_{j-1}=(n+1)\frac{r_j^2}{r_{j-1}}.
+\]
+It follows that
+\begin{align*}
+ b_j
+ &=n\left(\frac{n-j-1}{j+1}
+ -\frac{(n-j)^2(j-1)}{j^2(n-j+1)}\right)\\
+ &=\frac{n^2(n-2j)}{j^2(j+1)(n-j+1)},
+\end{align*}
+as required. The boundary interpretations give the same formula
+at $j=1,n-1$.
+
+When $n$ is even, the exact root $-q^{-n/2}$ has valuation $-n/2$.
+The uniqueness of that valuation identifies it with $T_{n/2}$.
+\end{proof}
+
+\section{An elementary divisibility lemma}
+
+The following arithmetic statement supplies the uniform part of the proof.
+
+\begin{lemma}\label{lem:arithmetic}
+Let $k\ge2$ and $a\ge3$ be integers, and let $\eps\in\{0,1\}$.
+If
+\begin{equation}\label{eq:integercondition}
+ \frac{a(a-\eps)}{k+1}-\frac{a^2}{(a-1)k+1}\in\Z,
+\end{equation}
+then $(a,k,\eps)=(4,5,1)$.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ m=k+1,\qquad d=(a-1)k+1,\qquad
+ r=\frac{a(a-\eps)}m-\frac{a^2}d\in\Z.
+\]
+Clearing denominators shows that $d\mid a^2m$. Since
+$ak\equiv k-1\pmod d$, multiplication by $k^2$ gives
+\[
+ d\mid M:=(k-1)^2(k+1).
+\]
+Thus $D=M/d$ is a positive integer. Both $M$ and $d$ are
+congruent to $1$ modulo $k$, so
+\begin{equation}\label{eq:Dcongruence}
+ D\equiv1\pmod k.
+\end{equation}
+
+\smallskip\noindent
+\textit{Case $\eps=0$.}
+Here
+\[
+ r=\frac{a^2(a-2)k}{md}>0.
+\]
+Since $md\equiv1\pmod k$, integrality gives $k\mid r$.
+Therefore
+\[
+ k\le r<\frac{a^2}{k+1},
+\]
+which implies $a\ge k+1$. Hence $d\ge k^2+1$, and
+\[
+ 0<D\le\frac{(k-1)^2(k+1)}{k^2+1}<k.
+\]
+Together with \eqref{eq:Dcongruence}, this forces $D=1$.
+The identity $d=M$ now gives $a=k(k-1)$, and substitution yields
+\[
+ \frac rk=\frac{k^2(k-2)}{k+1}\in\Z.
+\]
+Reducing the numerator modulo $k+1$ gives $k+1\mid3$.
+Thus $k=2$, which gives $a=2$, contrary to $a\ge3$.
+
+\smallskip\noindent
+\textit{Case $\eps=1$.}
+Reducing $rmd=a(a-1)d-a^2m$ modulo $k$ gives
+$r\equiv-a\pmod k$. Consequently
+\[
+ s:=\frac{r+a}{k}
+ =\frac{a(a-1)(a+k-1)}{(k+1)((a-1)k+1)}
+\]
+is a positive integer. Since $d>(a-1)k$,
+\[
+ s<\frac{a(a+k-1)}{k(k+1)}.
+\]
+If $a\le k/2$, the expression on the right is less than $1$.
+Therefore $a>k/2$. As $a$ is an integer, $a\ge(k+1)/2$, and
+\[
+ d\ge\frac{k(k-1)}2+1.
+\]
+The identity
+\[
+ (2k+1)\left(\frac{k(k-1)}2+1\right)-(k-1)^2(k+1)
+ =\frac{k(k+5)}2>0
+\]
+shows that $D<2k+1$. By \eqref{eq:Dcongruence}, either $D=1$
+or $D=k+1$.
+
+If $D=1$, then $a=k(k-1)$ and
+\[
+ s=\frac{k(k^2-k-1)}{k+1}.
+\]
+The numerator is $-1$ modulo $k+1$, a contradiction.
+If $D=k+1$, then $d=(k-1)^2$, whence $a=k-1$ and
+\[
+ s=\frac{2(k-2)}{k+1}=2-\frac6{k+1}.
+\]
+Thus $k+1\mid6$. Since $a\ge3$ implies $k\ge4$, the only
+possibility is $k=5$, $a=4$. Direct substitution confirms
+\eqref{eq:integercondition} for $(a,k,\eps)=(4,5,1)$.
+\end{proof}
+
+\section{Proof of irreducibility}
+
+Suppose that $R_n$ is reducible over $\Q(q)$.
+Since $R_n\in\Z[q,T]$ has constant coefficient $1$ in $T$,
+Gauss's lemma gives
+\begin{equation}\label{eq:factor}
+ R_n=FG,\qquad F,G\in\Z[q,T],\qquad
+ \deg_TF,\deg_TG>0,\qquad F(0,q)=G(0,q)=1.
+\end{equation}
+By Lemma~\ref{lem:roots}, both factors split in $\Q((q))$.
+Exactly one of the factors contains $T_1$; exchange their names,
+if necessary, so that $F$ does not contain it. There is then a
+nonempty set $S$ of indices such that
+\[
+ F(T,q)=\prod_{j\in S}(1+y_j(q)T),\qquad 1\notin S.
+\]
+For even $n$, the central index $n/2$ is absent from $S$, because
+that root has already been removed in $R_n$.
+
+Set $k=\min S\ge2$. The coefficient of $T$ in $F$ is
+\begin{equation}\label{eq:trace}
+ [T]F=\sum_{j\in S}y_j(q)\in\Z[q].
+\end{equation}
+Its coefficient of $q^k$ is $(n-k)/k$. Thus $k\mid n$.
+If $k>n/2$, this positive rational number is strictly less than $1$,
+which is impossible. Equality $k=n/2$ is excluded by the removal
+of the central root. Hence
+\[
+ n=ak\quad\text{for integers }a\ge3,\ k\ge2.
+\]
+
+Let $\eps=1$ if $k+1\in S$ and $\eps=0$ otherwise.
+Using \eqref{eq:rootjet}, the coefficient of $q^{k+1}$ in
+\eqref{eq:trace} is
+\[
+ \frac{n^2(n-2k)}{k^2(k+1)(n-k+1)}
+       +\eps\frac{n-k-1}{k+1}\in\Z.
+\]
+Since $n=ak$, this equals
+\begin{align*}
+ &\frac{a^2}{k+1}-\frac{a^2}{(a-1)k+1}
+       +\eps\left(a-1-\frac{a}{k+1}\right)\\
+ &\hspace{15mm}=
+ \eps(a-1)+\frac{a(a-\eps)}{k+1}
+                  -\frac{a^2}{(a-1)k+1}.
+\end{align*}
+Lemma~\ref{lem:arithmetic} applies. It follows that
+\begin{equation}\label{eq:exception}
+ n=20,\qquad k=5,\qquad \eps=1.
+\end{equation}
+Thus a counterexample can occur only at $n=20$.
+
+\subsection*{The remaining index $20$}
+
+Let $E_n(T)=C_n(T,1)$ be the ordinary Eulerian polynomial in the
+normalization with constant coefficient $1$. Its generating identity is
+\begin{equation}\label{eq:ordinary}
+ \frac{E_n(T)}{(1-T)^{n+1}}=\sum_{r\ge0}(r+1)^nT^r.
+\end{equation}
+This follows either from the Carlitz generating identity at $q=1$
+or by induction using the ordinary Eulerian recurrence.
+For every integer $u$, Fermat's theorem gives $u^{20}\equiv u^2\pmod{19}$.
+Since $E_2(T)=1+T$, reduction of \eqref{eq:ordinary} modulo $19$
+gives
+\[
+ E_{20}(T)\equiv(1+T)(1-T)^{18}\pmod{19}.
+\]
+The polynomial
+\[
+ P(T):=R_{20}(T,1)=\frac{E_{20}(T)}{1+T}
+\]
+is monic of degree $18$ and satisfies
+\[
+ P(1+Y)\equiv Y^{18}\pmod{19}.
+\]
+Its constant coefficient is
+\[
+ P(1)=\frac{E_{20}(1)}2=\frac{20!}2,
+\]
+which is divisible by $19$ but not by $19^2$. Thus $P(1+Y)$
+is $19$-Eisenstein, and $P$ is irreducible over $\Q$.
+
+A factorization \eqref{eq:factor} at $n=20$ would specialize to
+a nontrivial factorization of $P$. Indeed, by \eqref{eq:leading},
+the leading $T$-coefficients of $F$ and $G$ multiply to $q^{180}$.
+In $\Z[q]$ each is therefore of the form $\pm q^b$, so neither
+factor loses $T$-degree at $q=1$. This contradiction proves
+irreducibility over $\Q(q)$ for every $n\ge3$.
+
+\subsection*{Absolute irreducibility}
+
+Let $K$ be any field of characteristic zero and suppose that $R_n$
+factors over $K(q)$. By Gauss's lemma over $K[q]$, and because
+$R_n(0,q)=1$, a nontrivial factor can be normalized as a polynomial
+$H(T,q)\in K[q,T]$ with $H(0,q)=1$.
+Inside $K((q))[T]$, Lemma~\ref{lem:roots} then gives
+\[
+ H(T,q)=\prod_{j\in S}(1+y_j(q)T)
+\]
+for a nonempty proper subset of the residual roots.
+Every $y_j$ belongs to $\Q[[q]]$. Hence every coefficient of $H$
+belongs to both $K[q]$ and $\Q[[q]]$, and therefore to $\Q[q]$.
+The intersection is taken inside $K[[q]]$, with $\Q$ identified
+with the prime subfield of $K$.
+This contradicts the irreducibility over $\Q(q)$ just proved.
+Taking $K=\C$ proves absolute irreducibility. The distinct valuations
+in Lemma~\ref{lem:roots} also prove that the even linear factor is simple.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{A general criterion from two coefficient layers}
+
+The width-one sides of the Newton polygon give a label $j$ for
+each root. Their leading coefficients alone are insufficient to force
+irreducibility. The decisive additional information is the next coefficient
+of $y_j=-1/T_j$.
+
+An integral factor that omits the first branch has a least branch $k$.
+The first coefficient of its trace forces $k\mid n$. The next
+coefficient involves only branches $k$ and $k+1$, regardless of the
+degree of the factor or the number of later branches. This produces
+the arithmetic condition in Lemma~\ref{lem:arithmetic}.
+The divisor $D$ in that lemma lies in one congruence class modulo $k$,
+while positivity confines it to an interval containing at most two
+members of that class. This is the step that replaces a bounded
+calculation by an argument valid for arbitrary $n$.
+
+The same mechanism gives a statement allowing arbitrary integral
+coefficients above the first two lower layers.
+
+\begin{theorem}\label{thm:criterion}
+Let $n\ge3$ and
+\[
+ P(T,q)=\sum_{k=0}^{n-1}a_k(q)T^k\in\Z[q,T],\qquad P(0,q)=1.
+\]
+Suppose, for every $0\le k\le n-1$, that
+\begin{equation}\label{eq:criterionjets}
+ a_k(q)=q^{k(k+1)/2}\left\{
+ \binom{n-1}{k}+
+ \left((n+1)\binom{n-1}{k}-\binom{n+1}{k+1}\right)q+O(q^2)
+ \right\}.
+\end{equation}
+If $n$ is odd, then $P$ is absolutely irreducible.
+If $n$ is even, then either $P$ is absolutely irreducible or
+\[
+ P(T,q)=(1+h(q)T)Q(T,q),
+\]
+where $h\in\Z[q]$ satisfies
+$h(q)=q^{n/2}+O(q^{n/2+2})$ and $Q$ is absolutely irreducible.
+The two displayed factors are distinct.
+If, in addition, $a_{n-1}(q)=q^{\binom n2}$, then $h(q)=q^{n/2}$.
+\end{theorem}
+
+\begin{proof}
+The root construction and two-term calculation in the proof of
+Lemma~\ref{lem:roots} use only \eqref{eq:criterionjets},
+so $P$ has the same first two reciprocal-root terms
+$y_j=r_jq^j+b_jq^{j+1}+O(q^{j+2})$ as in \eqref{eq:rootjet}.
+Consider an irreducible factor $F\in\Z[q,T]$ normalized by
+$F(0,q)=1$, and suppose that it omits branch $1$.
+Let $k\ge2$ be its least branch index.
+As in Section~4, the case $k>n/2$ is impossible, and the case
+$k<n/2$ forces $n=20$, $k=5$, with branch $6$ also present.
+
+We first exclude that exceptional possibility using only the two
+coefficient layers. At $n=20$,
+\[
+ r_5=3,\quad b_5=\frac53,\quad
+ r_6=\frac73,\quad b_6=\frac{160}{189},\quad
+ r_7=\frac{13}{7},\quad r_8=\frac32.
+\]
+The coefficient of $T^2q^{12}$ in $F$ is
+\[
+ r_5b_6+b_5r_6+\eps_7r_5r_7
+ =\frac{45}{7}+\eps_7\frac{39}{7},
+\]
+where $\eps_7$ records whether branch $7$ belongs to $F$.
+Integrality forces $\eps_7=1$. If branch $8$ also belonged to $F$,
+the least coefficient of $[T^4]F$ would be
+\[
+ r_5r_6r_7r_8=\frac{39}{2},
+\]
+again impossible. Hence branch $8$ belongs to the complementary
+factor $G=P/F$.
+
+The first five branch indices of $G$ are therefore $1,2,3,4,8$.
+Their sum is $18$, and their leading product is $5814$.
+Write $u_j=b_j/r_j$. Directly from \eqref{eq:rootjet}, or by
+telescoping \eqref{eq:esym},
+\[
+ u_1+u_2+u_3+u_4=15,\qquad u_8=\frac{50}{351}.
+\]
+There is only one possible replacement of these five indices
+that increases their sum by one: replace $8$ by $9$, if $9$
+belongs to $G$. Consequently
+\[
+ [T^5q^{19}]G
+ =5814\left(15+\frac{50}{351}\right)
+       +\delta\,3876\frac{11}{9}
+ =\frac{3433490+184756\delta}{39},
+ \qquad \delta\in\{0,1\}.
+\]
+The numerator is $8$ modulo $13$ for either value of $\delta$.
+This contradicts $G\in\Z[q,T]$.
+
+It remains to consider $k=n/2$, which requires even $n$.
+Here $r_k=1$, while every $r_j$ with $j>k$ lies strictly between
+$0$ and $1$. If $F$ contained any other branch, the least
+$q$-coefficient of its leading $T$-coefficient would be
+\[
+ \prod_{j\in S}r_j\in(0,1),
+\]
+contradicting integrality. Thus $F=1+y_{n/2}(q)T$ is linear,
+and $h=y_{n/2}$ is an integer polynomial with the asserted expansion.
+
+We have shown that the only possible irreducible factor omitting
+branch $1$ is this single central factor. Therefore there are at most
+two irreducible factors, and their remaining factor is irreducible.
+The coefficientwise descent argument in Section~4 makes all these
+irreducible factors absolutely irreducible. Distinct valuations give
+their distinctness.
+
+Finally, if the leading $T$-coefficient of $P$ is $q^{\binom n2}$,
+then $h$ divides this monomial in $\Z[q]$. Its initial coefficient
+and valuation force $h=q^{n/2}$.
+\end{proof}
+
+\begin{remark}
+The second layer in \eqref{eq:criterionjets} matters. For $n=6$, the
+polynomial
+\[
+ (1+q^3T)(1+5qT+q^6T^2)(1+2q^2T+q^6T^2)
+\]
+has precisely the same least $q$-term in every $T$-coefficient as
+$C_6$, and the same leading monomial $q^{15}T^5$, but has three
+nonconstant factors. The next boundary coefficients exclude such
+factorizations.
+\end{remark}
+
+Theorem~\ref{thm:criterion} supplies an alternative proof of
+Theorem~\ref{thm:main}: use Lemma~\ref{lem:coeffs}, the monomial
+leading coefficient, and the forced factor from
+\eqref{eq:reciprocal}. This proof takes place entirely at $q=0$.
+For comparison, the next appendix gives another local check at
+index $20$, this time using one additional coefficient of a single
+factor trace.
+
+\begin{corollary}\label{cor:perturbation}
+Let $n\ge3$, $1\le j\le n-2$, $c\in\Z\setminus\{0\}$, and
+let $s$ be an integer with $s\ge j(j+1)/2+2$. Then
+\[
+ C_n(T,q)+c q^sT^j
+\]
+is absolutely irreducible.
+\end{corollary}
+
+\begin{proof}
+The perturbation leaves both prescribed coefficient layers and the
+leading $T$-coefficient unchanged. Theorem~\ref{thm:criterion} proves
+the claim when $n$ is odd. For even $n$, reducibility would force
+the factor $1+q^{n/2}T$. Evaluation at $T=-q^{-n/2}$ gives
+$c(-1)^j q^{s-nj/2}\ne0$, so that factor is absent.
+\end{proof}
+
+\begin{corollary}\label{cor:algebraicintegers}
+Let $K$ be a number field with ring of integers $\mathcal O_K$.
+Theorem~\ref{thm:criterion} remains valid for
+$P\in\mathcal O_K[q,T]$, with $h\in\mathcal O_K[q]$ in the even
+case. In particular, its higher coefficients may be arbitrary
+algebraic integers. Corollary~\ref{cor:perturbation} also holds for
+every nonzero algebraic integer $c$.
+\end{corollary}
+
+\begin{proof}
+The roots now lift in $K((q))$, with the same rational first two
+coefficients. If $F$ is a factor over $K(q)$ normalized by
+$F(0,q)=1$, then its reciprocal polynomial is a monic factor of
+the monic reciprocal polynomial of $P$. Its coefficients are
+integral over $\mathcal O_K[q]$ and belong to $K(q)$.
+Since $\mathcal O_K[q]$ is integrally closed, they belong to
+$\mathcal O_K[q]$. Every coefficient used in the preceding
+obstructions is rational; membership in $\mathcal O_K$ therefore
+forces membership in $\Z$. The arithmetic classification and the
+exceptional-index argument apply unchanged.
+
+A normalized factor over $\overline K(q)$ descends to $K[q,T]$,
+because its coefficients lie in
+$\overline K[q]\cap K[[q]]=K[q]$. This gives absolute
+irreducibility. When the leading coefficient is $q^{\binom n2}$,
+factorization of that monomial in $K[q]$ still forces
+$h=q^{n/2}$. Finally, finitely many algebraic-integer coefficients
+always lie in the ring of integers of a single number field.
+\end{proof}
+
+\begin{remark}
+The integrality assumption in Theorem~\ref{thm:criterion} is essential.
+For $n=5$, the reducible polynomial
+\[
+ \left(1+\left(4q+\frac{15}{2}q^2\right)T+q^5T^2\right)
+ \left(1+\left(\frac32q^2+\frac{19}{16}q^3\right)T+q^5T^2\right)
+\]
+has the prescribed two lower coefficients in every $T$-coefficient
+and the leading monomial $q^{10}T^4$, but some of its higher
+coefficients are nonintegral. Thus prescribing these two layers over
+$\Q[q]$ alone would not give the same conclusion.
+\end{remark}
+
+\section{Power substitutions and the role of the Newton polygon}
+
+\begin{corollary}\label{cor:powers}
+For every $n\ge3$ and every integer $r\ge1$, the polynomial
+$R_n(T,q^r)$ is absolutely irreducible. It remains irreducible
+over $K(q)$ for every field $K$ of characteristic zero.
+\end{corollary}
+
+\begin{proof}
+A proper factor over $K(q)$ can be normalized as
+$H\in K[q,T]$ with $H(0,q)=1$. Its coefficients are elementary
+symmetric functions of a subset of the series $y_j(q^r)$, with
+the central index omitted when $n$ is even. They belong to
+\[
+ K[q]\cap\Q[[q^r]]=\Q[q^r]
+\]
+inside $K[[q]]$. The complementary factor has the same property.
+Replacing $q^r$ by a new variable would give a proper factorization
+of $R_n$, contrary to Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proposition}\label{prop:basechange}
+Let $n\ge3$, let $K$ be a field of characteristic zero, and let
+$r\ge1$ be an integer. Take $c\in K^\times$
+and $B(s)\in K[s]$ with $B(0)\ne0$ and $\deg B\le r$.
+Set $\phi(s)=cs^r/B(s)$. Then $R_n(T,\phi(s))$ is irreducible
+in $\overline K(s)[T]$. Its geometric permutation Galois group
+is the same as that of $R_n(T,q)$ over $\overline K(q)$.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be the splitting field over $\overline K(q)$, embedded in
+$\overline K((q))$ by Lemma~\ref{lem:roots}. The induced discrete
+valuation on $L$ has $q$ as a uniformizer. The polynomial
+\[
+ cU^r-qB(U)
+\]
+has a unit leading coefficient, all its lower coefficients are
+multiples of $q$, and its constant coefficient has valuation one.
+It is therefore Eisenstein over $L$. Adjoining $s$ to $L$ has degree
+$r$, the same as $[\overline K(s):\overline K(q)]$. This proves
+linear disjointness. Irreducibility and the full permutation Galois
+group are preserved under the base change.
+\end{proof}
+
+The organization of the proof is related to the established method
+of recombining local factors by power sums and logarithmic derivatives;
+see \cite[Sections 1--3]{BVHKS}. Here the width-one Newton edges
+give rational Laurent branches, and the first two coefficients of a
+subset sum impose the explicit divisibility condition of
+Lemma~\ref{lem:arithmetic}.
+
+The Newton polygon alone does not give this conclusion. In coordinates
+$(\deg_T,\deg_q)$ it is
+\[
+ \operatorname{Newt}(C_n)=\sum_{j=1}^{n-1}[0,(1,j)].
+\]
+Indeed, at $T$-degree $k$ the least exponent of $q$ is $e_k$,
+and the reciprocal coefficient identity gives the greatest exponent
+$nk-e_k$. These are exactly the lower and upper boundaries of the
+displayed zonotope. Consequently the polygon is integrally decomposable
+for $n\ge3$, and the indecomposable-Newton-polytope criterion
+\cite[Corollary 2]{GL} does not apply. The additional arithmetic
+information lies in the coefficients next to that boundary.
+
+\appendix
+\section{A direct local check at index 20}\label{sec:local20}
+
+This appendix is independent of the Eisenstein argument. It shows
+that the proof can be completed entirely at $q=0$.
+For $n=20$, write
+\[
+ A_{20,k}(q)=q^{e_k}(c_k+d_kq+f_kq^2+O(q^3)).
+\]
+The recurrence \eqref{eq:carlitzrec} gives the following exact values:
+\[
+\begin{array}{c|r|r|r}
+ k&c_k&d_k&f_k\\\hline
+ 3&969&14364&114817\\
+ 4&3876&61047&511803\\
+ 5&11628&189924&1640517\\
+ 6&27132&453492&3994218\\
+ 7&50388&854658&7623446
+\end{array}
+\]
+For the branch $y_5=q^5z(q)$, the reciprocal polynomial
+$Y^{19}C_{20}(-1/Y,q)$, after removal of its least power of $q$
+and an invertible power of $z$, has the expansion
+\[
+ F_0(z)+qF_1(z)+q^2F_2(z)+O(q^3),
+\]
+where
+\begin{align*}
+ F_0(z)&=3876z^2-11628z,\\
+ F_1(z)&=-969z^3+61047z^2-189924z+27132,\\
+ F_2(z)&=-14364z^3+511803z^2-1640517z+453492.
+\end{align*}
+Set $z=3+\alpha q+\beta q^2+O(q^3)$.
+The constant term vanishes, and
+\[
+ \alpha=-\frac{F_1(3)}{F_0'(3)}=\frac53,
+\]
+\[
+ \beta=-\frac{\tfrac12F_0''(3)\alpha^2+
+                    F_1'(3)\alpha+F_2(3)}{F_0'(3)}
+       =-\frac{1805}{1836}.
+\]
+Together with Lemma~\ref{lem:roots}, this gives
+\begin{align*}
+ y_5&=3q^5+\frac53q^6-\frac{1805}{1836}q^7+O(q^8),\\
+ y_6&=\frac73q^6+\frac{160}{189}q^7+O(q^8),\\
+ y_7&=\frac{13}{7}q^7+O(q^8).
+\end{align*}
+The exceptional case \eqref{eq:exception} forces $5,6\in S$.
+The coefficient of $q^7$ in $\sum_{j\in S}y_j$ is consequently
+\[
+ -\frac{1805}{1836}+\frac{160}{189}
+ =-\frac{65}{476}
+\]
+if $7\notin S$, and
+\[
+ -\frac{65}{476}+\frac{13}{7}=\frac{117}{68}
+\]
+if $7\in S$. Neither is an integer, contradicting
+$[T]F\in\Z[q]$ in both cases.
+
+\begin{thebibliography}{9}
+
+\bibitem{Carlitz}
+L. Carlitz,
+\emph{$q$-Bernoulli and Eulerian numbers},
+Transactions of the American Mathematical Society \textbf{76} (1954),
+332--350.
+\href{https://oerior.uniud.it/wp-content/uploads/2018/12/Carlitz1954.pdf}{Accessible scan}.
+
+\bibitem{Foata}
+D. Foata,
+\emph{Eulerian Polynomials: from Euler's Time to the Present},
+in \emph{The Legacy of Alladi Ramakrishnan in the Mathematical Sciences},
+Springer, 2010, pp.~253--273.
+\href{https://doi.org/10.1007/978-1-4419-6263-8_15}{doi:10.1007/978-1-4419-6263-8\_15}.
+\href{https://irma.math.unistra.fr/~foata/paper/pub117EulerUlam.pdf}{Author's PDF}.
+
+\bibitem{CV}
+A. Carnevale and C. Voll,
+\emph{Orbit Dirichlet series and multiset permutations},
+Monatshefte f\"ur Mathematik \textbf{186} (2018), 215--233.
+\href{https://doi.org/10.1007/s00605-017-1128-9}{doi:10.1007/s00605-017-1128-9}.
+\href{https://arxiv.org/abs/1607.01292}{arXiv:1607.01292}.
+
+\bibitem{Carnevale}
+A. Carnevale,
+\emph{On some Euler-Mahonian distributions},
+The Electronic Journal of Combinatorics \textbf{24}(3) (2017), P3.27.
+\href{https://emis.de/ft/30228}{Author's article}.
+
+\bibitem{BVHKS}
+K. Belabas, M. van Hoeij, J. Kl\"uners, and A. Steel,
+\emph{Factoring polynomials over global fields},
+Journal de Th\'eorie des Nombres de Bordeaux \textbf{21} (2009), 15--39.
+\href{https://doi.org/10.5802/jtnb.655}{doi:10.5802/jtnb.655}.
+
+\bibitem{GL}
+S. Gao and A. G. B. Lauder,
+\emph{Decomposition of Polytopes and Polynomials},
+Discrete \& Computational Geometry \textbf{26} (2001), 89--104.
+\href{https://doi.org/10.1007/s00454-001-0024-0}{doi:10.1007/s00454-001-0024-0}.
+
+\end{thebibliography}
+\end{document}
