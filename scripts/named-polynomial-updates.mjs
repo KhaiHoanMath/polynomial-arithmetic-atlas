@@ -3,6 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import {selectedFamilyEditions,applySelectedFamilyNotices} from './selected-family-editions.mjs';
 import {continuationEditions,applyContinuationNotices} from './continuation-editions.mjs';
+import {completedFamilyEditions,applyCompletedFamilyNotices} from './completed-family-editions.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -441,13 +442,15 @@ const editions=[
    supersedes:['lommel-half-even-complete-groups'],
    description:'Irreducibility and exact groups on squares and noncentral roots in both parities at orders one half, one and three halves.'},
   ...selectedFamilyEditions,
-  ...continuationEditions
+  ...continuationEditions,
+  ...completedFamilyEditions
 ];
 
 export async function applyNamedUpdates(context){
   for(const edition of editions)await applyEdition({...context,edition});
   await applySelectedFamilyNotices(context);
   applyContinuationNotices(context);
+  applyCompletedFamilyNotices(context);
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
     'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',

@@ -1,0 +1,238 @@
+<p class="named-proof-overview"><a href="third-geometric-complete-families.html">Third geometric derivatives: complete infinite Galois families</a> · Part 2. The theorem and equation numbers agree with the revised manuscript.</p>
+<h2 id="tdc-both-complete-divisibility-families">Both complete divisibility families</h2>
+<p id="tdc-overview-1"><strong>Overview</strong></p>
+<p>We determine the Galois group of every third geometric derivative whose defining integer is \(n=mp+j\), where \(p\ge3\) is prime, \(m\ge2\), \(0\le j\le3\), and either \(m\mid p-1\) or \(m\mid p+1\). Both parities are covered and the cofactor is unbounded. In particular all four families \(n=p(p-1)+j\) have symmetric Galois group, as do all four families \(n=p(p+1)+j\), for every prime \(p\ge3\). The proof uses exact mixed-characteristic wild characters, two packing arguments, a complete exclusion of three-block systems in odd degree, and a cubic-fiber identity excluding blocks of size three. For the norm-one family, Frobenius and a trace sum control the multiplicities of wild characters and exclude every block size. Liebeck’s and Saxl’s extensions of Jordan’s theorem handle the resulting products of at most five prime cycles. A further theorem bounds every remaining imprimitive block size by \(2p+1\) when \(p\ge11\) divides exactly once one of four consecutive defining integers.</p>
+<p>Put \(d=n-4\) and <span class="named-equation">\[f_n(X)=\sum_{s=0}^{d}\binom{s+3}{3}X^{d-s}
+ =\frac{X^n-\sum_{i=0}^3\binom ni(X-1)^i}{(X-1)^4}.\]</span> This has the same splitting field and root action as \(S_{n-1}^{(3)}\) and \(P_{n,n-4}\), by the invertible substitutions in the companion local-character manuscript.</p>
+<div id="tdc-part2-thm-split" class="theorem math-block">
+<p><strong>Theorem 1</strong>.  <em>Let \(p\ge3\) be prime, let \(m\ge2\), and let \(0\le j\le3\). Suppose that <span class="named-equation">\[m\mid p-1\qquad\text{or}\qquad m\mid p+1.\]</span> Set \(n=mp+j\). Then \(f_n\) is irreducible, and <span class="named-equation">\[\mathop{\mathrm{Gal}}(f_n/\mathbb Q)=
+ \begin{cases}
+ \mathop{\mathrm{PGL}}_2(\mathbb F_5)\text{ on six points},&n=10,\\
+ A_{n-4},&n\text{ is an even square},\\
+ S_{n-4},&\text{otherwise}.
+ \end{cases}\]</span></em></p>
+</div>
+<div id="tdc-part2-cor-quadratic" class="corollary math-block">
+<p><strong>Corollary 2</strong>.  <em>For every prime \(p\ge3\) and every \(j\in\{0,1,2,3\}\), <span class="named-equation">\[\boxed{\displaystyle
+ \mathop{\mathrm{Gal}}\bigl(f_{p(p-1)+j}/\mathbb Q\bigr)=S_{p(p-1)+j-4}.}\]</span> All four polynomials are irreducible. For every prime \(p\ge3\), one also has <span class="named-equation">\[\boxed{\displaystyle
+ \mathop{\mathrm{Gal}}\bigl(f_{p(p+1)+j}/\mathbb Q\bigr)=S_{p(p+1)+j-4}}
+ \qquad (j=0,1,2,3).\]</span> These four polynomials are irreducible as well.</em></p>
+</div>
+<div id="tdc-part2-lem-discsquare" class="lemma math-block">
+<p><strong>Lemma 3</strong>.  <em>For every \(n\ge6\), the discriminant of \(f_n\) is a rational square if and only if \(n\) is an even square.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(A=\binom{n-1}{3}\) and \(C=nA\). The identity \(X(X-1)f_n'=((n-4)X-n)f_n+C\) gives <span class="named-equation">\[\operatorname{disc}(f_n)=(-1)^{d(d-1)/2}\frac{4C^{d-1}}{A}.\]</span> For even \(n\), its squareclass is \((-1)^{(n-4)/2}n\), which is square precisely for even square \(n\). For odd \(n\), the squareclass is \((-1)^{(n-5)/2}\binom{n-1}{3}\). The classical theorem of Meyl, Watson, and Ljunggren says that \(r(r+1)(r+2)=6y^2\) in positive integers has only \((r,y)=(1,1),(2,2),(48,140)\); see [<a href="#tdc-ref-part2-gyory">3</a>, p. 90]. Taking \(r=n-3\ge4\), the only possible square \(A\) occurs at \(n=51\). At that index the discriminant sign is negative. Thus no odd \(n\ge7\) has square discriminant. ◻</p>
+</div>
+<h3 id="tdc-inputs-and-local-normal-form">Inputs and local normal form</h3>
+<p>We use the previous all-middle-derivative irreducibility theorem, which gives irreducibility for every \(n\ge7\); the quadratic \(n=6\) is immediate. We also use the following previously proved uniform result from the preceding continuation:</p>
+<blockquote>
+<p>For every even \(n\ge6\), the Galois action of \(f_n\) has no nontrivial block system with block size two or three, or with exactly two or three blocks.</p>
+</blockquote>
+<p>The proofs are in <em>Uniform exclusions of small block systems for even third geometric derivatives</em> and <em>Exclusion of two blocks for even third geometric derivatives</em>. Their small-parameter inputs are exact finite-field certificates and the sextic resolvent.</p>
+<p>Here we recall the exact local construction proved in the companion manuscript <em>Independent wild characters and exact Galois groups for eight cofactor families of third geometric derivatives</em>. Work over \(K=\widehat{\mathbb Q_p^{\rm nr}}\), with residue field \(k=\overline{\mathbb F}_p\), and then over \(F=K(\pi)\), where \(\pi^{p-1}=-p\). For \(n=mp+j\), \(p\nmid m\), and \(p\ge5\), the local unit centers are \(\zeta\in\mu_m\). Apart from \(1\), a center is ordinary if \(\phi_j(\zeta)\ne0\), where <span class="named-equation">\[\begin{array}{c|c|c}
+j&\phi_j(X)&B_j(X)=1-X\phi'_j(X)\\ \hline
+0&(X-1)(2X^2-7X+11)/6&-(X-1)^3\\
+1&-(X-1)(X^2-5X-2)/(6X)&(X-1)^3/(3X)\\
+2&(X-1)(2X^2+5X-1)/(6X^2)&-(X-1)^3/(3X^2)\\
+3&(X-1)(11X^2-7X+2)/(6X^3)&(X-1)^3/X^3.
+\end{array}\]</span> There are at most two exceptional centers, because after canceling \(X-1\) the exceptional equations are quadratic. The inertia orbits consist of one orbit of size \(p-4\) at \(1\), one orbit of size \(p\) at each ordinary center, one orbit of size \(p-1\) and one fixed point at each exceptional center, and \(j\) nonunit roots forming a tame orbit (omitted when \(j=0\)).</p>
+<p>An ordinary root field becomes over \(F\) exactly the cyclic field <span class="named-equation">\[F(w_\zeta),\qquad w_\zeta^p-w_\zeta=\widetilde c_\zeta/\pi,\]</span> with residue parameter <span class="named-equation">\[c_\zeta=-\phi_j(\zeta)/a_\zeta^p,
+ \qquad a_\zeta^{p-1}=B_j(\zeta).\]</span> The companion manuscript proves this equality of fields by Hensel lifting, and proves that the relations between the associated Galois characters are exactly the \(\mathbb F_p\)-linear relations between the parameters \(c_\zeta\). All other local fields are tame.</p>
+<h3 id="tdc-excluding-three-blocks-in-odd-degree">Excluding three blocks in odd degree</h3>
+<div id="tdc-part2-thm-odd" class="theorem math-block">
+<p><strong>Theorem 4</strong>.  <em>For every odd \(n\ge7\), the Galois action of \(f_n\) has no nontrivial invariant partition into exactly three blocks of equal size. Combined with the earlier even-index theorem, this excludes three-block systems for every \(n\ge6\).</em></p>
+</div>
+<p id="tdc-the-local-orbit-information"><strong>The local orbit information</strong></p>
+<p>We use the preceding local Newton-polygon calculation. Let \(q\ge5\) be prime and write \(n-j=mq^r\), where \(q\nmid m\) and \(0\le j\le3\).</p>
+<p>Over \(K=\widehat{\mathbb Q_q^{\rm nr}}\), the inertia orbits are:</p>
+<ul>
+<li><p>a central orbit of length \(q-4\);</p></li>
+<li><p>an orbit of length \(q\) at each ordinary center in \(\mu_m\setminus\{1\}\);</p></li>
+<li><p>one fixed point and one orbit of length \(q-1\) at each exceptional center, of which there are at most two;</p></li>
+<li><p>one orbit of length \(q^i(q-1)\) at every center for each \(1\le i<r\);</p></li>
+<li><p>\(j\) nonunit roots, forming \(\gcd(j,r)\) tame orbits of length \(j/\gcd(j,r)\), omitted when \(j=0\).</p></li>
+</ul>
+<p>For \(j=3\), the center \(-1\) is ordinary whenever \(m\) is even and \(q\ge11\), because its exceptional test is \(\phi_3(-1)=20/3\not\equiv0\pmod q\). The wild inertia image on three blocks is trivial for \(q\ge5\), so the inertia image there is cyclic. It is consequently either trivial, a transposition, or a three-cycle.</p>
+<div id="tdc-part2-lem-two" class="lemma math-block">
+<p><strong>Lemma 5</strong>.  <em>If the Galois action of \(f_n\) has exactly three nontrivial blocks, then \(n-2\) is \(7\)-smooth. This statement has no parity restriction on \(n\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(b=(n-4)/3\) and suppose \(q\ge11\) divides \(n-2\). Use the local orbit list with \(j=2\). The nonunit orbit lengths are one or two, so they cannot map onto an orbit of three blocks. A three-cycle on the blocks is impossible.</p>
+<p>If inertia interchanges two blocks, its fixed block contains every odd-length inertia orbit. Let \(t\le2\) be the number of exceptional centers, let \(a\) count their length-\(q-1\) orbits lying in the fixed block, and let \(j_0\in\{0,2\}\) be the number of nonunit roots in it. The value \(j_0=1\) cannot occur: either the two roots form one orbit of length two, or both are fixed and hence both lie in the fixed block. Reducing the size of the fixed block modulo \(q\) gives <span class="named-equation">\[b\equiv-4+t-a+j_0\pmod q,
+ \qquad 3b\equiv-2\pmod q.\]</span> Thus \(q\) divides <span class="named-equation">\[-10+3(t-a)+3j_0
+              \in\{-10,-7,-4,-1,2\},\]</span> which is impossible for \(q\ge11\).</p>
+<p>Therefore inertia fixes all three blocks. Replace its orbit lengths by the following representatives modulo \(q\): \(-4\) for the central orbit, \(1\) for an exceptional singleton, \(-1\) for an exceptional orbit of length \(q-1\), \(1\) for each nonunit root, and zero for every ordinary or higher orbit. Let the resulting sums for the three blocks be \(v_1,v_2,v_3\). Each belongs to \([-6,4]\) and is congruent to \(b\) modulo \(q\), while their sum is \(-2\). Since the interval has length ten, smaller than \(q\), the three integers are equal. Their sum cannot then be \(-2\). No such prime \(q\) exists, proving the lemma. ◻</p>
+</div>
+<div id="tdc-part2-lem-three" class="lemma math-block">
+<p><strong>Lemma 6</strong>.  <em>If \(n\) is odd and the Galois action has exactly three nontrivial blocks, then \(n-3\) is \(7\)-smooth.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Suppose \(q\ge11\) divides \(n-3\), and use \(j=3\) in the orbit list. Because \(n-3\) is even and \(q\) is odd, the cofactor \(m\) is even. The ordinary center \(-1\) therefore supplies an orbit of length \(q\), which cannot map onto an orbit of three blocks. The inertia image on blocks is not a three-cycle.</p>
+<p>Suppose it is a transposition. Its fixed block must contain all the nonunit roots: their inertia orbits have length one or three, both odd. With \(t\) and \(a\) as above, its residue is <span class="named-equation">\[b\equiv-4+t-a+3\pmod q,
+ \qquad 3b\equiv-1\pmod q.\]</span> Consequently \(q\) divides <span class="named-equation">\[-2+3(t-a)\in\{-2,1,4\},\]</span> which is impossible.</p>
+<p>Thus inertia fixes all three blocks. The same orbit representatives give integers \(v_i\in[-6,5]\), all congruent to \(b\) modulo \(q\), with <span class="named-equation">\[v_1+v_2+v_3=-1.\]</span> For \(q\ge13\), the interval has length eleven, smaller than \(q\), so all three integers are equal, a contradiction. For \(q=11\), the congruence \(3b\equiv-1\) gives \(b\equiv7\). The only integer in \([-6,5]\) congruent to seven is \(-4\); hence all three \(v_i\) would be \(-4\), with sum \(-12\), again a contradiction. This explicitly resolves the endpoint prime \(11\). ◻</p>
+</div>
+<p id="tdc-the-exact-smooth-number-enumeration"><strong>The exact smooth-number enumeration</strong></p>
+<p>The preceding continuation established the following complete list, replayed by <code>smooth_pairs.py</code>: <span id="tdc-part2-eq-list"></span><span class="named-equation">\[
+\begin{split}
+ \{x\ge2:x^2-1\text{ is }7\text{-smooth}\}
+ =\{&2,3,4,5,6,7,8,9,11,13,15,17,19,26,29,31,\\
+ &41,49,55,71,97,99,127,161,244,251,449,4801,8749\}.
+\end{split}\tag{1}\]</span> We recall why this finite computation is exhaustive. Write \(x^2-Dy^2=1\), where \(D>1\) is squarefree and divides \(210\). The case \(D=1\) gives \((x-y)(x+y)=1\) and is impossible for \(x\ge2\). For each of the fifteen possible \(D\), let \(u+v\sqrt D\) be the least positive Pell unit. Every solution is its \(s\)th power, \(x_s+y_s\sqrt D=(u+v\sqrt D)^s\).</p>
+<p>For \(q\in\{2,3,5,7\}\), let \(t_q\) be the first index with \(q\mid y_{t_q}\). Reduction of the powers of this unit modulo \(q\) shows that precisely the multiples of \(t_q\) have \(q\mid y_s\). The binomial expansion for odd \(q\) and the identity \(y_{2s}=2x_sy_s\) for \(q=2\) give <span class="named-equation">\[v_q(y_s)=v_q(y_{t_q})+v_q(s/t_q)\qquad(t_q\mid s).\]</span> Indeed at an index with \(q\mid y_s\) the coefficient \(x_s\) is a unit; taking a \(q\)th power raises the valuation of the irrational coefficient by exactly one, and taking a power prime to \(q\) preserves it. At two the first even \(y_s\) has odd \(x_s\), and the doubling identity gives the same rule. Therefore a \(7\)-smooth term satisfies <span class="named-equation">\[y_s\le Cs,\qquad
+             C=\prod_{q\in\{2,3,5,7\}}q^{v_q(y_{t_q})}.\]</span> The exact script finds each \(t_q\) within the first \(32\) terms, checks every one of those terms, and verifies \(y_{33}>33C\) for each \(D\). Since \(y_{s+1}>2y_s\), no later index can satisfy \(y_s\le Cs\). This proves <a href="#tdc-part2-eq-list">(1)</a> with a rigorous stopping bound.</p>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#tdc-part2-thm-odd">4</a>.</em> Assume a nontrivial three-block system exists. Necessarily \(3\mid n-4\), so \(n\equiv1\pmod3\). By Lemmas <a href="#tdc-part2-lem-two">5</a> and <a href="#tdc-part2-lem-three">6</a>, both \(n-2\) and \(n-3\) are \(7\)-smooth. Put \(x=2n-5\). Then <span class="named-equation">\[x^2-1=4(n-3)(n-2)\]</span> is \(7\)-smooth, so \(x\) appears in <a href="#tdc-part2-eq-list">(1)</a>. Oddness of \(n\) gives \(x\equiv1\pmod4\), and \(n\equiv1\pmod3\) gives \(x\equiv0\pmod3\). Thus \(x\equiv9\pmod{12}\). The only entry of <a href="#tdc-part2-eq-list">(1)</a> in that class is \(x=9\), which gives \(n=7\). But then \(d=3\), and a partition into three blocks has singleton blocks and is trivial. This is the required contradiction. ◻</p>
+</div>
+<h3 id="tdc-products-of-at-most-three-wild-cycles">Products of at most three wild cycles</h3>
+<div id="tdc-part2-lem-threecycles" class="lemma math-block">
+<p><strong>Lemma 7</strong>.  <em>Suppose \(p\ge11\), \(m\ge2\) divides \(p-1\), and \(0\le j\le3\). Then the Galois group of \(f_{mp+j}\) contains a permutation which is a product of \(r\) disjoint \(p\)-cycles, for some \(1\le r\le3\), and fixes all its other roots.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> All centers belong to \(\mathbb F_p\), so <span class="named-equation">\[c_\zeta^p=c_\zeta/B_j(\zeta).\]</span> The parameter lines belonging to distinct \(B_j\)-values lie in distinct eigenspaces of the \(\mathbb F_p\)-linear operator \(T(c)=c^p\). They are therefore independent. For a fixed nonzero \(B\)-value, the equation \(c^p=c/B\) has a one-dimensional solution space over \(\mathbb F_p\), so all parameters with this value are proportional. Each rational function \(B_j\) has degree three. Thus a given value occurs at no more than three centers.</p>
+<p>At least one ordinary center exists. This is immediate from the bound of two exceptions if \(m\ge4\). For \(m=2\), the values of \(\phi_j(-1)\) are \(-20/3,-4/3,4/3,20/3\), all nonzero for \(p\ge11\). For \(m=3\), at a primitive cube root \(\zeta\) the values are \(9\zeta/2,3\zeta/2,-3\zeta^2/2,-9\zeta^2/2\), again nonzero.</p>
+<p>Select any \(B_j\)-value occurring among ordinary centers. Character independence supplies a wild inertia element acting nontrivially on precisely the \(r\) ordinary clusters with that value and trivially on all other clusters. Because the corresponding characters are nonzero and proportional, its action on each selected cluster is a \(p\)-cycle. The tame fields can be fixed independently. This gives the required permutation. ◻</p>
+</div>
+<div id="tdc-part2-lem-twocycles" class="lemma math-block">
+<p><strong>Lemma 8</strong>.  <em>Suppose \(p\ge11\) is prime, \(p\equiv2\pmod3\), \(m\ge2\) divides \(p+1\), and \(0\le j\le3\). Then the Galois group of \(f_{mp+j}\) contains a permutation which is a product of \(r\) disjoint \(p\)-cycles, for some \(1\le r\le2\), and fixes every other root.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> All centers belong to \(\mathbb F_{p^2}\), with \(\zeta^p=\zeta^{-1}\). Write \(c_j=1\) for \(j=0,3\) and \(c_j=3\) for \(j=1,2\). Direct multiplication in the table of \(B_j\) gives <span class="named-equation">\[N_j(\zeta):=B_j(\zeta)B_j(\zeta^{-1})
+       =\frac{(2-\zeta-\zeta^{-1})^3}{c_j^2}\in\mathbb F_p^\times.\]</span> The ordinary residue parameters therefore satisfy <span class="named-equation">\[c_\zeta^{p^2}=c_\zeta/N_j(\zeta).\]</span> Indeed \(\phi_j(\zeta)\in\mathbb F_{p^2}\) and \(a_\zeta^{p-1}=B_j(\zeta)\), so raising the parameter formula to the \(p^2-1\) power gives precisely \(N_j(\zeta)^{-1}\).</p>
+<p>Cubing is bijective on \(\mathbb F_p\) because \(p\equiv2\pmod3\). Thus two centers have equal \(N_j\)-values if and only if they have equal traces \(\zeta+\zeta^{-1}\). The latter equality holds if and only if the centers are equal or inverse: they are roots of the same polynomial \(X^2-(\zeta+\zeta^{-1})X+1\). Every \(N_j\)-value consequently occurs at at most two centers.</p>
+<p>The parameters for distinct \(N_j\)-values lie in distinct eigenspaces of the \(\mathbb F_p\)-linear operator \(T^2(c)=c^{p^2}\), and those eigenspaces form a direct sum. Choose one value occurring among ordinary centers. There is at least one such center by exactly the small-\(m\) checks and the two-exception bound used in Lemma <a href="#tdc-part2-lem-threecycles">7</a>. On the parameter span for that value choose an \(\mathbb F_p\)-linear functional nonzero on one parameter, and extend it by zero on the spans for all the other values. The exact character-relation theorem realizes this functional by a wild inertia element. It acts nontrivially on at least one and at most two ordinary clusters, acts trivially on all other ordinary clusters, and fixes all tame root fields. This is the required permutation. ◻</p>
+</div>
+<h3 id="tdc-excluding-odd-degree-blocks-of-size-three">Excluding odd-degree blocks of size three</h3>
+<div id="tdc-part2-lem-triples" class="lemma math-block">
+<p><strong>Lemma 9</strong>.  <em>Let \(p\ge11\) be prime, let \(m\ge2\) divide \(p-1\), and let \(0\le j\le3\). If \(n=mp+j\) is odd, the Galois action of \(f_n\) has no nontrivial block system with block size three.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Assume such a system exists. Then \(3\mid n-4\). Every ordinary inertia cluster has length \(p>3\). Under wild inertia its image on blocks must consequently have size \(p\), with one root in each of these blocks. Each contributing cluster has a character whose kernel is the stabilizer of one of these blocks. Therefore all three clusters contributing to a given block have proportional wild characters.</p>
+<p>All centers lie in \(\mathbb F_p\). In this case two ordinary characters are proportional exactly when the corresponding \(B_j\)-values agree: their parameters satisfy \(c^p=c/B_j(\zeta)\), and each nonzero eigenspace has dimension one over \(\mathbb F_p\). Since \(B_j\) has degree three, each ordinary \(B_j\)-fiber therefore contains exactly three centers.</p>
+<p>For \(j=0,1\) put \(u=\zeta\), and for \(j=2,3\) put \(u=\zeta^{-1}\). Then respectively <span class="named-equation">\[B_2(1/u)=B_1(u),\qquad B_3(1/u)=B_0(u).\]</span> A complete three-element fiber of \(B_0\) or \(B_1\) has sum three: after clearing denominators, its defining cubic is <span class="named-equation">\[(u-1)^3+v=0\quad\text{or}\quad (u-1)^3-3vu=0,\]</span> whose coefficient of \(u^2\) is \(-3\) and whose leading coefficient is one. Let \(e\in\{0,1,2\}\) be the number of exceptional centers, and let \(u_1,\ldots,u_e\) be their transformed values. The ordinary centers partition into these complete fibers, so <span id="tdc-part2-eq-relations"></span><span class="named-equation">\[
+ m-1-e\equiv0\pmod3,
+ \qquad m\equiv e-\sum_{i=1}^{e}u_i\pmod p.\tag{2}\]</span> The second identity follows by summing all \(m\)th roots of unity: the ordinary sum is \(-1-\sum u_i\), while each three-element fiber contributes three, making that sum \(m-1-e\) modulo \(p\).</p>
+<p>If \(e=0\), <a href="#tdc-part2-eq-relations">(2)</a> gives \(p\mid m\), impossible.</p>
+<p>Suppose \(e=1\). Then \(m\equiv2\pmod3\). For \(j=0\) or \(3\), the condition \(mp+j-4\equiv0\pmod3\) forces \(p\equiv2\pmod3\). Cubing is then injective on \(\mathbb F_p\), so \(B_0\), and hence also \(B_3\) after inversion, has no fiber of size three. For \(j=1\), the same congruence forces \(p=3\), again impossible.</p>
+<p>The only remaining possibility with \(e=1\) is \(j=2\). Oddness of \(n\) forces \(m\) odd, so \(m\equiv5\pmod6\) and \(m\ge5\). The transformed exceptional value satisfies <span class="named-equation">\[u_1^2-5u_1-2=0\pmod p.\]</span> From <a href="#tdc-part2-eq-relations">(2)</a>, \(u_1\equiv1-m\pmod p\), whence <span class="named-equation">\[p\mid m^2+3m-6.\]</span> Write \(m^2+3m-6=pt\) with \(t>0\). Because \(m\mid p-1\) and \(m\) is odd, one has \(p\ge2m+1\). Reduction modulo \(m\) gives \(t\equiv-6\pmod m\). For \(m\ge17\), <span class="named-equation">\[t\le\frac{m^2+3m-6}{2m+1}<m-6,\]</span> since the difference after multiplication by \(2m+1\) is \(m(m-14)>0\). This is smaller than the least positive integer congruent to \(-6\) modulo \(m\), a contradiction. The remaining \(m\equiv5\pmod6\) are \(5\) and \(11\). Their quadratic values are \(34\) and \(148\); their only prime divisors at least eleven are \(17\) and \(37\), respectively. Neither is one modulo the corresponding \(m\). Thus \(e=1\) is impossible.</p>
+<p>Finally suppose \(e=2\). Then \(3\mid m\), so \(p\equiv1\pmod3\), and \(3\mid mp+j-4\) forces \(j=1\). The two exceptional values are the roots of \(u^2-5u-2\), hence have sum five. Equation <a href="#tdc-part2-eq-relations">(2)</a> gives \(m\equiv-3\pmod p\). Since \(1\le m<p\), this means \(m=p-3\). But \(m\mid p-1\) would imply \(m\mid2\), contrary to \(3\mid m\). All cases are excluded. ◻</p>
+</div>
+<h3 id="tdc-packing-with-two-exceptional-centers">Packing with two exceptional centers</h3>
+<div id="tdc-part2-lem-packing2" class="lemma math-block">
+<p><strong>Lemma 10</strong>.  <em>Let \(p\ge11\), \(n=mp+j\), \(0\le j\le3\), and \(p\nmid m\). Suppose a block system for the Galois action has block size \(b\ge p\) and \(\ell\ge4\) blocks, and that every ordinary inertia orbit of length \(p\) is contained in one block. Then no such block system exists.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(e\le2\) be the number of exceptional centers. Put \(m-1=\ell q+r\), where \(0\le r<\ell\). Since \(b\ge p\) and \(b\ell=mp+j-4<mp\), one has \(\ell<m\) and \(q\ge1\). Each block contains at most \(q\) ordinary clusters. There are \(m-1-e\) ordinary clusters, so \(r\le e\). If block \(i\) contains \(q-t_i\) such clusters, then <span class="named-equation">\[\sum_i t_i=e-r,\qquad
+ b-(q-t_i)p=t_ip+R,\qquad
+ R=\frac{(r+1)p+j-4}{\ell}.\]</span> A block containing an ordinary inertia orbit is fixed by inertia. There are at most \(e-r\le2\) blocks containing no such orbit.</p>
+<p>For \(e=0\) all blocks are fixed and their remaining capacity is \(R=(p+j-4)/\ell<p-4\), so the central orbit cannot fit. For \(e=1,r=1\), all blocks are fixed and \(R=(2p+j-4)/\ell<p-1\), so the exceptional orbit cannot fit. For \(e=1,r=0\), there is one deficient block; even if it is empty of ordinary clusters, it is the only such block and hence is fixed. Every other block has capacity \(R\le(p-1)/4<p-4\) left. The central and exceptional orbits would both have to lie in the deficient block, whose capacity \(p+R<2p-5\) is insufficient.</p>
+<p>It remains to consider \(e=2\). If \(r=2\), all blocks are fixed and \(R=(3p+j-4)/\ell\le(3p-1)/4<p-1\), excluding an exceptional orbit. If \(r=1\), there is one deficient block and again every block is fixed. The remaining capacity in a full block is at most \((2p-1)/4<p-1\), so both exceptional orbits must lie in the deficient block. Its capacity is \(p+R<2p-2\), impossible.</p>
+<p>Finally suppose \(r=0\), so \(\sum t_i=2\) and \(R\le(p-1)/4\). If one block has deficiency two, every block is fixed (there is at most one empty block). The central orbit and both exceptional orbits must all lie in that block, but their total length \(3p-6\) exceeds its capacity \(2p+R\) for \(p\ge11\). Otherwise two blocks have deficiency one. If they are individually fixed, all three large orbits must be put into these two blocks. Some block must contain two, whose total length is at least \(2p-5>p+R\). If the two deficient blocks are interchanged by inertia, they must both be empty of ordinary clusters. The central orbit has odd length \(p-4\), so cannot map onto an orbit of two blocks. It must lie in a fixed block, where the remaining capacity is \(R<p-4\). This last contradiction completes the proof. ◻</p>
+</div>
+<h3 id="tdc-all-divisors-of-p1">All divisors of \(p+1\)</h3>
+<div id="tdc-part2-norm-main" class="theorem math-block">
+<p><strong>Theorem 11</strong>.  <em>For every prime \(p\ge3\), every \(m\ge2\) dividing \(p+1\), and every \(0\le j\le3\), the polynomial \(f_{mp+j}\) is irreducible. Its Galois group is \(\mathrm{PGL}_2(\mathbb F_5)\) on six points at \(mp+j=10\); otherwise it is \(A_{mp+j-4}\) when \(mp+j\) is an even square, and \(S_{mp+j-4}\) in every other case. In particular all four polynomials \(f_{p(p+1)+j}\) have symmetric Galois group for every prime \(p\ge3\).</em></p>
+</div>
+<p>Throughout the main argument let \(p\ge11\) and \(m\mid p+1\). The unit centers \(\zeta\in\mu_m\setminus\{1\}\) satisfy \(\zeta^p=\zeta^{-1}\). Use the local functions \(\phi_j\) and \(B_j\) from Section 1. An ordinary center has \(\phi_j(\zeta)\ne0\) and gives a local wild character with residue parameter <span class="named-equation">\[c_\zeta=-\phi_j(\zeta)/a_\zeta^p,
+ \qquad a_\zeta^{p-1}=B_j(\zeta).\]</span> The choice of \(a_\zeta\) changes \(c_\zeta\) only by an element of \(\mathbb F_p^\times\). The exact character-relation theorem identifies the relations among the wild characters with the \(\mathbb F_p\)-linear relations among these residue parameters.</p>
+<div id="tdc-part2-norm-ordinary" class="lemma math-block">
+<p><strong>Lemma 12</strong>.  <em>Every noncentral unit center is ordinary. The remaining local inertia orbits have lengths \(p-4\) and \(j\), the latter omitted when \(j=0\); all these remaining root fields are tame.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If a center \(\zeta\ne\pm1\) were exceptional, both \(\zeta\) and \(\zeta^{-1}=\zeta^p\) would be zeros of the quadratic numerator \(aX^2+bX+c\) left after canceling \(X-1\) from \(\phi_j\). Subtracting its reciprocal gives <span class="named-equation">\[X^2(aX^{-2}+bX^{-1}+c)-(aX^2+bX+c)
+                  =(c-a)(X^2-1).\]</span> The four differences \(c-a\) are \(9,-3,-3,-9\), nonzero modulo \(p\). This is impossible at \(\zeta\ne\pm1\). At \(-1\) the four values of \(\phi_j\) are \(-20/3,-4/3,4/3,20/3\), also nonzero. The local normal form now gives exactly \(m-1\) ordinary orbits of size \(p\), together with the stated two tame orbits. ◻</p>
+</div>
+<p>Put \(u_\zeta=2-\zeta-\zeta^{-1}\), and set \(c_j=1\) for \(j=0,3\) and \(c_j=3\) for \(j=1,2\). Then <span id="tdc-part2-norm-norm"></span><span class="named-equation">\[
+ N_j(\zeta):=B_j(\zeta)B_j(\zeta^{-1})
+       =u_\zeta^3/c_j^2,\qquad
+ c_\zeta^{p^2}=c_\zeta/N_j(\zeta).\tag{3}\]</span> A given \(N_j\)-value has at most six centers: at most three values of \(u\), and at most two inverse centers for each value. The value belonging to \(-1\), when this center occurs, has at most five centers.</p>
+<div id="tdc-part2-norm-lines" class="lemma math-block">
+<p><strong>Lemma 13</strong>.  <em>A wild-character line occurs at at most three centers, except possibly when \(p=103\) and \(j\in\{0,3\}\), when it occurs at at most five centers.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(T(c)=c^p\). Frobenius takes the parameter line of \(\zeta\) to that of \(\zeta^{-1}\). This follows directly from the parameter formula, because \(a_\zeta^p\) is an allowed choice of the root defining the parameter at \(\zeta^{-1}\). If a line is not fixed by \(T\), the inverse centers lie on a distinct line of equal multiplicity, in the same \(N_j\)-fiber. The bound of six centers gives multiplicity at most three.</p>
+<p>Now suppose the line is fixed by \(T\). Its centers are closed under inversion. For \(\zeta\ne\pm1\), the parameters at \(\zeta\) and \(\zeta^{-1}\) are proportional precisely when <span class="named-equation">\[\phi_j(\zeta^{-1})^2B_j(\zeta)
+          -\phi_j(\zeta)^2B_j(\zeta^{-1})=0.\]</span> Indeed the two \((p-1)\)st powers of the parameters are respectively \(\phi_j(\zeta^{-1})/(\phi_j(\zeta)B_j(\zeta^{-1}))\) and \(\phi_j(\zeta)/(\phi_j(\zeta^{-1})B_j(\zeta))\). Direct expansion reduces the displayed condition to \(Q_j(u)=0\), where <span class="named-equation">\[Q_0(u)=Q_3(u)=4u^3+8u^2+33u-36,
+ \qquad Q_1(u)=Q_2(u)=u^2+3u+36.\]</span> More explicitly, the left side equals <span class="named-equation">\[\frac{(\zeta-1)^5(\zeta+1)}{\zeta^3}\,
+ \begin{cases}
+ Q_0(u)/36,&j=0,\\
+ Q_1(u)/108,&j=1,\\
+ -Q_1(u)/108,&j=2,\\
+ -Q_0(u)/36,&j=3.
+ \end{cases}\]</span></p>
+<p>All centers on one line have the same \(N_j\)-value, and hence the same cube \(u^3\). Two distinct roots \(u,v\) of \(Q_1\) cannot have the same cube: that would give \((u+v)^2=uv\), whereas the sum and product are \(-3\) and \(36\), forcing \(p\mid27\).</p>
+<p>For \(Q_0\), fix \(u^3=N\). Its roots must satisfy \(8u^2+33u+4N-36=0\), so there are at most two such values. If two distinct values \(u,v\) occur, equality of their cubes gives \((u+v)^2=uv\). The quadratic then yields <span class="named-equation">\[u+v=-33/8,\qquad uv=1089/64,\qquad N=1377/32.\]</span> But \(u^3+v^3=-2(u+v)^3\) also gives \(N=35937/512\). Thus \(p\) divides <span class="named-equation">\[35937-16\cdot1377=13905=3^3\cdot5\cdot103.\]</span> For \(p\ge11\) the only possibility is \(p=103\). Consequently a \(T\)-fixed line contains at most one inverse pair, or at most two pairs at this exceptional prime and these two offsets, together with at most the single center \(-1\). These are exactly the asserted bounds. ◻</p>
+</div>
+<div id="tdc-part2-norm-packets" class="lemma math-block">
+<p><strong>Lemma 14</strong>.  <em>Suppose a nontrivial block system has block size \(b<p\). Then the number of centers on each wild-character line is a multiple of \(b\). In particular <span class="named-equation">\[b\mid m-1,\qquad b\mid p+j-4.\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Over the tame extension in the local normal form, wild inertia has elementary abelian image \(W\). It has exactly the ordinary \(p\)-element clusters as its nontrivial root orbits and fixes all other roots. The image of an ordinary orbit on blocks has size one or \(p\). Size one is impossible because \(b<p\). Thus it is a \(p\)-element block orbit, and the ordinary cluster contributes one root to each block in it.</p>
+<p>No root fixed by \(W\) can belong to a moved block. Consequently each such block orbit is filled by exactly \(b\) ordinary clusters. Their stabilizers in \(W\) are the common block stabilizer, so their nonzero characters have the same kernel and are proportional over \(\mathbb F_p\). Hence every character line contains a multiple of \(b\) centers. There are \(m-1\) centers in total, giving \(b\mid m-1\). Combining this with \(b\mid d=mp+j-4\) gives \(b\mid p+j-4\). ◻</p>
+</div>
+<div id="tdc-part2-norm-no3" class="lemma math-block">
+<p><strong>Lemma 15</strong>.  <em>There is no nontrivial block system of block size three.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Assume such a system exists. By Lemma <a href="#tdc-part2-norm-packets">14</a>, each character line, and therefore each \(N_j\)-fiber, has a number of centers divisible by three.</p>
+<p>First let \(m\) be odd. Every center occurs in an inverse pair, because neither \(1\) nor \(-1\) occurs among these centers. Every nonempty \(N_j\)-fiber therefore has an even cardinality divisible by three and at most six, so has exactly six centers. Its three distinct values of \(u\) are all the roots of \(U^3-c_j^2N_j\), so their sum is zero. Summing \(u\) over all centers consequently gives zero. On the other hand <span id="tdc-part2-norm-sum"></span><span class="named-equation">\[
+ \sum_{\zeta\in\mu_m\setminus\{1\}}u_\zeta
+    =2(m-1)-\sum_{\zeta\ne1}\zeta-\sum_{\zeta\ne1}\zeta^{-1}
+    =2m\ne0\pmod p.\tag{4}\]</span> This is a contradiction.</p>
+<p>Let \(m\) be even. The fiber containing \(-1\) has odd cardinality at most five and divisible by three, so has exactly three centers. These are \(-1\) and one inverse pair. The line multiplicities are divisible by three, so all three belong to one character line. For the inverse pair’s trace parameter \(u\), this forces both \(u^3=64\) and \(Q_j(u)=0\). The exact integer resultants are <span class="named-equation">\[\operatorname{Res}(Q_0,U^3-64)=-3893760=-2^9 3^2 5\cdot13^2,
+ \qquad
+ \operatorname{Res}(Q_1,U^3-64)=31744=2^{10}\cdot31.\]</span> For \(j=0,3\), the only possible prime is thus \(p=13\). But no even divisor \(m\) of \(14\) satisfies \(3\mid m-1\). For \(j=1,2\), the only possible prime is \(p=31\); then \(p+j-4\) is \(28\) or \(29\), contrary to Lemma <a href="#tdc-part2-norm-packets">14</a>. Both cases are impossible. ◻</p>
+</div>
+<div id="tdc-part2-norm-primitive" class="lemma math-block">
+<p><strong>Lemma 16</strong>.  <em>The Galois action is primitive.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Irreducibility gives transitivity. Suppose a nontrivial block system exists, with size \(b\) and number \(\ell\). If \(b<p\), Lemmas <a href="#tdc-part2-norm-lines">13</a> and <a href="#tdc-part2-norm-packets">14</a> give \(b\le3\), except possibly \(b=4,5\) when \(p=103\) and \(j=0,3\). Those two sizes cannot divide \(p+j-4\), which is \(99\) or \(102\). Size two is excluded by parity for odd \(n\) and by the previous uniform theorem for even \(n\). Lemma <a href="#tdc-part2-norm-no3">15</a> excludes size three.</p>
+<p>It remains that \(b\ge p\). Then \(\ell=d/b<m\le p+1\). Equality \(\ell=p\) is impossible because \(p\nmid d\), so \(\ell<p\). Every ordinary inertia orbit of size \(p\) is therefore contained in one block. Write \(m-1=\ell q+r\), \(0\le r<\ell\). Since \(d<mp\), each block contains at most \(q\) such clusters. The \(m-1\) ordinary clusters force \(r=0\) and exactly \(q\) in each block. All blocks are therefore fixed by inertia. Their remaining capacity is <span class="named-equation">\[\frac{p+j-4}{\ell}<p-4
+                        \qquad(p\ge11,\ \ell\ge2).\]</span> The central inertia orbit of length \(p-4\) cannot fit in any block. This final contradiction proves primitivity. ◻</p>
+</div>
+<div id="tdc-part2-norm-cycles" class="lemma math-block">
+<p><strong>Lemma 17</strong>.  <em>The Galois group contains an element consisting of \(r\) disjoint \(p\)-cycles and fixed points, for some \(1\le r\le5\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The parameters belonging to different \(N_j\)-values lie in distinct eigenspaces of \(T^2\), by <a href="#tdc-part2-norm-norm">(3)</a>. Each such eigenspace has dimension two over \(\mathbb F_p\), because it is the root space of \(X^{p^2}-N_j^{-1}X\). Choose a nonempty \(N_j\)-fiber and let \(V\) be its parameter span. If \(\dim V=1\), all its centers lie on one character line, so there are at most five by Lemma <a href="#tdc-part2-norm-lines">13</a>. A nonzero functional on \(V\) selects all of them. If \(\dim V=2\), choose a nonzero functional vanishing on one of its parameters. At least one other parameter is not killed, and at most five centers remain from the fiber of size at most six. Extend the functional by zero on all other eigenspaces. The exact character theorem realizes it by an element of wild inertia, fixing the tame fields, with precisely the required cycle decomposition. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#tdc-part2-norm-main">11</a>.</em> For \(p\ge11\), apply Lemmas <a href="#tdc-part2-norm-primitive">16</a> and <a href="#tdc-part2-norm-cycles">17</a>. The resulting element has at least \(d-(m-1)p=p+j-4\ge7\) fixed points. The classical Jordan–Manning–Saxl criterion says that a primitive group containing \(r\) disjoint \(p\)-cycles, with \(1\le r\le5\), \(p>r\), and more than \(r+1\) fixed points, contains the alternating group. The cases through four cycles follow from Manning’s extensions of Jordan’s theorem [<a href="#tdc-ref-part2-norm-manning">4</a>], and the five-cycle case follows from Saxl [<a href="#tdc-ref-part2-norm-saxl">5</a>]. The precise sufficient bounds are recorded in [<a href="#tdc-ref-part2-norm-unger">6</a>, Theorem 3]. Thus \(A_d\le\mathop{\mathrm{Gal}}(f_n/\mathbb Q)\). The already proved discriminant identity and the Meyl–Watson–Ljunggren classification show that the discriminant is a square exactly when \(n\) is an even square, giving the asserted exact group.</p>
+<p>For \(p=3,5,7\), one has \(m\le p+1\) and \(n\le59\). The exact finite certificates for every \(6\le n\le150\) cover all these parameters, including the sextic \(n=10\). They also independently cover \(p=11\), since then \(n\le135\). Finally \(p(p+1)\) has \(p\)-adic valuation one, and \(p^2<p(p+1)+2<(p+1)^2\). The other two indices are odd, and all four exceed ten. Their groups are symmetric. ◻</p>
+</div>
+<h3 id="tdc-completion-of-the-galois-calculation">Completion of the Galois calculation</h3>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#tdc-part2-thm-split">1</a>.</em> The case \(m\mid p+1\) is Theorem <a href="#tdc-part2-norm-main">11</a>. Suppose now \(m\mid p-1\) and first take \(p\ge11\). Irreducibility gives transitivity. For even \(n\), the earlier uniform block exclusions rule out block sizes two and three and systems with two or three blocks. For odd \(n\), size two and two blocks are impossible by parity, Lemma <a href="#tdc-part2-lem-triples">9</a> excludes size three, and Theorem <a href="#tdc-part2-thm-odd">4</a> excludes three blocks. Thus every nontrivial block system has size \(b\ge4\) and number \(\ell\ge4\).</p>
+<p>Take the product of \(r\le3\) prime cycles from Lemma <a href="#tdc-part2-lem-threecycles">7</a>. It has order \(p\) and moves \(rp\) points. If it moved blocks, it would move at least \(p\) blocks and at least \(pb>rp\) points. Thus it fixes all blocks. Each nontrivial orbit has size \(p\), forcing \(b\ge p\). Consequently \(\ell<m\le p-1<p\). Every ordinary inertia orbit of size \(p\) must lie in one block, and Lemma <a href="#tdc-part2-lem-packing2">10</a> gives a contradiction. The action is primitive.</p>
+<p>The same element has \(k=d-rp\ge p+j-4\ge7\) fixed points. If \(r=1\), Jordan’s prime-cycle theorem gives \(A_d\le G\). If \(r=2\), Theorem 2 of Liebeck [<a href="#tdc-ref-part2-liebeck">1</a>] gives \(k\)-fold primitivity, hence at least sixfold transitivity. If \(r=3\), his Theorem 3 gives \((k-1)\)-fold primitivity, with that same consequence. The prime-size orbits have size \(p\ge11\), so the size and primitivity hypotheses hold. A finite six-transitive group contains the alternating group; see the complete exceptional list in [<a href="#tdc-ref-part2-jones">2</a>, Section 2]. Alternatively, all three cases follow directly from the Jordan–Manning–Saxl criterion recorded in [<a href="#tdc-ref-part2-norm-unger">6</a>, Theorem 3]. Lemma <a href="#tdc-part2-lem-discsquare">3</a> now gives the exact group.</p>
+<p>For \(p=3,5,7\) and \(m\mid p-1\), one has \(n\le45\). The exact finite certificate theorem applies, including \(n=10\). ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Corollary <a href="#tdc-part2-cor-quadratic">2</a>.</em> Use \(m=p-1\) in the theorem. For \(j=0\), \(p(p-1)\) is nonsquare because its \(p\)-adic valuation is one. For \(j=2\), <span class="named-equation">\[(p-1)^2<p(p-1)+2<p^2\qquad(p\ge3),\]</span> so this even index is nonsquare as well. For \(j=1,3\) the index is odd. None of the four indices equals ten: they are \(6,7,8,9\) for \(p=3\), and at least twenty for \(p\ge5\). Every group is therefore symmetric.</p>
+<p>For the second assertion use \(m=p+1\), with \(p\ge3\). The even index \(p(p+1)\) again has \(p\)-adic valuation one, and the other even index satisfies <span class="named-equation">\[p^2<p(p+1)+2<(p+1)^2.\]</span> The two remaining indices are odd; all four exceed ten. Lemma <a href="#tdc-part2-lem-discsquare">3</a> therefore gives symmetric groups in these four families too. ◻</p>
+</div>
+<h3 id="tdc-a-uniform-bound-on-character-multiplicities">A uniform bound on character multiplicities</h3>
+<p>The following additional observation identifies a concrete obstruction for the unrestricted family. It is not used to assert unrestricted primitivity.</p>
+<div id="tdc-part2-lem-fiber" class="lemma math-block">
+<p><strong>Lemma 18</strong>.  <em>For \(p\ge5\), two ordinary centers have the same wild-character line if and only if they have the same value of <span class="named-equation">\[H_j(X)=\frac{\phi_j(X)^{p-1}}{B_j(X)^p}.\]</span> This rational map has degree at most \(2p+1\). Consequently no character line occurs at more than \(2p+1\) ordinary centers.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The parameters satisfy \(c_\zeta^{p-1}=\phi_j(\zeta)^{p-1}/B_j(\zeta)^p\). Two nonzero elements have the same \((p-1)\)st power exactly when their quotient belongs to \(\mathbb F_p^\times\). Write \(\phi_j(X)=\epsilon_j(X-1)Q_j(X)/(6X^j)\), where \(Q_j\) has degree two, and \(B_j(X)=\delta_j(X-1)^3/(c_jX^j)\). After cancellation \(H_j\) is a nonzero constant times <span class="named-equation">\[\frac{X^jQ_j(X)^{p-1}}{(X-1)^{2p+1}}.\]</span> Its numerator has degree \(2p-2+j\le2p+1\), proving the claim. ◻</p>
+</div>
+<div id="tdc-part2-cor-blockbound" class="corollary math-block">
+<p><strong>Corollary 19</strong>.  <em>Let \(n\ge6\). If a prime \(p\ge11\) divides exactly once one of \(n,n-1,n-2,n-3\), then every nontrivial block system for \(f_n\) has block size at most \(2p+1\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(W\) be the elementary abelian wild inertia group over \(F\). Its nontrivial root orbits are the ordinary clusters of size \(p\); all roots in the remaining tame clusters are fixed. Suppose a block of size \(b\) is moved by \(W\). Its orbit has size \(p\): this follows by mapping the \(W\)-orbit of any root in it to the orbit of the block. Each ordinary cluster contributing to that block contributes exactly one point. Moreover the kernel of its character is the stabilizer of that block in \(W\). Thus all \(b\) contributing clusters have proportional characters, and Lemma <a href="#tdc-part2-lem-fiber">18</a> gives \(b\le2p+1\).</p>
+<p>If instead \(b>2p+1\), every block is fixed by \(W\), so each ordinary cluster is wholly in a block. The previously proved two-block exclusion for even \(n\), parity for odd \(n\), and the three-block exclusion for both parities give at least four blocks, and Lemma <a href="#tdc-part2-lem-packing2">10</a> gives a contradiction. This proves the bound. ◻</p>
+</div>
+<h2 id="tdc-references">References</h2>
+<p id="tdc-ref-part2-liebeck"><strong>[1]</strong> M. W. Liebeck, <em>Extensions of a theorem of Jordan on primitive permutation groups</em>, J. Austral. Math. Soc. Ser. A <strong>34</strong> (1983), 155–171, Theorems 2 and 3. <a href="https://doi.org/10.1017/S1446788700023181" class="uri">https://doi.org/10.1017/S1446788700023181</a>.</p>
+<p id="tdc-ref-part2-jones"><strong>[2]</strong> G. A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bull. Aust. Math. Soc. <strong>89</strong> (2014), 159–165. <a href="https://arxiv.org/abs/1209.5169" class="uri">https://arxiv.org/abs/1209.5169</a>.</p>
+<p id="tdc-ref-part2-gyory"><strong>[3]</strong> K. Győry, <em>On the diophantine equation \(n(n+1)\cdots(n+k-1)=bx^l\)</em>, Acta Arith. <strong>83</strong> (1998), 87–92, p. 90. <a href="https://doi.org/10.4064/aa-83-1-87-92" class="uri">https://doi.org/10.4064/aa-83-1-87-92</a>.</p>
+<p id="tdc-ref-part2-norm-manning"><strong>[4]</strong> W. A. Manning, <em>On the order of primitive groups</em>, Trans. Amer. Math. Soc. <strong>10</strong> (1909), 247–258; <em>On the order of primitive groups, II</em>, ibid. <strong>16</strong> (1915), 139–147. <a href="https://doi.org/10.1090/S0002-9947-1909-1500836-9" class="uri">https://doi.org/10.1090/S0002-9947-1909-1500836-9</a>. <a href="https://doi.org/10.2307/1988714" class="uri">https://doi.org/10.2307/1988714</a>.</p>
+<p id="tdc-ref-part2-norm-saxl"><strong>[5]</strong> J. Saxl, <em>On a theorem of Jordan and Manning</em>, J. London Math. Soc. (2) <strong>15</strong> (1977), 437–444. <a href="https://doi.org/10.1112/jlms/s2-15.3.437" class="uri">https://doi.org/10.1112/jlms/s2-15.3.437</a>.</p>
+<p id="tdc-ref-part2-norm-unger"><strong>[6]</strong> W. R. Unger, <em>Fast detection of giant permutation groups</em>, 2019, Theorem 3. <a href="https://arxiv.org/abs/1905.09431" class="uri">https://arxiv.org/abs/1905.09431</a>.</p>
+<h2 id="tdc-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

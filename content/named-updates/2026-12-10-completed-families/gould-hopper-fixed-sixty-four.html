@@ -1,0 +1,64 @@
+<p class="named-proof-overview"><a href="gould-hopper-complete-arithmetic.html">Gould–Hopper polynomials: complete irreducibility and exact arithmetic</a> · Chapter 11. The theorem and equation numbers agree with the revised manuscript.</p>
+<h2 id="ghc-gh64sp-chapter">11. Completing the fixed Gould–Hopper specializations through folded degree sixty-four</h2>
+<p>The previously proved Atlas theorem gives the full generic arithmetic group for every \(9\le m\le64\), every \(d\ge2\), and every \(0\le r<d\) [<a href="#ghc-ref-gh64sp-atlas">12</a>]. We use that theorem as an explicit prior input and prove that the fixed values \(y=1\) and \(y=-1\) attain its group throughout this entire range. The proof covers every prime-interval exception with an exact local certificate. The upstream proof, its certificate file and its complete verifier are included with this chapter, separately from the new specialization certificates.</p>
+<p>Put \(n=md+r\) and <span class="named-equation">\[g(Z)=\sum_{i=0}^{m}\frac{n!}{(m-i)!(di+r)!}Z^i,
+ \qquad R(X,y)=y^mg(X^d/y).\]</span></p>
+<div id="ghc-gh64sp-main" class="theorem math-block">
+<p><strong>Theorem 11.1</strong>.  <em>For every \(9\le m\le64\), \(d\ge2\), \(0\le r<d\), and \(\varepsilon\in\{1,-1\}\), the degree-\(md\) polynomial <span class="named-equation">\[R(X,\varepsilon)
+                 =\varepsilon^m g(X^d/\varepsilon)\]</span> is irreducible over \(\mathbb Q\) and has exact Galois group <span class="named-equation">\[\boxed{(C_d)^m\rtimes
+        \bigl(S_m\times(\mathbb Z/d\mathbb Z)^\times\bigr)}.\]</span> Its order is \(d^m m!\varphi(d)\) and its natural action is \((i,j)\mapsto(\sigma(i),uj+v_i)\). There are no exceptional orders or residue classes.</em></p>
+</div>
+<h3 id="ghc-the-precise-prior-input">The precise prior input</h3>
+<p>The Atlas theorem [<a href="#ghc-ref-gh64sp-atlas">12</a>] establishes <span id="ghc-gh64sp-prior"></span><span class="named-equation">\[
+ \operatorname{Gal}(g/\mathbb Q)=S_m,
+ \qquad K\cap\mathbb Q(\zeta_d)=\mathbb Q,
+ \qquad
+ \operatorname{Gal}(R/\mathbb Q(y))
+      =(C_d)^m\rtimes(S_m\times U_d)\tag{11.1}\]</span> for every parameter in the present theorem. Here \(K\) is the splitting field of \(g\) and \(U_d=(\mathbb Z/d\mathbb Z)^\times\). Its proof uses an Eisenstein prime, an \((m-1)\)-root cluster and a prime-width Newton edge to apply Jordan’s theorem. An explicit prime lemma supplies all three for \(d\ge298\). Its finite verification covers exactly \(2,478,112\) remaining pairs, with \(1,328\) exceptions and \(2,121\) complete modular factorizations. Every factor is certified by Rabin’s criterion; odd Frobenius at primes congruent to one modulo \(d\) proves cyclotomic disjointness in the exceptions. The one residual generic norm obstruction, at \((n,d)=(40,4)\), is checked by exact discriminant arithmetic.</p>
+<p>For reproducibility, the supplied original files are</p>
+<blockquote>
+<p>upstream/scripts/research_gould_hopper_sixth.py<br />
+upstream/content/named-updates/2026-12-08-sixth/<br />
+gould-hopper-certificates.json</p>
+</blockquote>
+<p>and the corresponding original proof HTML. Thus <a href="#ghc-gh64sp-prior">(11.1)</a> is a specific proved input with its finite proof data, rather than a conjectural statement about all Gould–Hopper orders.</p>
+<h3 id="ghc-two-specialization-mechanisms">Two specialization mechanisms</h3>
+<p>First suppose that \((n-d,n]\) contains a prime \(q\). We have \(q>m,d\) and \(2q>n\). Therefore the core is Eisenstein at \(q\). The specialization criterion of Theorem <a href="gould-hopper-eisenstein-specialization.html#ghc-sp-main">2.1</a> applies to every rational \(q\)-adic unit \(c\), in particular \(c=1,-1\). Combined with <a href="#ghc-gh64sp-prior">(11.1)</a>, it proves the required full arithmetic group.</p>
+<p>For completeness, the relevant local mechanism is as follows. At \(q\), the core splitting field has exact tame ramification index \(m\). Adjoining \(\zeta_d\) and \(d\)th roots of root ratios is unramified: all ratios are units and \(q\nmid d\). In the resulting generic constant field \(M\), every core root has normalized valuation one. Hence \(X^d-cu_m\) is Eisenstein over the completion of \(M\) when \(c\) is a \(q\)-adic unit. Its degree is exactly \(d\), so the specialized splitting field has the same degree and the same root action as the generic one. This argument does not assume that the individual root classes were already independent in the core field.</p>
+<p>The second mechanism deals with the cases where the terminal interval is empty.</p>
+<div id="ghc-gh64sp-cluster" class="lemma math-block">
+<p><strong>Lemma 11.2</strong> (A coprime cluster).  <em>Assume \(\operatorname{Gal}(g)=S_m\) and put \(F=K(\zeta_d)\). Suppose a prime \(p\nmid d\), \(p>m\), satisfies <span class="named-equation">\[\bigl(v_p(c_0),\ldots,v_p(c_m)\bigr)
+       =(\underbrace{1,\ldots,1}_{k},0,\ldots,0),
+ \qquad1\le k<m,\]</span> and the complementary reduction \(h(Z)=Z^{-k}g(Z)\bmod p\) is separable. If \(\gcd(k,d)=1\), then for every rational \(p\)-adic unit \(c\) the classes \(cu_1,\ldots,cu_m\) are independent in \(F^\times/F^{\times d}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The nonzero constant term of \(h\) and its separability give an unramified unit-root factor. The zero-root factor is Eisenstein of degree \(k\). Its splitting extension is tame because \(p>m\), and its inertia is a \(k\)-cycle, with exact ramification index \(k\). Adjoining \(\zeta_d\) remains unramified. Thus the normalized valuations of the \(cu_i\) are \(k\) ones and \(m-k\) zeros.</p>
+<p>In a relation \(\prod_i(cu_i)^{a_i}\in F^{\times d}\), all sums of \(k\) distinct exponents vanish modulo \(d\): conjugation by the full \(S_m\) moves the cluster to every \(k\)-element subset. Comparing two subsets which differ in one element makes all \(a_i\) equal to a common value \(a\). Then \(ka=0\) modulo \(d\), and the coprimality assumption gives \(a=0\). ◻</p>
+</div>
+<p>If also \(K\cap\mathbb Q(\zeta_d)=\mathbb Q\), the lemma and Kummer theory give splitting-field degree \(d^m m!\varphi(d)\). The natural root action then realizes the full group in the theorem. In particular this applies to \(c=1,-1\).</p>
+<h3 id="ghc-a-finite-and-complete-list-of-terminal-gaps">A finite and complete list of terminal gaps</h3>
+<p>For every real \(x\ge1361\), there is a prime in <span id="ghc-gh64sp-prime"></span><span class="named-equation">\[
+                              (x,65x/64].\tag{11.2}\]</span> For \(x\ge89693\) this follows from Dusart’s Proposition 5.4 [<a href="#ghc-ref-ref-dusart">10</a>], since \(\log^3(89693)>64\). For the bounded bridge, an exact sieve through \(90000\) checks all \(8,471\) consecutive prime pairs \(p<p'\) with \(1361\le p\le89693\), and verifies \(64p'\le65p\). For a real \(x\) between consecutive primes, the next prime gives <a href="#ghc-gh64sp-prime">(11.2)</a>. The sieve passes the analytic endpoint, so all real \(x\ge1361\) are covered.</p>
+<p>If \(n-d\ge1361\), apply this lemma with \(x=n-d\). Since \(m\le64\) and \(r<d\), <span class="named-equation">\[n<65d,
+        \qquad \frac{65}{64}(n-d)<n.\]</span> The prime supplied by the lemma lies in \((n-d,n]\). Consequently a missing terminal prime can occur only when \((m-1)d<1361\). It is enough to enumerate the finite ranges <span id="ghc-gh64sp-finite"></span><span class="named-equation">\[
+ 9\le m\le64,\qquad
+ 2\le d\le\left\lfloor\frac{1360}{m-1}\right\rfloor,
+ \qquad0\le r<d.\tag{11.3}\]</span> These ranges contain exactly \(108,786\) pairs. The verifier enumerates every one and finds exactly \(696\) missing terminal intervals. Every gap satisfies \(d\le33\) and \(n\le1360\).</p>
+<p>For each of these \(696\) pairs, the new certificate file records a single prime \(p\), a cluster size \(k\) coprime to \(d\), and the full complementary reduction \(h\). The verifier checks the following from the defining factorial coefficients:</p>
+<ol>
+<li><p>\(p\) is prime, \(p>\max(m,d)\), \(2p>n\), and \(p\le n\);</p></li>
+<li><p>the coefficient valuations are exactly \(k\) ones followed by \(m+1-k\) zeros, with \(1\le k<m\);</p></li>
+<li><p>\(g\bmod p=Z^k h\), \(h(0)\ne0\), and \(\gcd(h,h')=1\);</p></li>
+<li><p>\(\gcd(k,d)=1\).</p></li>
+</ol>
+<p>The largest certificate prime is \(1319\) and the largest complementary degree is nine. All of these are short exact polynomial calculations; no finite-field factorization oracle is needed. The exact set of parameter triples in the ledger is matched with the independently recomputed gap set.</p>
+<p>For example, at \((m,d,r)=(9,3,1)\) the terminal interval \((25,28]\) contains no prime, but <span class="named-equation">\[g_{9,3,1}(Z)\equiv Z^8(Z+14)\pmod{23},
+                \qquad\gcd(8,3)=1.\]</span> At the largest exceptional order, \((m,d,r)=(41,33,7)\), one has \(n=1360\) and the terminal interval \((1327,1360]\) is empty. Nevertheless <span class="named-equation">\[g_{41,33,7}(Z)\equiv Z^{40}(Z+454)\pmod{1297},
+             \qquad\gcd(40,33)=1.\]</span> The same coprime-cluster argument applies to both, as it does to every recorded exception.</p>
+<p>For all parameters outside this finite gap set, the terminal-prime specialization mechanism applies. For every pair inside it, Lemma <a href="#ghc-gh64sp-cluster">11.2</a> and <a href="#ghc-gh64sp-prior">(11.1)</a> give the full group. These two cases exhaust all orders and residues, proving Theorem <a href="#ghc-gh64sp-main">11.1</a> completely.</p>
+<p id="ghc-exact-new-verification-files-"><strong>Exact new verification files.</strong></p>
+<p><code>gh64_specialization_certificates.json</code> contains all \(696\) cluster certificates. <code>gh64_specialization_verify.py</code> checks every prime-gap inequality, all \(108,786\) bounded parameters, the exact list of \(696\) exceptions, and all coefficient, separability and coprimality assertions. It uses only the Python standard library. These files complement the separately included upstream verification of the generic theorem; neither stage uses an empirical Galois-group identification.</p>
+<h2 id="ghc-references">References</h2>
+<p id="ghc-ref-ref-dusart"><strong>[10]</strong> P. Dusart, <em>Explicit estimates of some functions over primes</em>, Ramanujan J. <strong>45</strong> (2018), 227–251. <a href="https://doi.org/10.1007/s11139-016-9839-4">doi:10.1007/s11139-016-9839-4</a>.</p>
+<p id="ghc-ref-gh64sp-atlas"><strong>[12]</strong> Khai-Hoan Nguyen-Dang, <em>Gould–Hopper polynomials: complete groups through folded degree sixty-four</em>, Polynomial Arithmetic Atlas, 8 December 2026. <a href="gould-hopper-sixty-four-bands.html" class="uri">gould-hopper-sixty-four-bands.html</a>. The exact upstream verifier and certificate ledger were retrieved from the author’s repository on 10 December 2026.</p>
+<h2 id="ghc-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

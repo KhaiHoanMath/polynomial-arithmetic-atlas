@@ -1,0 +1,208 @@
+<h2 id="bub-overview">Overview</h2>
+<p>For the terminating Bateman polynomial \(Z_n(X)={}_2F_2(-n,n+1;1,1;X)\), every factor over \(\mathbb Q_2\) has degree divisible by \(2^{v_2(n)}\). The proof uses an exact expansion in squares of derivatives of a reversed Laguerre polynomial, followed by a uniform valuation estimate and Krasner’s lemma. The theorem has no upper bound on the binary exponent. Combined with a fully reproduced odd-prime Wronskian argument, it proves irreducibility and full symmetric Galois groups in unbounded prime-power-offset families. Four explicit families with every positive exponent are recorded. The only finite base for the uniform local theorem is checked in all thirty-two required residue classes. Small-degree Galois groups and all seed discriminants are independently certified by a standalone integer-arithmetic verifier. No assertion of irreducibility in every Bateman degree is made.</p>
+<h2 id="bub-bdu-sec">A uniform binary factor-degree theorem for Bateman polynomials</h2>
+<p>We continue to write <span class="named-equation">\[Z_n(X)=\sum_{j=0}^n\frac{(-1)^j(n+j)!}{(n-j)!(j!)^3}X^j,
+ \qquad P_n(z)=z^nZ_n(2/z).\]</span> The change of variable \(X=2/z\) preserves root fields and factor degrees; zero is not a root of either polynomial. The argument in this section removes the upper bound on the binary divisibility parameter. Its main step is an exact expansion in squares of derivatives of a reversed Laguerre polynomial.</p>
+<div id="bub-bdu-main" class="theorem math-block">
+<p><strong>Theorem 1.1</strong>.  <em>Let \(n\ge1\) and let \(Q=2^{v_2(n)}\). Every irreducible factor of \(Z_n\) over \(\mathbb Q_2\) has degree divisible by \(Q\). In particular, the same divisibility holds for the degree of every rational factor.</em></p>
+</div>
+<p>We give the uniform proof for \(Q\ge8\) first. The two small base cases are treated at the end of the proof. Throughout, \(v=v_2\) is normalized by \(v(2)=1\), and \(s(j)\) is the number of ones in the binary expansion of a nonnegative integer \(j\).</p>
+<h3 id="bub-the-ordinary-binary-polygon">The ordinary binary polygon</h3>
+<p>Write \(n=R_1+\cdots+R_b\), where \(R_1>\cdots>R_b\) are powers of two. The Newton polygon of \(P_n\) has one segment of width \(R_i\) and slope \(-2/R_i\) for every \(i\). Here is a direct verification. The coefficient of \(z^{n-j}\) has valuation <span class="named-equation">\[s(j)+v\binom nj+v\binom{n+j}j
+ =3s(j)+s(n-j)-s(n+j)\ge2s(j).\]</span> At every partial sum \(j=R_1+\cdots+R_i\) equality holds, because the binary additions of \(n-j\) and \(2j\) have no carries. Between two successive such sums, every nonendpoint has at least one more binary one than the left endpoint; the displayed lower bound lies strictly above the joining segment. These are therefore all vertices.</p>
+<p>Suppose now that \(Q=2^{v(n)}\ge8\), put \(L=Q/2\), and write \(n=2m\). Then \(v(m)=d\) with \(L=2^d\) and \(d\ge2\). There are exactly \(2L\) roots of \(P_n\) of valuation \(1/L\). Every other polygon segment has reduced slope denominator divisible by \(2L\). It is enough to prove that this distinguished packet of \(2L\) roots is irreducible over \(\mathbb Q_2\).</p>
+<h3 id="bub-an-exact-expansion-in-derivative-squares">An exact expansion in derivative squares</h3>
+<p>Define <span class="named-equation">\[F(z)=\frac{4P_{2m}(z)}{P_{2m}(0)},\qquad
+ H(z)=H_m(z)=2\sum_{j=0}^m
+       \frac{(-1)^j(m^{\underline j})^2}{2^j j!}z^j,\]</span> where \(m^{\underline j}=m(m-1)\cdots(m-j+1)\). Thus \(H\) is a nonzero scalar multiple of \(z^mL_m(2/z)\).</p>
+<div id="bub-bdu-squares" class="lemma math-block">
+<p><strong>Lemma 1.2</strong>.  <em>For every integer \(m\ge1\), <span id="bub-bdu-identity"></span><span class="named-equation">\[
+ F(z)=\sum_{k=0}^m
+ \frac{(-2)^kz^{2k}}{k!\prod_{i=1}^k(4m-2i+1)}
+                   \bigl(H^{(k)}(z)\bigr)^2.\tag{1.1}\]</span> The empty product is one.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(\theta=z\,d/dz\) and <span class="named-equation">\[\mathcal L_m=2\theta(4m+1-\theta)+z(2m-\theta)^3.\]</span> The coefficient recurrence for \(F\) is <span class="named-equation">\[g_0=4,\qquad
+ 2j(4m-j+1)g_j+(2m-j+1)^3g_{j-1}=0,\]</span> so \(\mathcal L_mF=0\). Also <span class="named-equation">\[2\theta H+z(m-\theta)^2H=0,
+ \qquad H_m^{(k)}=\frac{(-1)^k(m^{\underline k})^2}{2^k}H_{m-k}.\]</span> The second-order equation is equivalently <span id="bub-bdu-lagode"></span><span class="named-equation">\[
+ z^2H''+\bigl((1-2m)z+2\bigr)H'+m^2H=0.\tag{1.2}\]</span> Direct differentiation, using this equation, gives <span class="named-equation">\[\mathcal L_m\bigl(z^{2k}H_{m-k}^2\bigr)
+ =4k(4m-2k+1)z^{2k}H_{m-k}^2
+   +2(m-k)^4z^{2k+2}H_{m-k-1}^2.\]</span> For \(k=m\), the second term is absent. Hence the polynomial <span class="named-equation">\[\sum_{k=0}^m
+ \frac{(-1)^k(m^{\underline k})^4}
+ {2^k k!\prod_{i=1}^k(4m-2i+1)}z^{2k}H_{m-k}^2\]</span> is annihilated by \(\mathcal L_m\), by cancellation of successive terms. It has degree at most \(2m\) and constant coefficient four. The displayed recurrence uniquely determines a polynomial of degree at most \(2m\) with these properties. Substituting the derivative formula now proves <a href="#bub-bdu-identity">(1.1)</a>. ◻</p>
+</div>
+<h3 id="bub-a-uniform-derivative-estimate">A uniform derivative estimate</h3>
+<p>Write \(H(z)=\sum h_jz^j\) and retain \(L=2^d\), \(v(m)=d\), \(e=d+1\). Then <span id="bub-bdu-hval"></span><span class="named-equation">\[
+ v(h_j)=1-s(j)+2v\binom mj.\tag{1.3}\]</span> For \(j>0\), the identity \(j\binom mj=m\binom{m-1}{j-1}\) shows that \(v\binom mj\ge\max(0,d-v(j))\).</p>
+<div id="bub-bdu-derivative" class="lemma math-block">
+<p><strong>Lemma 1.3</strong>.  <em>The following assertions hold.</em></p>
+<ol>
+<li><p><em>\(h_0=2\), \(v(h_L)=0\), and \(v(h_j)+j/L\ge2\) for \(j\ne0,L\).</em></p></li>
+<li><p><em>For every \(j\ge1\), <span class="named-equation">\[v(h_j)+v(j)+j/L\ge e,\]</span> with equality only at \(j=L\).</em></p></li>
+<li><p><em>If \(\beta\) is any root in the width-\(L\) Newton packet of \(H\), then \([\mathbb Q_2(\beta):\mathbb Q_2]=L\), \(v(\beta)=1/L\), and <span id="bub-bdu-derivativebound"></span><span class="named-equation">\[
+ v(H'(\beta))=e-1/L,\qquad
+ v(H^{(k)}(\beta))\ge e-k/L+v((k-1)!)\quad(k\ge1).\tag{1.4}\]</span> Moreover, <span id="bub-bdu-unitrelation"></span><span class="named-equation">\[
+ -2/\beta^L\equiv h_L\pmod{\beta^2}.\tag{1.5}\]</span></em></p></li>
+</ol>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write \(j=bL+r\), where \(0\le r<L\). If \(r>0\), then \(s(j)=s(b)+s(r)\), \(v(j)=v(r)\) and \(s(r)+v(r)\le d\). Consequently <span class="named-equation">\[v(h_j)+v(j)+j/L
+ \ge 1+2d-s(b)-s(r)-v(r)+b+r/L
+ \ge e+b-s(b)+r/L>e.\]</span> If \(r=0\) and \(b\ge1\), the same expression is at least \(e+b-s(b)+v(b)\); equality is possible only at \(b=1\). At \(j=L\), \(\binom mL\) is odd, as follows either by cancelling the factorial valuations or by binary carries. This proves the second assertion.</p>
+<p>For the first assertion, when \(0<j<L\) the same calculation gives \(v(h_j)\ge d+1-v(j)\ge2\). When \(j=bL\), \(b\ge2\), it gives \(v(h_j)+j/L\ge1+b-s(b)\ge2\). When \(b\ge1\) and \(r>0\), it gives \(v(h_j)+j/L\ge2+b-s(b)+r/L>2\). Thus the line joining \((0,1)\) to \((L,0)\) is a Newton edge, with exactly \(L\) roots of valuation \(1/L\). Its reduced denominator \(L\) makes that packet irreducible.</p>
+<p>In \(H'(\beta)\) the monomial from \(j=L\) has uniquely least valuation, giving the first identity in <a href="#bub-bdu-derivativebound">(1.4)</a>. For general \(k\), use <span class="named-equation">\[j^{\underline k}=j(k-1)!\binom{j-1}{k-1}\]</span> and the second assertion, term by term. Finally, \(H(\beta)=0\) and the first assertion give \(-2/\beta^L=h_L+O(2)\), which implies <a href="#bub-bdu-unitrelation">(1.5)</a>. ◻</p>
+</div>
+<p>Put \(K=\mathbb Q_2(\beta)\). The minimal polynomial of \(\beta\) is Eisenstein, and \(\mathcal O_K=\mathbb Z_2[\beta]\). The latter assertion also follows directly: in a basis expansion \(\sum_{j=0}^{L-1}a_j\beta^j\), the nonzero summands have distinct fractional parts of their valuations, so integrality is equivalent to \(a_j\in\mathbb Z_2\) for every \(j\). In particular every unit square is congruent to one modulo \(\beta^2\).</p>
+<h3 id="bub-the-nonsquare-residue-at-a-laguerre-root">The nonsquare residue at a Laguerre root</h3>
+<p>Set <span class="named-equation">\[U=\frac{F(\beta)}{8H'(\beta)^2},\qquad
+ A=4m-1,\quad B=4m-3.\]</span> At \(\beta\), equation <a href="#bub-bdu-lagode">(1.2)</a> says \(\beta^2H''(\beta)=-\bigl(2+(1-2m)\beta\bigr)H'(\beta)\). The terms \(k=1,2\) in <a href="#bub-bdu-identity">(1.1)</a>, after division by \(8H'(\beta)^2\), therefore sum exactly to <span class="named-equation">\[\frac{1+(1-2m)\beta+(m-1)^2\beta^2}{AB}.\]</span> For \(k\ge3\), <a href="#bub-bdu-derivativebound">(1.4)</a> bounds the valuation of the normalized term below by <span class="named-equation">\[\begin{aligned}
+ &k-v(k!)-3+2v((k-1)!)+2/L\\
+ &\qquad=2k-s(k)-2v(k)-3+2/L\ge2/L.
+ \end{aligned}\]</span> The last inequality holds at \(k=3,4\) by inspection. For \(k\ge5\), use \(s(k)+v(k)\le k-1\) and \(v(k)\le k-2\); it is then strict. It follows that <span id="bub-bdu-u"></span><span class="named-equation">\[
+ U\equiv\frac{1+(1-2m)\beta}{AB}
+     \equiv1+\beta\pmod{\beta^2}.\tag{1.6}\]</span> All rational coefficients in the first expression are odd units. By <a href="#bub-bdu-unitrelation">(1.5)</a>, <span id="bub-bdu-nonsquare"></span><span class="named-equation">\[
+ \frac{-2U}{\beta^L}\equiv1+\beta\pmod{\beta^2}.\tag{1.7}\]</span> Thus \(-2U\) is not a square in \(K\).</p>
+<h3 id="bub-a-two-root-disk-and-its-irreducibility">A two-root disk and its irreducibility</h3>
+<p>The remaining step compares \(F\) to its constant value at \(\beta\) on a sufficiently small disk. Put <span class="named-equation">\[s_0=\beta^{3L/2},\qquad v(s_0)=3/2.\]</span> Congruences for polynomials in an auxiliary variable \(T\) in this paragraph mean coefficientwise congruences in \(\mathcal O_K[T]\); their valuation is the minimum valuation of their coefficients. The Taylor bound <a href="#bub-bdu-derivativebound">(1.4)</a> gives <span class="named-equation">\[\frac{H(\beta+s_0T)}{H'(\beta)s_0T}
+       \equiv1\pmod\beta,\]</span> because its coefficient of \(T^{k-1}\), for \(k\ge2\), has valuation at least <span class="named-equation">\[(k-1)(3/2-1/L)-v(k)\ge1/L.\]</span> Here \(v(k)\le k-1\) and \(L\ge4\) suffice. Squaring gives <span id="bub-bdu-hsquared"></span><span class="named-equation">\[
+ \frac{H(\beta+s_0T)^2}{H'(\beta)^2s_0^2}
+          \equiv T^2\pmod{\beta^2}.\tag{1.8}\]</span></p>
+<p>Let \(E=F-H^2\). We bound its variation by using the exact expansion <a href="#bub-bdu-identity">(1.1)</a>. Put \(g_k(z)=z^kH^{(k)}(z)\) for \(k\ge1\). The coefficient estimates in Lemma <a href="#bub-bdu-derivative">1.3</a> imply <span class="named-equation">\[v(g_k(\beta))\ge e+v((k-1)!).\]</span> Also, coefficientwise in \(T\), <span id="bub-bdu-gvariation"></span><span class="named-equation">\[
+ v\bigl(g_k(\beta+s_0T)-g_k(\beta)\bigr)
+ \ge e+v(k!)+3/2-1/L.\tag{1.9}\]</span> Indeed the monomial \(h_jj^{\underline k}z^j\) changes by \(h_jj^{\underline k}\beta^j((1+(s_0/\beta)T)^j-1)\). For every \(\ell\ge1\), <span class="named-equation">\[v\binom j\ell\ge v(j)-v(\ell),\qquad
+ \ell(3/2-1/L)-v(\ell)\ge3/2-1/L.\]</span> Combining this with \(v(h_j)+v(j)+j/L\ge e\) and \(v(j^{\underline k})\ge v(k!)\) proves <a href="#bub-bdu-gvariation">(1.9)</a>. The sum \(g_k(\beta+s_0T)+g_k(\beta)\) has valuation at least \(e+v((k-1)!)+1\): its constant part has that bound, and the variation in <a href="#bub-bdu-gvariation">(1.9)</a> has a strictly larger bound.</p>
+<p>Let \(E_k\) denote the \(k\)-th term of \(E\) in <a href="#bub-bdu-identity">(1.1)</a>. The coefficient outside its square has valuation \(k-v(k!)\). Factoring the difference of squares and dividing by \(H'(\beta)^2\) now gives <span class="named-equation">\[v\left(\frac{E_k(\beta+s_0T)-E_k(\beta)}{H'(\beta)^2}\right)
+ \ge k+v((k-1)!)+5/2+1/L
+ \ge7/2+1/L>3+2/L.\]</span> Summing over \(k\ge1\) and using \(E(\beta)=F(\beta)\) proves <span id="bub-bdu-quadratic"></span><span class="named-equation">\[
+ \Psi(T):=\frac{F(\beta+s_0T)}{H'(\beta)^2s_0^2}
+ \equiv T^2+\frac{8U}{\beta^{3L}}\pmod{\beta^2}.\tag{1.10}\]</span> In particular \(\Psi\in\mathcal O_K[T]\), and its reduction modulo \(\beta\) has degree two with nonzero constant coefficient. The Newton polygon therefore gives exactly two roots \(T\) with \(v(T)\ge0\); both have valuation zero.</p>
+<p>Neither root lies in \(K\). Otherwise <a href="#bub-bdu-quadratic">(1.10)</a> would make \(-8U/\beta^{3L}\) a square modulo \(\beta^2\). But <span class="named-equation">\[\frac{-8U}{\beta^{3L}}
+ =\frac{-2U}{\beta^L}\left(\frac2{\beta^L}\right)^2,\]</span> and its first factor is \(1+\beta\) modulo \(\beta^2\) by <a href="#bub-bdu-nonsquare">(1.7)</a>; the second factor is a unit square.</p>
+<p>Finally, every other root \(\beta'\) of \(H\) satisfies \(v(\beta-\beta')\le1+1/L\). Indeed in the Taylor expansion of \(H\) at \(\beta\), the linear term is uniquely least whenever \(v(z-\beta)>1+1/L\), because <span class="named-equation">\[(k-1)(v(z-\beta)-1/L)>v(k)\qquad(k\ge2).\]</span> For either of the two roots \(\alpha\) of \(F\) just constructed, \(v(\alpha-\beta)=3/2>1+1/L\). Krasner’s lemma gives \(K\subseteq\mathbb Q_2(\alpha)\). Since \(\alpha\notin K\), its degree over \(\mathbb Q_2\) is at least \(2L\). It lies in the distinguished packet, which contains only \(2L\) roots. The packet is therefore irreducible. This proves Theorem <a href="#bub-bdu-main">1.1</a> for \(Q\ge8\). The standard Newton-polygon and Krasner results used here are stated, for example, in Milne [<a href="#bub-ref-milneant">4</a>, Propositions 7.44 and 7.60].</p>
+<h3 id="bub-the-two-small-base-cases">The two small base cases</h3>
+<p>For \(Q=1\) the assertion is automatic. For \(Q=2\), suppose \(n=2a\) with \(a\) odd, and put \(J(y)=F(2y)/4\). The ordinary polygon makes \(J\) integral, with \(J(y)\equiv1+y^2\pmod2\). We claim \(J(1)\equiv2\pmod4\). The constant, linear and quadratic coefficients of \(J\) are, respectively, <span class="named-equation">\[1,\qquad -2a^2,\qquad\frac{a^2(2a-1)^3}{4a-1},\]</span> whose sum is \(2\) modulo four. For degrees three, four and five, their valuations are at least \(2+3v(a-1)\), \(3v(a-1)\) and \(1+2v(a-1)\), respectively, whenever those coefficients exist; all are at least two. For higher degrees the ordinary polygon, or the coefficient formula, gives valuation at least two. Hence \(J(1+y)\) has a Newton edge joining \((0,1)\) to \((2,0)\), and its two roots in the distinguished packet form an irreducible quadratic. All other binary packets have even slope denominators.</p>
+<p>For \(Q=4\), the already established uniform degree-four obstruction may be used directly. For completeness it also has the following small exact certificate. Write \(n=4+8t\) and <span class="named-equation">\[\phi_t=z^2+4z+c_t,\qquad
+ c_t=\begin{cases}10&t\text{ even},\\2&t\text{ odd}.
+ \end{cases}\]</span> Use the coefficient-continuity argument of Appendix <a href="#bub-bdu-quarticappendix">A</a> with \(e=2\), \(L=2\), \(D=24\), \(T=8\), and \(M_0=7\). The finite coefficient bounds have \(\min b_j=-4\) and \(\min(2b_j+j)=4\). For every representative \(n_0=4+8t_0\), \(0\le t_0<32\), exact monic division gives <span class="named-equation">\[F_{n_0}=\sum_i h_i\phi_{t_0}^i,\quad\deg h_i<2,
+ \qquad W(h_0)=13/2,\quad W(h_1)=4,\quad W(h_2)=0.\]</span> The verifier <code>check_bateman_uniform.py</code> checks all thirty-two identities modulo \(2^{14}\) after scaling by \(2^4\), and checks the two coefficient-bound minima. Continuity extends them to all \(t\). The weighted-division argument then gives \(v(\phi_t(\alpha))=13/4\) on the width-four packet; its root field has degree divisible by four. This proves the remaining base case.</p>
+<h3 id="bub-consequences-for-prime-power-offsets">Consequences for prime-power offsets</h3>
+<p>Combining Theorem <a href="#bub-bdu-main">1.1</a> with the odd-prime degree and discriminant formulas proved in Section <a href="#bub-bdu-oddprime">3</a> <a href="#bub-bd1632-oddinput">(3.1)</a> gives the following complete families, with no upper bound on \(Q\).</p>
+<div id="bub-bdu-offsets" class="corollary math-block">
+<p><strong>Corollary 1.4</strong>.  <em>Let \(Q\) be any power of two, let \(p\) be an odd prime, and suppose <span class="named-equation">\[r\ge1,\qquad0\le a<Q,\qquad2a<p,\qquad Q\mid p^r+a.\]</span> Then \(Z_{p^r+a}\) is irreducible over \(\mathbb Q\). If \(p\nmid\Delta_a\), it has full symmetric group whenever \(r\) is odd, or whenever \(r\) is even and \((\Delta_a/p)=-1\). The group assertion uses alternating-group containment in degrees at least eight and the exact small-degree certificates below.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The odd-prime polygon supplies a local irreducible factor of degree \(p^r\). A proper rational factorization must therefore have a nonconstant factor of degree at most \(a\). Theorem <a href="#bub-bdu-main">1.1</a> makes its degree a positive multiple of \(Q\), contradicting \(a<Q\). The stated discriminant conditions exclude the alternating group by <a href="#bub-bd1632-oddinput">(3.1)</a>, and give the asserted symmetric group. ◻</p>
+</div>
+<p>For example, for every \(e\ge3\), every odd prime \(p>2(2^e-1)\) and every \(r\ge1\), the polynomial <span class="named-equation">\[\boxed{Z_{p^{\,2^{e-2}r}+2^e-1}}\]</span> is irreducible. This follows from the exponent of \((\mathbb Z/2^e\mathbb Z)^\times\), which divides \(2^{e-2}\) for \(e\ge3\). More uniformly the exponent \(2^{e-1}r\) works for every \(e\ge1\). The full symmetric group follows under the corresponding displayed seed-discriminant condition, rather than from irreducibility alone.</p>
+<p>For every \(e\ge3\), the primes \(p\equiv1\pmod{2^e}\) satisfying \(p>2(2^e-1)\) and \(p\nmid\Delta_{2^e-1}\) have Dirichlet density \(1/\varphi(2^e)\). For each such prime, the entire family <span class="named-equation">\[\boxed{\operatorname{Gal}(Z_{p^{2r+1}+2^e-1}/\mathbb Q)
+       =S_{p^{2r+1}+2^e-1}\qquad(r\ge0)}\]</span> is therefore determined completely. The excluded primes form a finite set, so these are infinite collections of prime bases at every binary offset, with no bound on \(e\).</p>
+<p>An additional exact seed calculation supplies one further family with every exponent, even or odd. Its certificate is <span class="named-equation">\[\Delta_{127}\equiv20\pmod{257},\qquad20^{128}\equiv256\pmod{257}.\]</span> Since \(257\equiv1\pmod{128}\) and \(2\cdot127<257\), it follows that <span class="named-equation">\[\boxed{\operatorname{Gal}(Z_{257^r+127}/\mathbb Q)
+       =S_{257^r+127}\qquad(r\ge1).}\]</span></p>
+<h2 id="bub-bdu-separable">Separability in every degree</h2>
+<p>Every \(Z_n\) has \(n\) distinct positive real roots. Here is a direct proof, also ensuring that none of the seed discriminants used below vanishes. The ordinary Laguerre polynomial satisfies Rodrigues’ identity <span class="named-equation">\[L_n(x)=\frac{e^x}{n!}\frac{d^n}{dx^n}(e^{-x}x^n).\]</span> Integration by parts \(n\) times gives \(\int_0^\infty q(x)L_n(x)e^{-x}\,dx=0\) whenever \(\deg q<n\). All boundary terms vanish. If \(L_n\) had fewer than \(n\) sign-changing zeros on \((0,\infty)\), multiply it by the product of their linear factors. The resulting integrand would have constant nonzero sign, contradicting this orthogonality. Thus its \(n\) zeros are positive and simple.</p>
+<p>Coefficient comparison gives the exact identity <span class="named-equation">\[Z_n(x)=\frac1{n!}\frac{d^n}{dx^n}\bigl(x^nL_n(x)\bigr).\]</span> The polynomial \(x^nL_n(x)\) has a zero of multiplicity \(n\) at zero and \(n\) positive simple zeros. At each differentiation, Rolle’s theorem gives one positive zero between zero and the first positive zero, and one between each pair of successive positive zeros. Together with the remaining zero at the origin these account for the full degree, so all positive zeros are simple. Induction through \(n\) differentiations proves the assertion. In particular \(\Delta_n\ne0\) for every \(n\).</p>
+<h2 id="bub-bdu-oddprime">Odd-prime factors and discriminants</h2>
+<p>This section supplies the odd-prime input in full. It reconstructs the finite Wronskian argument in the Atlas chapter <em>Bateman polynomials: prime-power offsets and exact groups</em>, credited there to Khai-Hoan Nguyen-Dang [<a href="#bub-ref-atlasoffsets">1</a>]. It is included to make the group conclusions independent of an unstated discriminant assertion. Put \(\Delta_n=\operatorname{disc}Z_n\), with \(\Delta_0=\Delta_1=1\).</p>
+<div id="bub-bdu-odd" class="theorem math-block">
+<p><strong>Theorem 3.1</strong>.  <em>Let \(p\) be an odd prime, \(r\ge1\), \(P=p^r\), \(h=(P-1)/(p-1)\), and \(0\le2a<p\). The Newton polygon of \(Z_{P+a}\) has vertices <span class="named-equation">\[(0,0),\qquad(P,-h),\qquad(P+a,-h).\]</span> The last vertex is omitted when \(a=0\). There is an irreducible \(p\)-adic factor of degree \(P\). The factor consisting of the other \(a\) roots, normalized to constant coefficient one, reduces to \(Z_a\) modulo \(p\). If \(p\nmid\Delta_a\), then <span id="bub-bd1632-oddinput"></span><span class="named-equation">\[
+ v_p(\Delta_{P+a})=Pr-(P+2a-1)h,
+ \qquad
+ [\Delta_{P+a}]=[(-1)^{(P-1)/2}p^r\Delta_a]\tag{3.1}\]</span> in \(\mathbb Q_p^\times/\mathbb Q_p^{\times2}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write \(c_j=c_j(P+a)\) for the coefficient of \(X^j\) in \(Z_{P+a}\), and \(v=v_p\). For \(1\le j\le a\), the coefficient is a unit. For \(a<j<P\), direct cancellation gives <span class="named-equation">\[v(c_j)=r-v(j)-v(j!)+
+       \sum_{u=1}^a\bigl(v(j+u)-v(j-u)\bigr).\]</span> The interval from \(j-a\) to \(j+a\) has length less than \(p\), so it contains at most one multiple of \(p\). Any negative contribution from the displayed sum, or from \(v(j)\), is at most \(r-1\). Therefore <span class="named-equation">\[v(c_j)\ge1-v(j!),\qquad
+ v(c_j)+jh/P\ge1+\frac{s_p(j)-j/P}{p-1}>0.\]</span> Here \(s_p\) denotes the base-\(p\) digit sum. Also \(v(c_P)=-h\), and for \(1\le k\le a\), <span id="bub-bdu-ratio"></span><span class="named-equation">\[
+ \frac{c_{P+k}}{c_{P+k-1}}
+ =-\frac{(a-k+1)(2P+a+k)}{(P+k)^3}
+ \equiv\frac{c_k(a)}{c_{k-1}(a)}\pmod{p^r}.\tag{3.2}\]</span> These are unit ratios. This proves the polygon. Since \(\gcd(P,h)=1\), its first edge gives an irreducible degree-\(P\) factor. The reduction of \(p^hZ_{P+a}\) is a nonzero scalar times \(X^PZ_a\); removing the positive-valuation packet gives the asserted normalized unit factor.</p>
+<p>We next determine the derivative on the first packet. Let \(f=Z_{P+a}\), \(\theta=X\,d/dX\), and define <span class="named-equation">\[W=(\theta f)Z_a-f(\theta Z_a)=\sum_jw_jX^j,
+ \qquad
+ w_j=\sum_{k=0}^a(j-2k)c_{j-k}(P+a)c_k(a).\]</span> Coefficients outside their natural range are understood to be zero. We claim <span id="bub-bdu-wr1"></span><span class="named-equation">\[\begin{aligned}
+ v(w_j)&\ge r-v(j!) &&(1\le j<P),\end{aligned}\tag{3.3}\]</span> <span id="bub-bdu-wr2"></span><span class="named-equation">\[\begin{aligned}
+ v(w_P-Pc_P)&\ge3r-h,\end{aligned}\tag{3.4}\]</span> <span id="bub-bdu-wr3"></span><span class="named-equation">\[\begin{aligned}
+ v(w_j)&\ge r-h &&(P<j\le P+2a).
+\end{aligned}\tag{3.5}\]</span> For \(j\le2a\), the factorial denominators are units. Replacing \(P+a\) by \(a\) modulo \(p^r\) makes the Wronskian zero, proving <a href="#bub-bdu-wr1">(3.3)</a> in this range.</p>
+<p>For \(2a<j<P\), introduce the polynomial <span class="named-equation">\[T_a(j,N)=\sum_{k=0}^a(j-2k)c_k(a)(j^{\underline k})^3
+             \prod_{u=k}^{a-1}(j-1-u-N)(j-u+N)\]</span> and set \(D_a(j,N)=\prod_{u=0}^{a-1}(j-1-u-N)(j-u+N)\). The coefficient ratios give the exact canceled identity <span id="bub-bdu-wridentity"></span><span class="named-equation">\[
+ w_j=\frac{c_j(N)}{D_a(j,N)}T_a(j,N),\qquad N=P+a.\tag{3.6}\]</span> All coefficients of \(T_a\) are in \(\mathbb Z_p\). The polynomial \(T_a(j,a)\) vanishes at each integer \(j=0,\ldots,2a\). For \(j\le a\), use the zero Wronskian in <a href="#bub-bdu-wridentity">(3.6)</a>; its prefactor is nonzero. For \(a<j\le2a\), cancel first and use <span class="named-equation">\[\left.\frac{c_j(N)}{D_a(j,N)}\right|_{N=a}
+   =\frac{(-1)^{j+a}}{(2a-j)!(j!)^2}\ne0.\]</span> Hence \(T_a(j,a)\) is divisible in \(\mathbb Z_p[j]\) by \(j^{\underline{2a+1}}\). Put \(s=v(j^{\underline{2a+1}})\). Here \(s\le r-1\), since at most one of these factors is divisible by \(p\) and they are positive and less than \(P\). Changing \(N=a\) to \(N=P+a\) changes \(T_a\) by a multiple of \(p^r\), so \(v(T_a(j,P+a))\ge s\). On the other hand, <span class="named-equation">\[\frac{c_j(P+a)}{D_a(j,P+a)}
+ =\frac{(-1)^{j+a}}{(j!)^3}
+        \prod_{u=-(j-2a-1)}^j(P+u)\]</span> has valuation \(r-v(j!)-s\). This proves <a href="#bub-bdu-wr1">(3.3)</a>.</p>
+<p>For the remaining indices, <a href="#bub-bdu-ratio">(3.2)</a> gives \(c_{P+k}\equiv c_Pc_k(a)\pmod{p^{r-h}}\) for \(0\le k\le a\). Direct factorial cancellation also gives \(v(c_{P-k})=3r-h\) for \(1\le k\le a\). At \(j=P\), the summand \(Pc_P\) is therefore uniquely least, giving <a href="#bub-bdu-wr2">(3.4)</a>. For \(j=P+t>P\), the remaining leading terms cancel by <span class="named-equation">\[\sum_k(t-2k)c_{t-k}(a)c_k(a)=0.\]</span> What remains at that precision is \(Pc_P[X^t]Z_a^2\), whose valuation is at least \(r-h\). This proves <a href="#bub-bdu-wr3">(3.5)</a>.</p>
+<p>Let \(\alpha\) be a root in the first packet. Then \(v(\alpha)=h/P\), and \(Z_a(\alpha)\equiv1\) in the residue field. For \(j<P\), <span class="named-equation">\[v(w_j\alpha^j)\ge
+ r+\frac{s_p(j)-j/P}{p-1}>r.\]</span> The terms \(j>P\) also have valuation greater than \(r\), by <a href="#bub-bdu-wr3">(3.5)</a>; the term \(j=P\) has valuation exactly \(r\). Since \(W(\alpha)=\alpha f'(\alpha)Z_a(\alpha)\), we obtain <span id="bub-bdu-oddderivative"></span><span class="named-equation">\[
+ v(f'(\alpha))=r-h/P.\tag{3.7}\]</span> At each unit root, the derivative has valuation \(-h\), because the unit-packet reduction \(Z_a\) is separable. The leading coefficient has valuation \(-h\). The discriminant product <span class="named-equation">\[\Delta_{P+a}=(-1)^{(P+a)(P+a-1)/2}
+       c_{P+a}^{P+a-2}\prod_{f(\alpha)=0}f'(\alpha)\]</span> now gives the first formula in <a href="#bub-bd1632-oddinput">(3.1)</a>.</p>
+<p>For the squareclass, factor \(f=VU\) over \(\mathbb Q_p\), with \(V(0)=U(0)=1\), \(\deg V=P\), and \(\deg U=a\). The same unique-term calculation, together with \(c_P\alpha^P\equiv-1\) and \(U(\alpha)\equiv Z_a(\alpha)\equiv1\), gives <span class="named-equation">\[\frac{\alpha V'(\alpha)}{-P}\equiv1\]</span> in the residue field of \(\mathbb Q_p(\alpha)\). Multiplying over all conjugates shows that, up to a unit congruent to one modulo \(p\), <span class="named-equation">\[\operatorname{disc}V
+   =(-1)^{P(P-1)/2}P^P\operatorname{lc}(V)^{P-1}.\]</span> The leading-coefficient power is a square, \(P\) is odd, and a unit in \(1+p\mathbb Z_p\) is a square. Therefore \([\operatorname{disc}V]=[(-1)^{(P-1)/2}p^r]\). The separable reduction of \(U\) gives \([\operatorname{disc}U]=[\Delta_a]\). Finally, \(\operatorname{disc}(VU)=\operatorname{disc}V\,
+\operatorname{disc}U\,\operatorname{Res}(V,U)^2\), proving the second formula in <a href="#bub-bd1632-oddinput">(3.1)</a>. ◻</p>
+</div>
+<h2 id="bub-bdu-groups">Alternating containment and the small symmetric groups</h2>
+<div id="bub-bdu-alternating" class="proposition math-block">
+<p><strong>Proposition 4.1</strong>.  <em>If \(n\ge8\) and \(Z_n\) is irreducible over \(\mathbb Q\), its Galois group contains \(A_n\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose a prime \(n/2<q\le n-3\). For \(n\ge51\), Nagura’s theorem [<a href="#bub-ref-nagura">6</a>], applied at \(n/2\), supplies such a prime below \(3n/5\). The remaining integers are covered by the following choices: <span class="named-equation">\[\begin{array}{c|rrrrrrrr}
+n&8\!:\!9&10\!:\!13&14\!:\!21&22\!:\!25&26\!:\!33&34\!:\!37&38\!:\!45&46\!:\!50\\ \hline
+q&5&7&11&13&17&19&23&29
+\end{array}\]</span> The coefficient valuations of \(Z_n\) are nonnegative below degree \(q\), equal to \(-1\) at degree \(q\), and at least \(-1\) thereafter. Thus its first \(q\)-adic Newton edge has length \(q\) and slope \(-1/q\), so the Galois-group order is divisible by \(q\). An element of order \(q\) is a single \(q\)-cycle, since \(2q>n\). The group is primitive: in a nontrivial block system both the number of blocks and their size are less than \(q\), which would force this element to act trivially. Jordan’s prime-cycle theorem, in the form stated by Jones [<a href="#bub-ref-jones">3</a>, Theorem 1.1], now gives \(A_n\), because \(q\le n-3\). ◻</p>
+</div>
+<p>For completeness, all degrees below eight have full symmetric groups. Degree one is linear, and \(Z_2=1-6X+3X^2\) has discriminant \(24\). In degrees three, five and seven, the prime Newton edge at the degree itself proves irreducibility. In degree four, Theorem <a href="#bub-bdu-main">1.1</a> does so; in degree six, its even-degree obstruction and the degree-five local factor at \(p=5\) exclude a proper factorization.</p>
+<p>Here are exact squarefree factorizations of the monic reductions. All factors in the right column are irreducible over the indicated finite field, as checked by the elementary Rabin criterion in the accompanying verifier. <span class="named-equation">\[\begin{array}{c|r|l}
+n&p&\text{monic reduction of }Z_n\\ \hline
+3&11&(X+4)(X^2+8X+9)\\
+4&11&X^4+3X^3+6X^2+X+6\\
+4&17&(X+5)(X^3+4X^2+10X+16)\\
+5&19&(X^2+13X+15)(X^3+3X^2+X+6)\\
+6&19&(X+2)(X^2+4X+1)(X^3+14X^2+11X+11)\\
+7&89&(X^2+61X+76)\\
+ &&\qquad\cdot(X^5+48X^4+27X^3+40X^2+30X+68)
+\end{array}\]</span> The groups in prime degrees three, five and seven are primitive. Their displayed cycle types contain a transposition after taking an appropriate power. In degree six, the degree-five local factor gives a 5-cycle and hence primitivity; the displayed type \((1,2,3)\) gives a transposition on cubing. A primitive group containing a transposition is the full symmetric group: the graph of its conjugate transpositions has a block system as its connected components, so is connected, and the edge transpositions of a connected graph generate \(S_n\). In degree four, the two displayed reductions give a 4-cycle and a 3-cycle. Its order is therefore divisible by twelve, and the odd 4-cycle excludes the only index-two subgroup \(A_4\) of \(S_4\). This completes the small cases without a residual group-identification assumption.</p>
+<h2 id="bub-bdu-explicit">Four complete symmetric-group towers and infinitely many bases</h2>
+<p>The seed certificates in Appendix B give, for every integer \(r\ge1\), <span class="named-equation">\[\begin{aligned}
+\operatorname{Gal}(Z_{113^r+15}/\mathbb Q)&=S_{113^r+15},\\
+\operatorname{Gal}(Z_{97^r+31}/\mathbb Q)&=S_{97^r+31},\\
+\operatorname{Gal}(Z_{257^r+63}/\mathbb Q)&=S_{257^r+63},\\
+\operatorname{Gal}(Z_{257^r+127}/\mathbb Q)&=S_{257^r+127}.
+\end{aligned}\]</span> Each polynomial is irreducible. In each row the prime is one modulo \(Q=a+1\), the offset is less than \(Q\), and \(2a<p\). Odd exponents are settled by the odd discriminant valuation in <a href="#bub-bd1632-oddinput">(3.1)</a>; even exponents are settled by the nonsquare seed residue. Thus the statements include all positive exponents.</p>
+<p>There are infinitely many prime bases for each of these four offsets. For \(Q\in\{16,32,64,128\}\), put \(a=Q-1\) and let <span class="named-equation">\[\mathcal P_Q=\{p\text{ prime}:p>2a,\ p\equiv1\pmod Q,
+                         \ (\Delta_a/p)=-1\}.\]</span> The set has Dirichlet density \(1/Q\) among all primes. For each \(p\in\mathcal P_Q\), every \(Z_{p^r+a}\), \(r\ge1\), has full symmetric Galois group and is irreducible.</p>
+<p>To prove the density, write \(\Delta_a=d u^2\) with \(d\) a squarefree integer and \(u\in\mathbb Q^\times\). Let \(D\) be the discriminant of \(\mathbb Q(\sqrt d)\) and \(M=\operatorname{lcm}(Q,|D|)\). The quadratic Dirichlet character \(\chi_D\) is nontrivial on the kernel of \((\mathbb Z/M\mathbb Z)^\times\to(\mathbb Z/Q\mathbb Z)^\times\): the explicit prime bases \(113,97,257,257\) respectively lie in this kernel and have character value \(-1\) by the seed checks. Exactly half the kernel therefore has value \(-1\). Dirichlet’s theorem in its density form [<a href="#bub-ref-milnecft">5</a>, Chapter V, Theorem 2.2] gives <span class="named-equation">\[\frac{1}{2\varphi(Q)}=\frac1Q\]</span> for the density. Excluding the finitely many primes dividing a numerator or denominator of \(\Delta_a\), or failing \(p>2a\), changes no density.</p>
+<p>For arbitrary \(Q=2^e\), the odd-exponent families in Corollary <a href="#bub-bdu-offsets">1.4</a> require only avoidance of finitely many seed primes, whose finiteness follows from Section <a href="#bub-bdu-separable">2</a>. Consequently the uniform result supplies infinitely many complete symmetric-group families at every binary scale, not only at the four explicit offsets above.</p>
+<h2 id="bub-bdu-quarticappendix">The complete degree-four base certificate</h2>
+<p>This appendix proves the uniform quartic obstruction used in Theorem <a href="#bub-bdu-main">1.1</a>. It is the only computational base needed by the unbounded binary theorem. Its parameter reduction is proved first; the exact calculation then checks every required class.</p>
+<p>Suppose \(n=4+8t\) and put \(F_n=4P_n/P_n(0)=\sum g_j(n)z^j\). Set \(W(\sum a_jz^j)=\min_j(v_2(a_j)+j/2)\). For \(h=\lceil j/2\rceil\), cancellation gives <span id="bub-bdu-cancelledcoeff"></span><span class="named-equation">\[
+ g_j(n)=\frac{(-1)^j2^{2-j-h}}{j!}
+ \frac{\displaystyle\prod_{u=0}^{h-1}(n-u)^2
+       \prod_{u=h}^{j-1}(n-u)^3}
+      {\displaystyle\prod_{u=0}^{\lfloor j/2\rfloor-1}(2n-2u-1)}.\tag{A.1}\]</span> It is zero for \(j>n\). All denominator factors in the last product are odd. Define <span class="named-equation">\[w_u=\min(v_2(4-u),3),\qquad
+ b_j=2\sum_{u<h}w_u+3\sum_{h\le u<j}w_u-j-h-v_2(j!)+2.\]</span> Here \(v_2(0)=+\infty\). Then \(v_2(g_j(n))\ge b_j\). In order \(j=0,\ldots,23\), the complete list of bounds is <span class="named-equation">\[\begin{split}
+ (b_j)=(&2,4,2,3,0,6,4,5,1,2,0,1,\\
+       &-2,4,2,3,-2,0,-2,-1,-4,2,0,1).
+\end{split}\]</span> In particular \(\min b_j=-4\) and \(\min(2b_j+j)=4\).</p>
+<p>If \(n\equiv n_0\pmod{256}\), both congruent to four modulo eight, the change in a squared numerator factor in <a href="#bub-bdu-cancelledcoeff">(A.1)</a> gains at least six beyond its lower valuation; a cubed factor gains at least five. An odd denominator factor changes by a multiple of \(2^9\), and so does its inverse. Expanding the product difference therefore gives <span class="named-equation">\[v_2(g_j(n)-g_j(n_0))\ge b_j+5\qquad(j<24).\]</span> For \(j\ge4\), the binary polygon gives \(v_2(g_j)+j/2\ge1+j/4\); hence the tails \(j\ge24\) have weight at least seven. Consequently <span id="bub-bdu-quarticcontinuity"></span><span class="named-equation">\[
+ W(F_n-F_{n_0})\ge7.\tag{A.2}\]</span></p>
+<p>Take \(\phi=z^2+4z+10\) for even \(t\), and \(\phi=z^2+4z+2\) for odd \(t\). It is monic, Eisenstein, and has weight one. For each of the thirty-two representatives \(n_0=4+8t_0\), \(0\le t_0<32\), truncate \(16F_{n_0}\) below degree twenty-four and divide repeatedly by \(\phi\) modulo \(2^{14}\). If the first three remainders are \(r_0,r_1,r_2\), the complete finite certificate is <span class="named-equation">\[r_0\equiv1024z\pmod{2048},\qquad
+ r_1\equiv256(1+z)\pmod{512},\qquad
+ r_2\equiv16\pmod{32}.\]</span> The same three congruences hold for every one of the thirty-two representatives. The standalone verifier reconstructs every coefficient by the exact recurrence <span class="named-equation">\[g_0=4,\qquad
+ g_j/g_{j-1}=-(n-j+1)^3/[2j(2n-j+1)],\]</span> retaining separately its power of two and its invertible odd part. It then performs ordinary monic long division in \((\mathbb Z/2^{14}\mathbb Z)[z]\) and checks the three congruences. Thus no factorization oracle, interpolation, or selection of sample classes is involved.</p>
+<p>If \(F_n=\sum_i h_i\phi^i\), \(\deg h_i<2\), these congruences give <span class="named-equation">\[W(h_0)=13/2,\qquad W(h_1)=4,\qquad W(h_2)=0.\]</span> Monic division by a degree-two polynomial of weight one does not decrease the weight of a remainder; the quotient weight drops by at most one. Thus an input error of weight seven changes \(h_i\) by weight at least \(7-i\). These bounds exceed the three displayed values, so <a href="#bub-bdu-quarticcontinuity">(A.2)</a> proves them for every \(t\). Moreover \(W(h_i)+i>2\) for \(i\ge3\), since only monomials of degree at least \(2i\ge6\) can contribute, and all such monomials have weight greater than two.</p>
+<p>For a root \(\alpha\) in the width-four packet, \(v(\alpha)=1/2\). Let \(s=v(\phi(\alpha))\ge1\). In a polynomial of degree below two, the nonzero monomials at \(\alpha\) have distinct fractional valuation parts, so evaluation has exactly the weighted valuation. If \(s=1\), the term \(h_2\phi^2\) would have uniquely least value two, which is impossible. Thus \(s>1\), and every term \(i\ge3\) has value greater than \(2s\). The minimum of \(13/2\), \(4+s\), \(2s\) must occur at least twice. It follows that \(s=13/4\). The value group of \(\mathbb Q_2(\alpha)\) therefore has denominator divisible by four; the packet, which has four roots, is irreducible.</p>
+<h2 id="bub-exact-finite-field-and-seed-checks">Exact finite-field and seed checks</h2>
+<p>The verifier additionally checks every small-degree factorization in Section <a href="#bub-bdu-groups">4</a>, including squarefreeness. For a monic factor \(f\) of degree \(d\) over \(\mathbb F_p\), it checks <span class="named-equation">\[X^{p^d}\equiv X\pmod f,\qquad
+ \gcd(f,X^{p^{d/q}}-X)=1\quad\text{for every prime }q\mid d.\]</span> These are the Rabin irreducibility conditions, and they follow directly from the factorization of \(X^{p^k}-X\) into all monic irreducibles whose degrees divide \(k\). All polynomial arithmetic in this check is written in the verifier using modular integers.</p>
+<p>For each seed pair \((a,p)\), the code constructs the coefficients of \(Z_a\) modulo \(p\), forms its full Sylvester matrix with \(Z_a'\), and evaluates the determinant by exact modular elimination. It then uses \(\Delta_a=(-1)^{a(a-1)/2}\operatorname{Res}(Z_a,Z_a')/\operatorname{lc}(Z_a)\) and Euler’s criterion. The resulting certificates are <span class="named-equation">\[\begin{array}{c|r|r|r}
+a&p&\Delta_a\bmod p&\Delta_a^{(p-1)/2}\bmod p\\ \hline
+15&113&59&112\\
+31&97&20&96\\
+63&257&71&256\\
+127&257&20&256
+\end{array}\]</span> Each listed prime is also checked by trial division. The verifier requires only Python’s standard library and rejects optimized mode, so its assertions cannot silently be disabled.</p>
+<h2 id="bub-references">References</h2>
+<p id="bub-ref-atlasoffsets"><strong>[1]</strong> Khai-Hoan Nguyen-Dang, <em>Bateman polynomials: prime-power offsets and exact groups</em>, Polynomial Arithmetic Atlas, proof notes dated 7 December 2026. The odd-prime factor and Wronskian arguments are reconstructed in Section <a href="#bub-bdu-oddprime">3</a>. <a href="bateman-small-offsets.html" class="uri">bateman-small-offsets.html</a>.</p>
+<p id="bub-ref-jones"><strong>[3]</strong> G. A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bulletin of the Australian Mathematical Society <strong>89</strong> (2014), 159–165, Theorem 1.1. <a href="https://arxiv.org/abs/1209.5169" class="uri">https://arxiv.org/abs/1209.5169</a>.</p>
+<p id="bub-ref-milneant"><strong>[4]</strong> J. S. Milne, <em>Algebraic Number Theory</em>, version 3.08, Propositions 7.44 and 7.60 (Newton polygons and Krasner’s lemma). <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/ANT.pdf</a>.</p>
+<p id="bub-ref-milnecft"><strong>[5]</strong> J. S. Milne, <em>Class Field Theory</em>, version 4.03 (2020), Chapter V, Theorem 2.2 (Dirichlet density of prime progressions). <a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/CFT.pdf</a>.</p>
+<p id="bub-ref-nagura"><strong>[6]</strong> J. Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy <strong>28</strong> (1952), 177–181. <a href="https://doi.org/10.3792/pja/1195570997" class="uri">https://doi.org/10.3792/pja/1195570997</a>.</p>
+<h2 id="bub-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

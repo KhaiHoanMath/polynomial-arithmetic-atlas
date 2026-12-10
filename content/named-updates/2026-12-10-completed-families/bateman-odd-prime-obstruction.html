@@ -1,0 +1,36 @@
+<h2 id="boc-overview">Overview</h2>
+<p>We prove that the degree \(366\) Bateman polynomial has an irreducible quadratic factor over \(\mathbb Q_3\). This disproves a proposed local degree restriction that would have forced every local factor degree to be divisible by \(3\). A factorial valuation calculation produces a simple residue root after passing to \(\mathbb Q_3(\sqrt3)\), and Hensel’s lemma lifts that root. The result places a boundary on this particular method; it makes no claim of reducibility over \(\mathbb Q\).</p>
+<h2 id="boc-a-counterexample-to-odd-prime-local-degree-divisibility">A counterexample to odd-prime local degree divisibility</h2>
+<p>Write <span class="named-equation">\[Z_n(X)=\sum_{j=0}^n c_j(n)X^j,
+ \qquad c_j(n)=(-1)^j\frac{(n+j)!}{(n-j)!(j!)^3}.\]</span> The tempting assertion that every irreducible factor of \(Z_n\) over \(\mathbb Q_p\) has degree divisible by \(p^{v_p(n)}\) is false. Indeed, \(Z_{366}\) has a quadratic factor over \(\mathbb Q_3\), whereas \(3^{v_3(366)}=3\).</p>
+<div id="boc-blo-quadratic" class="proposition math-block">
+<p><strong>Proposition 1</strong>.  <em>The polynomial \(Z_{366}\) has a root in \(K=\mathbb Q_3(\sqrt3)\) of \(3\)-adic valuation \(-1/2\). Consequently it has an irreducible quadratic factor over \(\mathbb Q_3\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(\pi=\sqrt3\) and \(F(Y)=3^{358}Z_{366}(Y/\pi)\). We will show that \(F\in\mathcal O_K[Y]\) and <span class="named-equation">\[\overline F(Y)=Y^{360}(1+Y^2+Y^6)\in\mathbb F_3[Y].\]</span> For \(0\le j\le366\), let \(a_j=v_3(c_j(366))\). If \(s_3(t)\) denotes the sum of the ternary digits of \(t\), Legendre’s formula gives <span class="named-equation">\[2a_j=-j+s_3(366-j)+3s_3(j)-s_3(366+j).\]</span> Thus the \(\pi\)-adic valuation of the coefficient of \(Y^j\) in \(F\) is <span class="named-equation">\[b_j=2a_j+716-j
+ =716-2j+s_3(366-j)+3s_3(j)-s_3(366+j).\]</span> For \(j\le350\) we have \(366+j\le716<3^6\), whence \(b_j\ge716-700-12=4>0\). The remaining sixteen values are as follows: <span class="named-equation">\[\begin{array}{c|rrrrrrrr}
+j&351&352&353&354&355&356&357&358\\\hline
+b_j&17&18&17&14&15&14&9&12\\[2pt]
+j&359&360&361&362&363&364&365&366\\\hline
+b_j&11&0&1&0&5&6&5&0
+\end{array}\]</span> It remains to compute the three unit coefficients. If \(U(t!)=3^{-v_3(t!)}t!\bmod3\), grouping factors in blocks of three recursively gives <span class="named-equation">\[U(t!)=(-1)^{v_3(t!)+t_2(t)},\]</span> where \(t_2(t)\) is the number of ternary digits equal to \(2\). This yields <span class="named-equation">\[\begin{array}{c|rrr|rrr}
+j&v_3((366+j)!)&v_3((366-j)!)&v_3(j!)
+ &U((366+j)!)&U((366-j)!)&U(j!)\\\hline
+360&358&2&178&-1&-1&1\\
+362&358&1&178&1&-1&-1\\
+366&365&0&180&-1&1&-1
+\end{array}\]</span> For all three indices the normalized coefficient is therefore \(1\) modulo \(3\). Since these indices are even and \(b_j=0\), substituting \(Y/\pi\) and multiplying by \(3^{358}\) does not change that unit. This proves the displayed reduction.</p>
+<p>At \(Y=1\) the reduction vanishes and its derivative is \(2\ne0\). Hensel’s lemma [<a href="#boc-ref-milne">1</a>, Proposition 7.31] gives \(z\in\mathcal O_K^\times\) with \(F(z)=0\) and \(z\equiv1\pmod\pi\). Then \(\alpha=z/\pi\) is a root of \(Z_{366}\) and \(v_3(\alpha)=-1/2\). In particular \(\alpha\notin\mathbb Q_3\); since \([K:\mathbb Q_3]=2\), its minimal polynomial has degree two. ◻</p>
+</div>
+<p>For comparison, the complete ordinary Newton polygon at \((n,p)=(366,3)\) has vertices <span class="named-equation">\[(0,0),(243,-121),(324,-161),(351,-174),(360,-178),(366,-175).\]</span> The final edge has slope \(1/2\) and residual polynomial <span class="named-equation">\[1+T+T^3=(T+2)(T^2+T+2)\quad\text{over }\mathbb F_3.\]</span> The two residual factors are distinct and irreducible, giving local factor degrees \(2\) and \(4\). The elementary Hensel proof above already suffices to disprove the proposed degree restriction and does not need this residual-factor theorem.</p>
+<p>There is an example requiring no residual polynomial at all: for \((n,p)=(1095,3)\) the ordinary Newton polygon has vertices <span class="named-equation">\[\begin{gathered}
+ (0,0),(729,-364),(972,-485),(1053,-525),\\
+ (1080,-538),(1089,-542),(1091,-541),(1095,-538).
+\end{gathered}\]</span> Its penultimate edge has width \(2\) and slope \(1/2\), so it gives an irreducible quadratic factor over \(\mathbb Q_3\) by the Newton-polygon theorem [<a href="#boc-ref-milne">1</a>, Proposition 7.44]: the two roots have valuation \(-1/2\), and each therefore generates an extension of degree divisible by two. The conclusion concerns local factor degrees only. It does not imply that either polynomial is reducible over \(\mathbb Q\).</p>
+<h2 id="boc-verification">Verification</h2>
+<p>The accompanying Python program uses exact integer and rational arithmetic and requires only the Python standard library. Run</p>
+<pre><code>python odd_prime_counterexample_verify.py</code></pre>
+<p>It verifies all coefficient bounds, the displayed factorial units, and both complete Newton polygons. The proof in this note supplies the passage from those exact computations to a quadratic local factor. No numerical approximation to a root or a factor is used.</p>
+<h2 id="boc-references">References</h2>
+<p id="boc-ref-milne"><strong>[1]</strong> J. S. Milne, <em>Algebraic Number Theory</em>, version 3.08 (2020), Propositions 7.31 and 7.44 (Hensel’s lemma and Newton polygons). <a href="https://www.jmilne.org/math/CourseNotes/ANT.pdf" class="uri">https://www.jmilne.org/math/CourseNotes/ANT.pdf</a>.</p>
+<h2 id="boc-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

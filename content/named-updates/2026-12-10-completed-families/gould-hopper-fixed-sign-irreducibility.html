@@ -1,0 +1,46 @@
+<p class="named-proof-overview"><a href="gould-hopper-complete-arithmetic.html">Gould–Hopper polynomials: complete irreducibility and exact arithmetic</a> · Chapter 1. The theorem and equation numbers agree with the revised manuscript.</p>
+<h2 id="ghc-ghfixall-chapter">1. Every fixed-sign Gould–Hopper residual is irreducible</h2>
+<p>The all-order core irreducibility theorem has a direct consequence for fixed specializations. A prime occurring once in the constant coefficient supplies a local uniformizer, and adjoining its \(d\)th root has degree exactly \(d\). Applied with a Bertrand prime, this proves irreducibility at both signs for every order, degree and residue class. The same proof covers a large explicit set of rational specializations.</p>
+<p>For \(d\ge2\), \(m\ge1\), \(0\le r<d\), and \(n=md+r\), put <span class="named-equation">\[\begin{aligned}
+ g_{m,d,r}(Z)&=\sum_{i=0}^m\frac{n!}{(m-i)!(di+r)!}Z^i,\\
+ R_{m,d,r}(X,y)&=y^m g_{m,d,r}(X^d/y).
+\end{aligned}\]</span> These are the core and reduced residual for the generating function \(\exp(XT+yT^d)\). In particular, <span class="named-equation">\[R_{m,d,r}(X,y)=H_n^{(d)}(X,y)/X^r.\]</span></p>
+<div id="ghc-ghfixall-main" class="theorem math-block">
+<p><strong>Theorem 1.1</strong> (All orders and both signs).  <em>For every \(d\ge2\), every \(n\ge d\), and both signs \(\varepsilon=1,-1\), the nonconstant residual <span class="named-equation">\[\boxed{H_n^{(d)}(X,\varepsilon)/X^{n\bmod d}}\]</span> is irreducible over \(\mathbb Q\). More generally, \(R_{m,d,r}(X,c)\) is irreducible for every \(c\in\mathbb Q^\times\) that is a unit at at least one prime in \((n/2,n]\). There are no exceptional orders, degrees or residue classes.</em></p>
+</div>
+<p>The precise prior input is the all-core irreducibility theorem: \(g_{m,d,r}\) is irreducible over \(\mathbb Q\) for all displayed parameters. It is proved in the revised source manuscript’s Gould–Hopper section [<a href="#ghc-ref-ref-prior">1</a>]. Its complete proof and the programs verifying its finite reductions are included in the supporting package and have been replayed. The local transfer below requires no additional finite parameter checks.</p>
+<h3 id="ghc-a-local-criterion-for-irreducible-composition">A local criterion for irreducible composition</h3>
+<p>For \(c=1\), the following criterion is the monic case of Bullock–Davis, Corollary 4.2 [<a href="#ghc-ref-ref-bullockdavis">2</a>]. Their terminology is that a polynomial \(f\) is <em>strongly irreducible</em> when every \(f(X^e)\), \(e\ge1\), is irreducible. We give the full local proof and include the rational unit parameter \(c\).</p>
+<div id="ghc-ghfixall-uniformizer" class="lemma math-block">
+<p><strong>Lemma 1.2</strong> (A prime of valuation one).  <em>Let \(g\in\mathbb Z[Z]\) be monic and irreducible over \(\mathbb Q\), of degree \(m\ge1\), with \(g(0)\ne0\). Suppose \(v_q(g(0))=1\) for some prime \(q\). If \(d\ge1\) and \(c\in\mathbb Q^\times\) satisfies \(v_q(c)=0\), then <span class="named-equation">\[c^m g(X^d/c)\]</span> is irreducible over \(\mathbb Q\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Modulo \(q\), write <span class="named-equation">\[\overline g(Z)=Z^a\overline h(Z),
+                \qquad a\ge1,\quad\overline h(0)\ne0.\]</span> The two factors are coprime. Hensel’s lemma produces a monic factor \(f\in\mathbb Z_q[Z]\) of degree \(a\) reducing to \(Z^a\), with a complementary factor whose constant coefficient is a \(q\)-adic unit. Consequently \(v_q(f(0))=1\). All its other nonleading coefficients are divisible by \(q\), so \(f\) is Eisenstein.</p>
+<p>Choose a root \(u\) of \(f\) and let \(F=\mathbb Q(u)\) under this embedding into an algebraic closure of \(\mathbb Q_q\). Because \(g\) is globally irreducible, \([F:\mathbb Q]=m\). At the place determined by the chosen embedding, the completion of \(F\) is \(\mathbb Q_q(u)\). This is a totally ramified extension of degree \(a\), and \(u\) is a uniformizer.</p>
+<p>The element \(c\) is a unit in that completion, so \(cu\) is again a uniformizer. The polynomial \(X^d-cu\) is Eisenstein over the completion, hence irreducible over \(F\). If \(\alpha^d=cu\), then <span class="named-equation">\[[F(\alpha):F]=d,\qquad
+ u=\alpha^d/c\in\mathbb Q(\alpha).\]</span> It follows that \(F(\alpha)=\mathbb Q(\alpha)\) and <span class="named-equation">\[[\mathbb Q(\alpha):\mathbb Q]=md.\]</span> The degree-\(md\) polynomial \(c^m g(X^d/c)\) has \(\alpha\) as a root and is therefore irreducible. ◻</p>
+</div>
+<h3 id="ghc-application-in-every-gouldhopper-order">Application in every Gould–Hopper order</h3>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#ghc-ghfixall-main">1.1</a>.</em> The core is monic and integral, and the prior theorem gives its irreducibility. Its constant coefficient is <span class="named-equation">\[g(0)=\frac{n!}{m!r!}.\]</span> Bertrand’s theorem gives a prime \(q\in(n/2,n]\). Since \(d\ge2\), one has \(n/2\ge m\). Also \(r<d\) gives \(r<n/2\). Thus \(q>m,r\). Exactly one multiple of \(q\) occurs in \(n!\), while none occurs in \(m!\) or \(r!\). Hence <span class="named-equation">\[v_q(g(0))=1.\]</span> If \(c\) is a unit at this prime, Lemma <a href="#ghc-ghfixall-uniformizer">1.2</a> proves irreducibility of \(R_{m,d,r}(X,c)\). This applies to any prime in \((n/2,n]\) at which \(c\) is a unit, and in particular to both \(c=1\) and \(c=-1\). The argument includes \(m=1\) and primes that divide \(d\); Eisenstein’s criterion remains valid in those cases. ◻</p>
+</div>
+<div id="ghc-ghfixall-strong" class="corollary math-block">
+<p><strong>Corollary 1.3</strong> (Strong irreducibility of every core).  <em>For every Gould–Hopper core \(g_{m,d,r}\) and every \(e\ge1\), both <span class="named-equation">\[g_{m,d,r}(X^e),\qquad
+                (-1)^m g_{m,d,r}(-X^e)\]</span> are irreducible over \(\mathbb Q\). The same conclusion holds for \(c^m g_{m,d,r}(X^e/c)\) whenever \(c\) is a unit at at least one prime in \((n/2,n]\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The Bertrand prime and its valuation-one property depend on the core parameters \(m,d,r\). Apply Lemma <a href="#ghc-ghfixall-uniformizer">1.2</a> with the substitution exponent \(e\). ◻</p>
+</div>
+<div id="ghc-ghfixall-rational" class="corollary math-block">
+<p><strong>Corollary 1.4</strong> (A uniform bound for any fixed rational parameter).  <em>Let \(c\in\mathbb Q^\times\), and let \(P(c)\) be its largest prime divisor, allowing divisors of either the numerator or the denominator in lowest terms. Set \(P(c)=1\) if \(c=1\) or \(-1\). For every \(n>2P(c)\) and every \(2\le d\le n\), the residual <span class="named-equation">\[H_n^{(d)}(X,c)/X^{n\bmod d}\]</span> is irreducible over \(\mathbb Q\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every prime in \((n/2,n]\) exceeds \(P(c)\), so \(c\) is a unit there. Apply Theorem <a href="#ghc-ghfixall-main">1.1</a>. ◻</p>
+</div>
+<p id="ghc-dependency-and-scope-"><strong>Dependency and scope.</strong></p>
+<p>The all-core theorem in the prior manuscript uses primes larger than \(dk+r\) in terminal products of length \(dk\). Its proof combines an explicit prime interval, a deletion argument for products of consecutive integers, the proved classification of certain consecutive smooth integers, and a finite check through \(n=1370\). The associated files <code>gh_orders.py</code> and <code>neighbors.py</code> have been replayed as part of this research round. The local uniformizer argument above is the additional step establishing the fixed specializations. It does not require the stronger hypotheses that determine their Galois groups. Those groups are completely described in the explicit regions of the other chapters; the present irreducibility conclusion holds without their restrictions.</p>
+<h2 id="ghc-references">References</h2>
+<p id="ghc-ref-ref-prior"><strong>[1]</strong> Khai-Hoan Nguyen-Dang, <em>Irreducibility and Galois groups in selected polynomial families</em>, revised research manuscript, 10 December 2026. The Gould–Hopper arguments are reproduced in Appendix <a href="gould-hopper-core-and-order-proofs.html#ghc-prior-chapter">A</a>; the complete original source is included in the supporting package. These are prior results of the supplied manuscript, not an assertion of external publication.</p>
+<p id="ghc-ref-ref-bullockdavis"><strong>[2]</strong> E. M. Bullock and C. W. Davis, <em>Strong coprimality and strong irreducibility of Alexander polynomials</em>, arXiv:1105.2590 (2011), Corollary 4.2. <a href="https://arxiv.org/abs/1105.2590" class="uri">https://arxiv.org/abs/1105.2590</a>. <a href="https://doi.org/10.1016/j.topol.2011.08.019" class="uri">https://doi.org/10.1016/j.topol.2011.08.019</a>.</p>
+<h2 id="ghc-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>
