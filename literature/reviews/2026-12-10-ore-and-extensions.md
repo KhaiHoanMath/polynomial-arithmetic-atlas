@@ -171,3 +171,11 @@ This URL-reference check validates the recorded URLs and markup; it does not
 claim that every external server was fetched. All 57 existing interaction,
 content, diagram and catalogue tests passed. The affected subject-article
 sections and reading guides use the new references and retain earlier scopes.
+
+The final browser review also corrected two presentation details. Command-line
+options now use literal double hyphens in both the PDFs and HTML; the website
+overview gives the verifier path from the repository root. The equation-number
+flex layout is applied only to displays that have an equation number, so
+unnumbered formulas retain KaTeX's centered layout. Equation-number placement
+and horizontal scrolling are preserved. These changes do not alter a
+mathematical statement or a certificate input.

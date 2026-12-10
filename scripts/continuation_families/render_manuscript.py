@@ -167,6 +167,7 @@ def main():
             navigation = '<h2 id="cont-chapters">Proof chapters</h2><ol>' + "".join('<li><a href="' + key + '.html">' + title + '</a></li>' for key, title in titles.items()) + '</ol>'
             chunk = '<p class="named-proof-overview">Complete statements and proofs for Ore scalar pencils, expanded Gould–Hopper ranges, factorial sections and third derivatives. Each result keeps its stated base field, parameter range and exceptions.</p>\n' + navigation + chunk
             chunk = chunk.replace('<code>python3 -B run_certificates.py --diagnostics</code>', '<code>python3 -B scripts/continuation_families/run_certificates.py --diagnostics</code>')
+            chunk = chunk.replace('in the accompanying source package, run', 'from the Atlas repository root, run')
         else:
             chunk = '<p class="named-proof-overview"><a href="' + OVERVIEW + '.html">Polynomial arithmetic: complete theorems and further deductions</a> · ' + ('Appendix A' if index == len(CHAPTERS) else 'Chapter ' + str(index)) + '. The theorem and equation numbers agree with the revised manuscript.</p>\n' + chunk
             if slug == "ore-scalar-all-ranks":
