@@ -107,7 +107,24 @@ def render_document(document, directory, output):
         return "\n".join(pieces)
 
     body = re.sub(r"\\begin\{(align|gather)\}([\s\S]*?)\\end\{\1\}", numbered_rows, body)
+
+    def portable_table(match):
+        # Pandoc does not expand array's custom L column type. Its underlying
+        # p column preserves the cell content and produces a semantic HTML table.
+        table = match.group(0)
+        table = re.sub(
+            r"(\\begin\{longtable\}\{[^\n]*\})",
+            lambda header: re.sub(r"\bL(?=\{)", "p", header.group(0)),
+            table,
+        )
+        # The print edition's manual cell line break is ordinary spacing online.
+        return re.sub(r"\\newline\b", " ", table)
+
+    body = re.sub(r"\\begin\{longtable\}[\s\S]*?\\end\{longtable\}", portable_table, body)
+    expected_tables = len(re.findall(r"\\begin\{(?:longtable|tabular\*?|tabularx)\}", body))
     raw = pandoc(preamble + r"\begin{document}" + body + r"\end{document}")
+    if len(re.findall(r"<table(?:\s|>)", raw)) != expected_tables or re.search(r'class="(?:longtable|tabular)', raw):
+        raise ValueError("A manuscript table was not converted to an HTML table")
 
     def mathematics(match):
         expression = html.unescape(match.group(1))
@@ -205,7 +222,7 @@ def render_document(document, directory, output):
         if len(final_identifiers) != len(set(final_identifiers)):
             raise ValueError('Repeated final HTML identifier in ' + slug)
         (output / (slug + '.html')).write_text(chunk)
-        index_records.append({'slug': slug, 'title': unit['title'], 'anchors': re.findall(r'\bid="([^"]+)"', chunk), 'references': list(cited)})
+        index_records.append({'slug': slug, 'title': unit['title'], 'anchors': re.findall(r'\bid="([^"]+)"', chunk), 'references': [key for key in rendered_refs if key in cited]})
     return {'document': document['key'], 'pages': index_records, 'labels': len(labels), 'bibliography': len(entries)}
 
 
