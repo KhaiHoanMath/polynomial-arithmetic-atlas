@@ -47,3 +47,5 @@ python -B scripts/continuation_families/run_certificates.py --diagnostics
 rendering inputs. This directory is retained in the repository only; its
 programs, certificate JSON, manuscript sources, and paper downloads are not
 copied into the published `dist` tree.
+
+The [full replay output](verification-output.txt) and [run record](verification-results.json) retain the exact execution result and SHA-256 of each supplied verifier or certificate input.
