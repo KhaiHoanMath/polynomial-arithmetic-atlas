@@ -43,6 +43,7 @@ test('new results distinguish whole families, subfamilies and partial records',(
    assert.equal(settled,group.id!=='partial-results',entry.id);
   }
  }
+ assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
  assert.equal(targets.get('item-carlitz-q-eulerian-polynomials'),'complete-families');
  assert.equal(targets.get('item-coordinate-double-discriminant'),'complete-families');
  assert.equal(targets.get('item-jacobi-endpoint-six-eight'),'complete-subfamilies');
@@ -90,4 +91,17 @@ test('catalogue filters, provenance and deep links work on generated records',as
  assert.equal(form.elements.namedItem('irr').value,'');
  assert.deepEqual(visible(),rows.filter(r=>r.gStatus==='Claimed').map(r=>r.id).sort());
  dom.window.close();
+});
+
+test('Borisov links distinguish the complete classification from the earlier offset proofs',()=>{
+ const entry=d.getElementById('item-borisov-abc-polynomials');
+ assert.equal(entry.dataset.irr,'Proved');
+ assert.equal(entry.dataset.gal,'Proved');
+ assert.doesNotMatch(entry.dataset.search,/unresolved|remain open/i);
+ const current=[...entry.querySelectorAll('.named-proof-links a')].map(a=>a.getAttribute('href'));
+ for(const key of ['irreducibility.html#bor-irr-thm-main','galois-groups.html#bor-gal-thm-main','galois-groups.html#bor-gal-thm-joint']){
+   assert.ok(current.includes('named-polynomials/notes/borisov-complete-'+key),key);
+ }
+ assert.ok(entry.querySelector('details a[href*="borisov-powerful-offsets.html"]'));
+ assert.ok(current.every(h=>h.includes('/borisov-complete-')));
 });

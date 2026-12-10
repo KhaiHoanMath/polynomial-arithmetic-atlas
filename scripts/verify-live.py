@@ -73,6 +73,9 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
                if source.is_file())
 REMOVED.extend(source.relative_to(ROOT).as_posix()
                for source in sorted((ROOT / "scripts").glob("research_*.py")))
+REMOVED.extend(source.relative_to(ROOT).as_posix()
+               for source in sorted((ROOT / "scripts/borisov_complete").rglob("*"))
+               if source.is_file() and "__pycache__" not in source.parts)
 REMOVED = list(dict.fromkeys(REMOVED))
 
 def check(item):

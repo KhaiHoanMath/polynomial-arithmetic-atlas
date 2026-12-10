@@ -191,7 +191,6 @@ const editions=[
    dateLabel:'8 December 2026',
    title:'Borisov abc-polynomials: powerful offsets and complete even-offset groups',
    relatedChapters:['round2-orthogonal','borisov-small-offset-groups'],
-   supersedes:['borisov-small-offset-groups'],
    description:'Five further complete irreducibility offsets, ten further complete Galois-group classifications, and exact groups in fourteen infinite ranges.'},
   {folder:'2026-12-08-seventh',manifest:'families-staircase.json',slug:'wronskian-staircase-groups',
    dateLabel:'8 December 2026',
@@ -391,7 +390,17 @@ const editions=[
    dateLabel:'10 December 2026',
    title:'Valuation lines and the Galois groups of perturbed Carlitz polynomials',
    relatedChapters:['carlitz-complete-irreducibility','carlitz-complete-galois-groups'],
-   description:'Exact groups for interior Carlitz monomials with any integral exponent and nonzero algebraic integer multiplier, and for one freely varying coefficient under strict convexity.'}
+   description:'Exact groups for interior Carlitz monomials with any integral exponent and nonzero algebraic integer multiplier, and for one freely varying coefficient under strict convexity.'},
+  {folder:'2026-12-10-borisov',manifest:'irreducibility.json',slug:'borisov-complete-irreducibility',
+   dateLabel:'10 December 2026',
+   title:'Irreducibility of Borisov’s abc-polynomials',
+   description:'The exact coprimality criterion for all positive endpoints of sum at least three, with local root counts, a resultant bound and reproducible finite and interval checks.'},
+  {folder:'2026-12-10-borisov',manifest:'galois.json',slug:'borisov-complete-galois-groups',
+   dateLabel:'10 December 2026',
+   title:'Galois groups of Borisov’s abc-polynomials',
+   relatedChapters:['borisov-small-offset-groups','borisov-powerful-offsets'],
+   supersedes:['borisov-small-offset-groups','borisov-powerful-offsets'],
+   description:'Exact Galois groups for every coprime pair, the two exceptional sextics, simultaneous splitting fields and the frequency of alternating groups.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -415,17 +424,23 @@ export async function applyNamedUpdates(context){
     paragraph=>paragraph.replace('After its removal the signed upper bound again agrees with the','In the earlier finite specialization comparison, after removing that factor, the signed upper bound agreed with the')+
       `<p><strong>Current generic theorem.</strong> ${context.math('For every \\(n\\ge3\\), the Carlitz residual is absolutely irreducible and both function-field Galois groups are exactly \\(C_2\\wr S_{\\lfloor(n-1)/2\\rfloor}\\).')} The <a href="carlitz-complete-irreducibility.html">complete irreducibility proof</a> and <a href="carlitz-complete-galois-groups.html">complete group proof</a> replace the former finite index bound for this generic family. The ordinary specialization and the Shareshian–Wachs families have their separately stated scopes.</p>`,
     'earlier Carlitz finite comparison');
-  const carlitzReviewFile='named-polynomials/review.html';
-  let carlitzReview=context.pages[carlitzReviewFile]();
-  carlitzReview=once(carlitzReview,/<tr><td>7\. Carlitz q-Eulerian polynomials<\/td>[\s\S]*?<\/tr>/,
+  const reviewFile='named-polynomials/review.html';
+  let currentReview=context.pages[reviewFile]();
+  currentReview=once(currentReview,/<tr><td>7\. Carlitz q-Eulerian polynomials<\/td>[\s\S]*?<\/tr>/,
     `<tr><td>7. Carlitz q-Eulerian polynomials</td><td>Two boundary coefficient layers give an all-index integrality obstruction. Independent pair flips and coherent block labels along a radial interval determine the full group.</td><td>The <a href="notes/carlitz-complete-irreducibility.html">irreducibility proof</a> and <a href="notes/carlitz-complete-galois-groups.html">Galois proof</a> now complete every generic index. Newton polygons, Hensel lifting, Hermite–Biehler theory and Berkovich’s local isomorphism theorem remain attributed classical inputs. The explicit added constructions are proved in full; no unrestricted method-priority claim is made.</td></tr>`,
     'current Carlitz proof assessment');
-  carlitzReview=once(carlitzReview,/The full-group and irreducibility bounds retain their stated ranges/,
+  currentReview=once(currentReview,/The full-group and irreducibility bounds retain their stated ranges/,
     'This row records the earlier local-expansion results. The <a href="notes/carlitz-complete-galois-groups.html">new Carlitz proof</a> now completes irreducibility and the full generic group at every index. The two Shareshian–Wachs families retain their separate bounds.',
     'Carlitz and Shareshian–Wachs scope distinction');
-  context.pages[carlitzReviewFile]=()=>carlitzReview;
+  currentReview=once(currentReview,/<tr><td>5\. Borisov abc-polynomials<\/td>[\s\S]*?<\/tr>/,
+    '<tr><td>5. Borisov abc-polynomials</td><td>The <a href="notes/borisov-complete-irreducibility.html">coprimality criterion</a> covers every positive pair of sum at least three. The <a href="notes/borisov-complete-galois-groups.html">classification for coprime pairs</a> includes both exceptional sextics and the simultaneous action.</td><td>Unrefereed computer-assisted proof. Independent finite and interval checks supplement the resultant argument. The group proof uses local subfields, block products and three classification theorems. <a href="notes/borisov-complete-irreducibility.html#bor-irr-11-sub-22">Reproduce the calculations</a>.</td></tr>',
+    'Borisov proof review');
+  context.pages[reviewFile]=()=>currentReview;
 
-  const orthogonal=context.pages['named-polynomials/notes/round2-orthogonal.html']();
+  const orthogonal=once(context.pages['named-polynomials/notes/round2-orthogonal.html'](),
+    /<h2 id="proof-round2-orthogonal--borisov-s-abc-polynomials">[^<]+<\/h2>/,
+    h=>h+'<p>The earlier prime cases below now have a general proof. See <a href="borisov-complete-irreducibility.html">irreducibility for every coprime pair</a> and <a href="borisov-complete-galois-groups.html">the complete Galois group classification</a>.</p>',
+    'Borisov chapter cross-reference');
   context.pages['named-polynomials/notes/round2-orthogonal.html']=()=>once(orthogonal,
     /<p>These first criteria use Jones’s classification\. The <a href="#proof-round2-orthogonal--classical-boros-moll-group-proof">classical-proof appendix<\/a> later in this chapter proves the conditional all-index theorem, and hence these group conclusions, without the classification of finite simple groups\.<\/p>/,
     '<p>These Pasternack criteria use Jones’s classification of primitive groups containing a cycle. The later Boros–Moll appendix gives a classification-free argument for that separate family.</p>',
@@ -456,6 +471,7 @@ export async function applyNamedUpdates(context){
      description:'All indices of the named family are covered over the stated field.',
      entries:[
       ['adlermoser-burchnallchaundy-generic-kdv-integration-constants','Adler–Moser polynomials with independent constants'],
+      ['borisov-abc-polynomials','Borisov abc-polynomials for all coprime positive pairs of sum at least three'],
       ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials with q indeterminate'],
       ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
       ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
@@ -517,7 +533,6 @@ export async function applyNamedUpdates(context){
       ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
       ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
       ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
-      ['borisov-abc-polynomials','Borisov abc-polynomials'],
       ['borosmoll-polynomials','Boros–Moll polynomials'],
       ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials at odd indices'],
       ['exponential-pade-numerator-and-denominator','Exponential Padé polynomials'],
@@ -610,6 +625,11 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
         else article=once(article,/<div class="named-entry-footer">/,x=>x+`<p class="named-note">${math(row.note)}</p>`,`${row.id} footer`);
       }
       article=once(article,/(<summary>Contribution and attribution<\/summary><p>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+math(row.attribution)+b,`${row.id} attribution`);
+      if(row.archiveEarlierLinks){
+        article=once(article,/<p class="named-proof-links"><strong>Proof notes:<\/strong>\s*([\s\S]*?)<\/p>/,
+          (_,links)=>'<p class="named-proof-links"><strong>Proof notes:</strong></p><details class="named-references"><summary>Earlier proofs for special cases</summary><p>'+links+'</p></details>',
+          row.id+' earlier proofs');
+      }
       article=once(article,/(<p class="named-proof-links">)[\s\S]*?(<\/p>)/,whole=>whole.replace('</p>',(whole.includes('<a ')?' · ':' ')+row.sections.map(s=>`<a href="${page}#${s.id}">${esc(s.title)}</a>`).join(' · ')+'</p>'),`${row.id} proof links`);
       article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' Proof audited. '+math(row.review)+b,`${row.id} review`);
       if(row.replaceReferences){

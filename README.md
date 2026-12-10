@@ -216,7 +216,16 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 503 scoped family records and 121 proof chapters.
+The current edition has 503 scoped family records and 123 proof chapters.
+
+The chapters on Borisov’s abc-polynomials give an
+[exact irreducibility criterion](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-complete-irreducibility.html)
+and [the Galois groups for all coprime pairs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-complete-galois-groups.html).
+Both sextics of sum eight, up to reversal, have the six-point action of PGL₂(5).
+The [review](literature/reviews/2026-12-10-borisov.md) explains the scope of the
+unrefereed proof and how to repeat the finite and interval calculations with
+`python -B -S scripts/borisov_complete/verify.py`.
+
 The 10 December review adds the complete generic Carlitz theorem in two linked
 chapters on [absolute irreducibility in every index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/carlitz-complete-irreducibility.html)
 and [the full arithmetic and geometric Galois groups](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/carlitz-complete-galois-groups.html).

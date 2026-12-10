@@ -284,3 +284,17 @@ The supplement gives an algebraic argument for tracking blocks, a worked
 degree-six comparison and four exact checkers. Its status and finite
 inputs are documented in
 [the supplement review](literature/reviews/2026-12-10-carlitz-perturbations.md).
+
+## Borisov’s abc-polynomials, 10 December 2026
+
+The [Borisov review](literature/reviews/2026-12-10-borisov.md) records the
+unrefereed computer-assisted proofs, their relationship to previous work,
+and commands for the finite and interval checks. The irreducibility
+criterion covers positive pairs of sum at least three. The Galois
+classification is for the coprime family only. The earlier offset proofs
+remain accessible under the catalogue entry.
+
+The site has 503 records, 123 proof chapters and 229 HTML pages. Both
+validation and release run the complete Borisov verifier. The public site
+contains the proofs and reproduction instructions. The checker programs
+and partition data stay in the repository.

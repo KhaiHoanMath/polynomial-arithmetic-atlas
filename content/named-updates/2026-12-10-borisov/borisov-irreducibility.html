@@ -1,0 +1,632 @@
+<p class="named-proof-overview"><strong>Irreducibility over the rationals.</strong> For positive integers \(b,c\) with \(b+c\ge3\), the exact criterion is \(\gcd(b,c)=1\). This unrefereed, computer-assisted proof combines local root counts with a bound on the resultant of two hypothetical factors. The <a href="borisov-complete-galois-groups.html#bor-gal-thm-main">Galois group classification</a> uses this result to obtain transitivity.</p>
+<h2 id="bor-irr-1">1. Statement and method</h2>
+<p>Throughout, unless stated otherwise, \(b,c\) are coprime positive integers and \(a=b+c\ge3\). Put \[F(X)=bX^a-aX^b+c,\qquad
+ f_{a,b,c}(X)=\frac{F(X)}{(X-1)^2}.\]</p>
+<div class="theorem math-block" id="bor-irr-thm-main">
+<p><strong>Theorem 1.1</strong>.  For all positive integers \(b,c\) with \(\gcd(b,c)=1\) and \(a=b+c\ge3\), the polynomial \(f_{a,b,c}\) is irreducible in \(\mathbb Q[X]\).</p>
+</div>
+<p>The condition \(a\ge3\) excludes the constant \(f_{2,1,1}=1\). The coprimality condition is sharp. In fact, when \(m=\gcd(b,c)&gt;1\), direct substitution gives \[\begin{aligned} f_{a,b,c}(X)&amp;=m(1+X+\cdots+X^{m-1})^2\\ &amp;\quad{}\cdot f_{a/m,b/m,c/m}(X^m).\end{aligned}\] Thus among all positive pairs with \(a\ge3\), irreducibility is equivalent to coprimality. The reciprocity \[X^{a-2}f_{a,b,c}(1/X)=f_{a,c,b}(X)\] allows us to assume \(b&lt;c\). Borisov introduced this family and proved a density-one irreducibility theorem <a href="#bor-irr-ref-1">[1, Corollary 3.1]</a>. He stated the conjecture for all coprime triples in <a href="#bor-irr-ref-2">[2]</a>. His Newton polygons are fundamental to the proof below. For \(b=1\) the polynomial is \(X^{a-2}+2X^{a-3}+\cdots+(a-1)\). Its reciprocal is the derivative of a geometric sum. For that derivative, Borisov, Filaseta, Lam and Trifonov <a href="#bor-irr-ref-3">[3, Theorem 1]</a> bounded the number of possible exceptions with \(a-1\le T\) by \(O_{\varepsilon}(T^{1/3+\varepsilon})\). Sil’s proof for every index <a href="#bor-irr-ref-4">[4]</a> uses factor resultants, a comparison of logarithmic root distances, and a trace congruence. We use these ideas, including the treatment of the binary quartic, and include a self-contained adaptation for the boundary case.</p>
+<p>When \(b,c&gt;1\), both endpoint coefficients of a factor must exceed one. The first-order trace difference could a priori vanish. We use exact norms for <em>both</em> endpoints and go to the first nonzero reciprocal coefficient difference, of index \(k\). If this difference after normalization is not integral, a comparison with a binomial forces \(b\mid k v_p(c)\) or \(c\mid k v_p(b)\) at a denominator prime. The two kinds of primes cannot occur together for \(c&gt;16\). This removes the potentially large index from a radical bound. At the same time the number of unit roots of each factor at each prime controls its contribution to the resultant. These two restrictions make it possible to exclude the intermediate range by a finite covering in three real variables.</p>
+<p><strong>Organization of the proof.</strong> We use natural logarithms unless a base is indicated. The following ranges cover all cases. The computer calculations form part of the proof.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;" scope="col">Range after reciprocity</th>
+<th style="text-align: left;" scope="col">Argument</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(b=1,\ a\ge1000\)</td>
+<td style="text-align: left;">Section&nbsp;<a href="#bor-irr-sec-boundary-one">6</a>, analytic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(b\ge2,\ \log a\ge1000\)</td>
+<td style="text-align: left;">Section&nbsp;<a href="#bor-irr-sec-effective1000">7</a>, analytic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(b=1,\ 3\le a&lt;1000\) or \(b\ge2,\ a\le14000\)</td>
+<td style="text-align: left;">Section&nbsp;<a href="#bor-irr-sec-finite">8</a>, integer arithmetic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(b\ge2,\ 9.5\le\log a\le1000\)</td>
+<td style="text-align: left;">Sections&nbsp;<a href="#bor-irr-sec-fixed-endpoint-cover">9</a>–<a href="#bor-irr-sec-continuous">10</a>, interval arithmetic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Since \(\mathrm{e}^{9.5}&lt;14000\), these ranges suffice. The interval calculations exclude entire real boxes, including all the integer parameters they contain. <a href="#bor-irr-11-sub-22">Section 11.2</a> explains how to repeat the calculations. The appendix describes a second implementation of the arithmetic.</p>
+<h2 id="bor-irr-sec-norms">2. Factor norms and the obstruction to a monic divisor</h2>
+<p>In this section either ordering of the positive integers \(b,c\) is allowed. Write \(f=f_{a,b,c}\). For a polynomial \(q\) with nonzero constant term write \(q^*(X)=X^{\deg q}q(X^{-1})\). We use the usual discriminant, including the leading-coefficient factor. The discriminant of a linear polynomial is \(1\). Valuations are normalized by \(v_p(p)=1\).</p>
+<div class="lemma math-block" id="bor-irr-lem-norms-basic-facts">
+<p><strong>Lemma 2.1</strong>.  The polynomial \(f\) is primitive and separable, has positive coefficients, leading coefficient \(b\), constant coefficient \(c\), and \(f(1)=abc/2\). It has no root on the unit circle. It has no real root when \(a\) is even, and exactly one real root when \(a\) is odd. That root is negative.</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The coefficient of \(X^j\) is \(c(j+1)\) for \(0\leq j&lt;b\), and is \(b(a-1-j)\) for \(b\leq j\leq a-2\). Primitivity follows from \(\gcd(b,c)=1\). Write \(F=(X-1)^2f\). Then \[F'(X)=abX^{b-1}(X^c-1).\] A common root of \(F,F'\) must satisfy \(X^c=X^b=1\), hence is 1. Since \(F''(1)=abc\ne0\), the root 1 has multiplicity exactly two and \(f\) is separable.</p>
+<p>If \(|\alpha|=1\) and \(f(\alpha)=0\), then \(a\alpha^b=b\alpha^a+c\) attains equality in the triangle inequality. Consequently \(\alpha^a=\alpha^b=1\), so \(\alpha=1\), contrary to \(f(1)&gt;0\). If \(a\) is even, both \(b,c\) are odd, and \(F\) is positive on the negative real axis. The positive coefficients exclude nonnegative real roots. If \(a\) is odd, the nonzero coefficients of \(F(-X)\), in descending order, have signs either \((- ,+,+)\) or \((- ,- ,+)\). Descartes’ rule of signs gives at most one positive root of \(F(-X)\). Its value at 0 is positive and its leading coefficient is negative, so it has exactly one. This gives exactly one negative real root of \(f\).&nbsp;◻</p>
+</div>
+<p>Suppose \(f=gh\) in \(\mathbb Z[X]\), with both factors of positive degree and positive leading coefficient. Put \[d=\deg g,\quad e=\deg h,\quad
+ u=\operatorname{lc}(g),\quad v=g(0),\quad
+ S_k(X)=1+X+\cdots+X^{k-1}.\] Here \(S_1=1\). Then \(u\mid b\), \(v\mid c\), and \(u,v,g(1)\) are positive integers. Indeed a factor with positive leading coefficient and no root on \([0,\infty)\) is positive throughout that interval.</p>
+<div class="theorem math-block" id="bor-irr-thm-exact-factor-norms">
+<p><strong>Theorem 2.2</strong> (Exact cyclotomic norms).  Under the preceding assumptions, <span class="named-equation" id="bor-irr-eq-factor-sa">\[\bigl|\operatorname{Res}(g,S_a)\bigr|=a^d,\tag{2.1}\]</span> <span class="named-equation" id="bor-irr-eq-factor-sb">\[\bigl|\operatorname{Res}(g,S_b)\bigr|=\frac{b^d}{u^c},
+       \tag{2.2}\]</span> <span class="named-equation" id="bor-irr-eq-factor-sc">\[\bigl|\operatorname{Res}(g,S_c)\bigr|=\frac{c^d}{v^b}.
+       \tag{2.3}\]</span> In particular, if \(\alpha_1,\ldots,\alpha_d\) are the roots of \(g\), <span class="named-equation" id="bor-irr-eq-factor-direct-norm">\[\prod_{i=1}^d|\alpha_i^b-1|
+   =\frac{b^d g(1)}{u^a},\tag{2.4}\]</span> <span class="named-equation" id="bor-irr-eq-factor-reciprocal-norm">\[\prod_{i=1}^d|\alpha_i^{-c}-1|
+   =\frac{c^d g(1)}{v^a}.\tag{2.5}\]</span></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For a nontrivial \(a\)-th root of unity \(\zeta\), and a nontrivial \(b\)-th root of unity \(\eta\), respectively, one has \[f(\zeta)=\frac{a(1-\zeta^b)}{(\zeta-1)^2},\qquad
+ f(\eta)=\frac{b(\eta^c-1)}{(\eta-1)^2}.\] Coprimality makes exponentiation by \(b\), respectively \(c\), a permutation of the relevant nontrivial roots of unity. Using \(\prod_{\zeta^m=1,\,\zeta\ne1}|1-\zeta|=m\), we obtain \[|\operatorname{Res}(f,S_a)|=a^{a-2},\qquad
+ |\operatorname{Res}(f,S_b)|=b^{b-2}\quad(b&gt;1).\] Set \[A=|\operatorname{Res}(g,S_a)|,\qquad
+ B=|\operatorname{Res}(g,S_b)|.\] Multiplicativity of resultants implies that the positive integers \(A,B\) have prime divisors only in \(a,b\), respectively. When \(b=1\), one simply has \(u=B=1\).</p>
+<p>At each root \(\alpha\) of \(g\), the defining equation of \(f\) gives \[bS_a(\alpha)=aS_b(\alpha).\] Taking products and retaining the leading-coefficient factors in the resultant gives \[b^d A=a^d u^c B.\] For every prime \(p\mid a\), the integers \(b,u,B\) are \(p\)-adic units, because \(u\mid b\) and \(\gcd(a,b)=1\). Consequently \(v_p(A)=d\,v_p(a)\). Since no other prime divides \(A\), it follows that \(A=a^d\), and substitution gives \(B=b^d/u^c\). This proves <a href="#bor-irr-eq-factor-sa">(2.1)</a> and <a href="#bor-irr-eq-factor-sb">(2.2)</a> using only integer resultants and their prime divisors.</p>
+<p>The reciprocal identity \[X^{a-2}f(1/X)=f_{a,c,b}(X)\] exchanges \((b,u)\) with \((c,v)\). Since \(S_c\) is reciprocal, the absolute resultant with \(S_c\) is preserved on reversing \(g\). This proves <a href="#bor-irr-eq-factor-sc">(2.3)</a>.</p>
+<p>Finally, \[\prod_i|\alpha_i-1|=\frac{g(1)}u,\qquad
+ \prod_i|S_b(\alpha_i)|
+   =\frac{|\operatorname{Res}(g,S_b)|}{u^{b-1}}.\] Multiplication proves <a href="#bor-irr-eq-factor-direct-norm">(2.4)</a> and reciprocity proves <a href="#bor-irr-eq-factor-reciprocal-norm">(2.5)</a>.&nbsp;◻</p>
+</div>
+<div class="lemma math-block" id="bor-irr-lem-negative-root-count">
+<p><strong>Lemma 2.3</strong> (Negative-valuation root count).  If \(p\mid b\), \(r=v_p(b)\), and \(U=v_p(u)\), then exactly \[k=\frac{cU}{r}\] of the roots of \(g\) have negative \(p\)-adic valuation. All those roots have valuation \(-r/c\), normalized by \(v_p(p)=1\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The Newton polygon of \(F=bX^a-aX^b+c\) has vertices \[(0,0),\qquad (b,0),\qquad(a,r).\] Thus exactly \(c\) roots of \(f\) have valuation \(-r/c\), and all others are units. The double root 1 removed from \(F\) is a unit. Since \(v\mid c\), one has \(p\nmid v\). Taking valuations in \(v=(-1)^d u\prod_i\alpha_i\) therefore gives \(0=U-kr/c\), as asserted.&nbsp;◻</p>
+</div>
+<div class="theorem math-block" id="bor-irr-thm-exact-factor-discriminant">
+<p><strong>Theorem 2.4</strong> (Exact discriminant–resultant identity).  With the same notation, \[\boxed{\quad
+ |\operatorname{Disc}(g)\operatorname{Res}(g,h)|\,u v g(1)
+       =(abc)^d.\quad}\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For a root \(\alpha\) of \(f\), direct use of its defining equation gives \[f'(\alpha)=\frac{acS_b(\alpha)}{\alpha(\alpha-1)}.\] Since \(f'(\alpha)=g'(\alpha)h(\alpha)\), multiply over the roots of \(g\). The nonmonic discriminant and resultant formulas are \[\left|\prod_i g'(\alpha_i)\right|
+     =\frac{|\operatorname{Disc}(g)|}{u^{d-2}},\qquad
+ \left|\prod_i h(\alpha_i)\right|
+     =\frac{|\operatorname{Res}(g,h)|}{u^e}.\] Together with \(\prod_i|\alpha_i|=v/u\), \(\prod_i|\alpha_i-1|=g(1)/u\), and \(d+e=a-2\), this gives \[|\operatorname{Disc}(g)\operatorname{Res}(g,h)|\,v g(1)
+  =(ac)^d u^{c-1}|\operatorname{Res}(g,S_b)|.\] Equation <a href="#bor-irr-eq-factor-sb">(2.2)</a> now gives the identity.&nbsp;◻</p>
+</div>
+<div class="lemma math-block" id="bor-irr-lem-monic-root-bounds">
+<p><strong>Lemma 2.5</strong> (Two elementary root bounds).  Every complex root \(\alpha\) of \(f\) satisfies \[|\alpha|^b&lt;4,\qquad |\alpha^b-1|&lt;5.\] More precisely, if \(|\alpha|&gt;1\) and \(q=c/b\), then \[|\alpha|^b&lt;\min\{4,(1+2q)^{1/q}\}.\] The function \(q\mapsto(1+2q)^{1/q}\) decreases on \((0,\infty)\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For \(|\alpha|&gt;1\), put \(t=|\alpha|^b&gt;1\). The root equation implies \[t^{1+q}\leq(1+q)t+q,
+ \qquad t^q\leq1+q(1+t^{-1})&lt;1+2q.\] Using \(\log(1+y)&lt;y\) in the middle inequality yields \(\log t&lt;1+t^{-1}\). If \(t\geq4\), then \(\log t\geq\log4&gt;5/4\geq1+t^{-1}\), a contradiction. Hence \(|\alpha^b-1|\leq t+1&lt;5\). When \(|\alpha|\leq1\), the same conclusion follows from \(|\alpha^b-1|\leq2\). Finally, the derivative of \(\log(1+2q)/q\) has the sign of \[\frac{2q}{1+2q}-\log(1+2q)&lt;0.\]&nbsp;◻</p>
+</div>
+<div class="lemma math-block" id="bor-irr-lem-monic-degree-bound">
+<p><strong>Lemma 2.6</strong> (Degree of a monic divisor).  If \(b&gt;1\) and a monic \(g\in\mathbb Z[X]\) of degree \(d\) divides \(f_{a,b,c}\), then \(d\le b-2\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> At every root \(\alpha\) of \(g\), one has \(bS_a(\alpha)=aS_b(\alpha)\). Since \(g\) is monic, taking products gives \[b^d\operatorname{Res}(g,S_a)
+   =a^d\operatorname{Res}(g,S_b).\] Both resultants are nonzero integers, so coprimality implies \(b^d\mid\operatorname{Res}(g,S_b)\). Multiplicativity of resultants and the root-of-unity calculation in Theorem&nbsp;<a href="#bor-irr-thm-exact-factor-norms">2.2</a> give \[\operatorname{Res}(g,S_b)\mid\operatorname{Res}(f,S_b),\qquad
+ |\operatorname{Res}(f,S_b)|=b^{b-2}.\] Therefore \(d\le b-2\). This argument does not require the finer negative-valuation root count in Lemma&nbsp;<a href="#bor-irr-lem-negative-root-count">2.3</a>.&nbsp;◻</p>
+</div>
+<div class="theorem math-block" id="bor-irr-thm-no-monic-divisor">
+<p><strong>Theorem 2.7</strong> (No monic divisor).  If \(b&gt;1\), then \(f_{b+c,b,c}\) has no nonconstant monic divisor in \(\mathbb Z[X]\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Suppose a nonconstant monic divisor \(g\) of degree \(d\) exists. The resultant divisibility in the preceding proof gives \[\prod_{g(\alpha)=0}|\alpha^b-1|
+  =g(1)|\operatorname{Res}(g,S_b)|\ge b^d.\] For \(b\ge5\), Lemma&nbsp;<a href="#bor-irr-lem-monic-root-bounds">2.5</a> makes the left-hand side strictly smaller than \(5^d\le b^d\), a contradiction.</p>
+<p>For \(b=2\), Lemma&nbsp;<a href="#bor-irr-lem-monic-degree-bound">2.6</a> already gives \(d\le0\). For \(b=3\), it gives \(d\le1\). A monic linear factor would have an integer root. Every root has modulus strictly smaller than 2, by Lemma&nbsp;<a href="#bor-irr-lem-monic-root-bounds">2.5</a>. Nonnegative roots and the root \(-1\) are excluded by Lemma&nbsp;<a href="#bor-irr-lem-norms-basic-facts">2.1</a>. Thus there is no such linear factor.</p>
+<p>For \(b=4\), one has \(d\le2\). The linear case is excluded in the same way. By Lemma&nbsp;<a href="#bor-irr-lem-norms-basic-facts">2.1</a>, \(f\) is separable and has at most one real root. A quadratic factor must consequently have a nonreal conjugate pair \(\alpha,\overline\alpha\). If it is exterior, the bound \(|\alpha|^4&lt;4\) gives \(|\alpha|&lt;\sqrt2\). The same strict inequality holds for an interior root. The positive integral constant coefficient of the monic quadratic is therefore \(|\alpha|^2&lt;2\), so equals 1. This forces \(|\alpha|=1\), contradicting the absence of unit-circle roots.&nbsp;◻</p>
+</div>
+<p>Applying the theorem to reversed factors shows that \(c&gt;1\) similarly excludes a factor with constant term \(1\). In particular, for \(b,c&gt;1\), <span class="named-equation" id="bor-irr-eq-endpoint-positivity">\[\tag{2.6}
+ u,\ b/u,\ v,\ c/v\ge2,\qquad \gcd(u,v)=1.\]</span></p>
+<div class="lemma math-block" id="bor-irr-lem-root-annulus">
+<p><strong>Lemma 2.8</strong>.  The polynomial \(f\) has exactly \(b-1\) roots in the open unit disk and \(c-1\) outside the closed disk. For every root \(\alpha\), <span class="named-equation" id="bor-irr-eq-annulus">\[\tag{2.7}
+ -\frac{\log(1+2b/c)}{b}&lt;\log|\alpha|&lt;
+ \frac{\log(1+2c/b)}{c}.\]</span></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For \(\eta&gt;0\), consider \(F_\eta=F-\eta X^b\). On the unit circle \((a+\eta)X^b\) strictly dominates \(bX^a+c\), so \(F_\eta\) has exactly \(b\) roots inside by Rouché’s theorem. It has a positive real root on each side of \(1\), since \(F_\eta(0)&gt;0\), \(F_\eta(1)&lt;0\), and it tends to \(+\infty\) on the positive real axis. For small \(\eta\) both of these roots tend to \(1\) because they stay bounded and \(1\) is the only nonnegative zero of \(F\). They account for its double root at \(1\). All other roots stay away from the unit circle as \(\eta\to0^+\). This gives the asserted counts. The upper inequality in <a href="#bor-irr-eq-annulus">(2.7)</a> follows from Lemma&nbsp;<a href="#bor-irr-lem-monic-root-bounds">2.5</a> and the lower inequality follows on reversing the polynomial.&nbsp;◻</p>
+</div>
+<div class="lemma math-block" id="bor-irr-lem-congruences">
+<p><strong>Lemma 2.9</strong> (Congruences for a factor).  Let \(b_0\) be the largest divisor of \(b\) prime to \(u\) and \(c_0\) the largest divisor of \(c\) prime to \(v\). Then <span class="named-equation" id="bor-irr-eq-endpoint-congruences">\[\tag{2.8}
+ \begin{aligned}
+ v^a&amp;\equiv(-1)^{da}u^a\pmod a,\\
+ u^b&amp;\equiv(-1)^{db}v^b\pmod {b_0},\\
+ v^c&amp;\equiv(-1)^{dc}u^c\pmod {c_0}.
+ \end{aligned}\]</span></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For each modulus \(n=a,b_0,c_0\) bigger than \(1\), both \(u\) and \(v\) are units modulo \(n\). In the free rank-\(d\) algebra \((\mathbb Z/n\mathbb Z)[X]/(u^{-1}g)\), multiplication by \(X\) has matrix \(T\) of determinant \((-1)^dv/u\). Thus \(T\) is invertible. Since \(F(T)=0\), reduction modulo the three moduli gives, respectively, \(T^a=I\), \(T^b=I\) and \(T^c=I\). In the last case we cancel \(T^b\). Taking determinants gives the congruences.&nbsp;◻</p>
+</div>
+<h2 id="bor-irr-sec-packets">3. Local root packets and their contribution to a resultant</h2>
+<p>Write \(R=|\operatorname{Res}(g,h)|\). By Theorem&nbsp;<a href="#bor-irr-thm-exact-factor-discriminant">2.4</a>, only primes dividing \(abc\) can divide \(R\). Fix \(p^r\parallel T\) for one of \(T=a,b,c\). These three coordinates are pairwise coprime, so \(T\) is unique. Set \(m=T/p^r\). If \(T=b\), reverse both factors and interchange \(b,c\) throughout the local calculation. Reversal preserves the absolute resultant, as follows either from the root product or the Sylvester matrix. We may therefore assume \(T=a\) or \(T=c\). Both leading coefficients are then \(p\)-adic units and \(v_p(R)\) is the sum of \(v_p(\alpha-\alpha')\) over all pairs of roots in distinct factors. Work over the unramified extension \(K_p=\mathbb Q_p(\mu_m)\). The \(m\)th roots of unity have distinct reductions.</p>
+<h3 id="bor-irr-3-sub-3">3.1. Nonunit roots</h3>
+<p>For \(p\mid a\) all the roots are units. For \(p\mid c\) precisely \(b\) roots have valuation \(r/b\), by the reversed form of Lemma&nbsp;<a href="#bor-irr-lem-negative-root-count">2.3</a>. Their pairwise distance valuations are exactly \(r/b\). Indeed for any one of them, \[v_p(F'(\alpha))=v_p(ab\alpha^{b-1}(\alpha^c-1))=(b-1)r/b.\] All other positive-valuation roots contribute at least \(r/b\) each, and all unit roots contribute zero. Thus equality holds term by term. Writing \(s=v_p(v)\), the factor \(g\) takes \(bs/r\) of the positive roots, so their contribution to \(v_p(R)\) is \[\frac{bs}{r}\left(b-\frac{bs}{r}\right)\frac rb
+   =\frac b r s(r-s).\] In the original orientation at \(p\mid b\) the answer is \(c\,v_p(u)(r-v_p(u))/r\).</p>
+<p>Let \(E\) denote the sum of these contributions weighted by \(\log p\). Let \(U_p\) be the contribution to \(v_p(R)\) from pairs of unit roots, and \(U=\sum_p U_p\log p\). In particular, <span class="named-equation" id="bor-irr-eq-e-and-u">\[\tag{3.1}
+ \log R=E+U,\qquad \mathcal E=E/a,\qquad \mathcal U=U/a .\]</span> For \(b,c&gt;1\) put \(A=\log b\), \(C=\log c\), \(L=\log u\), \(M=\log v\), \(\beta=b/a\), \(\gamma=c/a\) and \(x=d/a\). Weighted Cauchy–Schwarz gives <span class="named-equation" id="bor-irr-eq-e-bound">\[\tag{3.2}
+ \mathcal E\le\gamma\left(L-\frac{L^2}A\right)
+               +\beta\left(M-\frac{M^2}C\right).\]</span> Indeed \(\sum_{p\mid b}v_p(u)^2\log p/v_p(b)\ge L^2/A\), and similarly for \(c\). Counting nonunit roots at each prime and summing also yields <span class="named-equation" id="bor-irr-eq-count-total">\[\tag{3.3}
+ xA\ge\gamma L,\qquad xC\ge\beta M.\]</span> For example, multiply \(c\,v_p(u)/v_p(b)\le d\) by \(v_p(b)\log p\). The same bounds hold for \(h\) with the corresponding endpoints and degree.</p>
+<h3 id="bor-irr-3-sub-4">3.2. Unit roots</h3>
+<p>We spell out the local calculation of Borisov <a href="#bor-irr-ref-1">[1, Lemmas 2.7–2.11 and 3.1]</a>, including the possible binary split treated in <a href="#bor-irr-ref-4">[4]</a>. In the orientation \(p\mid a\) or \(p\mid c\), reduction of \(F\) gives \(b(X^a-1)\) or \(bX^b(X^c-1)\), respectively. The unit roots in \(f\) thus form clusters at the \(m\)th roots of unity \(\zeta\). The cluster at \(1\) has \(p^r-2\) roots and each other cluster has \(p^r\).</p>
+<div class="lemma math-block" id="bor-irr-lem-packets">
+<p><strong>Lemma 3.1</strong>.  Set \(\varepsilon=2\) at \(\zeta=1\) and \(\varepsilon=0\) elsewhere. For odd \(p\), the cluster consists of packets of sizes \[w_0=p-\varepsilon,\qquad
+ w_i=(p-1)p^i\quad(1\le i&lt;r).\] Each packet belongs entirely to one of \(g,h\), and its roots satisfy \(v_p(\alpha-\zeta)=1/w_i\). The same assertion holds at \(p=2\) after ignoring a zero packet, with one exception. At a center different from \(1\) and for \(r\ge2\), the first two packets are a single group of four roots at distance valuation \(1/2\). It can contribute either \(0,2\) or \(4\) roots to \(g\). If it contributes two, its internal contribution to \(v_2(R)\) is at most \(2\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> At \(X=\zeta(1+Y)\) the trinomial becomes, respectively, \[\begin{aligned}
+ &amp;b((1+Y)^a-1)-a(\zeta^b(1+Y)^b-1),\\
+ &amp;b\zeta^b(1+Y)^b((1+Y)^c-1)+c(1-\zeta^b(1+Y)^b).
+\end{aligned}\] When \(\zeta\ne1\), the constant coefficient has valuation \(r\), since \(\zeta^b-1\) is a unit. For \(1\le j\le p^r\), \(v_p\binom{T}{j}\ge r-v_p(j)\), with equality at \(j=p^i\) for \(1\le i\le r\). The equality follows from \(\binom{T}{j}=(T/j)\binom{T-1}{j-1}\). For \(j=p^i\) the factors \((T-\ell)/\ell\), \(1\le\ell&lt;j\), are all units. At \(j=p^i\) every term of the convolution from a smaller positive index has valuation at least \(r-i+1\). The terms multiplied by \(a\) or \(c\), respectively, have valuation at least \(r\). Hence the coefficients at \(p,p^2,\ldots,p^r\) have exact valuations \(r-1,r-2,\ldots,0\). Intermediate coefficients lie on or above the indicated polygon. At \(1\) the constant and linear terms vanish, and the quadratic coefficient is \(abc/2\). Start the polygon at \((2,r-v_p(2))\) and remove the two roots at the center.</p>
+<p>The negative slopes give the asserted valuations by the Newton polygon theorem. A group of \(n\) roots at a distinct such valuation \(1/n\) is Galois-stable over \(K_p\). If a factor takes \(s\) of its roots, their product of differences from the center has valuation \(s/n\), an integer because \(K_p\) is unramified. Thus \(s=0\) or \(n\). For \(p=2\), \(\zeta\ne1\) and \(r\ge2\), the first two segments coincide in slope, giving the claimed group of four, and the same argument makes \(s\) even.</p>
+<p>For the remaining assertion, at each of those four roots one has \(v_2(F'(\alpha))=r\). If \(2\mid a\), then \(\alpha^c-1\) is a unit. If \(2\mid c\), use \(b\alpha^b(\alpha^c-1)=c(\alpha^b-1)\), with \(\alpha^b-1\) a unit. Every later packet in this cluster contributes \(1\) to the derivative valuation, for a total of \(r-2\). All other clusters contribute zero. Thus the monic quartic has discriminant valuation \(4\cdot2=8\). If divided between the factors, its two monic quadratic parts, translated by \(\zeta\), have the form \(Y^2+AY+B\) with \(v_2(A)\ge1\) and \(v_2(B)=1\). Each discriminant has valuation at least \(2\). The discriminant of a product contains the square of the resultant, so the valuation of that resultant is at most \((8-2-2)/2=2\).&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-3-sub-5">3.3. A concave bound retaining the number of roots</h3>
+<p>If packets \(i&lt;j\) of distinct distance valuations in one cluster go to opposite factors, each of the \(w_iw_j\) differences has valuation \(1/w_j\). Their total is \(w_i\). There is no contribution between distinct residue classes. Regard the binary quartic as two weights \(2,2\) even if it does not split. The possible internal contribution is at most \(2\), and the bounds for edges to later packets are unchanged. Thus a cut in a finite weighted graph bounds each cluster’s contribution.</p>
+<div class="lemma math-block" id="bor-irr-lem-finite-envelope">
+<p><strong>Lemma 3.2</strong> (Packet bound).  With the weights of Lemma&nbsp;<a href="#bor-irr-lem-packets">3.1</a>, put \(P_j=p^j-\varepsilon\) for \(j\ge1\), \(A_0=0\), and \(A_j=P_j-A_{j-1}\) for \(j\ge1\). If one side of a cut has total weight \(k\), its edge weight is at most <span class="named-equation" id="bor-irr-eq-packet-cut">\[\tag{3.4}
+ \sum_{j=1}^{r-1}\min\{k,P_r-k,A_j\}.\]</span></p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The claim for \(r=1\) is immediate. For \(r\ge2\) interchange the two sides if necessary so that the last packet is unselected. Then \(k\le P_{r-1}\) and \(P_r\ge2P_{r-1}\), so \(k\le P_r-k\). The last packet contributes \(k\). The sequence \(A_j\) is nondecreasing, since \(0\le A_j\le P_j\) and \(P_{j+1}\ge2P_j\). If \(k\le A_{r-1}\), induction on the earlier packets immediately gives <a href="#bor-irr-eq-packet-cut">(3.4)</a>. If \(k&gt;A_{r-1}\), set \(t=P_{r-1}-k&lt;A_{r-2}\). This case requires \(r\ge3\). By induction the cut has weight at most \[P_{r-1}-t+\sum_{j=1}^{r-2}\min(t,A_j).\] The desired bound is now \(\sum_{j=1}^{r-1} A_j\). Subtracting the preceding upper bound leaves \(t-A_{r-2}+\sum_{j=1}^{r-2}(A_j-t)_+\ge0\), as required.&nbsp;◻</p>
+</div>
+<p>Directly from the recurrence, \[A_j=\frac{p^{j+1}+(-1)^{j-1}p}{p+1}
+           -2\mathbf 1_{\{\varepsilon=2,\ j\ {\rm odd}\}} .\] Let \(k_p\) be the number of unit roots of \(g\) at \(p\), in either orientation, and let \(w=T/a\), \(q=\min(k_p,T-2-k_p)/a\). Summing <a href="#bor-irr-eq-packet-cut">(3.4)</a> over the \(m\) clusters and bounding a sum of minima by the minimum of the sums gives <span class="named-equation" id="bor-irr-eq-finite-p">\[\tag{3.5}
+ \frac{U_p}{a}\le
+ \sum_{j=1}^{r-1}\min\left\{q,\
+ w\frac{p^{j+1-r}+(-1)^{j-1}p^{1-r}}{p+1}\right\}.\]</span> Here we dropped a nonpositive correction at \(1\). This gives two useful estimates. <span class="named-equation" id="bor-irr-eq-two-unit-bounds">\[\tag{3.6}
+ \frac{U_p}{a}\le\sum_{j=1}^{r-1}\min(x,p^{-j}),
+ \qquad
+ \frac{U_p}{a}\le w\sum_{j=1}^{\lfloor r/2\rfloor}p^{1-2j}.\]</span> For the first use \(q\le x\) and \(A_j\le p^j\), reversing the order of the indices. For the second, the two last thresholds before division by \(p^r\) sum to \(p^{r-1}\), the preceding two to \(p^{r-3}\), and so on, with \(A_0=0\) used if necessary.</p>
+<div class="proposition math-block" id="bor-irr-prop-infinite-envelope">
+<p><strong>Proposition 3.3</strong> (A common bound for all exponents).  For all \(r\ge1\), <span class="named-equation" id="bor-irr-eq-infinite-envelope">\[\tag{3.7}
+ \frac{U_p}{a}\le
+ \mathcal P_p(q,w):=\sum_{i=0}^{\infty}
+                 \min\left(q,\frac{wp^{-i}}{p+1}\right).\]</span> This is nondecreasing in each of \(q,w\) and nonincreasing in \(p\). For any integer \(n\ge0\), \[\mathcal P_p(q,w)\le nq+\frac{wp^{1-n}}{p^2-1}.\] Equality holds when \(q&gt;0\) and \(n\) counts the thresholds strictly larger than \(q\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The case \(r=1\) is trivial. For \(r\ge2\), put \(t_i=wp^{-i}/(p+1)\) and \(\eta=t_{r-1}\). Reversing the sum in <a href="#bor-irr-eq-finite-p">(3.5)</a> gives thresholds \(t_i+(-1)^{r-i}\eta\) for \(0\le i\le r-2\). When \(q\le\eta\), all shifted and unshifted thresholds are at least \(q\), since \(t_i\ge p\eta\). Otherwise pair every positive shift except the last with the following negative shift. For each pair the unshifted values satisfy \(s\ge t\) and \[\min(q,s+\eta)+\min(q,t-\eta)
+       \le\min(q,s)+\min(q,t)\] by concavity. An unpaired initial negative shift can only decrease the sum. The final positive shift costs at most \(\eta\), absorbed by the first omitted term \(\min(q,t_{r-1})=\eta\). This proves the infinite bound. Its remaining properties follow termwise and by summing a geometric series.&nbsp;◻</p>
+</div>
+<div class="proposition math-block" id="bor-irr-prop-sharp">
+<p><strong>Proposition 3.4</strong> (Sharpness for the packet graph).  Let \(w_0,\ldots,w_{r-1}\) be nonnegative real weights, put \(P_j=\sum_{i&lt;j}w_i\), and suppose \(w_j\ge P_j\) for \(1\le j&lt;r\). Give the edge \(ij\), for \(i&lt;j\), weight \(w_i\). With \(A_0=0\) and \(A_j=P_j-A_{j-1}\), the function \[F_r(k)=\sum_{j=1}^{r-1}\min(k,P_r-k,A_j),\qquad 0\le k\le P_r,\] is the least concave majorant of the cut weights as a function of the total weight \(k\) on one side.</p>
+<p>For the weights at a nontrivial center, the least concave majorant on \([0,1]\) valid simultaneously for every \(r\ge1\), after dividing both coordinates by \(p^r\), is \[q\longmapsto\mathcal P_p(\min(q,1-q),1).\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The proof of Lemma&nbsp;<a href="#bor-irr-lem-finite-envelope">3.2</a> used only \(P_{j+1}\ge2P_j\), so the displayed bound applies. It is concave and piecewise affine. Every possible interior breakpoint is one of \(A_i,P_r-A_i\), \(1\le i&lt;r\). For \(A_i\) select packets \(i-1,i-3,\ldots\) down to the smallest nonnegative index of that parity. The selected weight is \(A_i\) because \(A_i=w_{i-1}+A_{i-2}\) for \(i\ge2\).</p>
+<p>Within the first \(i\) packets this alternating cut has weight \(\sum_{j=1}^{i-1}A_j\). Indeed the claim is immediate for \(i=1\). On adding the last packet, its opposite side has weight \(A_{i-1}\), and the previous cut is the complementary alternating cut on \(i-1\) packets. Each of the \(r-i\) subsequent unselected packets contributes \(A_i\). The resulting weight is \[\sum_{j=1}^{i-1}A_j+(r-i)A_i=F_r(A_i),\] since \(A_i\le P_i\le P_r/2\). Complementation realizes the reflected breakpoints, and the trivial cuts realize both endpoints. Every concave majorant must dominate the chords joining these values. This proves the first assertion, including coincident breakpoints.</p>
+<p>For the second, \(P_r=p^r\). In the expression for \(p^{-r}F_r(p^rq)\) each of the first \(r-1\) thresholds differs from the corresponding infinite threshold by \(\eta=p^{1-r}/(p+1)\) in absolute value. The omitted tail is at most \(p\eta/(p-1)\). Thus the rescaled functions converge uniformly to the stated function. It is an upper bound by the shift-pairing argument in Proposition&nbsp;<a href="#bor-irr-prop-infinite-envelope">3.3</a>, and any concave majorant valid for all \(r\) dominates every rescaled \(F_r\), hence their limit.&nbsp;◻</p>
+</div>
+<p>This sharpness concerns the abstract cuts. There is no assertion that every such cut is realized by a rational polynomial factor.</p>
+<h2 id="bor-irr-sec-comparison">4. Comparing the local and complex bounds</h2>
+<h3 id="bor-irr-4-sub-7">4.1. Two ways to use a bound on the primes</h3>
+<p>A prime dividing only the first power of its coordinate contributes nothing to \(U\), by <a href="#bor-irr-eq-finite-p">(3.5)</a>. We will sometimes have a bound on the total logarithmic mass of the other primes.</p>
+<div class="proposition math-block" id="bor-irr-prop-budget">
+<p><strong>Proposition 4.1</strong>.  Let \(\mathcal S\) be any set of primes with \(p^2\mid abc\), and suppose \(\sum_{p\in\mathcal S}\log p\le B\). Primes known to be absent from \(\mathcal S\) may be omitted in (i).</p>
+<ol type="i">
+<li><p>List the eligible primes \(p_1&lt;p_2&lt;\cdots\) and set \(r_i=\mathcal P_{p_i}(x,1)\), \(B_i=\sum_{j\le i}\log p_j\), \(B_0=0\). If \(B_{n-1}\le B\le B_n\), then <span class="named-equation" id="bor-irr-eq-fractional">\[\tag{4.1}
+ \frac1a\sum_{p\in\mathcal S} U_p\log p
+ \le\sum_{i&lt;n}r_i\log p_i+r_n(B-B_{n-1}).\]</span> If only a finite list is used, the remaining mass can be charged at the last listed rate, provided the list includes all eligible primes up through that point.</p></li>
+<li><p>Suppose \(\vartheta(t)=\sum_{p\le t}\log p\le C_1 t\) for \(t&gt;0\). Define \[\Phi_{C_1}(z)=
+ \begin{cases}
+ z,&amp;0\le z\le C_1,\\
+ C_1(1+\log(z/C_1)),&amp;z&gt;C_1.
+ \end{cases}\] Then <span class="named-equation" id="bor-irr-eq-phi">\[\tag{4.2}
+ \frac1a\sum_{p\in\mathcal S}U_p\log p
+ \le\Phi_{C_1}(xB)+
+      \sum_p\sum_{j\ge2}\min(x,p^{-j})\log p .\]</span></p></li>
+</ol>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For (i), use \(q\le x\) and \(w\le1\) in Proposition&nbsp;<a href="#bor-irr-prop-infinite-envelope">3.3</a>. Since the rates decrease with the prime, subtract \(r_n\) from every rate, charge \(r_n B\) for the constant part and keep all positive differences. This gives <a href="#bor-irr-eq-fractional">(4.1)</a>. The finite-list assertion follows by the same reasoning.</p>
+<p>For (ii) use the first bound in <a href="#bor-irr-eq-two-unit-bounds">(3.6)</a>. For the level \(j=1\) subtract the constant \(1/T\) with \(T\ge1/x\). Bounding the remaining positive terms by their sum over all primes gives \[\begin{aligned}
+ \sum_{p\in\mathcal S}\min(x,1/p)\log p
+ &amp;\le\frac BT+\sum_{p&lt;T}(\min(x,1/p)-1/T)\log p\\
+ &amp;=\frac BT+\int_{1/x}^T\frac{\vartheta(t)}{t^2}\,dt
+ \le\frac BT+C_1\log(xT).
+\end{aligned}\] Take \(T=\max(1/x,B/C_1)\). The remaining levels are bounded by the series in <a href="#bor-irr-eq-phi">(4.2)</a>, which converges by comparison with \(\sum_{n\ge2}(\log n)/(n(n-1))\).&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-4-sub-8">4.2. A centered Vandermonde bound</h3>
+<div class="lemma math-block" id="bor-irr-lem-centered">
+<p><strong>Lemma 4.2</strong>.  Let \(g\) have degree \(d\), positive leading and constant coefficients \(u,v\), and nonzero roots \(\alpha_i\). If all \(\log|\alpha_i|\) lie in an interval of length \(\delta&gt;0\), then \[|\operatorname{Disc}(g)|\le(uv)^{d-1}
+       \left(\frac{\sinh(d\delta/2)}{\sinh(\delta/2)}\right)^d .\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The quotient \(|\operatorname{Disc}(g)|/(uv)^{d-1}\) equals \(\prod_{i&lt;j}\bigl(|\alpha_i-\alpha_j|^2/(|\alpha_i||\alpha_j|)\bigr)\) and is unchanged by a common positive scaling of the roots. Center the interval at zero by such a scaling and write \(r_i\) for the resulting root moduli. Divide the \(i\)th Vandermonde row by \(r_i^{(d-1)/2}\). Its squared norm is \[\sum_{j=0}^{d-1}r_i^{2j-d+1}
+ =\frac{\sinh(d\log r_i)}{\sinh(\log r_i)}
+ \le\frac{\sinh(d\delta/2)}{\sinh(\delta/2)}.\] At \(r_i=1\) use the limiting value \(d\). The inequality follows by pairing opposite exponents, since the sum increases with \(|\log r_i|\). The normalized determinant squared in absolute value is the invariant quotient above. Hadamard’s inequality proves the claim.&nbsp;◻</p>
+</div>
+<p>Put \(D=a\delta\), \(y=e/a\), \(K=L+M\) and \(\epsilon=\log(abc/2)/a\). For \(A=\log b\), \(C=\log c\) allow \(A=0\) or \(C=0\) here. Define <span class="named-equation" id="bor-irr-eq-g">\[\tag{4.3}
+ G(z;W,D)=z\bigl[W+\log D-\log(2\sinh(zD/2))\bigr]\qquad(z&gt;0).\]</span> Apply Lemma&nbsp;<a href="#bor-irr-lem-centered">4.2</a> in the factor identity \(|\operatorname{Disc}(g)|Ruvg(1)=(abc)^d\), using \(\sinh(\delta/2)\ge\delta/2\) and \(g(1)\le f(1)=abc/2\). The same argument for \(h\) gives <span class="named-equation" id="bor-irr-eq-two-bounds">\[\tag{4.4}
+ \boxed{\quad\frac{\log R}{a}
+  \ge\max\{G(x;A+C-K,D),\,G(y;K,D)\}-\epsilon.\quad}\]</span> The two bounds hold for the <em>same</em> resultant. The use of the complementary bound is particularly useful when both endpoints of the smaller factor are large.</p>
+<h2 id="bor-irr-5">5. The first nonzero reciprocal coefficient difference</h2>
+<p>Sil’s proof for \(b=1\) uses the first-order difference between a factor and its reciprocal <a href="#bor-irr-ref-4">[4]</a>. When the two endpoints are allowed to vary, we use the first <em>nonzero</em> difference. The index of this difference is part of the arithmetic information.</p>
+<p>Assume \(2\le b&lt;c\) and take a proper factorization \(f=gh\) in \(\mathbb Z[X]\) with positive leading coefficients, as in Section&nbsp;<a href="#bor-irr-sec-norms">2</a>. Thus \(u=\operatorname{lc}(g)\mid b\), \(v=g(0)\mid c\), \(u,v&gt;1\) and \(\gcd(u,v)=1\). Write \(d=\deg g\), \(g_j=[X^j]g\) and \[J_j=u g_j-vg_{d-j}\quad(0\le j\le d).\] Since \(J_0=0\) and \(J_d=u^2-v^2\ne0\), there is a first index \(k\ge1\) with \(J_k\ne0\).</p>
+<div class="proposition math-block" id="bor-irr-prop-first-trace">
+<p><strong>Proposition 5.1</strong>.  The following statements hold.</p>
+<ol>
+<li><p>For every prime \(p\mid v\), \[k\le \frac{b\,v_p(v)}{v_p(c)}\le b.\]</p></li>
+<li><p>If the roots of \(g\) are \(\alpha_1,\ldots,\alpha_d\), then \[\frac{kJ_k}{uv}=\sum_{i=1}^d(\alpha_i^k-\alpha_i^{-k}).\]</p></li>
+<li><p>Writing \(\tau_- =b^{-1}\log(1+2b/c)\), one has \[|J_k|\le\frac{8uv}{3\log3}
+ \left(\log(v/u)+2(b-1)\tau_-\right)
+ &lt;\frac{8uv}{3\log3}\left(\log(v/u)+2\log3\right).\]</p></li>
+<li><p>Every prime \(p\mid abc\) with \(p\nmid uv\) divides \(kJ_k\). Consequently \[\prod_{\substack{p\mid abc\\p\nmid uv}}p\ \mid\ kJ_k,
+ \qquad
+ \log\operatorname{rad}(abc)\le\log b+\log|J_k|+\log\operatorname{rad}(uv).\]</p></li>
+</ol>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> For \(p\mid v\), set \(r=v_p(c)\) and \(j=v_p(v)\). Since \(p\nmid u\), all roots of \(g\) are \(p\)-adically integral. The positive-valuation Newton cluster has root valuation \(r/b\), and \(g\) contains exactly \(m=bj/r\) of these roots. The remaining roots are units. Therefore \(\overline g\in\mathbb F_p[X]\) has a zero of exact multiplicity \(m\) at \(0\). In particular \(p\nmid g_m\), whereas \(p\mid v\) and \(p\nmid u\), so \(p\nmid J_m\). This proves \(k\le m\le b\).</p>
+<p>Let \(g^*(X)=X^d g(X^{-1})\). In \(\mathbb Q[[X]]\) consider \[Q(X)=\frac{g(X)/v}{g^*(X)/u}
+ =\prod_i\frac{1-X/\alpha_i}{1-\alpha_iX}.\] The definition of \(k\) gives \(Q(X)=1+(J_k/(uv))X^k+O(X^{k+1})\). Taking formal logarithms gives \[\log Q(X)=\sum_{j\ge1}\frac{X^j}{j}
+       \sum_i(\alpha_i^j-\alpha_i^{-j}),\] which proves the identity.</p>
+<p>Put \(t_i=\log|\alpha_i|\). Because complex conjugation permutes the roots, \[\left|\sum_i(\alpha_i^k-\alpha_i^{-k})\right|
+ =\left|\sum_i(\alpha_i^k-\overline{\alpha_i}^{\,-k})\right|
+ \le 2\sum_i\sinh(k|t_i|).\] By Lemma&nbsp;<a href="#bor-irr-lem-root-annulus">2.8</a> the annulus is \(-\tau_-&lt;t_i&lt;\tau_+\), with \(\tau_+=c^{-1}\log(1+2c/b)\). Since \(k\le b\le c\), \(k\tau_-,k\tau_+\le\log3\). For the latter, the function \(z^{-1}\log(1+2z)\) decreases for \(z\ge1\). The function \(\sinh(t)/t\) is increasing for \(t&gt;0\) and \(\sinh(\log3)=4/3\). Hence \[|J_k|\le\frac{8uv}{3\log3}\sum_i|t_i|.\] There are at most \(b-1\) roots of \(g\) inside the unit circle, while \(\sum_i t_i=\log(v/u)\). Thus \[\sum_i|t_i|=\log(v/u)+2\sum_{t_i&lt;0}(-t_i)
+ \le\log(v/u)+2(b-1)\tau_-.\] This yields the claimed bounds.</p>
+<p>Finally let \(p\mid abc\) and \(p\nmid uv\). Then \(g\) has only unit roots at \(p\). Lemma&nbsp;<a href="#bor-irr-lem-packets">3.1</a> shows that every nontrivial residue root has multiplicity divisible by \(p\) in \(\overline g\). For \(p\mid b\), inversion permutes the nonzero residue classes and fixes \(1\), so the conclusion transfers back after reversal. At residue \(1\), the multiplicity is congruent to \(0\) or \(p-2\) modulo \(p\). For \(p=2\), all packet sizes, including any split quartic packets, are even, so the first case applies. Consequently \[\overline{g(X)/v}=(1-X)^s A(X)^p,
+ \qquad A(0)=1,\quad s\in\{0,p-2\}.\] After normalized reversal, the factor \((1-X)^s\) cancels. Therefore \(\overline Q(X)\in\mathbb F_p[[X^p]]\). Its coefficient of \(X^k\) is \(J_k/(uv)\), so if \(p\nmid k\), then \(p\mid J_k\). The squarefree product over all such primes divides \(kJ_k\), as asserted.&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-5-sub-10">5.1. The index of the first denominator</h3>
+<p>Retain the notation of the first-trace proposition, with \(2\le b&lt;c\), and let \(k\) be the first index for which \(J_k=u g_k-vg_{d-k}\ne0\).</p>
+<div class="lemma math-block" id="bor-irr-lem-denominator">
+<p><strong>Lemma 5.2</strong>.  Suppose \(p\mid v\) and that \(k\le b\) is the first index for which \(g_k/v\notin\mathbb Z_p\). Put \(r=v_p(c)\), \(V=v_p(v)\), and \[B=\frac b{\gcd(b,r)}.\] Then \(k=B\ell\) for an integer \(1\le\ell\le V\). More precisely, \(\ell\le V\gcd(b,r)/r\). The reciprocal assertion holds with \((b,c,v,u)\) exchanged with \((c,b,u,v)\) for first denominator indices at most \(b\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Let \(t=r/b\). The \(b\) positive-valuation roots of \(F(X)=bX^{b+c}-aX^b+c\) have valuation \(t\). Compare them with the roots \(\xi\) of \(X^b-c/a\). Since \(p\nmid ab\), all distinct such \(\xi\) have mutual distance valuation \(t\). Substituting \(X=\xi Y\) and dividing \(F(\xi Y)\) by \(c\) gives \[1-Y^b+\epsilon Y^a,\qquad v_p(\epsilon)=ct&gt;0.\] Its derivative at \(Y=1\) is a unit. Hensel’s lemma supplies a unique root \(Y\equiv1\) modulo the maximal ideal, with \(v_p(Y-1)=ct\). Hence each \(\xi\) matches a unique positive-valuation root \(\alpha\) with \[v_p(\alpha-\xi)=(c+1)t.\] The matching is Galois-equivariant.</p>
+<p>The positive-valuation roots belonging to \(g\) form a monic factor \(A\in\mathbb Q_p[X]\) of degree \(m=bV/r\), with \(v_p(A(0))=V\). The matching binomial roots form a monic factor \(C\in\mathbb Q_p[X]\) of \(X^b-c/a\), of the same degree. Elementary-symmetric-function estimates give, for \(0\le j\le m\), \[v_p(A_j-C_j)\ge(m-j+c)t.\] Since \(v_p(A_0)=v_p(C_0)=mt=V\) and \(v_p(C_j)\ge(m-j)t\), it follows that \[v_p\left(\frac{A_j}{A_0}-\frac{C_j}{C_0}\right)\ge(c-j)t.\] For \(j\le b&lt;c\), this difference is integral. For indices beyond degree \(m\), both coefficients are zero. The unit-root factor of \(g\) has integral normalized coefficients and an integral formal inverse. Therefore the first nonintegral coefficient index of \(g/v\), when at most \(b\), agrees with that of \(C/C_0\).</p>
+<p>Write \(q=\gcd(b,r)\), \(b=qB\), and \(r=qR\), so \(\gcd(B,R)=1\). Take a finite unramified extension \(K\) containing the \(b\)th roots of the unit \(p^{-r}c/a\) and all \(b\)th roots of unity. Such an extension exists by lifting the roots from a finite residue field, since \(p\nmid b\). The binomial roots have the form \(\eta\pi^R\) with \(\eta\in K^\times\) a unit and \(\pi^B=p\). The polynomial \(X^B-p\) stays Eisenstein over \(K\). As \(K\) contains the \(B\)th roots of unity, \(K(\pi)/K\) is totally ramified and Galois of degree \(B\). Its automorphisms send \(\pi\) to all \(\zeta\pi\) with \(\zeta^B=1\). Since \(\gcd(B,R)=1\), the inertia orbits on the binomial roots are exactly the sets obtained by multiplying by all \(B\)th roots of unity. Thus every Galois-stable subset is a union of such orbits, and \[C(X)\in\mathbb Q_p[X^B],\qquad m=B(V/R).\] The first nonintegral coefficient of \(C/C_0\) occurs at an index \(B\ell\), with \(1\le\ell\le m/B=V/R\le V\). This proves the assertion.</p>
+<p>For the reciprocal polynomial, the same argument gives the normalized coefficient error bound \((b-j)r/c\). This remains nonnegative for \(j\le b\), which is all that the first-denominator argument requires.&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-sec-no-simultaneous-denominators">5.2. Separation of the denominator primes</h3>
+<p>Let \(a=b+c\), \(2\le b&lt;c\), \(\gcd(b,c)=1\), and retain the notation of the first-trace and binomial-denominator lemmas. Write \(J=J_k\) for the first nonzero reciprocal coefficient difference.</p>
+<div class="proposition math-block" id="bor-irr-prop-no-simultaneous-denominators">
+<p><strong>Proposition 5.3</strong>.  Suppose \(c&gt;16\). The denominator of \(J/(uv)\) in lowest terms cannot have both a prime divisor of \(u\) and a prime divisor of \(v\). If \(0&lt;|J|&lt;uv\), then \(k\le d/2\), and exactly one of the following alternatives holds.</p>
+<ol>
+<li><p>\(J=uK\) with \(0&lt;|K|&lt;v\). There exist \(p\mid v\) and an integer \(1\le\ell\le v_p(v)\) such that \[k=\frac b{\gcd(b,v_p(c))}\ell,
+ \qquad
+ \prod_{\substack{q\mid ac\\q\nmid uv}}q\mid \ell K.\]</p></li>
+<li><p>\(J=vK\) with \(0&lt;|K|&lt;u\). There exist \(p\mid u\) and an integer \(1\le\ell\le v_p(u)\) such that \[k=\frac c{\gcd(c,v_p(b))}\ell,
+ \qquad
+ \prod_{\substack{q\mid ab\\q\nmid uv}}q\mid \ell K.\]</p></li>
+</ol>
+<p>In both alternatives, \(\ell K\) has at least one prime divisor outside \(uv\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Suppose the reduced denominator contains prime divisors from both endpoints. Since \(g/v\) and \(g^*/u\) agree through index \(k-1\), every denominator prime on the \(v\) side detects the first nonintegral normalized coefficient of \(g\) at \(k\). A prime on the \(u\) side detects the corresponding coefficient of \(g^*\). Lemma&nbsp;<a href="#bor-irr-lem-denominator">5.2</a> therefore gives, for some \(p\mid v\) and \(q\mid u\), \[b\mid k\,v_p(c),\qquad c\mid k\,v_q(b).\] Since \(\gcd(b,c)=1\), both \(b\) and \(c\) divide \(k\,v_p(c)v_q(b)\), so their product does as well. As \(k\le b\), we obtain \[c\le v_p(c)v_q(b)\le (\log_2 c)(\log_2 b)&lt;c.\] Indeed \(b&lt;c\) and \((\log_2 t)^2&lt;t\) for \(t&gt;16\), because equality holds at \(16\) and \(t/(\log_2t)^2\) increases for \(t&gt;\mathrm{e}^2\). This contradiction rules out simultaneous denominator primes.</p>
+<p>If \(0&lt;|J|&lt;uv\), the nonzero rational number \(J/(uv)\) is not an integer. Its denominator is therefore supported on exactly one endpoint. The two asserted alternatives now follow from Lemma&nbsp;<a href="#bor-irr-lem-denominator">5.2</a> and Proposition&nbsp;<a href="#bor-irr-prop-first-trace">5.1</a>, since every prime divisor of \(ac\) outside \(uv\) is coprime to \(bu\) and every prime divisor of \(ab\) outside \(uv\) is coprime to \(cv\). In particular every prime divisor of \(a\) divides \(\ell K\) and lies outside \(uv\), proving the last assertion.</p>
+<p>It remains to prove \(k\le d/2\). If \(k&gt;d/2\), then \(J_{d-k}=0\). Since \(\gcd(u,v)=1\), this gives \(g_{d-k}=vP\) and \(g_k=uP\) for an integer \(P\), whence \(J=(u^2-v^2)P\). Now \[0&lt;|P|&lt;\frac{uv}{|u^2-v^2|}&lt;\min(u,v),\] because \(u,v\) are distinct integers and \(|u^2-v^2|\ge u+v\). As \(u^2-v^2\) is coprime to \(uv\), neither \(u\) nor \(v\) divides \(J\). Thus both denominator sides occur, contrary to the first part of the proof.&nbsp;◻</p>
+</div>
+<div class="corollary math-block" id="bor-irr-cor-first-outside">
+<p><strong>Corollary 5.4</strong>.  Suppose \(c&gt;16\) and let \(q_0\) be the least prime not dividing \(uv\). If \(\max_{p\mid uv}v_p(uv)&lt;q_0\), then \[\frac{|J|}{uv}\ge \min\left(1,\frac{q_0}{\max(u,v)}\right).\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> If \(|J|&lt;uv\), Proposition&nbsp;<a href="#bor-irr-prop-no-simultaneous-denominators">5.3</a> forces a prime outside \(uv\) to divide \(\ell K\). Since \(\ell&lt;q_0\), it divides \(K\). Hence \(|K|\ge q_0\), giving the assertion in both alternatives.&nbsp;◻</p>
+</div>
+<p>For example, the unordered pairs \(\{u,v\}=\{2,3\}\) and \(\{3,4\}\) both give \(q_0=5\), so \(|J|\ge uv\). For \(\{4,5\}\) we obtain \(|J|/(uv)\ge3/5\). This illustrates the gain from removing the possibly large index \(k\) from the radical divisibility.</p>
+<h2 id="bor-irr-sec-boundary-one">6. A direct proof for the boundary coordinate one</h2>
+<p>We give a self-contained adaptation of Sil’s proof <a href="#bor-irr-ref-4">[4]</a>, using the estimates above.</p>
+<div class="theorem math-block" id="bor-irr-thm-boundary-one">
+<p><strong>Theorem 6.1</strong>.  For every \(a\ge1000\), the polynomial \[f_{a,1,a-1}(X)=\frac{X^a-aX+(a-1)}{(X-1)^2}\] is irreducible over \(\mathbb Q\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Write \(c=a-1\). All roots \(\alpha\) of \(f\) have modulus greater than \(1\). Otherwise \(1+\alpha+\cdots+\alpha^{a-1}=a\) would force \(\alpha=1\), which is not a root. The equation \(\alpha^c=a-c/\alpha\) then gives \(|\alpha|^c&lt;2a-1\).</p>
+<p>Suppose \(f=gh\) with monic integer factors of degrees \(d\le e\), both positive. Put \(v=g(0)\), \(w=h(0)\), so \(vw=c\) and \(v,w\ge2\). The linear coefficient of \(f\) is \(c-1\), giving \[v h_1+wg_1=c-1,
+ \qquad h_1=[X]h,
+ \qquad g_j=[X^j]g.\] In particular \(\gcd(v,w)=\gcd(v,g_1)=1\). The first trace integer \[J=g_1-vg_{d-1}=v\sum_{g(\alpha)=0}(\alpha-\alpha^{-1})\] is coprime to \(v\), hence nonzero. For any prime \(p\mid aw\) the roots of \(g\) are \(p\)-adic units. The reduction argument in the proof of Proposition&nbsp;<a href="#bor-irr-prop-first-trace">5.1</a> applies to these primes because \(p\nmid uv\). It gives \(\overline{g/v}=(1-X)^s A(X)^p\), where \(s\in\{0,p-2\}\), \(A(0)=1\). Normalized reversal cancels the factor \((1-X)^s\), so \(p\mid J\). Consequently \[\operatorname{rad}(aw)\mid J.\]</p>
+<p>Set \[N=\log a,\quad C=\log c,\quad M=\log v,\quad x=d/a,
+ \quad \delta=\frac{\log(2a-1)}{a-1},\quad D=a\delta.\] Then \(0&lt;M&lt;xD\), \(x&lt;1/2\), and \(\delta&lt;0.01\). By conjugate pairing, \[|J|\le 2v\sum_{g(\alpha)=0}\sinh(\log|\alpha|)
+ \le \frac{2\sinh\delta}{\delta}\,vM&lt;2.01\,vM.\] If \(v=2,3,4\), respectively, the positive integers \(|J|\) permitted by this bound and coprimality with \(v\) are contained in \[\{1\},\qquad\{1,2,4,5\},\qquad\{1,3,5,7,9,11\}.\] Each has at most one distinct prime divisor, whereas \(a,w\) are coprime integers greater than \(1\) and \(\operatorname{rad}(aw)\mid J\). Thus \(v\ge5\) and \(M&gt;1.6\).</p>
+<p><em>Two local upper bounds.</em> Since \(b=1\) and \(\gcd(v,w)=1\), the nonunit contribution vanishes. Put \(\mathcal U=\log|\operatorname{Res}(g,h)|/a\) and \(B=\sum_{p^2\mid ac}\log p\). Every prime with square dividing \(ac\) either has square dividing \(v\) or divides \(aw\). Hence \[B\le\tfrac12 M+\log|J|&lt;\tfrac32 M+\log(2.01M)&lt;2M+0.4,\] using \(\log M\le M/2+\log2-1\). The packet bounds give \[\begin{aligned}
+ \mathcal U&amp;\le\sum_{p^2\mid ac}\frac{p\log p}{p^2-1}
+ \le \tfrac1{10}B+
+ \sum_{p\le7}\left(\frac p{p^2-1}-\tfrac1{10}\right)\log p
+ &lt;\tfrac15 M+1,\\
+ \mathcal U&amp;\le\tfrac1{16}\log(ac)+
+ \tfrac38\log2+\tfrac5{24}\log3+\tfrac3{40}\log5+\tfrac1{56}\log7
+ &lt;\tfrac18N+0.65.
+\end{aligned}\] For the second line use \(\sum_{j=1}^{\lfloor r/2\rfloor}p^{1-2j}\le\frac18\lfloor r/2\rfloor+\max(0,1/p-1/8)\) for \(r\ge1\).</p>
+<p><em>Archimedean lower bound.</em> The annular discriminant bound and exact factor-resultant identity give \[\mathcal U\ge x(C-M+\log D)-x^2D/2-\frac{\log(ac/2)}a.\] For \(a\ge1000\), one has \[N&gt;6.9,\quad C&gt;N-0.002,\quad \log D&gt;2,
+ \quad D&lt;N+0.71,\quad \frac{\log(ac/2)}a&lt;0.014.\] Indeed \(D&lt; N+\log2+(N+\log2)/(a-1)\), with the last fraction decreasing for \(a\ge1000\), and \(\log(ac/2)/a&lt;2\log(a)/a\). The quadratic in \(x\) is increasing on \([M/D,1/2]\), since its derivative is at least \(C+\log D-D&gt;0\). Evaluating at \(x=M/D\) gives \[\mathcal U&gt;H(M):=\frac{M}{N+0.71}\left(N+1.998-\tfrac32 M\right)-0.014.\]</p>
+<p>It remains to check \[H(M)&gt;\min\{M/5+1,\ N/8+0.65\},
+ \qquad 1.6\le M\le(N+0.71)/2.\] The difference is concave on either side of the crossing \(T=5N/8-7/4\), so only the two endpoints and the crossing, if present, need checking. At \(M=1.6\) one gets \(H(1.6)\ge1.6(6.9-0.402)/(6.9+0.71)-0.014&gt;1.32\). At the other endpoint, \[H((N+0.71)/2)=N/8+0.71875&gt;N/8+0.65.\] If the crossing is present, then \(6.9\le N\le16.84\) and \[(N+0.71)\bigl(H(T)-N/8-0.65\bigr)
+ =-\frac{11N^2}{128}+\frac{8109N}{4000}-\frac{856169}{100000}.\] This concave quadratic is positive at both endpoints, with values \(2135761/1600000\) and \(3861/3200\). This proves the strict inequality everywhere, contradicting the local upper bounds.&nbsp;◻</p>
+</div>
+<p>A separate integer certificate treats \(3\le a&lt;1000\). Reciprocity exchanges the two endpoint coordinates, so this also covers \(c=1\).</p>
+<h2 id="bor-irr-sec-effective1000">7. The range \(\log a\ge1000\)</h2>
+<div class="theorem math-block" id="bor-irr-thm-effective1000">
+<p><strong>Theorem 7.1</strong>.  If \(a=b+c\), \(\gcd(b,c)=1\), \(2\le b\le c\) and \(\log a\ge1000\), then \(f_{a,b,c}\) is irreducible over \(\mathbb Q\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Suppose \(f_{a,b,c}=gh\) and choose the factor \(g\) of smaller degree. Use \[\begin{gathered}
+ \beta=b/a,\quad \gamma=c/a,\quad x=d/a,\quad y=1-2/a-x,\\
+ N=\log a,\quad z=xN,\quad A=\log b,\quad C=\log c,\\
+ L=\log u,\quad M=\log v,\quad K=L+M,\quad
+ \epsilon=\log(abc/2)/a&lt;10^{-6}.
+\end{gathered}\] Here \(u,v\ge2\) are coprime. Set \[S_+=\frac{\log((2-\beta)/\beta)}{\gamma},\quad
+ S_-=\frac{\log((1+\beta)/\gamma)}{\beta},\quad D=S_++S_- .\] We use the annulus \(-S_-/a&lt;\log|\alpha|&lt; S_+/a\) and the bounds \(2&lt;D&lt;N+7\), \(S_-\le 2\log3&lt;2.2\). The latter follows since \(\beta^{-1}\log((1+\beta)/(1-\beta))\) increases on \((0,1/2]\) by its power series. To see the bounds on \(D\), note that \(S_-&gt;2\) and, for \(t=c/b\ge1\), \[S_+=(1+1/t)\log(1+2t)
+ \le \log t+2\log3&lt;N+2\log3.\] Here \(\log(1+2t)\le\log t+\log3\) and \(t^{-1}\log(1+2t)\le\log3\). In particular, <span class="named-equation" id="bor-irr-eq-eff-radius">\[\tag{7.1}
+ -xS_-&lt;M-L&lt;xS_+.\]</span> The endpoint norm estimates for both factors give <span class="named-equation" id="bor-irr-eq-eff-norm">\[\tag{7.2}
+ -x\log4&lt;P:=L-xA&lt;2.2,\qquad
+ -x\log9&lt;Q:=M-xC&lt;2.2 .\]</span> Indeed \(1+(1+2c/b)^{b/c}\le4\) since \(t^{-1}\log(1+2t)\) decreases for \(t\ge1\), and the reciprocal bound is \(1+(1+2b/c)^{c/b}&lt;9\). Applying the lower endpoint norm estimates to \(h\) gives the upper errors at most \(\log9+2N\mathrm{e}^{-N}&lt;2.2\).</p>
+<p>Write \(\mathcal E=E/a\) and \(\mathcal U=U/a\) for the normalized nonunit and unit contributions, so \(\log R/a=\mathcal E+\mathcal U\). By the nonunit root counts and weighted Cauchy–Schwarz, <span class="named-equation" id="bor-irr-eq-eff-nonunit">\[\tag{7.3}
+ \gamma L\le xA,\quad \beta M\le xC,\qquad
+ \mathcal E\le\gamma(L-L^2/A)+\beta(M-M^2/C).\]</span> For example, \(c\,v_p(u)/v_p(b)\le d\) at every prime dividing \(b\). Multiply by \(v_p(b)\log p\) and sum. The bound for \(M\) follows in the same way. We use the two simultaneous discriminant bounds <span class="named-equation" id="bor-irr-eq-eff-g">\[\mathcal E+\mathcal U
+ \ge x(A+C-K)+x\log D-x^2D/2-\epsilon, \tag{7.4}\]</span> <span class="named-equation" id="bor-irr-eq-eff-h">\[\mathcal E+\mathcal U
+ \ge y K+y\log D-y^2D/2-\epsilon . \tag{7.5}\]</span> These are the weaker forms of the centered Vandermonde estimate, using \(2\sinh(t/2)\le \mathrm{e}^{t/2}\).</p>
+<p>Let \(B=\sum_{p^2\mid abc}\log p\), \(C_1=\log4\), and write \(\Phi=\Phi_{C_1}\) for the function in Proposition&nbsp;<a href="#bor-irr-prop-budget">4.1</a>. The elementary bound \(\vartheta(t)\le C_1t\) follows by induction on \(n=\lfloor t\rfloor\). It is immediate for \(n\le2\) and for even \(n\ge4\) by compositeness. For \(n=2m+1\ge3\), the product of the primes \(m+1&lt;p\le2m+1\) divides \(\binom{2m+1}{m}\le2^{2m}\), the last inequality following from the two equal central binomial coefficients. Thus \(\vartheta(n)\le\vartheta(m+1)+2m\log2\le n\log4\). By Proposition&nbsp;<a href="#bor-irr-prop-budget">4.1</a>, <span class="named-equation" id="bor-irr-eq-eff-u">\[\tag{7.6}
+ \mathcal U\le \Phi(xB)+H(x),\qquad
+ H(x)=\sum_p\sum_{j\ge2}\min(x,p^{-j})\log p .\]</span> We will use the explicit estimates \[H(1/2)&lt;0.757,\qquad H(0.008)&lt;0.223,\qquad H(0.0027)&lt;0.130.\] For reproducibility, sum over all primes \(p\le1000\) using \(k=\max(1,\lfloor\log(1/x)/\log p\rfloor)\) and the summand \([(k-1)x+p^{-k-1}/(1-1/p)]\log p\). For the tail put \(T=1000\). Since \(1/[p(p-1)]\le T/[(T-1)p^2]\) for \(p&gt;T\), partial summation gives the upper bound \((2C_1-\vartheta(T)/T)/(T-1)\). The accompanying interval script uses integer comparisons to choose \(k\).</p>
+<p>We will need more than \(B\le(N+A+C)/2\le3N/2\). Each endpoint prime \(p\mid u\) consumes at least \(\gamma v_p(u)\log p/x\) of the logarithm of \(b\), and similarly for \(v\) and \(c\). Thus the sum of \(\log p\) over active primes outside \(uv\) is at most \((N+A+C-(\gamma L+\beta M)/x)/2\). Adding at most \(K\) for endpoint primes and using <a href="#bor-irr-eq-eff-norm">(7.2)</a> yields <span class="named-equation" id="bor-irr-eq-eff-budget">\[\tag{7.7}
+ xB\le\frac{x(N+A+C)-\gamma L-\beta M}2+xK
+ \le z+x(K+1.1).\]</span> In the last step use \(\beta A+\gamma C\le N\).</p>
+<div class="remark math-block" id="bor-irr-remark-7-2">
+<p><em>Remark 7.2</em> (Why a finite reduction is possible).  The following limiting argument explains the numerical estimates and can also be read independently of the choice of cutoff. Suppose factorizations exist along a sequence with \(N\to\infty\). The first estimate in the next paragraph gives \(\mathcal U\ge z/4-O(1)\), whereas \(B\le3N/2\) and <a href="#bor-irr-eq-eff-u">(7.6)</a> give \(\mathcal U=O(1+\log(1+z))\). Thus \(z\) is bounded and \(x\to0\). By <a href="#bor-irr-eq-eff-norm">(7.2)</a>, \(u,v\) are bounded integers. Pass to a subsequence on which they are fixed.</p>
+<p>The lower bound in <a href="#bor-irr-eq-eff-radius">(7.1)</a> now forces \(M\ge L\). Coprimality and \(u,v&gt;1\) give the strict inequality \(M&gt;L\). The upper bound forces \(S_+\to\infty\), so \(\beta\to0\). Because \(xA=L+O(x)+o(1)\) by <a href="#bor-irr-eq-eff-nonunit">(7.3)</a> and <a href="#bor-irr-eq-eff-norm">(7.2)</a>, and \(\mathcal E\le L+o(1)\), the first discriminant bound gives \(\mathcal U\ge z-o(1)\). Here \(C=N+o(1)\) and \(x^2D=o(1)\). Moreover, \[M\le xA/\gamma+xS_+
+   =x\bigl(N+\log(2-\beta)\bigr)/\gamma
+   =z+o(1).\] On the other hand, Proposition&nbsp;<a href="#bor-irr-prop-first-trace">5.1</a> gives \(|J_k|=O(1)\) and \(B\le\log\operatorname{rad}(abc)\le A+O(1)\). Now \(H(x)\to0\) by dominated convergence. Since \(\Phi(s)\le s\), <a href="#bor-irr-eq-eff-u">(7.6)</a> gives \(\mathcal U\le xA+o(1)=L+o(1)\). Combining the estimates yields \(M\le L\), a contradiction. The quantitative proof below makes this separation effective.</p>
+</div>
+<p><em>First reduction to \(z&lt;8\).</em> Substitute \(L=xA+P\) and \(M=xC+Q\) into <a href="#bor-irr-eq-eff-g">(7.4)</a> and <a href="#bor-irr-eq-eff-nonunit">(7.3)</a>. The coefficients of \(-P,-Q\) are respectively \(x+\gamma(1-2x)\) and \(x+\beta(1-2x)\), nonnegative with sum one. Discarding the nonnegative quadratic errors and \(x\log D\) gives \[\mathcal U\ge x(1-x)(\beta A+\gamma C)-2.2-x^2D/2-\epsilon
+ \ge z(1-1.5x)-x\log2-3.5x^2-2.2-\epsilon ,\] where \(\beta A+\gamma C\ge N-\log2\). If \(8\le z\le48\), then \(x\le0.048\), and the last expression is greater than \(0.928z-2.243\). This exceeds \(\Phi(1.5z)+0.757\) at \(z=8\) and its derivative is larger throughout. If \(z\ge48\), use \(x&lt;1/2\) to get \(\mathcal U&gt;z/4-3.423\), again greater than \(\Phi(1.5z)+0.757\) at \(48\) and thereafter. Both cases contradict <a href="#bor-irr-eq-eff-u">(7.6)</a>. Consequently \[z&lt;8,\qquad x&lt;0.008,\qquad K&lt;20.4,\qquad
+ xB\le1.022z,\qquad \mathcal U\le\Phi(1.022z)+0.223 .\]</p>
+<p><em>The range \(\beta\ge0.03\).</em> Here \(S_+&lt;4.32\) and \(D&lt;6.52\). Indeed \((1+1/t)\log(1+2t)\) increases for \(t\ge1\). Its derivative has the sign of \(2t(1+t)/(1+2t)-\log(1+2t)\), which is positive at \(1\) and increasing. Take \(t=c/b\le97/3\). In particular \(\log D-D/2&gt;-1.39\) since \(2&lt;D&lt;6.52\). Also \(\log(\beta\gamma)&gt;-3.54\). We can now improve the prime budget. Since \(k\le d\) and every root has \(|\log|\alpha||\le4.32/a\), the radial trace inequality and monotonicity of \(\sinh(t)/t\) give \[\frac{|J_k|}{uv}\le\frac{2d}{k}\sinh(4.32k/a)
+ \le 2\sinh(4.32x)&lt;1.\] By Proposition&nbsp;<a href="#bor-irr-prop-no-simultaneous-denominators">5.3</a>, either \(J_k=uK'\) with \(0&lt;|K'|&lt;v\) and the product of the primes outside \(uv\) dividing \(ac\) divides \(\ell K'\) for some \(1\le\ell\le M/\log2\), or the reciprocal alternative holds. In the first case, the primes whose squares divide \(b\) cost at most \(A/2\), while the remaining primes of \(ac\) supported on \(uv\) cost at most \(M\). Thus \[B\le A/2+2M+\log(M/\log2),\] and the other alternative gives \(B\le C/2+2L+\log(L/\log2)\). In both cases \(B\le N/2+2K+\log(K/\log2)&lt;0.55N\) because \(K&lt;20.4\). Consequently \(\mathcal U\le\Phi(0.55z)+0.223\). Using \(\mathcal E\le\max(L,M)\), take the average of <a href="#bor-irr-eq-eff-g">(7.4)</a> and <a href="#bor-irr-eq-eff-h">(7.5)</a>. Since \(x\log D-x^2D/2&gt;0\) and, by concavity on \([0,1]\), \(y\log D-y^2D/2\ge\min(0,\log D-D/2)&gt;-1.39\), we obtain \[\mathcal U\ge z-1.77x-(x+1/a)K
+ -\tfrac12|M-L|-0.695-\epsilon&gt;z-0.90.\] For \(z\ge3.5\) this exceeds \(\Phi(0.55z)+0.223\) (check at \(3.5\) and differentiate). Hence \(z&lt;3.5\). Now \(x&lt;0.0035\) and \(0&lt;|M-L|&lt;0.0035\cdot4.32=0.01512\). Distinct positive integers satisfy \(|\log(v/u)|\ge1/\max(u,v)\), so \(\min(L,M)&gt;4.17\). But <a href="#bor-irr-eq-eff-h">(7.5)</a> gives \[\mathcal U\ge\min(L,M)-(x+2/a)K-1.39-\epsilon
+ &gt;2.70&gt;\Phi(0.55\cdot3.5)+0.223 ,\] a contradiction.</p>
+<p><em>The range \(\beta&lt;0.03\).</em> The first inequality of <a href="#bor-irr-eq-eff-nonunit">(7.3)</a> and <a href="#bor-irr-eq-eff-radius">(7.1)</a> give \[L\le xA/\gamma,\qquad
+ M\le x(N+\log(2-\beta))/\gamma&lt;1.032z .\] Since \(x&lt;\gamma\) and \(L\le xA/\gamma\), we have \[x(A-L)-\gamma(L-L^2/A)=(A-L)(x-\gamma L/A)\ge0 .\] Subtracting <a href="#bor-irr-eq-eff-nonunit">(7.3)</a> from <a href="#bor-irr-eq-eff-g">(7.4)</a> therefore gives <span class="named-equation" id="bor-irr-eq-eff-smallbeta">\[\tag{7.8}
+ \mathcal U\ge x(C-M)-x^2D/2-\beta M-\epsilon .\]</span> As \(\log\gamma&gt;-0.031\), \(D&lt;N+7\) and \(x&lt;0.008\), \[\begin{aligned}
+ \mathcal U
+ &amp;&gt;z\left(1-\frac{0.031}{1000}-1.032\cdot0.008
+       -0.004\cdot1.007-0.03\cdot1.032\right)-\epsilon\\
+ &amp;&gt;0.956z-\epsilon .
+\end{aligned}\] For \(z\ge2.7\) this is greater than \(\Phi(1.022z)+0.223\) by comparison at \(2.7\) and differentiation. Thus \(z&lt;2.7\) and \(L,M&lt;2.79\). The integer gap implies \(|M-L|&gt;\mathrm{e}^{-2.79}&gt;0.06\). As \(xS_-&lt;0.00594\), we must have \(v&gt;u\). Then \(xS_+&gt;0.06\) forces \[\log(1/\beta)&gt;0.97\cdot0.06/0.0027-\log2&gt;20.8,
+ \qquad\beta&lt;10^{-9}.\] The bound on \(M\) now gives \(z\ge\gamma M-x\log2&gt;M-0.0019\). By <a href="#bor-irr-eq-eff-smallbeta">(7.8)</a> this yields \[M-\mathcal U &lt;
+ 0.0019+0.0027(0.031+2.79)+
+ \frac{0.0027\cdot2.7\cdot1.007}2+10^{-9}\cdot2.79+10^{-6}.\] Thus <span class="named-equation" id="bor-irr-eq-eff-lowerfinal">\[\tag{7.9}
+ \mathcal U&gt;M-0.014 .\]</span></p>
+<p>Finally, the first reciprocal coefficient difference yields \[B\le A+2K+\log\!\left(\frac8{3\log3}
+       (M-L+2\beta S_-)\right).\] In view of \(xA\le L+x\log4\), \(\log2\le L,M&lt;2.79\), \(x&lt;0.0027\) and \(\beta&lt;10^{-9}\), this gives \(xB&lt;L+0.039\). The function \(\Phi\) is increasing and \(1\)-Lipschitz, so \[\mathcal U\le\Phi(L)+0.039+0.130=\Phi(L)+0.169 .\] For integers \(2\le u&lt;v\) one has \[M-\Phi(L)\ge\log(u+1)-\Phi(\log u)&gt;0.198.\] For \(u=2,3,4,5,6\) this follows by direct evaluation. For real \(u\ge6\) the last difference is increasing since \(u\log u&gt;C_1(u+1)\) at \(6\) and thereafter. This contradicts <a href="#bor-irr-eq-eff-lowerfinal">(7.9)</a>, and proves the theorem.&nbsp;◻</p>
+</div>
+<h2 id="bor-irr-sec-finite">8. The finite integer verification</h2>
+<div class="proposition math-block" id="bor-irr-prop-finite">
+<p><strong>Proposition 8.1</strong>.  Assume \(\gcd(b,c)=1\) and \(a=b+c\). No \(f_{a,b,c}\) is reducible in either of the ranges \[b=1,\quad 3\le a&lt;1000;\qquad
+ 2\le b&lt;c,\quad a\le14000.\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> We give the integer algorithm in detail. The implementation <code>finite.py</code> needs only the Python standard library. It takes \(1\le d\le\lfloor(a-2)/2\rfloor\), \(e=a-2-d\) and computes a superset of the possible data \((a,b,c,u,v,d)\). All powers, congruences and degree sets are exact.</p>
+<p><em>The pairs to test.</em> For \(b&gt;1\), some \(p^r\parallel b\) must satisfy \(\gcd(r,c)&gt;1\). Otherwise the integrality of \(c\,v_p(u)/r\) forces \(v_p(u)=0\) or \(r\) for every prime divisor of \(b\). The second possibility would require \(d\ge c\), contrary to \(d\le(a-2)/2&lt;c\). This would make \(g\) monic. The program first lists only those \(b&gt;1\) for which some prime \(\ell\) dividing such an exponent \(r\) does not divide \(b\). Indeed, if \(\ell\mid c\) then \(\ell\nmid b\). It then applies the exact \(\gcd(r,c)\) test to each coprime pair. For \(b=1\) these two shortcuts are omitted. Choose all divisors \(1&lt;u&lt;b\) of \(b\), or just \(u=1\) if \(b=1\), and all divisors \(1&lt;v&lt;c\) of \(c\). These lists are exhaustive by the obstruction to a monic divisor and its reciprocal.</p>
+<p><em>Root counts.</em> For \(p^r\parallel T\) and \(m=T/p^r\) form the set of subset sums of the multiset below. \[\text{one }p-2,\quad m-1\text{ copies of }p,\quad
+ m\text{ copies of }(p-1)p^i\quad(1\le i&lt;r).\] Denote this set by \(D(T,p)\). By Lemma&nbsp;<a href="#bor-irr-lem-packets">3.1</a> it contains every possible unit-root count. It deliberately permits the two binary halves to be allocated independently. No assumption about the action of Frobenius on the different centers is required. For each prime of \(abc\) retain only degrees satisfying \[\begin{array}{ll}
+ d\in D(a,p),&amp;p\mid a,\\
+ d-c\,v_p(u)/v_p(b)\in D(b,p),&amp;p\mid b,\\
+ d-b\,v_p(v)/v_p(c)\in D(c,p),&amp;p\mid c .
+ \end{array}\] A nonintegral shift excludes the endpoint immediately. The computation represents a set of degrees by a nonnegative integer with bit \(i\) set exactly for each degree \(i\) in the set. Adding an optional weight \(w\) is the operation \(B\mapsto B\mathbin{\mathrm{\,OR\,}}(B\ll w)\). For \(n\) copies the program batches them into \(1,2,4,\ldots\) copies and a last remainder. Each batch has at most one more copy than all preceding batches together, so all multiplicities \(0,\ldots,n\) occur.</p>
+<p><em>Congruences and real inequalities.</em> For each of the two possible parities of \(d\) test <a href="#bor-irr-eq-endpoint-congruences">(2.8)</a>, and examine only retained degrees of that parity. When \(b=1\), put \(w=c/v\). Then \(\gcd(v,w)=1\) by the coefficient of \(X\) in \(f\), as in Section&nbsp;<a href="#bor-irr-sec-boundary-one">6</a>. Applying the third congruence to \(h\) gives \(w^c\equiv(-1)^{ec}\pmod v\). Also \(w^c&lt;(1+2c)^e\) by <a href="#bor-irr-eq-annulus">(2.7)</a>. For all pairs, <a href="#bor-irr-eq-annulus">(2.7)</a> and the endpoint norms of both factors impose the following strict inequalities. \[\begin{aligned}
+ v^c b^d &amp;&lt; u^c(b+2c)^d &amp;&amp;\text{if }v&gt;u,\\
+ u^b c^d &amp;&lt; v^b(c+2b)^d &amp;&amp;\text{if }u&gt;v,\\
+ u^a4^d &amp;&gt; b^d,&amp;\qquad (b/u)^a4^e&amp;&gt;b^e,\\
+ v^a9^d &amp;&gt; c^d,&amp; (c/v)^a9^e&amp;&gt;c^e.
+\end{aligned}\] For the last two lines use \(b\le c\), \(g(1),h(1)\ge1\) and the bounds \(|\alpha^b-1|&lt;4\) and \(|\alpha^{-c}-1|&lt;9\) from Lemma&nbsp;<a href="#bor-irr-lem-monic-root-bounds">2.5</a> and reciprocity.</p>
+<p><em>Reproduction.</em> The following are the successive totals. The first line counts the whole ranges by \(\varphi(a)/2\) for \(a&lt;1000\) and \(\varphi(a)/2-1\) above that, including those pairs eliminated by the preliminary criterion. Subsequent lines count data of the types shown, not just pairs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;" scope="col">Data retained</th>
+<th style="text-align: right;" scope="col">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coprime pairs in the stated ranges</td>
+<td style="text-align: right;">\(29\,777\,769\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pairs after the \(a\)-degree and exponent tests</td>
+<td style="text-align: right;">\(1\,158\,926\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assignments of \(u\) surviving the \(b\)-degree tests</td>
+<td style="text-align: right;">\(19\,275\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assignments of \((u,v)\) surviving all local degree tests</td>
+<td style="text-align: right;">\(731\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assignments of \((u,v,d\bmod 2)\) passing the three congruences</td>
+<td style="text-align: right;">\(35\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Degree tuples satisfying all tests</td>
+<td style="text-align: right;">\(0\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thus every possible proper factor is excluded in the stated ranges.&nbsp;◻</p>
+</div>
+<h2 id="bor-irr-sec-fixed-endpoint-cover">9. The interval certificate for fixed endpoints</h2>
+<div class="proposition math-block" id="bor-irr-prop-fixed-endpoint-cover">
+<p><strong>Proposition 9.1</strong>.  Suppose \(a=b+c\), \(2\le b&lt;c\), \(\gcd(b,c)=1\), and \(9.5\le\log a\le1000\). There is no factorization \(f_{a,b,c}=gh\) into nonconstant integer polynomials of positive leading coefficients with \[d=\deg g\le e=\deg h,\qquad
+ 2\le u=\operatorname{lc}(g)\le35,\qquad 2\le v=g(0)\le35.\]</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> Fix the ordered pair \((u,v)\). It suffices to consider coprime pairs, since \(u\mid b\) and \(v\mid c\). We give the complete exclusion rules before describing the finite interval calculation. The variables are \[\begin{aligned}
+ N&amp;=\log a,&amp; t&amp;=-\log(b/a),&amp; j&amp;=\mathrm{e}^{-N},&amp; x&amp;=d/a,&amp; y&amp;=1-x-2j,\\
+ \beta&amp;=\mathrm{e}^{-t},&amp; \gamma&amp;=1-\beta,&amp; A&amp;=N-t,&amp; C&amp;=N+\log\gamma,\\
+ L&amp;=\log u,&amp; M&amp;=\log v,&amp; K&amp;=L+M,&amp; m&amp;=M-L.
+\end{aligned}\] Thus \(A=\log b\), \(C=\log c\) and \(y=e/a\). We cover the three real parameters \((N,t,x)\) by boxes. Underlines and overlines denote lower and upper enclosures on the current box. A box is discarded only if a necessary condition fails throughout it. Since the complementary factor and its reciprocal are nonmonic, \[A\ge L+\log2,\qquad C\ge M+\log2.\] These inequalities are also used to improve \(\underline A,\underline C\).</p>
+<p><em>Root radii and degree interval.</em> For \(0&lt;w&lt;1\), let \(S(w)\) be the positive zero of \[H(w,s)=w\mathrm{e}^s-\mathrm{e}^{ws}-(1-w).\] There is exactly one such zero, since \(H(w,0)&lt;0\) and \(H_s=w(\mathrm{e}^s-\mathrm{e}^{ws})&gt;0\) for \(s&gt;0\). It decreases with \(w\). Indeed, for fixed \(s&gt;0\) the function \(H(w,s)\) is strictly concave in \(w\), with \(H(1,s)=0\), so \(H(w_0,s)=0\) implies \(H(w,s)&gt;0\) for \(w_0&lt;w&lt;1\). The triangle inequality in the trinomial and its reciprocal shows that every root \(\alpha\) satisfies \[-S(\gamma)\le a\log|\alpha|\le S(\beta).\] Thus, for a box with \(t_0\le t\le t_1\), we may take any upper bounds \[P\ge S(\mathrm{e}^{-t_1}),\qquad Q\ge S(1-\mathrm{e}^{-t_0}),\qquad D=P+Q.\] The code finds dyadic upper bounds by bisection, retaining a rigorously positive value of \(H\) at each upper endpoint. For small \(\beta\), the stable identity \[H(1-\beta,s)/\beta
+ =\mathrm{e}^s\left(-1-\frac{\mathrm{e}^{-\beta s}-1}{\beta}\right)-1\] avoids a loss of accuracy.</p>
+<p>The products of the root moduli in the two factors give <span class="named-equation" id="bor-irr-eq-box-root-products">\[\tag{9.1}
+ -xQ\le m\le xP,\qquad -yQ\le C-A-m\le yP.\]</span> For the norm bounds put \[l_b=\min\{\log4,\log(1+\mathrm{e}^{\overline\beta P})\},\qquad
+ l_c=\min\{\log9,\log(1+\mathrm{e}^{\overline\gamma Q})\}.\] For each row \((Z,F,l,w')\) of \[(L,A,l_b,\gamma),\qquad(M,C,l_c,\beta),\] the endpoint norms and the nonunit root counts in both factors imply <span class="named-equation" id="bor-irr-eq-box-degree">\[\tag{9.2}
+ Z\ge x(F-l),\quad F-Z\ge y(F-l),\quad
+ xF\ge w'Z,\quad yF\ge w'(F-Z).\]</span> For example, multiply \(c\,v_p(u)/v_p(b)\le d\) by \(v_p(b)\log p\) and sum over \(p\mid b\) to obtain \(xA\ge\gamma L\). The other count inequalities are identical.</p>
+<p>Intersect the input interval for \(x\) with \(0\le x\le1/2-\underline j\), the first pair of bounds in <a href="#bor-irr-eq-box-root-products">(9.1)</a>, and the following consequences of <a href="#bor-irr-eq-box-degree">(9.2)</a>. \[\begin{aligned}
+ x&amp;\ge\underline{w'}Z/\overline F,
+ &amp;x&amp;\le1-2\underline j-\underline{w'}(1-Z/\underline F),\\
+ x&amp;\ge (Z-l)/(\overline F-l)-2\overline j
+       &amp;&amp;\text{if }Z&gt;l,\ \overline F&gt;l,\\
+ x&amp;\le Z/(\underline F-l)
+       &amp;&amp;\text{if }\underline F&gt;l.
+\end{aligned}\] An empty interval excludes the box. Denote the resulting interval by \([x_-,x_+]\), enclose \(y\) in \([y_-,y_+]=[1-x_+-2\overline j,1-x_--2\underline j]\), and discard the box if the second pair of inequalities in <a href="#bor-irr-eq-box-root-products">(9.1)</a> is now impossible.</p>
+<p><em>First trace and its denominator.</em> Let \(J_k=u g_k-vg_{d-k}\) be the first nonzero reciprocal coefficient difference. Proposition&nbsp;<a href="#bor-irr-prop-first-trace">5.1</a> gives \(1\le k\le\min(b,d)\). Put \[T=\min(\overline\beta,x_+),\qquad S=\max(P,Q).\] We use the smaller \(h_*\) of the following two upper bounds for \(|J_k|/(uv)\). \[\begin{aligned}
+ h_1&amp;=\frac{2\sinh(TS)}{TS}\left(m+2\overline\beta Q\right),\\
+ h_2&amp;=\frac{2}{TD}\left[(m+x_+Q)\sinh(TP)
+                         +(x_+P-m)\sinh(TQ)\right].
+\end{aligned}\] For \(h_1\) use the at most \(b-1\) inside roots and the monotonicity of \(\sinh(s)/s\) for \(s&gt;0\). For \(h_2\), put \(\lambda=a\log|\alpha|\). The trace estimate is bounded by the sum over \(g\) of \(2\sinh(T|\lambda|)/T\), divided by \(a\). This summand is convex in \(\lambda\), so use its secant line on \([-Q,P]\) and \(\sum\lambda/a=m\). Replacing \(x\) by \(x_+\) in the resulting expression can only increase it.</p>
+<p>If \(h_*uv&lt;1\), the nonzero integer \(J_k\) cannot exist. If \(h_*&lt;1\), Proposition&nbsp;<a href="#bor-irr-prop-no-simultaneous-denominators">5.3</a> gives two alternatives since \(c&gt;a/2&gt;16\).</p>
+<ol>
+<li><p>\(J_k=uK'\) with \(1\le |K'|\le\min(v-1,\lfloor h_*v\rfloor)\), and the product of the primes dividing \(ac\) but not \(uv\) divides \(\ell K'\) for some \(1\le\ell\le\max_{p\mid v}v_p(v)\).</p></li>
+<li><p>\(J_k=vK'\) with \(1\le |K'|\le\min(u-1,\lfloor h_*u\rfloor)\), and the analogous product for \(ab\) divides \(\ell K'\) for some \(1\le\ell\le\max_{p\mid u}v_p(u)\).</p></li>
+</ol>
+<p>For each alternative enumerate these positive integers \(\ell,|K'|\). Remove from \(\ell|K'|\) every prime power supported on \(uv\), by repeated division by its greatest common divisor with \(uv\). Discard a remainder equal to \(1\), since \(a&gt;1\) and \(\gcd(a,uv)=1\). Let \(R_0,R_1\) be the largest remaining integers in the two alternatives, respectively, with \(0\) denoting an impossible alternative. If both vanish, the box is excluded.</p>
+<p><em>Unit contributions at endpoint primes.</em> For \(p\mid u\) put \(s=v_p(u)\), \(r=v_p(b)\), and \((w,w',F)=(\beta,\gamma,A)\). For \(p\mid v\) put \(s=v_p(v)\), \(r=v_p(c)\) and \((w,w',F)=(\gamma,\beta,C)\). The normalized number of unit roots of \(g\) at \(p\) is \(x-w's/r\), between \(0\) and \(w-2j\). Consequently \(r_-\le r\le r_+\), where initially \[r_-=\max\{s,\lceil\underline{w'}s/x_+\rceil\},\qquad
+ r_+=\lfloor\overline F/\log p\rfloor.\] If \(x_-&gt;\overline w-2\underline j\), replace \(r_+\) by its minimum with \(\lfloor\overline{w'}s/(x_--\overline w+2\underline j)\rfloor\). The smaller normalized unit-root count in the two factors is at most \[q_p=\min\left\{x_+-\frac{\underline{w'}s}{r_+},\
+ \overline w-2\underline j-x_-+\frac{\overline{w'}s}{r_-},\
+ \frac{\overline w-2\underline j}{2}\right\}.\] An empty exponent interval or a negative \(q_p\) excludes the box. Write \[D_b=\sum_{p\mid u}r_-\log p,\qquad
+ D_c=\sum_{p\mid v}r_-\log p.\] These are mandatory costs, so \(D_b\le\overline A\) and \(D_c\le\overline C\). By the infinite packet envelope, the normalized unit contribution of primes supported on \(uv\) is bounded by \[\mathcal U_{\rm end}=\sum_{p\mid uv}\mathcal P_p(q_p,\overline w)\log p.\]</p>
+<p><em>The outside prime budget.</em> Let \(B\) be the sum of \(\log p\) over primes \(p\nmid uv\) with \(p^2\mid abc\). Removing the mandatory endpoint costs, and applying the first-trace radical divisibility with \(k\le\min(b,d)\), respectively, give \[\begin{aligned}
+ B&amp;\le(\overline N+\overline A+\overline C-D_b-D_c)/2,\\
+ B&amp;\le\min(\overline A,\overline N+\log x_+)+K+\log h_*.
+\end{aligned}\] If \(h_*&lt;1\), there is the additional bound \[B\le\max\left\{\frac{\overline A-D_b}{2}+\log R_0,\
+                  \frac{\overline C-D_c}{2}+\log R_1\right\},\] omitting an impossible alternative. Indeed, in the first alternative the product of all outside primes at \(ac\) is at most \(R_0\), and outside square primes at \(b\) cost at most \((\overline A-D_b)/2\). The other alternative is symmetric. Use the minimum of the applicable upper bounds. A negative upper bound excludes the box.</p>
+<p>To \(\mathcal U_{\rm end}\) add the fractional prime-budget bound with this upper budget, omitting the primes dividing \(uv\) and using the rates \(\mathcal P_p(x_+,1)\). These rates decrease with \(p\), so fill the primes in increasing order. After the last tabulated prime below \(5000\), any remaining budget is charged at that last prime’s rate. This yields an upper bound \(\overline{\mathcal U}\) for the normalized unit contribution. The allocation uses the monotonicity of the exact rates. After fixing these nonnegative charges, each rate can be replaced by any upper bound, even if the approximations need not be monotone. For every integer \(n\ge0\) we have \[\mathcal P_p(q,w)\le nq+\frac{wp^{1-n}}{p^2-1}.\] This bounds the first \(n\) terms by \(q\) and the remaining geometric tail by its full sum. A floating-point guess of \(n\) therefore affects only the sharpness of the bound.</p>
+<p><em>Resultant comparison.</em> The normalized nonunit contribution satisfies \[\mathcal E\le(1-\beta)(L-L^2/\overline A)
+                   +\beta(M-M^2/\overline C).\] Take the larger value at the two endpoints of the \(\beta\) interval, since this expression is affine. Denote it by \(\overline{\mathcal E}\). Recall from <a href="#bor-irr-eq-g">(4.3)</a> that for \(z&gt;0\) we use \[G(z;W,D)=z\bigl[W+\log D-\log(2\sinh(zD/2))\bigr].\] It increases in \(W\), decreases in \(D\), and is concave in \(z\). Indeed, with \(s=zD/2\) the sign of the \(D\) derivative follows from \(s\coth s\ge1\), and \[G_{zz}=\frac{D(s-\sinh(2s))}{2\sinh^2s}&lt;0.\] The centered Vandermonde inequalities give simultaneous lower bounds for \(\log R/a\). Hence the box is excluded if \[\begin{aligned}
+ \max\bigg\{&amp;\min_{z\in\{x_-,x_+\}}G(z;\underline A+\underline C-K,D),\\[-1mm]
+             &amp;\min_{z\in\{y_-,y_+\}}G(z;K,D)\bigg\}
+ -3\underline N \mathrm{e}^{-\underline N}
+ &gt;\overline{\mathcal E}+\overline{\mathcal U}.
+\end{aligned}\] The endpoint minima are valid by concavity, and \(3\underline N \mathrm{e}^{-\underline N}\) dominates \(\log(abc/2)/a\).</p>
+<p><em>Finite verification.</em> The programs <code>bounds.py</code>, <code>small.py</code> and <code>verify.py</code> implement precisely these tests. The starting \(N\) endpoints are \[9.5,13,14,16,20,24,32,48,64,96,128,192,256,384,512,768,1000.\] For each slab with upper endpoint \(N_1\), take \(0.6875\le t\le N_1\) and subdivide at the entries less than \(N_1\) of \[1,1.5,2,3,4,6,8,12,16,24,32,48,64,96,128,192,256,384,512,768.\] This covers every possible \(t\), since \(\log2\le t&lt;N\). Each initial box has \(0\le x\le1/2\). A nonexcluded box is bisected on one coordinate at a common interior dyadic point. The two closed child boxes cover the parent. Floating point is used only to choose a legal subdivision or the trial integer \(n\) above. Every comparison that excludes a box is made with exact integers or outward Arb ball enclosures at \(160\) bits. The program records failure if any box remains unresolved.</p>
+<p>There are \(698\) ordered coprime pairs with \(2\le u,v\le35\). The run started from \(223\) boxes per pair, made \(58\,407\) internal subdivisions, and certified \(214\,061\) terminal boxes, with no unresolved box. In particular the total of \(272\,468\) examined boxes satisfies the full-binary-forest identity \(272\,468=2\cdot214\,061-223\cdot698\). The runner checks this identity separately for every pair. The verifier writes the summary and the individual pair records to <code>record_160.json</code> and <code>record_224.json</code>. This proves the proposition.&nbsp;◻</p>
+</div>
+<h2 id="bor-irr-sec-continuous">10. The interval certificate for unbounded endpoints</h2>
+<div class="proposition math-block" id="bor-irr-prop-large-endpoint-cover">
+<p><strong>Proposition 10.1</strong>.  Suppose \(2\le b&lt;c\), \(\gcd(b,c)=1\), \(a=b+c\), and \(9.5\le\log a\le1000\). If \(f_{a,b,c}=gh\) in \(\mathbb Z[X]\) with \(1\le d\le e\) and positive leading coefficients, then \(\max(u,v)&lt;35\).</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> We continue to work with boxes in \(N,t,x\). The quantities \(j,y,\beta,\gamma\) and \(A,C\) retain their definitions, as do the bounds \(P,Q,D\) and \(l_b,l_c\). This time \(L=\log u\) and \(M=\log v\) vary over real intervals. We use two separate regions with lower bounds \[(L_0,M_0)=(\log35,\log2)\quad\text{or}\quad
+ (L_0,M_0)=(\log2,\log35).\] Their union contains every pair at issue. Increase \(\underline A\) to at least \(L_0+\log2\) and \(\underline C\) to at least \(M_0+\log2\), discarding an empty interval.</p>
+<h3 id="bor-irr-10-sub-17">Intervals containing both endpoint logarithms</h3>
+<p>For each row of \[\begin{array}{c|ccccc}
+ &amp;Z&amp;Z_0&amp;F&amp;l&amp;(w,w')\\ \hline
+ b&amp;L&amp;L_0&amp;A&amp;l_b&amp;(\beta,\gamma)\\
+ c&amp;M&amp;M_0&amp;C&amp;l_c&amp;(\gamma,\beta)
+\end{array}\] we use <a href="#bor-irr-eq-box-degree">(9.2)</a>. Intersect the input interval for \(x\) with \(x\le1/2-\underline j\) and \[x\ge\frac{\underline{w'}Z_0}{\overline F},\qquad
+ x\ge\frac{Z_0-l}{\overline F-l}-2\overline j
+       \quad\text{if }Z_0&gt;l .\] The second bound follows from \(Z\le (x+2j)F+(1-x-2j)l\). If the interval is nonempty, denote its endpoints by \(x_-,x_+\) and form \(y_-,y_+\) as before. A containing interval \(I_Z\) is given by the following bounds, where \(s_+=\max(s,0)\) when applied to a parenthesized expression. \[\begin{aligned}
+ Z&amp;\ge\max\left\{Z_0,\ x_-(\underline F-l),\
+       \frac{\underline F(x_-+2\underline j-\overline w)_+}
+            {\overline{w'}}\right\},\\
+ Z&amp;\le\min\left\{\overline F-\log2,\
+       \frac{x_+\overline F}{\underline{w'}},\
+       (x_++2\overline j)\overline F+y_+l\right\}.
+\end{aligned}\] Indeed \(yF\ge w'(F-Z)\) yields \(w'Z\ge F(x+2j-w)\), which explains the last lower bound. If \(\underline F-l&lt;0\), the middle lower bound is redundant because \(Z_0&gt;0\). The remaining bounds follow directly from <a href="#bor-irr-eq-box-degree">(9.2)</a> and <a href="#bor-irr-eq-endpoint-positivity">(2.6)</a>. By <a href="#bor-irr-eq-box-root-products">(9.1)</a>, \[\begin{aligned}
+ m_0&amp;=\max\{-x_+Q,\ \underline C-\overline A-y_+P\},\\
+ m_1&amp;=\min\{x_+P,\ \overline C-\underline A+y_+Q\}
+\end{aligned}\] enclose \(M-L\). Intersect \(I_L\) with \(I_M-[m_0,m_1]\) and then \(I_M\) with \(I_L+[m_0,m_1]\). An empty interval excludes the box.</p>
+<h3 id="bor-irr-10-sub-18">Three quadratic lower bounds</h3>
+<p>All unit contributions together are bounded from above by <a href="#bor-irr-eq-fractional">(4.1)</a>, using all primes, the budget \((\overline N+\overline A+\overline C)/2\) and the rates \(\mathcal P_p(x_+,1)\). The code may round the budget and \(x_+\) <em>upwards</em> to multiples of \(2^{-8}\) and \(2^{-20}\), respectively, and verifies the direction of each rounding.</p>
+<p>It remains to bound \(\mathcal U\) from below uniformly on \(I_L\times I_M\). Choose \(\xi\in\{x_-,x_+\}\), \(\eta\in\{y_-,y_+\}\) and \(\theta\in\{\underline\beta,\overline\beta\}\), independently. Write \(w=1-\theta\), \(f_1=3\underline N \mathrm{e}^{-\underline N}\) and put \[G_0=G(\xi;\underline A+\underline C,D)-f_1,\qquad
+ H_0=G(\eta;0,D)-f_1 .\] At these three selected endpoints the two expressions from <a href="#bor-irr-eq-two-bounds">(4.4)</a> are \(G_0-\xi K\) and \(H_0+\eta K\). Their maximum dominates each of them and also their arithmetic mean. For each of the three choices \[(Z,\rho)\in
+ \left\{(G_0,-\xi),\ (H_0,\eta),\
+              \left(\frac{G_0+H_0}2,\frac{\eta-\xi}2\right)\right\}\] subtract the upper bound <a href="#bor-irr-eq-e-bound">(3.2)</a> with \(A,C\) replaced by \(\overline A,\overline C\). A lower bound for the resulting expression, valid for all \(L\in I_L\) and \(M\in I_M\), is <span class="named-equation" id="bor-irr-eq-three-quadratics">\[\tag{10.1}
+ \begin{aligned}
+ Z&amp;+\min_{\ell\in I_L}
+       \left\{\frac w{\overline A}\ell^2+(\rho-w)\ell\right\}\\
+  &amp;+\min_{m'\in I_M}
+       \left\{\frac{\theta}{\overline C}(m')^2+(\rho-\theta)m'\right\}.
+ \end{aligned}\]</span> Take the <em>largest</em> of the three lower bounds for each choice of \((\xi,\eta,\theta)\), then the <em>smallest</em> over these eight choices. The order is justified pointwise. For fixed \(L,M\), concavity in the degree gives a lower bound for each of the two functions by minimizing over its own two degree endpoints. For two finite lists one has \[\max\{\min_i a_i,\min_j b_j\}=\min_{i,j}\max\{a_i,b_j\}.\] The nonunit upper bound is affine in \(\beta\) for fixed \(L,M\) and \(\overline A,\overline C\). Its maximum is attained at an endpoint. These facts first give a lower bound using the eight triples, for each fixed \(L,M\). At each triple <a href="#bor-irr-eq-three-quadratics">(10.1)</a> bounds the expression uniformly on the rectangle, proving the rule. The extra mean is useful because its minimum can exceed both separate minima.</p>
+<p>For \(q(z)=az^2+bz\) with \(a&gt;0\) on \([l,h]\), use \(q(l)\) when \(q'(l)\ge0\), and \(q(h)\) when \(q'(h)\le0\). Otherwise the unrestricted minimum \(-b^2/(4a)\) is a lower bound. For a very small quadratic coefficient the code may instead discard the nonnegative quadratic term and use \(\min(bl,bh)\). These rules require no numerical search. If the resulting lower bound on \(\mathcal U\) strictly exceeds its prime-sum upper bound, discard the box.</p>
+<h3 id="bor-irr-10-sub-19">Finite cover</h3>
+<p>The \(N\) endpoints for <code>large.py</code> are \[\begin{gathered}
+9.5,13,14,16,18,20,24,30,40,50,64,80,100,128,\\
+160,200,256,320,400,512,640,800,1000.
+\end{gathered}\] In each slab ending at \(N_1\) use \(0.6875\le t\le N_1\), with the following internal endpoints below \(N_1\), \[\begin{gathered}
+1,1.5,2,3,4,6,8,10,12,16,24,32,48,64,\\
+96,128,192,256,384,512,768 .
+\end{gathered}\] Begin with \(0\le x\le1/2\) and subdivide as in Section&nbsp;<a href="#bor-irr-sec-fixed-endpoint-cover">9</a>. The following counts include all subdivisions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;" scope="col">Region</th>
+<th style="text-align: right;" scope="col">Initial boxes</th>
+<th style="text-align: right;" scope="col">Splits</th>
+<th style="text-align: right;" scope="col">Terminal boxes</th>
+<th style="text-align: right;" scope="col">Total examined</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(L\ge\log35\)</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">14 443</td>
+<td style="text-align: right;">14 783</td>
+<td style="text-align: right;">29 226</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(M\ge\log35\)</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">27 758</td>
+<td style="text-align: right;">28 098</td>
+<td style="text-align: right;">55 856</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every terminal box was excluded. This proves the proposition.&nbsp;◻</p>
+</div>
+<div class="math-block example"><p><strong>Checking the coverage.</strong> The integer calculation covers \(29\,777\,769\) coprime pairs up to reversal in the ranges of Section 8. In the independent enumeration of <a href="#bor-irr-sec-independent-finite">Appendix A.1</a>, each of the last 17 assignments violates at least one of the four bounds on root moduli. In Sections 9 and 10 the checker starts with \(156\,334\) boxes and validates \(100\,608\) cuts, then recalculates the exclusion on each of the \(256\,942\) leaves. The cut file records the partition alone. <a href="#bor-irr-11-sub-22">Reproduce the calculations</a></p></div>
+<h2 id="bor-irr-sec-completion">11. Completion of the proof and verification details</h2>
+<div class="proof math-block">
+<p><em>Proof of Theorem 1.1.</em> After reversal suppose \(b&lt;c\). For \(b=1\) combine Theorem&nbsp;<a href="#bor-irr-thm-boundary-one">6.1</a> and Proposition&nbsp;<a href="#bor-irr-prop-finite">8.1</a>. For \(b\ge2\), Proposition&nbsp;<a href="#bor-irr-prop-finite">8.1</a> handles \(a\le14000\) and Theorem&nbsp;<a href="#bor-irr-thm-effective1000">7.1</a> handles \(\log a\ge1000\). Otherwise \(9.5&lt;\log(14000)&lt;\log a&lt;1000\). By Gauss’s lemma a proper factorization would have a smaller-degree integer factor with positive leading coefficient \(u\) and constant term \(v\). Both are at least \(2\) by <a href="#bor-irr-eq-endpoint-positivity">(2.6)</a>. Proposition&nbsp;<a href="#bor-irr-prop-large-endpoint-cover">10.1</a> gives \(\max(u,v)&lt;35\), contrary to Proposition&nbsp;<a href="#bor-irr-prop-fixed-endpoint-cover">9.1</a>.&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-11-sub-21">11.1. A critical fiber and a ratio of geometric sums</h3>
+<div class="corollary math-block" id="bor-irr-cor-critical">
+<p><strong>Corollary 11.1</strong>.  Under the hypotheses of Theorem&nbsp;<a href="#bor-irr-thm-main">1.1</a>, in either ordering of \(b,c\), the polynomial \[B_{b,c}(Y)=\frac{a^aY^b(1-Y)^c-b^bc^c}{(aY-b)^2}\] is irreducible over \(\mathbb Q\). Its roots correspond Galois-equivariantly to those of \(f_{a,b,c}\), with the same individual root fields. The reciprocals of the roots of \(B_{b,c}\) are the values of \(S_a/S_b\) at its nonzero finite critical points, each attained at just one such point.</p>
+</div>
+<div class="proof math-block">
+<p><em>Proof.</em> The numerator has a double root at \(b/a\), since its derivative is \(a^aY^{b-1}(1-Y)^{c-1}(b-aY)\). Let \(\alpha\) be a root of \(f_{a,b,c}\) and put \[s=\frac ba\alpha^c,\qquad 1-s=\frac{c}{a\alpha^b}.\] The second identity follows from the trinomial equation. Then \(a^as^b(1-s)^c=b^bc^c\). If \(s=b/a\) we would have \(\alpha^b=\alpha^c=1\), impossible. Thus \(B_{b,c}(s)=0\). Since \(\mathbb Q(s)\) contains \(\alpha^b\) and \(\alpha^c\), Bézout’s identity gives \(\mathbb Q(s)=\mathbb Q(\alpha)\). This field has degree \(a-2\) by Theorem&nbsp;<a href="#bor-irr-thm-main">1.1</a>. The formula for \(s\) and the inverse given by Bézout yield the claimed correspondence.</p>
+<p>Finally, \[\left(\frac{S_a}{S_b}\right)'(X)
+   =\frac{X^{b-1}f_{a,c,b}(X)}{S_b(X)^2}.\] The poles in the finite plane are simple by coprimality, and the derivative at \(1\) is \(ac/(2b)\ne0\). The nonzero finite critical points are \(t=1/\alpha\) by reciprocity. For these points \(t^b\ne1\), and differentiation of \((X^a-1)/(X^b-1)\) gives \(S_a(t)/S_b(t)=(a/b)t^c=1/s\). Distinctness follows from the inverse formula above.&nbsp;◻</p>
+</div>
+<h3 id="bor-irr-11-sub-22">11.2. How to reproduce the computation</h3>
+<p>From <code>scripts/borisov_complete/companion</code> in the Atlas repository run <code>python -B -S check.py</code> for a standard-library check of all the computational parts. It checks the explicit constants, runs the independent finite enumeration of Appendix&nbsp;<a href="#bor-irr-sec-independent-finite">A.1</a> and verifies the subdivision file as in Appendix&nbsp;<a href="#bor-irr-sec-replay">A.3</a>. Keep assertions enabled in every run.</p>
+<p>To reconstruct the primary calculation from scratch, use a Python environment with <code>python-flint</code> installed and run</p>
+<pre><code>python verification/verify.py
+python verification/verify.py --precision 224</code></pre>
+<p>The reference runs used CPython 3.12.16, <code>python-flint</code> 0.9.0 and FLINT 3.6.0. The first command works at 160 bits. The two runs gave the same counts. Both recompute the exclusions and use no stored output as input. A failure of any terminal test to resolve a box leads to subdivision or an explicit failure of the verification. The generated reports <code>record_160.json</code> and <code>record_224.json</code> contain source digests, numerical margins and the per-pair counts.</p>
+<p>The primary verifier uses Arb ball arithmetic <a href="#bor-irr-ref-5">[5]</a>. Each interval sign test requires the whole enclosure to satisfy the claimed inequality. Floors used as upper bounds are taken at upper endpoints, and ceilings used as lower bounds at lower endpoints. A subdivision is made at a shared, exactly represented interior dyadic point. Its choice may be guided by ordinary floating-point computations, which cannot remove points from the parent box. The upper radii are certified by testing the sign at the proposed upper endpoints. The prime table is constructed by integer division. The remaining floating-point choices only select an integer \(n\) in an inequality valid for every \(n\ge0\), or propose an outward rounding whose direction is subsequently verified.</p>
+<p>There are \(357\,550\) examined boxes and \(256\,942\) terminal boxes in the three interval calculations combined. The number of initial boxes is \(698\cdot223+2\cdot340=156\,334\). The binary subdivision identity \(357\,550=2\cdot256\,942-156\,334\) is also checked for each individual forest. The proof of coverage rests on the initial ranges, the shared subdivision points and the exclusion of every leaf.</p>
+<h2 id="bor-irr-12">Appendix A. Additional checks</h2>
+<p>The following computations check the finite degree test, the arithmetic and the interval exclusions separately. They are not needed in addition to the main verifier.</p>
+<h3 id="bor-irr-sec-independent-finite">A.1. Independent integer-only finite verification</h3>
+<p>The program <code>independent_finite.py</code> covers all coprime triples \(1\le b&lt;c\), \(a=b+c\) with \(a\le14000\) when \(b&gt;1\) and \(3\le a&lt;1000\) when \(b=1\). It uses no file of precomputed results and no external mathematics package. It uses only congruences, sizes of nonunit clusters, a single large packet for a prime-power sum, and annular estimates for both factors.</p>
+<p>Choose \(g\) of smaller degree \(1\le d\le(a-2)/2\). Write \(u=\operatorname{lc}(g)\), \(v=g(0)\), \(e=a-2-d\), \(U=b/u\) and \(V=c/v\). The no-monic theorem and reciprocity force \(v,V&gt;1\) and, when \(b&gt;1\), \(u,U&gt;1\).</p>
+<p>For \(b&gt;1\), each \(p^r\parallel b\) contributes exactly \(s_p=c\,v_p(u)/r\) nonunit roots of \(g\). Since \(s_p\le d&lt;c\), we have \(v_p(u)&lt;r\). Hence the program can restrict to the divisors \(u&gt;1\) of \(b/\operatorname{rad}(b)\). Define \[h_0=\operatorname{lcm}_{p^r\parallel b}
+            \frac{r}{\gcd(r,v_p(u))},\qquad
+ j_p=h_0v_p(u)/r,\qquad j_-=\min_{p\mid b}j_p,\quad
+ j_+=\max_{p\mid b}j_p .\] The integrality of \(s_p\) is exactly \(h_0\mid c\). Thus write \(c=h_0t\), where coprimality requires \(\gcd(b,h_0)=\gcd(b,t)=1\). At \(p\mid b\), there are just \(b-2\) unit roots in the entire polynomial. Therefore \[tj_+\le d\le b-2+tj_-,\qquad
+ t(j_+-j_-)\le b-2,\qquad t(2j_+-h_0)\le b-2 .\] The last inequality uses \(2d\le b+c-2\). These are precisely the bounds in <code>assignments</code>, along with \(b&lt;c\le14000-b\). If \(b=1\), the program instead takes \(u=1\), \(2\le c\le998\) and \(1\le d\le(c-1)/2\).</p>
+<p>At a prime \(p\) of any coordinate \(T\in\{a,b,c\}\), write \(k\) for the number of unit roots of \(g\). Thus \(k=d\) at \(p\mid a\), \(k=d-tj_p\) at \(p\mid b\) and \(k=d-bv_p(v)/v_p(c)\) at \(p\mid c\). The latter fraction must be integral. The unit-packet description implies \[0\le k\le T-2,\qquad p\mid k(k+2).\] Indeed, all packet sizes are divisible by \(p\) except possibly the single size \(p-2\) at \(1\), and every permitted part of a binary quartic has even cardinality. The program generates the possible \(d\) for each \(a\) first by the two progressions modulo the largest prime factor of \(a\), then checks the other primes. It intersects this list with the indicated interval for \(d\) and tests the \(b\)-prime residues. It tries every proper divisor \(1&lt;v&lt;c\) of \(c\) and checks the \(c\)-prime conditions.</p>
+<p>For an integer \(n\) let \(n_{(z)}\) be its largest divisor coprime to \(z\). The modular tests used are \[\begin{aligned}
+ v^a&amp;\equiv((-1)^d u)^a\pmod a,&amp;
+ u^b&amp;\equiv((-1)^d v)^b\pmod{b_{(u)}},\\
+ v^c&amp;\equiv((-1)^d u)^c\pmod{c_{(v)}},&amp;
+ V^c&amp;\equiv((-1)^e U)^c\pmod{c_{(V)}}.
+\end{aligned}\] These follow by applying the endpoint congruences to \(g\) and \(h\). When \(a=p^r\) with \(r\ge2\), the packet at \(1\) of degree \(a-a/p\) cannot belong to \(g\) since it exceeds \((a-2)/2\), hence \(d\le a/p-2\). Finally, for \((n,l,w)=(d,u,v)\) and \((e,U,V)\) the root bounds imply \[w^c b^n&lt;l^c(b+2c)^n,\qquad
+  l^b c^n&lt;w^b(c+2b)^n .\] Only integer powers are compared.</p>
+<p>The computation leaves \(1{,}079{,}929\) choices of \((b,c,u)\), then \(88{,}592\) choices of \((b,c,u,d)\) after the degree bounds and residues for \(a,b\). There are 119 assignments of \((b,c,u,d,v)\) after the \(c\)-prime tests and the first three congruences, 51 after the fourth, and 17 after the prime-power degree bound. Neither factor is assumed irreducible in this test. No assignment survives the four annular inequalities.</p>
+<h3 id="bor-irr-sec-dyadic-cross-check">A.2. A second implementation of the interval arithmetic</h3>
+<p>The optional command <code>python dyadic/check_dyadic.py</code>, run from the same directory, repeats the computation without FLINT or any other third-party package. It copies the solver modules from <code>verification/</code> to a temporary directory and replaces only the interval import in <code>bounds.py</code>. Thus this checks the <em>arithmetic</em> independently. It reuses the exclusion rules and subdivision logic. No previous output is used as input.</p>
+<p>An interval in <code>dyadic.py</code> is \([l,h]2^e\) with integer \(l,h,e\). To shorten mantissas, the endpoints are divided by a common power of two, rounding the lower one down and the upper one up, and \(e\) is increased correspondingly. The target is 128 bits, allowing an exact power of two on a carry. Arithmetic uses integer shifts, products and directed integer quotients. Comparisons certify inequalities only for the whole intervals. Binary floating-point inputs are converted by their exact integer ratios.</p>
+<p>Let \(F_0=2^{192}\). For \(x&gt;0\) dyadic, write \(x=2^k y\) with \(1\le y&lt;2\). For \(t=(y-1)/(y+1)\), use \[\log y=2\sum_{j=0}^{60}\frac{t^{2j+1}}{2j+1}+R,
+  \qquad 0\le R\le \frac{18}{8\cdot123\cdot3^{123}}&lt;F_0^{-1}.\] The same formula at \(t=1/3\) encloses \(\log 2\). For positive \(x\), reduce \(z=x/2^s\le1/16\) and use \[\mathrm{e}^z=\sum_{j=0}^{30}\frac{z^j}{j!}+R',
+  \qquad 0\le R'\le\frac{16}{15\cdot16^{31}\cdot31!}&lt;F_0^{-1}.\] Both series have nonnegative terms. Each multiplication and division is rounded outwards on the \(F_0^{-1}\) grid. Add one upper grid unit for the omitted terms. Repeated outward squaring and reciprocation supply exponentials on the full range. For \(|x|&lt;2^{-60}\) one can use \(0\le \mathrm{e}^x-1-x\le x^2\) directly and, for positive \(x\), \(1\le \mathrm{e}^x\le1+2x\). This avoids cancellation in \(\mathrm{e}^x-1\) at tiny arguments. Monotonicity extends the scalar enclosures to both endpoints, and \(2\sinh x=(\mathrm{e}^x-1)-(\mathrm{e}^{-x}-1)\). The checks on the explicit tails in the code are integer inequalities.</p>
+<h3 id="bor-irr-sec-replay">A.3. Checking the cuts independently of the search</h3>
+<p>The repository contains a second implementation of the actual inequalities of Sections&nbsp;<a href="#bor-irr-sec-fixed-endpoint-cover">9</a> and&nbsp;<a href="#bor-irr-sec-continuous">10</a>. It reads a list of exact subdivision points from <code>replay/splits.txt.gz</code>. No terminal inequality or enclosure is assumed from this file. In particular, the program that selected the cuts and the two programs that searched for the cover are not needed to check it.</p>
+<p>The checker reconstructs the initial boxes from the displayed grids. It takes the fixed pairs in lexicographical order, followed by the two regions \(u\ge35\) and \(v\ge35\). For each region it takes the initial boxes in decreasing lexicographical order of the lower coordinates \((N,t)\). The records are read in depth-first order, upper child first. A record \((i,m,k)\) subdivides the current box at \(m/2^k\) in coordinate \(i\in\{1,2,3\}\) of \((N,t,x)\). The checker requires an interior cut and inserts both closed children, checking the partition by exact rational arithmetic. A record \(0\) requires a successful exclusion of the current box. It rejects any missing or extra record. There are \(45\,050\), \(25\,702\) and \(29\,856\) cuts in the respective coordinates, and \(256\,942\) leaf records.</p>
+<p>The checker uses a different computation of the weighted prime bound. For any eligible pivot prime \(P\) and any \(\mu\ge\mathcal P_P(x,1)\), the contribution of the primes of total logarithmic mass at most \(B\) is at most \[B\mu+
+ \sum_{\substack{p&lt;P\\p\ \mathrm{eligible}}}
+   \bigl(\mathcal P_p(x,1)-\mu\bigr)_+\log p .\] Indeed, charge \(\mu\) for every unit of mass, and retain all positive excesses. No prime \(p\ge P\) can contribute an excess. This remains valid if the rates inside the positive parts are replaced by upper bounds. The checker chooses a pivot by accumulating prime costs, encloses the root radii afresh and evaluates the centered determinant bound in its direct hyperbolic form.</p>
+<p>Run <code>python -S replay/replay.py</code> for integer-based dyadic arithmetic, or <code>python replay/replay.py --arb</code> for 192-bit Arb arithmetic. Both checks passed. They agree on the number of terminal boxes in each region. The order of tests may change which inequality excludes an individual box. This replay checks the implementation of the interval argument. Its mathematical inputs are the same lemmas proved in the text.</p>
+<h2 id="bor-irr-references">References</h2>
+<p id="bor-irr-ref-1"><strong>[1]</strong> A.&nbsp;Borisov, <em>On some polynomials allegedly related to the abc conjecture</em>, Acta Arithmetica <strong>84</strong> (1998), 109–128. <a href="https://doi.org/10.4064/aa-84-2-109-128">doi:10.4064/aa-84-2-109-128</a>. <a href="https://people.math.binghamton.edu/borisov/documents/papers/abc.pdf">Author’s version</a>.</p>
+<p id="bor-irr-ref-2"><strong>[2]</strong> A.&nbsp;Borisov, <em>On some polynomials allegedly related to the abc conjecture</em>, contributed abstract, Arizona Winter School (1998). <a href="https://swc-math.github.io/aws/1998/98ContribA.html">Conference record</a>.</p>
+<p id="bor-irr-ref-3"><strong>[3]</strong> A.&nbsp;Borisov, M.&nbsp;Filaseta, T.&nbsp;Y.&nbsp;Lam and O.&nbsp;Trifonov, <em>Classes of polynomials having only one non-cyclotomic irreducible factor</em>, Acta Arithmetica <strong>90</strong> (1999), 121–153. <a href="https://doi.org/10.4064/aa-90-2-121-153">doi:10.4064/aa-90-2-121-153</a>.</p>
+<p id="bor-irr-ref-4"><strong>[4]</strong> Sil (TheSil), <em>Irreducibility of the polynomial \(x^{n-1}+2x^{n-2}+\cdots+n\)</em>, written proof and Lean formalization, 2026. <a href="https://math.stackexchange.com/questions/3218248/3231579#3231579">Mathematics Stack Exchange, answer 3231579</a>. <a href="https://github.com/TheSil/mse_3218248/tree/b33e63c1b58c0df0404cef5d32dd28a914e98023">Source repository, revision <code>b33e63c1b58c</code></a>.</p>
+<p id="bor-irr-ref-5"><strong>[5]</strong> F.&nbsp;Johansson, <em>Arb: efficient arbitrary-precision midpoint-radius interval arithmetic</em>, IEEE Transactions on Computers <strong>66</strong> (2017), 1281–1292. <a href="https://doi.org/10.1109/TC.2017.2690633">doi:10.1109/TC.2017.2690633</a>. <a href="https://arxiv.org/abs/1611.02831">arXiv:1611.02831</a>. See also the <a href="https://flintlib.org/doc/arb.html">FLINT documentation on real balls</a>.</p>
