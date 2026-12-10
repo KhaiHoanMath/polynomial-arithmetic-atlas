@@ -386,7 +386,12 @@ const editions=[
    title:'Carlitz q-Eulerian polynomials: complete Galois groups',
    relatedChapters:['combinatorial','carlitz-complete-irreducibility'],
    supersedes:['combinatorial'],
-   description:'Full arithmetic and geometric wreath-product groups in every index, with independent reciprocal-pair flips and a complete proof using moving root valuations.'}
+   description:'Full arithmetic and geometric wreath-product groups in every index, with independent reciprocal-pair flips and a complete proof using moving root valuations.'},
+  {folder:'2026-12-10-carlitz',manifest:'perturbations.json',slug:'carlitz-perturbations',
+   dateLabel:'10 December 2026',
+   title:'Valuation lines and the Galois groups of perturbed Carlitz polynomials',
+   relatedChapters:['carlitz-complete-irreducibility','carlitz-complete-galois-groups'],
+   description:'Exact groups for interior Carlitz monomials with any integral exponent and nonzero algebraic integer multiplier, and for one freely varying coefficient under strict convexity.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -440,6 +445,7 @@ export async function applyNamedUpdates(context){
     ['borisov-abc-polynomials','Borisov abc-polynomials'],
     ['borosmoll-polynomials','Boros–Moll polynomials'],
     ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials: every index'],
+    ['carlitz-interior-monomial-perturbations','Carlitz q-Eulerian polynomials with an added interior monomial'],
     ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
     ['cauchyliouvillemirimanoff-polynomials-odd-indices','Cauchy–Liouville–Mirimanoff polynomials'],
     ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
@@ -496,6 +502,7 @@ export async function applyNamedUpdates(context){
     ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials'],
     ['stern-six-seeds-all-power-compositions','Stern seeds: six complete families under every power substitution'],
     ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials'],
+    ['strictly-convex-coefficient-pencils','Strictly convex coefficient valuations with one varying coefficient'],
     ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions'],
     ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill graph independence polynomials'],
     ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials: general partitions'],
@@ -608,7 +615,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     if(expected!==null)throw Error(`Unclosed mathematical expression in ${update.proofFiles[i]}`);
   }
   const headings=[...bodies.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
-  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete statements and proofs, with precise parameter ranges and primary-source attribution.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
+  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete statements and proofs, with precise parameter ranges and primary-source attribution.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label],i)=>`<li><a href="#${id}">${label.startsWith(`${i+1}. `)?label.slice(String(i+1).length+2):label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');

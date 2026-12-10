@@ -265,7 +265,22 @@ result and describes Hermite–Biehler theory as classical.
 Two exact Carlitz checkers supplement the complete proofs and join the
 publication workflow without removing existing gates. All mathematical
 expressions, display equations and equation links in the two new chapters
-were compared with their source. The current catalogue has 501 scoped
+were compared with their source. This first revision had 501 scoped
 records and 120 proof chapters, with 226 HTML pages in the complete build.
-The detailed review states its finite verification ranges and its limits;
-it does not claim an independent proof audit of the whole bibliography.
+The detailed review specifies the finite checks and the scope of the proof audit.
+
+## Carlitz perturbations and one varying coefficient · 10 December 2026
+
+The supplement adds two records with both statuses proved in their stated
+scopes, bringing the catalogue to 503 records and 121 proof chapters on a
+site of 227 HTML pages. Its first record takes a nonzero algebraic integer
+multiplier and every integral exponent at an interior position. The second
+uses an independent coefficient parameter and a strictly convex sequence of
+coefficient valuations. The toric specialization result allows finitely
+many exceptions. It has no separate blanket completion status.
+
+The proof chapter and both earlier Carlitz chapters link to one another.
+The supplement gives an algebraic argument for tracking blocks, a worked
+degree-six comparison and four exact checkers. Its status and finite
+inputs are documented in
+[the supplement review](literature/reviews/2026-12-10-carlitz-perturbations.md).
