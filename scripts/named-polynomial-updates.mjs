@@ -400,7 +400,44 @@ const editions=[
    title:'Galois groups of Borisov’s abc-polynomials',
    relatedChapters:['borisov-small-offset-groups','borisov-powerful-offsets'],
    supersedes:['borisov-small-offset-groups','borisov-powerful-offsets'],
-   description:'Exact Galois groups for every coprime pair, the two exceptional sextics, simultaneous splitting fields and the frequency of alternating groups.'}
+   description:'Exact Galois groups for every coprime pair, the two exceptional sextics, simultaneous splitting fields and the frequency of alternating groups.'},
+  {folder:'2026-12-10-five',manifest:'binomial-truncations-through-fifteen.json',slug:'binomial-truncations-through-fifteen',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'Binomial truncations through degree fifteen and derivatives of geometric sums',
+   relatedChapters:['binomial-arithmetic', 'round2-orthogonal'],
+   supersedes:['binomial-arithmetic'],
+   description:'Classification of all four exceptional pairs, derivatives in the same residual degrees, and the order-one Cesàro polynomial in every degree.'},
+  {folder:'2026-12-10-five',manifest:'binomial-sextic-conjecture.json',slug:'binomial-sextic-conjecture',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'The Filaseta–Moy sextic conjecture',
+   description:'A reflection-invariant resolvent, genus-two descent and elliptic Chabauty identify precisely the exceptions at eight and ten.'},
+  {folder:'2026-12-10-five',manifest:'binomial-degrees-seven-to-fifteen.json',slug:'binomial-degrees-seven-to-fifteen',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'Binomial truncations of degrees seven through fifteen',
+   description:'All admissible upper indices by local tests, certified Thue equations, units and a modular argument.'},
+  {folder:'2026-12-10-five',manifest:'geometric-sum-all-coefficients.json',slug:'geometric-sum-all-coefficients',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'Geometric-sum pencils with arbitrary polynomial coefficients',
+   relatedChapters:['normalized-geometric-complete-groups', 'geometric'],
+   supersedes:['normalized-geometric-complete-groups'],
+   description:'All arithmetic and geometric groups for nonzero polynomial coefficients in characteristic zero, including exceptional cubics and quartics.'},
+  {folder:'2026-12-10-five',manifest:'shareshian-wachs-complete.json',slug:'shareshian-wachs-complete',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'Shareshian–Wachs q-Eulerian and q-derangement polynomials',
+   relatedChapters:['combinatorial'],
+   description:'Both generic residuals and the full group on reciprocal pairs over rational and algebraically closed constants.'},
+  {folder:'2026-12-10-five',manifest:'windmill-all-odd-primes.json',slug:'windmill-all-odd-primes',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'Windmill independence polynomials at every odd prime',
+   relatedChapters:['windmill-thirty-four', 'windmill-unbounded-groups', 'windmill-residue-complete-groups'],
+   supersedes:['windmill-thirty-four', 'windmill-unbounded-groups', 'windmill-residue-complete-groups'],
+   description:'Alternating containment and the two exact square tests in every degree and for every odd prime clique size.'},
+  {folder:'2026-12-10-five',manifest:'lommel-three-orders.json',slug:'lommel-three-orders',
+   dateLabel:'10 December 2026',numberedSections:true,
+   title:'The two root actions for three Lommel orders',
+   relatedChapters:['lommel-half-even-complete-groups', 'round2-orthogonal'],
+   supersedes:['lommel-half-even-complete-groups'],
+   description:'Irreducibility and exact groups on squares and noncentral roots in both parities at orders one half, one and three halves.'}
 ];
 
 export async function applyNamedUpdates(context){
@@ -422,7 +459,7 @@ export async function applyNamedUpdates(context){
   const oldCarlitz=context.pages[carlitzChapter]();
   context.pages[carlitzChapter]=()=>once(oldCarlitz,/<p>The distinct Carlitz polynomial[\s\S]*?<\/p>/,
     paragraph=>paragraph.replace('After its removal the signed upper bound again agrees with the','In the earlier finite specialization comparison, after removing that factor, the signed upper bound agreed with the')+
-      `<p><strong>Current generic theorem.</strong> ${context.math('For every \\(n\\ge3\\), the Carlitz residual is absolutely irreducible and both function-field Galois groups are exactly \\(C_2\\wr S_{\\lfloor(n-1)/2\\rfloor}\\).')} The <a href="carlitz-complete-irreducibility.html">complete irreducibility proof</a> and <a href="carlitz-complete-galois-groups.html">complete group proof</a> replace the former finite index bound for this generic family. The ordinary specialization and the Shareshian–Wachs families have their separately stated scopes.</p>`,
+      `<p><strong>Current generic theorem.</strong> ${context.math('For every \\(n\\ge3\\), the Carlitz residual is absolutely irreducible and both function-field Galois groups are exactly \\(C_2\\wr S_{\\lfloor(n-1)/2\\rfloor}\\).')} The <a href="carlitz-complete-irreducibility.html">complete irreducibility proof</a> and <a href="carlitz-complete-galois-groups.html">complete group proof</a> replace the former finite index bound for this generic family. The <a href="shareshian-wachs-complete.html">two Shareshian–Wachs families</a> have an all-index proof of their own. Numerical specializations require separate arguments.</p>`,
     'earlier Carlitz finite comparison');
   const reviewFile='named-polynomials/review.html';
   let currentReview=context.pages[reviewFile]();
@@ -430,7 +467,7 @@ export async function applyNamedUpdates(context){
     `<tr><td>7. Carlitz q-Eulerian polynomials</td><td>Two boundary coefficient layers give an all-index integrality obstruction. Independent pair flips and coherent block labels along a radial interval determine the full group.</td><td>The <a href="notes/carlitz-complete-irreducibility.html">irreducibility proof</a> and <a href="notes/carlitz-complete-galois-groups.html">Galois proof</a> now complete every generic index. Newton polygons, Hensel lifting, Hermite–Biehler theory and Berkovich’s local isomorphism theorem remain attributed classical inputs. The explicit added constructions are proved in full; no unrestricted method-priority claim is made.</td></tr>`,
     'current Carlitz proof assessment');
   currentReview=once(currentReview,/The full-group and irreducibility bounds retain their stated ranges/,
-    'This row records the earlier local-expansion results. The <a href="notes/carlitz-complete-galois-groups.html">new Carlitz proof</a> now completes irreducibility and the full generic group at every index. The two Shareshian–Wachs families retain their separate bounds.',
+    'This row records the earlier local-expansion results. The <a href="notes/carlitz-complete-galois-groups.html">new Carlitz proof</a> now completes irreducibility and the full generic group at every index. The <a href="notes/shareshian-wachs-complete.html">Shareshian–Wachs proof</a> covers both families in every index with q indeterminate.',
     'Carlitz and Shareshian–Wachs scope distinction');
   currentReview=once(currentReview,/<tr><td>5\. Borisov abc-polynomials<\/td>[\s\S]*?<\/tr>/,
     '<tr><td>5. Borisov abc-polynomials</td><td>The <a href="notes/borisov-complete-irreducibility.html">coprimality criterion</a> covers every positive pair of sum at least three. The <a href="notes/borisov-complete-galois-groups.html">classification for coprime pairs</a> includes both exceptional sextics and the simultaneous action.</td><td>Unrefereed computer-assisted proof. Independent finite and interval checks supplement the resultant argument. The group proof uses local subfields, block products and three classification theorems. <a href="notes/borisov-complete-irreducibility.html#bor-irr-11-sub-22">Reproduce the calculations</a>.</td></tr>',
@@ -445,6 +482,29 @@ export async function applyNamedUpdates(context){
     /<p>These first criteria use Jones’s classification\. The <a href="#proof-round2-orthogonal--classical-boros-moll-group-proof">classical-proof appendix<\/a> later in this chapter proves the conditional all-index theorem, and hence these group conclusions, without the classification of finite simple groups\.<\/p>/,
     '<p>These Pasternack criteria use Jones’s classification of primitive groups containing a cycle. The later Boros–Moll appendix gives a classification-free argument for that separate family.</p>',
     'Pasternack classification dependency');
+  // Keep earlier proofs accessible and direct readers to the current scope.
+  for(const [slug,pattern,note] of [
+    ['binomial-arithmetic',/The unrestricted conjecture beyond the displayed bound and unbounded classes remains open\./,'The later <a href="binomial-sextic-conjecture.html">genus-two proof</a> covers all upper indices.'],
+    ['geometric',/The general complex question at arbitrary even degree of [\s\S]*? remains separate\./,'The <a href="geometric-sum-all-coefficients.html">classification in characteristic zero</a> covers arbitrary polynomial degrees.'],
+    ['guide',/For ordinary truncated binomials /,'The <a href="binomial-truncations-through-fifteen.html">classification through degree fifteen</a> has no upper bound on the binomial index. For ordinary truncated binomials '],
+    ['round2-orthogonal',/Uniform irreducibility is their published conjecture\./,'Their conjecture on uniform irreducibility follows from the <a href="binomial-truncations-through-fifteen.html#five-c-ces">all-degree Cesàro corollary</a>.']
+  ]){
+    const path='named-polynomials/notes/'+slug+'.html';
+    const before=context.pages[path]();
+    context.pages[path]=()=>once(before,pattern,note,slug+' scope');
+  }
+  for(const [slug,section,note] of [
+    ['round2-orthogonal','classical-and-basic-lommel-polynomials','See the <a href="lommel-three-orders.html">classification at orders ½, 1 and ³⁄₂</a> for both parities in every index.'],
+    ['round2-orthogonal','cesaro-polynomials-and-derivatives-of-geometric-sums','The <a href="binomial-truncations-through-fifteen.html#five-c-ces">first derivative</a> is now treated in all degrees. The <a href="binomial-truncations-through-fifteen.html#five-c-mobius">higher derivatives</a> are covered through residual degree fifteen.'],
+    ['combinatorial','independence-and-domination-on-stars-and-windmills','For the independence polynomial with an odd prime clique size, see the <a href="windmill-all-odd-primes.html">classification for every blade count of at least two</a>.'],
+    ['combinatorial','local-expansions-and-constant-fields-of-generic-q-eulerian-families','The <a href="shareshian-wachs-complete.html">two Shareshian–Wachs theorems</a> now cover every index with the parameter indeterminate.'],
+    ['geometric','exact-quadratic-tests-for-normalized-geometric-sum-pencils-over-complex-constants','The <a href="geometric-sum-all-coefficients.html#five-g-theorem">all-degree proof</a> excludes every possible projective exception for normalized polynomial coefficients.']
+  ]){
+    const path='named-polynomials/notes/'+slug+'.html';
+    const before=context.pages[path]();
+    const heading=new RegExp('<h2 id="proof-'+slug+'--'+section+'">[\\s\\S]*?</h2>');
+    context.pages[path]=()=>once(before,heading,h=>h+'<p>'+note+'</p>',section);
+  }
   const file='named-polynomials.html';
   const html=context.pages[file]();
   // Derive the review totals from the final catalogue, after every scoped update.
@@ -475,12 +535,14 @@ export async function applyNamedUpdates(context){
       ['carlitz-q-eulerian-polynomials','Carlitz q-Eulerian polynomials with q indeterminate'],
       ['catalan-taylor-polynomials','Catalan Taylor polynomials'],
       ['central-binomial-taylor-polynomials','Central-binomial Taylor polynomials'],
+      ['cesaro-polynomials-of-order-one-first-derivatives-of-geometric-sums','Cesàro polynomials of order one in every degree'],
       ['constant-coefficient-geometric-sum-pencils','Constant-coefficient geometric-sum pencils'],
       ['coordinate-double-discriminant','Coordinate double discriminants (factorization and content)'],
       ['extended-binary-hamming-weights','Extended binary Hamming weight enumerators'],
       ['first-order-reed-muller-weights','First-order binary Reed–Muller weight enumerators'],
       ['gauss-lobatto-legendre','Gauss–Lobatto nodes for the uniform weight'],
       ['gauss-radau-legendre','Gauss–Radau nodes for the uniform weight'],
+      ['geometric-sum-pencils-with-a-polynomial-common-coefficient','Geometric-sum pencils with every nonzero polynomial coefficient in characteristic zero'],
       ['goncarov-independent-nodes','Gončarov polynomials with independent nodes'],
       ['halllittlewood-jack-and-macdonald-polynomials-in-higher-rank','Hall–Littlewood, Jack and Macdonald polynomials in ranks ≥ 3'],
       ['heine-stieltjes-packets','Heine–Stieltjes polynomials across all Heun accessory values'],
@@ -498,28 +560,33 @@ export async function applyNamedUpdates(context){
       ['riley-polynomials-of-twist-knots','Riley polynomials for all twist knots'],
       ['riley-twist-variable-meridian-trace','Riley polynomials for all twist knots with variable meridian trace'],
       ['robbins-generalized-heron-polynomials','Robbins generalized Heron polynomials'],
-      ['strictly-convex-coefficient-pencils','Strictly convex coefficient valuations with one varying coefficient']
+      ['shareshianwachs-q-derangement-polynomials','Shareshian–Wachs q-derangement residuals with q indeterminate'],
+      ['shareshianwachs-q-eulerian-polynomials','Shareshian–Wachs q-Eulerian residuals with q indeterminate'],
+      ['strictly-convex-coefficient-pencils','Strictly convex coefficient valuations with one varying coefficient'],
+      ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill independence polynomials for all odd prime clique sizes']
      ]},
     {id:'complete-subfamilies',title:'Complete results for subfamilies',short:'Subfamilies',
      description:'Factorization and the Galois group are known throughout the stated range.',
      entries:[
       ['three-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 3/2'],
       ['five-halves-binomial-taylor-polynomials','Binomial Taylor polynomials at s = 5/2'],
+      ['interior-binomial-truncations-through-fifteen','Binomial truncations through degree fifteen at every admissible upper index'],
       ['carlitz-interior-monomial-perturbations','Carlitz q-Eulerian polynomials with an interior monomial and nonzero algebraic integer multiplier'],
       ['cube-root-taylor-polynomials','Cube-root Taylor polynomials (s = −1/3)'],
+      ['geometric-sum-derivatives-through-fifteen','Derivatives of geometric sums through residual degree fifteen'],
       ['elliptic-primitive-all-levels-two-families','Elliptic division polynomials at all levels for the specified curves and their twists'],
       ['frobenius-euler-cubic-rational-shapes','Frobenius–Euler cubics at every admissible rational shape'],
-      ['geometric-sum-pencils-with-a-polynomial-common-coefficient','Geometric-sum pencils with H ∈ ℚ[Y] and H(0) = 1'],
       ['independence-polynomial-of-a-complete-bipartite-graph','Independence polynomials of complete bipartite graphs with unequal parts'],
       ['jacobi-endpoint-orders-one-to-five','Jacobi polynomials at endpoint parameters 1–5'],
       ['jacobi-endpoint-six-eight','Jacobi polynomials at endpoint parameters 6 and 8'],
       ['jacobi-endpoint-seven-nine','Jacobi polynomials at endpoint parameters 7 and 9'],
       ['kishiyamada-quintics-first-dihedral-family','Kishi–Yamada quintics in the first dihedral family'],
-      ['lommel-half-even-all-indices','Lommel polynomials of order 1/2 at every even index'],
+      ['lommel-polynomials-at-orders-one-half-one-and-three-halves','Lommel polynomials at orders 1/2, 1 and 3/2 in every index'],
       ['matching-rectangular-strips-two-to-ten','Matching polynomials of rectangular strips with offsets 2–10'],
       ['modular-polynomials-all-levels-two-families','Modular polynomials at all levels for the specified curves and their twists'],
       ['newman-pentanomial-all-power-families','Newman pentanomials from two reciprocal patterns under every power substitution'],
       ['nonintegral-binomial-taylor-polynomials','Nonintegral binomial Taylor polynomials from the effective degree bound onward'],
+      ['truncated-binomial-sextic-arithmetic','Sextic truncated binomial expansions for every n ≥ 8'],
       ['square-root-taylor-polynomials','Square-root Taylor polynomials (s = −1/2)'],
       ['stern-six-seeds-all-power-compositions','Stern polynomials from six seeds under every power substitution'],
       ['tutte-polynomial-of-parallel-extensions','Tutte polynomials of parallel extensions outside the exceptional hyperplanes'],
@@ -549,7 +616,7 @@ export async function applyNamedUpdates(context){
       ['schurs-unit-perturbations-of-falling-factorials','Schur perturbations of falling factorials'],
       ['stern-0-1-polynomials-dilcherstolarsky','Stern (0,1)-polynomials of Dilcher and Stolarsky'],
       ['stern-polynomials-klavzarmilutinovicpetr','Stern polynomials of Klavžar, Milutinović and Petr'],
-      ['windmill-graph-independence-polynomials-for-prime-clique-sizes','Windmill independence polynomials for odd prime clique sizes'],
+      ['truncated-binomial','Truncated binomial expansions in unrestricted degree'],
       ['wronskian-hermite-general-partitions','Wronskian Hermite polynomials for general partitions'],
       ['wronskian-hermite-two-row-partitions','Wronskian Hermite polynomials for two-row partitions']
      ]}
@@ -673,7 +740,10 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     if(expected!==null)throw Error(`Unclosed mathematical expression in ${update.proofFiles[i]}`);
   }
   const headings=[...bodies.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
-  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete statements and proofs, with precise parameter ranges and primary-source attribution.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2><ol>${headings.map(([,id,label],i)=>`<li><a href="#${id}">${label.startsWith(`${i+1}. `)?label.slice(String(i+1).length+2):label}</a></li>`).join('')}</ol></nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
+  const chapterLinks=edition.numberedSections
+    ? '<ul>'+[...bodies.join('\n').matchAll(/<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/g)].map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')+'</ul>'
+    : `<ol>${headings.map(([,id,label],i)=>`<li><a href="#${id}">${label.startsWith(`${i+1}. `)?label.slice(String(i+1).length+2):label}</a></li>`).join('')}</ol>`;
+  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">Complete statements and proofs, with precise parameter ranges and primary-source attribution.</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2>${chapterLinks}</nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div><section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section><p><a href="../proofs.html">All proof chapters</a></p></div>`;
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');
@@ -685,7 +755,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
     if(!pages[file])throw Error('Missing related proof chapter: '+chapter);
     let old=pages[file]();
     if(edition.supersedes?.includes(chapter)){
-      const notice=`<aside class="named-latest-result"><p><strong>Later result.</strong> ${math(update.summary)} <a href="${edition.slug}.html">Read the current complete statements</a>. The narrower results below remain valid and supply parts of the proof.</p></aside>`;
+      const notice=`<aside class="named-latest-result"><p><strong>Later result.</strong> ${math(update.summary)} <a href="${edition.slug}.html">Read the current complete statements</a>. The earlier arguments below retain their original hypotheses.</p></aside>`;
       old=once(old,/<div class="container (?:narrow page-content|named-page named-prose named-note-page)">/,opening=>opening+notice,'later-result notice');
     }
     const continuation=`<section class="container narrow page-content"><h2>${esc(title)}</h2><p>${math(update.summary)}</p><p><a href="${edition.slug}.html">Read the complete statements and proofs</a>.</p></section>`;

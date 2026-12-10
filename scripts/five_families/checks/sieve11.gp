@@ -1,0 +1,69 @@
+/* Possible factors for degree 11. PARI/GP 2.17.2.
+   Run in the same directory as allthue.gp. */
+testcondition(c,m)={if(!c,error(m))}
+F11(n)=sum(i=0,11,binomial(n,i)*x^(11-i));
+mask11(U)=sum(i=1,5,2^(i-1)*(polcoef(U,i)!=0));
+degrees11(n,p)={
+  my(B=factormod(F11(n),p,1));
+  mask11(prod(j=1,matsize(B)[1],(1+x^B[j,1])^B[j,2]))
+}
+hullmask(p,e)={
+  if(p^e<=11,return(31));
+  my(U=1,j=0,h=vector(12,i,if(i==1,0,e-valuation(i-1,p))));
+  while(j<11,
+    my(b=11);
+    for(k=j+1,10,if((h[k+1]-h[j+1])/(k-j)<(h[b+1]-h[j+1])/(b-j),b=k));
+    my(t=gcd(b-j,h[b+1]-h[j+1]));
+    U*=(1+x^((b-j)/t))^t;j=b);
+  mask11(U)
+}
+initial11()={
+  my(C=[[1,1]],cut=[10,10,10,2]);
+  for(i=1,4,
+    my(p=prime(i),V=List(C));
+    for(j=1,#C,for(k=1,cut[i],listput(V,[p^k*C[j][1],C[j][2]]);listput(V,[C[j][1],p^k*C[j][2]])));
+    C=Vec(V));
+  my(H=matrix(4,10,i,j,hullmask(prime(i),j)),R=List());
+  for(i=1,#C,
+    my(a=C[i][1],b=C[i][2],D=31);
+    if(a>=b,next);
+    for(j=1,4,my(e=valuation(a*b,prime(j)));if(e,D=bitand(D,H[j,e])));
+    if(D,forstep(c=1,11,10,listput(R,[a,b,c,D]))));
+  Vec(R)
+}
+mod11(L)={
+  my(R=List(),Z=vector(121,j,degrees11(j-1,11)),Y=vector(121,j,subst(F11(11*(j-1)),x,1-j)%121));
+  for(i=1,#L,
+    my(a=L[i][1],b=L[i][2],c=L[i][3],D=L[i][4],W=0,t=11/c,bi=lift(Mod(1/b,11)));
+    for(u=0,10,
+       my(v=((a*u-t)*bi)%11);
+       if((a*u^11-b*v^11-t)%121,next);
+       my(m=(a*u^11)%121);
+       if(c==1,W=bitor(W,Z[m+1]);next);
+       if(m%11==0,if((a^11-a)%121,next),
+         if(m%11==1,if((b^11-b)%121,next),if(Y[m+1],next)));
+       W=D;break);
+    W=bitand(D,W);if(W,listput(R,[a,b,c,W])));
+  Vec(R)
+}
+testq11(L,q)={
+  my(T=vector(q,j,lift(Mod(j-1,q)^((q-1)/11))),B=Set(T),I=vector(q,j,setsearch(B,T[j])),R=List(),M=matrix(#B,#B));
+  for(n=1,q-1,
+    if(n==11,next);
+    my(i=I[n+1],j=I[(n-11)%q+1]);
+    M[i,j]=bitor(M[i,j],degrees11(n,q)));
+  M[I[12],I[12]]=31;
+  for(i=1,#L,
+     my(a=L[i][1],b=L[i][2],c=L[i][3],D=bitand(L[i][4],M[I[(a*c)%q+1],I[(b*c)%q+1]]));
+     if(D,listput(R,[a,b,c,D])));
+  Vec(R)
+}
+sieve11()={
+  my(L=initial11());print("Small prime polygons ",#L);
+  L=mod11(L);print("At 11 ",#L);
+  forprime(q=23,947,if(q%11==1,L=testq11(L,q);print("At ",q," ",#L)));
+  my(S=Set(vector(#L,i,[L[i][1],L[i][2],11/L[i][3]])));
+  print("Surviving triples ",S);
+  testcondition(#S==89,"sieve");S
+}
+iferr(S11=sieve11(),err,print(err);quit(1));

@@ -1,0 +1,69 @@
+/* Possible factors for degree 13. PARI/GP 2.17.2.
+   Run in the same directory as allthue.gp. */
+testcondition(c,m)={if(!c,error(m))}
+F13(n)=sum(i=0,13,binomial(n,i)*x^(13-i));
+mask13(U)=sum(i=1,6,2^(i-1)*(polcoef(U,i)!=0));
+degrees13(n,p)={
+  my(B=factormod(F13(n),p,1));
+  mask13(prod(j=1,matsize(B)[1],(1+x^B[j,1])^B[j,2]))
+}
+hullmask(p,e)={
+  if(p^e<=13,return(63));
+  my(U=1,j=0,h=vector(14,i,if(i==1,0,e-valuation(i-1,p))));
+  while(j<13,
+    my(b=13);
+    for(k=j+1,12,if((h[k+1]-h[j+1])/(k-j)<(h[b+1]-h[j+1])/(b-j),b=k));
+    my(t=gcd(b-j,h[b+1]-h[j+1]));
+    U*=(1+x^((b-j)/t))^t;j=b);
+  mask13(U)
+}
+initial13()={
+  my(C=[[1,1]],cut=[12,12,4,2,6]);
+  for(i=1,5,
+    my(p=prime(i),V=List(C));
+    for(j=1,#C,for(k=1,cut[i],listput(V,[p^k*C[j][1],C[j][2]]);listput(V,[C[j][1],p^k*C[j][2]])));
+    C=Vec(V));
+  my(H=matrix(5,12,i,j,if(i==1,bitor(hullmask(2,j),hullmask(2,13+j)),hullmask(prime(i),j))),R=List());
+  for(i=1,#C,
+    my(a=C[i][1],b=C[i][2],D=63);
+    if(a>=b,next);
+    for(j=1,5,my(e=valuation(a*b,prime(j)));if(e,D=bitand(D,H[j,e])));
+    if(D,forstep(c=1,13,12,listput(R,[a,b,c,D]))));
+  Vec(R)
+}
+mod13(L)={
+  my(R=List(),Z=vector(169,j,degrees13(j-1,13)),Y=vector(169,j,subst(F13(13*(j-1)),x,1-j)%169));
+  for(i=1,#L,
+    my(a=L[i][1],b=L[i][2],c=L[i][3],D=L[i][4],W=0,t=13/c,bi=lift(Mod(1/b,13)));
+    for(u=0,12,
+       my(v=((a*u-t)*bi)%13);
+       if((a*u^13-b*v^13-t)%169,next);
+       my(m=(a*u^13)%169);
+       if(c==1,W=bitor(W,Z[m+1]);next);
+       if(m%13==0,if((a^13-a)%169,next),
+         if(m%13==1,if((b^13-b)%169,next),if(Y[m+1],next)));
+       W=D;break);
+    W=bitand(D,W);if(W,listput(R,[a,b,c,W])));
+  Vec(R)
+}
+testq13(L,q)={
+  my(T=vector(q,j,lift(Mod(j-1,q)^((q-1)/13))),B=Set(T),I=vector(q,j,setsearch(B,T[j])),R=List(),M=matrix(#B,#B));
+  for(n=1,q-1,
+    if(n==13,next);
+    my(i=I[n+1],j=I[(n-13)%q+1]);
+    M[i,j]=bitor(M[i,j],degrees13(n,q)));
+  M[I[14],I[14]]=63;
+  for(i=1,#L,
+     my(a=L[i][1],b=L[i][2],c=L[i][3],D=bitand(L[i][4],M[I[(a*c)%q+1],I[(b*c)%q+1]]));
+     if(D,listput(R,[a,b,c,D])));
+  Vec(R)
+}
+sieve13()={
+  my(L=initial13());print("Small prime polygons ",#L);
+  L=mod13(L);print("At 13 ",#L);
+  forprime(q=53,1093,if(q%13==1,L=testq13(L,q);print("At ",q," ",#L)));
+  my(S=Set(vector(#L,i,[L[i][1],L[i][2],13/L[i][3]])));
+  print("Surviving triples ",S);
+  S
+}
+iferr(S13=sieve13(),err,print(err);quit(1));

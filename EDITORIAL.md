@@ -298,3 +298,18 @@ The site has 503 records, 123 proof chapters and 229 HTML pages. Both
 validation and release run the complete Borisov verifier. The public site
 contains the proofs and reproduction instructions. The checker programs
 and partition data stay in the repository.
+
+## Five polynomial families, 10 December 2026
+
+The [mathematical review](literature/reviews/2026-12-10-five.md) covers seven
+chapters and the accompanying verification programs. The classification
+of interior truncations through degree fifteen has no upper limit on the
+binomial index. The unrestricted two-parameter question stays open.
+The sextic conjecture is recorded as claimed in the question index,
+consistent with the unrefereed status of the proof.
+
+The edition contains 505 scoped records, 130 proof chapters and 236 HTML
+pages. The new-results list distinguishes 34 whole-family results, 25
+subfamily results and 22 partial results. The deployment workflow reruns
+the finite checks and independent comparisons. The scripts, unit data and
+expected outputs stay in the repository.

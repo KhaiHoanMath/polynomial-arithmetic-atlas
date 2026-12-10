@@ -1,0 +1,33 @@
+# Windmills and three Lommel orders
+
+The review of Sections 11–13 of *Irreducibility and Galois groups in five polynomial families* (10 December 2026) found no unresolved gap in the stated ranges. These are unrefereed proofs. The mathematical arguments depend on the cited classification and prime-interval theorems and on the finite computations specified in the chapters. The additional checks below address particular steps and do not constitute formal verification.
+
+## Windmill independence polynomials
+
+The substitutions $Y=(1+pX)^{-1}$ and $X=(1-Y)/(pY)$ identify the two root actions. For odd prime $p$, every root of $Y^n-Y^{n-1}-p$ has modulus greater than one. A proper factorization would split $p$ into two integer factors of absolute value greater than one. The integer $D$ in the theorem is the discriminant of this **monic trinomial**. The original independence polynomial has discriminant $p^{(n-1)(n-2)}D$, in the same square class.
+
+Inertia fixes one root at $p$ and is transitive on the other $m=n-1$ roots, proving double transitivity. Every other finite prime is either unramified or gives a transposition. The sign detects all such ramification, because the only possible repeated root away from $p$ is a single double root at an odd prime. This justifies the passage to the two square tests.
+
+- For $p\nmid m$, the alternatives for an $m$-cycle are those in [Jones, Theorem 1.2(2)](https://arxiv.org/pdf/1209.5169). In even degree with square $\Gamma$, the congruence $n\equiv2\pmod8$ excludes the affine and Mathieu cases for $n>2$. In the projective special linear case the odd-order inertia lifts at all finite places. A nontrivial real involution has no involutory lift in $\operatorname{SL}_2$, contradicting [Brauer reciprocity, Theorem 7.6.12](https://kskedlaya.org/cft/sec_brauer.html). In odd degree, the midpoint interpolation uses only the two powers $j=1,2$. The vanishing moments give degrees at most three and six, so the identity of degree at most eight holds as soon as $n\ge9$. The explicit divisors at $5,7$ cover the smaller candidate degrees.
+- For $p\mid m$ in even degree, the coprime odd factors of $u^2-n^n$ receive entire prime powers. The large-$m$ contradiction begins at $m=35$ and the smaller mixed-prime values are $15,21,33$. In odd degree the nonaffine alternatives follow from [Reid, Section 2.2](https://arxiv.org/pdf/2211.06848). The difference valuation within a wild orbit is $1/(k(P-1))$ for $m=kP$ and $P$ the exact $p$-part. If wild inertia were cyclic, the $k$-th power of a tame lift would induce an automorphism of order $p-1$ of $C_p$. This contradicts the evenness of $k$. A noncyclic elementary abelian group cannot act faithfully on a single homogeneous isotypic component over the prime field of the affine representation.
+
+The test in odd wild degree is a decision procedure for each input. Existence of an alternating example in that case remains a separate question.
+
+## Half-integral orders
+
+The two coefficient identities follow by the recurrence. At order $3/2$ the top coefficient retained is $b_{N-1}=b_N$. When the lower supporting line is used for alternating containment, the second equality point is still present because $2p+s_0\le 2p+w=N-p$. The special $K=2$, odd-index argument uses only the offsets $N-1,N-2$. If their parts supported on $2,3$ both exceeded eight, the odd member would be divisible by nine and the even member by sixteen. The two residue classes modulo $48$ and the periodic recurrence then exclude a rational root.
+
+For each parity the last Newton edge uses a prime above $N+1$. [Filaseta and Trifonov, Lemma 6](https://people.math.sc.edu/filaseta/trifmaterial/papers/besselconj.pdf) gives the required $1.01$ interval for $x\ge2479$. For the sign kernel, [Cullinan and Hajir, Theorem 1 and Table 1](https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf) give the factor $1.048$ with thresholds $887$ for modulus four and $532$ for modulus three. The parity condition makes $r$ even, so the power $3r$ of the tame generator kills cycles of lengths at most three and acts by negation on the long orbit.
+
+## Order one
+
+The offset lemma uses an increasing affine estimate in $u$ because $p-1\ge3k$. The strengthened bound up to $w=p$ agrees with the affine bound at $p$. The finite sieve uses the bit length to implement the strict cut $p^{\tau}<2^H$. In the paired test, the two thresholds sum to $H-1$, so the combined modulus is at least $2^{H-1}$. The offset interval ends below twice this bound. This accounts for the two possible representatives and includes the endpoint $n=2^L$.
+
+For $n\ge2^{224}$, the continuant identity controls the valuations even at fractional slopes. Negative root valuations contribute $-m\log B$ to the log norm. A crucial point is that the Wronskian comparison uses the sequence $J_{j+1}(2z)$ against $v_j(z^2)/z^j$. Their recurrences agree at the same index. The logarithmic companion solution produces a degree-eight polynomial in $\log z$ with nonzero leading coefficient. Its nine continuations force the auxiliary determinant to be nonzero. Its degree and its vanishing at zero bound the order at every nonzero point by $D+36$. This gives the row cutoff $D+44$ used in constructing the integer polynomial for the resultant.
+
+In the signed action, $a+b=p$ with $a,b$ coprime and of opposite parity. The power $3ab$ of the tame generator flips precisely the pairs on the even side. In all three orders this nonconstant vector, together with alternating containment on the squares, yields the even-weight subspace. The rational product class $A$ is nonsquare, so the only possible further relation is equality of the two nontrivial quadratic characters, detected by $AD$ square.
+
+## Supplementary checks
+
+- A separate calculation constructed the folded polynomials directly from the three-term recurrence. It used finite-field norms of roots of the irreducible factors to detect sign changes. The norms equal the signed constant coefficients of the monic factors. The checks reproduced the required action witnesses in all 56 half-integral and 310 order-one small signed cases. The largest primes needed at orders $1/2,3/2,1$ were $173,151,467$, respectively. The six linear folded cases have nonsquare roots as required.
+- Rational logarithm bounds from the first 24 terms of the inverse hyperbolic tangent series, with a geometric tail, verify the numerical endpoints. The half-integral lower and upper bounds differ by more than $0.43$ in the large-$K$ comparison and by more than $30$ in the small-$K$ comparison. The final order-one expression $-2U+226+4\log(4kU)$ is less than $-30$ throughout $U>155$, $1\le k\le1000$.

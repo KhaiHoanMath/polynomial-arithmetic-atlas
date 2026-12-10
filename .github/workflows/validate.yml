@@ -13,6 +13,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  five-families:
+    name: Five families · finite proofs and independent checks
+    runs-on: ubuntu-latest
+    container: python:3.12-slim-trixie
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Install PARI/GP, GMP and the compiler
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends pari-gp g++ libgmp-dev git
+          gp --version
+          python -m pip install numpy==2.3.5 sympy==1.14.0 python-flint==0.9.0
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the five families (Borisov runs in the separate matrix)
+        working-directory: scripts/five_families
+        run: python -B checks/verify.py --skip-companion --sample
+      - name: Repeat independent arithmetic checks
+        working-directory: scripts/five_families
+        run: |
+          python -B -S check_sextic_digits.py
+          python -B check_prime_units.py checks
+          python -B -S audit_sw_permutations.py
+          python -B check_lommel_independent.py
+          python -B -S check_lommel_margins.py
+
   complete-families:
     name: Complete family certificate (${{ matrix.script }})
     runs-on: ubuntu-latest

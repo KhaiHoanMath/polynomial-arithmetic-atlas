@@ -44,6 +44,9 @@ test('new results distinguish whole families, subfamilies and partial records',(
   }
  }
  assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
+ for(const id of ['windmill-graph-independence-polynomials-for-prime-clique-sizes','geometric-sum-pencils-with-a-polynomial-common-coefficient','cesaro-polynomials-of-order-one-first-derivatives-of-geometric-sums','shareshianwachs-q-derangement-polynomials','shareshianwachs-q-eulerian-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
+ for(const id of ['interior-binomial-truncations-through-fifteen','geometric-sum-derivatives-through-fifteen','truncated-binomial-sextic-arithmetic','lommel-polynomials-at-orders-one-half-one-and-three-halves'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
+ assert.equal(targets.get('item-truncated-binomial'),'partial-results');
  assert.equal(targets.get('item-carlitz-q-eulerian-polynomials'),'complete-families');
  assert.equal(targets.get('item-coordinate-double-discriminant'),'complete-families');
  assert.equal(targets.get('item-jacobi-endpoint-six-eight'),'complete-subfamilies');

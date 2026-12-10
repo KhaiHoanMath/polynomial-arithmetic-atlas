@@ -1,0 +1,43 @@
+# Geometric-sum pencils and Shareshian–Wachs polynomials
+
+Review of Sections 9 and 10 of *Irreducibility and Galois groups in five polynomial families*, 10 December 2026. I found no unresolved gap in these sections. The arguments remain unrefereed. The checks below concern the mathematical deductions and include an independent check of the two finite derangement reductions.
+
+## Geometric-sum pencils
+
+For $d\ge3$, $0\ne H\in k[Y]$ and $k$ of characteristic zero, put
+$F=X^d+H(Y)(Y+X+\cdots+X^{d-1})$. Both groups are symmetric outside the following cases.
+
+| Coefficient and degree | Geometric group | Arithmetic group |
+| --- | --- | --- |
+| $H=Y$, $d=3$ | $C_2$ on a quadratic and a fixed root | $C_2$ |
+| $H=6Y$, $d=4$ | $A_4$ | $A_4$ if $-3$ is a square in $k$, otherwise $S_4$ |
+| $H=3$, $d=3$ | $C_3$ | $C_3$ if $\mu_3\subset k$, otherwise $S_3$ |
+| $H=c$, $c^2-4c+8=0$, $d=4$ | Dihedral of order eight | Dihedral of order eight |
+
+The unique factorization exception is $(X+Y)(X^2+Y)$. In particular every polynomial coefficient with $H(0)=1$ gives $S_d$. The case $H=1$ is also [Goodall–Jouve–Sereni, Lemma 4.6](https://arxiv.org/pdf/2510.05658v1#page=21), which credits Elkies. The constant-coefficient classification was already in the Atlas.
+
+- **Irreducibility.** The slope with denominator $d-1$ forces a hypothetical proper factorization to have a linear factor. Its polynomial root $P$ would satisfy $Y+A(P)=cY^{m(d-1)}$, with $m=\deg H$. Comparing the coefficient of $Y$ gives $P'(0)=-1$. Comparison of orders at zero forces $\operatorname{ord}_0 H + m(d-1)=d$. Only $m=1$, $P=-Y$, $d=3$, $H=Y$ survive. This argument for irreducibility works also in positive characteristic. The group classification here assumes characteristic zero throughout.
+- **Individual multiplicities.** At a multiple root off $H=0$, the completed ideal $(F,F_X)$ is $(T(X)-dY,B(X))$. The first replacement uses $XF_X-dF=H(T(X)-dY)$. The second is substitution. At a double root the length is both the local quadratic discriminant order and the order of $B$ at the chosen root. A norm on the parameter line alone could lose the two odd orders in a fiber with two double roots.
+- **Small supports.** In degree eight, supports through the fixed point of the seven-cycle give a binary projective plane by the difference calculation. Every support sums to zero in $\mathbb F_2^3$, forcing affine permutations, all even. In larger even degrees the averaging argument uses the strict excess at the identity also in the borderline case $d=10$. Thus odd sign excludes a proper doubly transitive group containing a double transposition in these degrees.
+- **Dyadic square test.** In the two-branch comparison, the residual extension in which differentiation takes place is separable because $\overline T'=\overline C\ne0$ and the target is transcendental. Dividing by the successive approximate squares modulo $4$ replaces a coefficient of valuation $a$ by one of valuation $1+a/2$. Starting at $1$ gives $2-2^{1-k}<2$ after $k-1$ steps. The leading nonsquare obstruction is therefore still detectable. The final comparison on $W=0$ distinguishes $t=0$ from the nonzero points. For $k=1$ there are at least two distinct nonidentity $L$th roots.
+- **Degree six.** In the case of even order at zero, the reductions at three force one choice from each of the four reciprocal blocks and no label from the other quartic. The product of the four differences $z_j-z_j^{-1}$ has square in class $21$, so a conjugation switches an odd number of choices. After the dyadic comparison the two candidate terms are independent modulo the field of $W$. Multiplication by $W^2$ reduces the purported dependence to the basis $1,t,t^2,t^3,t^4$ over that field.
+- **Vanishing at zero.** The scaling argument at a prime dividing $d-1$ uses the norm of a linear factor even for an inseparable residue map. In the odd-order degree-six case the disk at $5t\equiv1$ contains no member of a pair, by the unit divided difference of $C_*(z)/z^5$. At the final radius the required multiplicity bound $(5h+1)/2\le 2h$ fails even when the auxiliary polynomial is constant.
+- **Quartic.** The counts 16 and 24 at the good primes 11 and 23 bound the order of any torsion difference at infinity by eight. The determinant test modulo seven rules out a principal eighth multiple. The degree-zero solution of the resulting norm equation identifies the two difference classes up to sign. Their infinite order forces degree zero for every solution. The quartic discriminant has square class $-3$, accounting for the possible arithmetic enlargement.
+
+## Shareshian–Wachs enumerators
+
+Use the weight $q^{\mathrm{maj}-\mathrm{exc}}T^{\mathrm{exc}}$ with transcendental $q$. For Eulerian polynomials take $N=n$ and divide by $1+T$ when $n$ is even. For derangements take $N=n-1$, divide by $T$ and additionally by $1+T$ when $n$ is odd. Both residuals have degree $2m$ with $m=\lfloor(N-1)/2\rfloor$. The derangement residuals for $n=2,3$ equal one. In every positive degree both arithmetic and geometric groups are $C_2^m\rtimes S_m$. These statements do not imply the same groups at numerical specializations.
+
+[Phenomena established by Shareshian and Wachs](https://arxiv.org/pdf/0812.0764) include the generating function in Corollary 1.3, the fixed-point specialization in Corollary 4.4 and the symmetry in Theorem 5.1. The substitution for the excedance variable is $T/q$. The Gaussian binomial scalar for exactly $k$ fixed points is invertible in $\mathbb Q(q)$, so it preserves the residual group whenever $n-k\ge2$.
+
+1. **Local groups and constants.** The simple labels at zero place the trace splitting field inside $\mathbb Q(\zeta_N)((q))$. A Laurent series algebraic over $\mathbb Q$ is constant in characteristic zero, so enlarging the local coefficient field to include $\zeta_N$ kills the arithmetic constant-field action. The mixed-characteristic local group therefore acts inside the geometric group.
+2. **Purity.** The finite normalization in the fixed field of the normal subgroup generated by height-one inertia is normal and has the same local dimension over the closed point by integrality and going down over a normal base. The base is regular and strictly henselian. Thus [Stacks Project, Tag 0BMB](https://stacks.math.columbia.edu/tag/0BMB) applies. At the vertical prime the separable reduction gives an étale splitting extension. At each horizontal branch point the unique simple double collision contributes one transposition. The resulting transposition graph gives the product of symmetric groups on the clusters.
+3. **Derangements in characteristic two.** The coefficient of $q^3$ is essential. Weierstrass preparation in $q$ yields a separable Artin–Schreier test before the substitution $s=x^2$. Pure inseparability of $k((x-\alpha))/k((s-\alpha^2))$ preserves irreducibility of that quadratic. When the dyadic cluster is transitive and $2^a\mid N$ with $a\ge2$ maximal, the two orbit-size equations determine the number of special classes in each orbit. The number of orbits divides both two and the odd trace degree. For $a=1$, distinct logarithmic derivatives distinguish the local quadratic extensions. In pure powers of two the unique possible rational fixed trace would have derivative of negative dyadic valuation for $h\ge3$.
+4. **Individual pair flip.** Above a trace root the quadratic discriminant is $qx(qx+4)$. A simple zero at exactly one of the two trace endpoints, with all trace roots simple, changes a single pair. The separate $K=4$ argument checks the other endpoint after putting $x=2z$. Conjugation by the trace group supplies every flip. The positive-degree residual is then absolutely irreducible by transitivity and monicity.
+
+For an independent check of the two remaining small traces, sum over initial segments of a permutation with state consisting of the set of letters used, the last letter, and the number of excedances. Appending $j\ne i$ at position $i$ multiplies the weight at $q=-1$ by $(-1)^{(i-1)[\mathrm{last}>j]-[j>i]}$. The resulting coefficients in ascending powers of $T$ from $T^1$ to $T^{n-1}$ are
+
+- $n=9$ gives $(1,29,157,337,337,157,29,1)$.
+- $n=13$ gives $(1,125,1857,10357,29597,48897,48897,29597,10357,1857,125,1)$.
+
+Expanding $T(1+T)T^m P((1+T)^2/T,-1)$ reproduces these coefficients modulo three and five, respectively, for the cubic and quintic in the manuscript. Direct division by all monic polynomials of degree at most half the trace degree confirms both irreducibility tests. This check uses the defining statistics independently of the Gaussian-binomial recurrence.

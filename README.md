@@ -216,7 +216,13 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 503 scoped family records and 123 proof chapters.
+The current edition has 505 scoped family records and 130 proof chapters.
+
+Seven linked chapters treat [binomial truncations and derivatives](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/binomial-truncations-through-fifteen.html),
+geometric-sum pencils, both Shareshian–Wachs families, windmill independence
+polynomials and three Lommel orders. The [review record](literature/reviews/2026-12-10-five.md)
+distinguishes the unrefereed proofs from earlier results and links to the
+[reproduction instructions](scripts/five_families/README.md).
 
 The chapters on Borisov’s abc-polynomials give an
 [exact irreducibility criterion](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-complete-irreducibility.html)
