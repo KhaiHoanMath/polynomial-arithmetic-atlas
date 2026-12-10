@@ -4,10 +4,49 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 10 December
-2026 contains 76 articles, 120 questions, 473 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 474 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
+
+## Selected polynomial families · 10 December 2026
+
+The [revised manuscript](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/selected-polynomial-families.html)
+adds fifteen proof chapters and a scope and verification guide. The catalogue
+now contains 511 scoped entries and 146 proof chapters.
+
+- Gutkin residuals, order-two Gegenbauer residuals, and Boros–Moll polynomials
+  have complete irreducibility and group statements, including the exceptional
+  Gutkin action at index ten.
+- Every Gould–Hopper residual is irreducible over `Q(y)`. The exact arithmetic
+  group is determined for every `m >= 65` and order `2 <= d <= 3000`; the
+  geometric group is the diagonal cyclic group. The eventual theorem in all
+  orders does not provide a numerical cutoff.
+- Every middle derivative of a geometric sum is irreducible. Every second
+  derivative has its exact group, including the single dihedral exception.
+- Terminating Bateman polynomials have the full symmetric group in each degree
+  `2^e`, `2^e+1`, and `2^e+2`, for every `e >= 1`.
+- All odd-degree windmill polynomials have the symmetric group. One exact
+  square test classifies all alternating cases in even degree.
+- Perron trinomials in every prime degree and Mignotte polynomials in every
+  odd prime degree have complete group classifications at integral parameters.
+
+The unrestricted Gould–Hopper group problem, Bateman sequence, binomial
+truncations, and composite-degree Perron and Mignotte problems retain their
+separate partial statuses. The Perron and Mignotte pure-power steps use
+Bartolomé–Mihăilescu's published binary Thue theorem, with all its hypotheses
+checked explicitly.
+
+The [verification guide](scripts/selected_families/README.md) explains the
+nineteen Python and four C++ programs. Both CI workflows run the complete
+collection, and deployment waits for this job. The programs check the exact
+finite reductions; the uniform arguments are in the proof chapters. The
+[review record](literature/reviews/2026-12-10-selected-families.md) records the
+source, mathematical checks, and presentation corrections.
+
+References to these and the earlier authored notes use **Khai-Hoan
+Nguyen-Dang** as author. **Polynomial Arithmetic Atlas** remains the website
+title and publication venue.
 
 ## Three further complete proofs · 10 December 2026
 
@@ -120,7 +159,7 @@ They run as independent jobs in both validation and publication workflows.
 Deployment waits for these seven, the three later verifiers above, and the
 existing full build/check job. The
 broader arbitrary-parameter catalogue records keep their partial statuses;
-twelve separately scoped records are complete. These are unrefereed Atlas
+twelve separately scoped records are complete. These are Atlas
 proofs and attributed applications, with no unsupported historical-priority
 claim. See the [detailed review](literature/reviews/2026-12-10-complete-families.md).
 
@@ -158,7 +197,7 @@ The current edition also retains the concurrent Taylor, Radau, Kaneko–Zagier,
 and Tutte completions. Independent audits supply fuller proof and computation
 records for the Catalan and central-binomial sequences, all four Kaneko–Zagier
 families, and normalized rational geometric-sum pencils. These audits are
-attributed to the existing manuscripts, with their unrefereed status retained.
+attributed to the existing manuscripts, with their preprint provenance retained.
 See the [review record](literature/reviews/2026-12-09-fixed-jacobi-windmill.md).
 
 The ten additional verification programs are:
@@ -221,7 +260,7 @@ The current edition has 505 scoped family records and 130 proof chapters.
 Seven linked chapters treat [binomial truncations and derivatives](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/binomial-truncations-through-fifteen.html),
 geometric-sum pencils, both Shareshian–Wachs families, windmill independence
 polynomials and three Lommel orders. The [review record](literature/reviews/2026-12-10-five.md)
-distinguishes the unrefereed proofs from earlier results and links to the
+distinguishes the proofs from earlier results and links to the
 [reproduction instructions](scripts/five_families/README.md).
 
 The chapters on Borisov’s abc-polynomials give an
@@ -229,7 +268,7 @@ The chapters on Borisov’s abc-polynomials give an
 and [the Galois groups for all coprime pairs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/borisov-complete-galois-groups.html).
 Both sextics of sum eight, up to reversal, have the six-point action of PGL₂(5).
 The [review](literature/reviews/2026-12-10-borisov.md) explains the scope of the
-unrefereed proof and how to repeat the finite and interval calculations with
+proof and how to repeat the finite and interval calculations with
 `python -B -S scripts/borisov_complete/verify.py`.
 
 The 10 December review adds the complete generic Carlitz theorem in two linked
@@ -253,7 +292,7 @@ reciprocal pairs at the middle coefficient. The chapter also treats a freely
 varying coefficient under a strict convexity hypothesis. Its
 [review and reproducibility notes](literature/reviews/2026-12-10-carlitz-perturbations.md)
 distinguish these statements from a separate finite-exception theorem.
-All three chapters are unrefereed.
+
 
 The 8 December continuation adds four chapters with complete statements, proofs,
 source locators, and exact verification scripts:

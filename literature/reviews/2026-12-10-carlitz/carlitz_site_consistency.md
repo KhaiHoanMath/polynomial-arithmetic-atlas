@@ -36,7 +36,7 @@ Location: `dist/named-polynomials.html#item-carlitz-q-eulerian-polynomials`.
 
 The note explicitly says that numerical specializations remain separate, gives the counterexample `R_3(T,-1)=1-T^2`, and retains the separate scopes of the ordinary `q=1` and Shareshian–Wachs families. This is the right distinction: the two different generic q-Eulerian families agree at the ordinary specialization without being the same polynomial over `Q(q)`.
 
-The current attribution describes an unrefereed complete Atlas proof and credits its classical inputs at their point of use. It does not claim that Carlitz, Foata, or the older specialization theorem already proved the new all-index conclusion. The detailed references and the fresh proof-review paragraph are present.
+The current attribution describes an complete Atlas proof and credits its classical inputs at their point of use. It does not claim that Carlitz, Foata, or the older specialization theorem already proved the new all-index conclusion. The detailed references and the fresh proof-review paragraph are present.
 
 The short references inherited above the detailed references still include Foata and Sharma–Straus. They are not accompanied by an obsolete finite-only claim. The detailed references and links to both new proofs make the new provenance clear. No separate stale catalogue provenance row was found.
 

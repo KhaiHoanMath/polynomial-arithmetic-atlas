@@ -128,7 +128,7 @@ The historical wording was improved appropriately:
 - Reiffenstein is described as a modern statement of the classical Hermite–Biehler theorem.
 - Micchelli–Sharma retain the precise root-location credit.
 - Tzimbalario's equally spaced case is explicitly attributed **through Micchelli–Sharma**, with a clear statement that the original proof was not independently inspected in this review.
-- The chapters identify the supplied construction and exposition with Khai-Hoan Nguyen-Dang, describe the Atlas proof as unrefereed and independently reviewed, and make no unrestricted priority claim.
+- The chapters identify the supplied construction and exposition with Khai-Hoan Nguyen-Dang, describe the Atlas proof as and independently reviewed, and make no unrestricted priority claim.
 - Bounded computational checks are distinguished from the unbounded arithmetic and analytic arguments. The independent Galois checker's displayed counts match its saved exact results.
 
 The primary-source roles have not been expanded beyond what the audited proofs support.

@@ -1,6 +1,6 @@
 # Windmills and three Lommel orders
 
-The review of Sections 11–13 of *Irreducibility and Galois groups in five polynomial families* (10 December 2026) found no unresolved gap in the stated ranges. These are unrefereed proofs. The mathematical arguments depend on the cited classification and prime-interval theorems and on the finite computations specified in the chapters. The additional checks below address particular steps and do not constitute formal verification.
+The review of Sections 11–13 of *Irreducibility and Galois groups in five polynomial families* (10 December 2026) found no unresolved gap in the stated ranges. These are proofs. The mathematical arguments depend on the cited classification and prime-interval theorems and on the finite computations specified in the chapters. The additional checks below address particular steps and do not constitute formal verification.
 
 ## Windmill independence polynomials
 

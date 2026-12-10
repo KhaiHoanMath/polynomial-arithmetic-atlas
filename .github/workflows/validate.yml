@@ -13,6 +13,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  selected-families:
+    name: Selected families · complete finite verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic and the C++ compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++
+          python -m pip install python-flint==0.9.0
+      - name: Verify all selected-family finite proof inputs
+        run: python -B scripts/selected_families/src/verify.py
+
   five-families:
     name: Five families · finite proofs and independent checks
     runs-on: ubuntu-latest

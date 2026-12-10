@@ -160,7 +160,7 @@ The owner explicitly authorized public publication of the scoped named-polynomia
 
 The original research exposition and contributed arguments are credited to Khai-Hoan Nguyen-Dang. Cited theorems retain their source authors. Original contributions, proposed proofs, independent proofs, corollaries and finite certificates are classified separately from irreducibility and group status. A missing search result does not establish historical priority; the contribution register states the comparison actually completed.
 
-The catalogue uses Proved / Claimed / Partial / Open / Not determined for the two mathematical columns. These are scoped determination labels, not the four publication-aware question labels used by the original articles. In particular, a complete unrefereed proof in the companion is not automatically a settled published question. Generic parameter results, arithmetic versus geometric groups, removed factors and finite certificate ranges must remain explicit in summaries and linked articles.
+The catalogue uses Proved / Claimed / Partial / Open / Not determined for the two mathematical columns. These are scoped determination labels, not the four publication-aware question labels used by the original articles. In particular, a complete proof in the companion is not automatically a settled published question. Generic parameter results, arithmetic versus geometric groups, removed factors and finite certificate ranges must remain explicit in summaries and linked articles.
 
 ## Method contributions and exact predecessor comparisons · 9 December 2026
 
@@ -251,7 +251,7 @@ and the totally split quotient used to identify one common transposition
 orbit. The complete function-field theorem upgrades the existing Carlitz
 record to Proved / Proved. Numerical specializations, including the ordinary
 Eulerian polynomials, and the Shareshian–Wachs families keep their separate
-scopes. These are unrefereed Atlas proofs, not newly certified published
+scopes. These are Atlas proofs, not newly certified published
 theorems, and no historical priority claim is made.
 
 The same review rechecks the eight preceding completion chapters. Small
@@ -288,7 +288,7 @@ inputs are documented in
 ## Borisov’s abc-polynomials, 10 December 2026
 
 The [Borisov review](literature/reviews/2026-12-10-borisov.md) records the
-unrefereed computer-assisted proofs, their relationship to previous work,
+computer-assisted proofs, their relationship to previous work,
 and commands for the finite and interval checks. The irreducibility
 criterion covers positive pairs of sum at least three. The Galois
 classification is for the coprime family only. The earlier offset proofs
@@ -306,10 +306,28 @@ chapters and the accompanying verification programs. The classification
 of interior truncations through degree fifteen has no upper limit on the
 binomial index. The unrestricted two-parameter question stays open.
 The sextic conjecture is recorded as claimed in the question index,
-consistent with the unrefereed status of the proof.
+consistent with the research-manuscript source.
 
 The edition contains 505 scoped records, 130 proof chapters and 236 HTML
 pages. The new-results list distinguishes 34 whole-family results, 25
 subfamily results and 22 partial results. The deployment workflow reruns
 the finite checks and independent comparisons. The scripts, unit data and
 expected outputs stay in the repository.
+
+
+## Selected-family manuscript revision · 10 December 2026
+
+The [selected-family review](literature/reviews/2026-12-10-selected-families.md)
+records the mathematical review, primary-source checks, proof simplifications,
+and complete rerun of nineteen Python and four C++ verification programs.
+The revised edition has 511 scoped records, 146 proof chapters, 474 references
+and 252 HTML pages. Six new records preserve the distinction between the
+complete subfamilies and the unrestricted partial problems.
+
+References to the author's notes name Khai-Hoan Nguyen-Dang. Polynomial
+Arithmetic Atlas remains the website title and venue. The requested source
+descriptors are removed for the authored and checked work; this does not
+change journal-publication metadata or the status of third-party claims.
+The website publishes rendered pages and assets, with verification source
+and necessary build inputs retained in GitHub. The new verification job is
+a required dependency of deployment.

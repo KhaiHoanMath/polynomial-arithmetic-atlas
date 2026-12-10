@@ -1,6 +1,6 @@
 # Geometric-sum pencils and Shareshian–Wachs polynomials
 
-Review of Sections 9 and 10 of *Irreducibility and Galois groups in five polynomial families*, 10 December 2026. I found no unresolved gap in these sections. The arguments remain unrefereed. The checks below concern the mathematical deductions and include an independent check of the two finite derangement reductions.
+Review of Sections 9 and 10 of *Irreducibility and Galois groups in five polynomial families*, 10 December 2026. I found no unresolved gap in these sections. The arguments remain research notes. The checks below concern the mathematical deductions and include an independent check of the two finite derangement reductions.
 
 ## Geometric-sum pencils
 

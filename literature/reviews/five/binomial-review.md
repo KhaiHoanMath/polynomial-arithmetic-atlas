@@ -1,6 +1,6 @@
 # Binomial truncations and geometric-sum derivatives
 
-This mathematical review covers Sections 2–8 of the 10 December 2026 manuscript. The result concerns integers $1\le d\le15$, $n\ge d+2$ and $P_{n,d}(X)=\sum_{i=0}^d\binom niX^i$ over $\mathbb Q$. I found no unresolved gap in the reductions I checked. The proofs are unrefereed and computer-assisted. This review records the logical checks and two independent computations. The certified Thue calls and quaternionic enumeration are separate proof inputs.
+This mathematical review covers Sections 2–8 of the 10 December 2026 manuscript. The result concerns integers $1\le d\le15$, $n\ge d+2$ and $P_{n,d}(X)=\sum_{i=0}^d\binom niX^i$ over $\mathbb Q$. I found no unresolved gap in the reductions I checked. The proofs are and computer-assisted. This review records the logical checks and two independent computations. The certified Thue calls and quaternionic enumeration are separate proof inputs.
 
 In the order $(d,n)$ the four exceptions to $S_d$ are $(4,7)$ with the dihedral group of order eight, $(6,8)$ and $(6,10)$ with $\mathrm{PGL}_2(5)$ in degree six, and $(12,16)$ with $A_{12}$. Every group in this list is transitive. The unrestricted variable-degree question remains outside this result.
 
@@ -48,7 +48,7 @@ In degrees fourteen and fifteen the replacement classes at a zero residue follow
 
 ## Derivatives and scope
 
-For the derivative of order $k$ of $1+X+\cdots+X^m$, the index conversion is $d=m-k$ and $n=m+1$. The exceptional pairs in the order $(m,k)$ are $(6,2),(7,1),(9,3),(15,3)$. The fractional linear map has no missing root because $P_{m+1,d}(-1)\ne0$. The first derivative in every degree follows separately from the earlier unrefereed Borisov classification. The unrestricted higher-derivative problem is outside this proof.
+For the derivative of order $k$ of $1+X+\cdots+X^m$, the index conversion is $d=m-k$ and $n=m+1$. The exceptional pairs in the order $(m,k)$ are $(6,2),(7,1),(9,3),(15,3)$. The fractional linear map has no missing root because $P_{m+1,d}(-1)\ne0$. The first derivative in every degree follows separately from the earlier Borisov classification. The unrestricted higher-derivative problem is outside this proof.
 
 ## Reproducing the independent calculations
 

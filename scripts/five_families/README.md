@@ -1,6 +1,6 @@
 # Irreducibility and Galois groups in five polynomial families
 
-Research manuscript prepared for Khai-Hoan Nguyen-Dang on 10 December 2026. These are proposed, unrefereed proofs. The programs reproduce explicit finite steps. Reading the mathematical reductions in the manuscript is essential to interpreting the outputs. Nothing here is a formal proof in a theorem prover.
+Research manuscript prepared for Khai-Hoan Nguyen-Dang on 10 December 2026. These are proposed, proofs. The programs reproduce explicit finite steps. Reading the mathematical reductions in the manuscript is essential to interpreting the outputs. Nothing here is a formal proof in a theorem prover.
 
 ## Main statements and how to find them
 

@@ -213,7 +213,7 @@ The precise Taylor source is Nguyen-Dang's
 deposited 3 October 2026, with a PDF dated 1 October. Seki's irreducibility
 source is [arXiv:2609.10526v1](https://arxiv.org/abs/2609.10526v1).
 
-The preprints and the new Atlas completions remain unrefereed. A checked proof
+The preprints and the new Atlas completions remain research notes. A checked proof
 status is distinct from journal publication. The literature search identified
 the close predecessors and their exact scopes but does not establish a
 universal historical-priority claim. No new general-method card is added for

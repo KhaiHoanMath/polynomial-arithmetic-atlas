@@ -1,0 +1,110 @@
+<p class="named-proof-overview"><a href="selected-polynomial-families.html">Selected polynomial families</a> · Section 5. The theorem and equation numbers agree with the revised manuscript.</p>
+<h2 id="sel-bm-sec">5. The Boros–Moll polynomials</h2>
+<div id="sel-bm-main" class="theorem math-block">
+<p><strong>Theorem 5.1</strong>.  <em>For every positive integer \(n\), the Boros–Moll polynomial <span class="named-equation">\[M_n(X)=P_n^{(n+1/2,-n-1/2)}(X)\]</span> is irreducible over \(\mathbb Q\) and has Galois group \(S_n\).</em></p>
+</div>
+<p>The Atlas [<a href="#sel-ref-16">16</a>] proves that irreducibility suffices for the assertion about the group. It also proves irreducibility if \(4n+1\) or \(4n-1\) is prime. We give a uniform proof of irreducibility and include the group argument for completeness, with an elementary estimate for large moduli. We use the comparison of local and complex bounds on a resultant, as in the work of Deng on Legendre polynomials [<a href="#sel-ref-19">19</a>] and Nguyen-Dang on Jacobi polynomials [<a href="#sel-ref-20">20</a>]. Two ingredients here are a Padé approximation at infinity and an explicit estimate for the distance of the roots from the lemniscate \(|1-X^2|=1\). The latter is motivated by Dimitrov’s asymptotic result [<a href="#sel-ref-21">21</a>].</p>
+<h3 id="sel-normalization-and-a-projective-derivative-estimate">Normalization and a projective derivative estimate</h3>
+<p>Write \(Y=2(1+X)\) and put \(\alpha=n+\tfrac12\). The formulas of Boros and Moll [<a href="#sel-ref-17">17</a>, Theorem 5.4 and (5.6)] and the Jacobi identities [<a href="#sel-ref-18">18</a>] give <span id="sel-bm-p"></span><span class="named-equation">\[\begin{aligned}
+ P(Y)&=4^nM_n(Y/2-1)=\sum_{j=0}^n c_jY^j,
+ &c_j&=\binom{2n-2j}{n-j}\binom{n+j}{j}, \end{aligned}\tag{5.1}\]</span> <span id="sel-bm-taylor"></span><span class="named-equation">\[\begin{aligned}
+ P(4+Y)&=\sum_{j=0}^n 4^{n-j}\binom{n+j}{j}
+                      \binom{2n+1/2}{n-j}Y^j. 
+\end{aligned}\tag{5.2}\]</span> In particular, <span class="named-equation">\[c_0=c_n=C=\binom{2n}{n},\qquad P(4)=E=\binom{4n+1}{2n}.\]</span> Let \(d\) be the positive content of \(P\), let \(H=P/d\), and set <span class="named-equation">\[a=H(0)=C/d,\; J(Y)=H(4-Y),\quad U=Y(4-Y),\,
+ W=4\alpha H(0)H(4)=2(2n+1)CE/d^2.\]</span> The Jacobi equation is <span class="named-equation">\[UH''+(U'-4\alpha)H'+n(n+1)H=0.\]</span> For \(J\) the sign of \(\alpha\) is reversed. Subtraction after cross multiplication and evaluation of the integration constant at zero give <span id="sel-bm-w"></span><span class="named-equation">\[
+ U(H'J-HJ')-4\alpha HJ=-W.\tag{5.3}\]</span> In particular \(H\) has simple roots.</p>
+<p>Suppose \(H=AB\) in \(\mathbb Z[Y]\) with \(\deg A=k\), \(1\le k\le n/2\). Both factors are primitive. Write \(R=|\operatorname{Res}(A,B)|\). We use \(v_p(p)=1\).</p>
+<div id="sel-bm-res" class="lemma math-block">
+<p><strong>Lemma 5.2</strong>.  <em>For every prime \(p\), we have \(v_p(R)\le k v_p(W)\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> At a root \(\xi\) of \(H\) integral over \(\mathbb Z_p\), <a href="#sel-bm-w">(5.3)</a> gives \(v_p(H'(\xi))\le v_p(W)\). The other chart requires more care. Set \(h(z)=z^nH(1/z)\), \(j(z)=z^nJ(1/z)\). Equation <a href="#sel-bm-w">(5.3)</a> becomes <span class="named-equation">\[(1-4z)(h'j-hj')-4\alpha hj=-W z^{2n}.\]</span> Consequently \(D=j/h\) satisfies \((1-4z)D'+4\alpha D=Wz^{2n}/h^2\) and \(D(0)=(-1)^n\). Comparison of coefficients over \(\mathbb Q\) through degree \(2n\) gives <span class="named-equation">\[j(z)-(-1)^n(1-4z)^\alpha h(z)\in z^{2n+1}\mathbb Z[[z]].\]</span> Indeed the series \((1-4z)^\alpha\) is integral, since \(\sqrt{1-4z}=1-2\sum_{m\ge1}\frac1m\binom{2m-2}{m-1}z^m\) and the fractions are Catalan numbers. If \(v_p(\xi)<0\), take \(\beta=1/\xi\). The series converges at \(\beta\) and gives \(v_p(j(\beta))\ge (2n+1)v_p(\beta)\). Evaluation of the transformed identity now gives <span class="named-equation">\[v_p(h'(\beta))\le v_p(W)-v_p(\beta).\]</span></p>
+<p>For clarity, work over a finite splitting extension of \(\mathbb Q_p\) and represent each root by a column \((s,t)\) with \(\xi=s/t\), both entries integral and at least one a unit. The binary forms of \(A\) and \(B\) split into products of the linear forms \(tY-sZ\) times units, by primitivity and multiplication of Gauss norms. The valuation of the resultant is the sum of the valuations of the determinants of all pairs of columns from opposite factors. Each term is nonnegative. For a fixed column of \(A\) the sum over <em>all</em> other columns is \(v_p(H'(\xi))\) if \(t\) is a unit, and \(v_p(h'(1/\xi))\) if \(t\) is a nonunit. This follows by differentiating the product in the chart where the column has a unit denominator. Summing over the \(k\) columns of \(A\) proves the lemma. ◻</p>
+</div>
+<h3 id="sel-removing-all-primes-above-the-degree">Removing all primes above the degree</h3>
+<p>Write \(x=4n+1\) and \(\vartheta(y)=\sum_{p\le y}\log p\), summed over primes.</p>
+<div id="sel-bm-largep" class="lemma math-block">
+<p><strong>Lemma 5.3</strong>.  <em>For \(n\ge4\), <span id="sel-bm-a"></span><span class="named-equation">\[\begin{aligned}
+ a&\le 4^n\exp\big(\vartheta(n)-\vartheta(x/3)\big),\end{aligned}\tag{5.4}\]</span> <span id="sel-bm-r"></span><span class="named-equation">\[\begin{aligned}
+ R^{1/k}&\le W\exp\big(\vartheta(x/3)-\vartheta(x)\big).
+\end{aligned}\tag{5.5}\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For \(n<p\le x/3\), we have \(p\mid c_j\) for every \(j\). Indeed if \(n+j\ge p\), the second binomial in <a href="#sel-bm-p">(5.1)</a> is divisible by \(p\). Otherwise \(n-j\ge 2n-p+1\ge(p+1)/2\), and the first is divisible by \(p\). This proves <a href="#sel-bm-a">(5.4)</a> using \(C\le4^n\). Here \(p^2>x\), and the factorial formula gives \(v_p(C)=v_p(E)=1\), so \(v_p(d)=1\) and \(v_p(W)=0\).</p>
+<p>For \(x/3<p\le x\) the same factorial formula gives <span class="named-equation">\[\begin{array}{c|ccc}
+ &v_p(C)&v_p(E)&v_p(2n+1)\\ \hline
+ x/3<p\le2n &1&0&0\\
+ p=2n+1 &0&0&1\\
+ 2n+1<p\le x &0&1&0
+\end{array}\]</span> Thus \(v_p(d)=0\) and \(v_p(W)=1\). The reductions of \(A,B\) cannot have a common projective root at \(0,4\) or infinity, since each of the three evaluations of the binary form of \(H\) has valuation at most one. Any other common reduced root \(b\) would have multiplicity \(2\le m\le n<p\) in \(H\bmod p\). The term in \((Y-b)^{m-2}\) of the Jacobi equation is then nonzero since \(U(b)m(m-1)\ne0\), a contradiction. Hence \(v_p(R)=0\). Finally \(p>x\) gives \(v_p(W)=0\). Lemma <a href="#sel-bm-res">5.2</a> proves <a href="#sel-bm-r">(5.5)</a>. ◻</p>
+</div>
+<p>We recall the prime cycles used in [<a href="#sel-ref-16">16</a>]. At every prime \(2n+1<q\le x\) put <span id="sel-bm-qr"></span><span class="named-equation">\[
+ l=(x-q)/2,\qquad r=n-l=(q-2n-1)/2.\tag{5.6}\]</span> In <a href="#sel-bm-taylor">(5.2)</a> we have \(2n+1/2=l+q/2\). The coefficient valuations are one for \(j<r\) and zero for \(j\ge r\), since exactly one numerator factor \(q/2\) occurs in the former case. The leading coefficient is a unit. The reduced roots other than \(4\) are simple by the differential equation and \(q\nmid C\). Hensel’s lemma therefore gives a degree-\(r\) factor Eisenstein after translation by \(4\), and all other roots lie in an unramified extension. The Eisenstein factor gives a totally ramified extension, tame since \(r<q\). Inertia is transitive on its roots and its permutation image is cyclic, so the Galois group contains a single \(r\)-cycle when \(r\ge2\).</p>
+<p>Let \(q_*\) be the largest prime at most \(x\), and \(K=(x-q_*)/2\). If \(K<n/2\), any putative factorization as above must satisfy <span id="sel-bm-k"></span><span class="named-equation">\[
+ k\le K.\tag{5.7}\]</span> Indeed the irreducible local factor of degree \(n-K\) belongs to \(B\).</p>
+<h3 id="sel-an-effective-lemniscate-bound">An effective lemniscate bound</h3>
+<div id="sel-bm-arch" class="lemma math-block">
+<p><strong>Lemma 5.4</strong>.  <em>For \(n\ge400\), every complex root \(\xi\) of \(H\) satisfies <span class="named-equation">\[\tfrac34<|\xi|\le2,\qquad
+ \rho<\left|\frac{\xi(4-\xi)}4\right|<1/\rho,\qquad
+ \rho=19/20.\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> First <span class="named-equation">\[\frac{c_j}{c_{j+1}}=
+ \frac{2(j+1)(2n-2j-1)}{(n-j)(n+j+1)}\le 2\quad(0\le j<n),\]</span> so the Eneström–Kakeya bound gives \(|\xi|\le2\).</p>
+<p>Set \(T=U/4=1-X^2\). By symmetry \(S(T)=H(Y)J(Y)/(H(0)H(4))\) is a polynomial of degree \(n\) in \(T\) with constant term one. Put <span class="named-equation">\[u_j=4^{-j}\binom{2j}{j},\qquad
+ b_j=\prod_{i=1}^j\frac{n+i}{n+i+1/2}.\]</span> We claim that <span id="sel-bm-s"></span><span class="named-equation">\[
+ S(T)=\sum_{j=0}^n s_j T^j,\qquad
+ s_j=\frac{u_j u_{n-j}}{u_n}\,b_j .\tag{5.8}\]</span> To verify the identity, the Jacobi equation shows that <span class="named-equation">\[\left(\frac{1-X}{1+X}\right)^{\alpha/2}M_n(X)
+ \quad\text{and}\quad
+ \left(\frac{1+X}{1-X}\right)^{\alpha/2}M_n(-X)\]</span> both solve \(f''+L f'+N f=0\) on \(-1<X<1\), with \(L=-2X/T\) and \(N=n(n+1)/T-\alpha^2/T^2\). Their product, a constant times \(S\), satisfies <span class="named-equation">\[S'''+3L S''+(L'+2L^2+4N)S'+(2N'+4LN)S=0\]</span> by differentiation, with derivatives in \(X\). On replacing \(d/dX\) by \(-2X\,d/dT\), the left side is \(-8X/T^3\) times <span class="named-equation">\[\left[\Theta(\Theta^2-\alpha^2)-
+ T(\Theta-n)(\Theta+n+1)(\Theta+1/2)\right]S,\qquad
+ \Theta=T\,d/dT .\]</span> Equating coefficients gives <a href="#sel-bm-s">(5.8)</a> by successive ratios, since \(\alpha\) is a half-integer.</p>
+<p>Consider \(S(T)\) and \(T^nS(1/T)/s_n\). If \(w_j\) denotes the coefficient in either polynomial, then <span id="sel-bm-weights"></span><span class="named-equation">\[
+ 0<w_j\le2,\qquad
+ 1\le w_j/u_j\le1+4j/n\quad(0\le j\le n/2).\tag{5.9}\]</span> Indeed \(u_j u_{n-j}\le u_n\) since \(u_i/u_{i-1}\) is increasing, and \(1/b_n\le(2n+1)/(n+1)\). For \(j\le n/2\) we have \(u_{n-j}/u_n\le n/(n-j)\) by telescoping upper bounds. In the forward direction the factors <span class="named-equation">\[\frac{n-i+1}{n-i+1/2}\frac{n+i}{n+i+1/2}\]</span> are at least one for \(1\le i\le j\). In the reverse direction the additional multiplier \(b_{n-j}/b_n\) is between one and \((2n+1)/(2n+1-j)\le1+j/n\). This gives <a href="#sel-bm-weights">(5.9)</a>.</p>
+<p>On \(|T|\le\rho\) each polynomial differs from \((1-T)^{-1/2}=\sum_{j\ge0}u_j T^j\) by at most <span class="named-equation">\[\frac4n\sum_{j\ge0}j u_j\rho^j+
+ \frac{2\rho^{n/2}}{1-\rho}
+ =\frac{2\rho}{n(1-\rho)^{3/2}}+
+ \frac{2\rho^{n/2}}{1-\rho}<\frac12 .\]</span> The comparison function has modulus at least \(1/\sqrt{2}\). Neither polynomial vanishes there. This proves both bounds on \(|T|\). Finally \(|\xi|(4+|\xi|)>4\rho\) implies \(|\xi|>3/4\). ◻</p>
+</div>
+<h3 id="sel-the-resultant-contradiction">The resultant contradiction</h3>
+<p>At a root \(\xi\) we have \(|4-\xi|\ge2\) and \(c_j\le2^{n-j}C\). Thus <span class="named-equation">\[|J(\xi)|\le(n+1)a|4-\xi|^n
+       \le(n+1)a\left(\frac4{\rho|\xi|}\right)^n .\]</span> By <a href="#sel-bm-w">(5.3)</a> and Lemma <a href="#sel-bm-arch">5.4</a>, for \(n\ge400\), <span class="named-equation">\[|H'(\xi)|\ge
+ \frac{W}{12(n+1)a}\left(\frac{\rho|\xi|}{4}\right)^n ,\]</span> where we used the loose estimate \(|U(\xi)|\le12\). Let \(a_A\) be the leading coefficient of \(A\), with roots \(\xi_1,\ldots,\xi_k\). Differentiating \(H=AB\) gives <span class="named-equation">\[R=|a_A|^{n-2k}
+ \frac{\prod_{i=1}^k |H'(\xi_i)|}
+      {\prod_{i<j}|\xi_i-\xi_j|^2}.\]</span> Use \(|\xi_i-\xi_j|\le4\) and <span class="named-equation">\[|a_A|^{n-2k}\prod_i|\xi_i|^n
+ =|A(0)|^{n-2k}\prod_i|\xi_i|^{2k}\ge(3/4)^{2k^2}.\]</span> It follows that <span class="named-equation">\[R^{1/k}\ge \frac{W}{12(n+1)a}
+                 \left(\frac{\rho}4\right)^n
+                 \left(\frac9{64}\right)^k .\]</span> Combining with <a href="#sel-bm-a">(5.4)</a>, <a href="#sel-bm-r">(5.5)</a> and <a href="#sel-bm-k">(5.7)</a>, we see that for \(n\ge400\) and \(K<n/2\) a factorization forces <span id="sel-bm-necessary"></span><span class="named-equation">\[
+ \vartheta(x)-\vartheta(n)
+ \le n\log(16/\rho)+\log(12(n+1))+K\log(64/9).\tag{5.10}\]</span> In particular, no estimate of the full prime factorization of the content \(d\) was needed.</p>
+<h3 id="sel-prime-bounds-and-the-group">Prime bounds and the group</h3>
+<p>For \(x\ge2^{20}\), \(1\le y\le x\), \(m\in\{1,3,4,5,7,11\}\) and a reduced class \(b\bmod m\), write \(\vartheta(y;m,b)=\sum_{p\le y,\ p\equiv b\bmod m}\log p\). Theorems 1 and 2 of Ramaré and Rumely [<a href="#sel-ref-22">22</a>] imply <span id="sel-bm-theta"></span><span class="named-equation">\[
+ \left|\vartheta(y;m,b)-\frac y{\varphi(m)}\right|
+ \le \begin{cases}
+  2.072\sqrt{x},& x\le10^{10},\\
+  0.004560\,x/\varphi(m),& x>10^{10}.
+ \end{cases}\tag{5.11}\]</span> For \(m=1\) both errors are bounded by \(0.004560x\). Applying this at \(x\) and \(0.99x\) gives a prime \(q_*>0.99x\), hence \(K<0.021n\). Also \(\vartheta(x)-\vartheta(n)\ge x-n-0.00912x>2.96n\). The right side of <a href="#sel-bm-necessary">(5.10)</a> is less than \(2.88n\) since \(\log(16/\rho)<2.825\), \(\log(64/9)<2\) and \(\log(12(n+1))<0.001n\) in this range. This proves irreducibility for \(n\ge2^{18}\).</p>
+<p>We next prove the group assertion for these \(n\). Consider the primes \(\mathcal Q=\{q:3n+1<q\le x-6\}\). The logarithmic mass of these primes is greater than \(0.23x\) by <a href="#sel-bm-theta">(5.11)</a> with \(m=1\). Indeed the interval has length \(x/4-25/4\), and the combined error is at most \(0.00912x\). For each of \(m=3,4,5,7,11\), every reduced class occurs, since \(\varphi(m)\le10\) and the combined error is at most \(4.144\sqrt{x}\) or \(0.00912x/\varphi(m)\).</p>
+<p>For \(q\in\mathcal Q\), <a href="#sel-bm-qr">(5.6)</a> supplies a cycle of length \(n/2<r\le n-3\). In a nontrivial block system with block size \(e\), the support of a cycle longer than \(n/2\) is a union of whole blocks. Indeed a block containing a fixed point is setwise fixed by the cycle. If it also contained a moved point, it would contain the whole support, impossible because \(e\le n/2<r\). Every block meeting the support therefore lies inside it. Hence \(e\mid n\) and \(e\mid r\) for every such \(r\), so \(e\mid l\). Both parities of \(l\) occur by the classes modulo four. If an odd prime \(s\) divided \(e\), we would have \(q\equiv1\bmod s\) for every \(q\in\mathcal Q\), impossible for \(s=3,5,7,11\).</p>
+<p>For \(s\ge13\), put \(D=\lfloor(x-1)/s\rfloor\). All such primes \(q\) would occur in \(\prod_{i=1}^{D}(si+1)\) and exceed \(D\). For every prime \(p\ne s\) each power \(p^a\) divides at least \(\lfloor D/p^a\rfloor\) factors of this product. Consequently \(\prod_{q\in\mathcal Q}q\) divides the integer <span class="named-equation">\[\frac{s^{v_s(D!)}}{D!}\prod_{i=1}^{D}(si+1).\]</span> Its logarithm is at most <span class="named-equation">\[\left(D+\frac{D}{s-1}\right)\log s+\log(D+1)
+ \le x\frac{\log 13}{12}+\log(x+1)<0.23x,\]</span> using \(si+1\le s(i+1)\) and the decrease of \(\log s/(s-1)\). This contradicts the logarithmic mass bound and proves primitivity. Jones’s theorem [<a href="#sel-ref-29">29</a>, Corollary 1.3] now gives \(A_n\) because there is a nontrivial cycle fixing at least three points. One of the lengths \(r\) is even, so the group is \(S_n\).</p>
+<h3 id="sel-the-finite-verifications">The finite verifications</h3>
+<p>We give the details to make the finite part of the proof reproducible. The file <code>check_boros.py</code> implements all checks using integer arithmetic and the Python standard library. The linear case is immediate.</p>
+<p id="sel-irreducibility-for-400le-n218-"><strong>Irreducibility for \(400\le n<2^{18}\).</strong></p>
+<p>Sieve primes below \(2^{20}\). For each \(n\) compute \(K\) and check \(2K<n\). Write \(B(u)\) for the bit length of a positive integer \(u\). The minimum of <span class="named-equation">\[5\sum_{n<p\le x}(B(p^{32})-1)
+ -652n-480K-160 B(12(n+1))\]</span> is \(1451\), attained at \(n=492\). Positivity contradicts <a href="#sel-bm-necessary">(5.10)</a> after converting to base two and multiplying by \(160\), since \(\log_2(16/\rho)<4+3/40\) by \(20^{40}<8\cdot19^{40}\), and \(\log_2(64/9)<3\).</p>
+<p id="sel-irreducibility-for-2le-n400-"><strong>Irreducibility for \(2\le n<400\).</strong></p>
+<p>Here \(K\le n/2\) throughout. When equality holds the bound \(k\le K\) is automatic. Begin with the candidate degrees \(1,\ldots,K\). For each prime \(q\) of <a href="#sel-bm-qr">(5.6)</a> with \(r>K\), the degree-\(k\) factor cannot meet the Eisenstein cluster. Its degree must therefore be a subset sum of the irreducible factor degrees over \(\mathbb F_q\) of <span class="named-equation">\[\sum_{j=r}^n 4^{n-j}\binom{n+j}{j}\binom{l}{n-j} Y^{j-r}.\]</span> This is the squarefree part away from zero of \(P(4+Y)\bmod q\), by <a href="#sel-bm-taylor">(5.2)</a>. Intersecting these conditions leaves only six indices. For the pairs <span class="named-equation">\[(n,p)=(2,11),(5,29),(14,79),(19,83),(36,151),(52,227)\]</span> one further intersection using the factor degrees of \(P\bmod p\) empties the set. Each \(p>x\) gives full degree and simple roots. For a squarefree polynomial \(F\) over \(\mathbb F_p\), all degrees up to \(K\) are found by the formula \(\deg\gcd(F,Y^{p^j}-Y)=\sum_{i\mid j} i N_i\), where \(N_i\) counts the irreducible factors of degree \(i\). This determines \(N_j\) successively.</p>
+<p id="sel-the-group-for-2le-n218-"><strong>The group for \(2\le n<2^{18}\).</strong></p>
+<p>For the cycle lengths \(r\ge2\) in <a href="#sel-bm-qr">(5.6)</a> check that the gcd of \(n\) and all lengths \(r>n/2\) is one, that some length is at most \(n-3\), and that some length is even. These three tests imply \(S_n\) by the argument above. They hold outside \(\{2,3,4,5,6,10\}\). Transitivity gives \(S_2\). For \(n=4,5,10\) the factor degrees of \(P\) at \(p=19,31,89\), respectively, are \((1,3),(2,3),(1,9)\), giving those Frobenius types. Thus for \(n=4,10\) we have an \((n-1)\)-cycle, proving primitivity, and for \(n=5\) a transposition by cubing. In degree \(10\) the prime \(29\) gives a \(4\)-cycle, so Jones’s theorem and parity suffice. For \(n=3,4,6\) the primes \(11,13,17\) give transpositions, and for \(n=6\) the prime \(23\) gives a \(5\)-cycle. Prime degrees are primitive by transitivity. A primitive group with a transposition is symmetric, since the graph of its conjugate transpositions is connected. This completes the proof of Theorem <a href="#sel-bm-main">5.1</a>.</p>
+<h2 id="sel-verification">Verification</h2><p>The finite inputs are checked by the programs in <code>scripts/selected_families/src</code> in the Atlas repository. Run the complete collection with <code>python3 -B scripts/selected_families/src/verify.py</code>. The <a href="selected-polynomial-families.html#sel-reproducing-the-computations">verification guide</a> gives the dependencies and coverage.</p>
+<h2 id="sel-references">References</h2>
+<p id="sel-ref-16"><strong>[16]</strong> Khai-Hoan Nguyen-Dang, <em>Polynomial Arithmetic Atlas</em>, <a href="round2-orthogonal.html">orthogonal polynomial notes</a>, section on the Boros–Moll all-index group reduction.</p>
+<p id="sel-ref-17"><strong>[17]</strong> G. Boros and V. H. Moll, <em>The double square root, Jacobi polynomials and Ramanujan’s master theorem</em>, <a href="https://www.math.tulane.edu/~vhm/papers_html/dsq.pdf">author PDF</a>.</p>
+<p id="sel-ref-18"><strong>[18]</strong> NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.5.E7">18.5.7</a> and <a href="https://dlmf.nist.gov/18.8">Table 18.8.1</a>.</p>
+<p id="sel-ref-19"><strong>[19]</strong> Z. Deng, <em>A proof of the irreducibility conjecture for Legendre polynomials</em>, <a href="https://arxiv.org/abs/2609.22336">arXiv:2609.22336</a>.</p>
+<p id="sel-ref-20"><strong>[20]</strong> Khai-Hoan Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, <a href="https://arxiv.org/abs/2611.35364">arXiv:2611.35364</a>.</p>
+<p id="sel-ref-21"><strong>[21]</strong> D. K. Dimitrov, <em>Asymptotics of zeros of polynomials arising from rational integrals</em>, J. Math. Anal. Appl. <strong>299</strong> (2004), 127–132, <a href="https://doi.org/10.1016/j.jmaa.2004.06.016">doi:10.1016/j.jmaa.2004.06.016</a>.</p>
+<p id="sel-ref-22"><strong>[22]</strong> O. Ramaré and R. Rumely, <em>Primes in arithmetic progressions</em>, Math. Comp. <strong>65</strong> (1996), 397–425, <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">author PDF</a>.</p>
+<p id="sel-ref-29"><strong>[29]</strong> G. A. Jones, <em>Primitive permutation groups containing a cycle</em>, Bulletin of the Australian Mathematical Society <strong>89</strong> (2014), 159–165. <a href="https://arxiv.org/abs/1209.5169">arXiv:1209.5169</a>.</p>

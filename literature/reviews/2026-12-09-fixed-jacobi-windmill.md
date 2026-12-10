@@ -65,7 +65,7 @@ groups is stated explicitly.
 
 The complete mathematical arguments were independently read and cross-checked.
 Every finite verification program was executed successfully. This is an
-unrefereed Atlas proof record, not a claim of journal publication or historical
+Atlas proof record, not a claim of journal publication or historical
 priority.
 
 ## Exact finite verification
@@ -143,7 +143,7 @@ predecessor contribution kept explicit. The four Kaneko–Zagier theorems are
 attributed to arXiv:2611.35364v1. Original finite programs are pinned by hash,
 and independent computations close every finite range used by the audit.
 No complete Lean build is claimed. The normalized rational geometric-sum
-theorem is attributed to the current unrefereed manuscript *Galois groups of
+theorem is attributed to the current manuscript *Galois groups of
 geometric-sum pencils*. The unrestricted complex-coefficient exception
 remains partial.
 
@@ -155,7 +155,7 @@ corollary does not replace or weaken the generic Tutte theorem.
 
 The catalogue's mathematical Proved labels are separate from the question
 index's publication-aware Claimed/Settled convention. The KZ and Katz–Rivin
-questions retain Claimed where the available complete proof is unrefereed.
+questions retain Claimed where the available complete proof is research notes.
 
 ## Publication checks
 

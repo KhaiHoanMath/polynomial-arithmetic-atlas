@@ -8,7 +8,7 @@ The starting repository revision was
 
 The review is an AI-assisted mathematical and editorial audit, with separate
 proof readings and independently reconstructed exact computations. It is not
-external refereeing. The new complete proofs are identified as unrefereed Atlas
+external refereeing. The new complete proofs are identified as Atlas
 contributions by Khai-Hoan Nguyen-Dang; no historical priority is inferred from
 the literature search. The audit does not claim to have independently reproved
 every theorem on the entire website.

@@ -159,7 +159,7 @@ These are optional explanatory changes; they do not alter theorems or certificat
 
 4. **Keep the square selectors described as exact decisions.** Retain the current explanatory paragraphs establishing alternating containment before the discriminant test. Replacing these with a bare “either `A_n` or `S_n`” would lose the completeness of the result. Similarly, retain the explicit action of `H_n` and the coupled degree-eight exception instead of only giving abstract group names or orders.
 
-5. **Do not introduce a broader priority claim.** The current attribution correctly distinguishes the published Laguerre and group-theoretic inputs from the unrefereed fixed-family deductions. Dimitrov's Annals acceptance is already accurately recorded, so no bibliography update is needed there.
+5. **Do not introduce a broader priority claim.** The current attribution correctly distinguishes the published Laguerre and group-theoretic inputs from the fixed-family deductions. Dimitrov's Annals acceptance is already accurately recorded, so no bibliography update is needed there.
 
 ## 7. Primary sources reopened and checked
 

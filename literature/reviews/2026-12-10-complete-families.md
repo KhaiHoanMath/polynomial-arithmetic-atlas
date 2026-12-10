@@ -201,5 +201,5 @@ or mathematical-rendering errors.
 Build inputs, certificates and scripts remain in GitHub. Website downloads
 remain disabled. The written unbounded arguments establish the infinite
 conclusions; finite data are used only for the precisely delimited finite
-remainders and exact examples. These are unrefereed mathematical deductions
+remainders and exact examples. These are mathematical deductions
 and attributed applications, with no unsupported claim of historical priority.

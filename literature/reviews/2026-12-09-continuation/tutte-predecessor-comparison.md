@@ -14,7 +14,7 @@
 
 Goodall–Jouve–Sereni also study a cycle with one thick edge in §4.4 (printedp24 onward), with positive results in Theorem4.9 and Theorem4.11. This is a specific graph family and does not state the arbitrary-connected-matroid finite-hyperplane theorem. Their polynomial identity (9) is the relevant thick-edge normalization. Their probabilistic Theorem3.5 concerns suitable linear combinations of two coprime Tutte polynomials, rather than arbitrary parallel multiplicity vectors.
 
-Targeted searches of the exact claimed manuscript title, “Tutte” with monomial specialization / parallel extensions / toric Bertini / homogeneous hyperplanes, and the primary papers above did not locate a public source for the all-matroid theorem previously recorded as “supplied manuscript7”. Search non-discovery is not a priority proof. The present proof should continue to be labelled an unrefereed Atlas proof of the previously stated scope, with the established tools credited.
+Targeted searches of the exact claimed manuscript title, “Tutte” with monomial specialization / parallel extensions / toric Bertini / homogeneous hyperplanes, and the primary papers above did not locate a public source for the all-matroid theorem previously recorded as “supplied manuscript7”. Search non-discovery is not a priority proof. The present proof should continue to be labelled an Atlas proof of the previously stated scope, with the established tools credited.
 
 ## Suggested short attribution
 

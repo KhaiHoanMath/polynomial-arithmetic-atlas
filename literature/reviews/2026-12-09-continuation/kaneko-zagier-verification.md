@@ -39,6 +39,6 @@ Adding about 3.5 minutes to an existing roughly 21-minute validation, together w
 
 ## Mathematical scope
 
-This is finite verification for the complete theorem in Khai-Hoan Nguyen-Dang, *Arithmetic of Jacobi polynomials*, arXiv:2611.35364v1. The infinite claims rely on the written proof, the cited explicit prime bounds and the cited permutation-group theorems. These computations do not establish those infinite claims by extrapolation. The source manuscript remains unrefereed.
+This is finite verification for the complete theorem in Khai-Hoan Nguyen-Dang, *Arithmetic of Jacobi polynomials*, arXiv:2611.35364v1. The infinite claims rely on the written proof, the cited explicit prime bounds and the cited permutation-group theorems. These computations do not establish those infinite claims by extrapolation. The source manuscript remains research notes.
 
 The integrated repository replay also passed in 218.568 seconds; its per-phase timings are recorded in `kaneko-zagier-runtime.json`.

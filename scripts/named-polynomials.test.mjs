@@ -44,6 +44,9 @@ test('new results distinguish whole families, subfamilies and partial records',(
   }
  }
  assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
+ for(const id of ['gutkin-billiard-polynomial-asilomar-conjecture','borosmoll-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
+ for(const id of ['gegenbauer-order-two','gould-hopper-orders-through-three-thousand','second-derivatives-geometric-sums','bateman-dyadic-three-sequences','perron-prime-degree','mignotte-odd-prime-degree'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
+ for(const id of ['gouldhopper-higher-hermite-polynomials','bateman-polynomials-terminating-2f2-sequence','perron-s-dominant-coefficient-trinomials','mignotte-root-separation-polynomials-at-integral-parameters'])assert.equal(targets.get('item-'+id),'partial-results');
  for(const id of ['windmill-graph-independence-polynomials-for-prime-clique-sizes','geometric-sum-pencils-with-a-polynomial-common-coefficient','cesaro-polynomials-of-order-one-first-derivatives-of-geometric-sums','shareshianwachs-q-derangement-polynomials','shareshianwachs-q-eulerian-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
  for(const id of ['interior-binomial-truncations-through-fifteen','geometric-sum-derivatives-through-fifteen','truncated-binomial-sextic-arithmetic','lommel-polynomials-at-orders-one-half-one-and-three-halves'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
  assert.equal(targets.get('item-truncated-binomial'),'partial-results');

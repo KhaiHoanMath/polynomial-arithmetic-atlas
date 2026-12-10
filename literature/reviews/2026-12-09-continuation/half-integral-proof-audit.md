@@ -23,7 +23,7 @@ No arbitrary-number-field or unrestricted-rational-parameter all-degree assertio
 4. **Ramanujan (1919)**, *A proof of Bertrand’s postulate*, *Journal of the Indian Mathematical Society* **11**, 181–182. §2, p. 182, gives the two-prime threshold 11 and three-prime threshold 17. Primary transcription: `https://ramanujan.sirinudi.org/Volumes/published/ram24.html`.
 5. Marggraff through Levingston–Taylor, Theorem A, p. 125; Jordan through Jones (2014), Theorem 1.1, p. 159. Ramaré–Rumely, Theorems 1–2, p. 398, and Montgomery–Vaughan, Theorem 2, equation (1.10), p. 121, support the explicit analytic estimate.
 
-The result is described as an **all-degree atlas extension of an existing half-integral method**, without a new general-method or historical-first claim. The two source preprints and the new atlas extension remain unrefereed.
+The result is described as an **all-degree atlas extension of an existing half-integral method**, without a new general-method or historical-first claim. The two source preprints and the new atlas extension remain research notes.
 
 ## Critical mathematical checks
 
@@ -62,7 +62,7 @@ The differential identity gives the exact discriminant, independently checked by
 ## Delivered files
 
 - `half-integral-complete.html`: eight stable heading anchors, 243 strictly rendered KaTeX expressions, complete proof and finite tables.
-- `half-integral-complete.json`: three new catalogue rows with explicit definitions and scope, exact source locators and unrefereed status.
+- `half-integral-complete.json`: three new catalogue rows with explicit definitions and scope, exact source locators and status.
 - `check_half_integral_complete.py`: standalone standard-library verifier, no external data or network dependencies.
 - `taylor-status-consistency.patch`: read-only prepared patch retiring stale claim labels in the two audited diagrams and related summaries; `git apply --check` passed when prepared.
 

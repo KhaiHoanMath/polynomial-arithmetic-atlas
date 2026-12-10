@@ -18,7 +18,7 @@ installed before compiling the LaTeX. The website uses embedded vector art
 and needs no separate figure file.
 
 The original manuscripts are retained for provenance. The current website
-contains the final editorial clarifications; its proof status is unrefereed.
+contains the final editorial clarifications; its proof status is research notes.
 See `literature/reviews/2026-12-10-carlitz-and-recheck.md` and the detailed
 reviews in `literature/reviews/2026-12-10-carlitz/`.
 

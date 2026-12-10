@@ -28,7 +28,7 @@ I read and ran `check_cube_root_complete.py`, which uses only the Python standar
 
 ## Attribution and presentation
 
-The chapter accurately separates the all-degree completion from Katz–Rivin's experiment and the preceding eventual binomial classifications of Wei and Nguyen-Dang. Its classical inputs retain attribution: Nagura, Ramaré–Rumely, Montgomery–Vaughan, Müller, Levingston–Taylor and Jordan's theorem as stated by Jones. No new general-method or historical-first claim is made. The proof is explicitly labelled an unrefereed Atlas argument.
+The chapter accurately separates the all-degree completion from Katz–Rivin's experiment and the preceding eventual binomial classifications of Wei and Nguyen-Dang. Its classical inputs retain attribution: Nagura, Ramaré–Rumely, Montgomery–Vaughan, Müller, Levingston–Taylor and Jordan's theorem as stated by Jones. No new general-method or historical-first claim is made. The proof is explicitly labelled an Atlas argument.
 
 One optional wording clarification was sent to the author: replace “every remaining omitted degree” with the explicit list 8,10,12,14,20,22,24,30. The surrounding text already has the intended meaning, so this is not a mathematical defect.
 

@@ -4,7 +4,7 @@ This review records the mathematical checks behind the new all-size Heron
 chapter, the uniform Fano proof, and the checked Riley, Legendre, Gauss–Lobatto,
 Narayana and hypercube arguments. A
 catalogue label **Proved** refers to the complete argument supplied in the
-notes. It does not change an unrefereed manuscript into a refereed publication.
+notes. It does not change an manuscript into a refereed publication.
 
 ## Generalized Heron polynomials
 
@@ -159,7 +159,7 @@ particular attention to the following issues:
    the full symmetric group. Equality gives regularity and the theorem
    over every characteristic-zero constant field.
 
-The source remains an unrefereed preprint. The catalogue retires its old
+The source remains a preprint. The catalogue retires its old
 “Proposed theorem” contribution label because the complete hypercube proof
 is now supplied and checked in the notes; it retains literature attribution
 and explicit publication status. It is added to neither the Atlas's new
@@ -188,7 +188,7 @@ sum(d_i+1)=2(n−1), every nonexceptional line problem has arithmetic and geomet
 S_N. The cubic-surface and two-quadric exceptions retain W(E_6) and W(D_5).
 Harris's hypersurface theorem and transposition approach, Hashimoto–Kadets's
 alternating-containment theorem, and Yahl's bounded-degree theorem are explicit
-inputs. The construction is an unrefereed Atlas proof; no method-priority claim
+inputs. The construction is an Atlas proof; no method-priority claim
 is made.
 
 Two separate reviews checked the binary-form blocks, their corank-one
@@ -220,7 +220,7 @@ Hoste–Shanahan receives the irreducibility credit. Morifuji's exact parabolic
 normalization and Yoon's two-variable recurrence were compared directly with
 the displayed formulas. Kondo's transposition-inertia criterion is classical;
 the Atlas contribution verifies its local hypotheses uniformly for this family.
-The group proof was already public in the Atlas and remains unrefereed.
+The group proof was already public in the Atlas and remains research notes.
 
 Three independent reads checked the Laurent identity in both signs of q,
 characteristic-two cancellation, positive-characteristic differentiation at a
@@ -275,7 +275,7 @@ The final continuation removes the higher-plane restriction. For every r≥1,
 d_i≥2, sum binom(d_i+r,r)=(r+1)(n−r), and n−2r−s≥0, the separating-coordinate
 polynomial is irreducible over Q(c) and C(c). The group is S_N except for cubic
 surface lines, W(E_6), and the maximal planes of two quadrics, W(D_(2r+3)).
-This is a new unrefereed Atlas argument, not an external peer-review verdict.
+This is a new Atlas argument, not an external peer-review verdict.
 
 Four independent readings checked its full proof. With v=r+1, m=n−r and
 H the coefficient-space dimension, the cokernel-tensor stratum of essential
@@ -362,7 +362,7 @@ uniform proof supplies all degrees outside those finite ranges. Separate
 readings checked the complete local/real argument, the infinite prime counts,
 the finite bridge, every small group exception and the sign kernel.
 
-The all-degree group completion is an unrefereed Atlas proof recorded on
+The all-degree group completion is an Atlas proof recorded on
 9 December 2026. Its named primary inputs retain exact theorem and page
 locators in the public chapter. It makes no all-degree assertion for every
 higher derivative and no claim about arbitrary extensions of the constants.
@@ -401,7 +401,7 @@ to 47 families. The nine first-method highlights remain unchanged.
 The active orthogonal-polynomial article, its Legendre proof diagram and three
 question records have been reconciled with these conclusions. The question
 records use the site's existing “Settled” status; the diagram distinguishes
-a proved mathematical statement from its sources' unrefereed publication
+a proved mathematical statement from its sources' publication
 status. The separate Kaneko–Zagier diagram retains its own review status.
 
 The common-root corollary also follows completely. For a fixed residual degree

@@ -4,7 +4,7 @@
 
 This continuation adds three proof chapters and four precisely scoped complete
 catalogue records. Its mathematical reviews were independent of the authors of
-the individual chapters. The notes remain unrefereed research deductions and
+the individual chapters. The notes remain research deductions and
 attributed applications; no historical-priority claim is inferred from a
 literature search.
 
