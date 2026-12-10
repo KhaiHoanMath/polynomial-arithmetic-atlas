@@ -3,8 +3,8 @@
 **10 December 2026.** This supplement follows the
 [first review](2026-12-10-carlitz-and-recheck.md) at
 `a3a8e4f833908e9e9bf9e403df22e04cfeebca87`. It is an AI-assisted
-research note developed during the review. The mathematical arguments are
-unrefereed. No claim of historical priority is made.
+research note developed during the review. No claim of historical priority
+is made.
 
 [Read the chapter](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/carlitz-perturbations.html)
 or inspect [its HTML source](../../content/named-updates/2026-12-10-carlitz/carlitz-perturbations.html).
