@@ -9,6 +9,7 @@ import { loadComments, renderComments } from './comments.mjs';
 import { loadDiagrams } from './validate-diagrams.mjs';
 import { renderDiagram } from './diagrams.mjs';
 import { loadNamedPolynomials } from './named-polynomials.mjs';
+import { familyLinkRewriter } from './family-organization.mjs';
 import { loadSubjectGuides, referenceSubjectMap } from './subject-guides.mjs';
 
 const owner = 'Khai-Hoan Nguyen-Dang';
@@ -249,7 +250,9 @@ const versionedAssets=['site.css','diagrams.css','site.js','named-polynomials.cs
 const assetVersions=new Map(await Promise.all(versionedAssets.map(async name=>[
  `assets/${name}`,createHash('sha256').update(await readFile(path(`dist/assets/${name}`))).digest('hex').slice(0,12)
 ])));
+const rewriteFamilyLinks=familyLinkRewriter(named.organization);
 async function writePage(file, html) {
+  html=rewriteFamilyLinks(html,file);
   html=html.replace(/(\b(?:href|src)=")((?:\.\.\/)*)(assets\/[^"?]+\.(?:css|js))"/g,
     (attribute,start,base,asset)=>assetVersions.has(asset)?`${start}${base}${asset}?v=${assetVersions.get(asset)}"`:attribute);
   // Finished named-section pages already contain their metadata and page chrome.

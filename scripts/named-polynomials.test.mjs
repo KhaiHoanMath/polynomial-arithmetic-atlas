@@ -6,10 +6,13 @@ import {test} from 'node:test';
 import {JSDOM} from 'jsdom';
 
 const base=new URL('../',import.meta.url);
-const [html,script]=await Promise.all([
+const [html,script,highlightSource]=await Promise.all([
  readFile(new URL('dist/named-polynomials.html',base),'utf8'),
- readFile(new URL('dist/assets/named-polynomials.js',base),'utf8')
+ readFile(new URL('dist/assets/named-polynomials.js',base),'utf8'),
+ readFile(new URL('content/family-highlights.json',base),'utf8')
 ]);
+const highlightData=JSON.parse(highlightSource);
+const highlights=Array.isArray(highlightData)?highlightData:highlightData.highlights;
 const dom=new JSDOM(html,{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html?irr=Proved&gal=Open',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,d=w.document;
 // Snapshot the pristine document before the browser script applies any filters.
@@ -24,43 +27,80 @@ const visible=()=>[...d.querySelectorAll('[data-named-entry]')].filter(e=>!e.hid
 const set=(name,value)=>{form.elements.namedItem(name).value=value;form.dispatchEvent(new w.Event('change',{bubbles:true}));};
 const tick=()=>new Promise(resolve=>w.setTimeout(resolve,5));
 
-test('new results distinguish whole families, subfamilies and partial records',()=>{
+test('new results render the curated whole-family and uniform-scope registry',()=>{
  const index=d.getElementById('new-results');
+ assert.ok(index);
+ const categories=['whole-family','finite-exceptions','uniform-classification','major-subfamily'];
  const groups=[...index.querySelectorAll('.named-result-group')];
- assert.deepEqual(groups.map(g=>g.id),['complete-families','complete-subfamilies','partial-results']);
- const targets=new Map();
+ assert.deepEqual(groups.map(g=>g.id),categories.map(category=>'results-'+category));
+ assert.equal(index.querySelector('#partial-results'),null,'partial records belong on family pages, not in the curated highlights');
+ const declared=new Map(highlights.map(h=>[h.id,h]));
+ assert.equal(declared.size,highlights.length,'highlight IDs are unique');
+ const rendered=new Set();
  for(const group of groups){
-  const links=group.querySelectorAll('.named-contribution-list a');
-  assert.ok(links.length>0);
-  assert.equal(Number(group.querySelector('.named-group-count').textContent),links.length);
+  const category=group.id.slice('results-'.length);
+  const cards=[...group.querySelectorAll('.family-highlight')];
+  const expected=highlights.filter(h=>h.category===category);
+  assert.deepEqual(cards.map(card=>card.dataset.highlightId),expected.map(h=>h.id));
+  assert.ok(cards.length>0);
+  assert.equal(Number(group.querySelector('.named-group-count').textContent),cards.length);
   assert.ok(index.querySelector(`.named-group-nav a[href="#${group.id}"]`));
-  for(const link of links){
-   const entry=d.getElementById(link.hash.slice(1));
-   assert.ok(entry?.matches('[data-named-entry]'),link.href);
-   assert.ok(!targets.has(entry.id),`Duplicate result: ${entry.id}`);
-   targets.set(entry.id,group.id);
-   const settled=entry.dataset.irr==='Proved'&&['Proved','Not applicable'].includes(entry.dataset.gal);
-   assert.equal(settled,group.id!=='partial-results',entry.id);
+  for(const card of cards){
+   const h=declared.get(card.dataset.highlightId);
+   assert.ok(h,card.dataset.highlightId);
+   assert.ok(!rendered.has(h.id),`Duplicate highlight: ${h.id}`);
+   rendered.add(h.id);
+   assert.equal(card.dataset.highlightCategory,h.category);
+   assert.equal(card.dataset.familyId,h.family);
+   assert.equal(card.querySelector('h3').textContent,h.title);
+   assert.ok(new URL(card.querySelector('h3 a').href).pathname.endsWith(`/named-polynomials/families/${h.family}.html`));
+   assert.ok(card.querySelector('.family-highlight-scope').textContent.trim(),h.id+' has a visible scope');
+   assert.equal(card.querySelectorAll('.family-highlight-links a').length,h.proofs.length,h.id+' exposes every selected proof');
+   for(const field of ['reason','scope','irreducibility','galois'])assert.ok(h[field]?.trim(),h.id+' states '+field);
+   for(const id of h.entryIds)assert.ok(d.getElementById('item-'+id)?.matches('[data-named-entry]'),h.id+' links a real scoped record: '+id);
   }
  }
- assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
- assert.equal(targets.get('item-ore-scalar-pencil'),'complete-families');
- assert.equal(targets.get('item-third-derivatives-geometric-sums'),'partial-results');
- for(const id of ['gould-hopper-expanded-regions','gould-hopper-folded-three-four','gould-hopper-prime-order-quadratic','factorial-trinomials-prime-index','third-derivatives-prime-offsets'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
- for(const id of ['cubic-step-exponential-residuals','factorial-multisections-all-residues','necklace-derivative-residual','newman-symmetric-outer-residuals','hahn-fixed-edge-shapes-all-powers'])assert.equal(targets.get('item-'+id),'partial-results');
- for(const id of ['full-signed-divisor-generic-levels','signed-divisor-operator-generic-levels'])assert.equal(targets.get('item-'+id),'complete-families');
- for(const id of ['gutkin-billiard-polynomial-asilomar-conjecture','borosmoll-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
- for(const id of ['gegenbauer-order-two','gould-hopper-orders-through-three-thousand','second-derivatives-geometric-sums','bateman-dyadic-three-sequences','perron-prime-degree','mignotte-odd-prime-degree'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
- for(const id of ['gouldhopper-higher-hermite-polynomials','bateman-polynomials-terminating-2f2-sequence','perron-s-dominant-coefficient-trinomials','mignotte-root-separation-polynomials-at-integral-parameters'])assert.equal(targets.get('item-'+id),'partial-results');
- for(const id of ['windmill-graph-independence-polynomials-for-prime-clique-sizes','geometric-sum-pencils-with-a-polynomial-common-coefficient','cesaro-polynomials-of-order-one-first-derivatives-of-geometric-sums','shareshianwachs-q-derangement-polynomials','shareshianwachs-q-eulerian-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
- for(const id of ['interior-binomial-truncations-through-fifteen','geometric-sum-derivatives-through-fifteen','truncated-binomial-sextic-arithmetic','lommel-polynomials-at-orders-one-half-one-and-three-halves'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
- assert.equal(targets.get('item-truncated-binomial'),'partial-results');
- assert.equal(targets.get('item-carlitz-q-eulerian-polynomials'),'complete-families');
- assert.equal(targets.get('item-coordinate-double-discriminant'),'complete-families');
- assert.equal(targets.get('item-jacobi-endpoint-six-eight'),'complete-subfamilies');
- assert.equal(targets.get('item-stern-six-seeds-all-power-compositions'),'complete-subfamilies');
- assert.equal(targets.get('item-stern-0-1-polynomials-dilcherstolarsky'),'partial-results');
- assert.equal(targets.get('item-yamamura-logarithmic-taylor'),'partial-results');
+ assert.equal(rendered.size,highlights.length);
+});
+
+test('highlight eligibility is independent of a complete Galois determination',()=>{
+ const selected=new Map(highlights.map(h=>[h.id,h]));
+ for(const [highlight,entry] of [
+  ['factorial-multisections-all-coefficients','factorial-multisections-all-residues'],
+  ['necklace-derivatives-all-powers','necklace-derivative-residual']
+ ]){
+  assert.equal(selected.get(highlight)?.category,'whole-family',highlight+' is a complete irreducibility theorem');
+  assert.equal(d.getElementById('item-'+entry).dataset.irr,'Proved');
+  assert.equal(d.getElementById('item-'+entry).dataset.gal,'Partial',entry+' keeps the independently partial group determination');
+ }
+ assert.equal(selected.get('gould-hopper-unrestricted-irreducibility')?.category,'whole-family');
+ assert.equal(selected.get('laguerre-integral-uniform-band')?.category,'uniform-classification');
+ assert.equal(selected.get('gegenbauer-half-integral-band')?.category,'uniform-classification');
+ assert.equal(selected.get('shifted-factorial-finite-exceptions')?.category,'finite-exceptions');
+ assert.equal(selected.get('lommel-three-classical-orders')?.category,'major-subfamily');
+ const entryIds=new Set(highlights.flatMap(h=>h.entryIds));
+ for(const id of ['prime-degree-misiurewicz-uniform','gould-hopper-expanded-regions','gould-hopper-folded-three-four','factorial-trinomials-prime-index','truncated-binomial-sextic-arithmetic']){
+  assert.ok(!entryIds.has(id),'provisional or superseded narrow record is not a separate highlight: '+id);
+ }
+ for(const h of highlights)for(const id of h.entryIds){
+  const entry=d.getElementById('item-'+id);
+  assert.ok(!(entry.dataset.review==='Source checked'&&entry.dataset.irr==='Claimed'),h.id+' must not promote an unchecked manuscript claim');
+ }
+});
+
+test('the contributions page uses the same curated scopes and separate mathematical conclusions',async()=>{
+ const contributions=new JSDOM(await readFile(new URL('dist/named-polynomials/contributions.html',base),'utf8'),{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html'});
+ const page=contributions.window.document;
+ const cards=[...page.querySelectorAll('#new-results .family-highlight')];
+ assert.deepEqual(cards.map(card=>card.dataset.highlightId),[...d.querySelectorAll('#new-results .family-highlight')].map(card=>card.dataset.highlightId));
+ for(const card of cards){
+  assert.deepEqual([...card.querySelectorAll('.family-result-status dt')].map(dt=>dt.textContent),['Irreducibility / factorization','Galois group']);
+  assert.ok([...card.querySelectorAll('.family-result-status dd')].every(dd=>dd.textContent.trim()));
+ }
+ assert.ok(page.querySelector('.named-section-nav a[href="proofs.html"]'),'the family directory is the proof navigation entry point');
+ assert.ok(page.querySelector('.named-section-nav a[href="scopes.html"]'),'the scope index remains available');
+ assert.match(page.getElementById('selection-policy').textContent,/finite|isolated/i,'the curated selection policy is visible');
+ contributions.window.close();
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{

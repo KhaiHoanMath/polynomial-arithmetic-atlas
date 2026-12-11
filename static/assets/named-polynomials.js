@@ -1,5 +1,34 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 (() => {
+  function followMovedProof(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    if(!id)return;
+    const moved=document.getElementById(id)?.dataset.movedProof;
+    if(!moved)return;
+    const target=new URL(moved,location.href);
+    if(target.origin===location.origin&&target.href!==location.href)location.replace(target.href);
+  }
+  followMovedProof();
+  addEventListener('hashchange',followMovedProof);
+  const familyForm=document.querySelector('[data-family-search]');
+  if(familyForm){
+    const input=familyForm.querySelector('input'),cards=[...document.querySelectorAll('[data-family-card]')];
+    const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
+    function filterFamilies(){
+      const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean);let shown=0;
+      for(const card of cards){card.hidden=!terms.every(term=>normalize(card.dataset.search).includes(term));if(!card.hidden)shown++;}
+      for(const group of document.querySelectorAll('[data-family-group]'))group.hidden=![...group.querySelectorAll('[data-family-card]')].some(card=>!card.hidden);
+      familyForm.querySelector('[data-family-count]').textContent=`${shown} of ${cards.length} families`;
+    }
+    familyForm.addEventListener('submit',event=>event.preventDefault());input.addEventListener('input',filterFamilies);filterFamilies();
+  }
+  function openScope(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    const target=document.getElementById(id);if(!target)return;
+    if(target.matches('details'))target.open=true;
+    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;
+  }
+  openScope();addEventListener('hashchange',openScope);
   const form=document.getElementById('named-filters');
   if(!form)return;
   const entries=[...document.querySelectorAll('[data-named-entry]')];

@@ -2,6 +2,7 @@
 // The public repository contains the finished HTML edition, in ordered fragments.
 import {readFile, readdir} from 'node:fs/promises';
 import {applyNamedUpdates} from './named-polynomial-updates.mjs';
+import {organizeFamilies} from './family-organization.mjs';
 
 const decode=s=>s.replace(/&(#(?:x[\da-f]+|\d+)|lt|gt|amp|quot|apos|nbsp);/gi,(whole,name)=>{
   if(name[0]==='#')return String.fromCodePoint(name[1].toLowerCase()==='x'?parseInt(name.slice(2),16):Number(name.slice(1)));
@@ -39,14 +40,16 @@ export async function loadNamedPolynomials({root,layout,math,siteURL}){
 
   await readDirectory(publication,'');
   await applyNamedUpdates({root,pages,titles,layout,math,siteURL});
+  const organization=await organizeFamilies({root,pages,titles,layout,math,siteURL});
   for(const file of ['named-polynomials.html',...['contributions','proofs','sources','review'].map(name=>'named-polynomials/'+name+'.html')]){
     if(!pages[file])throw Error('Missing finished named-section page: '+file);
   }
   const counts={
     entries:[...pages['named-polynomials.html']().matchAll(/<article\b[^>]*\bdata-named-entry(?=[\s>])/g)].length,
-    chapters:Object.keys(pages).filter(file=>/^named-polynomials\/notes\/[^/]+\.html$/.test(file)).length,
+    chapters:organization.proofNotes,
+    families:organization.families,
     sourceURLs:[...pages['named-polynomials/sources.html']().matchAll(/<li\b[^>]*\bid="source-\d+"/g)].length
   };
   if(!counts.entries||!counts.chapters||!counts.sourceURLs)throw Error('The finished named-section edition is empty or incomplete.');
-  return {pages,titles,counts};
+  return {pages,titles,counts,organization};
 }

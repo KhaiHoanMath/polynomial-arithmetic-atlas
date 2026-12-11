@@ -1,0 +1,344 @@
+// Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
+// Family ownership is editorial data. Original proof sources remain immutable;
+// the public edition moves each source interval exactly once and routes its IDs.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {posix} from 'node:path';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const decode=s=>String(s).replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g,e=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&nbsp;':' '}[e]));
+const plain=s=>decode(String(s).replace(/<span class="katex-html"[\s\S]*?(?=<\/span>)/g,'').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
+const finished=html=>()=>html;
+const notePath=slug=>`named-polynomials/notes/${slug}.html`;
+const familyPath=id=>`named-polynomials/families/${id}.html`;
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const expressions=s=>[...s.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)].map(m=>m[1]);
+const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+export const proofFingerprint=s=>hash(s.replace(/\bhref="[^"]*"/g,'href=""').replace(/ data-original-proof-heading hidden aria-hidden="true"/g,'').replace(/<(\/?)(h)[2-6]\b/g,'<$1h'));
+
+export function elementRange(html,start){
+  const opening=html.slice(start).match(/^<([a-z][\w-]*)\b[^>]*>/i);
+  if(!opening)throw Error('Expected an element at '+start);
+  const tag=opening[1],tokens=new RegExp(`<\\/?${tag}\\b[^>]*>`,'gi');
+  tokens.lastIndex=start;let depth=0,m;
+  while((m=tokens.exec(html))){
+    if(m[0].startsWith('</'))depth--;else if(!m[0].endsWith('/>'))depth++;
+    if(depth===0)return {start,openEnd:start+opening[0].length,endStart:m.index,end:tokens.lastIndex,opening:opening[0]};
+  }
+  throw Error('Unclosed '+tag+' at '+start);
+}
+export function proofBody(html){
+  const m=/<div\b[^>]*class="[^"]*\bnamed-proof-body\b[^"]*"[^>]*>/.exec(html);
+  if(!m)throw Error('Missing proof body');
+  const r=elementRange(html,m.index);return {...r,html:html.slice(r.openEnd,r.endStart)};
+}
+export function position(body,section,end=false){
+  const key=end?'to':'from',matchKey=key+'Match';
+  if(section[matchKey]){
+    const re=new RegExp(section[matchKey],'g'),matches=[...body.matchAll(re)];
+    if(matches.length!==1)throw Error(`Expected one ${matchKey} ${section[matchKey]}; got ${matches.length} in ${section.note}`);
+    return matches[0].index;
+  }
+  if(section[key]===null||section[key]===undefined)return end?body.length:0;
+  const safe=String(section[key]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const matches=[...body.matchAll(new RegExp(`<[^>]+\\bid="${safe}"[^>]*>`,'g'))];
+  if(matches.length!==1)throw Error(`Expected one boundary ${section.note}#${section[key]}; got ${matches.length}`);
+  const offset=matches[0].index;
+  const wrapper=/<section\b[^>]*>\s*$/.exec(body.slice(0,offset));
+  return wrapper?wrapper.index:offset;
+}
+function metadata(html,page,title,description,siteURL){
+  const canonical=esc(new URL(page,siteURL).href);
+  return html.replace('</head>',`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"></head>`);
+}
+function pageBuilder(context,page,title,summary,body,eyebrow='Polynomial families'){
+  const base='../'.repeat(page.split('/').length-1);
+  const content=`<section class="page-banner"><div class="container"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p class="page-summary">${context.math(summary)}</p></div></section>${body}`;
+  return metadata(context.layout({title,description:plain(summary),content,base,active:'named'}),page,title,plain(summary),context.siteURL);
+}
+function rebase(html,from,to,routes=new Map(),defaults=new Map()){
+  return html.replace(/\bhref="([^"]+)"/g,(whole,raw)=>{
+    const href=decode(raw);if(/^(?:[a-z]+:|\/\/|\/)/i.test(href))return whole;
+    const [pathPart,fragment='']=href.split('#'),[path,query='']=pathPart.split('?');
+    const resolved=path?posix.normalize(posix.join(posix.dirname(from),path)):from;
+    const destination=routes.get(resolved+'#'+fragment)??(!fragment?defaults.get(resolved):null)??{page:resolved,anchor:fragment};
+    let target=posix.relative(posix.dirname(to),destination.page)||posix.basename(to);
+    if(destination.page===to)target='';
+    if(query)target+='?'+query;
+    if(destination.anchor)target+='#'+destination.anchor;
+    return `href="${esc(target||posix.basename(to))}"`;
+  });
+}
+export function familyLinkRewriter(audit){
+  const routes=new Map(audit.routes.map(({source,page,anchor})=>[source,{page,anchor}]));
+  return (html,page)=>rebase(html,page,page,routes);
+}
+function headings(body){return [...body.matchAll(/<h([2-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g)].filter(m=>!m[2].includes('data-original-proof-heading')).map(m=>({level:Number(m[1]),id:m[2].match(/\bid="([^"]+)"/)?.[1],title:m[3]}));}
+function normalizeHeadings(body){
+  // A compound source title is retained for fidelity and old anchors, while the
+  // family-specific page title supplies its visible replacement.
+  const first=/<h2\b([^>]*)>[\s\S]*?<\/h2>/.exec(body);
+  if(first&&!body.slice(0,first.index).replace(/<(?:section|div)\b[^>]*>/g,'').trim())body=body.slice(0,first.index)+body.slice(first.index).replace('<h2','<h2 data-original-proof-heading hidden aria-hidden="true"');
+  let previous=1;
+  return body.replace(/<h([2-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g,(_,old,attrs,content)=>{const level=Math.min(Number(old),previous+1);previous=level;return `<h${level}${attrs}>${content}</h${level}>`;});
+}
+function proofContexts(body,boundaries){
+  // A family paragraph may lie inside a shared SECTION or list. Re-create only
+  // those structural ancestors around it; the exact source stays between the
+  // integrity markers, and copied ancestors never create a second source ID.
+  const tokens=/<!--[\s\S]*?-->|<\/?([a-z][\w:-]*)\b[^>]*>/gi;
+  const voids=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+  const result=new Map(),stack=[];let next=tokens.exec(body);
+  for(const boundary of [...new Set(boundaries)].sort((a,b)=>a-b)){
+    while(next&&next.index<boundary){
+      if(tokens.lastIndex>boundary)throw Error('Proof boundary cuts an HTML tag at '+boundary);
+      if(next[1]){
+        const tag=next[1].toLowerCase();
+        if(!voids.has(tag)&&!next[0].endsWith('/>')){
+          if(next[0].startsWith('</')){const old=stack.pop();if(!old||old.tag!==tag)throw Error('Unbalanced source HTML near '+next.index+': '+tag);}
+          else stack.push({tag,opening:next[0]});
+        }
+      }
+      next=tokens.exec(body);
+    }
+    result.set(boundary,{before:stack.map(t=>t.opening.replace(/\s(?:id|aria-labelledby)="[^"]*"/g,'')).join(''),after:[...stack].reverse().map(t=>`</${t.tag}>`).join('')});
+  }
+  return result;
+}
+function preservedPart(part,content){
+  return `${part.contextBefore??''}<!--family-proof-begin-->${content}<!--family-proof-end-->${part.contextAfter??''}`;
+}
+function nav(base='../'){
+  return `<nav class="named-section-nav" aria-label="Family navigation"><a href="${base}proofs.html">Families and proofs</a><a href="${base}contributions.html#new-results">New results</a><a href="${base}scopes.html">Scope index</a><a href="${base}../named-polynomials.html">Catalogue</a><a href="${base}../methods.html">Methods</a></nav>`;
+}
+function catalogueRecords(html){
+  return [...html.matchAll(/<article\b[^>]*\bdata-named-entry[\s\S]*?<\/article>/g)].map(([body])=>{
+    const id=body.match(/\bid="item-([^"]+)"/)[1],title=body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1].replace(/<a[^>]*>|<\/a>/g,'');
+    const results=[...body.matchAll(/<div class="named-result">/g)].map(m=>{const r=elementRange(body,m.index);return body.slice(r.openEnd,r.endStart)});
+    const definitionStart=body.indexOf('<div class="named-definition">');
+    const definitionRange=definitionStart>=0?elementRange(body,definitionStart):null;
+    const definition=definitionRange?body.slice(definitionRange.openEnd,definitionRange.endStart):'';
+    return {id,title:plain(title),titleHtml:title,body,definition,results,topic:decode(body.match(/data-topic="([^"]*)"/)?.[1]??''),irr:body.match(/data-irr="([^"]+)"/)?.[1],gal:body.match(/data-gal="([^"]+)"/)?.[1],review:body.match(/data-review="([^"]+)"/)?.[1],proofs:[...body.matchAll(/href="(named-polynomials\/notes\/[^"#]+\.html)(?:#([^"]+))?"/g)].map(m=>({page:m[1],anchor:m[2]??''}))};
+  });
+}
+function mergeFamily(map,f){
+  f={...f,group:f.group==='basic-hypergeometric'?'q-orthogonal':f.group};
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.id))throw Error('Invalid family ID '+f.id);
+  const previous=map.get(f.id);
+  if(!previous){map.set(f.id,{...f,primary:[...(f.primary??[])],sections:[...(f.sections??[])],applicationNotes:[...(f.applicationNotes??[])],entryIds:[...(f.entryIds??[])],introHtml:f.introHtml??'',patterns:f.entryPattern?[f.entryPattern]:[],shared:[...(f.shared??[])],notes:[]});return;}
+  previous.primary.push(...(f.primary??[]));previous.sections.push(...(f.sections??[]));previous.entryIds.push(...(f.entryIds??[]));
+  previous.applicationNotes.push(...(f.applicationNotes??[]));
+  if(f.entryPattern)previous.patterns.push(f.entryPattern);
+  if(f.introHtml)previous.introHtml+='\n'+f.introHtml;
+  previous.shared.push(...(f.shared??[]));
+}
+const scopeLabels={'whole-family':'Whole families','finite-exceptions':'Whole families with finitely many exceptions','uniform-classification':'Uniform classifications','major-subfamily':'Substantial subfamilies'};
+
+function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false}={}){
+  const groups=Object.keys(scopeLabels).map(category=>({category,items:highlights.filter(h=>h.category===category)})).filter(g=>g.items.length);
+  const jumps=groups.map(g=>`<a href="#results-${g.category}">${scopeLabels[g.category]} (${g.items.length})</a>`).join('');
+  const sections=groups.map(({category,items})=>`<section class="named-result-group" id="results-${category}" aria-labelledby="results-${category}-title"><h2 id="results-${category}-title">${scopeLabels[category]} <span class="named-group-count">${items.length}</span></h2><div class="family-result-list">${items.map(h=>`<article class="family-highlight" data-highlight-id="${esc(h.id)}" data-highlight-category="${category}" data-family-id="${h.family}"><h3><a href="${base}named-polynomials/families/${h.family}.html">${esc(h.title)}</a></h3><p class="family-highlight-scope">${math(h.scope)}</p>${compact?'':`<dl class="family-result-status"><div><dt>Irreducibility / factorization</dt><dd>${math(h.irreducibility)}</dd></div><div><dt>Galois group</dt><dd>${math(h.galois)}</dd></div></dl>`}<p class="family-highlight-links">${h.proofs.map(p=>`<a href="${base}named-polynomials/notes/${p.slug}.html${p.anchor?'#'+p.anchor:''}">${esc(p.label??'Proof')}</a>`).join(' · ')}${compact?'':` · ${h.entryIds.map((id,i)=>`<a href="${base}named-polynomials.html#item-${id}">Catalogue${h.entryIds.length>1?' '+(i+1):''}</a>`).join(' · ')}`}</p></article>`).join('')}</div></section>`).join('');
+  const intro='<p class="family-selection">Complete theorems for a stated family or coefficient region, together with substantial uniform subfamilies. Each result retains its parameter range and base field. Irreducibility and the Galois group are assessed separately.</p>';
+  return asDetails?`<details class="named-reader named-at-glance" id="new-results"><summary>New results at a glance</summary>${intro}<nav class="named-group-nav" aria-label="Results by scope">${jumps}</nav>${sections}</details>`:`<section id="new-results" class="family-highlights"><h2>New results at a glance</h2>${intro}<nav class="named-group-nav" aria-label="Results by scope">${jumps}</nav>${sections}</section>`;
+}
+
+export async function organizeFamilies(context){
+  const {root,pages,titles,math}=context;
+  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
+  const highlightsData=JSON.parse(await readFile(new URL('content/family-highlights.json',root),'utf8'));
+  const highlights=Array.isArray(highlightsData)?highlightsData:highlightsData.highlights;
+  const families=new Map(),noteOwners=new Map(),routes=new Map(),defaults=new Map(),audit=[];
+  for(const c of configurations)for(const f of [...(c.families??[]),...(c.shared??[]).map(f=>({...f,group:'methods',kind:'method'}))])mergeFamily(families,f);
+  const records=catalogueRecords(pages['named-polynomials.html']());
+  const recordsById=new Map(records.map(r=>[r.id,r]));
+  const originalNotes=new Map(Object.entries(pages).filter(([p])=>/^named-polynomials\/notes\/[^/]+\.html$/.test(p)).map(([p,render])=>[p,{title:titles[p],html:render()}]));
+  const sourceRanges=new Map();
+  for(const f of families.values()){
+    f.primary=[...new Set(f.primary)];
+    for(const slug of f.primary){
+      if(!originalNotes.has(notePath(slug)))throw Error('Missing primary note '+slug+' for '+f.id);
+      const owners=noteOwners.get(notePath(slug))??[];if(!owners.includes(f.id))owners.push(f.id);noteOwners.set(notePath(slug),owners);
+    }
+    for(const s of f.sections){
+      if(!originalNotes.has(notePath(s.note)))throw Error('Missing split source '+s.note);
+      const r=sourceRanges.get(s.note)??[];r.push({...s,family:f.id});sourceRanges.set(s.note,r);
+    }
+  }
+  const splitTargets=new Map();
+  for(const [slug,selections] of sourceRanges){
+    const source=originalNotes.get(notePath(slug)),body=proofBody(source.html).html;
+    const selected=selections.map(s=>({...s,start:position(body,s),end:position(body,s,true)})).sort((a,b)=>a.start-b.start);
+    let cursor=0;const parts=[];
+    for(const s of selected){
+      if(s.start<cursor||s.end<=s.start)throw Error('Overlapping or empty proof range '+slug+' / '+s.family+' at '+s.from);
+      if(s.start>cursor)parts.push({start:cursor,end:s.start,page:notePath(slug),family:null});
+      const target=s.slug??`${s.family}-${slug}`;
+      if(target===slug)throw Error('A split note needs a distinct target: '+slug);
+      if(originalNotes.has(notePath(target)))throw Error('Split target already exists: '+target);
+      const page=notePath(target),prior=splitTargets.get(page);
+      if(prior&&prior.family!==s.family)throw Error('Two families own '+target);
+      const targetData=prior??{family:s.family,title:s.title??families.get(s.family).title+' — '+source.title,parts:[],intros:[]};
+      if(s.introHtml&&!targetData.intros.includes(s.introHtml))targetData.intros.push(s.introHtml);
+      const part={start:s.start,end:s.end,page,family:s.family,source:slug,html:body.slice(s.start,s.end)};
+      targetData.parts.push(part);splitTargets.set(page,targetData);parts.push(part);cursor=s.end;
+      for(const id of ids(part.html))routes.set(notePath(slug)+'#'+id,{page,anchor:id});
+    }
+    if(cursor<body.length)parts.push({start:cursor,end:body.length,page:notePath(slug),family:null});
+    const contexts=proofContexts(body,parts.flatMap(p=>[p.start,p.end]));
+    for(const p of parts){p.contextBefore=contexts.get(p.start).before;p.contextAfter=contexts.get(p.end).after;}
+    const restored=parts.map(p=>body.slice(p.start,p.end)).join('');
+    if(restored!==body)throw Error('Proof partition is not lossless: '+slug);
+    audit.push({source:slug,sha256:hash(body),expressions:expressions(body).length,parts:parts.map(p=>{const content=body.slice(p.start,p.end);return {start:p.start,end:p.end,page:p.page,family:p.family,sha256:hash(content),fingerprint:proofFingerprint(content),expressions:expressions(content).length,mathSha256:hash(expressions(content).join('\n')),anchors:ids(content)}})});
+    const owners=[...new Set(selected.map(s=>s.family))];noteOwners.set(notePath(slug),owners);
+    const wholeId=proofBody(source.html).opening.match(/\bid="([^"]+)"/)?.[1];
+    const leftover=parts.filter(p=>!p.family).map(p=>`<div data-proof-source="${slug}" data-proof-start="${p.start}">${preservedPart(p,body.slice(p.start,p.end))}</div>`).join('');
+    const moved=[...routes].filter(([key])=>key.startsWith(notePath(slug)+'#'));
+    const links=owners.map(id=>`<li><a href="../families/${id}.html">${esc(families.get(id).title)}</a><ul>${[...new Set(selected.filter(s=>s.family===id).map(s=>s.slug??`${id}-${slug}`))].map(target=>`<li><a href="${target}.html">${esc(splitTargets.get(notePath(target)).title)}</a></li>`).join('')}</ul></li>`).join('');
+    const aliases=moved.map(([key,d])=>`<span id="${esc(key.split('#')[1])}" data-moved-proof="${esc(posix.basename(d.page)+'#'+d.anchor)}"></span>`).join('');
+    const title='Family notes from '+source.title.replace(/^(?:Further |New |Complete )/,'');
+    const content=`<div class="container narrow page-content family-compatibility" data-family-compatibility>${nav()}<p>The results formerly collected here are now organized by family. Existing section links open the corresponding proof.</p><ul class="family-moved-list">${links}</ul>${aliases}<details class="family-source-context"><summary>Shared setup and source references</summary><div class="named-proof-body"${wholeId?` id="${wholeId}"`:''}>${leftover}</div></details></div>`;
+    pages[notePath(slug)]=finished(pageBuilder(context,notePath(slug),title,'Find the family statement, its exact scope, and the proof at its current location.',content,'Proof correspondence'));
+    titles[notePath(slug)]=title;
+  }
+  for(const [page,target] of splitTargets){
+    const f=families.get(target.family);f.notes.push(page);noteOwners.set(page,[f.id]);
+    const bodies=target.parts.map(p=>`<div class="family-proof-section" data-proof-source="${p.source}" data-proof-start="${p.start}">${preservedPart(p,normalizeHeadings(rebase(p.html,notePath(p.source),page,routes,defaults)))}</div>`).join('\n');
+    const contents=headings(bodies).filter(h=>h.id&&h.level===2).map(h=>`<li><a href="#${h.id}">${h.title}</a></li>`).join('');
+    const shared=[...new Set(target.parts.map(p=>p.source))];
+    const setup=shared.map(slug=>`<a href="${slug}.html">Shared setup and source references</a>`).join(' · ');
+    const intro=target.intros.length?`<aside class="family-note-setup prose-page">${math(target.intros.join('\n'))}</aside>`:'';
+    const dependencies=[...new Set(f.shared)].map(id=>`<a href="../families/${id}.html">${esc(families.get(id)?.title??id)}</a>`).join(' · ');
+    const body=`<div class="container narrow page-content">${nav()}<p class="family-breadcrumb"><a href="../families/${f.id}.html">${esc(f.title)}: results and proof guide</a></p>${intro}${contents?`<nav class="named-note-toc" aria-label="Proof contents"><h2>Contents</h2><ul>${contents}</ul></nav>`:''}<div class="prose-page named-prose named-proof-body">${bodies}</div>${dependencies?`<p class="family-proof-context"><strong>Shared methods.</strong> ${dependencies}</p>`:''}<p class="family-proof-context">${setup}</p></div>`;
+    pages[page]=finished(pageBuilder(context,page,target.title,'Statements, exceptions and proofs for '+f.title+'.',body,'Family proof note'));titles[page]=target.title;
+  }
+  // Whole-family chapters are owned explicitly or by a declared prefix rule.
+  for(const [page,source] of originalNotes){
+    if(sourceRanges.has(posix.basename(page,'.html')))continue;
+    const slug=posix.basename(page,'.html');
+    if(!noteOwners.has(page))for(const c of configurations)for(const rule of c.noteRules??[]){
+      if(new RegExp(rule.pattern).test(slug)){if(!families.has(rule.family))throw Error('Unknown rule family '+rule.family);noteOwners.set(page,[rule.family]);break;}
+    }
+    for(const id of noteOwners.get(page)??[])families.get(id).notes.push(page);
+  }
+  // A common proof may serve distinct polynomial constructions. Give each
+  // construction its own exact statement and deduction, while keeping the
+  // shared argument at one canonical location.
+  for(const f of families.values())for(const note of f.applicationNotes){
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(note.slug)||!note.title||!note.bodyHtml)throw Error('Invalid application note for '+f.id);
+    const page=notePath(note.slug);if(pages[page])throw Error('Duplicate application note '+note.slug);
+    const body=`<div class="container narrow page-content">${nav()}<p class="family-breadcrumb"><a href="../families/${f.id}.html">${esc(f.title)}: results and proof guide</a></p><div class="prose-page named-prose named-proof-body">${math(note.bodyHtml)}</div></div>`;
+    pages[page]=finished(pageBuilder(context,page,note.title,'Exact family statement and deduction from the shared proof.',body,'Family proof note'));
+    titles[page]=note.title;noteOwners.set(page,[f.id]);f.notes.push(page);f.primary.push(note.slug);
+  }
+  // Proof references identify most records; explicit rules resolve shared proofs.
+  const recordOwners=new Map();
+  for(const f of families.values())for(const id of f.entryIds){if(!recordsById.has(id))throw Error('Unknown family record '+id);const list=recordOwners.get(id)??[];list.push(f.id);recordOwners.set(id,[...new Set(list)]);}
+  for(const r of records){
+    if(!recordOwners.has(r.id)){
+      const matches=[...families.values()].filter(f=>f.patterns.some(pattern=>new RegExp(pattern).test(r.id)));
+      if(matches.length)recordOwners.set(r.id,matches.map(f=>f.id));
+    }
+    if(!recordOwners.has(r.id)){
+      const counts=new Map();for(const p of r.proofs){const route=routes.get(p.page+'#'+p.anchor);const owners=route?noteOwners.get(route.page):noteOwners.get(p.page);for(const id of owners??[])if(families.get(id).kind!=='method')counts.set(id,(counts.get(id)??0)+1);}
+      const sorted=[...counts].sort((a,b)=>b[1]-a[1]);if(sorted.length&&(!sorted[1]||sorted[0][1]>sorted[1][1]))recordOwners.set(r.id,[sorted[0][0]]);
+    }
+  }
+  for(const h of highlights){
+    if(!families.has(h.family))throw Error('Unknown highlighted family '+h.family);
+    if(!Object.hasOwn(scopeLabels,h.category))throw Error('Invalid highlight scope '+h.id);
+    if(!h.reason||!h.scope||!h.irreducibility||!h.galois)throw Error('Incomplete highlight '+h.id);
+    for(const id of h.entryIds){if(!recordsById.has(id))throw Error('Unknown highlight record '+id);if(recordsById.get(id).review==='Source checked'&&recordsById.get(id).irr==='Claimed')throw Error('Unproved manuscript in highlights: '+id);const owners=recordOwners.get(id)??[];recordOwners.set(id,[...new Set([h.family,...owners])]);}
+    for(const p of h.proofs){
+      if(!pages[notePath(p.slug)])throw Error('Missing highlight proof '+p.slug);
+      const route=p.anchor?routes.get(notePath(p.slug)+'#'+p.anchor):null;
+      if(route){p.slug=posix.basename(route.page,'.html');p.anchor=route.anchor;}
+      else if(sourceRanges.has(p.slug)){
+        const destination=[...splitTargets].find(([,t])=>t.family===h.family&&t.parts.some(part=>part.source===p.slug));
+        if(destination){p.slug=posix.basename(destination[0],'.html');if(p.anchor&&!ids(pages[destination[0]]()).includes(p.anchor))delete p.anchor;}
+      }
+    }
+  }
+  const groups=new Map();
+  const earlier=new Map(configurations.flatMap(c=>(c.superseded??[]).map(s=>[s.note,s])));
+  const groupTitles={orthogonal:'Classical orthogonal families','q-orthogonal':'Basic hypergeometric families',taylor:'Taylor and factorial sections',arithmetic:'Arithmetic and sparse families',combinatorial:'Combinatorial families',graphs:'Graph polynomials',dynamics:'Dynamics and knot polynomials',geometry:'Geometric families','finite-fields':'Finite fields and modular families',random:'Random polynomials and matrices',methods:'Shared proof methods',sources:'Sources and verification'};
+  for(const f of families.values()){
+    f.primary=f.primary.flatMap(slug=>sourceRanges.has(slug)?[...splitTargets].filter(([,t])=>t.family===f.id&&t.parts.some(p=>p.source===slug)).map(([page])=>posix.basename(page,'.html')):[slug]);
+    f.primary.push(...highlights.filter(h=>h.family===f.id).flatMap(h=>h.proofs.map(p=>p.slug)));
+    f.primary=[...new Set(f.primary)].filter(slug=>pages[notePath(slug)]);
+    f.notes=[...new Set([...f.primary.map(notePath),...f.notes])].filter(p=>!sourceRanges.has(posix.basename(p,'.html')));
+    f.records=records.filter(r=>recordOwners.get(r.id)?.includes(f.id));
+    const group=f.group??'arithmetic';if(!groups.has(group))groups.set(group,[]);groups.get(group).push(f);
+    if(f.kind==='method'&&!f.notes.length&&!f.records.length)continue;
+    const current=highlights.filter(h=>h.family===f.id);
+    const latest=current.length?`<section class="family-current"><h2>Current complete and uniform results</h2>${current.map(h=>`<article><h3>${esc(h.title)}</h3><p>${math(h.scope)}</p><dl class="family-result-status"><div><dt>Irreducibility / factorization</dt><dd>${math(h.irreducibility)}</dd></div><div><dt>Galois group</dt><dd>${math(h.galois)}</dd></div></dl><p class="family-highlight-links">${h.proofs.map(p=>`<a href="../notes/${p.slug}.html${p.anchor?'#'+p.anchor:''}">${esc(p.label??'Proof')}</a>`).join(' · ')}</p></article>`).join('')}</section>`:'';
+    const isEarlier=p=>{
+      const sources=splitTargets.get(p)?.parts.map(part=>part.source)??[posix.basename(p,'.html')];
+      return sources.some(slug=>{
+        const superseded=earlier.get(slug);if(!superseded)return false;
+        if(slug==='all-shape-meixner-powers'&&f.id!=='meixner')return false;
+        return [superseded.by].flat().some(replacement=>sourceRanges.has(replacement)?[...splitTargets.values()].some(t=>t.family===f.id&&t.parts.some(part=>part.source===replacement)):(noteOwners.get(notePath(replacement))??[]).includes(f.id));
+      });
+    };
+    const highlightedNotes=[...new Set(current.flatMap(h=>h.proofs.map(p=>notePath(p.slug))))];
+    const preferred=f.notes.filter(p=>f.primary.includes(posix.basename(p,'.html'))&&!isEarlier(p));
+    const visibleNotes=highlightedNotes.length?highlightedNotes:(preferred.length?preferred:f.notes.filter(p=>!isEarlier(p))).slice(0,5);
+    const moreNotes=f.notes.filter(p=>!visibleNotes.includes(p));
+    const proofItem=p=>`<li><a href="../notes/${posix.basename(p)}">${esc(titles[p])}</a></li>`;
+    const proofList=visibleNotes.map(proofItem).join('');
+    const earlierList=moreNotes.map(proofItem).join('');
+    const entries=f.records.map(r=>`<details class="family-scope-record" id="scope-${r.id}"><summary><span>${r.titleHtml}</span><span class="family-scope-badges"><span class="named-status status-${r.irr.toLowerCase().replaceAll(' ','-')}">Irreducibility: ${esc(r.irr)}</span><span class="named-status status-${r.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(r.gal)}</span></span></summary><div class="family-record-definition">${r.definition.replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/,'')}</div><div class="family-result-status">${r.results.map(result=>`<div class="named-result">${result}</div>`).join('')}</div><p><a href="named-polynomials.html#item-${r.id}">Catalogue entry, proof links and references</a></p></details>`).join('');
+    const page=familyPath(f.id),summary=f.summary??`Irreducibility, factorization and Galois groups for ${f.title}, with the field and parameter range stated for each result.`;
+    const sharedLinks=[...new Set(f.shared)].map(id=>{if(!families.has(id))throw Error('Missing shared method '+id);return `<li><a href="${id}.html">${esc(families.get(id).title)}</a></li>`}).join('');
+    const content=`<div class="container narrow page-content family-page" data-family="${f.id}">${nav()}${f.introHtml?`<div class="prose-page family-intro">${math(f.introHtml)}</div>`:''}${latest}${entries?`<section id="family-scopes"><h2>Results and exact scopes</h2><p>Open a record for its definition, base field, exceptional cases and separate conclusions.</p>${rebase(entries,'named-polynomials.html',page,routes,defaults)}</section>`:''}<section id="family-proofs"><h2>Proofs and supporting arguments</h2><ol class="family-proof-list">${proofList||'<li>See the catalogue records above for the cited sources.</li>'}</ol>${earlierList?`<details class="family-earlier-proofs"><summary>Further arguments, earlier proofs and smaller ranges (${moreNotes.length})</summary><ol class="family-proof-list">${earlierList}</ol></details>`:''}</section>${sharedLinks?`<section><h2>Shared methods used here</h2><ul>${sharedLinks}</ul></section>`:''}</div>`;
+    pages[page]=finished(pageBuilder(context,page,f.title,summary,content,f.kind==='method'?'Shared proof method':'Polynomial family'));titles[page]=f.title;
+  }
+  const familyGroups=[...groups].filter(([id])=>!['methods','sources'].includes(id));
+  const groupNav=familyGroups.map(([id,fs])=>`<a href="#family-group-${id}">${esc(groupTitles[id]??id)} (${fs.length})</a>`).join('');
+  const directory=familyGroups.map(([id,fs])=>`<section class="family-directory-group" id="family-group-${id}" data-family-group><h2>${esc(groupTitles[id]??id)}</h2><ul class="family-directory-list">${fs.sort((a,b)=>a.title.localeCompare(b.title,'en')).map(f=>`<li data-family-card data-search="${esc([f.title,...f.records.map(r=>r.title)].join(' '))}"><a href="families/${f.id}.html">${esc(f.title)}</a><span>${f.records.length} scoped record${f.records.length===1?'':'s'} · ${f.notes.length} proof note${f.notes.length===1?'':'s'}</span></li>`).join('')}</ul></section>`).join('');
+  const methods=(groups.get('methods')??[]).map(f=>`<li><a href="families/${f.id}.html">${esc(f.title)}</a></li>`).join('');
+  const sourceSlugs=new Set(configurations.flatMap(c=>c.sourceNotes??[]));
+  const unassigned=[...originalNotes].filter(([p])=>!noteOwners.has(p)&&!sourceSlugs.has(posix.basename(p,'.html')));
+  const support=[...sourceSlugs].map(slug=>`<li><a href="notes/${slug}.html">${esc(titles[notePath(slug)])}</a></li>`).join('');
+  const proofContent=`<div class="container page-content family-directory">${nav('')}<div class="family-directory-intro"><p>Choose a family to read its current statements, exact parameter ranges, proofs and unresolved Galois questions.</p><form class="family-search" data-family-search role="search"><label for="family-query">Find a family</label><input id="family-query" type="search" placeholder="Laguerre, necklace, graph, q-Jacobi…" autocomplete="off"><p data-family-count role="status" aria-live="polite"></p></form></div><nav class="named-group-nav family-directory-jumps" aria-label="Family groups">${groupNav}</nav>${directory}<section id="shared-methods"><h2>Shared proof methods</h2><ul class="family-method-list">${methods}</ul><p><a href="../methods.html">Methods and their source comparisons</a></p></section><details class="family-source-directory"><summary>Verification guides and source correspondence</summary><ul>${support}</ul></details></div>`;
+  pages['named-polynomials/proofs.html']=finished(pageBuilder(context,'named-polynomials/proofs.html','Families and proofs',`${familyGroups.reduce((n,[,fs])=>n+fs.length,0)} family guides organize the statements and proof notes by mathematical family.`,proofContent));titles['named-polynomials/proofs.html']='Families and proofs';
+  const oldContributions=pages['named-polynomials/contributions.html']();
+  const methodStart=oldContributions.indexOf('<section class="named-reader" id="uniform-methods-panel"');
+  const methodPanel=methodStart>=0?oldContributions.slice(methodStart,elementRange(oldContributions,methodStart).end):'';
+  const contributionContent=`<div class="container page-content family-contributions">${nav('')}${highlightMarkup(highlights,{base:'../',math})}<section class="family-highlight-policy" id="selection-policy"><h2>What belongs in this list</h2><p>A complete result settles the stated irreducibility, factorization or Galois question over its whole specified family. Finitely exceptional theorems list their exceptions. Uniform coefficient regions and major subfamilies retain their defining restrictions. Isolated examples, finite certificate lists, provisional claims and smaller partial ranges are recorded on their family pages.</p><p>The list concerns the mathematical scope proved here; it makes no claim of historical priority. Each proof retains its attribution and published inputs.</p></section>${methodPanel}<p><a href="../methods.html">All methods at a glance</a> · <a href="proofs.html">Every family and proof</a></p></div>`;
+  pages['named-polynomials/contributions.html']=finished(pageBuilder(context,'named-polynomials/contributions.html','New results by family','Complete families, exact classifications and substantial uniform subfamilies, with independent irreducibility and Galois conclusions.',contributionContent));titles['named-polynomials/contributions.html']='New results by family';
+  let catalogue=pages['named-polynomials.html']();
+  const oldIndex=catalogue.indexOf('<details class="named-reader named-at-glance" id="new-results"');
+  if(oldIndex<0)throw Error('Missing old result list');
+  const oldRange=elementRange(catalogue,oldIndex);
+  catalogue=catalogue.slice(0,oldIndex)+highlightMarkup(highlights,{math,compact:true,asDetails:true})+catalogue.slice(oldRange.end);
+  catalogue=catalogue.replace(/<aside class="named-latest-result"><p><strong>Uniform classifications\.<\/strong>[\s\S]*?<\/aside>/,'<aside class="named-reader family-catalogue-guide"><h2>Read by family</h2><p><a href="named-polynomials/proofs.html">Family guides and proofs</a> bring together current theorems, earlier arguments and open questions. The <a href="named-polynomials/contributions.html#new-results">new-results list</a> selects complete classifications and substantial uniform scopes.</p></aside>');
+  for(const r of records){const owners=recordOwners.get(r.id)??[];if(!owners.length)continue;const links=owners.map(id=>`<a href="named-polynomials/families/${id}.html">${esc(families.get(id).title)}: ${families.get(id).kind==='method'?'method':'family'} guide</a>`).join(' · ');if(links)catalogue=catalogue.replace(r.body,r.body.replace('<div class="named-entry-footer">',`<div class="named-entry-footer"><p class="named-family-guide">${links}</p>`));}
+  pages['named-polynomials.html']=finished(catalogue);
+  const scopeContent=`<div class="container page-content family-scope-index">${nav('')}<p>Browse the family guide for the full statement, base field, exceptional factors and proof. “Proved” in one column does not change the other column.</p><div class="table-scroll"><table><thead><tr><th>Family and scope</th><th>Irreducibility / factorization</th><th>Galois group</th></tr></thead><tbody>${highlights.map(h=>`<tr><th scope="row"><a href="families/${h.family}.html">${esc(h.title)}</a><p>${math(h.scope)}</p></th><td>${math(h.irreducibility)}</td><td>${math(h.galois)}</td></tr>`).join('')}</tbody></table></div><p><a href="proofs.html">All family guides</a> include partial results, manuscript claims and finite examples with their own labels.</p></div>`;
+  pages['named-polynomials/scopes.html']=finished(pageBuilder(context,'named-polynomials/scopes.html','Family scope index','Exact scope of the complete and substantial uniform classifications.',scopeContent));titles['named-polynomials/scopes.html']='Family scope index';
+  // The frequently cited scope URL now opens the current family index. Its
+  // dated comparison is retained once as an explicitly historical source record.
+  const oldScope=notePath('uniform-families-scope-index');
+  const scopeSource='named-polynomials/source-records/uniform-families-scope-index.html';
+  const sourceHTML=originalNotes.get(oldScope).html;
+  const scopeSourceBody=proofBody(sourceHTML).html;
+  pages[scopeSource]=finished(pageBuilder(context,scopeSource,'Source correspondence for the uniform-family reports','The original comparison with the catalogue snapshot of 11 December 2026.',`<div class="container narrow page-content">${nav()}<p><a href="../scopes.html">Read the current family scope index</a>.</p><div class="named-prose named-proof-body">${rebase(scopeSourceBody,oldScope,scopeSource,routes,defaults)}</div></div>`,'Source record'));titles[scopeSource]='Uniform-family source correspondence';
+  const scopeAliases=ids(scopeSourceBody).map(id=>`<span id="${id}" data-moved-proof="../scopes.html"></span>`).join('');
+  pages[oldScope]=finished(pageBuilder(context,oldScope,'Family scope index','Complete classifications and substantial uniform results, organized by family.',`<div data-family-compatibility>${scopeAliases}${rebase(scopeContent,'named-polynomials/scopes.html',oldScope,routes,defaults)}<div class="container narrow"><p><a href="../source-records/uniform-families-scope-index.html">Original report correspondence and source record</a></p></div></div>`));titles[oldScope]='Family scope index';
+  // The current review summarizes the release. Historical comparisons are
+  // preserved in one archive instead of repeating every catalogue statement.
+  const oldReview=pages['named-polynomials/review.html']();
+  const reviewHistory='named-polynomials/review-history.html';
+  pages[reviewHistory]=finished(oldReview.replace(/(<link rel="canonical" href=")[^"]+/,`$1${new URL(reviewHistory,context.siteURL).href}`).replace(/(<meta property="og:url" content=")[^"]+/,`$1${new URL(reviewHistory,context.siteURL).href}`));titles[reviewHistory]='Earlier editorial reviews';
+  const determinationTable=oldReview.match(/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/)?.[0];
+  const reviewContent=`<div class="container narrow page-content prose-page">${nav('')}<h2>Family organization and scope review</h2><p>The edition of 12 December 2026 organizes the ${records.length} scoped catalogue records by mathematical family. ${sourceRanges.size} mixed proof notes have been separated into ${splitTargets.size} family and method notes. The original proof text, formulas, exceptional cases and source references are preserved; the previous URLs lead to the corresponding arguments.</p><h2>Selection of prominent results</h2><p>The <a href="contributions.html#new-results">${highlights.length} selected results</a> cover complete families, finitely exceptional families, full coefficient regions, or substantial uniform subfamilies. Partial statements, finite examples and proposed theorems remain in their family pages. A complete irreducibility theorem is assessed independently of its Galois-group status.</p><h2>Current catalogue determinations</h2><div class="table-scroll">${determinationTable}</div><h2>Proof and source verification</h2><p>The mathematical sources and finite certificates retain their existing verification requirements. The organization check additionally compares every moved proof interval, its formulas and anchors with the original rendered argument, and checks the compatibility links. The <a href="sources.html">source register</a> records attribution; the <a href="review-history.html">earlier editorial reviews</a> retain their dated proof assessments and literature comparisons.</p><p><a href="proofs.html">Families and proofs</a> · <a href="scopes.html">Exact scopes</a> · <a href="../methods.html">Methods</a></p></div>`;
+  pages['named-polynomials/review.html']=finished(pageBuilder(context,'named-polynomials/review.html','Review and verification','Mathematical scopes, source attribution and preservation of the family proofs.',reviewContent));titles['named-polynomials/review.html']='Review and verification';
+  // Old report indexes become source correspondence, never competing main views.
+  for(const slug of sourceSlugs){if(slug==='uniform-families-scope-index')continue;const page=notePath(slug);if(!pages[page])throw Error('Missing source guide '+slug);let html=pages[page]();html=html.replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)">)/,'$1<aside class="named-reader family-source-notice"><p><a href="../proofs.html">Browse by family</a> · <a href="../scopes.html">Current scope index</a>. This page preserves the source report and its proof correspondence.</p></aside>');pages[page]=finished(html);}
+  for(const [page,source] of originalNotes){if(sourceRanges.has(posix.basename(page,'.html'))||sourceSlugs.has(posix.basename(page,'.html')))continue;const owners=noteOwners.get(page)??[];if(!owners.length)continue;let html=pages[page]();const links=owners.map(id=>`<a href="../families/${id}.html">${esc(families.get(id).title)}</a>`).join(' · ');html=html.replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)">)/,`$1<nav class="family-breadcrumb" aria-label="Family guide">${links} · <a href="../proofs.html">All families</a></nav>`);html=html.replace(/<p class="eyebrow">Proof notes · [^<]+<\/p>/,'<p class="eyebrow">Family proof note</p>');pages[page]=finished(html);}
+  for(const [page,render] of Object.entries(pages))pages[page]=finished(rebase(render(),page,page,routes,defaults));
+  const report={date:'2026-12-12',originalNotes:originalNotes.size,splitSources:sourceRanges.size,splitNotes:splitTargets.size,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
+  await mkdir(new URL('.build/',root),{recursive:true});await writeFile(new URL('.build/family-organization-audit.json',root),JSON.stringify(report,null,2)+'\n');
+  console.log(`Organized ${report.families} families; split ${report.splitSources} composite notes into ${report.splitNotes} family notes; curated ${report.highlights} results.`);
+  return report;
+}

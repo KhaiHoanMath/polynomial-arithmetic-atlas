@@ -3,17 +3,40 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 11 December
-2026 contains 76 articles, 120 questions, 527 references, and 20 connected diagrams
+methods, examples, and annotated sources. The edition updated on 12 December
+2026 contains 78 articles, 121 questions, 537 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
 
+## Read by polynomial family
+
+The current edition organizes **647 scoped catalogue records** into **247 family
+guides**, with **40 shared-method guides** and **637 proof notes**. The editorial
+split separates **92 mixed sources into 430 family and method notes**, with
+additional precise application notes where several families use one common
+argument. The record count and the independent mathematical status columns are
+unchanged; the larger note count reflects the new organization.
+
+- [Families and proofs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html): searchable family guides, exact scopes, current proofs, and earlier arguments.
+- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results): 73 selected results, covering whole families, finitely exceptional families, uniform classifications, and substantial subfamilies.
+- [Family scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html): parameter fields, exceptions, irreducibility, and Galois conclusions in separate columns.
+
+Partial ranges, isolated finite certificates, and provisional claims remain in
+their family guides. Complete irreducibility does not imply a complete Galois
+determination. A shared proof is kept once and linked from each exact family
+application. Existing proof URLs retain their section destinations.
+
+The [organization guide](docs/family-organization.md) describes the data model
+and editorial rules. The [review](literature/reviews/2026-12-12-family-organization.md)
+records the mathematical scope checks and preservation tests. Earlier edition
+summaries below describe their own dated snapshots.
+
 ## Further composition theorems and exact arithmetic exceptions
 
 The two further reviewed reports add **45 proof chapters and 53 scoped
-catalogue records**, and extend **33 existing records**. The current website
-contains **593 scoped records, 266 proof chapters and 372 HTML pages**.
+catalogue records**, and extend **33 existing records**. That edition contained
+**593 scoped records, 266 proof chapters and 372 HTML pages**.
 The [composition overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/further-composition-families.html)
 and [arithmetic overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/further-arithmetic-families.html)
 lead to the complete statements, proofs and exceptional factors.

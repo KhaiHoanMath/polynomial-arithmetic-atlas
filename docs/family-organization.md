@@ -1,0 +1,123 @@
+# Family organization and editorial policy
+
+The public reading order is family, exact scope, proof, and shared method.
+Report chronology belongs in the source correspondence and review history.
+
+## Canonical pages
+
+- `named-polynomials/proofs.html` is the searchable directory of family guides.
+- `named-polynomials/families/<id>.html` collects one family's definitions,
+  parameter fields, results, unresolved questions, and proof routes.
+- `named-polynomials/notes/<slug>.html` contains a family proof or a shared
+  argument. A family application states its own normalization and hypotheses
+  before invoking a shared result.
+- `named-polynomials/contributions.html#new-results` is the curated result list.
+- `named-polynomials/scopes.html` compares exact scopes and conclusions.
+- Old composite-note URLs are correspondence pages. Their existing section
+  anchors route to the argument's current location. The old uniform scope URL
+  opens the current index; its original dated comparison is retained once under
+  `source-records/`.
+
+## What belongs in “New results at a glance”
+
+The highlight registry accepts exactly four categories:
+
+| Category | Requirement |
+|---|---|
+| `whole-family` | The stated question is settled throughout the specified family. |
+| `finite-exceptions` | The theorem is uniform outside an explicitly described finite exceptional set, whose factorization or status is supplied. |
+| `uniform-classification` | The whole stated coefficient region or parameter class has an exact classification, including reducible, degenerate, and unit cases. |
+| `major-subfamily` | The scope is a substantial uniform subfamily with a clear mathematical reason for separate treatment. |
+
+Eligibility concerns the question actually settled. Complete irreducibility
+does not require a complete Galois theorem, and does not promote the Galois
+status. Each card states those conclusions separately.
+
+Small finite examples, isolated certificates, narrow exceptional subfamilies,
+partial bounds, and provisional claims stay on their family pages. Being
+unbounded in one iteration parameter does not automatically make a small finite
+seed list a substantial subfamily. A record's `Proved` label alone is not a
+selection rule. The list does not establish historical priority.
+
+## Editorial inputs
+
+`content/family-organization.json`, `family-organization-classical.json`, and
+`family-organization-q.json` define family ownership and shared methods.
+Records with the same family ID are merged. Each family may declare:
+
+- `entryIds` for exact catalogue ownership, and `entryPattern` for a controlled
+  identifier prefix. Exact ownership takes precedence over pattern inference.
+- `primary` for original single-family proof notes or composite source notes
+  whose selected family sections become primary candidates.
+- `sections` for source intervals. `from` and `to` refer to existing element IDs;
+  `null` denotes the beginning or end of the original proof body. A unique
+  `fromMatch` or `toMatch` is available for an unlabelled paragraph boundary.
+- `introHtml` and section-level `introHtml` for local definitions, base fields,
+  normalizations, and links to required lemmas.
+- `shared` for method-guide IDs used by the family.
+- `applicationNotes`, each with `slug`, `title`, and `bodyHtml`, when a common
+  theorem needs separate exact family statements and deductions. The generator
+  owns these new notes automatically; their slugs do not belong in `primary`.
+
+The `shared` top-level array defines methods. A common proof is preserved once;
+do not duplicate its intervals into several family notes. The `superseded`
+metadata identifies older proof scopes, with specific exceptions retained for
+coordinate changes that do not preserve a parameter-power assertion.
+
+`content/family-highlights.json` is a deliberate editorial registry. Every
+entry has a family, category, selection reason, exact scope, separate
+irreducibility and Galois conclusions, catalogue IDs, and proof links. Do not
+construct this list by mechanically selecting all records with `Proved` in a
+status column.
+
+## Mathematical boundaries
+
+Every new statement or application must make these distinctions explicit when
+they matter:
+
+1. A transcendental parameter versus a numerical specialization.
+2. The rational coefficient field, a complex-constant function field, and an
+   algebraic closure of the full parameter field.
+3. The original polynomial, a forced residual, a power composition, and a
+   rational substitution after clearing denominators.
+4. Irreducibility, full factorization, separability, and the action on all roots.
+5. The original Galois group versus a larger composed root set.
+6. An all-index theorem versus a certificate through a finite index.
+
+A split proof must not begin with undefined “as above” notation. Supply the
+normalization and an exact dependency link. Keep exceptional factors, units,
+and degree-one cases visible in the stated scope. For example, the two elliptic
+polynomial constructions use different scalar kernels, even though the torsion
+image is a common input.
+
+## Preservation and verification
+
+The original source HTML and manuscripts are immutable inputs. The organizer
+partitions the already rendered proof bodies into nonoverlapping intervals and
+checks exact reconstruction before writing pages. Each interval appears once,
+with its source and offset recorded in the generated HTML.
+
+An interval inside a section or list receives only the structural ancestor tags
+needed for valid HTML. Copied ancestors have no IDs. Integrity markers enclose
+the exact original interval. Presentation may rebase links, normalize heading
+levels, or hide a redundant compound source heading whose ID remains present;
+it may not change proof prose or formulas.
+
+After every relevant change run:
+
+```sh
+npm run build
+npm run check
+node --test scripts/*.test.mjs
+```
+
+The build creates `.build/family-organization-audit.json`. The migration tests
+check complete source partitions, unique interval locations, proof fingerprints,
+ordered TeX expressions, all anchors, ancestor-wrapper integrity, legacy
+destinations, and direct internal routing. Both CI workflows run the generated
+catalogue and migration tests after the build. Existing mathematical
+certificate and manuscript-fidelity jobs remain required.
+
+The deployment contains rendered pages and display assets. Source inputs,
+manuscripts, certificates, audit JSON, and downloadable exports are not public
+website assets.
