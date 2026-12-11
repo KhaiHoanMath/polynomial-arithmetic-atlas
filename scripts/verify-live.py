@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 """Compare deployed pages and display assets; check withdrawn export paths."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 import os
 import json
+import math
 import sys
 import time
 
@@ -104,11 +108,63 @@ REMOVED.extend(("scripts/completed-family-editions.mjs",
                 "scripts/render-uniform-family-manuscripts.py"))
 REMOVED = list(dict.fromkeys(REMOVED))
 
+
+class RequestPacer:
+    """Bound aggregate request frequency and share a server-requested pause."""
+
+    def __init__(self, interval=0.25, clock=None, sleep=None):
+        self.interval = interval
+        self.clock = clock or time.monotonic
+        self.sleep = sleep or time.sleep
+        self.lock = Lock()
+        self.next_request = 0.0
+        self.not_before = 0.0
+
+    def take(self):
+        while True:
+            with self.lock:
+                now = self.clock()
+                delay = max(self.next_request, self.not_before) - now
+                if delay <= 0:
+                    self.next_request = now + self.interval
+                    return
+            # Recheck the shared deadline: another in-flight request may have
+            # received a Retry-After response while this worker was waiting.
+            self.sleep(min(delay, 1.0))
+
+    def postpone(self, seconds):
+        with self.lock:
+            self.not_before = max(self.not_before, self.clock() + seconds)
+
+
+PACER = RequestPacer()
+
+
+def retry_after(headers, attempt):
+    """Honor either Retry-After form; use a shared backoff if it is absent."""
+    value = headers.get("Retry-After") if headers else None
+    if value:
+        try:
+            seconds = float(value)
+            if math.isfinite(seconds) and seconds >= 0:
+                return seconds
+        except ValueError:
+            try:
+                date = parsedate_to_datetime(value)
+                if date.tzinfo is None:
+                    date = date.replace(tzinfo=timezone.utc)
+                return max(0.0, date.timestamp() - time.time())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return min(60 * 2 ** attempt, 300)
+
+
 def check(item):
     relative, expected = item
     url = urljoin(BASE, relative) + "?release=" + REVISION
     reason = ""
     for attempt in range(5):
+        PACER.take()
         try:
             request = Request(url, headers={"Cache-Control": "no-cache"})
             with urlopen(request, timeout=20) as response:
@@ -121,8 +177,17 @@ def check(item):
                     reason = "deployed file differs from the build"
         except HTTPError as error:
             if expected is None and error.code == 404:
+                error.close()
                 return None
             reason = "HTTP " + str(error.code)
+            if error.code == 429:
+                delay = retry_after(error.headers, attempt)
+                PACER.postpone(delay)
+                print(f"Rate limit: pausing all requests for {delay:.1f}s.",
+                      file=sys.stderr, flush=True)
+                error.close()
+                continue
+            error.close()
         except (URLError, TimeoutError, OSError) as error:
             reason = str(error)
         if attempt < 4:
@@ -138,10 +203,21 @@ def main():
     if not pages:
         raise SystemExit("No built HTML to verify.")
     tasks = pages + display_assets + [(path, None) for path in REMOVED]
+    failures = []
+    print(f"Checking {len(pages)} pages, {len(display_assets)} display assets "
+          f"and {len(REMOVED)} excluded paths; at most four requests per second.",
+          flush=True)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        failures = [result for result in pool.map(check, tasks) if result]
+        futures = [pool.submit(check, task) for task in tasks]
+        for completed, future in enumerate(as_completed(futures), 1):
+            result = future.result()
+            if result:
+                failures.append(result)
+            if completed % 100 == 0 or completed == len(tasks):
+                print(f"Checked {completed}/{len(tasks)} URLs; "
+                      f"{len(failures)} unresolved failures.", flush=True)
     if failures:
-        print("\n".join(failures), file=sys.stderr)
+        print("\n".join(sorted(failures)), file=sys.stderr)
         raise SystemExit(1)
     print(f"Verified {len(pages)} live HTML pages byte for byte; "
           f"all {len(display_assets)} display assets match; "
