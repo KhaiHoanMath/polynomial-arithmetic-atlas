@@ -1,0 +1,118 @@
+<p class="named-proof-overview"><a href="whole-polynomial-families.html">Complete necklace, factorial and Newman families</a> · Chapter 3.</p>
+<h2 id="factorial-all-residues-all-factorial-residue-classes">All factorial residue classes</h2>
+<h3 id="factorial-all-residues-theorem">Theorem</h3>
+<p>Let \(d,m,u,r\) be integers with <span class="named-equation">\[
+d\ge2,\qquad m,u\ge1,\qquad 0\le r\le d.
+\]</span> Let \(b_0,\ldots,b_m\in\mathbb Z\) satisfy \(|b_0|=|b_m|=1\); the middle coefficients are arbitrary integers, including zero. Then <span class="named-equation">\[
+\boxed{\displaystyle
+F_{d,r,m,u}(X)=\sum_{j=0}^{m}b_j\frac{X^{uj}}{(dj+r)!}
+\quad\text{is irreducible over }\mathbb Q.}
+\tag{1}
+\]</span> Thus every natural exponential residue class \(0\le r<d\) is covered, as is the next shift \(r=d\). Denominator step \(d\), exponent step \(u\), degree \(m\), signs, and all middle coefficients are unrestricted within the stated hypotheses. There are no exceptional degrees or coefficient patterns.</p>
+<p>For example, this proves complete irreducibility of every section of the integer-parameter Mittag–Leffler series \(\sum_{j\ge0}X^j/\Gamma(dj+r+1)\), throughout \(d\ge2,0\le r\le d\), and of every power substitution of each section. It also covers arbitrary integer perturbations of all its middle coefficients while preserving unit endpoints.</p>
+<p>The proof below is standalone, apart from the stated classical prime theorems and the usual elementary facts about algebraic integers, valuations, and field norms. No computer search or finite-degree irreducibility certificate is used.</p>
+<h3 id="factorial-all-residues-the-prime-inputs">1. The prime inputs</h3>
+<p>We use the following theorem of M. Faulkner. For an integer \(K\ge2\), let \(p_K\) be the least prime greater than \(2K\). If \(M\ge p_K\), then <span class="named-equation">\[
+\binom{M}{K}
+\]</span> has a prime divisor at least \(p_K\), except for <span class="named-equation">\[
+(M,K)=(9,2),\ (10,3).
+\tag{2}
+\]</span> The source is M. Faulkner, <em>On a theorem of Sylvester and Schur</em>, Journal of the London Mathematical Society <strong>41</strong> (1966), 107–110, DOI <a href="https://doi.org/10.1112/jlms/s1-41.1.107">10.1112/jlms/s1-41.1.107</a>. The exact endpoint/binomial formulation above is stated in the opening paragraph of D. Hanson’s primary paper, <em>On a theorem of Sylvester and Schur</em>, Canadian Mathematical Bulletin <strong>16</strong> (1973), 195–199, DOI <a href="https://doi.org/10.4153/CMB-1973-035-3">10.4153/CMB-1973-035-3</a>, <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7A13C0E854FA6A796BC3130C05497E18/S0008439500060100a.pdf/on-a-theorem-of-sylvester-and-schur.pdf">publisher PDF</a>. “At least \(2K\)” and “greater than \(2K\)” define the same \(p_K\), because \(K\ge2\).</p>
+<p>We also use the following part of J. Nagura’s theorem: for every real \(x\ge8\), a prime exists strictly between \(x\) and \(3x/2\). This is the \(n=2,a_2=8\) case of the theorem on page 180 of Jitsuro Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy <strong>28</strong> (1952), 177–181, DOI <a href="https://doi.org/10.3792/pja/1195570997">10.3792/pja/1195570997</a>, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf">original PDF</a>.</p>
+<p><strong>Short interval consequence.</strong> For every integer \(M\ge5\), there is a prime \(q\) such that <span class="named-equation">\[
+\frac{2M}{3}<q\le M.
+\tag{3}
+\]</span> For \(M\ge12\), apply Nagura with \(x=2M/3\ge8\). For \(M=5,6,7,8,9,10,11\), choose respectively \(q=5,5,5,7,7,7,11\). This proves (3) in every case. In particular, applying (3) with \(M=3K\) gives <span class="named-equation">\[
+p_K\le3K\qquad(K\ge2).
+\tag{4}
+\]</span></p>
+<p><strong>Prime-block lemma.</strong> Suppose <span class="named-equation">\[
+K\ge2,\qquad 0\le r\le K,\qquad M\ge2K+r.
+\]</span> Unless \((M,K)\) is one of the two pairs in (2), the product <span class="named-equation">\[
+M(M-1)\cdots(M-K+1)
+\tag{5}
+\]</span> has a prime divisor \(p>K+r\).</p>
+<p>If \(M\ge p_K\), Faulkner gives a prime divisor \(p\ge p_K>2K\ge K+r\) of \(\binom{M}{K}\), hence of (5). If \(M<p_K\), then (4) gives \(M<3K\). For \(M\ge5\), choose \(q\) as in (3). We have <span class="named-equation">\[
+q>\frac{2M}{3}>M-K,
+\qquad
+q>\frac{2M}{3}\ge\frac{4K+2r}{3}\ge K+r.
+\]</span> Thus \(q\) itself occurs among the integers in (5), and it is large enough. The only possible remaining case \(M=4\) has \(K=2,r=0\), when \(p=3\) suffices. This proves the lemma.</p>
+<h3 id="factorial-all-residues-a-shifted-local-factor-exclusion-lemma">2. A shifted local factor-exclusion lemma</h3>
+<p>Let <span class="named-equation">\[
+f(T)=\sum_{j=0}^{n}a_j\frac{T^j}{(j+r)!},
+\qquad a_j\in\mathbb Z,\quad |a_0|=|a_n|=1,
+\]</span> where \(r\ge0\). Suppose \(1\le K\le n/2\), and suppose a prime <span class="named-equation">\[
+p\ge K+r+1
+\tag{6}
+\]</span> divides <span class="named-equation">\[
+(n+r)(n+r-1)\cdots(n-K+r+1).
+\tag{7}
+\]</span> Then \(f\) has no rational factor of degree \(K\).</p>
+<p>To prove this, normalize to the monic integer polynomial <span class="named-equation">\[
+G(T)=a_n(n+r)!f(T).
+\]</span> Every coefficient of degree \(j\le n-K\) is divisible by \(p\), by (7). Hence <span class="named-equation">\[
+\overline G(T)=T^{n-K+1}R(T),\qquad \deg R=K-1
+\]</span> over \(\mathbb F_p\). A monic rational factor \(g\) of degree \(K\) is integral. If \(p\nmid g(0)\), its reduction is coprime to \(T\) and would divide \(R\), impossible by degree. Consequently <span class="named-equation">\[
+p\mid g(0).
+\tag{8}
+\]</span></p>
+<p>On the other hand, every root \(\alpha\) of \(G\) in \(\overline{\mathbb Q}_p\) satisfies <span class="named-equation">\[
+0\le v_p(\alpha)<1/K,
+\tag{9}
+\]</span> where \(v_p(p)=1\). Nonnegativity follows from monicity and integrality. For the strict upper bound, note that \(p>r\) and, for every \(j\ge1\), <span class="named-equation">\[
+v_p\left(\frac{(j+r)!}{r!}\right)<\frac{j}{K}.
+\tag{10}
+\]</span> Indeed, if \(j+r<p\), the left side is zero. Otherwise \(j\ge p-r\ge K+1\); Legendre’s formula gives <span class="named-equation">\[
+v_p\left(\frac{(j+r)!}{r!}\right)
+=v_p((j+r)!)
+\le\frac{j+r-1}{p-1}
+\le\frac{j+r-1}{K+r}
+<\frac{j}{K}.
+\]</span> The final inequality follows from \(K(r-1)<jr\); it holds for \(r=0\) as well. If \(v_p(\alpha)\ge1/K\), (10) makes every nonconstant term of \(r!f(\alpha)\) have positive valuation, while its constant term has valuation zero. A vanishing sum cannot have a unique term of smallest valuation, proving (9).</p>
+<p>The constant coefficient of a degree-\(K\) monic factor is, up to sign, the product of \(K\) roots. By (9) its valuation is strictly less than one, contradicting (8). The local lemma is proved.</p>
+<h3 id="factorial-all-residues-irreducibility-before-power-substitution">3. Irreducibility before power substitution</h3>
+<p>Put <span class="named-equation">\[
+F(Y)=\sum_{j=0}^{m}b_j\frac{Y^j}{(dj+r)!},\qquad
+H(T)=F(T^d),\qquad N=dm.
+\]</span> If \(m=1\), \(F\) is linear and hence irreducible. Assume \(m\ge2\), and suppose that \(F\) is reducible. It then has a rational factor of degree \(e\) with \(1\le e\le m/2\). Substitution gives a factor of \(H\) of degree <span class="named-equation">\[
+K=de,\qquad 2\le d\le K\le N/2.
+\]</span> We have \(0\le r\le d\le K\). Set <span class="named-equation">\[
+M=N+r\ge2K+r.
+\]</span> Apply the prime-block lemma to the product (5). Any supplied prime \(p>K+r\) satisfies the shifted local lemma and excludes the degree-\(K\) factor of \(H\). Therefore only the two exceptional pairs (2) need attention.</p>
+<p>If \((M,K)=(10,3)\), the equality \(de=3\), with \(d\ge2\), forces \(d=3,e=1\). Because \(N=dm=10-r\) is divisible by three and \(0\le r\le3\), we must have \(r=1,N=9,m=3\). The product (5) is \(8\cdot9\cdot10\), which has prime divisor \(p=5=K+r+1\). Thus the local lemma excludes this case too.</p>
+<p>If \((M,K)=(9,2)\), then \(d=2,e=1\). Divisibility of \(N=9-r\) by two and \(0\le r\le2\) force <span class="named-equation">\[
+d=2,\quad r=1,\quad m=4,\quad N=8.
+\tag{11}
+\]</span> We settle (11) directly for every choice of integer middle coefficients. The polynomial \(H\) is even. Its monic integer normalization \(G=b_m9!H\) has coefficient valuations <span class="named-equation">\[
+\begin{array}{c|ccccc}
+\text{exponent}&0&2&4&6&8\\\hline
+v_2(\text{coefficient})&7&\ge6&\ge4&\ge3&0.
+\end{array}
+\tag{12}
+\]</span> The endpoint values are exact, and all interior points lie strictly above the line from \((0,7)\) to \((8,0)\). Directly, every root \(\alpha\in\overline{\mathbb Q}_2\) has \(v_2(\alpha)=7/8\): a smaller value makes the degree-eight term uniquely smallest in valuation, while a larger value makes the constant term uniquely smallest. Both are impossible at a root.</p>
+<p>A monic rational factor of \(G\) is integral. If its degree is \(k\), the valuation of its nonzero constant coefficient is \(7k/8\), an integer. Thus \(8\mid k\); no proper nonconstant factor is possible. Consequently \(H\), and therefore \(F\), is irreducible in (11).</p>
+<p>All cases have now been covered, so \(F\) is irreducible for every parameter in the theorem.</p>
+<h3 id="factorial-all-residues-every-power-substitution">4. Every power substitution</h3>
+<p>We use the following elementary norm criterion.</p>
+<p><strong>Norm lemma.</strong> Let \(A(Y)\in\mathbb Q[Y]\) be irreducible, with nonzero leading and constant coefficients. Put <span class="named-equation">\[
+c=(-1)^{\deg A}\frac{A(0)}{\operatorname{lc}(A)}.
+\]</span> If the nonzero prime valuations \(v_p(c)\) have greatest common divisor one, then \(A(X^u)\) is irreducible for every integer \(u\ge1\).</p>
+<p>Let \(\alpha\) be a root of \(A\), choose \(\beta^u=\alpha\), and put \(K_0=\mathbb Q(\alpha)\subseteq L=\mathbb Q(\beta)\), \(h=[L:K_0]\le u\). Taking field norms to \(\mathbb Q\) gives <span class="named-equation">\[
+N_{L/\mathbb Q}(\beta)^u=c^h.
+\]</span> The norm on the left is rational, so \(u\mid h v_p(c)\) for every prime \(p\). The gcd assumption gives \(u\mid h\), hence \(h=u\). Therefore \([L:\mathbb Q]=u\deg A\), the degree of \(A(X^u)\), proving irreducibility.</p>
+<p>For the polynomial \(F\), the absolute value of the constant coefficient of its monic normalization is <span class="named-equation">\[
+C=\frac{(dm+r)!}{r!}.
+\tag{13}
+\]</span> Let \(M=dm+r\ge2\). For \(M\ge5\), (3) gives a prime \(p\) with \(M/2<p\le M\); for \(M=2,3,4\), take respectively \(p=2,2,3\). Since \(dm\ge d\ge r\), we have \(M/2\ge r\). Thus \(p>r\), and \(p\) occurs exactly once in (13). The norm criterion applies, proving irreducibility of \(F(X^u)\) for every \(u\ge1\). This completes the theorem.</p>
+<h3 id="factorial-all-residues-why-the-shift-hypothesis-matters">5. Why the shift hypothesis matters</h3>
+<p>An unrestricted extension to all \(r>d\) would be false, even with unit endpoints. For \(d=2,r=3,m=3\), the coefficient vector \((b_0,b_1,b_2,b_3)=(1,0,-6,1)\) gives <span class="named-equation">\[
+F(X)=\frac1{3!}-\frac{6X^2}{7!}+\frac{X^3}{9!},
+\]</span> and the exact factorization is <span class="named-equation">\[
+9!F(X)=X^3-432X^2+60480
+=(X-12)(X^2-420X-5040).
+\tag{14}
+\]</span> Thus the uniform theorem reaches a genuine boundary: already the next shift beyond \(r=d\) can admit reducible members. This does not claim that every family with \(r>d\) is reducible or unclassifiable.</p>
+<h3 id="factorial-all-residues-attribution">Attribution</h3>
+<p>The local argument is in the classical Schur–Newton-polygon tradition; its unit-endpoint shifted form is closely related to the lemma in M. Allen and M. Filaseta, <em>A generalization of a second irreducibility theorem of I. Schur</em>, Acta Arithmetica <strong>109</strong> (2003), 65–79, <a href="https://people.math.sc.edu/filaseta/papers/schurpap2.pdf">author PDF</a>. The prime-once sufficient condition for strong irreducibility also appears as Corollary 4.2 of E. M. Bullock and C. W. Davis, <em>Strong coprimality and strong irreducibility of Alexander polynomials</em>, Topology and its Applications <strong>159</strong> (2012), 133–143, <a href="https://arxiv.org/abs/1105.2590">arXiv:1105.2590</a>. The elementary norm proof above makes the power-substitution step explicit.</p>
+<p>The complete parameter combination, proof, and boundary example are supplied here without any assertion of historical priority. Every exceptional case in the cited prime theorem is explicitly resolved, and every integer degree and power substitution in (1) is included.</p>
+<h2 id="factorial-all-residues-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> distinguishes exact proof certificates from illustrative identity checks. The <a href="whole-family-sources-verification.html">source review</a> identifies the precise external inputs and their attribution.</p>

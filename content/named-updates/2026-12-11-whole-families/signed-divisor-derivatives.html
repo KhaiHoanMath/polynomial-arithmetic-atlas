@@ -1,0 +1,159 @@
+<span id="signed-divisor-derivatives-theorem"></span>
+<p class="named-proof-overview"><a href="whole-polynomial-families.html">Complete necklace, factorial and Newman families</a> · Chapter 9.</p>
+<h2 id="signed-divisor-derivatives-signed-divisor-derivatives">Signed divisor derivatives</h2>
+<p>The necklace derivative theorem is part of a broader structural result. In this extension, the cyclotomic part can be nontrivial, but it has an exact finite formula, and the entire remaining factor is strongly irreducible.</p>
+<h3 id="signed-divisor-derivatives-complete-statement">1. Complete statement</h3>
+<p>Let \(m>1\) be squarefree. Choose <span class="named-equation">\[
+\varepsilon_d\in\{-1,0,1\}\qquad(d\mid m),
+\qquad \varepsilon_1,\varepsilon_m\in\{-1,1\},
+\]</span> and put <span class="named-equation">\[
+f(X)=\sum_{d\mid m}\varepsilon_dX^d,
+\qquad F(X)=f'(X).
+\]</span> Let \(P\) be the largest prime divisor of \(m\), and define <span class="named-equation">\[
+k=m/P-1.
+\]</span> For \(h\ge1\), let \(c_h(r)\) denote the Ramanujan sum <span class="named-equation">\[
+c_h(r)=\sum_{\substack{1\le j\le h\\(j,h)=1}}
+e^{2\pi i jr/h}
+=\sum_{\delta\mid\gcd(h,r)}\delta\mu(h/\delta).
+\]</span> Define the integer <span class="named-equation">\[
+S_h=\sum_{d,e\mid m}de\,\varepsilon_d\varepsilon_e\,c_h(d-e),
+\]</span> the finite set <span class="named-equation">\[
+\mathcal H=\{h\in\mathbb Z_{\ge1}:h\le2k^2\text{ and }S_h=0\},
+\]</span> and the explicit cyclotomic product <span class="named-equation">\[
+C(X)=\prod_{h\in\mathcal H}\Phi_h(X).
+\]</span> If \(k=0\), the set \(\mathcal H\) is empty and \(C=1\).</p>
+<p><strong>Theorem.</strong> For every permitted squarefree \(m\) and every permitted choice of coefficients, <span class="named-equation">\[
+\boxed{F(X)=C(X)H(X),}
+\]</span> where \(H\in\mathbb Z[X]\) is irreducible over \(\mathbb Q\), has leading coefficient \(m\varepsilon_m\), and has constant coefficient \(\pm1\). It is the unique noncyclotomic irreducible factor of \(F\). Moreover, <span class="named-equation">\[
+\boxed{H(X^u)\text{ is irreducible over }\mathbb Q
+\quad\text{for every integer }u\ge1.}
+\]</span> All factors of \(F\) occur once. The degree of \(H\) is <span class="named-equation">\[
+m-1-\sum_{h\in\mathcal H}\varphi(h),
+\]</span> and \(H\) has no root on the complex unit circle.</p>
+<p>Consequently, for every \(u\ge1\), the complete factorization is <span class="named-equation">\[
+\boxed{
+F(X^u)=H(X^u)
+\prod_{h\in\mathcal H}
+\prod_{\substack{r\mid hu\\r/\gcd(r,u)=h}}\Phi_r(X).
+}
+\tag{1}
+\]</span> Every displayed factor is irreducible, and every multiplicity is one. In particular, \(F\) and all its positive power substitutions are irreducible exactly when \(\mathcal H\) is empty.</p>
+<p>This is a complete residual factorization for the stated coefficient family. It does not assert that every derivative in the family is itself irreducible. For example, <span class="named-equation">\[
+f(X)=X^6-X^3-X^2-X
+\]</span> has \(F(1)=6-3-2-1=0\), so its cyclotomic part contains \(X-1\).</p>
+<h3 id="signed-divisor-derivatives-local-valuations-force-one-nonmonic-factor">2. Local valuations force one nonmonic factor</h3>
+<p>Set \(N=m-1\). The polynomial \(F\) is primitive because its constant coefficient is \(\varepsilon_1=\pm1\). Its leading coefficient is \(m\varepsilon_m\), whose absolute value is squarefree.</p>
+<p>Fix a prime \(p\mid m\), and put <span class="named-equation">\[
+d_p=\max\{d\mid m:p\nmid d,\ \varepsilon_d\ne0\}.
+\]</span> The set is nonempty because \(d=1\) belongs to it. Moreover, \(d_p\le m/p\). Every nonzero coefficient of \(F\) has \(p\)-adic valuation zero or one. The last coefficient of valuation zero has degree \(d_p-1\), while the leading coefficient has degree \(N\) and valuation one.</p>
+<p>Normalize \(v_p(p)=1\). A root \(\alpha\) cannot have positive valuation: the constant term would be uniquely of least valuation. If \(s=v_p(\alpha)<0\), the uniquely smallest valuation among the coefficient-unit terms is \((d_p-1)s\), and among the valuation-one terms it is \(1+Ns\). Cancellation forces <span class="named-equation">\[
+(d_p-1)s=1+Ns,
+\qquad
+s=-\frac1{m-d_p}.
+\]</span> Thus every root has valuation zero or \(-1/L_p\), where <span class="named-equation">\[
+L_p=m-d_p\ge m-m/p\ge m/2>N/2.
+\]</span> The product of all roots has valuation \(-1\), so exactly \(L_p\) roots have the negative valuation.</p>
+<p>Factor \(F\), up to an overall sign, into primitive integral irreducible factors with positive leading coefficients. Each factor has constant coefficient \(\pm1\). Any factor whose leading coefficient is divisible by \(p\) has leading-coefficient valuation exactly one, so its root product has valuation \(-1\). It must therefore contain all \(L_p\) negative-valuation roots and have degree at least \(L_p>N/2\).</p>
+<p>Every nonmonic factor has such a prime divisor in its leading coefficient. There can consequently be only one nonmonic irreducible factor, and it occurs once. All prime divisors of \(m\) occur in that factor’s leading coefficient. Taking \(p=P\) shows that its degree is at least \(m-m/P\), leaving the total degree of all monic factors at most <span class="named-equation">\[
+k=m/P-1<m/P.
+\tag{2}
+\]</span></p>
+<h3 id="signed-divisor-derivatives-every-monic-factor-is-cyclotomic">3. Every monic factor is cyclotomic</h3>
+<p>We use the proved house bound of Dimitrov: a noncyclotomic monic irreducible integer polynomial of degree \(r>1\) has a root of modulus at least \(2^{1/(4r)}\). See Theorem 1 of</p>
+<p><a href="https://arxiv.org/pdf/1912.12545" class="uri">https://arxiv.org/pdf/1912.12545</a>.</p>
+<p>The elementary prime-product estimate proved in the main derivative note is <span class="named-equation">\[
+\prod_{p\mid m}(1+1/p)-1<2^{P/8}.
+\tag{3}
+\]</span> For reference, it follows by bounding the product over all primes at most \(P\): the cases \(P=2,3,5,7\) are immediate, and between consecutive primes \(p\ge7<q\), the gap \(q-p\ge2\) and \(13^4<2\cdot11^4\) give the induction.</p>
+<p>Suppose \(G\) is a monic irreducible noncyclotomic factor of \(F\), of degree \(r\). Its constant coefficient is \(\pm1\). Therefore \(r=1\) is impossible, since its root would be \(\pm1\), so \(r>1\). Choose a root \(\beta\) of \(G\) with <span class="named-equation">\[
+R=|\beta|\ge2^{1/(4r)}>1.
+\]</span> Let \(p_0\) be the smallest prime divisor of \(m\). Every proper divisor of \(m\) is at most \(m/p_0\). The equation \(F(\beta)=0\) and the triangle inequality yield <span class="named-equation">\[
+R^{m(1-1/p_0)}
+\le\sum_{\substack{d\mid m\\d<m}}\frac d m|\varepsilon_d|
+\le \prod_{p\mid m}(1+1/p)-1=:B.
+\]</span> If \(B\le1\), this is already impossible. Otherwise (3) gives <span class="named-equation">\[
+\log R\le\frac{2\log B}{m}<\frac{P\log2}{4m},
+\]</span> whereas (2) and Dimitrov’s theorem give <span class="named-equation">\[
+\log R\ge\frac{\log2}{4r}>\frac{P\log2}{4m}.
+\]</span> This contradiction shows that every monic irreducible factor is cyclotomic. The unique nonmonic irreducible factor is therefore the unique noncyclotomic factor, denoted by \(H\).</p>
+<h3 id="signed-divisor-derivatives-all-cyclotomic-factors-are-simple">4. All cyclotomic factors are simple</h3>
+<p>For \(|z|\ge1\), the leading term of \(f''\) has modulus \(m(m-1)|z|^{m-2}\). The sum of the moduli of all other terms is at most <span class="named-equation">\[
+|z|^{m-2}
+\sum_{\substack{d\mid m\\1<d<m}}d(d-1).
+\]</span> Writing \(s=m/d\ge2\), one has <span class="named-equation">\[
+\frac{d(d-1)}{m(m-1)}<\frac1{s^2}.
+\]</span> Furthermore, <span class="named-equation">\[
+\sum_{s=2}^{\infty}\frac1{s^2}
+<\sum_{s=2}^{\infty}\frac1{s(s-1)}=1.
+\]</span> Thus the leading term strictly dominates, and \(f''(z)\ne0\) whenever \(|z|\ge1\). In particular, no root of unity can be a multiple root of \(F=f'\). Every cyclotomic factor occurs once. The nonmonic factor also occurs once by the squarefree leading coefficient, so \(F\) is squarefree.</p>
+<p>The noncyclotomic factor \(H\) has no root on the unit circle. Indeed, a unit-circle root \(\alpha\) would satisfy \(\overline\alpha=\alpha^{-1}\). Since \(H\) has real coefficients and is irreducible, it would then share a root with its reciprocal and be proportional to it. Comparing leading and constant coefficients would force equal absolute values for them. Here those values are \(m\) and \(1\), a contradiction.</p>
+<h3 id="signed-divisor-derivatives-explicit-finite-identification-of-every-cyclotomic-factor">5. Explicit finite identification of every cyclotomic factor</h3>
+<p>For each \(h\ge1\), <span class="named-equation">\[
+S_h
+=\sum_{\substack{\zeta^h=1\\\operatorname{ord}(\zeta)=h}}
+|F(\zeta)|^2.
+\tag{4}
+\]</span> This follows by expanding the squares; the exponent differences are \((d-1)-(e-1)=d-e\), giving exactly the Ramanujan sum in the definition. In particular, \(S_h\) is a nonnegative integer and <span class="named-equation">\[
+S_h=0\quad\Longleftrightarrow\quad\Phi_h\mid F.
+\tag{5}
+\]</span></p>
+<p>Every cyclotomic factor has degree at most \(k\), by (2). For every positive integer \(h\), <span class="named-equation">\[
+\varphi(h)^2\ge h/2.
+\tag{6}
+\]</span> To see this, use multiplicativity and compute, for a prime power \(p^a\), <span class="named-equation">\[
+\frac{\varphi(p^a)^2}{p^a}=p^{a-2}(p-1)^2.
+\]</span> This is at least one except at \(p^a=2\), where it equals \(1/2\). Multiplying proves (6), including \(h=1\) separately.</p>
+<p>Therefore \(\Phi_h\mid F\) implies \(\varphi(h)\le k\), hence \(h\le2k^2\). Equations (5) and (6), together with the already-proved simplicity of cyclotomic factors, give exactly <span class="named-equation">\[
+C=\prod_{h\in\mathcal H}\Phi_h.
+\]</span> This proves the stated complete formula for \(F=CH\).</p>
+<h3 id="signed-divisor-derivatives-strong-irreducibility-and-every-power-substitution">6. Strong irreducibility and every power substitution</h3>
+<p>Normalize the reciprocal of \(H\) by <span class="named-equation">\[
+J(X)=\frac{X^{\deg H}H(1/X)}{H(0)}.
+\]</span> It is monic, integral and irreducible, with constant coefficient \(\pm m\). Suppose \(\beta\) is a root of \(J(X^u)\), let \(\alpha=\beta^u\), and put <span class="named-equation">\[
+e=[\mathbb Q(\beta):\mathbb Q(\alpha)]\le u.
+\]</span> Taking field norms to \(\mathbb Q\) gives <span class="named-equation">\[
+N(\beta)^u=N(\alpha)^e.
+\]</span> For any prime \(p\mid m\), the valuation of \(N(\alpha)\) is one. Since \(N(\beta)\) is rational, its valuation is an integer, and the norm identity forces \(u\mid e\). Hence \(e=u\). The degree of \(\beta\) is the full degree of \(J(X^u)\), proving that polynomial irreducible. Taking reciprocals proves that \(H(X^u)\) is irreducible for every \(u\ge1\).</p>
+<p>Finally, <span class="named-equation">\[
+\Phi_h(X^u)=\prod_{\substack{r\mid hu\\r/\gcd(r,u)=h}}\Phi_r(X),
+\]</span> because a root of unity of order \(r\) has its \(u\)-th power of order \(r/\gcd(r,u)\). All roots are simple, and different values of \(h\) cannot yield the same \(r\). This proves the full factorization (1). \(\square\)</p>
+<h3 id="signed-divisor-derivatives-necklace-specialization">7. Necklace specialization</h3>
+<p>Taking \(\varepsilon_d=\mu(m/d)\) gives \(f=P_m\). The cyclotomic trace argument in the main necklace-derivative proof shows directly that no root of unity is a root of \(P_m'\). Thus \(\mathcal H\) is empty and this broader theorem specializes to the strong irreducibility of \(P_m'\).</p>
+<p>The broader coefficient family needs no trace argument to obtain its complete residual factorization; the exact cyclotomic test replaces the exclusion step.</p>
+<h3 id="signed-divisor-derivatives-explicit-subfamilies-with-no-cyclotomic-testing">8. Explicit subfamilies with no cyclotomic testing</h3>
+<p>If <span class="named-equation">\[
+\sigma(m)<2m,
+\tag{7}
+\]</span> then the leading term of \(F\) strictly dominates the sum of the moduli of all other terms on the unit circle: <span class="named-equation">\[
+m>\sum_{\substack{d\mid m\\d<m}}d\ge
+\sum_{\substack{d\mid m\\d<m}}d|\varepsilon_d|.
+\]</span> Thus \(F\) has no root of unity. The theorem then says that \(F(X^u)\) itself is irreducible for every \(u\ge1\), for every allowed coefficient choice.</p>
+<p>This gives two particularly simple complete conclusions.</p>
+<p id="signed-divisor-derivatives-odd-squarefree-indices-with-at-most-four-prime-factors"><strong>8.1. Odd squarefree indices with at most four prime factors</strong></p>
+<p>For every odd squarefree \(m>1\) having at most four prime factors, <span class="named-equation">\[
+\frac{\sigma(m)}m
+\le\left(1+\frac13\right)
+\left(1+\frac15\right)
+\left(1+\frac17\right)
+\left(1+\frac1{11}\right)
+=\frac{2304}{1155}<2.
+\]</span> Consequently <strong>every</strong> permitted signed divisor-supported derivative at these indices is strongly irreducible. The assertion allows arbitrary zero or signed interior coefficients; no multiplicative sign condition is needed.</p>
+<p id="signed-divisor-derivatives-every-product-of-two-distinct-primes-with-exactly-two-normalized-exceptions"><strong>8.2. Every product of two distinct primes, with exactly two normalized exceptions</strong></p>
+<p>Let \(m=pq\), where \(p<q\) are distinct primes. If \((p,q)\ne(2,3)\), then <span class="named-equation">\[
+(1+1/p)(1+1/q)<2,
+\]</span> so all permitted derivatives are strongly irreducible.</p>
+<p>At \(m=6\), multiply \(f\) by an overall sign to normalize \(\varepsilon_1=1\). There are exactly two reducible derivatives, arising from <span class="named-equation">\[
+f_s(X)=X+sX^2+X^3-sX^6,\qquad s\in\{-1,1\}.
+\]</span> Their full nonconstant factorization is <span class="named-equation">\[
+\boxed{
+f_s'(X)=(1-sX)
+\bigl(6X^4+6sX^3+6X^2+3sX+1\bigr),
+}
+\tag{8}
+\]</span> and the quartic factor remains irreducible after every substitution \(X\mapsto X^u\).</p>
+<p>To prove exhaustiveness, suppose a permitted derivative at \(m=6\) vanishes at a unit-circle point \(\zeta\). Its leading coefficient has modulus 6, while all other coefficient moduli sum to at most \(1+2+3=6\). Equality is therefore required throughout the triangle inequality. In particular \(|\varepsilon_2|=|\varepsilon_3|=1\), and the three terms \(1\), \(2\varepsilon_2\zeta\), and \(3\varepsilon_3\zeta^2\) must all point in the positive real direction. Thus <span class="named-equation">\[
+\zeta=\varepsilon_2=s,\qquad
+\varepsilon_3=1,\qquad
+\varepsilon_6=-s.
+\]</span> These are exactly the two patterns above, and their unique unit-circle root is \(s\). Conversely (8) verifies that both patterns occur. The general theorem proves irreducibility of every other derivative and strong irreducibility of the two displayed quartic residuals. After a power substitution, the remaining factor \(1-sX^u\) has the usual complete cyclotomic factorization.</p>
+<h2 id="signed-divisor-derivatives-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> distinguishes exact proof certificates from illustrative identity checks. The <a href="whole-family-sources-verification.html">source review</a> identifies the precise external inputs and their attribution.</p>

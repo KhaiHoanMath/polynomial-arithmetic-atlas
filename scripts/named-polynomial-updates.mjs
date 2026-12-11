@@ -4,9 +4,13 @@ import {readFile} from 'node:fs/promises';
 import {selectedFamilyEditions,applySelectedFamilyNotices} from './selected-family-editions.mjs';
 import {continuationEditions,applyContinuationNotices} from './continuation-editions.mjs';
 import {completedFamilyEditions,applyCompletedFamilyNotices} from './completed-family-editions.mjs';
+import {wholeFamilyEditions,applyWholeFamilyNotices} from './whole-family-editions.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
+// A getter must capture only its finished page. Capturing applyEdition's whole
+// scope retains every previous, large catalogue while the proof chapters live.
+const finishedPage=html=>()=>html;
 const once=(html,pattern,replacement,label)=>{
   const matches=[...html.matchAll(new RegExp(pattern.source,pattern.flags.includes('g')?pattern.flags:pattern.flags+'g'))];
   if(matches.length!==1)throw Error(`Expected one ${label}; found ${matches.length}`);
@@ -443,7 +447,8 @@ const editions=[
    description:'Irreducibility and exact groups on squares and noncentral roots in both parities at orders one half, one and three halves.'},
   ...selectedFamilyEditions,
   ...continuationEditions,
-  ...completedFamilyEditions
+  ...completedFamilyEditions,
+  ...wholeFamilyEditions
 ];
 
 export async function applyNamedUpdates(context){
@@ -451,6 +456,7 @@ export async function applyNamedUpdates(context){
   await applySelectedFamilyNotices(context);
   applyContinuationNotices(context);
   applyCompletedFamilyNotices(context);
+  applyWholeFamilyNotices(context);
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
     'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',
@@ -567,6 +573,8 @@ export async function applyNamedUpdates(context){
       ['narayana-polynomials-type-a','Narayana polynomials of type A'],
       ['narayana-polynomials-type-b','Narayana polynomials of type B'],
       ['necklace-generic-levels','Necklace polynomials at a generic level'],
+      ['full-signed-divisor-generic-levels','Every full divisor-sign pattern at a generic level, under every power'],
+      ['signed-divisor-operator-generic-levels','Signed divisor operators with pairwise coprime squarefree steps at a generic level'],
       ['ore-scalar-pencil','Ore scalar pencils in every rank and coefficient support'],
       ['pasternack-polynomials-and-the-centered-gram-pencil','Pasternack polynomials with an indeterminate parameter'],
       ['riley-polynomials-of-twist-knots','Riley polynomials for all twist knots'],
@@ -599,7 +607,6 @@ export async function applyNamedUpdates(context){
       ['gould-hopper-complete-classes-of-orders','Gould–Hopper exact groups in every degree for the stated classes of orders'],
       ['gould-hopper-large-full-groups','Gould–Hopper full groups in the large uniform range'],
       ['gould-hopper-prime-order-quadratic','Gould–Hopper folded quadratics of every prime order in residues zero and one'],
-      ['cubic-step-exponential-residuals','Cubic-step exponential residuals at every folded degree congruent to two modulo four'],
       ['factorial-trinomials-prime-index','Factorial trinomials of every prime index in residues zero and one'],
       ['third-derivatives-prime-offsets','Third geometric derivatives at three prime offsets and every index through 150'],
       ['third-derivatives-fixed-cofactors','Third geometric derivatives at eight fixed cofactors and all four offsets'],
@@ -629,6 +636,19 @@ export async function applyNamedUpdates(context){
     {id:'partial-results',title:'Partial results',short:'Partial results',
      description:'Factorization or the exact Galois group remains open in part of the family.',
      entries:[
+      ['factorial-multisections-all-residues','Factorial multisections in every natural residue: complete all-power irreducibility'],
+      ['cubic-step-exponential-residuals','Cubic-step exponential residuals: complete irreducibility in every degree and residue; groups in the stated ranges'],
+      ['shifted-factorial-ternary-sections','Ternary shifted factorial sections: complete factorization under every power'],
+      ['shifted-factorial-height-two-sections','Height-two shifted factorial sections: complete factorization under every power'],
+      ['newman-symmetric-outer-residuals','Symmetric-outer Newman pentanomials: exact cyclotomic factors and strongly irreducible residuals'],
+      ['necklace-derivative-residual','Necklace derivative residuals: strong irreducibility in every index'],
+      ['necklace-level-discriminants','Necklace level discriminants: complete factorization in every index'],
+      ['signed-divisor-derivative-residuals','Signed divisor derivatives: exact cyclotomic factors and strongly irreducible residuals'],
+      ['weighted-divisor-operator-polynomials','Weighted divisor operators: complete irreducibility in the stated valuation range'],
+      ['hahn-centered-fixed-shapes-all-powers','Centered Hahn residuals at five fixed shapes under every power'],
+      ['hahn-fixed-edge-shapes-all-powers','Hahn polynomials at nine fixed endpoint shapes under every power'],
+      ['gegenbauer-five-halves-seven-halves','Gegenbauer polynomials at parameters five halves and seven halves: complete factorization'],
+      ['iliev-xu-diagonal-hahn-boundary','Iliev–Xu Hahn polynomials: the complete equal-parameter boundary'],
       ['apery-zeta2-polynomials','Apéry polynomials for ζ(2)'],
       ['apery-zeta3-polynomials','Apéry polynomials for ζ(3)'],
       ['bateman-polynomials-terminating-2f2-sequence','Bateman polynomials (terminating ₂F₂)'],
@@ -713,9 +733,9 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
         article=once(article,result,(_,a,b)=>a+math(row[key])+b,`${row.id} ${label}`);
         if(row[`${key}Status`]){
           const status=row[`${key}Status`];
-          if(!['Proved','Partial'].includes(status))throw Error('Invalid scoped status update: '+status);
+          if(!['Proved','Claimed','Partial','Open','Not determined','Not applicable'].includes(status))throw Error('Invalid scoped status update: '+status);
           const badge=new RegExp(`(<h3>${label}<\\/h3>)<span[^>]*>[^<]*<\\/span>`);
-          article=once(article,badge,(_,heading)=>`${heading}<span class="named-status status-${status.toLowerCase()}">${status}</span>`,`${row.id} ${label} status`);
+          article=once(article,badge,(_,heading)=>`${heading}<span class="named-status status-${status.toLowerCase().replaceAll(' ','-')}">${status}</span>`,`${row.id} ${label} status`);
           const attribute=key==='irreducibility'?'data-irr':'data-gal';
           article=once(article,new RegExp(`${attribute}="[^"]*"`),`${attribute}="${status}"`,`${row.id} ${attribute}`);
         }
@@ -760,7 +780,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   const entryCount=[...catalogue.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)].length;
   catalogue=catalogue.replace(/\b\d+ scoped entries\b/g,`${entryCount} scoped entries`).replace(/<strong>\d+ entries<\/strong>/,`<strong>${entryCount} entries</strong>`)
     .replace(/\b\d+ records count specified parameter regimes and normalizations, not \d+ distinct families\b/,`${entryCount} records count specified parameter regimes and normalizations, not ${entryCount} distinct families`);
-  pages['named-polynomials.html']=()=>catalogue;
+  pages['named-polynomials.html']=finishedPage(catalogue);
 
   const bodies=await Promise.all(update.proofFiles.map(file=>{
     if(!/^[a-z-]+\.html$/.test(file))throw Error('Invalid proof input filename');
@@ -784,7 +804,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   const rendered=layout({title,description,content:math(contents),base:'../../',active:'named'}).replace('</head>',metadata+'</head>');
-  pages[page]=()=>rendered;
+  pages[page]=finishedPage(rendered);
   titles[page]=title;
 
   for(const chapter of edition.relatedChapters??[]){
@@ -796,7 +816,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       old=once(old,/<div class="container (?:narrow page-content|named-page named-prose named-note-page)">/,opening=>opening+notice,'later-result notice');
     }
     const continuation=`<section class="container narrow page-content"><h2>${esc(title)}</h2><p>${math(update.summary)}</p><p><a href="${edition.slug}.html">Read the complete statements and proofs</a>.</p></section>`;
-    pages[file]=()=>insertSection(old,continuation);
+    pages[file]=finishedPage(insertSection(old,continuation));
   }
 
   const summary=`<section class="container narrow page-content"><h2>${esc(edition.heading??title)}</h2><p>${math(update.summary)}</p><ul>${update.entries.map(r=>`<li><a href="../named-polynomials.html#item-${r.id}">${esc(r.title)}</a>: ${math(r.summary)}</li>`).join('')}</ul><p><a href="${relativePage}">Complete statements, proofs and source comparisons</a>.</p><p>The hypotheses, parameter ranges and base fields are specified in each statement.</p></section>`;
@@ -808,9 +828,9 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
       old=once(old,/(<ol class="named-chapter-directory">[\s\S]*?)(<\/ol>)/,(_,a,b)=>a+`<li><span>${chapterCount}</span><a href="${relativePage}">${esc(title)}</a></li>`+b,'proof chapter directory');
     }
     if(name==='review')old=old.replace('The public repository builds the family section from finished HTML; editable catalogue and proof inputs are kept out of the publication branch.','The repository retains the build inputs needed to maintain this edition; the published website contains the rendered pages and display assets.');
-    pages[file]=()=>insertSection(old,summary);
+    pages[file]=finishedPage(insertSection(old,summary));
   }
   const sources=`<section class="container narrow page-content"><h2>${esc(edition.slug==='continuation-2026-12-07'?'Sources checked for the 7 December continuation':title+' · sources')}</h2><ul>${update.sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('')}</ul><p><a href="${relativePage}">Proofs and source comparisons</a>.</p></section>`;
   const sourcePage=pages['named-polynomials/sources.html']().replace(/\b\d+ distinct source URLs/g,'Source URLs');
-  pages['named-polynomials/sources.html']=()=>insertSection(sourcePage,sources);
+  pages['named-polynomials/sources.html']=finishedPage(insertSection(sourcePage,sources));
 }

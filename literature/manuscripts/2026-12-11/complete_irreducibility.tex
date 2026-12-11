@@ -1,0 +1,3031 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\He}{\operatorname{He}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Complete irreducibility results for selected polynomial families}
+\author{Research notes}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give exact all-index statements for selected families in the Polynomial Arithmetic Atlas. The principal completions concern the five Jacobi sequences with shape $(a,0)$, $1\leq a\leq5$, their Zernike consequences, generic Pasternack and fixed-shape Hahn polynomials, and the second and third derivatives of Legendre polynomials. A signed consecutive-product theorem and a recurrence lemma give irreducibility after arbitrary power substitutions for several of these families. Forced factors, exceptional small indices, fields of definition, and external theorem inputs are specified throughout. Finite portions of the proofs have explicit certificates and separate verification programs. The generic results concern transcendental parameters; their scope is not all numerical parameter specializations.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{What is completed, and over which field}
+
+The question is to identify families in the Polynomial Arithmetic Atlas for which an irreducibility argument can cover \emph{every} index. We take the family to include its stated parameter range and field of definition. A theorem for a transcendental parameter is a complete generic theorem; it is not a theorem about every numerical specialization. When a central or endpoint factor is forced by an identity, we state the full factorization instead of calling the raw polynomial irreducible.
+
+The principal all-index results established in these notes are the following. All assertions over $\QQ$ are unchanged by multiplication by a nonzero rational scalar. Write $\eps=n\bmod2$.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}}
+\toprule
+Family&Complete statement&Proof location\\
+\midrule
+Five Jacobi sequences&$P_n^{(a,0)}$ and $P_n^{(0,a)}$ are irreducible for every $n\geq1$ and every $a=1,2,3,4,5$.&Theorem~\ref{thm:jacobi-five}\\[4pt]
+Gauss--Radau&For every $n\geq1$, the endpoint linear factor and one irreducible degree-$n$ factor $P_n^{(1,0)}$ or $P_n^{(0,1)}$ give the complete factorization. At $n=0$ only the endpoint remains.&Theorem~\ref{thm:radau}\\[4pt]
+Five positive-order Zernike sequences&$R_{a+2n}^a(X^d)/X^{ad}$ is irreducible for every $a=1,\ldots,5$ and all $n,d\geq1$.&Corollary~\ref{cor:zernike-five}\\[4pt]
+Pasternack&$F_n^u(X^d)/X^{d\eps}$ is irreducible over $\QQ(u)$ and $\CC(u)$ for every $n\geq2,d\geq1$.&Corollary~\ref{cor:pasternackpowers}\\[4pt]
+Fixed-shape Hahn&Every nonconstant centered residual ($n\geq2$), and every power substitution of it, is irreducible over $\CC(N)$ for $r=0,1,2,3$. The unequal shapes $(a,0),(0,a)$, $1\leq a\leq5$, are irreducible for all $n,d\geq1$ under $X\mapsto X^d$.&Corollary~\ref{cor:hahncomplete}; Theorem~\ref{thm:hahnpowers}\\[4pt]
+Gegenbauer $5/2,7/2$&$C_n^{5/2}/X^\eps$ is irreducible for all $n\geq2$. The $7/2$ sequence is irreducible for $n\geq3$, with the exact exceptional factorization at $n=2$.&Theorems~\ref{thm:gegenbauer2}--\ref{thm:gegenbauer3}\\[4pt]
+Generic Lommel&Every nonconstant parity residual remains irreducible after every $X\mapsto X^d$, over $\QQ(\nu)$ and $\CC(\nu)$.&Theorem~\ref{thm:lommel-powers}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Jacobi and Gegenbauer statements use exact infinite-range resultant estimates, followed by exhaustive finite certificates. The Pasternack and Hahn statements use a monic limit, a simple split fiber, and a recurrence lemma. The Zernike statement uses a signed consecutive-product argument and a norm calculation. These are different mechanisms; the transfer steps are proved explicitly rather than inferred from numerical evidence.
+
+Relative to the consulted catalogue, Pasternack and uniform-weight Gauss--Radau are complete irreducibility resolutions of rows previously marked partial. The five fixed Jacobi shapes and the two fixed Gegenbauer parameters complete the specified sequences inside broader parameter rows. They do not close those unrestricted parameter arrays. Several generic families below already have complete base entries in the catalogue; their role here is an explicit proof and the stated extension to every power substitution.
+
+\subsection{External inputs and attribution}
+
+The five Jacobi edge sequences have a complete proof from classical identities, Hanson's least-common-multiple bound, and the exact finite certificates: Appendix~\ref{sec:edge-direct} proves the requisite root identity, local bounds, real resultant bound, and large-prime exclusion in full. Nguyen-Dang's November 2026 paper \cite{NguyenDang} is credited for the resultant strategy and the initial arithmetic framework, but this proof route does not require its resultant lemmas as external inputs. The associated Gauss--Radau, five positive-order Zernike, and unequal-shape Hahn results inherit this proof route.
+
+Deng's September 2026 paper \cite{Deng} is credited for the all-index Legendre theorem and its resultant strategy. Appendix~\ref{sec:legendre-direct} gives a complete direct proof, which is used for Pasternack, Narayana type B, and the Legendre transfers. Appendix~\ref{sec:first-derivative-direct} likewise supplies a direct proof of the first-derivative theorem in Nguyen-Dang's paper, completing the proof route for Narayana type A and centered Hahn at $r=1$ within these notes.
+
+Appendix~\ref{sec:symmetric-direct} proves the full symmetric-parameter criterion and an explicit common tail for $r=2,3$. Together with the independently replayed finite certificates, this supplies complete proofs for the two higher Gegenbauer sequences and their centered-Hahn consequences within these notes. Nguyen-Dang's \cite[Theorems~1.4 and 3.4]{NguyenDang} remains credited for the antecedent criterion and resultant framework; its irreducibility theorems are not required as additional black-box inputs.
+
+Classical results used later have a separate role. Schur's factorial-coefficient irreducibility theorems, the Filaseta--Trifonov Bessel theorem, and the stated Laguerre and Pad\'e results are credited to their original sources. Several power-substitution consequences are already in the literature. No historical-priority claim is made for a theorem merely because a proof is developed here. In particular, Pasternack is a reparametrized symmetric Hahn family, so those two names do not represent independent arithmetic problems.
+
+\subsection{Further complete families included}
+
+We also give an elementary all-index proof for exponential Taylor polynomials and ordinary Laguerre polynomials, together with a useful coefficient-variation version. We prove the stated all-power consequences for Schur polynomials, sine and cosine truncations, Bessel polynomials, the two Hermite conventions and telephone polynomials, $44$ fixed nonnegative integral Laguerre parameters, $93$ fixed Pad\'e parameters, and five moving Pad\'e lines. Degree-one composition exceptions are classified explicitly by the binomial criterion. Narayana types A and B are treated through exact Jacobi identities, with their parity factors accounted for.
+
+Section~\ref{sec:generic-parameters} gives elementary every-power theorems for Jacobi, Laguerre, and Gegenbauer polynomials with the indicated independent parameters. All three generic $q$-Lommel families have complete every-power proofs over $\QQ(c,q)$ and $\CC(c,q)$ (Theorems~\ref{thm:q-lommel-powers} and \ref{thm:q-lommel-ri-powers}). The two $q$-Bateman sequences and generic $q$-Pasternack have direct root-of-unity Eisenstein proofs in every positive degree and under every power substitution (Theorem~\ref{thm:qbatemanpowers}).
+
+In addition to the direct Jacobi resultant proof, the appendices contain two independent complete arguments: the entire diagonal boundary $\ell_1=\ell_2=n$ of the Iliev--Xu family, and Euclid polynomials in every index. The boundary theorem is explicitly about that specified sequence; it does not settle the full Iliev--Xu conjecture.
+
+\subsection{Meaning of a finite certificate in an all-index proof}
+
+A bound of the form ``irreducible for all sufficiently large $n$'' does not complete a family until the omitted range is proved. Here every infinite-range bound is numerical and explicit, and every omitted index occurs exactly once in a finite certificate file. Modular certificates supply the factors themselves. Independent programs verify those factors and reconstruct the input polynomials by recurrences different from the discovery formulas. Section~\ref{sec:certificates} explains the proof kernel and the complete coverage checks. The result is a computer-assisted proof with reproducible finite certificates, not an inference from a long list of successful factorization attempts.
+
+The Atlas is used as a catalogue and a source of questions. These notes do not alter its pages or repository. The relevant entry page is
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html}.
+
+\section{Two general transfer principles}
+
+The following elementary principles are useful for transferring a complete irreducibility theorem to a new family. The hypotheses about monicity and the degree of a specialization are essential.
+
+\begin{lemma}[An irreducible limit]\label{lem:limit}
+Let $k$ be a field, and let $f(X,u)\in k[u,X]$ be monic of degree $d\geq1$ in $X$ and of total degree at most $d$. Set
+\[
+ f_\infty(Z,t)=t^d f(Z/t,1/t)\in k[t,Z].
+\]
+If $f_\infty(Z,0)$ is irreducible in $k[Z]$, then $f$ is irreducible in $k(u)[X]$.
+\end{lemma}
+\begin{proof}
+The polynomial $f_\infty$ is monic of degree $d$ in $Z$. A monic factorization over $k(t)$ has factors in $k[t,Z]$, because $k[t]$ is integrally closed. Specializing at $t=0$ preserves the positive $Z$-degrees of both factors. This would contradict the irreducibility of $f_\infty(Z,0)$. The rational change of variables is invertible, so it transfers the conclusion to $f$.
+\end{proof}
+
+\begin{theorem}[Signed consecutive products]\label{thm:signedproducts}
+Let $a\geq0$ and $k\geq2$ be integers, and let $\eta_j\in\{-1,1\}$ for $1\leq j\leq k$. Then
+\[
+ q=\prod_{j=1}^k(a+j)^{\eta_j}
+\]
+has gcd of its nonzero prime valuations equal to one. Equivalently, $q$ is not a proper power in $\QQ$.
+\end{theorem}
+\begin{proof}
+For $k=2$, coprimality of $a+1$ and $a+2$ shows that a rational prime-power representation of $q$ would make both consecutive integers perfect powers of the same exponent. The positive integral powers of exponent at least two cannot differ by one.
+
+Suppose $k\geq3$. If $a<k$, Bertrand's theorem supplies a prime
+\[
+ (a+k)/2<p\leq a+k.
+\]
+Then $p>a$, so $p$ lies in the interval of factors, and $2p>a+k$. It occurs exactly to the first power in their product. Its valuation in $q$ is $1$ or $-1$.
+
+If $a\geq k$, fix any prime exponent $\ell$. The stronger theorem of Erd\H{o}s--Selfridge \cite[Theorem~2]{ErdosSelfridge} states that, provided $a+k\geq p(k)$, where $p(k)$ is the least prime at least $k$, some prime $p\geq k$ has
+\[
+ v_p\!\left(\prod_{j=1}^k(a+j)\right)\not\equiv0\pmod\ell.
+\]
+Here $a+k\geq2k>p(k)$ by Bertrand. A prime $p\geq k$ divides at most one of the $k$ consecutive factors. Its valuation in $q$ is therefore the same nonzero residue up to sign. Thus no prime $\ell$ divides all the valuations of $q$, proving their gcd is one.
+\end{proof}
+
+This consequence uses the stronger prime-exponent assertion of Erd\H{o}s--Selfridge, not only their theorem that an unsigned consecutive product is not a power. It will supply a uniform transfer for Zernike polynomials.
+
+\begin{lemma}[Descent from a simple split fiber]\label{lem:split}
+Let $k\subset K$ be fields of characteristic zero. Suppose that $f(X,u)\in k[u,X]$ is monic and irreducible over $k(u)$, and that $f(X,a)$ is a product of distinct linear factors in $k[X]$ for some $a\in k$. Then $f$ is irreducible over $K(u)$.
+\end{lemma}
+\begin{proof}
+Put $s=u-a$. Every root of $f(X,a)$ lifts uniquely to a root of $f(X,a+s)$ in $k[[s]]$: successive coefficients are obtained by division by the nonzero derivative at the original simple root. These distinct series account for all roots.
+
+Suppose $f=gh$ over $K(u)$, with $g,h$ monic and of positive $X$-degree. Integral closedness gives $g,h\in K[u,X]$. In $K((s))[X]$, the polynomial $g(X,a+s)$ is a product of a subset of the lifted linear factors. Its coefficients therefore lie both in $k[[s]]$ and in $K[s]$. The intersection is $k[s]$. Thus $g\in k[u,X]$, contradicting irreducibility over $k(u)$.
+\end{proof}
+
+\begin{remark}
+The second lemma proves irreducibility after any extension of the constant field, including $K=\CC$. It does not assert that every numerical specialization of $u$ is irreducible. Its own hypothesis exhibits a completely reducible specialization.
+\end{remark}
+
+\begin{theorem}[A norm criterion for every power substitution]\label{thm:norm}
+Let $K$ be a field of characteristic zero equipped with integer-valued valuations $v$ on $K^\times$. Let $F(Y)\in K[Y]$ be monic and irreducible, of positive degree $n$, with $F(0)\ne0$. If
+\[
+ \gcd\{\,|v(F(0))|:v(F(0))\ne0\,\}=1,
+\]
+then $F(X^d)$ is irreducible over $K$ for every integer $d\geq1$. This applies in particular to the rational prime valuations on $K=\QQ$, or to the orders at points of a rational function field.
+\end{theorem}
+\begin{proof}
+Choose a root $\alpha$ of $F$ and a number $\beta$ with $\beta^d=\alpha$. Put $E=K(\alpha)$, $L=K(\beta)$, and $t=[L:E]\leq d$. The norm identity gives
+\[
+ N_{L/K}(\beta)^d
+   =N_{L/K}(\alpha)
+   =N_{E/K}(\alpha)^t
+   =\bigl((-1)^nF(0)\bigr)^t.
+\]
+Taking the indicated valuations shows that $d$ divides $t\,v(F(0))$ for every $v$. The gcd hypothesis implies $d\mid t$, hence $t=d$. Consequently $[K(\beta):K]=dn$, the degree of $F(X^d)$, proving the assertion.
+\end{proof}
+
+\begin{corollary}[A single valuation-one prime]\label{cor:valuationone}
+If a monic irreducible rational polynomial $F$ has $v_p(F(0))=1$ or $-1$ at some prime $p$, then $F(X^d)$ is irreducible for every $d\geq1$.
+\end{corollary}
+
+No integrality assumption is needed in this norm proof. When $F$ is $p$-integral and $v_p(F(0))=1$, there is also a local proof: the norm formula for a root forces some prime of its number field to give that root valuation one, and $T^d-\alpha$ is Eisenstein there. The norm proof treats all nonzero rational constant terms uniformly. General composition criteria and the Schur application discussed below occur in Guersenzvaig's work \cite{Guersenzvaig}; no claim of historical priority is made for this principle.
+
+\begin{corollary}[Reciprocal form]\label{cor:reciprocal}
+Let $g\in\QQ[Y]$ be irreducible with nonzero constant and leading coefficients. If
+\[
+ v_p\bigl(\lc(g)/g(0)\bigr)=\pm1
+\]
+for some prime $p$, then $g(X^d)$ is irreducible for every $d\geq1$.
+\end{corollary}
+\begin{proof}
+The reciprocal normalization $Y^{\deg g}g(1/Y)/g(0)$ is monic and irreducible, and its constant term is $\lc(g)/g(0)$. Apply Corollary~\ref{cor:valuationone} and take the reciprocal again. Nonzero constant terms ensure that taking reciprocals preserves degrees and factorization.
+\end{proof}
+
+\section{Pasternack and fixed-shape Hahn families}
+
+\subsection{The complete Pasternack statement}
+
+The terminating definition in the Atlas agrees with the classical Pasternack normalization \cite{Koelink}:
+\[
+ F_n^u(X)={}_3F_2\!\left(\begin{matrix}-n,n+1,(X+u+1)/2\\1,u+1\end{matrix};1\right),
+ \qquad n\geq0.
+\]
+Here $u$ is an indeterminate, and $(a)_j=a(a+1)\cdots(a+j-1)$.
+
+\begin{theorem}\label{thm:pasternack}
+For every $n\geq2$, with $\eps=n\bmod2$, the polynomial
+\[
+ F_n^u(X)/X^\eps
+\]
+is irreducible over both $\QQ(u)$ and $\CC(u)$. The raw polynomial is irreducible at $n=1$ and every positive even $n$. At each odd $n\geq3$, its complete factorization is one central linear factor and one irreducible factor of degree $n-1$, up to scalars. The index-zero polynomial is a unit.
+\end{theorem}
+
+The arithmetic assertion needed is that $P_n(X)/X^{n\bmod2}$ is irreducible over $\QQ$ for every $n\geq2$. Deng established this in his September 2026 preprint \cite[Theorem~1.1]{Deng}. Appendix~\ref{sec:legendre-direct} supplies a complete direct proof, including an explicit infinite range and all finite certificates. We use that proof here. The following argument proves the entire transfer, including irreducibility over the algebraically closed constant field.
+
+\begin{proof}
+Define the monic normalization
+\[
+ p_n(X,u)=\frac{(-1)^n2^n(n!)^2(u+1)_n}{(2n)!}F_n^u(X).
+\]
+The leading coefficient of $F_n^u$ is $(-1)^n(2n)!/[2^n(n!)^2(u+1)_n]$. In the cleared sum defining $p_n$, the $j$th summand is a rational scalar times
+\[
+ (u+1+j)_{n-j}\bigl((X+u+1)/2\bigr)_j.
+\]
+Thus $p_n\in\QQ[u,X]$, is monic in $X$, and has total degree at most $n$.
+
+For completeness, its parity follows from beta integration. If $\Re a,\Re b>0$, expansion of the terminating Legendre series gives
+\[
+ \frac1{B(a,b)}\int_0^1t^{a-1}(1-t)^{b-1}P_n(1-2t)\,dt
+ ={}_3F_2\!\left(\begin{matrix}-n,n+1,a\\1,a+b\end{matrix};1\right).
+\]
+Interchanging $a,b$ multiplies the integral by $(-1)^n$, by $t\mapsto1-t$ and Legendre parity. The identity extends rationally to the parameters. Substituting
+\[
+ a=(u+1+X)/2,\qquad b=(u+1-X)/2
+\]
+proves $p_n(-X,u)=(-1)^np_n(X,u)$. Consequently
+\[
+ R_n(X,u)=p_n(X,u)/X^\eps
+\]
+lies in $\QQ[u,X]$, is monic of degree $d=n-\eps$ in $X$, and has total degree at most $d$.
+
+Termwise in the finite hypergeometric sum,
+\[
+ \lim_{u\to\infty}\frac{((uZ+u+1)/2)_j}{(u+1)_j}
+   =\left(\frac{Z+1}{2}\right)^j.
+\]
+Hence $F_n^u(uZ)\to P_n(-Z)=(-1)^nP_n(Z)$. If
+\[
+ \ell_n=2^{-n}\binom{2n}{n},
+\]
+then
+\[
+ \left.t^dR_n(Z/t,1/t)\right|_{t=0}
+   =\frac{P_n(Z)}{\ell_n Z^\eps}.
+\]
+This is a monic irreducible polynomial over $\QQ$ by Theorem~\ref{thm:legendre-direct}. Lemma~\ref{lem:limit} proves irreducibility over $\QQ(u)$.
+
+At $u=n$, cancel the repeated hypergeometric parameter and use the terminating Chu--Vandermonde identity:
+\[
+ F_n^n(X)={}_2F_1\!\left(\begin{matrix}-n,(X+n+1)/2\\1\end{matrix};1\right)
+ =\frac{((1-X-n)/2)_n}{n!}.
+\]
+Therefore
+\[
+ p_n(X,n)=\prod_{j=0}^{n-1}\bigl(X-(n-1-2j)\bigr).
+\]
+These are distinct integer roots. At odd $n$, precisely the central zero is removed in $R_n$. Lemma~\ref{lem:split} now proves irreducibility over $\CC(u)$. Multiplication by the original nonzero rational-function scalar does not change factorization.
+\end{proof}
+
+The first monic polynomials give checks of the normalization:
+\[
+\begin{aligned}
+ p_1&=X,\\
+ p_2&=X^2-(u^2-1)/3,\\
+ p_3&=X\bigl(X^2-(3u^2-7)/5\bigr),\\
+ p_4&=X^4-\frac{6u^2-26}{7}X^2
+             +\frac{3(u^2-1)(u^2-9)}{35}.
+\end{aligned}
+\]
+These calculations are consistency checks; the proof covers every index. In particular, the split specialization $u=n$ shows why the generic theorem cannot be interpreted as an assertion about every rational value of $u$.
+
+\subsection{The fixed-shape Hahn transfer}
+
+Fix $a,b\in\QQ$ with $a,b>-1$, write $c=a+b$, and let $N$ be transcendental. In the standard normalization \cite[18.20.5]{DLMF}, set
+\[
+ Q_n(x;a,b,N)={}_3F_2\!\left(\begin{matrix}-n,n+c+1,-x\\a+1,-N\end{matrix};1\right),
+\]
+\[
+ H_n(x,N)=\frac{(a+1)_n(-N)_n}{(n+c+1)_n}Q_n(x;a,b,N).
+\]
+
+\begin{proposition}\label{prop:hahntransfer}
+If $P_n^{(a,b)}$ is irreducible over $\QQ$, then $H_n$ is irreducible over $\CC(N)$. When $a=b=r>-1$, the same implication holds after centering $x=X+N/2$ and removing $X^{n\bmod2}$ on both sides.
+\end{proposition}
+\begin{proof}
+The cleared expression is
+\[
+ H_n=\frac{(a+1)_n}{(n+c+1)_n}
+ \sum_{j=0}^n
+ \frac{(-n)_j(n+c+1)_j}{(a+1)_j j!}
+ (-x)_j(-N+j)_{n-j}.
+\]
+It is monic in $x$, lies in $\QQ[N,x]$, and has total degree at most $n$. Its top homogeneous part gives
+\[
+ \left.t^nH_n(Z/t,1/t)\right|_{t=0}
+   =\frac{(-1)^nn!}{(n+c+1)_n}P_n^{(a,b)}(1-2Z).
+\]
+This is a monic polynomial of degree $n$, so Lemma~\ref{lem:limit} applies.
+
+For the split fiber, take $N=n-1$. In the cleared sum, every $j<n$ term contains a zero factor in $(-N+j)_{n-j}$. The $j=n$ term gives
+\[
+ H_n(x,n-1)=(-1)^n(-x)_n=\prod_{j=0}^{n-1}(x-j).
+\]
+Lemma~\ref{lem:split} now supplies the extension to $\CC(N)$. Although the raw hypergeometric formula has poles at this value of $N$, the displayed polynomial normalization does not.
+
+For $a=b=r$, the centered monic polynomial has parity $n$. One proof uses the symmetric positive Hahn weight on $\{0,\ldots,N\}$ for all integers $N\geq n$: uniqueness of a monic orthogonal polynomial gives reflection about $N/2$. Since the coefficients are polynomial in $N$, the identity holds identically. Thus the centered residual has total degree at most $d=n-\eps$, and its limiting polynomial is
+\[
+ \frac{n!}{(n+2r+1)_n}\frac{P_n^{(r,r)}(2Z)}{Z^\eps}.
+\]
+The split fiber becomes the grid $(n-1)/2-j$. Its only zero, when present, is removed by the parity quotient. Apply the two lemmas to this residual.
+\end{proof}
+
+\begin{corollary}\label{cor:hahncomplete}
+For each $r\in\{0,1,2,3\}$ and every $n\geq2$, the centered Hahn residual
+\[
+ \frac{H_n(X+N/2,N)}{X^{n\bmod2}},\qquad a=b=r,
+\]
+is irreducible over $\CC(N)$. In addition, for every $a\in\{1,2,3,4,5\}$, $H_n(X^d,N)$ with shape $(a,0)$ or $(0,a)$ is irreducible over $\CC(N)$ for every $n,d\geq1$.
+\end{corollary}
+\begin{proof}
+For $r=0$ use Theorem~\ref{thm:legendre-direct}; for $r=1$ use the direct first-derivative proof in Theorem~\ref{thm:firstderivative-direct}. The cases $r=2,3$ follow from Theorems~\ref{thm:gegenbauer2} and \ref{thm:gegenbauer3} below, except $(r,n)=(3,2)$. That last polynomial is
+\[
+ X^2-\frac{N(N+8)}{36}.
+\]
+It is irreducible over $\CC(N)$ because $N(N+8)$ has simple zeros and hence is not a square. The unequal base shapes follow from Theorem~\ref{thm:jacobi-five} below and Jacobi reflection. Their monic normalization has constant coefficient
+\[
+ H_n(0,N)=\frac{(a+1)_n(-N)_n}{(n+a+b+1)_n}.
+\]
+For fixed $a,b>-1$, this has a simple zero at $N=0$. Its order valuation is one, so Theorem~\ref{thm:norm} proves every uncentered power substitution, including $n=1$.
+\end{proof}
+
+The Pasternack polynomial is the $r=0$ Hahn family under $N=-u-1$ and $x=(N-X)/2$. This identifies two names for the same generic arithmetic problem; they should not be counted as two independent breakthroughs.
+
+\section{Every power substitution for centered Hahn and Pasternack}
+
+The base irreducibility theorems admit a uniform strengthening. The key point
+is a simple zero of the constant coefficient, viewed as a polynomial in the
+parameter. We first prove the real-variable statement that supplies that zero.
+
+\begin{lemma}[Interlacing constants of a tridiagonal recurrence]
+\label{lem:recurrenceconstants}
+Let $a_1<a_2<\cdots$ be real numbers, let $c_j>0$, and put
+$\lambda_j(V)=c_j(V-a_j)$. Define
+\[
+ q_0=1,\qquad q_1=X,\qquad
+ q_{j+1}(X,V)=Xq_j(X,V)-\lambda_j(V)q_{j-1}(X,V).
+\]
+For $m\geq1$, set
+\[
+ A_m(V)=q_{2m}(0,V),\qquad B_m(V)=[X]q_{2m+1}(X,V).
+\]
+Then
+\[
+ A_m(V)=(-1)^m\prod_{j=1}^m\lambda_{2j-1}(V),
+\]
+and $B_m$ has degree $m$, with exactly one simple root in each interval
+$(a_{2j-1},a_{2j})$, $1\leq j\leq m$.
+\end{lemma}
+
+\begin{proof}
+Parity follows directly from the recurrence. Evaluation of its even terms
+gives the formula for $A_m$, and taking the coefficient of $X$ in its odd
+terms gives
+\[
+ B_m=A_m-\lambda_{2m}B_{m-1},\qquad A_0=B_0=1.
+\]
+Write $S_m=B_m/A_m$ and $r_j=\lambda_{2j}/\lambda_{2j-1}$. Since
+$A_m=-\lambda_{2m-1}A_{m-1}$, iteration yields
+\[
+ S_m=1+r_mS_{m-1}
+     =\sum_{k=0}^{m}\prod_{j=k+1}^{m}r_j.
+\]
+Fix $i$. A summand containing $r_i$ has strictly negative residue at
+$V=a_{2i-1}$: the residue of $r_i$ is
+\[
+ \frac{c_{2i}}{c_{2i-1}}(a_{2i-1}-a_{2i})<0,
+\]
+and every other factor $r_j$ is positive at that point. For $j<i$ both
+numerator and denominator are positive; for $j>i$ both are negative.
+At least one summand contains $r_i$, so these residues cannot cancel.
+Consequently
+\[
+ S_m(V)=C_m+\sum_{i=1}^{m}\frac{b_i}{V-a_{2i-1}},
+ \qquad C_m>0,\quad b_i<0,
+\]
+and
+\[
+ S_m'(V)=-\sum_{i=1}^{m}\frac{b_i}{(V-a_{2i-1})^2}>0
+\]
+away from the poles. On the right of $a_{2i-1}$, the function tends to
+$-\infty$. At $V=a_{2i}$, every summand containing $r_i$ vanishes, and all
+remaining summands are positive: they contain only factors with $j>i$.
+Thus $S_m(a_{2i})>0$. It has exactly one simple zero in
+$(a_{2i-1},a_{2i})$.
+
+The recurrence gives $\deg B_m\leq m$. Since $S_m\to C_m>0$ at infinity
+and $A_m$ has degree $m$, equality holds. The $m$ disjoint intervals account
+for every zero of $B_m$.
+\end{proof}
+
+If $a_1>0$, both $A_m(U^2)$ and $B_m(U^2)$ are squarefree: every zero in
+$V$ is positive and simple, and it gives two distinct simple zeros in $U$.
+Thus every positive-degree parity residual of this recurrence has a
+nonconstant squarefree constant coefficient after $V=U^2$.
+
+
+\paragraph{Why a separate base theorem is necessary.}
+Ordering the $a_j$ does not by itself imply irreducibility. For example, take
+\[
+ (c_1,\ldots,c_5)=\left(\tfrac1{10},\tfrac1{10},\tfrac43,
+                            \tfrac1{10},\tfrac65\right),\qquad
+ (a_1,\ldots,a_5)=\left(\tfrac85,\tfrac{152}5,40,\tfrac{204}5,41\right).
+\]
+All coefficients are positive and the $a_j$ are strictly increasing. Yet,
+with $W=V-40$, direct expansion of the recurrence gives
+\[
+ q_6=(X^2-W)\left[
+ X^4-\left(\frac{11W}{6}+\frac{88}{25}\right)X^2
+ +\frac4{25}W^2+\frac{748}{125}W-\frac{768}{125}\right].
+\]
+The same factorization survives $V=U^2$. The lemma supplies a valuation
+for power closure; the base irreducibility inputs used below remain essential.
+
+\subsection{The centered Hahn recurrence and its consequence}
+
+Retain the monic normalization $H_n$ of Proposition~\ref{prop:hahntransfer}
+with $a=b=r\in\QQ_{\geq0}$, and put
+\[
+ h_n(X,N)=H_n(X+N/2,N),\qquad
+ R_{n,r}(X,N)=h_n(X,N)/X^{n\bmod2}.
+\]
+The coordinate here is $X=x-N/2$. The standard Hahn recurrence
+\cite[18.22.2--18.22.3]{DLMF} gives
+\[
+ h_{j+1}=Xh_j-\lambda_j(N)h_{j-1},\qquad h_0=1,\quad h_1=X,
+\]
+where
+\begin{equation}\label{eq:centeredhahnrecurrence}
+ \lambda_j(N)=
+ \frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}
+ \bigl((N+r+1)^2-(j+r)^2\bigr).
+\end{equation}
+For clarity, this coefficient is the product $A_{j-1}C_j$ in the DLMF
+recurrence. Indeed,
+\[
+\begin{aligned}
+ A_{j-1}&=\frac{(j+2r)(j+r)(N-j+1)}{(2j+2r-1)(2j+2r)},\\
+ C_j&=\frac{j(j+2r+N+1)(j+r)}{(2j+2r)(2j+2r+1)}.
+\end{aligned}
+\]
+Cancellation of $(j+r)^2$ gives \eqref{eq:centeredhahnrecurrence}, while
+$A_j+C_j=N/2$ removes the diagonal term after centering. In the doubled
+coordinate $2x-N$, the coefficient would be four times as large.
+
+Set $U=N+r+1$ and $V=U^2$. Lemma~\ref{lem:recurrenceconstants} applies with
+\[
+ a_j=(j+r)^2>0,\qquad
+ c_j=\frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}>0.
+\]
+It follows that $R_{n,r}(0,N)$ is a nonconstant squarefree polynomial in $N$
+for every $n\geq2$.
+
+\begin{theorem}\label{thm:hahnpowers}
+Fix $r\in\QQ_{\geq0}$, $n\geq2$, and $d\geq1$. For either
+$K=\QQ(N)$ or $K=\CC(N)$,
+\[
+ R_{n,r}(X^d,N)\text{ is irreducible over }K
+ \quad\Longleftrightarrow\quad
+ R_{n,r}(X,N)\text{ is irreducible over }K.
+\]
+In particular, for each $r\in\{0,1,2,3\}$, all of these polynomials are
+irreducible for every $n\geq2$ and every $d\geq1$.
+\end{theorem}
+
+\begin{proof}
+Suppose the base residual is irreducible. Over $\QQ(N)$ take the order
+valuation at any irreducible factor of its squarefree constant coefficient;
+over $\CC(N)$ take the order valuation at any one of its simple zeros. The
+constant coefficient has valuation one. The norm criterion of
+Theorem~\ref{thm:norm} therefore proves irreducibility after every power
+substitution. Explicitly, if $\alpha$ is a root, $\beta^d=\alpha$, and
+$t=[K(\beta):K(\alpha)]\leq d$, the norm identity gives $d\mid t$, so $t=d$.
+The converse follows by substituting into a nontrivial factorization.
+Corollary~\ref{cor:hahncomplete} supplies the complete base cases
+$r=0,1,2,3$, including the directly proved case $(r,n)=(3,2)$.
+\end{proof}
+
+\subsection{The original Pasternack coordinate}
+
+For the monic polynomial $p_n$ in the proof of Theorem~\ref{thm:pasternack},
+the hypergeometric definitions give
+\[
+ p_n(X,u)=(-2)^n h_n(-X/2,-u-1)\qquad(r=0).
+\]
+Hence its recurrence is
+\[
+ p_{n+1}=Xp_n-\frac{n^2(u^2-n^2)}{4n^2-1}p_{n-1},
+ \qquad p_0=1,\quad p_1=X.
+\]
+The lemma applies directly with $V=u^2$, $a_j=j^2$, and
+$c_j=j^2/(4j^2-1)$. In even degree its constant coefficient is a nonzero
+scalar times $\prod_{j=1}^m(u^2-(2j-1)^2)$. In odd degree, the constant
+coefficient of $p_{2m+1}/X$, as a polynomial in $V$, has one simple root in
+each $((2j-1)^2,(2j)^2)$.
+
+\begin{corollary}\label{cor:pasternackpowers}
+For every $n\geq2$ and $d\geq1$, with $\eps=n\bmod2$,
+\[
+ \frac{F_n^u(X^d)}{X^{d\eps}}
+\]
+is irreducible over both $\QQ(u)$ and $\CC(u)$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:pasternack} supplies irreducibility of the base residual.
+Its monic normalization has a squarefree nonconstant coefficient at $X=0$,
+as just proved. Apply the same order valuation and norm argument as in
+Theorem~\ref{thm:hahnpowers}. The nonzero normalization scalar belongs to
+the base field and does not affect factorization.
+\end{proof}
+
+These are statements over the indicated rational-function fields. They do
+not assert irreducibility at every numerical value of the cutoff or shape
+parameter.
+
+\section{Complete Jacobi and Gegenbauer sequences}
+
+\subsection{A sharper criterion on a Jacobi edge}
+
+We write $P_n^{(a,b)}$ for the standard Jacobi polynomial. The estimates used in this subsection are the projective moment and real resultant estimates in \cite[Lemmas~2.2, 2.3, 2.6, 2.7, 3.2, 3.3]{NguyenDang}. Their combination simplifies substantially when $b=0$. Appendix~\ref{sec:edge-direct} supplies an independent derivation from classical identities and proves the stronger criterion obtained by omitting $B^2$ from \eqref{eq:edgecriterion}. Thus the five edge sequences also have a full proof route that does not take those recent resultant lemmas as external inputs.
+
+Fix an integer $a\geq1$ and put $n=2m+\delta$, $\delta\in\{0,1\}$. Define
+\[
+ M=m+a+2,\quad S=2n+a+1,\quad
+ B=\binom{n+a}{a},\quad T=\prod_{j=1}^a(n+j),
+ \quad c_a=\frac{(a+1)^{a+1}}{(2a+1)^{a+1/2}}.
+\]
+Let $A_\delta=A_\delta(m)\in\ZZ$ and $D_\delta=D_\delta(m)\in\ZZ_{>0}$ be the central-value quantities
+\[
+ P_n^{(a,0)}(0)=(-1)^m b_m\frac{A_\delta}{D_\delta},
+ \qquad b_m=4^{-m}\binom{2m}{m}.
+\]
+For the parameters required here they are explicit:
+
+\begin{center}\small
+\begin{tabular}{ccll}
+\toprule
+$a$&$\delta$&$A_\delta$&$D_\delta$\\
+\midrule
+1&0&$1$&$1$\\
+1&1&$2m+1$&$2(m+1)$\\
+2&0&$1$&$m+1$\\
+2&1&$2(2m+1)$&$2(m+1)$\\
+3&0&$1-2m$&$m+1$\\
+3&1&$2(2m+1)(m+3)$&$2(m+1)(m+2)$\\
+4&0&$-2(2m^2+5m-1)$&$(m+1)(m+2)$\\
+4&1&$8(2m+1)$&$2(m+1)(m+2)$\\
+5&0&$-2(2m^2+11m-1)$&$(m+1)(m+2)$\\
+5&1&$2(2m+1)(15-3m-2m^2)$&$2(m+1)(m+2)(m+3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These identities follow by expanding $(1-t)^a(1-t^2)^n$ in Rodrigues' central-value formula. In particular, none of these numerators vanishes at an integer $m\geq1$. For the last one, the possible quadratic zero would require the discriminant $129$ to be a square.
+
+Put
+\[
+ Z_M=\prod_{p\leq M}p^{\lfloor\log_p S\rfloor},\qquad
+ W=\prod_{\substack{p>M\\p\mid TA_\delta}}p,
+\]
+where all products indexed by $p$ are over primes.
+
+\begin{proposition}\label{prop:edgecriterion}
+Suppose $m\geq2a+10$ and $A_\delta\ne0$. Then $P_n^{(a,0)}$ is irreducible if
+\begin{equation}\label{eq:edgecriterion}
+ c_a^2\,4^nA_\delta^2
+   >64mB^2D_\delta^2Z_M^2W^2.
+\end{equation}
+All quantities in this comparison are rational; after clearing the denominator of $c_a^2$, it is an integer comparison.
+\end{proposition}
+\begin{proof}
+The shifted polynomial
+\[
+ J_n(X)=P_n^{(a,0)}(2X+1)
+ =\sum_{j=0}^n\binom{n+a}{n-j}\binom{n+a+j}{j}X^j
+\]
+is integral and primitive, because $J_n(-1)=(-1)^n$. For the moment functional
+\[
+ I(g)=\int_{-1}^0g(t)(-t)^a\,dt,
+\]
+the moments are $I(t^j)=(-1)^j/(j+a+1)$. The Jacobi root identity for $J_n$ has constant exactly $-1$. Indeed, for $J_n/B$ that constant is $-1/B^2$, and replacing $J_n/B$ by $J_n$ multiplies it by $B^2$. Therefore the projective moment estimate bounds every root-distance row at a prime $p$ by
+\[
+ L_p=\lfloor\log_p S\rfloor,
+\]
+including $p=2$ and nonintegral roots.
+
+Suppose a primitive integral scalar multiple of $f=P_n^{(a,0)}$ factors as $FG$, where $d=\deg F\leq\deg G$; then $d\leq m$. Let $\mathcal R$ be the positive odd part of the nonzero integer $\Res(F,G)$. The large-prime reduction argument excludes every $p>M$ with $p\nmid TA_\delta$. At the remaining primes above $M$, one has $p^2>S$ and hence $L_p\leq1$. The row bounds give
+\begin{equation}\label{eq:edgeupper}
+ \frac{\log\mathcal R}{d}
+   \leq\log Z_M+\log W-L_2\log2.
+\end{equation}
+
+For the real estimate set
+\[
+ E(x)=(1-x^2)f'(x)^2+n(n+a+1)f(x)^2.
+\]
+The Jacobi equation yields $E'(x)=2\{a+(a+1)x\}f'(x)^2$. Thus the minimum occurs at $x_0=-a/(a+1)$. Integrating $E'/E$ from $x_0$ to $0$ gives $\sqrt{E(x_0)}\geq c_a\sqrt{E(0)}$. Since $b_m\geq1/(2\sqrt m)$ and $\sqrt{n(n+a+1)}>2m$, each derivative at a root has absolute value greater than
+\[
+ c_a\sqrt m\,|A_\delta|/D_\delta.
+\]
+All roots are distinct, nonzero and in $(-1,1)$, and $f(1)=B$. The real resultant estimate, with $d\leq m$, now gives
+\begin{equation}\label{eq:edgelower}
+ \frac{\log\mathcal R}{d}
+ >n\log2-\log\!\left(\frac{8\sqrt m\,BD_\delta}{c_a|A_\delta|}\right)-L_2\log2.
+\end{equation}
+The binary terms in \eqref{eq:edgeupper} and \eqref{eq:edgelower} cancel. Comparing and squaring yields \eqref{eq:edgecriterion}.
+\end{proof}
+
+The useful changes from a coarser general bound are the exact primitive root constant $-1$, retention of the central numerator $A_\delta$, the inequality $d\leq m$, and cancellation of the identical binary contribution.
+
+\subsection{The entire Gauss--Radau sequence}
+
+\begin{theorem}\label{thm:radau}
+For every integer $n\geq1$, both $P_n^{(1,0)}$ and $P_n^{(0,1)}$ are irreducible over $\QQ$. Thus the uniform-weight Gauss--Radau polynomial has exactly the endpoint linear factor and one irreducible interior-node factor.
+\end{theorem}
+\begin{proof}
+Reflection reduces the assertion to $(a,b)=(1,0)$. If $n+1=p$ is prime, the constant coefficient of $J_n$ is $p$, its leading coefficient is $\binom{2p-1}{p-1}\equiv1\pmod p$, and its other coefficients are divisible by $p$. Thus $J_n$ is Eisenstein at $p$.
+
+If $n=p$ is an odd prime, Lucas's congruence gives
+\[
+ J_p(X)\equiv1+2X^p=(1+2X)^p\pmod p.
+\]
+Translate $X=Y-1/2$. The constant becomes
+\[
+ P_p^{(1,0)}(0)=(-1)^m b_m\frac{p}{2(m+1)},\qquad p=2m+1,
+\]
+which has $p$-valuation one. The leading coefficient is a unit, so the translated polynomial is $p$-Eisenstein.
+
+For every remaining index, the product $W$ in Proposition~\ref{prop:edgecriterion} is $1$. Indeed, for even $n$, a prime $p>m+3$ dividing $n+1=2m+1$ would have to be $n+1$ itself. For odd $n$, no such prime divides $n+1=2m+2$, and a prime $p>m+3$ dividing $A_1=n$ would have to be $n$ itself. Those are exactly the two cases already proved.
+
+Here $M=m+3$, $S=2n+2$, $c_1=4/(3\sqrt3)$, and $BD_\delta/A_\delta\leq2(m+2)$. The elementary prime-power estimate gives
+\[
+ \log Z_M<(m+3+2\sqrt{m+1})\log3.
+\]
+It is therefore sufficient that
+\begin{equation}\label{eq:radau-tail}
+ m\log(4/3)>
+ (3+2\sqrt{m+1})\log3+\log(12\sqrt3)
+       +\tfrac12\log m+\log(m+2).
+\end{equation}
+At $m=140$, use
+\[
+\begin{gathered}
+ \sqrt{141}<95/8,\quad \log3<11/10,\quad
+ \log(12\sqrt3)<76/25,\\
+ \tfrac12\log140<62/25,\quad \log142<124/25.
+\end{gathered}
+\]
+The right side of \eqref{eq:radau-tail} is less than $7981/200=39.905$, while its left side exceeds $140(2/7)=40$. The lower bound $\log(4/3)>2/7$ follows from the series for $2\operatorname{arctanh}(1/7)$. Every term on the right of \eqref{eq:radau-tail}, divided by $m$, decreases for $m\geq140$. The inequality consequently holds for every such $m$, proving all $n\geq280$.
+
+The exact certificates for $1\leq n\leq279$ comprise one linear case, $116$ Eisenstein cases and $162$ modular cases. The modular cases have $592$ full-degree squarefree reductions, with all factors explicitly supplied and independently checked by Rabin's criterion. The verification and exhaustive coverage are described in Section~\ref{sec:certificates}. This covers every remaining index.
+\end{proof}
+
+The identification of the interior-node Jacobi polynomial is classical \cite{Gautschi}. Restoring the right endpoint gives $(X-1)P_n^{(1,0)}(X)$; restoring the left gives $(X+1)P_n^{(0,1)}(X)$. The endpoint is simple because the Jacobi endpoint values are nonzero.
+
+\subsection{Additional positive integral edge shapes}
+
+\begin{theorem}\label{thm:jacobi-five}
+For every integer $n\geq1$ and every $a\in\{1,2,3,4,5\}$, both
+\[
+ P_n^{(a,0)}(X)\qquad\text{and}\qquad P_n^{(0,a)}(X)
+\]
+are irreducible over $\QQ$.
+\end{theorem}
+
+\begin{proof}
+Reflection, $P_n^{(0,a)}(X)=(-1)^nP_n^{(a,0)}(-X)$, reduces the proof to the first sequence.
+The same criterion supplies a uniform, explicit infinite range for $1\leq a\leq5$. For $m\geq1000$, one has
+\[
+ c_a>1/12,\quad M\leq m+7,\quad S\leq4m+8,
+ \quad D_\delta\leq16m^3,\quad BT\leq(3m)^{10}.
+\]
+Since $W\leq T|A_\delta|$, the central numerator cancels from this upper estimate and
+\[
+ \frac{BD_\delta W}{|A_\delta|}\leq16\cdot3^{10}m^{13}.
+\]
+Consequently the criterion follows from
+\begin{equation}\label{eq:fiveedges-tail}
+ m\log(4/3)>
+ (7+\sqrt{4m+8})\log3
+ +\log(1536\cdot3^{10})+\tfrac{27}{2}\log m.
+\end{equation}
+At $m=1000$, the right side is less than
+\[
+ (7+64)\frac{11}{10}+19+\frac{27}{2}\cdot7
+ =191.6<2000/7.
+\]
+The left side exceeds $2000/7$. Dividing by $m$ again proves persistence for larger $m$. The elementary inequalities used here are checked with rational arithmetic by the certificate replay. Thus every $n\geq2000$ is covered.
+
+For each parameter, the following disjoint certificates exhaust $1\leq n\leq1999$:
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$a$&Criterion&Modular&Linear&Total&Largest modular prime\\
+\midrule
+1&1888&110&1&1999&331\\
+2&1801&197&1&1999&487\\
+3&1771&227&1&1999&569\\
+4&1722&276&1&1999&653\\
+5&1675&323&1&1999&797\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each criterion case verifies \eqref{eq:edgecriterion} by an exact integer comparison. Each modular case supplies complete finite-field factorizations that jointly exclude every proper rational factor degree. The independent replay reconstructs the polynomials by a Legendre recurrence and successive Christoffel transformations, checks the supplied factors by Rabin's criterion, and verifies exhaustive, disjoint coverage; see Section~\ref{sec:certificates}. It uses no polynomial factorization routine. The sole linear case in each row is $n=1$. Together with the infinite range, these certificates prove the assertion for every index.
+\end{proof}
+
+The parameter range cannot simply be extended to every nonnegative integer: already
+\[
+ P_2^{(6,0)}(X)=\frac14(3X+1)(15X+13).
+\]
+The theorem is a complete result for five fixed-parameter sequences, not a universal assertion about every Jacobi parameter pair.
+
+\subsection{The corresponding negative integral shapes}
+
+For $a\in\{1,\ldots,5\}$ and $n\geq a$, the exact endpoint identity is
+\[
+ P_n^{(-a,0)}(X)=\left(\frac{X-1}{2}\right)^a
+ P_{n-a}^{(a,0)}(X).
+\]
+It follows directly by setting the parameter to $-a$ in the binomial Jacobi formula; the terms of degree less than $a$ at $X=1$ vanish, and the remaining coefficients give the displayed polynomial. Reflection gives
+\[
+ P_n^{(0,-a)}(X)=\left(\frac{X+1}{2}\right)^a
+ P_{n-a}^{(0,a)}(X).
+\]
+Thus for $n>a$ the complete factorization consists of the endpoint factor with multiplicity $a$ and one irreducible factor of degree $n-a$. At $n=a$, only the endpoint power remains. Its multiplicity is exact, since the positive-parameter residual has nonzero value at that endpoint.
+
+For completeness, the finite indices $1\leq n<a$ are as follows; parameter specializations can lower the degree, so they must be stated separately:
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+$a$&$P_1^{(-a,0)},\ldots,P_{a-1}^{(-a,0)}$\\
+\midrule
+1&empty list\\
+2&$-1$\\
+3&$-(X+3)/2,\quad 1$\\
+4&$-X-2,\quad X+2,\quad -1$\\
+5&$-(3X+5)/2,\quad (X^2+10X+13)/4,\quad -(3X+5)/2,\quad1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every nonconstant polynomial in this table is irreducible; the primitive numerator of the only quadratic has discriminant $48$. Reflection supplies the other edge. At $n=0$ the polynomial is $1$. This is a complete factorization classification for the ten negative-parameter sequences just specified, including their lowered-degree boundary indices.
+
+\subsection{Second and third Legendre derivatives}
+
+Define Gegenbauer polynomials by
+\[
+ (1-2Xt+t^2)^{-\lambda}=\sum_{n\geq0}C_n^\lambda(X)t^n.
+\]
+
+\begin{theorem}\label{thm:gegenbauer2}
+For every $n\geq2$, the polynomial $C_n^{5/2}(X)/X^{n\bmod2}$ is irreducible over $\QQ$.
+\end{theorem}
+
+\begin{theorem}\label{thm:gegenbauer3}
+For every $n\geq3$, the polynomial $C_n^{7/2}(X)/X^{n\bmod2}$ is irreducible over $\QQ$. Its only nonconstant reducible parity quotient is
+\[
+ C_2^{7/2}(X)=\frac72(3X-1)(3X+1).
+\]
+\end{theorem}
+
+At $n=0,1$, both parity quotients are nonzero constants. Thus these are complete factorization statements for the two entire sequences, including every small index. By
+\[
+ \frac{d^r}{dX^r}P_{n+r}(X)=(2r-1)!!\,C_n^{r+1/2}(X),
+\]
+they are equivalent to the corresponding assertions for the second and third derivatives of Legendre polynomials.
+
+\begin{proof}[Proof of the two theorems]
+Use the exact criterion proved in Theorem~\ref{thm:symmetric-direct-criterion}; the antecedent criterion and resultant strategy are credited to \cite[Theorem~3.4]{NguyenDang}. For $n=2m+\delta$ and $r\in\{2,3\}$, put
+\[
+ S=2n+2r+1,\quad K=\binom{m+r}{r},\quad
+ A=\frac{(n+r)!^2}{n!(n+2r)!},
+\]
+\[
+ \frac UV=\prod_{p\leq m}p^{v_p(A)},\quad (U,V)=1,\qquad
+ Z=\prod_{p\leq m}p^{\lfloor\log_p S\rfloor}.
+\]
+Negative valuations in $U/V$ are retained. If $m\geq\max(2r,4)$, the exact integer inequality
+\begin{equation}\label{eq:gegencriterion}
+ 16^mV^2>64mK^2Z^2U^2
+\end{equation}
+proves irreducibility of $C_n^{r+1/2}/X^\delta$. Appendix~\ref{sec:symmetric-direct} proves directly that this inequality holds for every $m\geq1000$ and $0\leq r\leq3$, so the entire infinite range for both parameters is established within these notes.
+
+For $1\leq m\leq999$, both parities are covered by the following disjoint certificates:
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$r$&Inequality \eqref{eq:gegencriterion}&Modular proof&Reducible&Total\\
+\midrule
+2&1894&104&0&1998\\
+3&1866&131&1&1998\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole reducible case is $(r,m,\delta)=(3,1,0)$ and has the displayed exact linear factorization. The other modular certificates exclude every possible proper rational factor degree. Their supplied finite-field factors and all integer comparisons were replayed independently of the discovery factorization routine. The finite range and the explicit infinite range exhaust all indices.
+\end{proof}
+
+For example, the primitive $r=3,m=3,\delta=0$ polynomial is
+\[
+ 221X^6-195X^4+39X^2-1.
+\]
+Its factorizations into irreducible factors are
+\[
+\begin{aligned}
+ f(X)&\equiv(X^2+3)(X^4+2X^2+3)\pmod5,\\
+ f(X)&\equiv(X^3-X^2+2X+1)(X^3+X^2+2X-1)\pmod{11}.
+\end{aligned}
+\]
+The factor degrees are $(2,4)$ and $(3,3)$ respectively. A proper rational factor of degree at most $3$ would have to have degree $2$ by the first reduction and degree $3$ by the second, which is impossible. The certificate package verifies the irreducibility and product identities of the displayed factors, as it does for every other modular case.
+
+\section{Every power substitution of several complete families}\label{sec:powers}
+
+The results in this section concern irreducibility over $\QQ$. Their composition step is an application of Theorem~\ref{thm:norm}; irreducibility of the base polynomial is always stated separately. In particular, an irreducible polynomial need not remain irreducible after an arbitrary power substitution without a further argument.
+
+\subsection{A uniform Jacobi--Zernike transfer}
+
+For integers $a\geq0$ and $n\geq1$, put
+\[
+ J_{n,a}(Y)=P_n^{(0,a)}(2Y-1).
+\]
+The standard endpoint and leading-coefficient formulas give
+\[
+ J_{n,a}(0)=(-1)^n\binom{n+a}{n},\qquad
+ \lc(J_{n,a})=\binom{2n+a}{n}.
+\]
+Consequently the norm of a root of its monic normalization, whenever that polynomial is irreducible, is
+\begin{equation}\label{eq:zernike-norm}
+ C_{n,a}=\frac{(n+a)!^2}{a!(2n+a)!}
+ =\frac{(a+1)\cdots(a+n)}{(a+n+1)\cdots(a+2n)}.
+\end{equation}
+Theorem~\ref{thm:signedproducts}, applied to the $2n$ consecutive factors and the indicated signs, proves that the gcd of the nonzero prime valuations of $C_{n,a}$ is one. Notice that this argument includes $n=1$.
+
+\begin{theorem}[Uniform power transfer]\label{thm:zernike-transfer}
+For every $a\geq0$, $n\geq1$, and $d\geq1$,
+\[
+ P_n^{(0,a)}(2X^d-1)\text{ is irreducible over }\QQ
+ \quad\Longleftrightarrow\quad
+ P_n^{(0,a)}(X)\text{ is irreducible over }\QQ.
+\]
+Equivalently, for the standard radial Zernike polynomials,
+\[
+ \frac{R_{a+2n}^{a}(X^d)}{X^{ad}}
+ \text{ is irreducible over }\QQ
+ \quad\Longleftrightarrow\quad
+ P_n^{(0,a)}(X)\text{ is irreducible over }\QQ.
+\]
+\end{theorem}
+\begin{proof}
+Rational invertible affine substitution preserves irreducibility, so the two base polynomials $J_{n,a}$ and $P_n^{(0,a)}$ are irreducible simultaneously. If they are irreducible, \eqref{eq:zernike-norm} and Theorem~\ref{thm:norm} prove irreducibility after every power substitution. If the base polynomial factors, substituting $X^d$ into that factorization gives two factors of positive degree, proving the converse. Finally, use the exact identity \cite{Janssen}
+\[
+ R_{a+2n}^{a}(X)=X^aP_n^{(0,a)}(2X^2-1)
+\]
+and replace $d$ by $2d$.
+\end{proof}
+
+This is a transfer theorem for the entire integral parameter array. It does not assert that every Jacobi member is irreducible, and it makes no general assertion about how individual factors of an already reducible base member behave under substitution. The all-power transfer follows here from the stronger signed-product consequence of Erd\H{o}s--Selfridge; no novelty claim is made.
+
+\begin{corollary}[Five complete radial sequences]\label{cor:zernike-five}
+For every $a\in\{1,2,3,4,5\}$ and every $n,d\geq1$, the polynomial
+\[
+ P_n^{(0,a)}(2X^d-1)
+\]
+is irreducible over $\QQ$. In particular, every nonconstant residual
+\[
+ \frac{R_{a+2n}^{a}(X^d)}{X^{ad}}
+\]
+is irreducible. At $n=0$ this residual is the constant $1$.
+\end{corollary}
+\begin{proof}
+The base irreducibility is Theorem~\ref{thm:jacobi-five}, together with the Jacobi reflection identity
+\[
+ P_n^{(0,a)}(X)=(-1)^nP_n^{(a,0)}(-X).
+\]
+Apply Theorem~\ref{thm:zernike-transfer}.
+\end{proof}
+
+The restriction on $a$ is substantive. For instance,
+\[
+ P_2^{(0,6)}(X)=\frac{(3X-1)(15X-13)}4,
+\qquad
+ P_2^{(0,6)}(2X^d-1)=(3X^d-2)(15X^d-14).
+\]
+This member is reducible for every $d\geq1$. The two displayed factors are themselves irreducible for all $d$, by the norm criterion applied to the linear base factors, whose root norms are $2/3$ and $14/15$.
+
+\subsection{Legendre residuals and the azimuthal-order-zero sequence}
+
+Write $\delta=n\bmod2$ and
+\[
+ \Lambda_n(Y)=P_n(Y)/Y^\delta.
+\]
+The all-degree irreducibility theorem for these Legendre residuals was established by Deng \cite{Deng}; a complete direct proof is given in Theorem~\ref{thm:legendre-direct}. The following composition consequences require only a Bertrand prime and the explicit coefficients.
+
+\begin{theorem}\label{thm:legendre-powers}
+For every $n\geq2$ and $d\geq1$, each of
+\[
+ \Lambda_n(X^d),\qquad \Lambda_n(2X^d-1),\qquad
+ \Lambda_n(2X^d+1)
+\]
+is irreducible over $\QQ$.
+\end{theorem}
+\begin{proof}
+Choose a prime $n<p<2n$; it is odd. The leading coefficient of $P_n$ is
+\[
+ \ell_n=2^{-n}\binom{2n}{n},\qquad v_p(\ell_n)=1.
+\]
+The constant coefficient $c_n=\Lambda_n(0)$ is
+\[
+ c_{2m}=(-1)^m2^{-2m}\binom{2m}{m},\qquad
+ c_{2m+1}=(-1)^m2^{-(2m+1)}
+       \frac{(2m+2)!}{m!(m+1)!}.
+\]
+The first is a $p$-unit, because all factorial arguments are at most $n$. In the odd case the largest argument is $n+1$, which is even and at least $4$ and therefore cannot be the prime $p>n$. Thus $c_n$ is again a $p$-unit. The monic normalization of $\Lambda_n$ has constant term $c_n/\ell_n$, of valuation $-1$. Corollary~\ref{cor:valuationone} proves the first assertion.
+
+For $g(Y)=\Lambda_n(2Y\pm1)$, one has
+\[
+ g(0)=\Lambda_n(\pm1)=1,\qquad
+ \lc(g)=2^{-\delta}\binom{2n}{n}.
+\]
+Thus $v_p(g(0)/\lc(g))=-1$ for the same prime. Affine substitution preserves the base irreducibility; the norm criterion proves the two remaining assertions.
+\end{proof}
+
+The same proof allows the scale $2$ in the last two expressions to be replaced by any signed integral power of $2$. More generally, a rational scale that is a unit at a suitable Bertrand prime also works. The displayed universal family is sufficient for the Zernike application.
+
+For $a=0$ the complete factorization of the radial sequence is now explicit. For every $d\geq1$, $R_0^0=1$; at $n=1$ the polynomial is the irreducible $2X^{2d}-1$; and for $n\geq2$,
+\[
+ R_{2n}^{0}(X^d)=
+ \begin{cases}
+ P_n(2X^{2d}-1),&n\text{ even},\\[2pt]
+ (2X^{2d}-1)\Lambda_n(2X^{2d}-1),&n\text{ odd}.
+ \end{cases}
+\]
+In the even case the displayed polynomial is irreducible. In the odd case both displayed factors are irreducible, and this is the complete factorization. The second factor is covered by Theorem~\ref{thm:legendre-powers}; the first is irreducible because its reciprocal is a nonzero scalar multiple of $X^{2d}-2$, which is Eisenstein at $2$. This distinguishes the zero-order radial sequence from the five positive orders in Corollary~\ref{cor:zernike-five}.
+
+\subsection{Schur polynomials and ordinary Laguerre polynomials}
+
+Schur's theorem states that
+\begin{equation}\label{eq:schur-weighted}
+ S_n(Y)=\sum_{j=0}^n a_j\frac{Y^j}{j!},
+ \qquad a_j\in\ZZ,\quad |a_0|=|a_n|=1,
+\end{equation}
+is irreducible for every $n\geq1$; see \cite{SchurAllen}. The monic integral normalization $a_n n!S_n$ has constant term $\pm n!$. For $n\geq2$, a prime $n/2<p\leq n$ occurs exactly once in $n!$. Hence
+\begin{equation}\label{eq:schur-allpowers}
+ \boxed{\ \sum_{j=0}^n a_j\frac{X^{dj}}{j!}
+ \text{ is irreducible for every }n\geq2, d\geq1.\ }
+\end{equation}
+There is no restriction on the integral intermediate multipliers. This all-power consequence is explicitly present in Guersenzvaig \cite{Guersenzvaig}; it is included with an independent norm proof, not as a new theorem.
+
+Two named instances are
+\[
+ E_n(X^d)=\sum_{j=0}^n\frac{X^{dj}}{j!},\qquad
+ L_n^{(0)}(X^d)=\sum_{j=0}^n(-1)^j\binom nj\frac{X^{dj}}{j!}.
+\]
+Both are irreducible for every $n\geq2,d\geq1$. The independent all-index proof of their base irreducibility is given in Section~\ref{sec:classical}. At $n=1$, the exact outcomes are different: $1-X^d$ is reducible for $d>1$, whereas $1+X^d$ is irreducible exactly when $d$ is a power of $2$, including $d=1$.
+
+Schur also proved irreducibility of $L_n^{(1)}$ for every $n\geq1$. Its monic integral normalization $(-1)^nn!L_n^{(1)}$ has constant term $(-1)^n(n+1)!$, so the same argument gives
+\[
+ L_n^{(1)}(X^d)\text{ irreducible for every }n,d\geq1.
+\]
+Here the degree-one case is $2-X^d$, which is Eisenstein at $2$ up to sign.
+
+More generally, for integers $a\geq0$ and $n\geq2$, the monic normalization of $L_n^{(a)}$ has constant term
+\[
+ (-1)^n(a+1)(a+2)\cdots(a+n).
+\]
+The unsigned case of Theorem~\ref{thm:signedproducts} therefore proves the exact conditional transfer
+\begin{equation}\label{eq:laguerre-transfer}
+ L_n^{(a)}(X^d)\text{ irreducible}
+ \quad\Longleftrightarrow\quad L_n^{(a)}(X)\text{ irreducible}
+ \qquad(n\geq2, a\geq0, d\geq1).
+\end{equation}
+Thus every proved complete fixed-parameter Laguerre sequence in this range gives a complete family under all powers. For example, the exact theorem of Laishram--Shorey \cite{LaishramShorey} for integral $0\leq a\leq50$ lists only
+\[
+ (n,a)=(2,2),(2,7),(2,14),(2,23),(2,34),(2,47),(4,5),(4,23)
+\]
+as reducible cases with $n\geq2$. The $44$ fixed values
+\[
+ a\in\{0,1,\ldots,50\}\setminus\{2,5,7,14,23,34,47\}
+\]
+therefore each supply a complete sequence $L_n^{(a)}(X^d)$ for all $n\geq2,d\geq1$. The restriction $n\geq2$ in this composition statement is necessary; for instance $L_1^{(0)}(X^d)=1-X^d$.
+
+\subsection{Bessel polynomials, including arbitrary integer multipliers}
+
+Use the standard normalization
+\[
+ y_n(Y)=\sum_{j=0}^n\frac{(n+j)!}{2^j(n-j)!j!}Y^j.
+\]
+Filaseta--Trifonov \cite{FilasetaTrifonov} proved irreducibility in every positive degree, in the stronger form allowing integer multipliers $a_j$ with $|a_0|=|a_n|=1$. Denote the resulting polynomial by $y_{n,\boldsymbol a}$. Its reverse normalization is
+\[
+ Z_{n,\boldsymbol a}(Y)
+ =Y^ny_{n,\boldsymbol a}(2/Y)
+ =\sum_{j=0}^n a_{n-j}\frac{(2n-j)!}{j!(n-j)!}Y^j.
+\]
+Its leading coefficient is $a_0=\pm1$, and its constant coefficient is
+\[
+ a_n\frac{(2n)!}{n!}.
+\]
+All coefficients are integral: the factorial ratio at index $j$ equals
+$\binom nj(2n-j)!/n!$. For $n\geq2$, an odd prime $n<p<2n$ has valuation one in the constant term of the monic normalization. Hence $Z_{n,\boldsymbol a}(X^d)$ is irreducible for every $d\geq1$. Reversal gives irreducibility of $y_{n,\boldsymbol a}(2X^d)$.
+
+To remove the scale $2$, observe that the monic normalization of
+$Z_{n,\boldsymbol a}(2Y)$ has constant term
+\[
+ \pm\frac{(2n)!}{2^n n!},
+\]
+whose valuation at the same odd prime is still one. Taking reciprocals therefore proves
+\begin{equation}\label{eq:bessel-allpowers}
+ \boxed{\ \sum_{j=0}^n a_j
+ \frac{(n+j)!}{2^j(n-j)!j!}X^{dj}
+ \text{ is irreducible for every }n\geq2, d\geq1.\ }
+\end{equation}
+The scaled family with $2X^d$ also works at $n=1$, because its reciprocal is a scalar multiple of $X^d\pm2$. Without that scale, the degree-one base members become $1\pm X^d$ up to sign, with the cyclotomic exceptions described above. Thus no small-index exception is hidden by the Bessel normalization.
+
+\subsection{The Pad\'e array and five complete moving lines}
+
+Define
+\[
+ F_{n,r}(Y)=\sum_{j=0}^n\binom{n-j+r}{n-j}\frac{Y^j}{j!}
+ =(-1)^nL_n^{(-n-r-1)}(Y),\qquad n\geq1, r\geq0.
+\]
+The monic polynomial $n!F_{n,r}$ has constant term
+\[
+ \frac{(n+r)!}{r!}=(r+1)\cdots(r+n).
+\]
+The same consecutive-product argument yields the full-array transfer
+\begin{equation}\label{eq:pade-transfer}
+ F_{n,r}(X^d)\text{ irreducible}
+ \quad\Longleftrightarrow\quad F_{n,r}(X)\text{ irreducible}
+ \qquad(n\geq2, r\geq0, d\geq1).
+\end{equation}
+This equivalence does not resolve irreducibility of the entire unrestricted two-index array.
+
+The five complete base lines proved in Proposition~\ref{prop:pade-five} below consequently give
+\[
+ \boxed{\ F_{n,n+s}(X^d)\text{ is irreducible for every }
+ n\geq2, d\geq1, s\in\{-1,0,1,2,3\}.\ }
+\]
+The published fixed-parameter theorem of Jindal--Nair--Shorey
+\cite{JindalNairShorey} similarly gives irreducibility for every
+$n\geq2,d\geq1$ and every fixed $0\leq r\leq92$. The range $93\leq r\leq100$ in that paper gives absence of linear factors, which does not suffice for the conclusion here.
+
+The degree-one cases have an exact classification, given next; the uncomposed base lines include every $n\geq1$.
+
+\subsection{Complete degree-one boundary cases}
+
+Capelli's binomial criterion, in the rational-field form recorded in
+\cite[Capelli's Theorem~2]{Guersenzvaig}, states that $X^d-c$ is irreducible over a field
+$K$ of characteristic zero exactly when $c$ is not a $p$th power for every prime
+$p\mid d$, with the additional condition $c\notin-4K^4$ if $4\mid d$.
+For a positive integer $c$, its two rational specializations are
+\[
+ \begin{aligned}
+ X^d-c\text{ irreducible over }\QQ
+ &\Longleftrightarrow
+ c\text{ is not a perfect }p\text{th power for every prime }p\mid d,\\
+ X^d+c\text{ irreducible over }\QQ
+ &\Longleftrightarrow
+ \begin{cases}
+ c\text{ is not a perfect }p\text{th power for every odd prime }p\mid d,\\
+ c\ne4s^4\text{ for every integer }s\geq1\text{ if }4\mid d.
+ \end{cases}
+ \end{aligned}
+\]
+An integral positive number that is a rational $p$th power is an integral
+$p$th power. Likewise, $c=4q^4$ with $q\in\QQ$ and $c\in\ZZ_{>0}$ forces
+$q\in\ZZ$: a reduced denominator would have fourth power dividing $4$.
+Thus these are exact integer tests, with no unhandled rational exception.
+
+They classify every $L_1^{(a)}(X^d)=a+1-X^d$ and
+$F_{1,r}(X^d)=X^d+r+1$. In particular, on the five moving Pad\'e lines the
+degree-one values $r=0,1,2,3,4$ have the following complete outcome:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$r$&Irreducibility of $F_{1,r}(X^d)$\\
+\midrule
+0&exactly when $d$ is a power of $2$\\
+1, 2, 4&for every $d\geq1$\\
+3&exactly when $4\nmid d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with \eqref{eq:pade-transfer} and the five complete base lines,
+this settles every index and every power exponent in those sequences.
+
+None of the norm arguments in this section determines the Galois group of the resulting compositions. Their asserted conclusion is precisely irreducibility, with the displayed forced factors and exceptional indices.
+
+\section{The two Narayana families}
+
+These all-index statements are already reported in the Atlas with their recent-preprint provenance. We include the exact transfer proofs because they give complete named combinatorial families without a remaining congruence or degree restriction. The Legendre and first-derivative theorems are proved directly in Appendices~\ref{sec:legendre-direct} and \ref{sec:first-derivative-direct}. No historical priority is asserted for these known transfers.
+
+\begin{lemma}[A fractional-linear transfer]\label{lem:mobius}
+Let $f\in\QQ[X]$ have degree $d$ and satisfy $f(-1)\ne0$. Then
+\[
+ \mathcal M f(T)=(1-T)^d f\!\left(\frac{1+T}{1-T}\right)
+\]
+has degree $d$, and is irreducible if and only if $f$ is irreducible.
+\end{lemma}
+\begin{proof}
+The leading coefficient is $(-1)^d f(-1)\ne0$. Also $(\mathcal M f)(1)=2^d\lc(f)\ne0$. A factorization of $f$ gives a factorization of $\mathcal M f$, preserving degrees because each factor is nonzero at $-1$. Conversely, a factorization of $\mathcal M f$ can be inverted by $T=(X-1)/(X+1)$, clearing the appropriate powers of $X+1$. Its factors are nonzero at $T=1$, so their positive degrees are preserved. The inverse transformation recovers $2^df(X)$.
+\end{proof}
+
+\subsection{Type B}
+
+Define
+\[
+ B_n(T)=\sum_{j=0}^n\binom nj^2T^j.
+\]
+The binomial expansion of the Legendre polynomial gives the identity
+\[
+ B_n(T)=(1-T)^nP_n\!\left(\frac{1+T}{1-T}\right).
+\]
+Put $\eps=n\bmod2$ and $\Lambda_n(X)=P_n(X)/X^\eps$. Then
+\[
+ \frac{B_n(T)}{(1+T)^\eps}
+ =(1-T)^{n-\eps}\Lambda_n\!\left(\frac{1+T}{1-T}\right).
+\]
+Since $\Lambda_n(-1)=1$, Lemma~\ref{lem:mobius} and Theorem~\ref{thm:legendre-direct} prove that this residual is irreducible for every $n\geq2$. The $n=0,1$ residuals are units. Thus $B_n$ is irreducible at every positive even index, and at every odd $n\geq3$ has exactly the linear factor $1+T$ and one irreducible residual. The linear member $B_1=1+T$ is itself irreducible.
+
+\subsection{Type A}
+
+Use the normalized Narayana polynomial
+\[
+ N_n(T)=\frac1n\sum_{j=0}^{n-1}\binom n{j+1}\binom njT^j,
+ \qquad n\geq1.
+\]
+Its constant and leading coefficients are both $1$. The Jacobi binomial formula gives
+\[
+ N_n(T)=\frac{(1-T)^{n-1}}n
+ P_{n-1}^{(1,1)}\!\left(\frac{1+T}{1-T}\right).
+\]
+Set $\eps=(n-1)\bmod2$ and $J_{n-1}(X)=P_{n-1}^{(1,1)}(X)/X^\eps$. Thus
+\[
+ \frac{N_n(T)}{(1+T)^\eps}
+ =\frac{(1-T)^{n-1-\eps}}n
+ J_{n-1}\!\left(\frac{1+T}{1-T}\right).
+\]
+The Jacobi endpoint value is nonzero. Moreover
+\[
+ P_{n-1}^{(1,1)}(X)=\frac2{n+1}P_n'(X).
+\]
+The direct first-derivative proof in Theorem~\ref{thm:firstderivative-direct}, followed by Lemma~\ref{lem:mobius}, therefore proves irreducibility of the displayed residual for every $n\geq3$. This first-derivative theorem is credited to \cite[Theorem~1.5]{NguyenDang}. At $n=1,2$, the residual is a unit. For odd $n\geq3$, the original $N_n$ is irreducible; for even $n\geq4$, its complete factorization consists of $1+T$ and one irreducible residual. The remaining raw member $N_2=1+T$ is linear.
+
+Some conventions use $T N_n(T)$ as the type-A Narayana polynomial. Under that convention one first removes the additional explicit factor $T$; the assertion about the residual is identical.
+
+\section{Complete classical proofs and exact normalizations}\label{sec:classical}
+
+\subsection{An elementary Newton-polygon degree obstruction}
+
+We first give a complete version of Coleman's digit-vertex proof \cite{Coleman}. Its arithmetic inputs are the factorial valuation formula and base-$p$ digits. The required polygon fact can be proved directly, without assuming an irreducibility criterion for these particular polynomials.
+
+\begin{lemma}[Factor degrees from slopes]\label{lem:newton-degree}
+Let $f\in\QQ_p[X]$ have nonzero constant and leading coefficients. Suppose that a positive integer $D$ divides the reduced denominator of every slope of its lower Newton polygon, formed from the points $(j,v_p([X^j]f))$. Then the degree of every nonconstant factor of $f$ over $\QQ_p$ is divisible by $D$.
+\end{lemma}
+\begin{proof}
+For a nonzero polynomial $g=\sum_jb_jX^j$ and a real number $u$, define
+\[
+ w_u(g)=\min_j\{v_p(b_j)+ju\}.
+\]
+This function is multiplicative in the valuation sense:
+\[
+ w_u(gh)=w_u(g)+w_u(h).
+\]
+Indeed, let $j_0$ and $k_0$ be the least indices attaining the two minima. Every coefficient of the product has weighted valuation at least their sum. At index $j_0+k_0$, the term $b_{j_0}c_{k_0}$ is the unique term attaining that minimum: any other pair of minimizing indices with the same sum would have one index smaller than its chosen least minimizer. Thus it cannot cancel, and equality holds.
+
+As $u$ varies, $w_u(g)$ is the minimum of finitely many affine functions. Its breakpoints are the negatives of the lower-polygon slopes. The drop in its derivative at a breakpoint is the horizontal length of the corresponding edge. The multiplicativity just proved shows that polygon slopes of $gh$ are the union of the slopes of $g$ and $h$, with horizontal lengths added at equal slopes.
+
+Now suppose $f=gh$. Every slope of $g$ is a slope of $f$. Its vertices have integral horizontal and vertical coordinates, because $g\in\QQ_p[X]$. An edge of reduced slope $a/b$ consequently has horizontal length divisible by $b$, hence by $D$. Summing its edge lengths shows that $D$ divides $\deg g$. This proves the claim.
+\end{proof}
+
+In particular, a single edge of horizontal length $n$ and vertical difference relatively prime to $n$ proves irreducibility over $\QQ_p$.
+
+\subsection{Every exponential Taylor polynomial}
+
+Put
+\[
+ E_n(X)=\sum_{j=0}^n\frac{X^j}{j!}.
+\]
+Fix a prime $p$, write $n=\sum_{i=0}^s a_ip^i$ with $0\leq a_i<p$, and set
+\[
+ M_i=\sum_{t=i}^s a_tp^t,\qquad M_{s+1}=0.
+\]
+Repeated values arising from zero digits are omitted. We claim that the lower Newton polygon joins the consecutive points
+\[
+ (M_{i+1},-v_p(M_{i+1}!)),\qquad
+ (M_i,-v_p(M_i!))
+\]
+in descending order of $i$. For $a_i>0$, the edge has width $a_ip^i$ and slope
+\begin{equation}\label{eq:coleman-slope}
+ \lambda_i=-\frac{p^i-1}{p^i(p-1)}
+ =-\frac{1+p+\cdots+p^{i-1}}{p^i}
+ \quad(i\geq1),\qquad \lambda_0=0.
+\end{equation}
+
+Here is the digit calculation proving the claim. Let $M=M_{i+1}$ and $0\leq u\leq a_ip^i$. Since $p^{i+1}\mid M$ and $u<p^{i+1}$, adding $M$ and $u$ produces no carry into the higher digits. Legendre's factorial formula gives
+\[
+ v_p((M+u)!)-v_p(M!)=v_p(u!),\qquad
+ v_p(u!)=\frac{u-s_p(u)}{p-1},
+\]
+where $s_p$ is the base-$p$ digit sum. Write $u=bp^i+v$ with $0\leq v<p^i$. Then
+\[
+ s_p(u)=b+s_p(v)\geq b+v/p^i=u/p^i.
+\]
+For $v>0$, this follows from $s_p(v)\geq1>v/p^i$; for $v=0$ it is equality. Hence
+\[
+ v_p(u!)\leq\frac{u}{p-1}(1-p^{-i}),
+\]
+with equality at the endpoints of the claimed segment. Every coefficient point lies on or above that segment. The slopes in \eqref{eq:coleman-slope} strictly increase as the positive digit positions decrease, so the joined segments form exactly the lower convex hull. The final $i=0$ segment is horizontal, as no multiple of $p$ is crossed there.
+
+\begin{theorem}[Schur--Coleman]\label{thm:exponential-complete}
+The polynomial $E_n$ is irreducible over $\QQ$ for every $n\geq1$.
+\end{theorem}
+\begin{proof}
+For $n=1$ the statement is linear. For each prime power $p^r\Vert n$, the smallest positive digit position appearing in $n$ is $r$. Every slope in \eqref{eq:coleman-slope} therefore has reduced denominator exactly $p^i$ for some $i\geq r$: its numerator is congruent to $1$ modulo $p$. Lemma~\ref{lem:newton-degree} implies that every rational factor degree is divisible by $p^r$. Applying this for all prime divisors of $n$ forces every nonconstant rational factor degree to be divisible by $n$. There can be no proper such factor.
+\end{proof}
+
+\subsection{The same proof for ordinary Laguerre polynomials}
+
+Suppose
+\[
+ f_n(X)=\sum_{j=0}^n c_j\frac{X^j}{j!},\qquad c_j\in\ZZ,
+\]
+and, for every $p\mid n$, the multipliers $c_j$ are $p$-adic units at every descending digit truncation $j=M_i$, including $0$ and $n$. Multiplication by an integer can only raise a coefficient point. The vertex unit condition leaves all the vertices just calculated unchanged, so the lower polygon remains the same. The proof of Theorem~\ref{thm:exponential-complete} gives irreducibility of $f_n$.
+
+For
+\[
+ L_n^{(0)}(X)=\sum_{j=0}^n(-1)^j\binom nj\frac{X^j}{j!},
+\]
+the required vertex condition follows from
+\[
+ v_p\binom n{M_i}
+ =\frac{s_p(M_i)+s_p(n-M_i)-s_p(n)}{p-1}=0.
+\]
+The two summands use disjoint digit positions, so there is no carry. This proves irreducibility of $L_n^{(0)}$ for every $n\geq1$.
+
+The proof also covers $\sum_j\binom{n}{j}^{b}X^j/j!$ for every integer $b\geq0$. That displayed family already follows from Schur's stronger unit-endpoint theorem; no novelty is claimed. The vertex formulation additionally permits endpoints other than units in $\ZZ$: for example, if $A_n$ and $B_n$ are any nonzero integers coprime to $n$, then
+\[
+ A_n+\sum_{j=1}^{n-1}\binom{n}{j}^{b}\frac{X^j}{j!}
+       +B_n\frac{X^n}{n!}
+\]
+is irreducible for every $n\geq2$.
+
+\subsection{Every power of the generic Lommel residual}
+
+Use the classical polynomial coordinate
+\begin{equation}\label{eq:lommel-recurrence}
+ h_{-1}=0,\quad h_0=1,\qquad
+ h_{n+1}(X;\nu)=2(\nu+n)Xh_n(X;\nu)-h_{n-1}(X;\nu).
+\end{equation}
+This is $L_{n,\nu}(1/X)$ in the notation of
+\cite[Definition~3.2]{KimStanton}. Its normalization is specified because
+that paper also uses a different, monic polynomial denoted by $h_n$.
+
+\begin{theorem}[Generic Lommel powers]\label{thm:lommel-powers}
+Let $k$ be any field of characteristic zero, and let $\nu$ be transcendental
+over $k$. For every $n\geq2$ and $d\geq1$, with $\delta=n\bmod2$,
+\[
+ \frac{h_n(X^d;\nu)}{X^{d\delta}}
+\]
+is irreducible over $k(\nu)$. In particular this holds over both $\QQ(\nu)$
+and $\CC(\nu)$. The same statement holds with $X^d$ replaced by
+$\gamma X^d$ for any $\gamma\in k^*$.
+\end{theorem}
+\begin{proof}
+The defining recurrence gives the finite expansion
+\begin{equation}\label{eq:lommel-expansion}
+ h_n(X;\nu)=\sum_{r=0}^{\lfloor n/2\rfloor}
+ (-1)^r\binom{n-r}{r}(\nu+r)_{n-2r}(2X)^{n-2r},
+\end{equation}
+where $(u)_j=u(u+1)\cdots(u+j-1)$ and $(u)_0=1$.
+This can also be verified directly by induction: after collecting the
+coefficient at exponent $n+1-2r$, Pascal's identity and
+\[
+ r\binom{n-r}{r}=(n+1-2r)\binom{n-r}{r-1}
+\]
+give \eqref{eq:lommel-recurrence}; its constant boundary term agrees as well.
+
+Put $n=2m+\delta$, $m\geq1$. For $\delta=0$, \eqref{eq:lommel-expansion}
+becomes
+\[
+ h_{2m}(X;\nu)=\sum_{j=0}^m(-1)^{m-j}2^{2j}
+ \binom{m+j}{m-j}(\nu+m-j)_{2j}X^{2j}.
+\]
+Its constant coefficient is $(-1)^m$. Every coefficient at positive degree
+is divisible by the linear polynomial $\pi=\nu+m-1$, and the leading
+coefficient is divisible by $\pi$ exactly once. In fact each displayed
+product for $j\geq1$ contains that factor exactly once.
+
+For $\delta=1$, remove the nonzero scalar $2(\nu+m)$ in addition to the
+forced factor $X$. The resulting polynomial is
+\begin{equation}\label{eq:lommel-odd-normalization}
+ Q_m(X;\nu)=\frac{h_{2m+1}(X;\nu)}{2(\nu+m)X}
+ =\sum_{j=0}^m(-1)^{m-j}2^{2j}\binom{m+1+j}{m-j}
+ \prod_{i=1}^j\bigl((\nu+m)^2-i^2\bigr)X^{2j}.
+\end{equation}
+Its constant coefficient is $(-1)^m(m+1)$, a nonzero element of $k$.
+Every positive-degree coefficient contains $\pi=\nu+m-1$. Its valuation is
+exactly one: at $\nu+m=1$, the factor with $i=1$ has a simple zero and the
+factors with $i\geq2$ are nonzero. Characteristic zero is used here.
+
+Let $G$ denote either $h_{2m}$ or $Q_m$. After replacing $X$ by $\gamma X^d$,
+the reciprocal
+\[
+ X^{2md}G(\gamma X^{-d};\nu)
+\]
+has leading coefficient in $k^*$, all other coefficients divisible by
+$\pi$, and constant coefficient divisible by $\pi$ exactly once. It is
+$\pi$-Eisenstein over the unique factorization domain $k[\nu]$, hence
+irreducible over $k(\nu)$. Taking the reciprocal back proves the assertion;
+the removed odd-case scalar is a unit in that field.
+\end{proof}
+
+For $n=0,1$, the parity residuals are $1$ and $2\nu$, respectively, and are
+units in $k(\nu)$. In odd degree $n\geq3$, the full substituted polynomial
+has precisely the forced zero of multiplicity $d$ and one irreducible
+noncentral residual. This is a theorem with an indeterminate order. The
+argument does not establish the same claim at every rational specialization
+such as $\nu=1/2,1,3/2$. Indeed, $h_2(X;1)=8X^2-1$ is irreducible,
+but
+\[
+ h_2(X^3;1)=8X^6-1=(2X^2-1)(4X^4+2X^2+1).
+\]
+
+\subsection{The complete sine and cosine truncation families}
+
+The even truncations
+\[
+ C_m(Y)=\sum_{j=0}^m a_j\frac{Y^{2j}}{(2j)!},
+ \qquad a_j\in\ZZ,\quad |a_0|=|a_m|=1,
+\]
+are irreducible by inserting zero odd coefficients in Schur's theorem \eqref{eq:schur-weighted}. For the shifted denominators, the precise second theorem of Schur, as stated in \cite{SchurAllen}, says that a polynomial
+\[
+ \sum_{j=0}^{N}b_j\frac{Y^j}{(j+1)!},\qquad
+ b_j\in\ZZ,\quad |b_0|=|b_N|=1,
+\]
+is irreducible except possibly when $N=2^s-1$ with $s\geq2$, when a linear factor can occur, or when $N=8$, when a quadratic factor can occur. For
+\[
+ S_m(Y)=\sum_{j=0}^m a_j\frac{Y^{2j}}{(2j+1)!},
+\]
+the degree $N=2m$ is even, excluding the first set of exceptions. In the sole remaining case $m=4$, multiply by $9!$. The valuations at $2$ of the coefficients in degrees $0,2,4,6,8$ are at least
+\[
+ 7,\ 6,\ 4,\ 3,\ 0,
+\]
+with equality at the two endpoints. All interior points lie strictly above the line of slope $-7/8$. Lemma~\ref{lem:newton-degree} proves irreducibility over $\QQ_2$. Thus $S_m$ is irreducible for every $m\geq1$ as well.
+
+The monic integral normalizations of $C_m$ and $S_m$ have constant terms $\pm(2m)!$ and $\pm(2m+1)!$. The norm criterion now proves
+\[
+ \sum_{j=0}^m a_j\frac{X^{2dj}}{(2j)!},\qquad
+ \sum_{j=0}^m a_j\frac{X^{2dj}}{(2j+1)!}
+\]
+irreducible for every $m,d\geq1$. This includes the ordinary and hyperbolic sine and cosine choices of signs, with the factor $X$ removed from a sine truncation.
+
+\subsection{Hermite and telephone normalizations}
+
+Let $H_n$ denote the physicists' Hermite polynomials, $\He_n$ the probabilists' normalization, and let $T_0=1$, $T_1=X$, $T_{n+1}=XT_n+nT_{n-1}$ denote telephone polynomials. Their arithmetic differs under irrational rescaling, so the two Hermite conventions must not be identified by such a rescaling.
+
+The classical input is Schur's irreducibility of $L_m^{(-1/2)}$ and $L_m^{(1/2)}$ for every $m\geq1$; the exact statement and the Hermite connection are recorded in \cite{LaishramShoreyIII}. The standard identities are
+\[
+ \begin{aligned}
+ H_{2m}(X)&=(-1)^m2^{2m}m!L_m^{(-1/2)}(X^2),\\
+ H_{2m+1}(X)/X&=(-1)^m2^{2m+1}m!L_m^{(1/2)}(X^2),\\
+ \He_{2m}(X)&=(-1)^m2^mm!L_m^{(-1/2)}(X^2/2),\\
+ \He_{2m+1}(X)/X&=(-1)^m2^mm!L_m^{(1/2)}(X^2/2),\\
+ T_{2m}(X)&=2^mm!L_m^{(-1/2)}(-X^2/2),\\
+ T_{2m+1}(X)/X&=2^mm!L_m^{(1/2)}(-X^2/2).
+ \end{aligned}
+\]
+
+For completeness, the quadratic lifting argument is as follows. If $q$ is irreducible of degree $m$, $\alpha$ is one of its roots, and $c\in\QQ^*$, then $q(cX^2)$ is irreducible exactly when $\alpha/c$ is not a square in $\QQ(\alpha)$. Indeed, adjoining a square root of $\alpha/c$ gives degree $2$ or $1$ over $\QQ(\alpha)$, and the tower law gives degree $2m$ or $m$ over $\QQ$. A nonsquare rational norm is sufficient, as is a negative value under any real embedding.
+
+The norms of a root of the two monic Laguerre normalizations are
+\[
+ \frac{(2m-1)!!}{2^m},\qquad
+ \frac{(2m+1)!!}{2^m}.
+\]
+For the first, if $m\geq2$, a prime $m<p<2m$ is odd and occurs exactly once in the numerator. At $m=1$ the norm is $1/2$. For the second, a prime $m+1<p<2m+2$ occurs exactly once for every $m\geq1$. Thus both norms are nonsquares, proving the physicists' Hermite assertions. For the probabilists' normalization the relevant norms are $(2m-1)!!$ and $(2m+1)!!$. The same primes prove irreducibility, except that $m=1$ in the even branch gives the actual factorization $\He_2=X^2-1$.
+
+For the telephone normalization, every Laguerre root at parameter $\pm1/2$ is positive, so $-2\alpha$ is negative under a real embedding and cannot be a square. The positivity follows directly from orthogonality for the positive weight $x^{\pm1/2}e^{-x}$ on $(0,\infty)$: fewer than $m$ sign-changing roots would allow multiplication by the polynomial formed from those roots, of degree below $m$, producing a nonzero constant-sign integrand and contradicting orthogonality. Orthogonality itself follows by $m$ integrations by parts in the Laguerre Rodrigues formula. Thus all telephone parity residuals of positive degree are irreducible, including $T_2=X^2+1$.
+
+The all-power consequences, including the exact exceptions, are:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Polynomial&Range of irreducibility&Remaining even-branch case\\
+\midrule
+$H_{2m}(X^d)$&all $m,d\geq1$&none\\
+$H_{2m+1}(X^d)/X^d$&all $m,d\geq1$&---\\
+$\He_{2m}(X^d)$&all $m\geq2,d\geq1$&$\He_2(X^d)=X^{2d}-1$\\
+$\He_{2m+1}(X^d)/X^d$&all $m,d\geq1$&---\\
+$T_{2m}(X^d)$&all $m\geq2,d\geq1$&$T_2(X^d)=X^{2d}+1$\\
+$T_{2m+1}(X^d)/X^d$&all $m,d\geq1$&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the final even-branch case, $X^{2d}+1$ is irreducible exactly when $d$ is a power of $2$. To prove all other entries, use the same odd Bertrand primes in the monic residual constant terms: they are
+\[
+ \pm\frac{(2m\mp1)!!}{2^m}
+ \quad\text{for physicists' Hermite},
+ \qquad \pm(2m\mp1)!!
+ \quad\text{for the other two normalizations},
+\]
+with $(2m-1)!!$ in the even branch and $(2m+1)!!$ in the odd branch. Their valuations at those primes are one, so Theorem~\ref{thm:norm} applies. The sole additional case $H_2(X^d)=4X^{2d}-2$ has reciprocal a scalar multiple of $X^{2d}-2$, which is Eisenstein at $2$. At original Hermite or telephone indices $0,1$, the parity residual is constant and is excluded from irreducibility assertions.
+
+\subsection{The five neighboring Pad\'e lines, including the missing parity}
+
+Recall the definition of $F_{n,r}$ in Section~\ref{sec:powers}.
+
+\begin{proposition}\label{prop:pade-five}
+For every integer $n\geq1$, each of
+\[
+ F_{n,n-1},\quad F_{n,n},\quad F_{n,n+1},\quad
+ F_{n,n+2},\quad F_{n,n+3}
+\]
+is irreducible over $\QQ$.
+\end{proposition}
+\begin{proof}
+The exact input from Jindal--Laishram \cite[Theorem~1.1]{JindalLaishram} is that $L_n^{(-2n-\beta)}$ is irreducible for $1\leq\beta\leq4$, while $L_n^{(-2n)}$ is either irreducible or a linear polynomial times an irreducible polynomial of degree $n-1$; in particular, it is irreducible when $n$ is odd. The degree-one case is direct. This statement is also explicitly restated in the author's 2023 talk, Theorem~3, slide~9.
+
+The four values $1\leq\beta\leq4$ are exactly $r=n,n+1,n+2,n+3$. For the remaining line $r=n-1$, use the identity
+\begin{equation}\label{eq:pade-positive-integral}
+ n!F_{n,r}(x)=\frac1{r!}\int_0^\infty t^r(x+t)^n e^{-t}\,dt.
+\end{equation}
+Indeed, expanding $(x+t)^n$ and integrating each term gives
+\[
+ \frac1{r!}\int_0^\infty t^r(x+t)^n e^{-t}\,dt
+ =\sum_{j=0}^n\binom njx^j\frac{(r+n-j)!}{r!}
+ =n!F_{n,r}(x).
+\]
+If $n$ is even, the integrand is nonnegative and positive except possibly at the single point $t=-x$, so the integral is positive for every real $x$. Thus $F_{n,n-1}$ has no real root and hence no rational linear factor. The published dichotomy forces irreducibility. Odd $n$ are already covered by its irreducibility clause. Finally $F_{1,r}(X)=X+r+1$ is linear. This covers every index on all five lines.
+\end{proof}
+
+The five lines correspond precisely to the moving Laguerre parameters
+$-2n,-2n-1,-2n-2,-2n-3,-2n-4$. The central line has the exact Bessel identity
+\[
+ n!F_{n,n}(X)=X^ny_n(2/X).
+\]
+The positive-integral completion is already recorded in the Atlas companion article; it is included here to show explicitly why a theorem leaving a possible linear factor suffices in the even degrees. The unrestricted conjecture for every pair $(n,r)$ remains a different assertion.
+
+\subsection{What was checked in the Bessel theorem}
+
+The Filaseta--Trifonov theorem used in Section~\ref{sec:powers} is the complete published theorem, with no unspecified threshold. Its finite range $2\leq n\leq2479$ was independently replayed with exact integer arithmetic in the accompanying program \texttt{audit\_bessel\_finite.py}. All $2478$ indices passed. The replay checks the paper's prime and integer-power inequalities, including its eight cases requiring a third prime and its separate linear-factor inequalities. It does not replace the analytic estimates in the published proof for the infinite range; those remain the explicitly cited external theorem input.
+
+This distinction also applies to the other cited classical base theorems: their exact all-index conclusions are used as published results. The Coleman proof, quadratic lifts, norm transfers, and positive-integral parity completion have been supplied in full here.
+
+\section{Generic parameters: elementary complete theorems}
+\label{sec:generic-parameters}
+
+The results of this section hold over rational function fields and have elementary proofs. They require neither the recent Jacobi irreducibility inputs nor finite certificates. Let $k$ be any field of characteristic zero; in particular, one may take $k=\QQ$ or $k=\CC$. A parameter displayed as an indeterminate is transcendental over the other coefficient parameters. The standard finite expansions used below are \cite[\S18.5, equations (18.5.7), (18.5.10), (18.5.12)]{DLMF}.
+
+\subsection{Jacobi with an indeterminate shape}
+
+\begin{theorem}\label{thm:generic-jacobi}
+For every $n,d\geq1$, the polynomial
+\[
+ P_n^{(\alpha,\beta)}(2X^d+1)
+\]
+is irreducible in $k(\alpha,\beta)[X]$ and has degree $nd$.
+More precisely, if $b\in k$ and $b\notin\{-1,-2,\ldots,-n\}$, then
+$P_n^{(\alpha,b)}(2X^d+1)$ is irreducible in $k(\alpha)[X]$.
+Thus any fixed $b$ outside the negative integers gives a complete sequence for all $n,d\geq1$; this includes every real $b>-1$ when $k\subseteq\mathbb R$. The index $n=0$ gives the constant $1$.
+\end{theorem}
+
+\begin{proof}
+The finite Jacobi expansion gives
+\begin{equation}\label{eq:generic-jacobi-expansion}
+ P_n^{(\alpha,\beta)}(2X+1)
+ =\sum_{j=0}^n
+ \binom{n+\alpha}{n-j}
+ \binom{n+\alpha+\beta+j}{j}X^j.
+\end{equation}
+Put $t=\alpha+n$ and work in the discrete valuation ring $k(\beta)[t]_{(t)}$.
+For $j<n$, the factor $\binom{t}{n-j}$ is divisible by $t$; the constant coefficient is
+\[
+ \binom{t}{n}=\frac{t(t-1)\cdots(t-n+1)}{n!},
+\]
+which has $t$-adic valuation exactly one. The leading coefficient specializes at $t=0$ to
+\[
+ \binom{\beta+n}{n}=\frac{(\beta+1)_n}{n!}\ne0.
+\]
+Consequently \eqref{eq:generic-jacobi-expansion} is Eisenstein at $t$. Substitution $X\mapsto X^d$ inserts zero coefficients, leaving the constant and leading coefficients unchanged, so the same criterion proves irreducibility of degree $nd$. For fixed $b$, the identical argument in $k[t]_{(t)}$ applies precisely when $(b+1)_n\ne0$, giving the stated sufficient condition.
+\end{proof}
+
+The excluded fixed negative integers also admit an exact classification after endpoint normalization.
+
+\begin{corollary}\label{cor:generic-jacobi-negative-beta}
+Fix $h\geq1$. For $1\leq n<h$, the polynomial $P_n^{(\alpha,-h)}(2X^d+1)$ is irreducible in $k(\alpha)[X]$ for every $d\geq1$.
+For $n\geq h$ one has the exact identity
+\[
+ P_n^{(\alpha,-h)}(2X^d+1)
+ =\frac{(n-h)!(\alpha+n-h+1)_h}{n!}
+  (X^d+1)^h P_{n-h}^{(\alpha,h)}(2X^d+1).
+\]
+After removing the displayed scalar and endpoint factor, the residual is irreducible of degree $(n-h)d$ when $n>h$, and equals $1$ when $n=h$. The endpoint multiplicity is exactly $h$, because $P_{n-h}^{(\alpha,h)}(-1)=(-1)^{n-h}\binom nh\ne0$.
+\end{corollary}
+
+Over $\QQ(\alpha)$ the endpoint factor has the complete irreducible factorization
+\[
+ (X^d+1)^h=\prod_{\substack{s\mid 2d\\s\nmid d}}\Phi_s(X)^h.
+\]
+Over an arbitrary constant field $k$, these cyclotomic factors are factored further over $k$ if necessary; in particular, they split into linear factors over $\CC$.
+
+\begin{proof}
+For $n<h$, the parameter $-h$ is outside $\{-1,\ldots,-n\}$, so Theorem~\ref{thm:generic-jacobi} applies. For $n\geq h$, use the binomial Jacobi expansion at the endpoint $-1$. Its terms of order less than $h$ vanish; the coefficient ratio between the remaining series and $((X+1)/2)^hP_{n-h}^{(\alpha,h)}(X)$ is the constant $(n-h)!(\alpha+n-h+1)_h/n!$. Substitution $X\mapsto2X^d+1$ gives the identity. Its scalar is nonzero in $k(\alpha)$, and the final irreducibility assertion follows from Theorem~\ref{thm:generic-jacobi} with fixed parameter $h$.
+\end{proof}
+
+\subsection{Generalized Laguerre with an indeterminate shape}
+
+\begin{theorem}\label{thm:generic-laguerre}
+For every $n,d\geq1$, the polynomial $L_n^{(\alpha)}(X^d)$ is irreducible in $k(\alpha)[X]$ and has degree $nd$. Multiplication by $(-1)^n n!$ makes it monic. The index $n=0$ gives the constant $1$.
+\end{theorem}
+
+\begin{proof}
+The standard expansion is
+\[
+ L_n^{(\alpha)}(X)
+ =\sum_{j=0}^n\frac{(-1)^j}{j!}
+   \binom{n+\alpha}{n-j}X^j.
+\]
+With $t=\alpha+n$, all coefficients below the leading one are divisible by $t$, the constant coefficient $\binom{t}{n}$ has valuation exactly one, and the leading coefficient is the nonzero constant $(-1)^n/n!$. Hence the polynomial, and every substitution $X\mapsto X^d$, is Eisenstein at $t$.
+\end{proof}
+
+\subsection{Gegenbauer with an indeterminate shape}
+
+\begin{theorem}\label{thm:generic-gegenbauer}
+Write $n=2m+\delta$ with $m\geq1$ and $\delta\in\{0,1\}$. For every $d\geq1$, the polynomial
+\[
+ \frac{C_{2m+\delta}^{(\lambda)}(X^d)}{X^{d\delta}}
+\]
+is irreducible in $k(\lambda)[X]$ and has degree $2md$.
+A normalization polynomial in both $\lambda$ and $X$ is
+\begin{equation}\label{eq:generic-gegenbauer-normalization}
+ G_{m,\delta}(X,\lambda)
+ =\frac{C_{2m+\delta}^{(\lambda)}(X)}
+ {X^\delta(\lambda)_{m+\delta}}.
+\end{equation}
+The excluded indices $n=0,1$ have constant residuals $1,2\lambda$ respectively, which are units in $k(\lambda)[X]$.
+\end{theorem}
+
+\begin{proof}
+Reindexing the finite Gegenbauer expansion gives
+\begin{equation}\label{eq:generic-gegenbauer-expansion}
+ G_{m,\delta}(X,\lambda)
+ =\sum_{j=0}^m
+ \frac{(-1)^{m-j}2^{2j+\delta}
+       (\lambda+m+\delta)_j}
+      {(m-j)!(2j+\delta)!}X^{2j}.
+\end{equation}
+Set $t=\lambda+m+\delta$. Its constant coefficient
+$(-1)^m2^\delta/(m!\delta!)$ is a nonzero element of $k$. For $j\geq1$, the rising factorial
+\[
+ (t)_j=t(t+1)\cdots(t+j-1)
+\]
+has $t$-adic valuation exactly one. Therefore the reciprocal polynomial
+\[
+ X^{2md}G_{m,\delta}(X^{-d},\lambda)
+\]
+has unit leading coefficient, constant coefficient of valuation one, and all other coefficients divisible by $t$. It is Eisenstein over $k[t]_{(t)}$.
+Reversal preserves irreducibility for polynomials with nonzero constant coefficient, so $G_{m,\delta}(X^d,\lambda)$ is irreducible. Multiplication by the nonzero scalar $(\lambda)_{m+\delta}$ proves the assertion in the theorem.
+\end{proof}
+
+These are complete generic-parameter statements. They do not assert irreducibility at every numerical specialization of the parameter; such a specialization may split or lower the degree. Their role here is to provide explicit all-index results whose proofs depend only on the classical coefficient identities and Eisenstein's criterion.
+
+\section{Three generic \(q\)-Lommel families under every power}\label{sec:q-lommel}
+
+\subsection{The classical and even-odd systems}
+
+We use exactly the monic recurrences in Kim--Stanton
+\cite[Definitions~2.2--2.3]{KimStanton}. Let $c,q$ be independent parameters.
+For either of the following coefficient systems define
+\[
+ P_0(Y)=1,\quad P_1(Y)=Y,\qquad
+ P_{j+1}(Y)=YP_j(Y)-\lambda_jP_{j-1}(Y)\quad(j\geq1).
+\]
+The \emph{classical $q$-Lommel} system is
+\[
+ \lambda_j=\frac{cq^{j-1}}{(1-cq^{j-1})(1-cq^j)}.
+\]
+The \emph{even-odd $q$-Lommel} system is
+\[
+ \lambda_{2s}=\frac{cq^{3s-1}}
+ {(1-cq^{2s-1})(1-cq^{2s})}\quad(s\geq1),\qquad
+ \lambda_{2s+1}=\frac{q^s}
+ {(1-cq^{2s})(1-cq^{2s+1})}\quad(s\geq0).
+\]
+In both systems $P_n$ has parity $n$. Put
+$R_n(Y;c,q)=P_n(Y;c,q)/Y^\delta$, where $\delta=n\bmod2$.
+
+\begin{theorem}\label{thm:q-lommel-powers}
+For either system, every $n\geq2$ and $d\geq1$ gives an irreducible polynomial
+\[
+ R_n(X^d;c,q)=\frac{P_n(X^d;c,q)}{X^{d\delta}}
+\]
+over both $\QQ(c,q)$ and $\CC(c,q)$. Its degree is $d(n-\delta)$.
+\end{theorem}
+\begin{proof}
+The proof works over any characteristic-zero constant field $k$. Introduce
+independent $\nu,t$ and embed the parameter field by
+\[
+ q=1-t^d,\qquad c=1-\nu t^d.
+\]
+This is an injection $k(c,q)\hookrightarrow k(\nu,t)$: one recovers
+$\nu=(1-c)/(1-q)$, and $t$ satisfies $t^d=1-q$. Thus the two substituted
+parameters remain algebraically independent.
+
+For both systems the displayed coefficients satisfy
+\begin{equation}\label{eq:q-lommel-limit}
+ t^{2d}\lambda_j\ \longrightarrow\
+ \frac1{(\nu+j-1)(\nu+j)}
+ \qquad(t\longrightarrow0).
+\end{equation}
+Indeed, $1-cq^a=(\nu+a)t^d+O(t^{2d})$, and each numerator tends to $1$.
+In particular $t^{2d}\lambda_j$ belongs to the discrete valuation ring
+\[
+ A=k(\nu)[t]_{(t)}.
+\]
+Its coefficients need only be regular at $t=0$; they need not belong to
+$k(\nu)[t]$.
+
+Define
+\[
+ \widetilde P_n(Y,t)=t^{dn}P_n(Y/t^d;c,q).
+\]
+The recurrence becomes
+\[
+ \widetilde P_{j+1}
+   =Y\widetilde P_j-(t^{2d}\lambda_j)\widetilde P_{j-1}.
+\]
+Hence $\widetilde P_n\in A[Y]$ is monic of degree $n$, and
+\eqref{eq:q-lommel-limit} identifies its specialization as
+\[
+ \mathcal M_n(Y;\nu)
+   =\frac{h_n(Y/2;\nu)}{(\nu)_n},
+\]
+where $h_n$ is the classical polynomial in
+\eqref{eq:lommel-recurrence}. This normalization follows directly from that
+recurrence: $\mathcal M_{j+1}=Y\mathcal M_j-
+\mathcal M_{j-1}/((\nu+j-1)(\nu+j))$.
+
+Set $N=n-\delta$. The polynomial
+\[
+ \widetilde R_{n,d}(X,t)
+   =t^{dN}R_n((X/t)^d;c,q)
+   =\frac{\widetilde P_n(X^d,t)}{X^{d\delta}}
+\]
+belongs to $A[X]$ and is monic of degree $dN$. Its specialization at $t=0$ is
+\[
+ \frac{\mathcal M_n(X^d;\nu)}{X^{d\delta}},
+\]
+which is irreducible over $k(\nu)$ by
+Theorem~\ref{thm:lommel-powers}, using the allowed constant scale $1/2$.
+
+If $\widetilde R_{n,d}$ factored over the fraction field $k(\nu,t)$, its
+monic factors would belong to $A[X]$, because the discrete valuation ring
+$A$ is integrally closed. Specialization would preserve their positive
+degrees and contradict this irreducible limit. Thus
+$\widetilde R_{n,d}$ is irreducible over $k(\nu,t)$. The invertible change
+$X\mapsto tX$ proves irreducibility of $R_n(X^d;c,q)$ over that extension
+field, and hence over its subfield $k(c,q)$.
+\end{proof}
+
+The power $t^d$ in the parameter substitution ensures that the final variable
+rescaling is an actual rational change over the working field. No $d$th root
+inside $k(c,q)$ is assumed. At $n=0,1$ the monic parity residual is $1$.
+These results concern the independent-parameter fields and do not assert
+irreducibility at every numerical specialization of $c$ or $q$.
+
+\subsection{The type-RI system}
+
+The third sequence in \cite[Definition~2.4]{KimStanton} is
+\[
+ r_{-1}=0,\quad r_0=1,\qquad
+ r_{j+1}(Y)=(Y-b_j)r_j(Y)-Ya_jr_{j-1}(Y),
+\]
+where
+\[
+ b_j=\frac{q^j}{1-cq^j},\qquad
+ a_j=\frac{cq^{2j-1}}
+ {(1-cq^{j-1})(1-cq^j)}.
+\]
+The term with $a_0$ multiplies $r_{-1}=0$. The polynomial $r_n$ is monic of degree $n$ and
+has nonzero constant coefficient, so there is no forced parity factor.
+
+\begin{theorem}\label{thm:q-lommel-ri-powers}
+For every $n,d\geq1$, the type-RI polynomial $r_n(X^d;c,q)$ is irreducible
+over both $\QQ(c,q)$ and $\CC(c,q)$.
+\end{theorem}
+\begin{proof}
+Again let $k$ be any characteristic-zero constant field. Fix $n\geq1$ and
+make the birational parameter change
+\[
+ q=t,\qquad c=At^{1-n},\qquad A=cq^{n-1}.
+\]
+Put $S_j(Z)=c^jr_j(Z/c)$. Its monic recurrence is
+\[
+ S_{j+1}=(Z-cb_j)S_j-Z(ca_j)S_{j-1}.
+\]
+Both coefficient sequences are regular at $t=0$ over $k(A)$: explicitly,
+\[
+ cb_j=\frac{cq^j}{1-cq^j},\qquad
+ ca_j=\frac{cq^{j-1}}{1-cq^{j-1}}
+       \frac{cq^j}{1-cq^j}.
+\]
+For $j<n-1$ their limits are $-1$ and $1$, respectively. At $j=n-1$
+their limits are $A/(1-A)$ and $-A/(1-A)$. Thus the first $n-1$ recurrence
+steps give $S_j\to1+Z+\cdots+Z^j$, and the final one gives
+\[
+ S_n(Z)\longrightarrow Z+Z^2+\cdots+Z^n-\frac{A}{1-A}.
+\]
+This formula includes $n=1$. The limit is irreducible over $k(A)$:
+$Z+\cdots+Z^n-T$ is irreducible in $k(T)[Z]$, since it is prime in
+$k[Z,T]$ and monic in $Z$, and $T=A/(1-A)$ is an invertible rational
+parameter substitution. The monic specialization argument over
+$k(A)[t]_{(t)}$ proves irreducibility of $S_n$ over $k(A,t)$.
+Invertible variable scaling proves that $r_n$ is irreducible over $k(c,q)$.
+
+Finally, evaluation of the original recurrence at zero gives
+\[
+ r_n(0;c,q)=(-1)^n
+ \frac{q^{n(n-1)/2}}{\prod_{j=0}^{n-1}(1-cq^j)}.
+\]
+Viewed in $k(q)(c)$, this has valuation $-1$ at $c=1$: the $j=0$ factor
+has a simple zero, and every $j\geq1$ factor specializes to the nonzero
+element $1-q^j$ of $k(q)$. The norm criterion
+Theorem~\ref{thm:norm} therefore proves irreducibility of $r_n(X^d)$ for
+every $d\geq1$.
+\end{proof}
+
+This last system includes every positive index without removing any
+nonconstant factor. Its degree-zero member $r_0=1$ is a unit. As for the
+other two systems, the theorem concerns independent parameters.
+
+\section{Complete $q$-Bateman and $q$-Pasternack power families}
+
+These Atlas rows already state complete base irreducibility. The purpose
+here is to give a short direct proof that also covers every power
+substitution. No historical priority is asserted. All statements use the
+algebraic coordinates and independent parameters specified below.
+
+Write $(a;q)_k=\prod_{j=0}^{k-1}(1-aq^j)$. With the standard basic
+hypergeometric convention, define
+\[
+ Z_n(Z;q)={}_2\varphi_2(q^{-n},q^{n+1};q,q;q,q^nZ),
+\]
+\[
+ E_n(Y;A,q)={}_3\varphi_2(q^{-n},q^{n+1},Y;q,Aq;q,q^n).
+\]
+The two $q$-Bateman sequences are $Z_n(Z;q)$ and $E_n(Y;1,q)$; the
+$q$-Pasternack sequence is $E_n(Y;A,q)$ with $A,q$ independent. These are
+the definitions in \cite[p.~5]{Cohl}, with the multiplicative Fourier
+coordinate $Y=q^{(1+z+m)/2}$ and $A=q^m$ in the third case. Irreducibility
+is asserted as a polynomial in $Z$ or $Y$, respectively.
+
+\begin{theorem}\label{thm:qbatemanpowers}
+For all integers $n,d\geq1$, both
+\[
+ Z_n(X^d;q),\qquad E_n(X^d;1,q)
+\]
+are irreducible over $\QQ(q)$ and $\CC(q)$, and
+\[
+ E_n(X^d;A,q)
+\]
+is irreducible over $\QQ(A,q)$ and $\CC(A,q)$. No factor is removed.
+\end{theorem}
+
+\begin{proof}
+The elementary identity \cite[(3)]{Cohl}
+\[
+ (q^{-n};q)_k=(-1)^kq^{-nk+k(k-1)/2}
+                \frac{(q;q)_n}{(q;q)_{n-k}}
+\]
+gives the exact expansions
+\begin{align*}
+ Z_n(Z;q)
+ &=\sum_{k=0}^n
+ q^{k(k-1)}\frac{(q;q)_{n+k}}
+ {(q;q)_{n-k}(q;q)_k^3}\,Z^k,\\
+ E_n(Y;A,q)
+ &=\sum_{k=0}^n(-1)^kq^{k(k-1)/2}
+ \frac{(q;q)_{n+k}}
+ {(q;q)_{n-k}(q;q)_k^2(Aq;q)_k}\,(Y;q)_k.
+\end{align*}
+Choose a primitive $(n+1)$-st root of unity $\zeta$ and use the order
+valuation at $q=\zeta$, over $\CC(q)$ or $\CC(A,q)$ as appropriate.
+For $1\leq k\leq n$, precisely one factor of $(q;q)_{n+k}$ vanishes:
+$1-q^{n+1}$. Indeed, $n+k\leq2n<2(n+1)$, and this factor has a simple
+zero. Every displayed denominator is a unit. Its $(q;q)$ factors have
+indices at most $n$, while $(Aq;q)_k$ is nonzero at $q=\zeta$ for
+independent $A$, and also for $A=1$.
+
+Consequently, every positive-degree coefficient of $Z_n$ has valuation
+one, and its constant coefficient is $1$. For $E_n$, every positive-index
+coefficient in the Newton basis $(Y;q)_k$ has valuation one. Thus
+$E_n(Y;A,q)\equiv1$ modulo $q-\zeta$. Its ordinary constant coefficient
+is a unit and all positive-degree coefficients have valuation at least
+one. The coefficient of $Y^n$ comes only from $k=n$; the leading
+coefficient of $(Y;q)_n$ is the unit $(-1)^nq^{n(n-1)/2}$. Hence that top
+coefficient has valuation exactly one. The same holds at $A=1$.
+
+For any one of these degree-$n$ polynomials $F$, the reciprocal
+\[
+ X^{nd}F(X^{-d})
+\]
+is therefore Eisenstein at $q-\zeta$ for every $d\geq1$: its leading
+coefficient is a unit, all other coefficients have positive valuation,
+and its constant coefficient has valuation one. This proves the three
+geometric irreducibility statements. The arithmetic statements follow
+by restricting the constant field. The argument includes $n=1$, where
+$\zeta=-1$.
+\end{proof}
+
+The degree-zero members are units. The theorem makes no claim about a
+fixed numerical specialization of $q$ or about the classical limit
+$q\to1$.
+
+\section{Exact certificates and independent verification}\label{sec:certificates}
+
+The accompanying source package contains the finite certificates, their verification programs, and this report's \LaTeX{} source. Every arithmetic comparison in the verification programs is exact. The modular verifiers use finite-field addition, multiplication, Euclidean gcd, and modular exponentiation; they never ask a polynomial factorization routine whether the input is irreducible.
+
+\subsection{Why multiple modular factorizations prove rational irreducibility}
+
+Let $f\in\ZZ[X]$ be primitive of degree $D$, and choose a prime $p$ not dividing its leading coefficient. If $f=gh$ is a nontrivial rational factorization, Gauss's lemma gives primitive integral factors up to a unit. The reduction of each factor retains its degree, since the product of their leading coefficients is a $p$-unit. If the squarefree reduction of $f$ has irreducible factor degrees $e_1,\ldots,e_s$, every rational factor degree must belong to the subset-sum set
+\[
+ \mathcal D_p=\left\{\sum_{i\in I}e_i:I\subseteq\{1,\ldots,s\}\right\}.
+\]
+It suffices to prove
+\[
+ \{1,\ldots,\lfloor D/2\rfloor\}\cap
+ \bigcap_{p\ \mathrm{used}}\mathcal D_p=\varnothing.
+\]
+Each certificate records the full reductions, their monic factors, and the decreasing set of possible factor degrees. The verifier recomputes the subset sums instead of trusting a recorded empty set.
+
+For a supplied monic polynomial $g\in\FF_p[X]$ of degree $e$, Rabin's exact criterion is
+\[
+ X^{p^e}\equiv X\pmod g,
+ \qquad
+ \gcd\bigl(g,X^{p^{e/q}}-X\bigr)=1
+ \quad\text{for every prime }q\mid e.
+\]
+The reason is that $X^{p^s}-X$ is the squarefree product of all monic irreducible polynomials over $\FF_p$ whose degrees divide $s$. The first congruence forces every irreducible factor degree to divide $e$ and excludes repeated factors. Every proper divisor of $e$ divides $e/q$ for some prime $q\mid e$, so the gcd conditions exclude all proper factor degrees. This proves the criterion and the modular proof kernel used here.
+
+\subsection{The five Jacobi sequences}
+
+The files \path{jacobi_a1_b0_finite_certificates.json} through
+\path{jacobi_a5_b0_finite_certificates.json} each cover exactly $1\leq n\leq1999$. Their companion is \path{replay_jacobi_a0_certificates.py}, which imports the common modular checks from \path{replay_radau_certificates.py}.
+
+The discovery formula was the explicit binomial expansion for $J_n^{(a,0)}(X)=P_n^{(a,0)}(2X+1)$. For an independent reconstruction, the verifier begins with the shifted Legendre recurrence and repeatedly uses the exact Christoffel identity
+\[
+ (2n+a+2)XJ_n^{(a+1,0)}(X)
+ =(n+1)J_{n+1}^{(a,0)}(X)-(n+a+1)J_n^{(a,0)}(X).
+\]
+Every division is checked to be exact in $\ZZ[X]$. The endpoint identity $J_n^{(a,0)}(-1)=(-1)^n$ is also checked. Thus the polynomial being certified is not taken from the certificate on trust.
+
+For criterion cases, the verifier recomputes $A,D,B,T,Z_M,W$ from their defining formulas and proves the integer inequality
+\[
+ (a+1)^{2a+2}4^n A^2
+ >64(2a+1)^{2a+1}m B^2D^2Z_M^2W^2.
+\]
+It checks $m\geq2a+10$ and all auxiliary data. For modular cases, it verifies every prime, degree, squarefree reduction, irreducible factor, product identity, and subset-sum intersection. The linear case is reconstructed as $J_1^{(a,0)}=(a+2)X+a+1$. Finally, a set-equality check proves that no index is omitted or counted twice.
+
+The numbers of modular reductions used for $a=1,2,3,4,5$ are respectively
+\[
+ 339,\quad677,\quad797,\quad1015,\quad1112.
+\]
+Their largest polynomial degrees are respectively $137,228,270,310,385$. All other indices in the finite range are certified by the exact resultant comparison or are linear. The replay also verifies the rational bounds used at the common infinite-range starting point $m=1000$.
+
+The shorter, independent Gauss--Radau completion is recorded in
+\path{radau_compact_certificates.json}. It covers $1\leq n\leq279$, with one linear case, $116$ explicit Eisenstein cases, and $162$ modular cases. It uses $592$ modular reductions, with largest prime $613$. Its infinite tail starts at $n=280$, as proved in Theorem~\ref{thm:radau}.
+
+\subsection{The two Gegenbauer sequences}
+
+The files \path{gegenbauer_r2_finite_certificates.json} and
+\path{gegenbauer_r3_finite_certificates.json} cover all pairs
+\[
+ 1\leq m\leq999,\qquad\delta\in\{0,1\},\qquad n=2m+\delta.
+\]
+The verifier \path{replay_gegenbauer_certificates.py} reconstructs $n!C_n^{r+1/2}$ by the three-term Gegenbauer recurrence, removes the parity factor, and divides by the integer content. This is independent of the factorial coefficient formula used to discover the certificates.
+
+For $r=2$, there are $1894$ exact-criterion cases and $104$ modular cases, using $285$ reductions and primes at most $359$. For $r=3$, there are $1866$ exact-criterion cases, $131$ modular cases, and the single explicitly factored exception $(m,\delta)=(1,0)$. The modular cases use $454$ reductions and primes at most $467$. Negative valuations in the rational number $A$ are retained in $U/V$; replacing $U/V$ by an integer upper bound would lose part of the strength of the criterion.
+
+The verifier checks both directions of the exact exceptional factorization, and proves disjoint exhaustive coverage of all $1998$ pairs in each file. Together with the source theorem's explicit tail $m\geq1000$, this completes both sequences.
+
+\subsection{How to replay}
+
+The direct Legendre proof uses \path{legendre_direct_certificates.json}, covering exactly $2\leq n\leq255$: $160$ integer-criterion cases, $53$ verified odd-prime Eisenstein cases, and $41$ modular cases. It supplies $120$ modular reductions, with primes at most $233$. The independent program \path{replay_legendre_direct_certificates.py} constructs $T_n=2^n n!P_n$ from
+\[
+ T_{n+1}=2(2n+1)XT_n-4n^2T_{n-1},\qquad T_0=1,\ T_1=2X,
+\]
+removes the parity factor, and checks every criterion, actual Eisenstein coefficient condition, finite-field factor, and index. The exact tail starts at $m=128$; see Appendix~\ref{sec:legendre-direct}.
+
+The direct first-derivative proof additionally uses \path{gegenbauer_r1_finite_certificates.json}. It contains $1918$ exact-criterion pairs and $80$ modular pairs for $1\leq m\leq999$, both parities. The $254$ supplied finite-field factorizations use primes at most $317$. The same Gegenbauer recurrence verifier checks this file. Appendix~\ref{sec:first-derivative-direct} proves that its numerical criterion is sufficient without taking the earlier criterion as an external theorem, and supplies the full tail $m\geq1000$.
+
+The scripts require Python 3 and the \texttt{python-flint} package for exact finite-field polynomial arithmetic. Run them from the source package directory, without Python's \texttt{-O} option, since proof checks use assertions:
+\begin{verbatim}
+python verification/replay_jacobi_a0_certificates.py \
+  verification/jacobi_a*_b0_finite_certificates.json
+
+python verification/replay_radau_certificates.py \
+  verification/radau_compact_certificates.json
+
+python verification/replay_gegenbauer_certificates.py \
+  verification/gegenbauer_r1_finite_certificates.json \
+  verification/gegenbauer_r2_finite_certificates.json \
+  verification/gegenbauer_r3_finite_certificates.json
+
+python verification/replay_legendre_direct_certificates.py \
+  verification/legendre_direct_certificates.json
+\end{verbatim}
+Every file was replayed successfully during this investigation, including an independent review of the verifier logic. A validation record and file hashes accompany the package. These checks establish the finite certificate assertions. The infinite ranges and the requisite resultant criteria are proved analytically in the report for the Jacobi edges, Legendre, and all three derivative sequences; see Appendices~\ref{sec:edge-direct}--\ref{sec:symmetric-direct}.
+
+\appendix
+\section{A direct resultant proof for the Jacobi edge}
+\label{sec:edge-direct}
+
+This section supplies the local and real estimates needed for the five Jacobi sequences without treating a recent resultant lemma as a black box. The method is informed by \cite{NguyenDang}; the primitive endpoint normalization gives the slightly stronger criterion \eqref{eq:edge-direct-criterion} below. The proofs use the classical Jacobi coefficient and Rodrigues formulas \cite[\S\S18.3, 18.5, 18.9]{DLMF}, elementary valuation identities, and an explicit least-common-multiple bound. Every certificate and every numerical tail in the main text satisfies the weaker criterion already stated there, so these improvements require no new computations.
+
+Fix a nonnegative integer $a$ and set
+\[
+ J_n(X)=P_n^{(a,0)}(2X+1),\qquad
+ I(g)=\int_{-1}^0g(t)(-t)^a\,dt,\qquad
+ V_n(X)=I_t\left(\frac{J_n(X)-J_n(t)}{X-t}\right).
+\]
+The functional $I$ will also be used coefficientwise over fields of characteristic zero. Its moments are $I(t^j)=(-1)^j/(j+a+1)$.
+
+\subsection{The unit root identity from Rodrigues' formula}
+
+The shifted Rodrigues identity is
+\[
+ X^aJ_n(X)=\frac1{n!}\frac{d^n}{dX^n}
+             \bigl(X^{n+a}(X+1)^n\bigr).
+\]
+Integration by parts $n$ times proves $I(J_nq)=0$ for $\deg q<n$; the endpoint terms vanish. It also gives
+\[
+ \gamma_n:=\lc J_n=\binom{2n+a}{n},\qquad
+ h_n:=I(J_n^2)=\gamma_n\int_0^1t^{n+a}(1-t)^n\,dt
+               =\frac1{2n+a+1}.
+\]
+All zeros of $J_n$ are simple and lie in $(-1,0)$. For completeness, if there were fewer than $n$ sign changes there, multiplying $J_n$ by the product of its sign-change factors would give a polynomial of constant nonzero sign on the interval. Its integral against the positive weight would be nonzero, contradicting orthogonality. This proves the assertion about all $n$ roots.
+
+The lowering identity, obtained by coefficient comparison in the finite Jacobi expansion, is
+\begin{equation}\label{eq:edge-lowering}
+ (2n+a)X(X+1)J_n'(X)
+ =n\bigl((2n+a)X+n\bigr)J_n(X)-n(n+a)J_{n-1}(X).
+\end{equation}
+Let $z$ be a root of $J_n$ and put $q_z(t)=J_n(t)/(t-z)$. Since its leading coefficient is $\gamma_n$,
+\[
+ I(q_zJ_{n-1})=\frac{\gamma_n}{\gamma_{n-1}}h_{n-1}.
+\]
+On the other hand, the quotient
+$(J_{n-1}(t)-J_{n-1}(z))/(t-z)$ has degree at most $n-2$, so orthogonality gives
+\[
+ I(q_zJ_{n-1})=J_{n-1}(z)I(q_z)=J_{n-1}(z)V_n(z).
+\]
+Using
+\[
+ \frac{\gamma_n h_{n-1}}{\gamma_{n-1}}
+ =\frac{2n+a}{n(n+a)}
+\]
+and \eqref{eq:edge-lowering}, we obtain the exact root identity
+\begin{equation}\label{eq:edge-unit-root}
+ z(z+1)J_n'(z)V_n(z)=-1.
+\end{equation}
+The argument is algebraic once the rational moments are specified, so the identity is valid at every algebraic root over each completion of $\QQ$ as well.
+
+\subsection{A local bound including nonintegral roots}
+
+Fix a prime $p$, normalize $v_p(p)=1$, and extend the valuation to an algebraic closure. For distinct roots define
+\[
+ \Delta_p(z,w)=v_p(z-w)-\min(v_p(z),0)-\min(v_p(w),0).
+\]
+The ultrametric inequality shows $\Delta_p(z,w)\geq0$, and direct substitution shows that inversion preserves this quantity. Set
+\[
+ S=2n+a+1,\qquad L_p=\lfloor\log_p S\rfloor.
+\]
+
+\begin{lemma}\label{lem:edge-row-direct}
+Every root $z$ of $J_n$ satisfies
+\[
+ \sum_{\substack{J_n(w)=0\\w\ne z}}\Delta_p(z,w)\leq L_p.
+\]
+If $J_n=FG$ with $F,G\in\ZZ[X]$ primitive and $d=\deg F$, then
+$v_p(\Res(F,G))\leq dL_p$.
+\end{lemma}
+
+\begin{proof}
+The polynomial $J_n$ is primitive because $J_n(-1)=(-1)^n$. For every primitive polynomial $U\in\ZZ_p[X]$, multiplicativity of the Gauss norm gives
+\begin{equation}\label{eq:edge-gauss-valuation}
+ v_p(\lc U)=-\sum_{U(w)=0}\min(v_p(w),0).
+\end{equation}
+Consequently the full row at an integral root $z$ is $v_p(J_n'(z))$.
+Every coefficient of $V_n$ is an integral linear combination of moments of indices at most $n-1$. Those moments have valuation at least $-L_p$, so $v_p(V_n(z))\geq-L_p$ for integral $z$. Identity \eqref{eq:edge-unit-root} and $v_p(z(z+1))\geq0$ give $v_p(J_n'(z))\leq L_p$.
+
+Now let $z$ be nonintegral, $b=z^{-1}$, and $r=v_p(b)>0$. The polynomial
+\[
+ q(t)=\frac{J_n(t)}{1-bt}
+\]
+has integral coefficients in the valuation ring containing $b$: writing its coefficients as $q_j$ gives $q_j=(J_n)_j+bq_{j-1}$, starting with $q_{-1}=0$. For $0\leq j<n$, orthogonality implies
+\[
+ I(t^jq)=bI(t^{j+1}q),\qquad I(q)=b^nI(t^nq).
+\]
+Define $\widehat J(X)=X^nJ_n(1/X)$ and $\widehat V(X)=X^{n-1}V_n(1/X)$. Then
+\[
+ \widehat V(b)=-b^nI(q)=-b^{2n}I(t^nq).
+\]
+The moments required here have indices at most $2n-1$, and therefore
+$v_p(\widehat V(b))\geq2nr-L_p$.
+Reversing \eqref{eq:edge-unit-root} gives
+\[
+ (1+b)\widehat J'(b)\widehat V(b)=b^{2n-1}.
+\]
+Hence $v_p(\widehat J'(b))\leq L_p-r\leq L_p$. The reversed polynomial is primitive, and inversion identifies this derivative valuation with the original row. This proves the row bound in both cases.
+
+Finally, \eqref{eq:edge-gauss-valuation} applied to $F$ and $G$ yields
+\[
+ v_p(\Res(F,G))=
+ \sum_{F(z)=0}\sum_{G(w)=0}\Delta_p(z,w).
+\]
+All summands are nonnegative. Summing the full rows at the $d$ roots of $F$ therefore bounds the displayed sum by $dL_p$.
+\end{proof}
+
+\subsection{Large primes which cannot divide the resultant}
+
+Write $n=2m+\delta$, $\delta\in\{0,1\}$, and suppose
+\[
+ m\geq2a+10,\quad M=m+a+2,\quad
+ T=\prod_{j=1}^a(n+j),\quad
+ P_n^{(a,0)}(0)=(-1)^m4^{-m}\binom{2m}{m}\frac{A}{D}.
+\]
+Here $A\in\ZZ\setminus\{0\}$ and $D\in\ZZ_{>0}$, and assume that every prime divisor of $D$ is at most $M$. The central-value formulas in the main text satisfy this assumption; their denominators are powers of $2$ times products of $m+j$ with $j\leq a$.
+
+\begin{lemma}\label{lem:edge-large-prime-direct}
+For every factorization in Lemma~\ref{lem:edge-row-direct},
+\[
+ p>M,\qquad p\nmid TA
+ \quad\Longrightarrow\quad v_p(\Res(F,G))=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Such a prime is odd, $n+a<2p$, and $p^2>S$. Write $n=\epsilon p+j$ with $\epsilon\in\{0,1\}$ and $0\leq j<p$. The condition $p\nmid T$ gives $j+a<p$: otherwise a multiple of $p$ would lie in $(n,n+a]$.
+
+Put $f_n(x)=P_n^{(a,0)}(x)$. We claim
+\begin{equation}\label{eq:edge-lucas}
+ \overline f_n(x)=x^{\epsilon p}\overline f_j(x)
+ \qquad\text{in }\FF_p[x].
+\end{equation}
+Only $\epsilon=1$ needs proof. In the binomial expansion
+\[
+ f_n(x)=2^{-n}\sum_{k=0}^n
+ \binom{n+a}{k}\binom nk(x-1)^{n-k}(x+1)^k,
+\]
+Lucas' congruence leaves exactly the two possible ranges $0\leq k\leq j$ and $p\leq k\leq p+j$. They contribute
+\[
+ 2^{-p}\bigl((x-1)^p+(x+1)^p\bigr)\overline f_j(x)
+ =x^p\overline f_j(x),
+\]
+proving \eqref{eq:edge-lucas}.
+
+The reduction of $f_j$ has degree less than $p$, and its endpoint values
+$\binom{j+a}{a}$ and $(-1)^j$ are units. Its Jacobi differential equation is
+\[
+ (1-x^2)y''+\{-a-(a+2)x\}y'+j(j+a+1)y=0.
+\]
+At a root other than $\pm1$, multiplicity $2\leq t<p$ would leave a nonzero lowest-order term from $(1-x^2)y''$, proportional to $t(t-1)$. Thus every nonzero finite root of \eqref{eq:edge-lucas} is simple. Only the residue classes $0$ and infinity need additional consideration.
+
+The leading coefficient $2^{-n}\binom{2n+a}{n}$ has valuation at most one: because $p^2>2n+a$, its valuation is the one-digit binomial carry, equal to $0$ or $1$. The central coefficient also has valuation $0$ or $1$, since $p>m$, $p\nmid AD$, and
+$v_p\binom{2m}{m}\in\{0,1\}$.
+
+For a primitive polynomial $U\in\ZZ_p[x]$ with nonzero constant coefficient, the Gauss norm formula gives
+\[
+ v_p(U(0))=\sum_{U(z)=0}\max(v_p(z),0),\qquad
+ v_p(\lc U)=-\sum_{U(z)=0}\min(v_p(z),0).
+\]
+Each sum is a nonnegative integer for each primitive factor. A total at most one cannot be positive for both factors. Hence the factors cannot both have roots reducing to $0$, nor can both have roots reducing to infinity. They cannot share any other residue class by the simplicity just proved. Every cross distance is therefore zero. The affine substitution $x=2X+1$ belongs to $\mathrm{GL}_2(\ZZ_p)$ for odd $p$, preserving projective distances and primitive norms, so the conclusion also holds for the original factors of $J_n$.
+\end{proof}
+
+\subsection{A real lower bound in the integral coordinate}
+
+\begin{lemma}\label{lem:edge-real-direct}
+Let $f$ have $n$ distinct roots in $(-1,1)$ and suppose $J(X)=f(2X+1)$ is primitive integral. If $|f'(z)|>\gamma>0$ at every root and $J=FG$ is a primitive integral factorization with $1\leq d=\deg F\leq\deg G$, then
+\[
+ |\Res(F,G)|^{1/d}>\frac{2^{n-3}\gamma}{d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose signs so that $u=\lc F>0$ and write its roots as $t_1,\ldots,t_d\in(-1,0)$. The nonzero integers $F(0),F(-1)$ imply
+\[
+ u^2=\frac{|F(0)F(-1)|}{\prod_i(-t_i)(1+t_i)}\geq4^d.
+\]
+The monic Chebyshev polynomials of degree $j\geq1$ on $[-1,0]$ have maximum absolute value $2^{1-2j}$. Using these polynomials as the columns of the Vandermonde determinant and applying Hadamard's inequality gives
+\[
+ V_F:=\prod_{i<j}(t_i-t_j)^2
+ \leq d^d2^{-2(d-1)^2}.
+\]
+This also holds when $d=1$. Put $e=n-d$. The derivative--resultant identity is
+\[
+ |\Res(F,G)|=\frac{u^{e-d}}{V_F}
+                 \prod_i|J'(t_i)|.
+\]
+Since $|J'(t_i)|=2|f'(2t_i+1)|>2\gamma$ and $e\geq d$, the preceding estimates yield
+\[
+ \frac1d\log|\Res(F,G)|
+ >(n-3+2/d)\log2+\log\gamma-\log d,
+\]
+which is stronger than the assertion.
+\end{proof}
+
+\subsection{The resulting exact criterion and its infinite range}
+
+For $a\geq1$, retain the notation above and define
+\[
+ c_a=\frac{(a+1)^{a+1}}{(2a+1)^{a+1/2}},\qquad
+ Z_M=\prod_{p\leq M}p^{\lfloor\log_p S\rfloor},\qquad
+ W=\prod_{\substack{p>M\\p\mid TA}}p.
+\]
+
+\begin{theorem}\label{thm:edge-direct-criterion}
+Under the hypotheses of Lemma~\ref{lem:edge-large-prime-direct}, $P_n^{(a,0)}$ is irreducible over $\QQ$ if
+\begin{equation}\label{eq:edge-direct-criterion}
+ c_a^2\,4^nA^2>64mD^2Z_M^2W^2.
+\end{equation}
+In particular, every comparison \eqref{eq:edgecriterion} in the main text is sufficient.
+\end{theorem}
+
+\begin{proof}
+Write $f=P_n^{(a,0)}$ and $\Lambda=n(n+a+1)$. The Jacobi equation gives
+\[
+ E(x)=(1-x^2)f'(x)^2+\Lambda f(x)^2,
+ \qquad E'(x)=2\{a+(a+1)x\}f'(x)^2.
+\]
+Thus $E$ is minimized at $x_0=-a/(a+1)$. On $[x_0,0]$ one has
+\[
+ 0\leq\frac{E'(x)}{E(x)}
+ \leq\frac{2\{a+(a+1)x\}}{1-x^2}.
+\]
+The integral of the right side equals $-2\log c_a$, so
+$\sqrt{E(x_0)}\geq c_a\sqrt\Lambda\,|f(0)|$.
+The elementary inequality $4^{-m}\binom{2m}{m}\geq1/(2\sqrt m)$ follows by induction. Together with $\sqrt\Lambda>2m$, it gives at every root
+\[
+ |f'(z)|>\gamma:=c_a\sqrt m\,|A|/D.
+\]
+
+Suppose $J_n=FG$ is a nontrivial primitive factorization, with smaller degree $d\leq m$. Lemmas~\ref{lem:edge-row-direct} and \ref{lem:edge-large-prime-direct}, together with $L_p\leq1$ for $p>M$, give
+\[
+ |\Res(F,G)|^{1/d}\leq Z_MW.
+\]
+Lemma~\ref{lem:edge-real-direct} gives the incompatible lower bound
+\[
+ |\Res(F,G)|^{1/d}>
+ \frac{2^n c_a|A|}{8\sqrt m\,D}
+\]
+whenever \eqref{eq:edge-direct-criterion} holds. Squaring completes the proof. Since $B=\binom{n+a}{a}\geq1$, the old comparison with the extra factor $B^2$ implies this one.
+\end{proof}
+
+To make the infinite-range estimate explicit, if $M\geq9$ and $S\leq5M$, then
+\begin{equation}\label{eq:edge-prime-power-bound}
+ \log Z_M\leq\log\lcm(1,\ldots,M)
+       +\log\lcm(1,\ldots,\lfloor\sqrt S\rfloor)
+       <(M+\sqrt S)\log3.
+\end{equation}
+Indeed, for $p\leq M$ put $\ell=\lfloor\log_p M\rfloor$ and $k=\lfloor\log_p S\rfloor$. Since $p^\ell\geq5$, one has $S<5p^{\ell+1}\leq p^{2\ell+1}$, hence $k\leq2\ell$ and $k\leq\ell+\lfloor k/2\rfloor$. Multiplying these inequalities prime by prime gives the first bound. The second is Hanson's classical theorem $\lcm(1,\ldots,t)<3^t$ \cite[Theorem~1]{Hanson}.
+
+The central-value table, the estimates at $m=140$ for Gauss--Radau and at $m=1000$ for the five Jacobi shapes, and their monotonicity checks in the main text use only \eqref{eq:edge-prime-power-bound} and the weaker form of \eqref{eq:edge-direct-criterion}. This appendix therefore supplies a complete proof route for those all-index statements using classical identities, Hanson's theorem, and the replayed finite certificates. The recent preprint remains credited as the source of the resultant strategy and the initial arithmetic framework.
+
+\section{Legendre irreducibility with a direct proof}
+\label{sec:legendre-direct}
+
+Deng proved the all-index Legendre irreducibility theorem in
+\cite{Deng}. We give a self-contained proof here using the local
+and real estimates established in Section~\ref{sec:edge-direct}, Hanson's
+classical bound, and a small exact certificate set. The resultant strategy
+is credited to Deng; no historical priority is asserted. Consequently, the Legendre input to the Pasternack transfer is
+established within this report.
+
+\begin{theorem}\label{thm:legendre-direct}
+For every $n\geq2$, with $\delta=n\bmod2$, the residual
+\[
+ Q_n(x)=\frac{P_n(x)}{x^\delta}
+\]
+is irreducible over $\QQ$. Thus $P_n$ is irreducible in every even positive
+degree, and in every odd degree $n\geq3$ it factors as $x$ times one
+irreducible residual.
+The degree-one polynomial is $P_1=x$, while $P_0=1$ is a unit.
+\end{theorem}
+
+Write $n=2m+\delta$ and
+\[
+ b_m=4^{-m}\binom{2m}{m},\qquad
+ S=2n+1=4m+2\delta+1,\qquad M=m+2,
+ \qquad Z=\prod_{p\leq M}p^{\lfloor\log_pS\rfloor}.
+\]
+The standard central coefficients are
+\begin{equation}\label{eq:legendre-central-direct}
+ P_{2m}(0)=(-1)^m b_m,\qquad
+ P_{2m+1}'(0)=(-1)^m(2m+1)b_m.
+\end{equation}
+They follow at once from the finite Legendre expansion. The shifted
+polynomial
+\[
+ K_n(X)=Q_n(2X+1)=\frac{P_n(2X+1)}{(2X+1)^\delta}
+\]
+belongs to $\ZZ[X]$ and is primitive. Indeed, $P_n(2X+1)$ has integral
+coefficients and value $(-1)^n$ at $X=-1$; in odd degree, division by the
+primitive factor $2X+1$ preserves integral coefficients by Gauss's lemma.
+In fact $K_n(0)=K_n(-1)=1$.
+
+\subsection{Odd prime degrees}
+
+If $n=p$ is an odd prime, Lucas' congruence in the binomial expansion
+from Section~\ref{sec:edge-direct} gives
+\[
+ P_p(x)\equiv x^p\pmod p
+\]
+in $\ZZ_p[x]$. All denominators are powers of $2$. Hence $Q_p=P_p/x$
+has unit leading coefficient and every other coefficient is divisible
+by $p$. Its constant coefficient is $(-1)^m p b_m$, with
+$m=(p-1)/2$, and has valuation exactly one because $2m=p-1$.
+Thus $Q_p$ is Eisenstein at $p$.
+
+\subsection{The exact resultant criterion}
+
+\begin{proposition}\label{prop:legendre-direct-criterion}
+Suppose $m\geq10$ and either $n$ is even or $n$ is odd and composite.
+Then $Q_n$ is irreducible if
+\begin{equation}\label{eq:legendre-direct-criterion}
+ 16^m>64mZ^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose $K_n=FG$ is a nontrivial factorization into primitive integral
+polynomials, with smaller degree $d\leq m$. Every root of $K_n$ is a root
+of $J_n(X)=P_n(2X+1)$. The projective row bound in
+Lemma~\ref{lem:edge-row-direct}, with $a=0$, therefore gives
+\[
+ v_p\bigl(\Res(F,G)\bigr)\leq d\lfloor\log_pS\rfloor
+\]
+for every prime: a row for the residual merely omits the nonnegative
+distance to the forced root in odd degree.
+
+We next exclude every prime $p>M$. Such a prime is odd, $n<2p$, and
+$p^2>S$. Write $n=\epsilon p+j$, $\epsilon\in\{0,1\}$ and $0\leq j<p$.
+The same Lucas calculation gives
+\[
+ \overline{P_n}(x)=x^{\epsilon p}\overline{P_j}(x).
+\]
+The nonzero finite roots of this reduction are simple: the reduction of
+$P_j$ has degree less than $p$, neither endpoint $\pm1$ is a root, and
+the Legendre differential equation excludes multiplicities between $2$
+and $p-1$ elsewhere. Dividing by the forced $x^\delta$ leaves this
+assertion about nonzero roots unchanged.
+
+The leading coefficient of $Q_n$ is
+$2^{-n}\binom{2n}{n}$, whose $p$-adic valuation is $0$ or $1$, since
+$p^2>2n$ and the binomial valuation is the one-digit carry. Formula
+\eqref{eq:legendre-central-direct} shows that the constant coefficient
+of $Q_n$ also has valuation $0$ or $1$. Here $p>m$ implies
+$v_p\binom{2m}{m}\leq1$, and in odd composite degree $p\nmid n$:
+a proper prime divisor of $n$ is at most $n/3<M$.
+
+The primitive-factor Gauss norm identities proved in
+Section~\ref{sec:edge-direct} now apply to $Q_n$. The sum of positive
+root valuations equals the constant-coefficient valuation, and the
+negative root valuations give the leading-coefficient valuation. Each
+such sum is an integer for each primitive factor. A total of at most one
+cannot be positive for both factors. Thus the two factors cannot share
+the residue class $0$ or infinity, and simplicity excludes every other
+shared residue class. The affine substitution $x=2X+1$ preserves these
+projective distances at odd primes. Therefore
+$v_p(\Res(F,G))=0$ for every $p>M$, and
+\begin{equation}\label{eq:legendre-resultant-upper}
+ |\Res(F,G)|^{1/d}\leq Z.
+\end{equation}
+
+For the real estimate put $f=P_n$. Its energy is
+\[
+ E(x)=(1-x^2)f'(x)^2+n(n+1)f(x)^2,
+ \qquad E'(x)=2x f'(x)^2.
+\]
+Consequently $E$ is minimized at $0$. In even degree,
+$E(0)=n(n+1)b_m^2$; in odd degree, $E(0)=n^2b_m^2$.
+The elementary bound $b_m\geq1/(2\sqrt m)$ therefore gives
+$|f'(z)|>\sqrt m$ at every root $z$. At a root of $Q_n$ in odd degree,
+\[
+ Q_n'(z)=\frac{P_n'(z)}{z},\qquad 0<|z|<1,
+\]
+so $|Q_n'(z)|>\sqrt m$ as well. All roots of $Q_n$ are distinct and
+lie in $(-1,1)$. Lemma~\ref{lem:edge-real-direct}, applied to $Q_n$
+of degree $2m$, yields
+\[
+ |\Res(F,G)|^{1/d}>
+ \frac{2^{2m-3}\sqrt m}{d}
+ \geq\frac{4^m}{8\sqrt m}.
+\]
+This contradicts \eqref{eq:legendre-resultant-upper} whenever
+\eqref{eq:legendre-direct-criterion} holds.
+\end{proof}
+
+\subsection{The infinite tail and finite completion}
+
+For $m\geq128$, the prime-power bound
+\eqref{eq:edge-prime-power-bound} gives
+\[
+ \log Z<(m+2+\sqrt{4m+3})\log3.
+\]
+It therefore suffices to prove
+\begin{equation}\label{eq:legendre-tail-direct}
+ m\log(4/3)>
+ (2+\sqrt{4m+3})\log3+\log8+\tfrac12\log m.
+\end{equation}
+At $m=128$, use
+\[
+ \log(4/3)>\frac27,\qquad
+ \sqrt{515}<23,\qquad
+ \log3<\frac{11}{10},\qquad \log2<\frac7{10}.
+\]
+The left side exceeds $256/7$, whereas the right side is less than
+\[
+ 25\cdot\frac{11}{10}+\frac{13}{2}\cdot\frac7{10}
+ =\frac{641}{20}<\frac{256}{7}.
+\]
+The lower logarithm bound follows from
+$\log((1+x)/(1-x))>2x$ at $x=1/7$; the two upper bounds follow, for
+example, from the positive Taylor series for the exponential. Every term
+on the right of \eqref{eq:legendre-tail-direct}, divided by $m$, decreases
+for $m\geq128$. This proves the entire tail, hence every $n\geq256$.
+
+For $2\leq n\leq255$, classify odd primes first. There are $53$ such
+Eisenstein cases. Exact integer evaluation of
+\eqref{eq:legendre-direct-criterion} handles $160$ additional indices.
+The remaining $41$ indices are
+\[
+\begin{gathered}
+2,4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30,32,33,34,35,36,\\
+38,39,40,42,44,45,46,60,62,63,64,65,84,85,90,91.
+\end{gathered}
+\]
+For each, the accompanying finite certificate records full factorizations
+modulo good primes whose possible proper factor degrees have empty
+intersection. These certificates use $120$ reductions, with largest prime
+$233$ and largest polynomial index $91$; see
+Section~\ref{sec:certificates}. Replay reconstructs Legendre polynomials independently
+from their three-term recurrence, divides the forced factor exactly,
+checks coefficient identities and primality, verifies every supplied
+irreducible factor by Rabin's criterion, and checks the full products
+and exhaustive coverage. Thus these are exact finite proofs. The three
+counts sum to all $254$ indices, proving
+Theorem~\ref{thm:legendre-direct}.
+
+\section{A direct proof for every first derivative}
+\label{sec:first-derivative-direct}
+
+The integral normalization of the symmetric Jacobi polynomial gives a
+particularly short version of the preceding argument.  This section
+reproves the first-derivative assertion of \cite{NguyenDang} from the
+classical identities used in Section~\ref{sec:edge-direct}; the existing
+finite certificates apply unchanged.
+
+\begin{theorem}\label{thm:firstderivative-direct}
+For every $n\geq2$, with $\delta=n\bmod2$,
+\[
+ \frac{P_{n+1}'(x)}{x^\delta}
+\]
+is irreducible over $\QQ$.  Equivalently,
+$C_n^{3/2}(x)/x^\delta$ is irreducible for every $n\geq2$.
+At the two initial indices, $P_1'=1$ and $P_2'=3x$.
+\end{theorem}
+
+\subsection{An integral normalization and its exact root identity}
+
+Put
+\[
+ G_n(x)=\frac{P_n^{(1,1)}(x)}{n+1}
+       =\frac{2P_{n+1}'(x)}{(n+1)(n+2)},\qquad
+ H_n(X)=G_n(2X+1).
+\]
+Then $H_n\in\ZZ[X]$, with $H_n(0)=1$ and
+$H_n(-1)=(-1)^n$.  Indeed, the finite Jacobi expansion gives
+\[
+ H_n(X)=\sum_{k=0}^n N_{n,k}X^{n-k}(X+1)^k,\qquad
+ N_{n,k}=\frac1{n+1}\binom{n+1}{k}\binom{n+1}{k+1}.
+\]
+The coefficients are integral by the identity
+\[
+ N_{n,k}=\binom{n}{k}^{2}-\binom n{k-1}\binom n{k+1},
+\]
+with out-of-range binomial coefficients zero.  In particular $H_n$ is
+primitive.  The residual
+$K_n(X)=H_n(X)/(2X+1)^\delta$ is also primitive integral, by Gauss's
+lemma, and is the shift of $G_n(x)/x^\delta$.
+
+Use the moment functional
+\[
+ I(g)=\int_{-1}^0g(t)(-t)(t+1)\,dt,\qquad
+ I(t^j)=\frac{(-1)^j}{(j+2)(j+3)}.
+\]
+Rodrigues' formula and integration by parts give orthogonality of $H_n$
+and the exact leading coefficient and squared norm
+\[
+ \gamma_n=\frac1{n+1}\binom{2n+2}{n},\qquad
+ h_n=I(H_n^2)=\frac1{(n+1)(n+2)(2n+3)}.
+\]
+The lowering identity is
+\[
+ (2n+2)X(X+1)H_n'
+ =n\bigl((2n+2)X+n+1\bigr)H_n-n(n+1)H_{n-1}.
+\]
+For
+\[
+ V_n(X)=I_t\left(\frac{H_n(X)-H_n(t)}{X-t}\right),
+\]
+orthogonality gives
+$H_{n-1}(z)V_n(z)=\gamma_nh_{n-1}/\gamma_{n-1}$
+at a root $z$ of $H_n$.  Combining this with the lowering identity yields
+\begin{equation}\label{eq:first-unit-root}
+ z(z+1)H_n'(z)V_n(z)=-\frac1{(n+1)(n+2)}.
+\end{equation}
+
+Write $n=2m+\delta$, and set
+\[
+ S=2n+3,\qquad L_p=\lfloor\log_p S\rfloor,\qquad
+ D_p=L_p-v_p((n+1)(n+2)).
+\]
+Every moment needed in the row proof has index at most $2n-1$.
+Its denominator is a product of two consecutive positive integers, both
+at most $2n+2$, so its valuation is at least $-L_p$.
+The proof of Lemma~\ref{lem:edge-row-direct}, applied to
+\eqref{eq:first-unit-root}, therefore gives the projective row bound
+$D_p$.  Explicitly, at an integral root it gives
+$v_p(H_n'(z))\leq D_p$.  At a nonintegral root, with
+$b=1/z$ and $r=v_p(b)>0$, the same orthogonality calculation gives
+$v_p(\widehat V_n(b))\geq2nr-L_p$, whereas reversal of
+\eqref{eq:first-unit-root} gives
+\[
+ (1+b)\widehat H_n'(b)\widehat V_n(b)
+ =\frac{b^{2n-1}}{(n+1)(n+2)}.
+\]
+Thus the reversed derivative valuation is at most $D_p-r\leq D_p$.
+Removing the forced parity root can only decrease the row sums.
+Consequently, if $K_n=FG$ is a primitive integral factorization and
+$d=\deg F$, then
+\begin{equation}\label{eq:first-row}
+ v_p(\Res(F,G))\leq dD_p.
+\end{equation}
+
+\subsection{Excluding the large primes}
+
+Suppose $m\geq4$ and $p>m$ is prime.  Then $p$ is odd, $n<2p$,
+and $p^2>S$.  The polynomial $G_n$ belongs to $\ZZ[1/2][x]$
+and is primitive over $\ZZ_p$, because it has endpoint values
+$G_n(1)=1$, $G_n(-1)=(-1)^n$.
+It satisfies
+\[
+ (1-x^2)G_n''-4xG_n'+n(n+3)G_n=0.
+\]
+In its nonzero reduction, any multiple root away from $0,1,-1$
+has multiplicity at least $p$, by the lowest-order term of this
+differential equation.  Parity supplies the distinct negative root
+with the same multiplicity, contradicting degree less than $2p$.
+Thus every nonzero finite root is simple; the endpoints are not roots.
+
+For the possible classes $0$ and infinity, consider
+$f=P_{n+1}'$.  Its central nonzero coefficient and leading coefficient are
+\[
+ [x^\delta]f
+ =\frac{(-1)^m(2m+2\delta+1)!!}{2^m m!},
+ \qquad
+ \lc(f)=\frac{(2n+1)!!}{n!}.
+\]
+Both have $p$-valuation at most one.  For the first, the odd numerator
+factors are less than $3p$ and $p>m$.  For the second, if $p\leq n$,
+at most the odd multiples $p,3p$ occur in the numerator, while $n!$
+contributes one $p$; if $p>n$, only the multiple $p$ can occur.
+No factor is divisible by $p^2$, since $p^2>S$.
+Passing from $f$ to $G_n=2f/((n+1)(n+2))$ can only decrease these
+valuations.  The same bounds hold for the constant and leading
+coefficients of $G_n/x^\delta$.
+
+The primitive-factor Gauss norm identities from
+Section~\ref{sec:edge-direct} now exclude a shared class at $0$ or
+infinity: each factor contributes a nonnegative integer to each total,
+and each total is at most one.  Simplicity excludes every other shared
+class.  Therefore
+\begin{equation}\label{eq:first-large}
+ v_p(\Res(F,G))=0\qquad(p>m).
+\end{equation}
+
+\subsection{The exact criterion and completion}
+
+Define the positive integers
+\[
+ U=\prod_{p\leq m}p^{v_p(n+1)},\qquad
+ V=\prod_{p\leq m}p^{v_p(n+2)},\qquad
+ Z=\prod_{p\leq m}p^{\lfloor\log_p(2n+3)\rfloor}.
+\]
+Equations \eqref{eq:first-row} and \eqref{eq:first-large} give
+$|\Res(F,G)|^{1/d}\leq Z/(UV)$.
+For the real estimate, the central coefficients are
+\[
+ G_{2m}(0)=\frac{(-1)^m b_m}{m+1},\qquad
+ G_{2m+1}'(0)=\frac{(-1)^m(2m+1)b_m}{m+1},
+ \qquad b_m=4^{-m}\binom{2m}{m}.
+\]
+The energy
+$E=(1-x^2)G_n'^2+n(n+3)G_n^2$ satisfies $E'=6xG_n'^2$,
+so it is minimized at zero.  Since $b_m\geq1/(2\sqrt m)$,
+at every root of $G_n/x^\delta$ the derivative has absolute value
+greater than $\sqrt m/(m+1)$.
+Lemma~\ref{lem:edge-real-direct}, with residual degree $2m$ and
+smaller factor degree $d\leq m$, gives
+\[
+ |\Res(F,G)|^{1/d}>
+ \frac{4^m}{8\sqrt m\,(m+1)}.
+\]
+We have therefore proved the sufficient integer criterion
+\begin{equation}\label{eq:first-direct-criterion}
+ 16^m U^2V^2>64m(m+1)^2Z^2,\qquad m\geq4.
+\end{equation}
+In particular, the previously certified comparison
+\[
+ 16^m V^2>64m(m+1)^2Z^2U^2
+\]
+implies \eqref{eq:first-direct-criterion}, because $U\geq1$.
+
+For an explicit infinite tail, it is enough to discard the denominator
+$UV$ in the upper bound.  Hanson's estimate from
+\eqref{eq:edge-prime-power-bound}, with $M=m$ and $S\leq4m+5\leq5m$,
+then shows that the stronger sufficient condition
+\[
+ m\log(4/3)>
+ \sqrt{4m+5}\log3+\log8+\tfrac12\log m+\log(m+1)
+\]
+holds for every $m\geq1000$.
+At $m=1000$ its right side is less than
+$64(11/10)+6+7=83.4$, whereas its left side exceeds $2000/7$.
+Here $\sqrt{4005}<64$, $\log(8\sqrt{1000})<6$, and $\log1001<7$;
+these are elementary exponential-series comparisons.  Every term on
+the right divided by $m$ decreases for $m\geq1000$.
+
+The independently replayed file
+\texttt{gegenbauer\_r1\_finite\_certificates.json} covers
+$1\leq m\leq999$ for both parities: $1918$ pairs satisfy the older
+integer criterion and the other $80$ have complete modular
+factor-degree certificates.  Those certificates supply $254$ full
+factorizations at primes at most $317$.  The former imply our stronger
+criterion, and the latter apply directly to the same rational
+polynomial; their factors are replayed by the procedure in
+Section~\ref{sec:certificates}.
+Thus all $1998$ remaining pairs are proved, completing
+Theorem~\ref{thm:firstderivative-direct}.
+
+\section{A direct proof of the symmetric criterion}
+\label{sec:symmetric-direct}
+
+We now prove the exact criterion used for the second and third Legendre derivatives. This supplies the remaining resultant argument in full. The strategy and the criterion are credited to \cite{NguyenDang}; the proof below uses the primitive integral coordinate and the real estimate proved in Section~\ref{sec:edge-direct}. No irreducibility theorem from that preprint is needed as an additional input.
+
+Fix integers $r\geq0$ and $n=2m+\delta$, where $m\geq1$ and $\delta\in\{0,1\}$. Put
+\[
+ f_n(x)=P_n^{(r,r)}(x),\quad J_n(X)=f_n(2X+1),\quad
+ B=\binom{n+r}{r},\quad K=\binom{m+r}{r},
+\]
+\[
+ A=\frac{(n+r)!^2}{n!(n+2r)!},\qquad
+ S=2n+2r+1,\qquad
+ Z=\prod_{p\leq m}p^{\lfloor\log_p S\rfloor},\qquad
+ A_{\leq m}=\prod_{p\leq m}p^{v_p(A)}=\frac UV,
+\]
+where $U,V$ are coprime positive integers. Negative valuations in $A_{\leq m}$ are retained.
+
+\subsection{The exact root constant and the local estimate}
+
+The polynomial $J_n$ has integral coefficients and endpoint values $B,(-1)^nB$. Let $c$ be its positive integer content. Then $c\mid B$, and $H_n=J_n/c$ is primitive integral. For
+\[
+ I(g)=\int_{-1}^0g(t)(-t)^r(t+1)^r\,dt,
+\]
+the shifted Rodrigues identity is
+\[
+ X^r(X+1)^rJ_n(X)
+ =\frac1{n!}\frac{d^n}{dX^n}
+      \bigl(X^{n+r}(X+1)^{n+r}\bigr).
+\]
+Integration by parts proves orthogonality and gives
+\[
+ \gamma_n:=\lc J_n=\binom{2n+2r}{n},\qquad
+ h_n:=I(J_n^2)=\frac{(n+r)!^2}
+ {(2n+2r+1)n!(n+2r)!}.
+\]
+The same sign-change argument as in Section~\ref{sec:edge-direct} shows that all $n$ roots are simple and belong to $(-1,0)$.
+
+Coefficient comparison in the finite Jacobi formula gives the lowering identity
+\[
+ (2n+2r)X(X+1)J_n'
+ =n\bigl((2n+2r)X+n+r\bigr)J_n-(n+r)^2J_{n-1}.
+\]
+Set
+\[
+ V_J(X)=I_t\left(\frac{J_n(X)-J_n(t)}{X-t}\right).
+\]
+At a root $z$ of $J_n$, orthogonality applied to $J_n(t)/(t-z)$ gives
+\[
+ J_{n-1}(z)V_J(z)=\frac{\gamma_nh_{n-1}}{\gamma_{n-1}}
+ =\frac{(2n+2r)(n+r-1)!^2}{n!(n+2r)!}.
+\]
+Multiplication by the root specialization of the lowering identity yields
+\[
+ z(z+1)J_n'(z)V_J(z)=-A.
+\]
+For $H_n=J_n/c$, the corresponding divided-difference polynomial is $V_H=V_J/c$, and therefore its root constant is $-A/c^2$.
+
+Expand the weight $(-t)^r(t+1)^r$ as a polynomial with integral coefficients. For a moment of index $j$, this expresses $I(t^j)$ as an integral linear combination of reciprocals of positive integers at most $j+2r+1$. In particular, for $0\leq j\leq2n-1$,
+\[
+ v_p(I(t^j))\geq-L_p,\qquad L_p=\lfloor\log_p S\rfloor.
+\]
+The integral-root and reciprocal-root arguments of Lemma~\ref{lem:edge-row-direct}, with this root constant, now give
+\[
+ \sum_{H_n(w)=0,\ w\ne z}\Delta_p(z,w)
+ \leq L_p+v_p(A)-2v_p(c)\leq L_p+v_p(A).
+\]
+Indeed, the constant contributes its valuation in the integral-root equation; at a nonintegral root the reversed derivative bound has the same additional term and the further negative term $-v_p(z^{-1})$.
+
+By parity, $(2X+1)^\delta$ divides $H_n$. Its quotient
+\[
+ R_n(X)=\frac{H_n(X)}{(2X+1)^\delta}
+\]
+is primitive integral by Gauss's lemma. Its rows only omit nonnegative distances. Thus for a primitive factorization $R_n=FG$ with smaller degree $d$,
+\begin{equation}\label{eq:symmetric-local-direct}
+ v_p(\Res(F,G))\leq d\bigl(L_p+v_p(A)\bigr).
+\end{equation}
+
+\subsection{Why every prime above the half-degree disappears}
+
+Assume $m\geq\max(2r,4)$ and $p>m$. Then $p$ is odd, $p>2r$, $n<2p$, and $p^2>S$. The last inequality follows from $S\leq5m+3<(m+1)^2$ for $m\geq4$.
+
+In the unshifted coordinate, a primitive normalization of $f_n$ has a nonzero reduction modulo $p$ of degree less than $2p$ and parity $n$. It satisfies
+\[
+ (1-x^2)y''-(2r+2)xy'+n(n+2r+1)y=0.
+\]
+A multiple root different from $0,1,-1$ must have multiplicity at least $p$: a multiplicity $2\leq t<p$ would give a nonzero lowest-order term proportional to $t(t-1)$. Parity would supply the distinct negative root with the same multiplicity, forcing degree at least $2p$. Hence every root away from $0,1,-1$ is simple in the reduction.
+
+To handle the four remaining projective classes, use the scalar-equivalent polynomial
+\[
+ D_{n,r}(x)=\frac{d^r}{dx^r}P_{n+r}(x).
+\]
+Its coefficients have only powers of $2$ in their denominators. Its central nonzero coefficient, leading coefficient and endpoint values are
+\begin{align*}
+ [x^\delta]D_{n,r}
+ &=\frac{(-1)^m(2m+2r+2\delta-1)!!}{2^m m!},\\
+ \lc D_{n,r}&=\frac{(2n+2r-1)!!}{n!},\\
+ D_{n,r}(1)&=\frac{(n+2r)!}{2^r r!n!},
+ \qquad |D_{n,r}(-1)|=D_{n,r}(1).
+\end{align*}
+Each displayed nonzero number has $p$-valuation at most one. For the central coefficient, the odd numerator factors are at most $3m+1<3p$, while $m!$ is a unit. For the leading coefficient, the odd numerator factors are at most $5m+1<5p$. If $p\leq n$, only $p,3p$ can occur and $n!$ contributes one $p$; if $p>n$, the numerator factors are smaller than $3p$, so only $p$ can occur. All numerator factors are below $p^2$. For the endpoint value, the numerator is a product of $2r<p$ consecutive integers, each below $p^2$, and its denominator is a unit; at most one multiple of $p$ occurs. This includes $r=0$, with an empty product.
+
+Passing to a primitive normalization at this odd prime can only decrease these valuations, since $D_{n,r}$ is already $p$-integral. Dividing by the forced $x^\delta$ replaces the central coefficient by the nonzero constant coefficient and does not alter the leading coefficient or the absolute endpoint values. The primitive-factor valuation identities therefore give a total at most one for roots reducing to each of $0,1,-1,\infty$. Each factor contributes a nonnegative integer to each such total, so no class can be shared by two factors. For $\pm1$, use the same identities after translating by that endpoint. All other classes are unshared by the simplicity argument.
+
+The substitution $x=2X+1$ preserves projective distances at odd primes. We have proved
+\begin{equation}\label{eq:symmetric-large-direct}
+ v_p(\Res(F,G))=0\qquad(p>m).
+\end{equation}
+Combining \eqref{eq:symmetric-local-direct} and \eqref{eq:symmetric-large-direct} gives
+\begin{equation}\label{eq:symmetric-upper-direct}
+ |\Res(F,G)|^{1/d}\leq Z A_{\leq m}=ZU/V.
+\end{equation}
+
+\subsection{The real bound and the criterion}
+
+Let $b_m=4^{-m}\binom{2m}{m}$. The exact central-to-endpoint formulas are
+\[
+ \frac{f_{2m}(0)}{f_{2m}(1)}=\frac{(-1)^m b_m}{K},\qquad
+ \frac{f_{2m+1}'(0)}{f_{2m+1}(1)}
+      =\frac{(-1)^m(2m+1)b_m}{K}.
+\]
+These follow by dividing the constant or linear Gegenbauer coefficient by
+$C_n^{r+1/2}(1)=(2r+1)_n/n!$ and using
+$(2r+1)_{2m}=4^m(r+1/2)_m(r+1)_m$; the extra factor at odd degree cancels the corresponding extra rising-factorial term.
+The energy
+\[
+ E(x)=(1-x^2)f_n'(x)^2+n(n+2r+1)f_n(x)^2
+\]
+satisfies $E'(x)=2(2r+1)xf_n'(x)^2$ and is minimized at $0$.
+Since $b_m\geq1/(2\sqrt m)$, its central value gives the strict root-derivative bounds
+\[
+ \frac{|f_n'(z)|}{B}>\frac{\sqrt m}{K}
+ \quad\text{at every root of }f_n,
+\]
+using $\sqrt{2m(2m+2r+1)}>2m$ in even degree and $2m+1>2m$ in odd degree.
+For the residual $q_n(x)=f_n(x)/(cx^\delta)$, at a noncentral root one has
+\[
+ |q_n'(z)|=\frac{|f_n'(z)|}{c|z|^\delta}
+ >\frac{B}{c}\frac{\sqrt m}{K}
+ \geq\frac{\sqrt m}{K},
+\]
+because $B/c$ is a positive integer. Its shifted polynomial is exactly $R_n$, so Lemma~\ref{lem:edge-real-direct}, with degree $2m$ and $d\leq m$, gives
+\[
+ |\Res(F,G)|^{1/d}>
+ \frac{4^m}{8\sqrt m\,K}.
+\]
+Comparison with \eqref{eq:symmetric-upper-direct} proves the following statement.
+
+\begin{theorem}\label{thm:symmetric-direct-criterion}
+If $m\geq\max(2r,4)$ and
+\[
+ 16^mV^2>64m\binom{m+r}{r}^2 Z^2U^2,
+\]
+then $P_{2m+\delta}^{(r,r)}(x)/x^\delta$, equivalently
+$C_{2m+\delta}^{r+1/2}(x)/x^\delta$, is irreducible over $\QQ$.
+\end{theorem}
+
+This is precisely the exact comparison checked in the supplied Gegenbauer certificate files.
+
+\subsection{An elementary common tail for the parameters used here}
+
+For $0\leq r\leq3$ and $m\geq1000$,
+\[
+ K\leq(2m)^r,\qquad
+ A_{\leq m}\leq\prod_{j=1}^r(n+j)\leq(3m)^r,
+ \qquad S\leq4m+9\leq5m.
+\]
+The first bound follows from the product formula for $K$; the second discards denominator prime powers from the truncated ratio, then bounds its numerator by the full numerator product. Hanson's bound in \eqref{eq:edge-prime-power-bound} gives
+$\log Z<(m+\sqrt{4m+9})\log3$.
+It is therefore enough that
+\[
+ m\log(4/3)>
+ \sqrt{4m+9}\log3+\log8+\frac{13}{2}\log m+3\log6.
+\]
+At $m=1000$, the right side is strictly below
+\[
+ 64\frac{11}{10}+3\frac7{10}
+     +\frac{13}{2}\,7+3\frac{18}{10}
+ =123.4<124<2000/7,
+\]
+whereas the left side exceeds $2000/7$. We used $\sqrt{4009}<64$, $\log2<7/10$, $\log3<11/10$, $\log6<18/10$, and $\log1000<7$. These follow from the elementary rational exponential-series bounds already checked in the verification package. Every term on the right divided by $m$ decreases for $m\geq1000$.
+
+Thus the infinite range for $r=2,3$ used in the main text follows from this proof and Hanson's classical theorem. The finite certificates there supply all smaller indices, including the exact reducible case at $(r,n)=(3,2)$. The corresponding first-derivative and Legendre conclusions have also been proved explicitly in Sections~\ref{sec:first-derivative-direct} and \ref{sec:legendre-direct}. All the listed symmetric-family conclusions are consequently supported within these notes, with the recent sources retained for attribution.
+
+\section{A complete boundary of the Iliev--Xu conjecture}
+
+This appendix treats an external conjecture related to the same Hahn
+polynomials. Its scope is one entire diagonal boundary, rather than the full
+three-parameter conjecture. Iliev and Xu \cite[Conjecture~4.5]{IlievXu}
+consider
+\[
+ \mathcal R_n(x;\ell_1,\ell_2,y)=
+ \sum_{k=0}^{n}
+ \frac{(-n)_k(n-\ell_1-\ell_2-1)_k}{(-\ell_1)_k k!}
+ (-x)_k(-y+k)_{n-k},
+ \qquad n\leq\min(\ell_1,\ell_2).
+\]
+They conjecture irreducibility over $\QQ[x,y]$, apart from the forced factor
+$y-2x$ when $\ell_1=\ell_2$ and $n$ is odd. The following special boundary
+has a complete proof independent of the recent Legendre and Jacobi inputs.
+
+\begin{theorem}\label{thm:ilievboundary}
+For every even $n\geq2$, $\mathcal R_n(x;n,n,y)$ is absolutely irreducible.
+For every odd $n\geq3$,
+\[
+ \mathcal R_n(x;n,n,y)/(y-2x)
+\]
+is absolutely irreducible. At $n=1$ the original polynomial is $2x-y$, and
+the complementary factor is a unit.
+\end{theorem}
+
+\subsection{The factorial divided difference}
+
+Put $N=n+1$ and $f_N(z)=(z)_N$. Cancellation within the terminating finite
+sum, followed by completion of the Chu--Vandermonde sum, gives
+\[
+\begin{aligned}
+ (n-y)\mathcal R_n(x;n,n,y)
+   &=(x-y)_{n+1}-(-1)^{n+1}(-x)_{n+1}\\
+   &=(x-y)_{n+1}-(x-n)_{n+1}.
+\end{aligned}
+\]
+Thus the invertible affine substitution $A=x-y$, $B=x-n$ identifies the
+polynomial with
+\[
+ \frac{f_N(A)-f_N(B)}{A-B}.
+\]
+After translating $U=A+n/2$ and $V=B+n/2$, write
+\[
+ g_N(T)=\prod_{j=0}^{N-1}\left(T-j+\frac{N-1}{2}\right).
+\]
+The divided difference is $(g_N(U)-g_N(V))/(U-V)$. If $N$ is even, $g_N$
+is even, and its additional factor $U+V=A+B+n=2x-y$ is exactly the forced
+factor, up to sign.
+
+\subsection{Critical values of a factorial}
+
+For $F_N(t)=\prod_{j=0}^{N-1}(t-j)$, Rolle's theorem and the degree of the
+derivative give one simple critical point in each interval $(j,j+1)$.
+Let $M_j$ be the maximum of $|F_N|$ on that interval. Reflection gives
+$M_j=M_{N-2-j}$. Moreover,
+\[
+ \frac{|F_N(t+1)|}{|F_N(t)|}=\frac{t+1}{N-1-t}<1
+ \qquad\left(t<\frac{N-2}{2}\right).
+\]
+Applying this strict inequality at a maximizer on the next interval proves
+\[
+ M_0>M_1>\cdots>M_{\lfloor(N-2)/2\rfloor}.
+\]
+For odd $N$, the centered polynomial $g_N$ is odd. The reflection-paired
+critical values have opposite signs, while all other pairs have different
+absolute values. Hence every critical value of $g_N$ is distinct.
+
+For $N=2m$, write
+\[
+ g_N(T)=h_m(T^2),\qquad
+ h_m(S)=\prod_{j=1}^{m}\left(S-(j-\tfrac12)^2\right).
+\]
+Its $m-1$ critical points are real, positive, and simple. Their critical
+values are distinct by the strict comparison above. The value $h_m(0)$
+has smaller absolute value than every one of them, since it corresponds
+to the unique central interval of $F_N$. It is therefore not a critical
+value of $h_m$. Also
+\[
+ \frac{h_m'(0)}{h_m(0)}
+ =-\sum_{j=1}^{m}(j-\tfrac12)^{-2}<0,
+\]
+so $h_m'(0)\ne0$.
+
+\subsection{Smoothness proves absolute irreducibility}
+
+For odd $N$, put
+\[
+ D(U,V)=\frac{g_N(U)-g_N(V)}{U-V}.
+\]
+At an affine zero off $U=V$, singularity would imply
+$g_N'(U)=g_N'(V)=0$ and $g_N(U)=g_N(V)$, contradicting the distinct
+critical values. On the diagonal, a zero is a critical point of $g_N$,
+and the two partial derivatives of $D$ equal $g_N''(U)/2\ne0$.
+The highest homogeneous part is
+\[
+ \frac{U^N-V^N}{U-V},
+\]
+whose projective roots are all distinct. Thus every point at infinity is
+also smooth.
+
+For even $N=2m$, $m\geq2$, remove both forced diagonal factors and put
+\[
+ E(U,V)=\frac{h_m(U^2)-h_m(V^2)}{U^2-V^2}.
+\]
+At a zero with $U^2\ne V^2$, singularity would require
+\[
+ U h_m'(U^2)=V h_m'(V^2)=0,
+ \qquad h_m(U^2)=h_m(V^2).
+\]
+If $U,V$ are nonzero, distinct critical values exclude this. If one is zero,
+the fact that $h_m(0)$ is not a critical value excludes it. On
+$U^2=V^2=s$, one has $E=h_m'(s)$. A zero there has $s\ne0$ and
+$h_m''(s)\ne0$, and its gradient is
+\[
+ (U h_m''(s),V h_m''(s))\ne(0,0).
+\]
+The origin is not on the curve because $h_m'(0)\ne0$. Finally, the highest
+homogeneous part
+\[
+ \frac{U^{2m}-V^{2m}}{U^2-V^2}
+\]
+has only simple projective roots, so the points at infinity are smooth.
+
+In both cases the projective plane curve is smooth over $\CC$. If its
+defining polynomial had distinct positive-degree components, B\'ezout's
+theorem would force an intersection, and that point would be singular.
+A repeated component likewise contradicts smoothness. The polynomial is
+therefore irreducible over $\CC$. This proves
+Theorem~\ref{thm:ilievboundary}.
+
+\subsection{The remaining conjecture and a structural identity}
+
+The full conjecture can also be written in factorial language, but the
+preceding smoothness proof does not establish it. Write
+$\ell_1=n+r$, $\ell_2=n+s$, with $r,s\geq0$, and put
+\[
+ N=n+r+s+1,\quad f_N(z)=(z)_N,\quad
+ A=x-y-r,\quad B=x-n-r-s.
+\]
+Then the exact divided-difference identity is
+\[
+ \binom{n+r}{r}\mathcal R_n(x;n+r,n+s,y)
+ =f_N[A,A+1,\ldots,A+r,B,B+1,\ldots,B+s].
+\]
+For $r=0$ this follows by completing the same terminating sum and dividing
+by the Newton interpolation node polynomial. The general case follows by
+taking $r$ forward differences in $A$: the divided difference is multiplied
+by $r!$, and the factor $(-Y+k)_{n+r-k}$ in the finite sum becomes
+\[
+ \frac{(n+r-k)!}{(n-k)!}(-y+k)_{n-k},\qquad Y=y+r.
+\]
+The ratio of factorials supplies the displayed binomial coefficient.
+
+Already at $(r,s)=(0,1)$, the highest homogeneous part is
+\[
+ \frac{A^{n+2}-(n+2)AB^{n+1}+(n+1)B^{n+2}}{(A-B)^2},
+\]
+the homogenized first-order Ces\`aro polynomial. Its all-index arithmetic
+irreducibility is not supplied by the results here. Even on the proved
+boundary $(r,s)=(0,0)$, the highest homogeneous part can factor into several
+cyclotomic pieces. The lower-degree terms and the smoothness proof are
+therefore essential. No claim about all $r,s$ follows from the identity.
+
+\section{Euclid polynomials: an elementary complete finite-field proof}
+
+Define the Euclid polynomials by
+\[
+ E_1(X)=X+1,\qquad E_{j+1}(X)=E_j(X)^2-E_j(X)+1.
+\]
+
+\begin{theorem}\label{thm:euclid}
+Every $E_j$, $j\geq1$, is irreducible over $\FF_5$ after reduction and hence
+irreducible over $\QQ$.
+\end{theorem}
+
+\begin{proof}
+Put $f(X)=X^2-X+1$. Then $E_j(X)=f^{\circ(j-1)}(X+1)$, so it suffices to
+prove irreducibility of every positive iterate of $f$ over $\FF_5$.
+The first iterate is irreducible because its discriminant is $-3=2$, a
+nonsquare in $\FF_5$.
+
+Suppose $f^{\circ m}$ is irreducible for $m\geq1$, let $D=2^m$, and let
+$\alpha$ be a root. Then $K=\FF_5(\alpha)=\FF_{5^D}$. The quadratic
+$f(X)-\alpha$ has discriminant $\delta=4\alpha-3$. Its norm is
+\[
+ N_{K/\FF_5}(\delta)
+ =4^D f^{\circ m}(3/4)=f^{\circ m}(2)\in\{2,3\}.
+\]
+Here $D$ is even, $4^D=1$ in $\FF_5$, and $f(2)=3$, $f(3)=2$.
+Both possible norms are nonsquares. For a nonzero $z\in K$, its quadratic
+character agrees with that of its norm, since
+\[
+ N_{K/\FF_5}(z)^{(5-1)/2}=z^{(5^D-1)/2}.
+\]
+Thus $\delta$ is a nonsquare in $K$, and $f(X)-\alpha$ is irreducible there.
+
+If $\beta$ is one of its roots, then $\alpha=f(\beta)$, so
+$K\subseteq\FF_5(\beta)$ and $[\FF_5(\beta):\FF_5]=2D$.
+The polynomial $f^{\circ(m+1)}$ has degree $2D$ and vanishes at $\beta$;
+it is therefore irreducible. Induction completes the finite-field argument.
+Translation by $1$ preserves irreducibility, including the linear case
+$E_1$. Since each $E_j$ is monic with integer coefficients, irreducible
+reduction modulo $5$ implies irreducibility over $\QQ$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Deng}
+Z. Deng, \emph{A proof of the irreducibility conjecture for Legendre polynomials}, September 2026 preprint, arXiv:2609.22336v2.
+\url{https://arxiv.org/html/2609.22336v2}.
+
+\bibitem{NguyenDang}
+K.-H. Nguyen-Dang, \emph{Arithmetic of Jacobi polynomials}, November 2026 preprint, arXiv:2611.35364v1.
+\url{https://arxiv.org/html/2611.35364v1}.
+
+\bibitem{Koelink}
+H. T. Koelink, \emph{On Jacobi and continuous Hahn polynomials}, Proceedings of the American Mathematical Society \textbf{124} (1996), 887--898.
+\url{https://arxiv.org/abs/math/9409230}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter 18, especially the classical polynomial expansions in \S18.5 and Hahn definitions and recurrences in \S\S18.20--18.22.
+\url{https://dlmf.nist.gov/18.5};
+\url{https://dlmf.nist.gov/18.20};
+\url{https://dlmf.nist.gov/18.22}.
+
+\bibitem{Gautschi}
+W. Gautschi, \emph{Gauss--Radau formulae for Jacobi and Laguerre weight functions}, Mathematics and Computers in Simulation \textbf{54} (2000), 403--412.
+\url{https://doi.org/10.1016/S0378-4754(00)00179-8}.
+
+\bibitem{ErdosSelfridge}
+P. Erd\H{o}s and J. L. Selfridge, \emph{The product of consecutive integers is never a power}, Illinois Journal of Mathematics \textbf{19} (1975), 292--301.
+\url{https://www.renyi.hu/~p_erdos/1975-46.pdf}.
+
+\bibitem{Guersenzvaig}
+N. H. Guersenzvaig, \emph{Elementary criteria for irreducibility of $f(X^n)$}, 2013 preprint, arXiv:1303.5333v2.
+\url{https://arxiv.org/pdf/1303.5333}.
+
+\bibitem{SchurAllen}
+M. Allen and M. Filaseta, \emph{A generalization of a second irreducibility theorem of I. Schur}, Acta Arithmetica \textbf{109} (2003), 65--79.
+\url{https://people.math.sc.edu/filaseta/papers/schurpap2.pdf}.
+
+\bibitem{Coleman}
+R. F. Coleman, \emph{On the Galois groups of the exponential Taylor polynomials}, L'Enseignement Math\'ematique \textbf{33} (1987), 183--189.
+
+\bibitem{FilasetaTrifonov}
+M. Filaseta and O. Trifonov, \emph{The irreducibility of the Bessel polynomials}, Journal f\"ur die reine und angewandte Mathematik \textbf{550} (2002), 125--140.
+\url{https://people.math.sc.edu/filaseta/trifmaterial/papers/besselconj.pdf}.
+
+\bibitem{LaishramShorey}
+S. Laishram and T. N. Shorey, \emph{Extensions of Schur's irreducibility results}, Indagationes Mathematicae \textbf{21} (2011), 87--105.
+\url{https://arxiv.org/pdf/1306.0754}.
+
+\bibitem{LaishramShoreyIII}
+S. Laishram and T. N. Shorey, \emph{Irreducibility of generalized Hermite--Laguerre polynomials III}, Journal of Number Theory \textbf{164} (2016), 303--322.
+\url{https://doi.org/10.1016/j.jnt.2016.01.003};
+\url{https://arxiv.org/pdf/1306.0736}.
+
+\bibitem{JindalLaishram}
+A. Jindal and S. Laishram, \emph{Families of Laguerre polynomials with alternating group as Galois group}, Journal of Number Theory \textbf{241} (2022), 387--429.
+\url{https://doi.org/10.1016/j.jnt.2022.04.001}.
+The exact statement used here is also reproduced as Theorem 3, slide 9, in Jindal's 2023 author presentation:
+\url{https://ntrg.math.unideb.hu/AJ2023Talk.pdf}.
+
+\bibitem{JindalNairShorey}
+A. Jindal, S. G. Nair and T. N. Shorey,
+\emph{Extension of irreducibility results on generalized Laguerre polynomials $L_n^{(-n-s-1)}$}, Publicationes Mathematicae Debrecen \textbf{105} (2024), 473--494.
+\url{https://doi.org/10.5486/PMD.2024.9906}.
+
+\bibitem{Janssen}
+A. J. E. M. Janssen, \emph{Computation of Hopkins' 3-circle integrals using Zernike expansions}, Journal of the European Optical Society---Rapid Publications \textbf{6} (2011), 11059.
+\url{https://doi.org/10.2971/jeos.2011.11059}.
+
+\bibitem{IlievXu}
+P. Iliev and Y. Xu, \emph{Hahn polynomials for hypergeometric distribution}, Advances in Applied Mathematics \textbf{139} (2022), 102364.
+\url{https://doi.org/10.1016/j.aam.2022.102364};
+\url{https://arxiv.org/pdf/2012.12168}.
+
+\bibitem{KimStanton}
+J. S. Kim and D. Stanton, \emph{Three families of $q$-Lommel polynomials}, S\'eminaire Lotharingien de Combinatoire \textbf{87B} (2023), Article 8, 25 pp.
+\url{https://www.mat.univie.ac.at/~slc/wpapers/lattpath/KimStanton/KimStanton.pdf}.
+
+\bibitem{Cohl}
+H. S. Cohl, R. S. Costas-Santos and T. V. Wakhare, \emph{Some generating functions for $q$-polynomials}, Symmetry \textbf{10} (2018), 758.
+\url{https://doi.org/10.3390/sym10120758};
+\url{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923914}.
+
+\bibitem{Hanson}
+D. Hanson, \emph{On the product of the primes}, Canadian Mathematical Bulletin \textbf{15} (1972), 33--37.
+\url{https://doi.org/10.4153/CMB-1972-007-7}.
+
+\end{thebibliography}
+
+\end{document}

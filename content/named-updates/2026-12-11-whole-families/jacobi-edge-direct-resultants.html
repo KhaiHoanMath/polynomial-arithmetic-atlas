@@ -1,0 +1,84 @@
+<span id="jacobi-edge-direct-resultants-theorem"></span>
+<p class="named-proof-overview"><a href="orthogonal-complete-irreducibility.html">Complete irreducibility and power substitutions: orthogonal families</a> · Appendix A. The theorem and equation numbers agree with the source report.</p>
+<h2 id="wfi-sec-edge-direct">A direct resultant proof for the Jacobi edge</h2>
+<p>This section supplies the local and real estimates needed for the five Jacobi sequences without treating a recent resultant lemma as a black box. The method is informed by [<a href="#wfi-ref-nguyendang">2</a>]; the primitive endpoint normalization gives the slightly stronger criterion <a href="#wfi-eq-edge-direct-criterion">(27)</a> below. The proofs use the classical Jacobi coefficient and Rodrigues formulas [<a href="#wfi-ref-dlmf">4</a>, §§18.3, 18.5, 18.9], elementary valuation identities, and an explicit least-common-multiple bound. Every certificate and every numerical tail in the main text satisfies the weaker criterion already stated there, so these improvements require no new computations.</p>
+<p>Fix a nonnegative integer \(a\) and set <span class="named-equation">\[J_n(X)=P_n^{(a,0)}(2X+1),\qquad
+ I(g)=\int_{-1}^0g(t)(-t)^a\,dt,\qquad
+ V_n(X)=I_t\left(\frac{J_n(X)-J_n(t)}{X-t}\right).\]</span> The functional \(I\) will also be used coefficientwise over fields of characteristic zero. Its moments are \(I(t^j)=(-1)^j/(j+a+1)\).</p>
+<h3 id="wfi-the-unit-root-identity-from-rodrigues-formula">The unit root identity from Rodrigues’ formula</h3>
+<p>The shifted Rodrigues identity is <span class="named-equation">\[X^aJ_n(X)=\frac1{n!}\frac{d^n}{dX^n}
+             \bigl(X^{n+a}(X+1)^n\bigr).\]</span> Integration by parts \(n\) times proves \(I(J_nq)=0\) for \(\deg q<n\); the endpoint terms vanish. It also gives <span class="named-equation">\[\gamma_n:=\operatorname{lc}J_n=\binom{2n+a}{n},\qquad
+ h_n:=I(J_n^2)=\gamma_n\int_0^1t^{n+a}(1-t)^n\,dt
+               =\frac1{2n+a+1}.\]</span> All zeros of \(J_n\) are simple and lie in \((-1,0)\). For completeness, if there were fewer than \(n\) sign changes there, multiplying \(J_n\) by the product of its sign-change factors would give a polynomial of constant nonzero sign on the interval. Its integral against the positive weight would be nonzero, contradicting orthogonality. This proves the assertion about all \(n\) roots.</p>
+<p>The lowering identity, obtained by coefficient comparison in the finite Jacobi expansion, is <span id="wfi-eq-edge-lowering"></span><span class="named-equation">\[
+ (2n+a)X(X+1)J_n'(X)
+ =n\bigl((2n+a)X+n\bigr)J_n(X)-n(n+a)J_{n-1}(X).\tag{23}\]</span> Let \(z\) be a root of \(J_n\) and put \(q_z(t)=J_n(t)/(t-z)\). Since its leading coefficient is \(\gamma_n\), <span class="named-equation">\[I(q_zJ_{n-1})=\frac{\gamma_n}{\gamma_{n-1}}h_{n-1}.\]</span> On the other hand, the quotient \((J_{n-1}(t)-J_{n-1}(z))/(t-z)\) has degree at most \(n-2\), so orthogonality gives <span class="named-equation">\[I(q_zJ_{n-1})=J_{n-1}(z)I(q_z)=J_{n-1}(z)V_n(z).\]</span> Using <span class="named-equation">\[\frac{\gamma_n h_{n-1}}{\gamma_{n-1}}
+ =\frac{2n+a}{n(n+a)}\]</span> and <a href="#wfi-eq-edge-lowering">(23)</a>, we obtain the exact root identity <span id="wfi-eq-edge-unit-root"></span><span class="named-equation">\[
+ z(z+1)J_n'(z)V_n(z)=-1.\tag{24}\]</span> The argument is algebraic once the rational moments are specified, so the identity is valid at every algebraic root over each completion of \(\mathbb Q\) as well.</p>
+<h3 id="wfi-a-local-bound-including-nonintegral-roots">A local bound including nonintegral roots</h3>
+<p>Fix a prime \(p\), normalize \(v_p(p)=1\), and extend the valuation to an algebraic closure. For distinct roots define <span class="named-equation">\[\Delta_p(z,w)=v_p(z-w)-\min(v_p(z),0)-\min(v_p(w),0).\]</span> The ultrametric inequality shows \(\Delta_p(z,w)\geq0\), and direct substitution shows that inversion preserves this quantity. Set <span class="named-equation">\[S=2n+a+1,\qquad L_p=\lfloor\log_p S\rfloor.\]</span></p>
+<div id="wfi-lem-edge-row-direct" class="lemma math-block">
+<p><strong>Lemma A.1</strong>.  <em>Every root \(z\) of \(J_n\) satisfies <span class="named-equation">\[\sum_{\substack{J_n(w)=0\\w\ne z}}\Delta_p(z,w)\leq L_p.\]</span> If \(J_n=FG\) with \(F,G\in\mathbb Z[X]\) primitive and \(d=\deg F\), then \(v_p(\operatorname{Res}(F,G))\leq dL_p\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The polynomial \(J_n\) is primitive because \(J_n(-1)=(-1)^n\). For every primitive polynomial \(U\in\mathbb Z_p[X]\), multiplicativity of the Gauss norm gives <span id="wfi-eq-edge-gauss-valuation"></span><span class="named-equation">\[
+ v_p(\operatorname{lc}U)=-\sum_{U(w)=0}\min(v_p(w),0).\tag{25}\]</span> Consequently the full row at an integral root \(z\) is \(v_p(J_n'(z))\). Every coefficient of \(V_n\) is an integral linear combination of moments of indices at most \(n-1\). Those moments have valuation at least \(-L_p\), so \(v_p(V_n(z))\geq-L_p\) for integral \(z\). Identity <a href="#wfi-eq-edge-unit-root">(24)</a> and \(v_p(z(z+1))\geq0\) give \(v_p(J_n'(z))\leq L_p\).</p>
+<p>Now let \(z\) be nonintegral, \(b=z^{-1}\), and \(r=v_p(b)>0\). The polynomial <span class="named-equation">\[q(t)=\frac{J_n(t)}{1-bt}\]</span> has integral coefficients in the valuation ring containing \(b\): writing its coefficients as \(q_j\) gives \(q_j=(J_n)_j+bq_{j-1}\), starting with \(q_{-1}=0\). For \(0\leq j<n\), orthogonality implies <span class="named-equation">\[I(t^jq)=bI(t^{j+1}q),\qquad I(q)=b^nI(t^nq).\]</span> Define \(\widehat J(X)=X^nJ_n(1/X)\) and \(\widehat V(X)=X^{n-1}V_n(1/X)\). Then <span class="named-equation">\[\widehat V(b)=-b^nI(q)=-b^{2n}I(t^nq).\]</span> The moments required here have indices at most \(2n-1\), and therefore \(v_p(\widehat V(b))\geq2nr-L_p\). Reversing <a href="#wfi-eq-edge-unit-root">(24)</a> gives <span class="named-equation">\[(1+b)\widehat J'(b)\widehat V(b)=b^{2n-1}.\]</span> Hence \(v_p(\widehat J'(b))\leq L_p-r\leq L_p\). The reversed polynomial is primitive, and inversion identifies this derivative valuation with the original row. This proves the row bound in both cases.</p>
+<p>Finally, <a href="#wfi-eq-edge-gauss-valuation">(25)</a> applied to \(F\) and \(G\) yields <span class="named-equation">\[v_p(\operatorname{Res}(F,G))=
+ \sum_{F(z)=0}\sum_{G(w)=0}\Delta_p(z,w).\]</span> All summands are nonnegative. Summing the full rows at the \(d\) roots of \(F\) therefore bounds the displayed sum by \(dL_p\). ◻</p>
+</div>
+<h3 id="wfi-large-primes-which-cannot-divide-the-resultant">Large primes which cannot divide the resultant</h3>
+<p>Write \(n=2m+\delta\), \(\delta\in\{0,1\}\), and suppose <span class="named-equation">\[m\geq2a+10,\quad M=m+a+2,\quad
+ T=\prod_{j=1}^a(n+j),\quad
+ P_n^{(a,0)}(0)=(-1)^m4^{-m}\binom{2m}{m}\frac{A}{D}.\]</span> Here \(A\in\mathbb Z\setminus\{0\}\) and \(D\in\mathbb Z_{>0}\), and assume that every prime divisor of \(D\) is at most \(M\). The central-value formulas in the main text satisfy this assumption; their denominators are powers of \(2\) times products of \(m+j\) with \(j\leq a\).</p>
+<div id="wfi-lem-edge-large-prime-direct" class="lemma math-block">
+<p><strong>Lemma A.2</strong>.  <em>For every factorization in Lemma <a href="#wfi-lem-edge-row-direct">A.1</a>, <span class="named-equation">\[p>M,\qquad p\nmid TA
+ \quad\Longrightarrow\quad v_p(\operatorname{Res}(F,G))=0.\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Such a prime is odd, \(n+a<2p\), and \(p^2>S\). Write \(n=\epsilon p+j\) with \(\epsilon\in\{0,1\}\) and \(0\leq j<p\). The condition \(p\nmid T\) gives \(j+a<p\): otherwise a multiple of \(p\) would lie in \((n,n+a]\).</p>
+<p>Put \(f_n(x)=P_n^{(a,0)}(x)\). We claim <span id="wfi-eq-edge-lucas"></span><span class="named-equation">\[
+ \overline f_n(x)=x^{\epsilon p}\overline f_j(x)
+ \qquad\text{in }\mathbb F_p[x].\tag{26}\]</span> Only \(\epsilon=1\) needs proof. In the binomial expansion <span class="named-equation">\[f_n(x)=2^{-n}\sum_{k=0}^n
+ \binom{n+a}{k}\binom nk(x-1)^{n-k}(x+1)^k,\]</span> Lucas’ congruence leaves exactly the two possible ranges \(0\leq k\leq j\) and \(p\leq k\leq p+j\). They contribute <span class="named-equation">\[2^{-p}\bigl((x-1)^p+(x+1)^p\bigr)\overline f_j(x)
+ =x^p\overline f_j(x),\]</span> proving <a href="#wfi-eq-edge-lucas">(26)</a>.</p>
+<p>The reduction of \(f_j\) has degree less than \(p\), and its endpoint values \(\binom{j+a}{a}\) and \((-1)^j\) are units. Its Jacobi differential equation is <span class="named-equation">\[(1-x^2)y''+\{-a-(a+2)x\}y'+j(j+a+1)y=0.\]</span> At a root other than \(\pm1\), multiplicity \(2\leq t<p\) would leave a nonzero lowest-order term from \((1-x^2)y''\), proportional to \(t(t-1)\). Thus every nonzero finite root of <a href="#wfi-eq-edge-lucas">(26)</a> is simple. Only the residue classes \(0\) and infinity need additional consideration.</p>
+<p>The leading coefficient \(2^{-n}\binom{2n+a}{n}\) has valuation at most one: because \(p^2>2n+a\), its valuation is the one-digit binomial carry, equal to \(0\) or \(1\). The central coefficient also has valuation \(0\) or \(1\), since \(p>m\), \(p\nmid AD\), and \(v_p\binom{2m}{m}\in\{0,1\}\).</p>
+<p>For a primitive polynomial \(U\in\mathbb Z_p[x]\) with nonzero constant coefficient, the Gauss norm formula gives <span class="named-equation">\[v_p(U(0))=\sum_{U(z)=0}\max(v_p(z),0),\qquad
+ v_p(\operatorname{lc}U)=-\sum_{U(z)=0}\min(v_p(z),0).\]</span> Each sum is a nonnegative integer for each primitive factor. A total at most one cannot be positive for both factors. Hence the factors cannot both have roots reducing to \(0\), nor can both have roots reducing to infinity. They cannot share any other residue class by the simplicity just proved. Every cross distance is therefore zero. The affine substitution \(x=2X+1\) belongs to \(\mathrm{GL}_2(\mathbb Z_p)\) for odd \(p\), preserving projective distances and primitive norms, so the conclusion also holds for the original factors of \(J_n\). ◻</p>
+</div>
+<h3 id="wfi-a-real-lower-bound-in-the-integral-coordinate">A real lower bound in the integral coordinate</h3>
+<div id="wfi-lem-edge-real-direct" class="lemma math-block">
+<p><strong>Lemma A.3</strong>.  <em>Let \(f\) have \(n\) distinct roots in \((-1,1)\) and suppose \(J(X)=f(2X+1)\) is primitive integral. If \(|f'(z)|>\gamma>0\) at every root and \(J=FG\) is a primitive integral factorization with \(1\leq d=\deg F\leq\deg G\), then <span class="named-equation">\[|\operatorname{Res}(F,G)|^{1/d}>\frac{2^{n-3}\gamma}{d}.\]</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Choose signs so that \(u=\operatorname{lc}F>0\) and write its roots as \(t_1,\ldots,t_d\in(-1,0)\). The nonzero integers \(F(0),F(-1)\) imply <span class="named-equation">\[u^2=\frac{|F(0)F(-1)|}{\prod_i(-t_i)(1+t_i)}\geq4^d.\]</span> The monic Chebyshev polynomials of degree \(j\geq1\) on \([-1,0]\) have maximum absolute value \(2^{1-2j}\). Using these polynomials as the columns of the Vandermonde determinant and applying Hadamard’s inequality gives <span class="named-equation">\[V_F:=\prod_{i<j}(t_i-t_j)^2
+ \leq d^d2^{-2(d-1)^2}.\]</span> This also holds when \(d=1\). Put \(e=n-d\). The derivative–resultant identity is <span class="named-equation">\[|\operatorname{Res}(F,G)|=\frac{u^{e-d}}{V_F}
+                 \prod_i|J'(t_i)|.\]</span> Since \(|J'(t_i)|=2|f'(2t_i+1)|>2\gamma\) and \(e\geq d\), the preceding estimates yield <span class="named-equation">\[\frac1d\log|\operatorname{Res}(F,G)|
+ >(n-3+2/d)\log2+\log\gamma-\log d,\]</span> which is stronger than the assertion. ◻</p>
+</div>
+<h3 id="wfi-the-resulting-exact-criterion-and-its-infinite-range">The resulting exact criterion and its infinite range</h3>
+<p>For \(a\geq1\), retain the notation above and define <span class="named-equation">\[c_a=\frac{(a+1)^{a+1}}{(2a+1)^{a+1/2}},\qquad
+ Z_M=\prod_{p\leq M}p^{\lfloor\log_p S\rfloor},\qquad
+ W=\prod_{\substack{p>M\\p\mid TA}}p.\]</span></p>
+<div id="wfi-thm-edge-direct-criterion" class="theorem math-block">
+<p><strong>Theorem A.4</strong>.  <em>Under the hypotheses of Lemma <a href="#wfi-lem-edge-large-prime-direct">A.2</a>, \(P_n^{(a,0)}\) is irreducible over \(\mathbb Q\) if <span id="wfi-eq-edge-direct-criterion"></span><span class="named-equation">\[
+ c_a^2\,4^nA^2>64mD^2Z_M^2W^2.\tag{27}\]</span> In particular, every comparison <a href="jacobi-gegenbauer-complete-irreducibility.html#wfi-eq-edgecriterion">(2)</a> in the main text is sufficient.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write \(f=P_n^{(a,0)}\) and \(\Lambda=n(n+a+1)\). The Jacobi equation gives <span class="named-equation">\[E(x)=(1-x^2)f'(x)^2+\Lambda f(x)^2,
+ \qquad E'(x)=2\{a+(a+1)x\}f'(x)^2.\]</span> Thus \(E\) is minimized at \(x_0=-a/(a+1)\). On \([x_0,0]\) one has <span class="named-equation">\[0\leq\frac{E'(x)}{E(x)}
+ \leq\frac{2\{a+(a+1)x\}}{1-x^2}.\]</span> The integral of the right side equals \(-2\log c_a\), so \(\sqrt{E(x_0)}\geq c_a\sqrt\Lambda\,|f(0)|\). The elementary inequality \(4^{-m}\binom{2m}{m}\geq1/(2\sqrt m)\) follows by induction. Together with \(\sqrt\Lambda>2m\), it gives at every root <span class="named-equation">\[|f'(z)|>\gamma:=c_a\sqrt m\,|A|/D.\]</span></p>
+<p>Suppose \(J_n=FG\) is a nontrivial primitive factorization, with smaller degree \(d\leq m\). Lemmas <a href="#wfi-lem-edge-row-direct">A.1</a> and <a href="#wfi-lem-edge-large-prime-direct">A.2</a>, together with \(L_p\leq1\) for \(p>M\), give <span class="named-equation">\[|\operatorname{Res}(F,G)|^{1/d}\leq Z_MW.\]</span> Lemma <a href="#wfi-lem-edge-real-direct">A.3</a> gives the incompatible lower bound <span class="named-equation">\[|\operatorname{Res}(F,G)|^{1/d}>
+ \frac{2^n c_a|A|}{8\sqrt m\,D}\]</span> whenever <a href="#wfi-eq-edge-direct-criterion">(27)</a> holds. Squaring completes the proof. Since \(B=\binom{n+a}{a}\geq1\), the old comparison with the extra factor \(B^2\) implies this one. ◻</p>
+</div>
+<p>To make the infinite-range estimate explicit, if \(M\geq9\) and \(S\leq5M\), then <span id="wfi-eq-edge-prime-power-bound"></span><span class="named-equation">\[
+ \log Z_M\leq\log\operatorname{lcm}(1,\ldots,M)
+       +\log\operatorname{lcm}(1,\ldots,\lfloor\sqrt S\rfloor)
+       <(M+\sqrt S)\log3.\tag{28}\]</span> Indeed, for \(p\leq M\) put \(\ell=\lfloor\log_p M\rfloor\) and \(k=\lfloor\log_p S\rfloor\). Since \(p^\ell\geq5\), one has \(S<5p^{\ell+1}\leq p^{2\ell+1}\), hence \(k\leq2\ell\) and \(k\leq\ell+\lfloor k/2\rfloor\). Multiplying these inequalities prime by prime gives the first bound. The second is Hanson’s classical theorem \(\operatorname{lcm}(1,\ldots,t)<3^t\) [<a href="#wfi-ref-hanson">19</a>, Theorem 1].</p>
+<p>The central-value table, the estimates at \(m=140\) for Gauss–Radau and at \(m=1000\) for the five Jacobi shapes, and their monotonicity checks in the main text use only <a href="#wfi-eq-edge-prime-power-bound">(28)</a> and the weaker form of <a href="#wfi-eq-edge-direct-criterion">(27)</a>. This appendix therefore supplies a complete proof route for those all-index statements using classical identities, Hanson’s theorem, and the replayed finite certificates. The recent preprint remains credited as the source of the resultant strategy and the initial arithmetic framework.</p>
+<h2 id="wfi-references">References</h2>
+<p id="wfi-ref-nguyendang"><strong>[2]</strong> K.-H. Nguyen-Dang, <em>Arithmetic of Jacobi polynomials</em>, November 2026 preprint, arXiv:2611.35364v1. <a href="https://arxiv.org/html/2611.35364v1" class="uri">https://arxiv.org/html/2611.35364v1</a>.</p>
+<p id="wfi-ref-dlmf"><strong>[4]</strong> NIST Digital Library of Mathematical Functions, Chapter 18, especially the classical polynomial expansions in §18.5 and Hahn definitions and recurrences in §§18.20–18.22. <a href="https://dlmf.nist.gov/18.5" class="uri">https://dlmf.nist.gov/18.5</a>; <a href="https://dlmf.nist.gov/18.20" class="uri">https://dlmf.nist.gov/18.20</a>; <a href="https://dlmf.nist.gov/18.22" class="uri">https://dlmf.nist.gov/18.22</a>.</p>
+<p id="wfi-ref-hanson"><strong>[19]</strong> D. Hanson, <em>On the product of the primes</em>, Canadian Mathematical Bulletin <strong>15</strong> (1972), 33–37. <a href="https://doi.org/10.4153/CMB-1972-007-7" class="uri">https://doi.org/10.4153/CMB-1972-007-7</a>.</p>
+<h2 id="wfi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

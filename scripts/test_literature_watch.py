@@ -364,6 +364,28 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(state["sources"]["existing-non-crossref"]["status"], "not-covered")
         self.assertEqual(len(state["sources"]["existing-non-crossref"]["identifiers"]), 2)
 
+    def test_dagstuhl_dois_do_not_block_crossref_lookup_and_correction_checks(self):
+        dagstuhl = {"10.4230/lipics.mfcs.2016.47", "10.4230/lipics.ccc.2026.20",
+                    "10.4230/lipics.isaac.2026.59"}
+        crossref = "10.1000/existing"
+        known = {"arxiv": {}, "doi": {key: {"references": ["Existing"], "pages": []}
+                 for key in dagstuhl | {crossref}}}
+        state = watch.new_state()
+        fetcher = FakeFetcher([
+            {"message": {"DOI": crossref, "title": ["Galois group"]}},
+            {"message": {"items": [], "total-results": 0}},
+        ])
+        self.assertTrue(watch.check_existing(state, fetcher, CONFIG, known, NOW))
+        self.assertEqual(len(fetcher.urls), 2)
+        self.assertTrue(all("10.4230" not in url for url in fetcher.urls))
+        coverage = state["sources"]["existing-non-crossref"]
+        self.assertEqual(coverage["status"], "not-covered")
+        self.assertEqual(set(coverage["identifiers"]), dagstuhl)
+        for namespace in ("doi", "corrections"):
+            self.assertEqual(state["sources"]["existing-" + namespace]["scheduled"], 1)
+            self.assertEqual(state["reference_checks"][namespace + ":" + crossref], watch.iso(NOW))
+            self.assertTrue(all(namespace + ":" + doi not in state["reference_checks"] for doi in dagstuhl))
+
     def test_adaptive_backlog_only_advances_completed_window(self):
         state = watch.new_state()
         state["sources"]["crossref/q"] = {
@@ -525,6 +547,34 @@ class UntrustedInputTests(unittest.TestCase):
             sleep.assert_not_called()
         fresh_run = watch.Fetcher()
         self.assertEqual(fresh_run.host_failures.get("example.com", 0), 0)
+
+    def test_crossref_filters_are_spaced_below_public_rate_limit(self):
+        clock = [1000.0]
+        starts = []
+
+        def advance(seconds):
+            clock[0] += seconds
+
+        with patch.object(watch, "safe_url", side_effect=lambda url: url), \
+                patch.object(watch.time, "monotonic", side_effect=lambda: clock[0]), \
+                patch.object(watch.time, "sleep", side_effect=advance):
+            fetcher = watch.Fetcher()
+            with patch.object(fetcher.opener, "open") as opener:
+                opener.return_value.__enter__.return_value.read.return_value = b"ok"
+
+                def respond(*args, **kwargs):
+                    starts.append(clock[0])
+                    return opener.return_value
+
+                opener.side_effect = respond
+                for url in (
+                    "https://api.crossref.org/works/10.1000%2Fexisting",
+                    "https://api.crossref.org/works?filter=updates%3A10.1000%2Fexisting",
+                    "https://api.crossref.org/journals/0022-314X/works?query.title=polynomial",
+                ):
+                    self.assertEqual(fetcher.get(url), b"ok")
+        self.assertEqual(len(starts), 3)
+        self.assertTrue(all(right - left > 1.0 for left, right in zip(starts, starts[1:])))
 
     def test_successful_request_resets_host_failure_count(self):
         fetcher = watch.Fetcher()

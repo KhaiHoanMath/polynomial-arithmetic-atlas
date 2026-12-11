@@ -1,0 +1,183 @@
+<span id="necklace-derivative-strong-irreducibility-theorem"></span>
+<p class="named-proof-overview"><a href="whole-polynomial-families.html">Complete necklace, factorial and Newman families</a> · Chapter 1.</p>
+<h2 id="necklace-derivative-strong-irreducibility-strong-irreducibility-of-every-necklace-derivative-residual">Strong irreducibility of every necklace derivative residual</h2>
+<h3 id="necklace-derivative-strong-irreducibility-status-and-scope">Status and scope</h3>
+<p>This note gives a complete proof for every parameter in the Atlas entry “Necklace, derivative residual.” It also proves a broader weighted family. The Atlas already attributes the all-parameter assertion to a supplied manuscript. The present argument is an independent proof; no first-in-the- literature priority claim is made.</p>
+<p>The only deep external ingredient is Dimitrov’s proved Schinzel–Zassenhaus bound:</p>
+<blockquote>
+<p>If a nonzero algebraic integer \(\alpha\) of degree \(d\) is not a root of unity, then its house satisfies <span class="named-equation">\[
+\max_{\sigma}|\sigma(\alpha)|\ge 2^{1/(4d)}.
+\tag{SZ}
+\]</span></p>
+</blockquote>
+<p>Primary source: V. Dimitrov, <em>A proof of the Schinzel–Zassenhaus conjecture on polynomials</em>, arXiv:1912.12545, Theorem 1; https://arxiv.org/abs/1912.12545 . The Annals of Mathematics acceptance record is https://annals.math.princeton.edu/articles/22975 . The primary theorem is stated in degree greater than one. In degree one, the displayed extension follows immediately because a nonzero integer other than \(\pm1\) has absolute value at least two. In the main proof, degree-one monic factors are excluded before this theorem is applied.</p>
+<p>All other ingredients are proved below, using elementary valuation and cyclotomic-trace arguments. The argument is uniform: it leaves no unverified finite range, prime support, or power-substitution exponent.</p>
+<h3 id="necklace-derivative-strong-irreducibility-the-exact-necklace-statement">1. The exact necklace statement</h3>
+<p>Use the integral normalization <span class="named-equation">\[
+P_n(X)=\sum_{d\mid n}\mu(d)X^{n/d}=nM_n(X).
+\]</span> For every squarefree integer \(m>1\), define <span class="named-equation">\[
+D_m(X)=P_m'(X)
+=\sum_{d\mid m}\mu(d)\frac md X^{m/d-1}.
+\tag{1.1}
+\]</span></p>
+<p><strong>Theorem 1.</strong> For every squarefree \(m>1\) and every integer \(u\ge1\), <span class="named-equation">\[
+\boxed{D_m(X^u)\text{ is irreducible over }\mathbb Q.}
+\tag{1.2}
+\]</span></p>
+<p>If \(n>1\), \(m=\operatorname{rad}(n)\), and \(u=n/m\), then <span class="named-equation">\[
+P_n(X)=P_m(X^u),\qquad
+P_n'(X)=uX^{u-1}D_m(X^u).
+\tag{1.3}
+\]</span> Consequently (1.3) is the complete factorization of the derivative over \(\mathbb Q\), up to a nonzero rational scalar: the zero root has multiplicity \(u-1\), and the remaining degree-\(n-u\) factor is irreducible. This includes every positive integer \(n>1\), without an exception. When \(n=1\), the derivative is the unit \(1\).</p>
+<p>The degree-one case \(m=2,u=1\) is included. More generally, the prime case is \(D_p(X^u)=pX^{u(p-1)}-1\), whose reciprocal is Eisenstein at \(p\). The uniform argument below includes these cases too.</p>
+<h3 id="necklace-derivative-strong-irreducibility-a-general-weighted-family">2. A general weighted family</h3>
+<p>Let \(t\ge1\), let \(q_1,\ldots,q_t\ge2\) be pairwise coprime integers, and let \(a_1,\ldots,a_t\ge2\) be pairwise coprime squarefree integers. Put <span class="named-equation">\[
+M=\prod_{i=1}^tq_i,\qquad A_0=\prod_{i=1}^ta_i.
+\]</span> For a subset \(I\subseteq\{1,\ldots,t\}\), write \(q_I=\prod_{i\in I}q_i\) and \(a_I=\prod_{i\in I}a_i\), with empty products equal to one. Define <span class="named-equation">\[
+F(X)=\sum_{I\subseteq\{1,\ldots,t\}}
+ (-1)^{t-|I|}a_I X^{q_I-1}.
+\tag{2.1}
+\]</span> Its leading coefficient is \(A_0\), its constant coefficient is \((-1)^t\), and its degree is \(M-1\).</p>
+<p><strong>Theorem 2.</strong> For all such data and every integer \(u\ge1\), <span class="named-equation">\[
+\boxed{F(X^u)\text{ is irreducible over }\mathbb Q.}
+\tag{2.2}
+\]</span></p>
+<p>Taking the \(q_i\) to be the distinct prime divisors of \(m\), and setting \(a_i=q_i\), proves Theorem 1, because substituting \(q_I=m/d\) in (2.1) recovers (1.1).</p>
+<h3 id="necklace-derivative-strong-irreducibility-cyclotomic-trace-lemmas">3. Cyclotomic trace lemmas</h3>
+<p>For an integer \(q\ge2\), let \(T_q f(X)=f(X^q)\).</p>
+<p><strong>Lemma 3.1.</strong> Let \(q\) be prime, let \(a\) be an integer with \(|a|\ge2\), and let \(f\in\mathbb Q[X]\) be supported on positive exponents not divisible by \(q\). If \(\zeta\) is a root of unity and <span class="named-equation">\[
+a f(\zeta^q)=f(\zeta),
+\tag{3.1}
+\]</span> then \(f(\zeta)=0\).</p>
+<p><strong>Proof.</strong> Let \(h\) be the order of \(\zeta\).</p>
+<p>If \(q\nmid h\), the map \(\sigma_q(\zeta)=\zeta^q\) is an automorphism of \(\mathbb Q(\zeta)\) of some finite order \(e\). Writing \(v=f(\zeta)\), (3.1) says \(v=a\sigma_q(v)\). Iteration gives \(v=a^ev\), so \(v=0\), since \(|a|^e>1\).</p>
+<p>Suppose \(q^2\mid h\). The extension \(\mathbb Q(\zeta)/\mathbb Q(\zeta^q)\) has degree \(q\), and <span class="named-equation">\[
+\operatorname{Tr}_{\mathbb Q(\zeta)/\mathbb Q(\zeta^q)}(\zeta^j)=0
+\quad\text{whenever }q\nmid j.
+\]</span> Taking the relative trace of (3.1) gives \(0=qa f(\zeta^q)\). Equation (3.1) now gives \(f(\zeta)=0\).</p>
+<p>Finally suppose \(q\mid h\) and \(q^2\nmid h\). Write \(h=qv\), with \((q,v)=1\), and uniquely write \(\zeta=\eta\xi\), where \(\eta\) has order \(v\) and \(\xi\) has order \(q\). The extension \(\mathbb Q(\eta,\xi)/\mathbb Q(\eta)\) has degree \(q-1\). Because every exponent of \(f\) is coprime to \(q\), <span class="named-equation">\[
+\operatorname{Tr}(f(\eta\xi))=-f(\eta).
+\]</span> Since \(\zeta^q=\eta^q\), tracing (3.1) therefore gives <span class="named-equation">\[
+-f(\eta)=a(q-1)f(\eta^q).
+\]</span> The map \(\sigma_q(\eta)=\eta^q\) is a finite-order automorphism of \(\mathbb Q(\eta)\). Iterating the last equality forces \(f(\eta)=0\), because \(|a(q-1)|\ge2\). Hence \(f(\eta^q)=0\), and (3.1) gives \(f(\zeta)=0\). This also handles \(q=2\): then \(\xi=-1\), the relative extension has degree one, and the same trace formula is valid. \(\square\)</p>
+<p><strong>Lemma 3.2.</strong> Lemma 3.1 remains true when \(q\ge2\) is any integer, provided every exponent \(j\) of \(f\) satisfies \((j,q)=1\).</p>
+<p><strong>Proof.</strong> Let \(h\) be the order of \(\zeta\). Factor \(h=h_0h_1\), where \((h_0,q)=1\) and every prime divisor of \(h_1\) divides \(q\). Write \(\zeta=\eta\xi\), with \(\eta\) of order \(h_0\) and \(\xi\) of order \(h_1\).</p>
+<p>Suppose first that \(h_1\) is not squarefree. Choose a prime \(p\mid q\) with \(p^e\mid h\), \(e=v_p(h)\ge2\). The extension \(\mathbb Q(\zeta)/\mathbb Q(\zeta^p)\) has degree \(p\). For every exponent \(j\) of \(f\), its \(p\) conjugates are a common nonzero multiple of all \(p\)-th roots of unity, because \(p\nmid j\). Thus their sum is zero. Since \(p\mid q\), one has \(\mathbb Q(\zeta^q)\subseteq\mathbb Q(\zeta^p)\). Trace transitivity gives <span class="named-equation">\[
+\operatorname{Tr}_{\mathbb Q(\zeta)/\mathbb Q(\zeta^q)}
+   (\zeta^j)=0.
+\]</span> Tracing \(f(\zeta)=a f(\zeta^q)\) gives \(0=a[\mathbb Q(\zeta):\mathbb Q(\zeta^q)]f(\zeta^q)\), and hence \(f(\zeta)=0\). The prime \(p=2,e=2\) is included: the trace from \(\mathbb Q(i)\) to \(\mathbb Q\) is zero on \(\pm i\).</p>
+<p>If \(h_1\) is squarefree, then \(\xi^q=1\), while \(\eta\mapsto\eta^q\) is a finite-order automorphism of \(\mathbb Q(\eta)\). Relative trace gives <span class="named-equation">\[
+\operatorname{Tr}_{\mathbb Q(\zeta)/\mathbb Q(\eta)}f(\zeta)
+=\mu(h_1)f(\eta),
+\]</span> because the trace of each primitive \(h_1\)-th root is \(\mu(h_1)\). The extension has degree \(\varphi(h_1)\), so <span class="named-equation">\[
+\mu(h_1)f(\eta)=a\varphi(h_1)f(\eta^q).
+\]</span> Here \(\mu(h_1)=\pm1\), and the multiplier on the right has absolute value at least two. Iterating the finite-order automorphism forces \(f(\eta)=0\), hence \(f(\zeta^q)=0\) and \(f(\zeta)=0\). This includes \(h_1=1\) and \(h_1=2\), with their usual values of \(\mu\) and \(\varphi\). \(\square\)</p>
+<p><strong>Corollary 3.3.</strong> The polynomial \(F\) in (2.1) has no root of unity. The same is true of \(F(X^u)\) for every \(u\ge1\).</p>
+<p><strong>Proof.</strong> Put <span class="named-equation">\[
+J(X)=XF(X)=\prod_{i=1}^t(a_iT_{q_i}-1)X.
+\tag{3.2}
+\]</span> The operators commute. If \(J(\zeta)=0\), choose any index \(i\) and remove its operator. The resulting polynomial is supported on products of the other \(q_j\), hence on exponents coprime to \(q_i\). Lemma 3.2 shows that this smaller operator product also vanishes at \(\zeta\). Repeat until the product is empty. The conclusion is \(\zeta=0\), a contradiction.</p>
+<p>If \(F(\zeta^u)=0\) for a root of unity \(\zeta\), then \(\zeta^u\) is a forbidden root of unity of \(F\). \(\square\)</p>
+<h3 id="necklace-derivative-strong-irreducibility-local-valuations-force-almost-the-entire-degree-into-one-factor">4. Local valuations force almost the entire degree into one factor</h3>
+<p>Set \(G(X)=F(X^u)\), of degree \(N=u(M-1)\). Its constant coefficient is \(\pm1\), so every primitive integral factor has constant coefficient \(\pm1\). Its leading coefficient \(A_0\) is squarefree. Normalize all primitive irreducible integral factors to have positive leading coefficient, placing any sign in the overall unit.</p>
+<p>Fix an index \(i\), and choose a prime \(\ell\mid a_i\). Pairwise coprimality and squarefreeness imply <span class="named-equation">\[
+v_\ell(a_I)=
+\begin{cases}1,&i\in I,\\0,&i\notin I.\end{cases}
+\]</span> The rightmost coefficient which is an \(\ell\)-adic unit occurs at <span class="named-equation">\[
+X^{u(M/q_i-1)}.
+\]</span> All nonzero coefficients to its right have valuation one, including the leading coefficient. Put <span class="named-equation">\[
+d_i=u(M/q_i-1),\qquad N=u(M-1),
+\tag{4.1}
+\]</span> and <span class="named-equation">\[
+L_i=N-d_i=uM(1-1/q_i).
+\tag{4.2}
+\]</span> For a root \(\alpha\), let \(v=v_\ell(\alpha)\). One cannot have \(v>0\), because the constant term would then have uniquely smallest valuation in \(G(\alpha)\). If \(v<0\), the unique smallest-valuation term among coefficients of valuation zero is the term of exponent \(d_i\), with value \(d_iv\). The unique smallest-valuation term among coefficients of valuation one is the leading term, with value \(1+Nv\). Cancellation requires these two valuations to be equal. Thus <span class="named-equation">\[
+v_\ell(\alpha)\in\{0,-1/L_i\}.
+\]</span> The product of all roots has valuation \(-1\), because the constant coefficient is a unit and the leading coefficient has valuation one. Consequently precisely \(L_i\) roots, with multiplicity, have valuation \(-1/L_i\), and the others have valuation zero. This is also the direct description of the final Newton edge from \((d_i,0)\) to \((N,1)\), but no general Newton-polygon theorem is needed for the argument.</p>
+<p>Let \(H\in\mathbb Z[X]\) be a primitive rational factor whose leading coefficient is divisible by \(\ell\). Because the leading coefficient of \(G\) is squarefree, the leading coefficient of \(H\) has \(\ell\)-valuation one. Its constant coefficient is a unit. The product of its roots therefore has valuation \(-1\). As the available root valuations are only \(0\) and \(-1/L_i\), it follows that \(H\) contains exactly \(L_i\) roots of the latter kind. In particular, <span class="named-equation">\[
+\deg H\ge L_i\ge uM/2>N/2.
+\tag{4.3}
+\]</span> No separability assumption is needed for this degree count.</p>
+<p>Every nonmonic irreducible rational factor has a prime divisor of its integral leading coefficient, and every such prime divides one of the \(a_i\). Thus (4.3) shows that there can be at most one nonmonic irreducible factor. There is at least one, because the leading coefficient of \(G\) is \(A_0>1\).</p>
+<p>Let \(Q=\max_i q_i\). The unique nonmonic factor contains every prime divisor of \(A_0\) in its leading coefficient. Applying (4.3) at the index with \(q_i=Q\), its degree is at least \(uM(1-1/Q)\). Therefore, if \(G\) is reducible, it has a monic irreducible factor of positive degree \(d\) satisfying <span class="named-equation">\[
+\boxed{d\le u(M/Q-1)<uM/Q.}
+\tag{4.4}
+\]</span> When \(t=1\), the left bound is zero and already proves irreducibility. We may henceforth suppose such a positive-degree monic factor exists, which automatically implies \(t\ge2\).</p>
+<h3 id="necklace-derivative-strong-irreducibility-a-uniform-product-estimate">5. A uniform product estimate</h3>
+<p><strong>Lemma 5.1.</strong> If \(p\) is prime, then <span class="named-equation">\[
+\prod_{\ell\le p,\ \ell\text{ prime}}(1+1/\ell)-1
+<2^{p/8}.
+\tag{5.1}
+\]</span></p>
+<p><strong>Proof.</strong> At \(p=2,3,5,7\), the left sides are respectively <span class="named-equation">\[
+\frac12,\quad1,\quad\frac75,\quad\frac{61}{35}.
+\]</span> The first two cases are immediate. For \(p=5\), use \(7/5<\sqrt2<2^{5/8}\). For \(p=7\), use <span class="named-equation">\[
+61/35<7/4<2^{7/8},
+\]</span> where the final inequality follows from \(7^8=5\,764\,801<8\,388\,608=2^{23}\).</p>
+<p>Suppose (5.1) holds at a prime \(p\ge7\), and let \(q\) be the next prime. Then \(q\ge p+2\) and \(q\ge11\). Put \(t=2^{p/8}\ge1\). Writing \(B_p=\prod_{\ell\le p,\ \ell\text{ prime}}(1+1/\ell)\), <span class="named-equation">\[
+\begin{aligned}
+B_q
+&=B_p(1+1/q)\\
+&<(1+t)(1+1/q)\\
+&\le1+t(1+2/11)\\
+&<1+t2^{1/4}\\
+&\le1+2^{q/8}.
+\end{aligned}
+\]</span> The strict penultimate inequality follows from \(13^4=28\,561<29\,282=2\cdot11^4\). This completes the induction. \(\square\)</p>
+<p>Set <span class="named-equation">\[
+B=\prod_{i=1}^t(1+1/a_i)-1.
+\tag{5.2}
+\]</span> Choose one prime divisor \(\ell_i\mid a_i\) for each \(i\). These primes are distinct by pairwise coprimality. If \(p_t\) is the \(t\)-th prime, ordering the \(\ell_i\) gives <span class="named-equation">\[
+\prod_i(1+1/a_i)
+\le\prod_i(1+1/\ell_i)
+\le\prod_{\ell\le p_t}(1+1/\ell).
+\]</span> Choosing one prime divisor of each pairwise coprime integer \(q_i\) gives \(t\) distinct primes at most \(Q\); hence \(Q\ge p_t\). Lemma 5.1 therefore gives <span class="named-equation">\[
+\boxed{B<2^{Q/8}.}
+\tag{5.3}
+\]</span></p>
+<h3 id="necklace-derivative-strong-irreducibility-complex-size-and-the-contradiction">6. Complex size and the contradiction</h3>
+<p>Suppose that \(G\) has a monic irreducible factor of degree \(d>0\), and let \(\alpha\) be one of its roots. Its constant coefficient is \(\pm1\), so \(\alpha\ne0\). By Corollary 3.3, \(\alpha\) is not a root of unity. A degree-one monic factor would have root \(\pm1\), so necessarily \(d\ge2\). The external theorem (SZ) supplies a conjugate \(\beta\) satisfying <span class="named-equation">\[
+R:=|\beta|\ge2^{1/(4d)}>1.
+\tag{6.1}
+\]</span> Every conjugate is still a root of \(G\).</p>
+<p>Let \(q_0=\min_iq_i\). The largest exponent of a nonleading term of \(G\) is \(u(M/q_0-1)\). The sum of the absolute values of all nonleading coefficients is <span class="named-equation">\[
+\prod_i(a_i+1)-A_0=A_0B.
+\]</span> Because \(R>1\), evaluating \(G(\beta)=0\) and taking absolute values gives <span class="named-equation">\[
+A_0R^{u(M-1)}
+\le A_0B R^{u(M/q_0-1)}.
+\]</span> Thus <span class="named-equation">\[
+R^{uM(1-1/q_0)}\le B.
+\tag{6.2}
+\]</span> If \(B\le1\), this already contradicts \(R>1\). Otherwise, since \(q_0\ge2\), (5.3) and (6.2) give <span class="named-equation">\[
+\log R
+\le\frac{\log B}{uM(1-1/q_0)}
+\le\frac{2\log B}{uM}
+<\frac{Q\log2}{4uM}.
+\tag{6.3}
+\]</span> But (4.4) and (6.1) give <span class="named-equation">\[
+\log R\ge\frac{\log2}{4d}
+>\frac{Q\log2}{4uM},
+\tag{6.4}
+\]</span> a contradiction. Therefore no monic irreducible factor exists. There is only one nonmonic irreducible factor, so \(G\) itself is irreducible. This proves Theorem 2 and hence Theorem 1. \(\square\)</p>
+<p id="necklace-derivative-strong-irreducibility-signed-weights"><strong>Signed weights</strong></p>
+<p><strong>Corollary 6.1.</strong> Theorem 2 also holds for arbitrary signed integer weights \(a_i\) satisfying \(|a_i|\ge2\), with the integers \(|a_i|\) squarefree and pairwise coprime.</p>
+<p>Indeed Lemma 3.1 already permits signed multipliers. The local argument uses only valuations of the coefficients, which are unchanged by signs. In the size estimates replace \(A_0\) by \(\prod_i|a_i|\) and \(B\) by \(\prod_i(1+1/|a_i|)-1\). Every displayed bound is unchanged. The same contradiction proves the corollary. \(\square\)</p>
+<h3 id="necklace-derivative-strong-irreducibility-why-a-simpler-unit-disk-argument-is-insufficient">7. Why a simpler unit-disk argument is insufficient</h3>
+<p>The proof does not assert that all complex roots lie inside the unit disk. That assertion is false, already for \(P'_{210}\). An exact Schur reduction certifies failure of strict disk stability, and the polynomial is coprime to its reciprocal, so at least one root lies strictly outside. The file <code>derivative_disk_check.py</code> records this check. Numerical roots suggest a largest modulus of approximately \(1.0008619901\), but this numerical value is not used in any proof.</p>
+<p>For completeness, the exact reduction has a short justification. Let \(f\in\mathbb R[X]\) have degree \(n\ge1\), leading coefficient \(a\), constant coefficient \(b\), and reciprocal \(f^*(X)=X^n f(1/X)\). If \(|b|<|a|\), put <span class="named-equation">\[
+g(X)=\frac{a f(X)-b f^*(X)}{X}.
+\]</span> The numerator has zero constant coefficient and leading coefficient \(a^2-b^2\), so \(g\) has degree \(n-1\). On the unit circle, \(|f|=|f^*|\). If all roots of \(f\) lie strictly inside it, Rouché’s theorem applied to \(af-bf^*\) shows that all roots of \(Xg\), and hence of \(g\), do too. Conversely, <span class="named-equation">\[
+(a^2-b^2)f=aXg+b g^*,
+\qquad g^*(X)=X^{n-1}g(1/X).
+\]</span> If \(g\) has all its roots strictly inside, then \(|b g^*|<|aXg|\) on the unit circle; another application of Rouché’s theorem gives the same conclusion for \(f\). If instead \(|b|\ge|a|\), the product of the root moduli equals \(|b/a|\ge1\), which excludes strict stability. Iterating this criterion gives the exact rational-arithmetic test used in the file; removing a nonzero scalar at any stage does not change its conclusion. Finally, a unit-circle root of a real polynomial is also a root of its reciprocal. Thus the independently computed reciprocal gcd equal to one excludes the boundary, turning failure of strict stability into the claimed existence of a root strictly outside the disk.</p>
+<p>The essential argument is more precise: local valuations constrain a possible monic factor to such a small degree that Dimitrov’s lower bound for its house exceeds the upper bound for every root of the original polynomial. The cyclotomic trace lemma removes exactly the exception to Dimitrov’s lower bound.</p>
+<h3 id="necklace-derivative-strong-irreducibility-dependency-and-attribution-record">8. Dependency and attribution record</h3>
+<ol type="1">
+<li>The necklace normalization and the radical identity (1.3) are immediate from the Möbius formula.</li>
+<li>The root-of-unity exclusion, the weighted generalization, and the uniform prime-product inequality are proved in full in this note.</li>
+<li>The local root valuations follow from the elementary fact that a vanishing nonarchimedean sum cannot have a uniquely smallest term valuation. The complete valuation argument is displayed.</li>
+<li>Dimitrov’s theorem (SZ) is an external proved theorem, not an assumption or conjecture.</li>
+<li>No finite irreducibility computation is needed to cover the parameter range. The optional computations check formulas and guard against incorrect auxiliary assertions.</li>
+<li>The Atlas previously reported the all-parameter necklace-derivative statement as a manuscript claim. This note supplies an independent complete argument, and makes no assertion of priority over that manuscript or other literature not located in this search.</li>
+</ol>
+<h2 id="necklace-derivative-strong-irreducibility-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> distinguishes exact proof certificates from illustrative identity checks. The <a href="whole-family-sources-verification.html">source review</a> identifies the precise external inputs and their attribution.</p>

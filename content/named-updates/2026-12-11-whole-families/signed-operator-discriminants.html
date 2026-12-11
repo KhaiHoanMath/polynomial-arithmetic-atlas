@@ -1,0 +1,64 @@
+<span id="signed-operator-discriminants-theorem"></span>
+<p class="named-proof-overview"><a href="whole-polynomial-families.html">Complete necklace, factorial and Newman families</a> · Chapter 14.</p>
+<h2 id="signed-operator-discriminants-signed-divisor-operators-and-their-discriminants">Signed divisor operators and their discriminants</h2>
+<p>This is a concise extension of the necklace critical-value chapter, using the signed version of the weighted irreducibility theorem. It does not require a separate argument for each sign choice.</p>
+<h3 id="signed-operator-discriminants-statement-3">Statement</h3>
+<p>Let \(t\ge1\), and let \(q_1,\ldots,q_t\ge2\) be pairwise coprime squarefree integers. Thus <span class="named-equation">\[
+M=\prod_{i=1}^tq_i
+\]</span> is squarefree, although the individual steps \(q_i\) may be composite. Choose arbitrary signs \(\sigma_i\in\{-1,1\}\), and put <span class="named-equation">\[
+q_I=\prod_{i\in I}q_i,\qquad
+\sigma_I=\prod_{i\in I}\sigma_i,
+\qquad
+f(X)=\sum_{I\subseteq\{1,\ldots,t\}}\sigma_I X^{q_I}.
+\]</span> The empty subset contributes \(X\). An overall sign may also be applied to \(f\) without changing any conclusion below.</p>
+<p>Then:</p>
+<ol type="1">
+<li>\(f'(X^u)\) is irreducible over \(\mathbb Q\) for every \(u\ge1\).</li>
+<li>For every critical point \(\alpha\) of \(f\), <span class="named-equation">\[
+\mathbb Q(f(\alpha))=\mathbb Q(\alpha).
+\]</span></li>
+<li>\(f\) has \(M-1\) simple critical points with distinct, nonzero critical values. In particular, \(f\) is Morse and all its zeros are simple.</li>
+<li>\(\operatorname{Disc}_X(f(X)-T)\) is irreducible in \(\mathbb Q[T]\), of degree \(M-1\).</li>
+</ol>
+<p>The generic group conclusion in the generic necklace group chapter also applies to \(f(X^u)-T\), with \(m\) replaced by \(M\): its geometric group is \(C_u^M\rtimes S_M\), its arithmetic group is \(C_u^M\rtimes(S_M\times(\mathbb Z/u\mathbb Z)^\times)\), and its constant field is \(\mathbb Q(\mu_u)\).</p>
+<h3 id="signed-operator-discriminants-proof-of-the-extension">Proof of the extension</h3>
+<p>For part 1, use the weighted theorem with <span class="named-equation">\[
+a_i=-\sigma_iq_i.
+\]</span> Its polynomial is \((-1)^t f'(X)\). The absolute weights \(|a_i|=q_i\) satisfy all the squarefreeness and coprimality requirements. Hence the entire derivative is strongly irreducible.</p>
+<p>The remaining argument uses exactly the field-degree mechanism of the necklace critical-value theorem. We record the quantities that make it work for composite steps. Put <span class="named-equation">\[
+h=\gcd_{1\le i\le t}(q_i-1),\qquad
+L_i=M-M/q_i.
+\]</span> Every \(q_I\equiv1\pmod h\), so <span class="named-equation">\[
+f(X)=XR(X^h),\qquad
+f'(X)=B(X^h),\qquad
+B(Z)=R(Z)+hZR'(Z).
+\]</span> The derivative irreducibility implies that \(B\) is irreducible of degree \((M-1)/h\).</p>
+<p>First, a critical point \(\alpha\) cannot have \(f(\alpha)=0\). Otherwise irreducibility of \(f'\) would imply <span class="named-equation">\[
+f(X)=(X/M+b)f'(X).
+\]</span> Constant coefficients force \(b=0\), while the coefficients of \(X\) would give \(1=1/M\), impossible. Thus \(f\) is squarefree and every critical value is nonzero.</p>
+<p>Fix a prime \(\ell\mid q_i\). The derivative coefficients have \(\ell\)-adic valuation one exactly when their subset contains \(i\), and valuation zero otherwise. The local argument in the weighted theorem therefore gives exactly \(L_i\) critical roots of valuation \(-1/L_i\), with all the others of valuation zero. At a negative-valuation root, the leading term of \(f\) is uniquely of least valuation because every nonzero coefficient of \(f\) equals \(1\) or \(-1\). Hence <span class="named-equation">\[
+v_\ell(f(\alpha))=M v_\ell(\alpha)<0.
+\]</span> At a valuation-zero critical root, the critical value has nonnegative valuation.</p>
+<p>Now set <span class="named-equation">\[
+z=\alpha^h,\quad \beta=f(\alpha)=\alpha R(z),\quad
+w=\beta^h=zR(z)^h,\quad K_0=\mathbb Q(z),
+\]</span> and let \(c=[K_0:\mathbb Q(w)]\). Among the \((M-1)/h\) conjugates of \(z\), exactly \(L_i/h\) give negative valuation for the corresponding conjugate of \(w\). Since every embedding of \(\mathbb Q(w)\) extends to precisely \(c\) embeddings of \(K_0\), <span class="named-equation">\[
+c\mid (M-1)/h,\qquad c\mid L_i/h\quad(1\le i\le t).
+\]</span> The elementary identity <span class="named-equation">\[
+\gcd(M-1,L_1,\ldots,L_t)=h
+\]</span> now gives \(c=1\). To verify the identity, note that \(h\) divides every displayed integer. Conversely, any common divisor \(g\) is coprime to \(M\); the congruences \(M\equiv M/q_i\equiv1\pmod g\) force \(q_i\equiv1\pmod g\), so \(g\mid h\).</p>
+<p>Thus \(K_0=\mathbb Q(w)\subseteq\mathbb Q(\beta)\). Since \(\beta\ne0\), one has \(R(z)\ne0\), and <span class="named-equation">\[
+\alpha=\beta/R(z)\in\mathbb Q(\beta).
+\]</span> This proves part 2. Because \(f'\) is irreducible of degree \(M-1\), each critical value has that same degree; its \(M-1\) conjugates are precisely the values at the \(M-1\) critical points. They are therefore distinct, proving part 3. The resultant expression for the discriminant is a nonzero rational constant times the product of \(T-f(\alpha)\) over critical points; that product is one irreducible minimal polynomial, proving part 4.</p>
+<p>The generic-group proof uses only the Morse property and the fact that zero is a regular value with a simple preimage at \(X=0\). Both properties have just been proved, so that result follows as stated.</p>
+<h3 id="signed-operator-discriminants-two-concrete-specializations">Two concrete specializations</h3>
+<p>For a squarefree integer \(m>1\), take its prime factors as the steps and take every sign positive. This gives the divisor-sum polynomial <span class="named-equation">\[
+A_m(X)=\sum_{d\mid m}X^d.
+\]</span> The complete conclusions include <span class="named-equation">\[
+\boxed{\sum_{d\mid m}dX^{u(d-1)}
+\text{ is irreducible for every }u\ge1,}
+\]</span> and irreducibility of \(\operatorname{Disc}_X(A_m(X)-T)\) for every squarefree \(m>1\). The squarefree restriction is part of this statement; no claim is made here for divisor-sum polynomials at arbitrary nonsquarefree indices.</p>
+<p>For a composite-step example, take \((q_1,q_2)=(6,35)\) and \(\sigma_1=\sigma_2=-1\). Then <span class="named-equation">\[
+f(X)=X^{210}-X^{35}-X^6+X.
+\]</span> Its derivative remains irreducible after every positive power substitution; its 209 critical values are distinct and each generates the field of its corresponding critical point; and its discriminant in the level parameter is irreducible of degree 209.</p>
+<h2 id="signed-operator-discriminants-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> distinguishes exact proof certificates from illustrative identity checks. The <a href="whole-family-sources-verification.html">source review</a> identifies the precise external inputs and their attribution.</p>

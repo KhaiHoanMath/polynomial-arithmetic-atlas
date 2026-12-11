@@ -1120,14 +1120,16 @@
     "title": "Five-term Newman polynomials",
     "kind": "family",
     "subject": "families",
-    "summary": "Mercer conjectures that every reducible polynomial with constant term one and exactly five nonzero coefficients, all equal to one, has a cyclotomic factor.",
+    "summary": "The general reducibility conjecture for five-term Newman polynomials remains open. Symmetric outer exponents admit an explicit complete cyclotomic part and one residual that stays irreducible after every power substitution.",
     "level": "Intermediate",
     "field": "Q",
     "status": "Published results and conjectures",
-    "checked": "2026-11-12",
+    "checked": "2026-12-11",
     "questionsAnswered": [
       "Must a reducible five-term Newman polynomial have a root of unity?",
-      "Which cyclotomic divisors suffice when such a factor exists?"
+      "Which cyclotomic divisors suffice when such a factor exists?",
+      "What is the complete factorization when the four outer exponents are symmetric?",
+      "When does the noncyclotomic residual remain irreducible after every power substitution?"
     ],
     "prerequisites": [
       "foundations"
@@ -1156,6 +1158,57 @@
         ]
       },
       {
+        "id": "symmetric-outer-theorem",
+        "title": "A complete family with symmetric outer exponents",
+        "body": "<p>Consider the three-parameter family</p>\n\\[P(x)=1+x^a+x^b+x^{N-a}+x^N,\\qquad 0<a<b<N-a,\\quad N\\ne2b.\\]\n<p>The outer four exponents are symmetric about \\(N/2\\). Put \\(K=|N-2b|>0\\). For every positive divisor \\(h\\mid K\\), define</p>\n\\[o_h=\\frac{h}{\\gcd(h,b)},\\qquad t_h=\\frac{h}{\\gcd(h,b-a)}.\\]\n<p>Let \\(\\mathcal D\\) be the set of these divisors satisfying at least one row of the following exact test.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Root-of-unity type</th><th>Integer condition on \\(h\\)</th></tr></thead><tbody><tr><td>Regular pentagon</td><td>\\(o_h=5\\), and \\(h\\mid a+b\\) or \\(h\\mid a-3b\\)</td></tr><tr><td>Triangle and antipodal pair</td><td>\\(\\{o_h,t_h\\}=\\{3,4\\}\\)</td></tr><tr><td>Repeated antipodal term</td><td>\\(\\{o_h,t_h\\}=\\{2,6\\}\\)</td></tr></tbody></table></div>\n<div class=\"math-block theorem\"><p class=\"block-label\">Theorem · complete factorization</p><p>Define</p>\n\\[C(x)=\\prod_{h\\in\\mathcal D}\\Phi_h(x),\\qquad R(x)=P(x)/C(x).\\]\n<p>Then \\(C\\) is the complete cyclotomic part of \\(P\\), with each factor occurring once. The polynomial \\(R\\in\\mathbb Z[x]\\) is nonconstant, nonreciprocal, and strongly irreducible. More precisely, for every \\(u\\ge1\\),</p>\n\\[P(x^u)=R(x^u)\\prod_{\\substack{e\\mid uK\\\\e/\\gcd(e,u)\\in\\mathcal D}}\\Phi_e(x).\\]\n<p>Every displayed factor is irreducible and occurs once. In particular, \\(P(x^u)\\) is irreducible for every \\(u\\) exactly when \\(\\mathcal D\\) is empty.</p></div>\n<p>The residual irreducibility lies in a class already identified by Filaseta–Solan in 1999. The <a href=\"../named-polynomials/notes/newman-symmetric-outer.html\">complete report chapter</a> supplies an independent reciprocal-rigidity proof and the explicit cyclotomic classification above. The condition \\(N\\ne2b\\) is part of the theorem.</p>",
+        "citations": [
+          {
+            "key": "FilasetaSolan1999Ljunggren",
+            "locator": "Theorem 1 and following paragraph, p. 6",
+            "note": "The largest exponent is exactly one of the six indicated doubles or pair sums: N=a+(N−a). The other possibilities are excluded by the displayed inequalities and N≠2b."
+          },
+          {
+            "key": "NguyenDang2026WholeFamilies",
+            "locator": "Symmetric-outer Newman chapter, §§1–5",
+            "note": "Exact divisor-order tests, multiplicities, all substitutions, and a direct rigidity proof; no priority claim for the earlier irreducibility class."
+          }
+        ]
+      },
+      {
+        "id": "symmetric-outer-proof",
+        "title": "Why the cyclotomic part controls every power",
+        "body": "<p>Write \\(P^*(x)=x^NP(1/x)\\). The four outer terms cancel in the difference, leaving</p>\n\\[P-P^*=x^b-x^{N-b},\\qquad \\gcd(P,P^*)=\\gcd(P,x^K-1).\\]\n<p>The gcd is squarefree and cyclotomic. A primitive \\(h\\)-th root \\(\\zeta\\), with \\(h\\mid K\\), is a zero of \\(P\\) precisely when</p>\n\\[1+\\zeta^b+\\zeta^{-b}+\\zeta^{b-a}+\\zeta^{a-b}=0.\\]\n<p>For roots of unity \\(v,w\\), the relation \\(1+v+v^{-1}+w+w^{-1}=0\\) has exactly three possibilities: \\(v\\) has order \\(5\\) and \\(w=v^{\\pm2}\\); the two orders are \\(3,4\\); or they are \\(2,6\\). To see the alternatives, a vanishing sum of five roots is either a rotated regular pentagon or an antipodal pair together with a triangle. In the latter case, the inverse pairs force the stated orders. The short cyclotomic-degree proof of this vanishing-sum classification is included in the linked chapter. Applying it to \\(v=\\zeta^b\\), \\(w=\\zeta^{b-a}\\) gives exactly \\(\\mathcal D\\), hence \\(\\gcd(P,P^*)=C\\).</p>\n<p>Every reciprocal irreducible factor of \\(P\\) lies in this gcd, so it is cyclotomic. Filaseta–Solan’s Theorem 1 says the remaining nonreciprocal part is either \\(1\\) or irreducible. It cannot be \\(1\\), because \\(P\\ne P^*\\). The same argument applies after multiplying all exponents by \\(u\\). A Bézout identity gives</p>\n\\[\\gcd(P(x^u),P^*(x^u))=C(x^u),\\]\n<p>so the remaining factor is precisely \\(R(x^u)\\), which is irreducible. Finally, a root of order \\(e\\) has its \\(u\\)-th power of order \\(e/\\gcd(e,u)\\). This proves the displayed cyclotomic product; its factors are simple because \\(C(x^u)\\) is squarefree.</p>",
+        "citations": [
+          {
+            "key": "FilasetaSolan1999Ljunggren",
+            "locator": "Theorem 1, p. 6",
+            "note": "At most one nonreciprocal irreducible factor, applied also to the dilated exponents."
+          },
+          {
+            "key": "NguyenDang2026WholeFamilies",
+            "locator": "Symmetric-outer Newman chapter, Lemmas 2.1, 3.1–3.2 and §§4–5",
+            "note": "The complete elementary rigidity and five-root classification proofs are supplied in the report."
+          }
+        ]
+      },
+      {
+        "id": "residue-five-example",
+        "title": "A simple classification by B modulo five",
+        "body": "<p>For an integer \\(B\\ge5\\), put</p>\n\\[Q_B(x)=1+x+x^2+x^{B-1}+x^B.\\]\n<p>Here \\(a=1\\), \\(b=2\\), and \\(N=B\\). The complete cyclotomic part is</p>\n\\[C_B(x)=\\begin{cases}\\Phi_5(x),&B\\equiv4\\pmod5,\\\\1,&B\\not\\equiv4\\pmod5.\\end{cases}\\]\n<p>Indeed, reducing modulo \\(x^{|B-4|}-1\\) gives \\(\\Phi_5(x)\\). Thus \\(Q_B\\) itself is strongly irreducible unless \\(B\\equiv4\\pmod5\\); in that residue class, \\(Q_B/\\Phi_5\\) is strongly irreducible.</p>\n<div class=\"math-block example\"><p class=\"block-label\">Example · B=9</p>\n\\[1+x+x^2+x^8+x^9=(x^4+x^3+x^2+x+1)(x^5-x^3+1).\\]\n<p>The quintic \\(x^5-x^3+1\\) stays irreducible under every \\(x\\mapsto x^u\\). If \\(u=5^e s\\) with \\(5\\nmid s\\), the complete factorization after substitution is</p>\n\\[Q_9(x^u)=(x^{5u}-x^{3u}+1)\\prod_{d\\mid s}\\Phi_{5^{e+1}d}(x).\\]\n<p>For \\(B=6\\), there is no cyclotomic factor, so \\(1+x^u+x^{2u}+x^{5u}+x^{6u}\\) is irreducible for every \\(u\\ge1\\).</p></div>\n<p>The excluded central case \\(B=4\\) equals \\(\\Phi_5(x)\\). It is entirely cyclotomic, and already \\(\\Phi_5(x^2)=\\Phi_5(x)\\Phi_{10}(x)\\). The general five-term Newman conjecture below remains open outside the proved subfamilies.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026WholeFamilies",
+            "locator": "Symmetric-outer Newman chapter, §6",
+            "note": "The free-ratio family specializes to this mod-5 classification; the displayed B=9 factorization is checked by direct multiplication."
+          },
+          {
+            "key": "FilasetaSolan1999Ljunggren",
+            "locator": "Theorem 1 and following paragraph, p. 6",
+            "note": "Classical source for irreducibility of the noncyclotomic residual in this exponent pattern."
+          }
+        ]
+      },
+      {
         "id": "example",
         "title": "Example",
         "body": "<p>The restriction on the number of terms is essential to this formulation. Multiplication gives</p>\\[(1+x+x^3)(1+x^4+x^9)=1+x+x^3+x^4+x^5+x^7+x^9+x^{10}+x^{12}.\\]<p>It is reducible and has no cyclotomic factor: neither \\(1+x+x^3\\) nor \\(1+x^4+x^9\\) vanishes at a root of unity. The same example is recorded by Mercer.</p>",
@@ -1177,6 +1230,16 @@
         "id": "stern-polynomials",
         "relation": "Related to",
         "why": "The Stern (0,1)-polynomials form another structured Newman family."
+      },
+      {
+        "id": "reciprocity",
+        "relation": "Uses",
+        "why": "The reciprocal gcd isolates every cyclotomic factor, and reciprocal-factor rigidity forces a single residual."
+      },
+      {
+        "id": "capelli-composition",
+        "relation": "Connects with",
+        "why": "Strong irreducibility concerns every monomial substitution. The Capelli article gives another sufficient mechanism through root norms."
       }
     ],
     "questions": [
@@ -1185,7 +1248,7 @@
         "title": "Must a reducible five-term Newman polynomial have a cyclotomic factor?",
         "status": "Open",
         "scope": "\\(f=1+x^s+x^r+x^m+x^n\\), integers \\(0<s<r<m<n\\), over \\(\\mathbb Q\\).",
-        "body": "<p>This is Mercer’s Conjecture 6 (2012), restated as Conjecture 1.2 by Koley–Reddy (2019). Their proved theorem instead guarantees a divisor from the two specified cyclotomic families, assuming a cyclotomic factor exists.</p>",
+        "body": "<p>This is Mercer’s Conjecture 6 (2012), restated as Conjecture 1.2 by Koley–Reddy (2019). Their proved theorem instead guarantees a divisor from the two specified cyclotomic families, assuming a cyclotomic factor exists.</p><p>The complete symmetric-outer theorem above settles an explicitly constrained three-parameter subfamily, including all of its power substitutions. It does not supply the missing existence assertion for arbitrary five-term Newman polynomials.</p>",
         "citations": [
           {
             "key": "Mercer2012Newman",
@@ -1194,6 +1257,11 @@
           {
             "key": "KoleyReddy2019Cyclotomic",
             "locator": "Conjecture 1.2"
+          },
+          {
+            "key": "FilasetaSolan1999Ljunggren",
+            "locator": "Theorem 1 and following paragraph, p. 6",
+            "note": "The reciprocal-factor theorem and its cyclotomic special cases retain a narrower scope than the unrestricted conjecture."
           }
         ]
       }

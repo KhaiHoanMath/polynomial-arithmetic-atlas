@@ -4,15 +4,67 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 11 December
-2026 contains 76 articles, 120 questions, 484 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 493 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
 
+## Whole families and every power substitution · 11 December 2026
+
+The two reviewed reports add **35 proof chapters** and **13 scoped catalogue
+records**. The current website contains **540 scoped records, 221 proof chapters
+and 327 HTML pages**. The [results overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#new-results)
+keeps complete group determinations separate from complete irreducibility results
+whose exact groups remain only partly known.
+
+- **Factorial multisections:** every denominator step `d >= 2`, every shift
+  `0 <= r <= d`, every positive degree, and arbitrary integral middle
+  coefficients with unit endpoints. Irreducibility survives every positive
+  power substitution, independently of the denominator step. The boundary
+  counterexample outside the shift range is explicit.
+- **Necklace and signed divisor polynomials:** complete derivative residual
+  factorizations and strong irreducibility, exact level-discriminant formulas,
+  and full geometric and arithmetic groups for the stated generic level
+  families. The level parameter is transcendental; these groups do not classify
+  every numerical specialization or the derivative's splitting group.
+- **Newman pentanomials:** the symmetric-outer-exponent class has an explicit
+  cyclotomic part and one strongly irreducible residual. The underlying
+  nonreciprocal irreducibility is credited to Filaseta–Solan (1999). The general
+  Newman problem retains its separate status.
+- **Orthogonal families:** direct resultant proofs for complete Jacobi,
+  Legendre and Gegenbauer sequences, with every required finite case replayed.
+  The two higher half-integral Gegenbauer sequences retain their exceptional
+  quadratic. Existing stronger Jacobi classifications through shape nine and
+  existing base Galois-group theorems are preserved.
+- **Hahn and radial power families:** written supplements combine the new
+  transfer lemmas with the existing Atlas theorems, extending generic Hahn
+  endpoint shapes through nine and centered shapes to `0,1,3/2,2,3`. Zernike
+  powers through order nine have complete factorizations, including the two
+  exceptional Eisenstein factors and the separate order-zero decomposition.
+- **Generic special-function families:** power-substitution proofs cover the
+  stated Jacobi, Laguerre, Gegenbauer, Lommel, q-Lommel, q-Bateman and
+  q-Pasternack families. The Iliev–Xu result is restricted to the equal-parameter
+  boundary; it does not settle the unrestricted conjecture.
+
+Read the [orthogonal report](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/orthogonal-complete-irreducibility.html)
+and the [necklace, factorial and Newman report](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/whole-polynomial-families.html).
+The [verification guide](scripts/whole_families/README.md) identifies all 24
+original inputs, their SHA-256 digests and the 15 replay targets. The ten principal
+orthogonal ledgers cover **16,522 proof cases**, with overlap between alternative
+proof routes; the optional Bessel check covers another 2,478 indices. Sparse
+identity checks and the disk diagnostic are expressly distinguished from the
+uniform written proofs. Both CI workflows require this new collection in
+addition to every existing mathematical gate.
+
+The [integration review](literature/reviews/2026-12-11-whole-families.md) records
+the proof boundaries, independent checks, editorial decisions and source
+provenance. The [primary-source review](literature/reviews/2026-12-11-primary-sources.md)
+records corrected publication metadata and version-pinned references.
+
 ## Completed Gould–Hopper, third-derivative and Bateman families
 
 The five reviewed manuscripts dated 10 December 2026 add **29 complete proof
-chapters and overview pages**. The current website contains **527 scoped
+chapters and overview pages**. That edition contained **527 scoped
 catalogue records, 186 proof chapters and 292 HTML pages**. The catalogue's
 [results overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#new-results)
 links all nine new records with their precise complete or partial status.

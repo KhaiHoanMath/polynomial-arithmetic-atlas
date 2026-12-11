@@ -141,6 +141,10 @@ class Fetcher:
             self.host_failures[host] = self.host_failures.get(host, 0) + 1
             raise
         interval = 3.1 if host in {"export.arxiv.org", "arxiv.org", "hexagonmath.org"} else 0.6
+        if host == "api.crossref.org":
+            # Public filter/query requests are limited to one per second;
+            # keep one conservative host-wide pace for lookups and filters.
+            interval = 1.1
         for attempt in range(3):
             if time.monotonic() >= self.deadline:
                 raise RuntimeError("Run time budget exhausted")
@@ -576,7 +580,8 @@ def scan_source(state, fetcher, source, query, config, known, now):
 def check_existing(state, fetcher, config, known, now):
     """Fair rotation by last attempt; failures never masquerade as success."""
     outcomes = []
-    non_crossref = sorted(doi for doi in known["doi"] if doi.startswith(("10.48550/", "10.5281/", "10.5169/")))
+    # Dagstuhl's 10.4230 DOIs use DataCite, like the repository prefixes below.
+    non_crossref = sorted(doi for doi in known["doi"] if doi.startswith(("10.4230/", "10.48550/", "10.5281/", "10.5169/")))
     if non_crossref:
         state["sources"]["existing-non-crossref"] = {"last_attempt": iso(now), "status": "not-covered", "items": 0, "identifiers": non_crossref, "error": f"{len(non_crossref)} known non-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow-up"}
     for namespace, budget in (("arxiv", int(config.get("existing_arxiv_budget", 100))), ("doi", int(config.get("existing_doi_budget", 25))), ("corrections", int(config.get("existing_correction_budget", 10)))):

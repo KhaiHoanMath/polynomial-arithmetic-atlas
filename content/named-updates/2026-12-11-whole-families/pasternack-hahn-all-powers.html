@@ -1,0 +1,84 @@
+<span id="pasternack-hahn-all-powers-theorem"></span>
+<p class="named-proof-overview"><a href="orthogonal-complete-irreducibility.html">Complete irreducibility and power substitutions: orthogonal families</a> · Section 4. The theorem and equation numbers agree with the source report.</p>
+<h2 id="wfi-every-power-substitution-for-centered-hahn-and-pasternack">Every power substitution for centered Hahn and Pasternack</h2>
+<p>The base irreducibility theorems admit a uniform strengthening. The key point is a simple zero of the constant coefficient, viewed as a polynomial in the parameter. We first prove the real-variable statement that supplies that zero.</p>
+<div id="wfi-lem-recurrenceconstants" class="lemma math-block">
+<p><strong>Lemma 4.1</strong> (Interlacing constants of a tridiagonal recurrence).  <em>Let \(a_1<a_2<\cdots\) be real numbers, let \(c_j>0\), and put \(\lambda_j(V)=c_j(V-a_j)\). Define <span class="named-equation">\[q_0=1,\qquad q_1=X,\qquad
+ q_{j+1}(X,V)=Xq_j(X,V)-\lambda_j(V)q_{j-1}(X,V).\]</span> For \(m\geq1\), set <span class="named-equation">\[A_m(V)=q_{2m}(0,V),\qquad B_m(V)=[X]q_{2m+1}(X,V).\]</span> Then <span class="named-equation">\[A_m(V)=(-1)^m\prod_{j=1}^m\lambda_{2j-1}(V),\]</span> and \(B_m\) has degree \(m\), with exactly one simple root in each interval \((a_{2j-1},a_{2j})\), \(1\leq j\leq m\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Parity follows directly from the recurrence. Evaluation of its even terms gives the formula for \(A_m\), and taking the coefficient of \(X\) in its odd terms gives <span class="named-equation">\[B_m=A_m-\lambda_{2m}B_{m-1},\qquad A_0=B_0=1.\]</span> Write \(S_m=B_m/A_m\) and \(r_j=\lambda_{2j}/\lambda_{2j-1}\). Since \(A_m=-\lambda_{2m-1}A_{m-1}\), iteration yields <span class="named-equation">\[S_m=1+r_mS_{m-1}
+     =\sum_{k=0}^{m}\prod_{j=k+1}^{m}r_j.\]</span> Fix \(i\). A summand containing \(r_i\) has strictly negative residue at \(V=a_{2i-1}\): the residue of \(r_i\) is <span class="named-equation">\[\frac{c_{2i}}{c_{2i-1}}(a_{2i-1}-a_{2i})<0,\]</span> and every other factor \(r_j\) is positive at that point. For \(j<i\) both numerator and denominator are positive; for \(j>i\) both are negative. At least one summand contains \(r_i\), so these residues cannot cancel. Consequently <span class="named-equation">\[S_m(V)=C_m+\sum_{i=1}^{m}\frac{b_i}{V-a_{2i-1}},
+ \qquad C_m>0,\quad b_i<0,\]</span> and <span class="named-equation">\[S_m'(V)=-\sum_{i=1}^{m}\frac{b_i}{(V-a_{2i-1})^2}>0\]</span> away from the poles. On the right of \(a_{2i-1}\), the function tends to \(-\infty\). At \(V=a_{2i}\), every summand containing \(r_i\) vanishes, and all remaining summands are positive: they contain only factors with \(j>i\). Thus \(S_m(a_{2i})>0\). It has exactly one simple zero in \((a_{2i-1},a_{2i})\).</p>
+<p>The recurrence gives \(\deg B_m\leq m\). Since \(S_m\to C_m>0\) at infinity and \(A_m\) has degree \(m\), equality holds. The \(m\) disjoint intervals account for every zero of \(B_m\). ◻</p>
+</div>
+<p>If \(a_1>0\), both \(A_m(U^2)\) and \(B_m(U^2)\) are squarefree: every zero in \(V\) is positive and simple, and it gives two distinct simple zeros in \(U\). Thus every positive-degree parity residual of this recurrence has a nonconstant squarefree constant coefficient after \(V=U^2\).</p>
+<p id="wfi-why-a-separate-base-theorem-is-necessary-"><strong>Why a separate base theorem is necessary.</strong></p>
+<p>Ordering the \(a_j\) does not by itself imply irreducibility. For example, take <span class="named-equation">\[(c_1,\ldots,c_5)=\left(\tfrac1{10},\tfrac1{10},\tfrac43,
+                            \tfrac1{10},\tfrac65\right),\qquad
+ (a_1,\ldots,a_5)=\left(\tfrac85,\tfrac{152}5,40,\tfrac{204}5,41\right).\]</span> All coefficients are positive and the \(a_j\) are strictly increasing. Yet, with \(W=V-40\), direct expansion of the recurrence gives <span class="named-equation">\[q_6=(X^2-W)\left[
+ X^4-\left(\frac{11W}{6}+\frac{88}{25}\right)X^2
+ +\frac4{25}W^2+\frac{748}{125}W-\frac{768}{125}\right].\]</span> The same factorization survives \(V=U^2\). The lemma supplies a valuation for power closure; the base irreducibility inputs used below remain essential.</p>
+<h3 id="wfi-the-centered-hahn-recurrence-and-its-consequence">The centered Hahn recurrence and its consequence</h3>
+<p>Retain the monic normalization \(H_n\) of Proposition <a href="pasternack-hahn-irreducibility.html#wfi-prop-hahntransfer">3.2</a> with \(a=b=r\in\mathbb Q_{\geq0}\), and put <span class="named-equation">\[h_n(X,N)=H_n(X+N/2,N),\qquad
+ R_{n,r}(X,N)=h_n(X,N)/X^{n\bmod2}.\]</span> The coordinate here is \(X=x-N/2\). The standard Hahn recurrence [<a href="#wfi-ref-dlmf">4</a>, 18.22.2–18.22.3] gives <span class="named-equation">\[h_{j+1}=Xh_j-\lambda_j(N)h_{j-1},\qquad h_0=1,\quad h_1=X,\]</span> where <span id="wfi-eq-centeredhahnrecurrence"></span><span class="named-equation">\[
+ \lambda_j(N)=
+ \frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}
+ \bigl((N+r+1)^2-(j+r)^2\bigr).\tag{1}\]</span> For clarity, this coefficient is the product \(A_{j-1}C_j\) in the DLMF recurrence. Indeed, <span class="named-equation">\[\begin{aligned}
+ A_{j-1}&=\frac{(j+2r)(j+r)(N-j+1)}{(2j+2r-1)(2j+2r)},\\
+ C_j&=\frac{j(j+2r+N+1)(j+r)}{(2j+2r)(2j+2r+1)}.
+\end{aligned}\]</span> Cancellation of \((j+r)^2\) gives <a href="#wfi-eq-centeredhahnrecurrence">(1)</a>, while \(A_j+C_j=N/2\) removes the diagonal term after centering. In the doubled coordinate \(2x-N\), the coefficient would be four times as large.</p>
+<p>Set \(U=N+r+1\) and \(V=U^2\). Lemma <a href="#wfi-lem-recurrenceconstants">4.1</a> applies with <span class="named-equation">\[a_j=(j+r)^2>0,\qquad
+ c_j=\frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}>0.\]</span> It follows that \(R_{n,r}(0,N)\) is a nonconstant squarefree polynomial in \(N\) for every \(n\geq2\).</p>
+<div id="wfi-thm-hahnpowers" class="theorem math-block">
+<p><strong>Theorem 4.2</strong>.  <em>Fix \(r\in\mathbb Q_{\geq0}\), \(n\geq2\), and \(d\geq1\). For either \(K=\mathbb Q(N)\) or \(K=\mathbb C(N)\), <span class="named-equation">\[R_{n,r}(X^d,N)\text{ is irreducible over }K
+ \quad\Longleftrightarrow\quad
+ R_{n,r}(X,N)\text{ is irreducible over }K.\]</span> In particular, for each \(r\in\{0,1,2,3\}\), all of these polynomials are irreducible for every \(n\geq2\) and every \(d\geq1\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Suppose the base residual is irreducible. Over \(\mathbb Q(N)\) take the order valuation at any irreducible factor of its squarefree constant coefficient; over \(\mathbb C(N)\) take the order valuation at any one of its simple zeros. The constant coefficient has valuation one. The norm criterion of Theorem <a href="norm-and-specialization-transfers.html#wfi-thm-norm">2.5</a> therefore proves irreducibility after every power substitution. Explicitly, if \(\alpha\) is a root, \(\beta^d=\alpha\), and \(t=[K(\beta):K(\alpha)]\leq d\), the norm identity gives \(d\mid t\), so \(t=d\). The converse follows by substituting into a nontrivial factorization. Corollary <a href="pasternack-hahn-irreducibility.html#wfi-cor-hahncomplete">3.3</a> supplies the complete base cases \(r=0,1,2,3\), including the directly proved case \((r,n)=(3,2)\). ◻</p>
+</div>
+<h3 id="wfi-the-original-pasternack-coordinate">The original Pasternack coordinate</h3>
+<p>For the monic polynomial \(p_n\) in the proof of Theorem <a href="pasternack-hahn-irreducibility.html#wfi-thm-pasternack">3.1</a>, the hypergeometric definitions give <span class="named-equation">\[p_n(X,u)=(-2)^n h_n(-X/2,-u-1)\qquad(r=0).\]</span> Hence its recurrence is <span class="named-equation">\[p_{n+1}=Xp_n-\frac{n^2(u^2-n^2)}{4n^2-1}p_{n-1},
+ \qquad p_0=1,\quad p_1=X.\]</span> The lemma applies directly with \(V=u^2\), \(a_j=j^2\), and \(c_j=j^2/(4j^2-1)\). In even degree its constant coefficient is a nonzero scalar times \(\prod_{j=1}^m(u^2-(2j-1)^2)\). In odd degree, the constant coefficient of \(p_{2m+1}/X\), as a polynomial in \(V\), has one simple root in each \(((2j-1)^2,(2j)^2)\).</p>
+<div id="wfi-cor-pasternackpowers" class="corollary math-block">
+<p><strong>Corollary 4.3</strong>.  <em>For every \(n\geq2\) and \(d\geq1\), with \(\varepsilon=n\bmod2\), <span class="named-equation">\[\frac{F_n^u(X^d)}{X^{d\varepsilon}}\]</span> is irreducible over both \(\mathbb Q(u)\) and \(\mathbb C(u)\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Theorem <a href="pasternack-hahn-irreducibility.html#wfi-thm-pasternack">3.1</a> supplies irreducibility of the base residual. Its monic normalization has a squarefree nonconstant coefficient at \(X=0\), as just proved. Apply the same order valuation and norm argument as in Theorem <a href="#wfi-thm-hahnpowers">4.2</a>. The nonzero normalization scalar belongs to the base field and does not affect factorization. ◻</p>
+</div>
+<p>These are statements over the indicated rational-function fields. They do not assert irreducibility at every numerical value of the cutoff or shape parameter.</p>
+<h2 id="hahn-centered-three-halves">The additional symmetric shape \(r=3/2\)</h2>
+<p>The centered Hahn transfer and recurrence-constant lemma allow every nonnegative rational shape. Combining them with the Atlas's complete order-two Gegenbauer theorem adds \(r=3/2\) to the four integral shapes in the supplied manuscript.</p>
+<div class="theorem math-block" id="hahn-centered-five-shapes-theorem">
+<p><strong>Corollary.</strong> Put
+\[
+h_{n,r}(X,N)=H_n^{(r,r)}(X+N/2,N),\qquad
+R_{n,r}(X,N)=\frac{h_{n,r}(X,N)}{X^{n\bmod2}}.
+\]
+For
+\[
+r\in\left\{0,1,\frac32,2,3\right\},\qquad n\ge2,\qquad d\ge1,
+\]
+the polynomial \(R_{n,r}(X^d,N)\) is irreducible over both \(\mathbb Q(N)\) and \(\mathbb C(N)\).</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The four integral shapes are proved in the <a href="pasternack-hahn-all-powers.html#pasternack-hahn-all-powers-theorem">centered Hahn all-power theorem</a>. For \(r=3/2\), the <a href="https://dlmf.nist.gov/18.7.E1">Jacobi–Gegenbauer relation, DLMF 18.7.1</a>, gives
+\[
+C_n^{(2)}(x)=\frac{(4)_n}{(5/2)_n}P_n^{(3/2,3/2)}(x).
+\]
+The scalar is nonzero and rational. By <a href="gutkin-irreducibility.html#sel-gu-gegen">the Atlas's order-two Gegenbauer theorem, Corollary 1.5</a>, \(P_n^{(3/2,3/2)}(x)/x^{n\bmod2}\) is irreducible over \(\mathbb Q\) for every \(n\ge2\).</p>
+<p>The centered Hahn polynomial is monic, has the required total degree, and has this Jacobi residual as its rescaled limit. At \(N=n-1\) its roots are the distinct rational grid points \((n-1)/2-j\), \(0\le j<n\), with the central zero removed when \(n\) is odd. The <a href="pasternack-hahn-irreducibility.html#pasternack-hahn-irreducibility-theorem">limit and simple split-fiber argument</a> therefore proves base irreducibility over \(\mathbb C(N)\).</p>
+<p>The <a href="https://dlmf.nist.gov/18.22.E3">Hahn recurrence coefficients, DLMF 18.22.2–18.22.3</a>, give the centered recurrence with coefficients
+\[
+\lambda_j(N)=
+\frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}
+\left((N+r+1)^2-(j+r)^2\right).
+\]
+At \(r=3/2\), the constants multiplying these parameter differences are strictly positive, while the numbers \((j+r)^2\) are positive and strictly increasing. Thus the <a href="pasternack-hahn-all-powers.html#pasternack-hahn-all-powers-theorem">recurrence-constant lemma</a> applies: \(R_{n,r}(0,N)\) is nonconstant and squarefree. Its order at any one of its zeros is one. The norm criterion now proves every power substitution. \(\square\)</p>
+</div>
+<p>The assertion uses the existing complete Gegenbauer theorem at the fixed parameter \(\lambda=2\), which is different from the newly supplied fixed parameters \(5/2\) and \(7/2\). No complete group classification for these Hahn compositions is claimed.</p>
+
+<h2 id="wfi-references">References</h2>
+<p id="wfi-ref-dlmf"><strong>[4]</strong> NIST Digital Library of Mathematical Functions, Chapter 18, especially the classical polynomial expansions in §18.5 and Hahn definitions and recurrences in §§18.20–18.22. <a href="https://dlmf.nist.gov/18.5" class="uri">https://dlmf.nist.gov/18.5</a>; <a href="https://dlmf.nist.gov/18.20" class="uri">https://dlmf.nist.gov/18.20</a>; <a href="https://dlmf.nist.gov/18.22" class="uri">https://dlmf.nist.gov/18.22</a>.</p>
+<h2 id="wfi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

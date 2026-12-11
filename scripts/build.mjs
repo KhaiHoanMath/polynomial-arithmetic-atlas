@@ -163,6 +163,7 @@ function methodsPage(){
  const highlights=contributions.length?`
  <section aria-labelledby="new-methods">
   <header class="section-heading"><div><h2 id="new-methods">New methods at a glance</h2></div></header>
+  <p>Each entry distinguishes the argument developed in the notes from its cited classical inputs, and gives the hypotheses needed for its applications.</p>
   <div class="method-contributions">${contributions.map(m=>`
    <article class="entry-card" id="method-${esc(m.id)}">
     <h3><a href="${route(m.article)}#${esc(m.anchor)}">${prose(m.title)}</a></h3>

@@ -1,0 +1,76 @@
+<span id="weighted-divisor-extensions-theorem"></span>
+<p class="named-proof-overview"><a href="whole-polynomial-families.html">Complete necklace, factorial and Newman families</a> · Chapter 13.</p>
+<h2 id="weighted-divisor-extensions-weights-with-higher-prime-valuations">Weights with higher prime valuations</h2>
+<p>This note extends the weighted theorem proved in the necklace derivative chapter. The squarefree-weight theorem remains the main statement because its hypotheses are simpler and give irreducibility after every power substitution directly.</p>
+<h3 id="weighted-divisor-extensions-a-norm-lemma-for-power-substitution">1. A norm lemma for power substitution</h3>
+<p><strong>Lemma.</strong> Let \(H\in\mathbb Z[X]\) be monic and irreducible, of positive degree \(d\), with nonzero constant coefficient. Let <span class="named-equation">\[
+g=\gcd\{v_\ell(H(0)):\ell\mid H(0)\}.
+\]</span> Assume \(|H(0)|>1\). If \(u\ge1\) and \(\gcd(u,g)=1\), then \(H(X^u)\) is irreducible over \(\mathbb Q\). In particular, \(g=1\) implies irreducibility for every \(u\ge1\).</p>
+<p><strong>Proof.</strong> Let \(\beta\) be a root of \(H(X^u)\), set \(\alpha=\beta^u\), \(K=\mathbb Q(\alpha)\), and \(L=\mathbb Q(\beta)\). Then \([K:\mathbb Q]=d\), while <span class="named-equation">\[
+h=[L:K]\le u
+\]</span> because \(\beta\) satisfies \(X^u-\alpha\) over \(K\). Taking field norms to \(\mathbb Q\) gives <span class="named-equation">\[
+N_{L/\mathbb Q}(\beta)^u
+=N_{L/\mathbb Q}(\alpha)
+=N_{K/\mathbb Q}(\alpha)^h
+=\bigl((-1)^dH(0)\bigr)^h.
+\]</span> The norm on the left is a nonzero rational number; indeed it is an integer because \(\beta\) is integral. Taking the \(\ell\)-adic valuation shows that <span class="named-equation">\[
+u\mid h\,v_\ell(H(0))
+\qquad(\ell\mid H(0)).
+\]</span> Consequently \(u\mid hg\). The hypothesis \(\gcd(u,g)=1\) implies \(u\mid h\), whence \(h=u\). Thus \([L:\mathbb Q]=du=\deg H(X^u)\), proving irreducibility. \(\square\)</p>
+<p>The same proof works for an irreducible polynomial with nonzero constant and leading coefficients by using the prime valuations of the rational norm of a root. The monic formulation above is sufficient here.</p>
+<h3 id="weighted-divisor-extensions-weighted-theorem-with-nonsquarefree-coefficients">2. Weighted theorem with nonsquarefree coefficients</h3>
+<p>Let \(t\ge1\). Let \(q_1,\ldots,q_t\ge2\) be pairwise coprime integers. Let \(a_1,\ldots,a_t\) be nonzero integers such that \(|a_i|\ge2\) and the integers \(|a_i|\) are pairwise coprime. Define <span class="named-equation">\[
+M=\prod_{i=1}^tq_i,\qquad A_0=\prod_{i=1}^ta_i,
+\qquad
+F(X)=\sum_{I\subseteq\{1,\ldots,t\}}
+(-1)^{t-|I|}\left(\prod_{i\in I}a_i\right)
+X^{\prod_{i\in I}q_i-1}.
+\]</span> In particular, \(F(0)=(-1)^t\) and \(\deg F=M-1\). Put <span class="named-equation">\[
+L_i=M-M/q_i.
+\]</span> Assume that, for every \(i\) and every prime \(\ell\mid a_i\), <span class="named-equation">\[
+\boxed{\gcd\bigl(v_\ell(a_i),L_i\bigr)=1.}
+\tag{1}
+\]</span> Then \(F\) is irreducible over \(\mathbb Q\).</p>
+<p>More generally, write <span class="named-equation">\[
+g=\gcd\{v_\ell(A_0):\ell\mid A_0\}.
+\]</span> For every \(u\ge1\) satisfying \(\gcd(u,g)=1\), the polynomial \(F(X^u)\) is irreducible. Thus \(g=1\) gives strong irreducibility of \(F\).</p>
+<p id="weighted-divisor-extensions-proof-of-irreducibility-at-u1"><strong>Proof of irreducibility at \(u=1\)</strong></p>
+<p>The cyclotomic trace argument in the main theorem does not require squarefree weights: \(|a_i|\ge2\) is enough. Hence \(F\) has no root of unity. Likewise, its complex root bound and the estimate <span class="named-equation">\[
+B:=\prod_i(1+1/|a_i|)-1<2^{Q/8},\qquad Q=\max_iq_i,
+\tag{2}
+\]</span> require only the pairwise coprimality of the absolute weights and of the exponent steps. It remains to replace the local valuation argument that used squarefreeness.</p>
+<p>Fix \(i\), a prime \(\ell\mid a_i\), and set \(e=v_\ell(a_i)\). Every nonzero coefficient of \(F\) has valuation either \(0\) or \(e\): the latter occurs exactly when its subset contains \(i\). The highest degree carrying a valuation-zero coefficient is <span class="named-equation">\[
+d_i=M/q_i-1,
+\]</span> while the leading degree is \(N=M-1\). At any root \(\alpha\), a positive value of \(v_\ell(\alpha)\) is impossible because the constant coefficient would be the unique term of least valuation. If \(s=v_\ell(\alpha)<0\), the unique least valuation among the coefficient-unit terms is \(d_is\), and the unique least valuation among the valuation-\(e\) terms is \(e+Ns\). Cancellation forces <span class="named-equation">\[
+d_is=e+Ns,\qquad s=-e/L_i.
+\]</span> Thus all roots have valuation either \(0\) or \(-e/L_i\). Their product has valuation \(-e\), so exactly \(L_i\) roots, counted with multiplicity, have negative valuation.</p>
+<p>By Gauss’s lemma factor \(F\), up to its overall sign, into primitive integral irreducible factors with positive leading coefficients. Each factor has constant coefficient \(\pm1\). Let such a factor have leading coefficient of \(\ell\)-adic valuation \(k\), where \(0\le k\le e\). Its root product has valuation \(-k\), so the number of its roots of valuation \(-e/L_i\) is <span class="named-equation">\[
+\frac{kL_i}{e}\in\mathbb Z.
+\]</span> Hypothesis (1) gives \(e\mid k\), and therefore \(k=0\) or \(k=e\). A factor whose leading coefficient is divisible by \(\ell\) consequently contains all \(L_i\) negative-valuation roots. Its degree is at least <span class="named-equation">\[
+L_i\ge M/2>(M-1)/2=N/2.
+\]</span> There can be only one nonmonic irreducible factor. Every prime in the leading coefficient \(A_0\), with its full exponent, must occur in that same factor. Taking \(i\) with \(q_i=Q\) shows that it has degree at least \(M-M/Q\), leaving every monic factor with degree <span class="named-equation">\[
+d\le M/Q-1<M/Q.
+\tag{3}
+\]</span></p>
+<p>The remainder of the main proof now applies without alteration. For completeness, a monic irreducible factor of degree one would have root \(\pm1\), already excluded. For a monic irreducible factor of degree \(d>1\), Dimitrov’s house bound gives a root \(\beta\) with <span class="named-equation">\[
+R=|\beta|\ge2^{1/(4d)}>1.
+\]</span> Let \(q_0=\min_iq_i\). The triangle inequality in \(F(\beta)=0\) gives <span class="named-equation">\[
+R^{M(1-1/q_0)}\le B.
+\]</span> If \(B\le1\), this is impossible. Otherwise, using (2), <span class="named-equation">\[
+\log R\le \frac{2\log B}{M}<\frac{Q\log2}{4M},
+\]</span> whereas (3) and the house bound give <span class="named-equation">\[
+\log R\ge\frac{\log2}{4d}>\frac{Q\log2}{4M}.
+\]</span> This contradiction excludes every monic factor. The unique nonmonic factor is therefore all of \(F\), proving irreducibility.</p>
+<p id="weighted-divisor-extensions-proof-after-power-substitution"><strong>Proof after power substitution</strong></p>
+<p>The reciprocal polynomial <span class="named-equation">\[
+H(X)=\frac{X^{M-1}F(1/X)}{F(0)}
+\]</span> is monic, integral, and irreducible, with constant coefficient \(A_0/F(0)\). Apply the norm lemma, then take reciprocals. This proves the assertion for every \(u\) with \(\gcd(u,g)=1\). \(\square\)</p>
+<h3 id="weighted-divisor-extensions-a-nonsquarefree-example">3. A nonsquarefree example</h3>
+<p>Take \((q_1,q_2)=(2,3)\) and \((a_1,a_2)=(4,27)\). Here <span class="named-equation">\[
+M=6,\quad L_1=3,\quad L_2=4,
+\quad v_2(a_1)=2,\quad v_3(a_2)=3.
+\]</span> The required coprimalities are \(\gcd(2,3)=\gcd(3,4)=1\), and the gcd of the leading-coefficient valuations is \(\gcd(2,3)=1\). Hence <span class="named-equation">\[
+\boxed{108X^{5u}-27X^{2u}-4X^u+1}
+\]</span> is irreducible over \(\mathbb Q\) for <strong>every</strong> positive integer \(u\).</p>
+<p>This extension is a sufficient criterion. It makes no assertion that its valuation coprimality assumptions are necessary.</p>
+<h2 id="weighted-divisor-extensions-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> distinguishes exact proof certificates from illustrative identity checks. The <a href="whole-family-sources-verification.html">source review</a> identifies the precise external inputs and their attribution.</p>

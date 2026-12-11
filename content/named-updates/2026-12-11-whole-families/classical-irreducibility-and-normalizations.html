@@ -1,0 +1,146 @@
+<span id="classical-irreducibility-and-normalizations-theorem"></span>
+<p class="named-proof-overview"><a href="orthogonal-complete-irreducibility.html">Complete irreducibility and power substitutions: orthogonal families</a> · Section 8. The theorem and equation numbers agree with the source report.</p>
+<h2 id="wfi-sec-classical">Complete classical proofs and exact normalizations</h2>
+<h3 id="wfi-an-elementary-newton-polygon-degree-obstruction">An elementary Newton-polygon degree obstruction</h3>
+<p>We first give a complete version of Coleman’s digit-vertex proof [<a href="#wfi-ref-coleman">9</a>]. Its arithmetic inputs are the factorial valuation formula and base-\(p\) digits. The required polygon fact can be proved directly, without assuming an irreducibility criterion for these particular polynomials.</p>
+<div id="wfi-lem-newton-degree" class="lemma math-block">
+<p><strong>Lemma 8.1</strong> (Factor degrees from slopes).  <em>Let \(f\in\mathbb Q_p[X]\) have nonzero constant and leading coefficients. Suppose that a positive integer \(D\) divides the reduced denominator of every slope of its lower Newton polygon, formed from the points \((j,v_p([X^j]f))\). Then the degree of every nonconstant factor of \(f\) over \(\mathbb Q_p\) is divisible by \(D\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For a nonzero polynomial \(g=\sum_jb_jX^j\) and a real number \(u\), define <span class="named-equation">\[w_u(g)=\min_j\{v_p(b_j)+ju\}.\]</span> This function is multiplicative in the valuation sense: <span class="named-equation">\[w_u(gh)=w_u(g)+w_u(h).\]</span> Indeed, let \(j_0\) and \(k_0\) be the least indices attaining the two minima. Every coefficient of the product has weighted valuation at least their sum. At index \(j_0+k_0\), the term \(b_{j_0}c_{k_0}\) is the unique term attaining that minimum: any other pair of minimizing indices with the same sum would have one index smaller than its chosen least minimizer. Thus it cannot cancel, and equality holds.</p>
+<p>As \(u\) varies, \(w_u(g)\) is the minimum of finitely many affine functions. Its breakpoints are the negatives of the lower-polygon slopes. The drop in its derivative at a breakpoint is the horizontal length of the corresponding edge. The multiplicativity just proved shows that polygon slopes of \(gh\) are the union of the slopes of \(g\) and \(h\), with horizontal lengths added at equal slopes.</p>
+<p>Now suppose \(f=gh\). Every slope of \(g\) is a slope of \(f\). Its vertices have integral horizontal and vertical coordinates, because \(g\in\mathbb Q_p[X]\). An edge of reduced slope \(a/b\) consequently has horizontal length divisible by \(b\), hence by \(D\). Summing its edge lengths shows that \(D\) divides \(\deg g\). This proves the claim. ◻</p>
+</div>
+<p>In particular, a single edge of horizontal length \(n\) and vertical difference relatively prime to \(n\) proves irreducibility over \(\mathbb Q_p\).</p>
+<h3 id="wfi-every-exponential-taylor-polynomial">Every exponential Taylor polynomial</h3>
+<p>Put <span class="named-equation">\[E_n(X)=\sum_{j=0}^n\frac{X^j}{j!}.\]</span> Fix a prime \(p\), write \(n=\sum_{i=0}^s a_ip^i\) with \(0\leq a_i<p\), and set <span class="named-equation">\[M_i=\sum_{t=i}^s a_tp^t,\qquad M_{s+1}=0.\]</span> Repeated values arising from zero digits are omitted. We claim that the lower Newton polygon joins the consecutive points <span class="named-equation">\[(M_{i+1},-v_p(M_{i+1}!)),\qquad
+ (M_i,-v_p(M_i!))\]</span> in descending order of \(i\). For \(a_i>0\), the edge has width \(a_ip^i\) and slope <span id="wfi-eq-coleman-slope"></span><span class="named-equation">\[
+ \lambda_i=-\frac{p^i-1}{p^i(p-1)}
+ =-\frac{1+p+\cdots+p^{i-1}}{p^i}
+ \quad(i\geq1),\qquad \lambda_0=0.\tag{14}\]</span></p>
+<p>Here is the digit calculation proving the claim. Let \(M=M_{i+1}\) and \(0\leq u\leq a_ip^i\). Since \(p^{i+1}\mid M\) and \(u<p^{i+1}\), adding \(M\) and \(u\) produces no carry into the higher digits. Legendre’s factorial formula gives <span class="named-equation">\[v_p((M+u)!)-v_p(M!)=v_p(u!),\qquad
+ v_p(u!)=\frac{u-s_p(u)}{p-1},\]</span> where \(s_p\) is the base-\(p\) digit sum. Write \(u=bp^i+v\) with \(0\leq v<p^i\). Then <span class="named-equation">\[s_p(u)=b+s_p(v)\geq b+v/p^i=u/p^i.\]</span> For \(v>0\), this follows from \(s_p(v)\geq1>v/p^i\); for \(v=0\) it is equality. Hence <span class="named-equation">\[v_p(u!)\leq\frac{u}{p-1}(1-p^{-i}),\]</span> with equality at the endpoints of the claimed segment. Every coefficient point lies on or above that segment. The slopes in <a href="#wfi-eq-coleman-slope">(14)</a> strictly increase as the positive digit positions decrease, so the joined segments form exactly the lower convex hull. The final \(i=0\) segment is horizontal, as no multiple of \(p\) is crossed there.</p>
+<div id="wfi-thm-exponential-complete" class="theorem math-block">
+<p><strong>Theorem 8.2</strong> (Schur–Coleman).  <em>The polynomial \(E_n\) is irreducible over \(\mathbb Q\) for every \(n\geq1\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For \(n=1\) the statement is linear. For each prime power \(p^r\Vert n\), the smallest positive digit position appearing in \(n\) is \(r\). Every slope in <a href="#wfi-eq-coleman-slope">(14)</a> therefore has reduced denominator exactly \(p^i\) for some \(i\geq r\): its numerator is congruent to \(1\) modulo \(p\). Lemma <a href="#wfi-lem-newton-degree">8.1</a> implies that every rational factor degree is divisible by \(p^r\). Applying this for all prime divisors of \(n\) forces every nonconstant rational factor degree to be divisible by \(n\). There can be no proper such factor. ◻</p>
+</div>
+<h3 id="wfi-the-same-proof-for-ordinary-laguerre-polynomials">The same proof for ordinary Laguerre polynomials</h3>
+<p>Suppose <span class="named-equation">\[f_n(X)=\sum_{j=0}^n c_j\frac{X^j}{j!},\qquad c_j\in\mathbb Z,\]</span> and, for every \(p\mid n\), the multipliers \(c_j\) are \(p\)-adic units at every descending digit truncation \(j=M_i\), including \(0\) and \(n\). Multiplication by an integer can only raise a coefficient point. The vertex unit condition leaves all the vertices just calculated unchanged, so the lower polygon remains the same. The proof of Theorem <a href="#wfi-thm-exponential-complete">8.2</a> gives irreducibility of \(f_n\).</p>
+<p>For <span class="named-equation">\[L_n^{(0)}(X)=\sum_{j=0}^n(-1)^j\binom nj\frac{X^j}{j!},\]</span> the required vertex condition follows from <span class="named-equation">\[v_p\binom n{M_i}
+ =\frac{s_p(M_i)+s_p(n-M_i)-s_p(n)}{p-1}=0.\]</span> The two summands use disjoint digit positions, so there is no carry. This proves irreducibility of \(L_n^{(0)}\) for every \(n\geq1\).</p>
+<p>The proof also covers \(\sum_j\binom{n}{j}^{b}X^j/j!\) for every integer \(b\geq0\). That displayed family already follows from Schur’s stronger unit-endpoint theorem; no novelty is claimed. The vertex formulation additionally permits endpoints other than units in \(\mathbb Z\): for example, if \(A_n\) and \(B_n\) are any nonzero integers coprime to \(n\), then <span class="named-equation">\[A_n+\sum_{j=1}^{n-1}\binom{n}{j}^{b}\frac{X^j}{j!}
+       +B_n\frac{X^n}{n!}\]</span> is irreducible for every \(n\geq2\).</p>
+<h3 id="wfi-every-power-of-the-generic-lommel-residual">Every power of the generic Lommel residual</h3>
+<p>Use the classical polynomial coordinate <span id="wfi-eq-lommel-recurrence"></span><span class="named-equation">\[
+ h_{-1}=0,\quad h_0=1,\qquad
+ h_{n+1}(X;\nu)=2(\nu+n)Xh_n(X;\nu)-h_{n-1}(X;\nu).\tag{15}\]</span> This is \(L_{n,\nu}(1/X)\) in the notation of [<a href="#wfi-ref-kimstanton">17</a>, Definition 3.2]. Its normalization is specified because that paper also uses a different, monic polynomial denoted by \(h_n\).</p>
+<div id="wfi-thm-lommel-powers" class="theorem math-block">
+<p><strong>Theorem 8.3</strong> (Generic Lommel powers).  <em>Let \(k\) be any field of characteristic zero, and let \(\nu\) be transcendental over \(k\). For every \(n\geq2\) and \(d\geq1\), with \(\delta=n\bmod2\), <span class="named-equation">\[\frac{h_n(X^d;\nu)}{X^{d\delta}}\]</span> is irreducible over \(k(\nu)\). In particular this holds over both \(\mathbb Q(\nu)\) and \(\mathbb C(\nu)\). The same statement holds with \(X^d\) replaced by \(\gamma X^d\) for any \(\gamma\in k^*\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The defining recurrence gives the finite expansion <span id="wfi-eq-lommel-expansion"></span><span class="named-equation">\[
+ h_n(X;\nu)=\sum_{r=0}^{\lfloor n/2\rfloor}
+ (-1)^r\binom{n-r}{r}(\nu+r)_{n-2r}(2X)^{n-2r},\tag{16}\]</span> where \((u)_j=u(u+1)\cdots(u+j-1)\) and \((u)_0=1\). This can also be verified directly by induction: after collecting the coefficient at exponent \(n+1-2r\), Pascal’s identity and <span class="named-equation">\[r\binom{n-r}{r}=(n+1-2r)\binom{n-r}{r-1}\]</span> give <a href="#wfi-eq-lommel-recurrence">(15)</a>; its constant boundary term agrees as well.</p>
+<p>Put \(n=2m+\delta\), \(m\geq1\). For \(\delta=0\), <a href="#wfi-eq-lommel-expansion">(16)</a> becomes <span class="named-equation">\[h_{2m}(X;\nu)=\sum_{j=0}^m(-1)^{m-j}2^{2j}
+ \binom{m+j}{m-j}(\nu+m-j)_{2j}X^{2j}.\]</span> Its constant coefficient is \((-1)^m\). Every coefficient at positive degree is divisible by the linear polynomial \(\pi=\nu+m-1\), and the leading coefficient is divisible by \(\pi\) exactly once. In fact each displayed product for \(j\geq1\) contains that factor exactly once.</p>
+<p>For \(\delta=1\), remove the nonzero scalar \(2(\nu+m)\) in addition to the forced factor \(X\). The resulting polynomial is <span id="wfi-eq-lommel-odd-normalization"></span><span class="named-equation">\[
+ Q_m(X;\nu)=\frac{h_{2m+1}(X;\nu)}{2(\nu+m)X}
+ =\sum_{j=0}^m(-1)^{m-j}2^{2j}\binom{m+1+j}{m-j}
+ \prod_{i=1}^j\bigl((\nu+m)^2-i^2\bigr)X^{2j}.\tag{17}\]</span> Its constant coefficient is \((-1)^m(m+1)\), a nonzero element of \(k\). Every positive-degree coefficient contains \(\pi=\nu+m-1\). Its valuation is exactly one: at \(\nu+m=1\), the factor with \(i=1\) has a simple zero and the factors with \(i\geq2\) are nonzero. Characteristic zero is used here.</p>
+<p>Let \(G\) denote either \(h_{2m}\) or \(Q_m\). After replacing \(X\) by \(\gamma X^d\), the reciprocal <span class="named-equation">\[X^{2md}G(\gamma X^{-d};\nu)\]</span> has leading coefficient in \(k^*\), all other coefficients divisible by \(\pi\), and constant coefficient divisible by \(\pi\) exactly once. It is \(\pi\)-Eisenstein over the unique factorization domain \(k[\nu]\), hence irreducible over \(k(\nu)\). Taking the reciprocal back proves the assertion; the removed odd-case scalar is a unit in that field. ◻</p>
+</div>
+<p>For \(n=0,1\), the parity residuals are \(1\) and \(2\nu\), respectively, and are units in \(k(\nu)\). In odd degree \(n\geq3\), the full substituted polynomial has precisely the forced zero of multiplicity \(d\) and one irreducible noncentral residual. This is a theorem with an indeterminate order. The argument does not establish the same claim at every rational specialization such as \(\nu=1/2,1,3/2\). Indeed, \(h_2(X;1)=8X^2-1\) is irreducible, but <span class="named-equation">\[h_2(X^3;1)=8X^6-1=(2X^2-1)(4X^4+2X^2+1).\]</span></p>
+<h3 id="wfi-the-complete-sine-and-cosine-truncation-families">The complete sine and cosine truncation families</h3>
+<p>The even truncations <span class="named-equation">\[C_m(Y)=\sum_{j=0}^m a_j\frac{Y^{2j}}{(2j)!},
+ \qquad a_j\in\mathbb Z,\quad |a_0|=|a_m|=1,\]</span> are irreducible by inserting zero odd coefficients in Schur’s theorem <a href="orthogonal-all-power-transfers.html#wfi-eq-schur-weighted">(9)</a>. For the shifted denominators, the precise second theorem of Schur, as stated in [<a href="#wfi-ref-schurallen">8</a>], says that a polynomial <span class="named-equation">\[\sum_{j=0}^{N}b_j\frac{Y^j}{(j+1)!},\qquad
+ b_j\in\mathbb Z,\quad |b_0|=|b_N|=1,\]</span> is irreducible except possibly when \(N=2^s-1\) with \(s\geq2\), when a linear factor can occur, or when \(N=8\), when a quadratic factor can occur. For <span class="named-equation">\[S_m(Y)=\sum_{j=0}^m a_j\frac{Y^{2j}}{(2j+1)!},\]</span> the degree \(N=2m\) is even, excluding the first set of exceptions. In the sole remaining case \(m=4\), multiply by \(9!\). The valuations at \(2\) of the coefficients in degrees \(0,2,4,6,8\) are at least <span class="named-equation">\[7,\ 6,\ 4,\ 3,\ 0,\]</span> with equality at the two endpoints. All interior points lie strictly above the line of slope \(-7/8\). Lemma <a href="#wfi-lem-newton-degree">8.1</a> proves irreducibility over \(\mathbb Q_2\). Thus \(S_m\) is irreducible for every \(m\geq1\) as well.</p>
+<p>The monic integral normalizations of \(C_m\) and \(S_m\) have constant terms \(\pm(2m)!\) and \(\pm(2m+1)!\). The norm criterion now proves <span class="named-equation">\[\sum_{j=0}^m a_j\frac{X^{2dj}}{(2j)!},\qquad
+ \sum_{j=0}^m a_j\frac{X^{2dj}}{(2j+1)!}\]</span> irreducible for every \(m,d\geq1\). This includes the ordinary and hyperbolic sine and cosine choices of signs, with the factor \(X\) removed from a sine truncation.</p>
+<h3 id="wfi-hermite-and-telephone-normalizations">Hermite and telephone normalizations</h3>
+<p>Let \(H_n\) denote the physicists’ Hermite polynomials, \(\operatorname{He}_n\) the probabilists’ normalization, and let \(T_0=1\), \(T_1=X\), \(T_{n+1}=XT_n+nT_{n-1}\) denote telephone polynomials. Their arithmetic differs under irrational rescaling, so the two Hermite conventions must not be identified by such a rescaling.</p>
+<p>The classical input is Schur’s irreducibility of \(L_m^{(-1/2)}\) and \(L_m^{(1/2)}\) for every \(m\geq1\); the exact statement and the Hermite connection are recorded in [<a href="#wfi-ref-laishramshoreyiii">12</a>]. The standard identities are <span class="named-equation">\[\begin{aligned}
+ H_{2m}(X)&=(-1)^m2^{2m}m!L_m^{(-1/2)}(X^2),\\
+ H_{2m+1}(X)/X&=(-1)^m2^{2m+1}m!L_m^{(1/2)}(X^2),\\
+ \operatorname{He}_{2m}(X)&=(-1)^m2^mm!L_m^{(-1/2)}(X^2/2),\\
+ \operatorname{He}_{2m+1}(X)/X&=(-1)^m2^mm!L_m^{(1/2)}(X^2/2),\\
+ T_{2m}(X)&=2^mm!L_m^{(-1/2)}(-X^2/2),\\
+ T_{2m+1}(X)/X&=2^mm!L_m^{(1/2)}(-X^2/2).
+ \end{aligned}\]</span></p>
+<p>For completeness, the quadratic lifting argument is as follows. If \(q\) is irreducible of degree \(m\), \(\alpha\) is one of its roots, and \(c\in\mathbb Q^*\), then \(q(cX^2)\) is irreducible exactly when \(\alpha/c\) is not a square in \(\mathbb Q(\alpha)\). Indeed, adjoining a square root of \(\alpha/c\) gives degree \(2\) or \(1\) over \(\mathbb Q(\alpha)\), and the tower law gives degree \(2m\) or \(m\) over \(\mathbb Q\). A nonsquare rational norm is sufficient, as is a negative value under any real embedding.</p>
+<p>The norms of a root of the two monic Laguerre normalizations are <span class="named-equation">\[\frac{(2m-1)!!}{2^m},\qquad
+ \frac{(2m+1)!!}{2^m}.\]</span> For the first, if \(m\geq2\), a prime \(m<p<2m\) is odd and occurs exactly once in the numerator. At \(m=1\) the norm is \(1/2\). For the second, a prime \(m+1<p<2m+2\) occurs exactly once for every \(m\geq1\). Thus both norms are nonsquares, proving the physicists’ Hermite assertions. For the probabilists’ normalization the relevant norms are \((2m-1)!!\) and \((2m+1)!!\). The same primes prove irreducibility, except that \(m=1\) in the even branch gives the actual factorization \(\operatorname{He}_2=X^2-1\).</p>
+<p>For the telephone normalization, every Laguerre root at parameter \(\pm1/2\) is positive, so \(-2\alpha\) is negative under a real embedding and cannot be a square. The positivity follows directly from orthogonality for the positive weight \(x^{\pm1/2}e^{-x}\) on \((0,\infty)\): fewer than \(m\) sign-changing roots would allow multiplication by the polynomial formed from those roots, of degree below \(m\), producing a nonzero constant-sign integrand and contradicting orthogonality. Orthogonality itself follows by \(m\) integrations by parts in the Laguerre Rodrigues formula. Thus all telephone parity residuals of positive degree are irreducible, including \(T_2=X^2+1\).</p>
+<p>The all-power consequences, including the exact exceptions, are:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Polynomial</th>
+<th style="text-align: left;">Range of irreducibility</th>
+<th style="text-align: left;">Remaining even-branch case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(H_{2m}(X^d)\)</td>
+<td style="text-align: left;">all \(m,d\geq1\)</td>
+<td style="text-align: left;">none</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(H_{2m+1}(X^d)/X^d\)</td>
+<td style="text-align: left;">all \(m,d\geq1\)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(\operatorname{He}_{2m}(X^d)\)</td>
+<td style="text-align: left;">all \(m\geq2,d\geq1\)</td>
+<td style="text-align: left;">\(\operatorname{He}_2(X^d)=X^{2d}-1\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(\operatorname{He}_{2m+1}(X^d)/X^d\)</td>
+<td style="text-align: left;">all \(m,d\geq1\)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(T_{2m}(X^d)\)</td>
+<td style="text-align: left;">all \(m\geq2,d\geq1\)</td>
+<td style="text-align: left;">\(T_2(X^d)=X^{2d}+1\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(T_{2m+1}(X^d)/X^d\)</td>
+<td style="text-align: left;">all \(m,d\geq1\)</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the final even-branch case, \(X^{2d}+1\) is irreducible exactly when \(d\) is a power of \(2\). To prove all other entries, use the same odd Bertrand primes in the monic residual constant terms: they are <span class="named-equation">\[\pm\frac{(2m\mp1)!!}{2^m}
+ \quad\text{for physicists' Hermite},
+ \qquad \pm(2m\mp1)!!
+ \quad\text{for the other two normalizations},\]</span> with \((2m-1)!!\) in the even branch and \((2m+1)!!\) in the odd branch. Their valuations at those primes are one, so Theorem <a href="norm-and-specialization-transfers.html#wfi-thm-norm">2.5</a> applies. The sole additional case \(H_2(X^d)=4X^{2d}-2\) has reciprocal a scalar multiple of \(X^{2d}-2\), which is Eisenstein at \(2\). At original Hermite or telephone indices \(0,1\), the parity residual is constant and is excluded from irreducibility assertions.</p>
+<h3 id="wfi-the-five-neighboring-pad--lines-including-the-missing-parity">The five neighboring Padé lines, including the missing parity</h3>
+<p>Recall the definition of \(F_{n,r}\) in Section <a href="orthogonal-all-power-transfers.html#wfi-sec-powers">6</a>.</p>
+<div id="wfi-prop-pade-five" class="proposition math-block">
+<p><strong>Proposition 8.4</strong>.  <em>For every integer \(n\geq1\), each of <span class="named-equation">\[F_{n,n-1},\quad F_{n,n},\quad F_{n,n+1},\quad
+ F_{n,n+2},\quad F_{n,n+3}\]</span> is irreducible over \(\mathbb Q\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The exact input from Jindal–Laishram [<a href="#wfi-ref-jindallaishram">13</a>, Theorem 1.1] is that \(L_n^{(-2n-\beta)}\) is irreducible for \(1\leq\beta\leq4\), while \(L_n^{(-2n)}\) is either irreducible or a linear polynomial times an irreducible polynomial of degree \(n-1\); in particular, it is irreducible when \(n\) is odd. The degree-one case is direct. This statement is also explicitly restated in the author’s 2023 talk, Theorem 3, slide 9.</p>
+<p>The four values \(1\leq\beta\leq4\) are exactly \(r=n,n+1,n+2,n+3\). For the remaining line \(r=n-1\), use the identity <span id="wfi-eq-pade-positive-integral"></span><span class="named-equation">\[
+ n!F_{n,r}(x)=\frac1{r!}\int_0^\infty t^r(x+t)^n e^{-t}\,dt.\tag{18}\]</span> Indeed, expanding \((x+t)^n\) and integrating each term gives <span class="named-equation">\[\frac1{r!}\int_0^\infty t^r(x+t)^n e^{-t}\,dt
+ =\sum_{j=0}^n\binom njx^j\frac{(r+n-j)!}{r!}
+ =n!F_{n,r}(x).\]</span> If \(n\) is even, the integrand is nonnegative and positive except possibly at the single point \(t=-x\), so the integral is positive for every real \(x\). Thus \(F_{n,n-1}\) has no real root and hence no rational linear factor. The published dichotomy forces irreducibility. Odd \(n\) are already covered by its irreducibility clause. Finally \(F_{1,r}(X)=X+r+1\) is linear. This covers every index on all five lines. ◻</p>
+</div>
+<p>The five lines correspond precisely to the moving Laguerre parameters \(-2n,-2n-1,-2n-2,-2n-3,-2n-4\). The central line has the exact Bessel identity <span class="named-equation">\[n!F_{n,n}(X)=X^ny_n(2/X).\]</span> The positive-integral completion is already recorded in the Atlas companion article; it is included here to show explicitly why a theorem leaving a possible linear factor suffices in the even degrees. The unrestricted conjecture for every pair \((n,r)\) remains a different assertion.</p>
+<h3 id="wfi-what-was-checked-in-the-bessel-theorem">What was checked in the Bessel theorem</h3>
+<p>The Filaseta–Trifonov theorem used in Section <a href="orthogonal-all-power-transfers.html#wfi-sec-powers">6</a> is the complete published theorem, with no unspecified threshold. Its finite range \(2\leq n\leq2479\) was independently replayed with exact integer arithmetic in the accompanying program <code>audit_bessel_finite.py</code>. All \(2478\) indices passed. The replay checks the paper’s prime and integer-power inequalities, including its eight cases requiring a third prime and its separate linear-factor inequalities. It does not replace the analytic estimates in the published proof for the infinite range; those remain the explicitly cited external theorem input.</p>
+<p>This distinction also applies to the other cited classical base theorems: their exact all-index conclusions are used as published results. The Coleman proof, quadratic lifts, norm transfers, and positive-integral parity completion have been supplied in full here.</p>
+<h2 id="wfi-references">References</h2>
+<p id="wfi-ref-schurallen"><strong>[8]</strong> M. Allen and M. Filaseta, <em>A generalization of a second irreducibility theorem of I. Schur</em>, Acta Arithmetica <strong>109</strong> (2003), 65–79. <a href="https://people.math.sc.edu/filaseta/papers/schurpap2.pdf" class="uri">https://people.math.sc.edu/filaseta/papers/schurpap2.pdf</a>.</p>
+<p id="wfi-ref-coleman"><strong>[9]</strong> R. F. Coleman, <em>On the Galois groups of the exponential Taylor polynomials</em>, L’Enseignement Mathématique <strong>33</strong> (1987), 183–189.</p>
+<p id="wfi-ref-laishramshoreyiii"><strong>[12]</strong> S. Laishram and T. N. Shorey, <em>Irreducibility of generalized Hermite–Laguerre polynomials III</em>, Journal of Number Theory <strong>164</strong> (2016), 303–322. <a href="https://doi.org/10.1016/j.jnt.2016.01.003" class="uri">https://doi.org/10.1016/j.jnt.2016.01.003</a>; <a href="https://arxiv.org/pdf/1306.0736" class="uri">https://arxiv.org/pdf/1306.0736</a>.</p>
+<p id="wfi-ref-jindallaishram"><strong>[13]</strong> A. Jindal and S. Laishram, <em>Families of Laguerre polynomials with alternating group as Galois group</em>, Journal of Number Theory <strong>241</strong> (2022), 387–429. <a href="https://doi.org/10.1016/j.jnt.2022.04.001" class="uri">https://doi.org/10.1016/j.jnt.2022.04.001</a>. The exact statement used here is also reproduced as Theorem 3, slide 9, in Jindal’s 2023 author presentation: <a href="https://ntrg.math.unideb.hu/AJ2023Talk.pdf" class="uri">https://ntrg.math.unideb.hu/AJ2023Talk.pdf</a>.</p>
+<p id="wfi-ref-kimstanton"><strong>[17]</strong> J. S. Kim and D. Stanton, <em>Three families of \(q\)-Lommel polynomials</em>, Séminaire Lotharingien de Combinatoire <strong>87B</strong> (2023), Article 8, 25 pp. <a href="https://www.mat.univie.ac.at/~slc/wpapers/lattpath/KimStanton/KimStanton.pdf" class="uri">https://www.mat.univie.ac.at/~slc/wpapers/lattpath/KimStanton/KimStanton.pdf</a>.</p>
+<h2 id="wfi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/whole_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

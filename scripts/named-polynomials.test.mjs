@@ -46,7 +46,9 @@ test('new results distinguish whole families, subfamilies and partial records',(
  assert.equal(targets.get('item-borisov-abc-polynomials'),'complete-families');
  assert.equal(targets.get('item-ore-scalar-pencil'),'complete-families');
  assert.equal(targets.get('item-third-derivatives-geometric-sums'),'partial-results');
- for(const id of ['gould-hopper-expanded-regions','gould-hopper-folded-three-four','gould-hopper-prime-order-quadratic','cubic-step-exponential-residuals','factorial-trinomials-prime-index','third-derivatives-prime-offsets'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
+ for(const id of ['gould-hopper-expanded-regions','gould-hopper-folded-three-four','gould-hopper-prime-order-quadratic','factorial-trinomials-prime-index','third-derivatives-prime-offsets'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
+ for(const id of ['cubic-step-exponential-residuals','factorial-multisections-all-residues','necklace-derivative-residual','newman-symmetric-outer-residuals','hahn-fixed-edge-shapes-all-powers'])assert.equal(targets.get('item-'+id),'partial-results');
+ for(const id of ['full-signed-divisor-generic-levels','signed-divisor-operator-generic-levels'])assert.equal(targets.get('item-'+id),'complete-families');
  for(const id of ['gutkin-billiard-polynomial-asilomar-conjecture','borosmoll-polynomials'])assert.equal(targets.get('item-'+id),'complete-families');
  for(const id of ['gegenbauer-order-two','gould-hopper-orders-through-three-thousand','second-derivatives-geometric-sums','bateman-dyadic-three-sequences','perron-prime-degree','mignotte-odd-prime-degree'])assert.equal(targets.get('item-'+id),'complete-subfamilies');
  for(const id of ['gouldhopper-higher-hermite-polynomials','bateman-polynomials-terminating-2f2-sequence','perron-s-dominant-coefficient-trinomials','mignotte-root-separation-polynomials-at-integral-parameters'])assert.equal(targets.get('item-'+id),'partial-results');
@@ -71,6 +73,22 @@ test('review totals agree with the final scoped catalogue',async()=>{
   assert.equal(Number(g),status==='Total'?rows.length:rows.filter(r=>r.gStatus===status).length,`${status}: Galois group`);
  }
  review.window.close();
+});
+
+test('orthogonal proof rendering preserves certificate filenames and the unlabelled source number',async()=>{
+ const [source,guide,norm]=await Promise.all([
+  readFile(new URL('literature/manuscripts/2026-12-11/complete_irreducibility.tex',base),'utf8'),
+  readFile(new URL('dist/named-polynomials/notes/orthogonal-certificate-guide.html',base),'utf8'),
+  readFile(new URL('dist/named-polynomials/notes/norm-and-specialization-transfers.html',base),'utf8')
+ ]);
+ const paths=[...source.matchAll(/\\path\{([^}]+)\}/g)].map(match=>match[1]);
+ assert.ok(paths.length>0,'the source includes explicit certificate paths');
+ const guideDOM=new JSDOM(guide);
+ const code=[...guideDOM.window.document.querySelectorAll('code')].map(element=>element.textContent);
+ for(const path of paths)assert.ok(code.includes(path),`Missing literal certificate filename: ${path}`);
+ assert.match(norm,/<strong>Remark 2\.4<\/strong>/);
+ assert.doesNotMatch(norm,/<strong>Remark 4<\/strong>/);
+ guideDOM.window.close();
 });
 
 test('catalogue filters, provenance and deep links work on generated records',async()=>{

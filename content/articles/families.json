@@ -1581,20 +1581,22 @@
   },
   {
     "id": "orthogonal-families",
-    "title": "Hermite, Bessel, and Legendre polynomials",
+    "title": "Hermite, Bessel, Legendre, and Jacobi polynomials",
     "kind": "family",
     "subject": "families",
-    "summary": "Hermite, Bessel, and Legendre polynomials connect differential equations with polynomial arithmetic. Known irreducibility results use coefficient products, valuations, and symmetry.",
+    "summary": "Complete irreducibility proofs for fixed orthogonal families combine coefficient valuations, real resultant estimates, and exact finite certificates. Norms explain which power substitutions preserve irreducibility; every parameter field and exception is explicit.",
     "level": "Intermediate",
     "field": "Q",
     "status": "Research overview",
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "questionsAnswered": [
       "Which normalizations of Hermite and Bessel polynomials are irreducible in every degree?",
       "What do Stieltjes’ conjecture and the Legendre group conjecture assert?",
       "How do opposite root pairs affect the full Galois group?",
       "What is known about the nonzero roots of Hermite Wronskians?",
-      "Can distinct Legendre polynomials share a nonzero root?"
+      "Can distinct Legendre polynomials share a nonzero root?",
+      "Which fixed Jacobi, Gegenbauer, and Hahn sequences have complete irreducibility proofs?",
+      "When does irreducibility survive every power substitution?"
     ],
     "prerequisites": [
       "foundations"
@@ -1603,7 +1605,7 @@
       {
         "id": "overview",
         "title": "Arithmetic properties",
-        "body": "<p>Orthogonal polynomials occur in approximation, differential equations, and spectral problems. Their recurrence and differential identities often give exact coefficients and simple real roots. Neither property alone forces irreducibility over \\(\\mathbb Q\\): a polynomial can have distinct real algebraic roots and still factor rationally.</p><p>Schur's work on Laguerre and Hermite polynomials established local arithmetic methods for such families. The all-degree irreducibility theorems for Hermite and Bessel polynomials are classical or published results. For Legendre polynomials, the all-degree irreducibility and full Galois-group arguments have now been independently checked. The <a href=\"../named-polynomials/notes/legendre-complete-groups.html\">complete exposition</a> distinguishes this mathematical audit from the sources’ continuing preprint status.</p>",
+        "body": "<p>Orthogonal polynomials occur in approximation, differential equations, and spectral problems. Their recurrence and differential identities often give exact coefficients and simple real roots. Neither property alone forces irreducibility over \\(\\mathbb Q\\): a polynomial can have distinct real algebraic roots and still factor rationally.</p><p>Schur's work on Laguerre and Hermite polynomials established local arithmetic methods for such families. The all-degree Hermite and Bessel irreducibility theorems are classical or published results. The Legendre and first-derivative proofs, including their finite completions, have also been independently audited. The <a href=\"../named-polynomials/notes/orthogonal-complete-irreducibility.html\">11 December proof collection</a> now supplies direct resultant arguments for these families and five fixed Jacobi edge shapes, completes two further Gegenbauer parameters, and proves the stated power-substitution theorems. The source status remains explicit: an audited proof in unpublished notes is not a journal publication.</p>",
         "citations": [
           {
             "key": "Schur1931",
@@ -1617,13 +1619,18 @@
             "key": "CullinanHajir2014",
             "locator": "Introduction",
             "note": "Stieltjes’ conjecture and the remaining Legendre problem in this source."
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "Scope section; the four direct-resultant appendices and certificate guide",
+            "note": "Complete written proofs and exact finite inputs for the stated families; unpublished research notes, 11 December 2026."
           }
         ]
       },
       {
         "id": "hermite",
         "title": "Hermite polynomials",
-        "body": "<p>For the physicists' Hermite convention \\(H_n(x)=(-1)^n e^{x^2}(d/dx)^n e^{-x^2}\\), one has</p>\\[H_{2m}(x)=(-1)^m2^{2m}m!L_m^{(-1/2)}(x^2),\\]\\[H_{2m+1}(x)=(-1)^m2^{2m+1}m!xL_m^{(1/2)}(x^2).\\]<p>The odd polynomial has a forced factor \\(x\\); all remaining roots occur in opposite pairs. A theorem concerning \\(L_m^{(\\pm1/2)}\\) alone does not automatically determine the quadratic extensions obtained when square roots of its roots are adjoined.</p><div class=\"math-block example\"><p class=\"block-label\">Example</p><p>Here \\(H_4=16x^4-48x^2+12\\). Its pair polynomial is \\(4y^2-12y+3\\), with roots \\((3\\pm\\sqrt6)/2\\). The pair field has degree two; the full splitting field also requires square roots of these roots. The same construction applies in higher degree.</p></div><div class=\"math-block theorem\"><p class=\"block-label\">Theorem (Schur)</p><p>For every \\(m\\ge1\\), the physicists' polynomials \\(H_{2m}(x)\\) and \\(H_{2m+1}(x)/x\\) are irreducible over \\(\\mathbb Q\\). This uses the normalization above. Rescaling the variable by an irrational number need not preserve irreducibility over \\(\\mathbb Q\\): for example, \\(H_2=4x^2-2\\) is irreducible, whereas the probabilists' polynomial \\(\\operatorname{He}_2=x^2-1\\) is reducible.</p></div>",
+        "body": "<p>For the physicists' Hermite convention \\(H_n(x)=(-1)^n e^{x^2}(d/dx)^n e^{-x^2}\\), one has</p>\\[H_{2m}(x)=(-1)^m2^{2m}m!L_m^{(-1/2)}(x^2),\\]\\[H_{2m+1}(x)=(-1)^m2^{2m+1}m!xL_m^{(1/2)}(x^2).\\]<p>The odd polynomial has a forced factor \\(x\\); all remaining roots occur in opposite pairs. A theorem concerning \\(L_m^{(\\pm1/2)}\\) alone does not automatically determine the quadratic extensions obtained when square roots of its roots are adjoined.</p><div class=\"math-block example\"><p class=\"block-label\">Example</p><p>Here \\(H_4=16x^4-48x^2+12\\). Its pair polynomial is \\(4y^2-12y+3\\), with roots \\((3\\pm\\sqrt6)/2\\). The pair field has degree two; the full splitting field also requires square roots of these roots. The same construction applies in higher degree.</p></div><div class=\"math-block theorem\"><p class=\"block-label\">Theorem (Schur)</p><p>For every \\(m\\ge1\\), the physicists' polynomials \\(H_{2m}(x)\\) and \\(H_{2m+1}(x)/x\\) are irreducible over \\(\\mathbb Q\\). This uses the normalization above. Rescaling the variable by an irrational number need not preserve irreducibility over \\(\\mathbb Q\\): for example, \\(H_2=4x^2-2\\) is irreducible, whereas the probabilists' polynomial \\(\\operatorname{He}_2=x^2-1\\) is reducible.</p></div><p>The <a href=\"../named-polynomials/notes/classical-irreducibility-and-normalizations.html\">normalization and power-transfer chapter</a> also proves that \\(H_n(X^d)/X^{d(n\\bmod2)}\\) is irreducible for every \\(n\\ge2\\) and \\(d\\ge1\\), in the physicists' convention. The probabilists' normalization and the telephone normalization have separate small-degree exceptions; in particular, \\(\\operatorname{He}_2(X^d)=X^{2d}-1\\) is reducible for every \\(d\\), whereas the telephone polynomial \\(X^{2d}+1\\) is irreducible precisely when \\(d\\) is a power of two.</p>",
         "citations": [
           {
             "key": "CullinanHajirSell2009",
@@ -1638,6 +1645,11 @@
             "key": "LaishramShorey2016III",
             "locator": "Introduction",
             "note": "Restates Schur’s theorem for L_n^(±1/2)(x²) and the physicists’ Hermite normalization."
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Hermite and telephone normalizations”; the norm criterion for every power substitution",
+            "note": "The variable normalization is part of each theorem; degree-zero residuals are units."
           }
         ]
       },
@@ -1659,12 +1671,17 @@
       {
         "id": "bessel",
         "title": "Bessel polynomials",
-        "body": "<div class=\"math-block theorem\"><p class=\"block-label\">Theorem (Filaseta–Trifonov)</p><p>Let \\(n\\ge1\\), and let \\(a_0,\\ldots,a_n\\in\\mathbb Z\\) satisfy \\(|a_0|=|a_n|=1\\). Then</p>\\[\\sum_{j=0}^n a_j\\frac{(n+j)!}{2^j(n-j)!j!}x^j\\]<p>is irreducible over \\(\\mathbb Q\\). Taking every \\(a_j=1\\) proves the irreducibility of the Bessel polynomial \\(y_n\\) in every positive degree.</p></div><p>The method bounds possible factor degrees by Newton polygons and prime divisors of factorial products. The valuation bounds allow the stated integral multipliers on the intermediate coefficients.</p><div class=\"math-block example\"><p class=\"block-label\">Example</p><p>The cubic Bessel polynomial is \\(15x^3+15x^2+6x+1\\). Modulo \\(2\\) it is \\(x^3+x^2+1\\), which has no root and is therefore irreducible. Its discriminant is \\(-135\\), a nonsquare, so its Galois group is \\(S_3\\).</p></div>",
+        "body": "<div class=\"math-block theorem\"><p class=\"block-label\">Theorem (Filaseta–Trifonov)</p><p>Let \\(n\\ge1\\), and let \\(a_0,\\ldots,a_n\\in\\mathbb Z\\) satisfy \\(|a_0|=|a_n|=1\\). Then</p>\\[\\sum_{j=0}^n a_j\\frac{(n+j)!}{2^j(n-j)!j!}x^j\\]<p>is irreducible over \\(\\mathbb Q\\). Taking every \\(a_j=1\\) proves the irreducibility of the Bessel polynomial \\(y_n\\) in every positive degree.</p></div><p>The method bounds possible factor degrees by Newton polygons and prime divisors of factorial products. The valuation bounds allow the stated integral multipliers on the intermediate coefficients.</p><div class=\"math-block example\"><p class=\"block-label\">Example</p><p>The cubic Bessel polynomial is \\(15x^3+15x^2+6x+1\\). Modulo \\(2\\) it is \\(x^3+x^2+1\\), which has no root and is therefore irreducible. Its discriminant is \\(-135\\), a nonsquare, so its Galois group is \\(S_3\\).</p></div><p>For every \\(n\\ge2\\) and \\(d\\ge1\\), the same weighted Bessel polynomial remains irreducible after \\(x\\mapsto X^d\\). Its normalized reciprocal has a constant term with valuation one at an odd prime \\(n<p<2n\\), so the norm criterion proves the extension. The <a href=\"../named-polynomials/notes/orthogonal-all-power-transfers.html\">power-transfer chapter</a> keeps the degree-one exceptions explicit: the unscaled members become \\(1\\pm X^d\\), while the appropriately scaled reciprocal is Eisenstein at two. An optional exact replay checks the finite range \\(2\\le n\\le2479\\) in the published Filaseta–Trifonov argument; the infinite range uses their written theorem.</p>",
         "citations": [
           {
             "key": "FilasetaTrifonov2002",
             "locator": "Main theorem and §2",
             "note": "All-degree coefficient-perturbation theorem and the Newton-polygon mechanism."
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Bessel polynomials, including arbitrary integer multipliers” and “What was checked in the Bessel theorem”",
+            "note": "All-power transfer for n≥2; finite replay of the published input is distinguished from its infinite proof."
           }
         ]
       },
@@ -1708,7 +1725,7 @@
       {
         "id": "legendre-2026",
         "title": "Irreducibility in every degree",
-        "body": "<div class=\"math-block theorem\"><p class=\"block-label\">Audited preprint theorem</p><p>Deng’s September 2026 preprint proves that \\(P_{2m}\\) and \\(P_{2m+1}/x\\) are irreducible over \\(\\mathbb Q\\) for every \\(m\\ge1\\). Its argument compares upper and lower bounds for the odd part of a resultant and completes the remaining finite range exactly. The <a href=\"../named-polynomials/notes/legendre-complete-groups.html\">complete Legendre chapter</a> records the checked dependency chain.</p><p>Nguyen-Dang’s Theorem 1.5 also proves irreducibility of \\(P^{\\prime}_{2m+1}\\) and \\(P^{\\prime}_{2m+2}/x\\) for every \\(m\\ge1\\). The <a href=\"../named-polynomials/notes/lobatto-complete-groups.html\">Gauss–Lobatto chapter</a> gives the separately checked first-derivative proof and the full Galois groups. Thus the nonzero critical points of each \\(P_\\ell\\), \\(\\ell\\ge3\\), form one Galois orbit.</p><p>These arguments have been audited in their stated scopes. Their source manuscripts remain preprints; the audit does not certify every other result in them.</p></div>",
+        "body": "<div class=\"math-block theorem\"><p class=\"block-label\">Audited preprint theorem</p><p>Deng’s September 2026 preprint proves that \\(P_{2m}\\) and \\(P_{2m+1}/x\\) are irreducible over \\(\\mathbb Q\\) for every \\(m\\ge1\\). Its argument compares upper and lower bounds for the odd part of a resultant and completes the remaining finite range exactly. The <a href=\"../named-polynomials/notes/legendre-complete-groups.html\">complete Legendre chapter</a> records the checked dependency chain.</p><p>Nguyen-Dang’s Theorem 1.5 also proves irreducibility of \\(P^{\\prime}_{2m+1}\\) and \\(P^{\\prime}_{2m+2}/x\\) for every \\(m\\ge1\\). The <a href=\"../named-polynomials/notes/lobatto-complete-groups.html\">Gauss–Lobatto chapter</a> gives the separately checked first-derivative proof and the full Galois groups. Thus the nonzero critical points of each \\(P_\\ell\\), \\(\\ell\\ge3\\), form one Galois orbit.</p><p>These arguments have been audited in their stated scopes. Their source manuscripts remain preprints; the audit does not certify every other result in them.</p></div><p>The new <a href=\"../named-polynomials/notes/legendre-direct-resultants.html\">direct Legendre proof</a> derives the root identity and resultant bounds from classical formulas, uses an analytic tail from degree \\(256\\), and covers the remaining \\(254\\) nonconstant indices by exact inequalities, Eisenstein cases, or modular certificates. The separate <a href=\"../named-polynomials/notes/legendre-first-derivative-resultants.html\">direct first-derivative proof</a> includes its own tail and finite completion. These give complete proof routes within the new notes while retaining Deng's and Nguyen-Dang's attribution for the antecedent theorems and resultant methods.</p>",
         "citations": [
           {
             "key": "Deng2026Legendre",
@@ -1718,6 +1735,11 @@
           {
             "key": "NguyenDang2026Jacobi",
             "locator": "Theorem 1.5, §3.2.3 and Appendix C, arXiv:2611.35364v1 (26 November 2026)"
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Legendre irreducibility with a direct proof” and “A direct proof for every first derivative”",
+            "note": "Both appendices derive the required estimates and supply exact finite coverage."
           }
         ]
       },
@@ -1749,7 +1771,7 @@
       {
         "id": "transfer",
         "title": "Methods and parameter ranges",
-        "body": "<p>The coefficient products of these families give explicit valuations and Newton polygons. Parity gives an action on opposite root pairs, and discriminant formulas can distinguish alternating from symmetric groups on the reduced roots. To transfer an argument between families, the change of variable must be defined over the ground field.</p><p>For Jacobi polynomials, fixing the parameters and letting the degree grow is different from fixing the degree and specializing a parameter. The former uses uniform arithmetic estimates; the latter can use covers and rational points.</p><p>For each fixed \\(a\\in\\{1,2,3,4,5\\}\\), the companion gives a complete all-degree result: \\(P_n^{(a,0)}\\) and \\(P_n^{(0,a)}\\) are irreducible over \\(\\mathbb Q\\) for every \\(n\\ge1\\). The group is \\(S_n\\), except at \\((a,n)=(4,3)\\), where it is \\(C_3\\). The corresponding Zernike residuals are also irreducible in every degree, with group \\(C_2\\wr S_n\\), except for \\(C_4\\) at \\((a,n)=(2,2)\\) and \\(C_2^3\\rtimes C_3\\cong C_2\\times A_4\\) at \\((a,n)=(4,3)\\).</p><p>Complete proofs are supplied for <a href=\"../named-polynomials/notes/radau-endpoint-complete-groups.html\">parameter one</a>, <a href=\"../named-polynomials/notes/jacobi-two-zero-complete-groups.html\">two</a>, <a href=\"../named-polynomials/notes/jacobi-three-zero-complete-groups.html\">three</a>, <a href=\"../named-polynomials/notes/jacobi-four-zero-complete-groups.html\">four</a> and <a href=\"../named-polynomials/notes/jacobi-five-zero-complete-groups.html\">five</a>. They specialize the local and real resultant framework, retain the central-numerator prime costs, and verify every finite range. The five fixed families are complete; arbitrary integral parameters remain a separate classification problem. </p>",
+        "body": "<p>The coefficient products of these families give explicit valuations and Newton polygons. Parity gives an action on opposite root pairs, and discriminant formulas can distinguish alternating from symmetric groups on the reduced roots. To transfer an argument between families, the change of variable must be defined over the ground field.</p><p>Fixing Jacobi parameters and letting the degree grow differs from fixing the degree and specializing a parameter. The former uses uniform arithmetic estimates; the latter can use covers, rational points, or a degree-preserving irreducible limit.</p><div class=\"math-block theorem\"><p class=\"block-label\">Nine complete Jacobi edge shapes</p><p>For every \\(a\\in\\{1,\\ldots,9\\}\\) and \\(n\\ge1\\), both \\(P_n^{(a,0)}\\) and \\(P_n^{(0,a)}\\) are irreducible over \\(\\mathbb Q\\), except at \\((a,n)=(6,2)\\), where</p>\\[P_2^{(0,6)}(X)=\\frac{(3X-1)(15X-13)}4.\\]<p>The exact Jacobi group is \\(S_n\\), except for \\(C_3\\) at \\((a,n)=(4,3)\\) and the trivial group at the split quadratic.</p></div><p>The earlier complete chapters treat <a href=\"../named-polynomials/notes/radau-endpoint-complete-groups.html\">shape one</a>, <a href=\"../named-polynomials/notes/jacobi-two-zero-complete-groups.html\">two</a>, <a href=\"../named-polynomials/notes/jacobi-three-zero-complete-groups.html\">three</a>, <a href=\"../named-polynomials/notes/jacobi-four-zero-complete-groups.html\">four</a>, <a href=\"../named-polynomials/notes/jacobi-five-zero-complete-groups.html\">five</a>, <a href=\"../named-polynomials/notes/jacobi-six-eight-complete-groups.html\">six and eight</a>, and <a href=\"../named-polynomials/notes/jacobi-seven-nine-complete-groups.html\">seven and nine</a>. The new <a href=\"../named-polynomials/notes/jacobi-edge-direct-resultants.html\">direct endpoint resultant proof</a> gives another complete route for shapes one through five. These are fixed sequences; arbitrary nonnegative integral parameter pairs remain a broader classification problem.</p><p>For the uncomposed Zernike residual \\(R_{a+2n}^{a}(X)/X^a\\), the existing group classification is \\(C_2\\wr S_n\\) throughout these nine orders, with these complete exceptions: \\(C_4\\) at \\((a,n)=(2,2)\\), \\(C_2^3\\rtimes C_3\\) at \\((4,3)\\), \\(C_2^2\\) at the factored case \\((6,2)\\), and the group</p>\\[\\{(v,\\sigma)\\in\\mathbb F_2^n\\rtimes S_n:\\ \\textstyle\\sum_i v_i=\\operatorname{par}(\\sigma)\\}\\]<p>at \\((a,n)=(6,4),(6,10)\\). The <a href=\"#orthogonal-power-substitutions\">power-substitution results below</a> extend irreducibility and factorization; those arguments do not by themselves classify every new composition group.</p>",
         "citations": [
           {
             "key": "CullinanHajirSell2009",
@@ -1761,8 +1783,67 @@
           },
           {
             "key": "NguyenDang2026NamedNotes",
-            "locator": "Complete fixed Jacobi and Zernike chapters for parameters one through five, 9 December 2026",
-            "note": "Every positive degree, with the cyclic cubic, cyclic quartic and order-24 sextic actions included explicitly."
+            "locator": "Complete Jacobi and Zernike chapters for shapes one through nine, 9–10 December 2026",
+            "note": "All positive degrees, including the split quadratic and each exceptional Galois action."
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“A direct resultant proof for the Jacobi edge”; “A uniform Jacobi–Zernike transfer”",
+            "note": "The direct proof covers shapes one through five. The uniform transfer combines with the existing shapes six through nine."
+          }
+        ]
+      },
+      {
+        "id": "direct-resultant-completions",
+        "title": "Direct proofs and their exact finite completions",
+        "body": "<p>Put \\(J_n(X)=P_n^{(a,0)}(2X+1)\\) and \\(I(g)=\\int_{-1}^{0}g(t)(-t)^a\\,dt\\). Rodrigues' formula and orthogonality give a divided-difference polynomial \\(V_n\\) satisfying</p>\\[z(z+1)J_n'(z)V_n(z)=-1\\]<p>at every root \\(z\\). The unit constant bounds local root distances by the denominators of the moments \\(I(t^j)=(-1)^j/(j+a+1)\\). Reciprocal polynomials handle nonintegral roots. Lucas reduction, the differential equation, and the central coefficient then exclude all but a controlled set of large primes from a hypothetical factor resultant.</p><p>At the real place, the roots lie in \\((-1,0)\\). Integral endpoint values bound a factor's leading coefficient, while an energy estimate bounds derivatives and a Chebyshev determinant bounds the Vandermonde product. The resulting lower bound contradicts the local upper bound throughout an explicit infinite range. Hanson's inequality \\(\\operatorname{lcm}(1,\\ldots,M)&lt;3^M\\) makes that range elementary.</p><p>The <a href=\"../named-polynomials/notes/jacobi-edge-direct-resultants.html\">Jacobi edge</a>, <a href=\"../named-polynomials/notes/legendre-direct-resultants.html\">Legendre</a>, <a href=\"../named-polynomials/notes/legendre-first-derivative-resultants.html\">first-derivative</a>, and <a href=\"../named-polynomials/notes/symmetric-jacobi-direct-resultants.html\">symmetric Jacobi</a> chapters give the identities, inequalities, and tails in full. The <a href=\"../named-polynomials/notes/orthogonal-certificate-guide.html\">certificate guide</a> explains the exact finite proofs: coefficients are reconstructed, supplied finite-field factors are checked and multiplied back, and their possible factor degrees are intersected until no proper rational factor remains. The ten principal files contain \\(16{,}522\\) proof cases, including overlapping proof routes; every replay passed. Those computations complete the finite intervals and do not replace the infinite estimates.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "The four direct-resultant appendices and “Exact certificates and independent verification”",
+            "note": "Direct identities, projective root bounds, real estimates, analytic tails, and exact coverage."
+          },
+          {
+            "key": "Deng2026Legendre",
+            "locator": "Theorem 1.1 and the resultant method, arXiv:2609.22336v2",
+            "note": "Antecedent all-degree Legendre theorem and resultant strategy."
+          },
+          {
+            "key": "NguyenDang2026Jacobi",
+            "locator": "Lemmas 2.2–2.7 and §§3.1–3.2, arXiv:2611.35364v1",
+            "note": "Antecedent projective-moment and real-resultant framework; these exact audit locators remain version-pinned."
+          },
+          {
+            "key": "Hanson1972ProductPrimes",
+            "locator": "Theorem 1, p. 33",
+            "note": "The classical least-common-multiple bound used in the elementary tails."
+          }
+        ]
+      },
+      {
+        "id": "orthogonal-power-substitutions",
+        "title": "Irreducibility under every power substitution",
+        "body": "<p>A base irreducibility theorem needs an additional argument before it can be applied to \\(f(X^d)\\). Here the decisive information is the norm of a root: if the nonzero prime valuations of that norm have greatest common divisor one, the norm-degree argument forces every \\(d\\)-th root of the original root to have the full relative degree \\(d\\). For a function-field polynomial, a simple zero of its monic constant term supplies a valuation of order one.</p><p>The following complete families use that criterion. Unless a function field is specified, the field is \\(\\mathbb Q\\). All displayed power exponents satisfy \\(d\\ge1\\).</p><div class=\"table-wrap\"><table><thead><tr><th>Family</th><th>Complete scope</th><th>Normalization or exception</th></tr></thead><tbody><tr><td>Legendre residuals</td><td>\\(\\Lambda_n(X^d)\\) and \\(\\Lambda_n(2X^d\\pm1)\\), every \\(n\\ge2\\)</td><td>\\(\\Lambda_n(Y)=P_n(Y)/Y^{n\\bmod2}\\)</td></tr><tr><td>Positive-order Zernike</td><td>\\(R_{a+2n}^{a}(X^d)/X^{ad}\\), \\(1\\le a\\le9\\), \\(n\\ge1\\)</td><td>Irreducible except \\((a,n)=(6,2)\\), with the two factors displayed below</td></tr><tr><td>Pasternack</td><td>\\(F_n^u(X^d)/X^{d(n\\bmod2)}\\), \\(n\\ge2\\), over \\(\\mathbb Q(u)\\) and \\(\\mathbb C(u)\\)</td><td>\\(u\\) is transcendental; the central factor is removed</td></tr><tr><td>Centered Hahn</td><td>Every residual under \\(X\\mapsto X^d\\), \\(n\\ge2\\), \\(r\\in\\{0,1,\\frac32,2,3\\}\\), over \\(\\mathbb Q(N)\\) and \\(\\mathbb C(N)\\)</td><td>Center at \\(x=N/2\\) before removing the parity factor and substituting the power</td></tr><tr><td>Uncentered Hahn</td><td>\\(Q_n(X^d;a,b,N)\\), \\(n\\ge1\\), \\((a,b)\\in\\{(j,0),(0,j):1\\le j\\le9\\}\\), over the same function fields</td><td>The cutoff \\(N\\) remains transcendental</td></tr></tbody></table></div><p>For the positive-order radial family, the exact identity is</p>\\[\\frac{R_{a+2n}^{a}(X^d)}{X^{ad}}=P_n^{(0,a)}(2X^{2d}-1).\\]<p>The exceptional residual has complete factorization</p>\\[\\frac{R_{10}^{6}(X^d)}{X^{6d}}=(3X^{2d}-2)(15X^{2d}-14).\\]<p>The factors are Eisenstein at two and seven, respectively, for every \\(d\\). At \\(n=0\\), the residual is \\(1\\). At order \\(a=0\\), an odd Legendre index contributes the additional factor \\(2X^{2d}-1\\); after removing it, the other nonconstant factor is irreducible. The <a href=\"../named-polynomials/notes/orthogonal-all-power-transfers.html#zernike-through-nine-theorem\">complete radial statement</a> includes all these cases.</p><p>The <a href=\"../named-polynomials/notes/pasternack-hahn-irreducibility.html#hahn-edge-through-nine-theorem\">Hahn edge extension</a> treats the shape-six quadratic directly because its Jacobi limit splits. The <a href=\"../named-polynomials/notes/pasternack-hahn-all-powers.html#hahn-centered-five-shapes-theorem\">centered extension at \\(r=3/2\\)</a> uses the existing order-two Gegenbauer theorem. A simple split fiber supplies geometric irreducibility, and simple parameter zeros of the constant coefficient supply the powers. These generic statements allow reducible numerical specializations.</p><p>The <a href=\"../named-polynomials/notes/generic-shape-all-powers.html\">generic shape</a>, <a href=\"../named-polynomials/notes/q-lommel-all-powers.html\">q-Lommel</a>, and <a href=\"../named-polynomials/notes/q-bateman-pasternack-all-powers.html\">q-Bateman and q-Pasternack</a> chapters provide further complete power families over their stated rational-function fields. The q-Bateman polynomial variable is its multiplicative algebraic coordinate. Existing Galois classifications apply in their original scopes; irreducibility of these compositions does not alone identify their full groups.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Every power substitution of several complete families”; centered Hahn and Pasternack power theorems; generic and q-family chapters",
+            "note": "The source supplies the transfer mechanisms and the first five edge shapes; the supplementary Atlas proofs combine them with existing shapes six through nine and centered shape 3/2."
+          },
+          {
+            "key": "ErdosSelfridge1975ConsecutiveProducts",
+            "locator": "Theorem 2, p. 292",
+            "note": "Its stronger prime-exponent conclusion supplies the signed consecutive-product norm used for Zernike powers."
+          },
+          {
+            "key": "NguyenDang2026NamedNotes",
+            "locator": "Complete fixed Jacobi and Zernike chapters through shape nine",
+            "note": "The previously proved base classification, including the split shape-six quadratic."
+          },
+          {
+            "key": "NguyenDang2026SelectedFamilies",
+            "locator": "Gutkin irreducibility chapter, Corollary 1.5",
+            "note": "Every order-two Gegenbauer residual is irreducible; this supplies the Hahn shape r=3/2."
           }
         ]
       },
@@ -1796,11 +1877,16 @@
       {
         "id": "jacobi-integral-claims",
         "title": "Jacobi and Gegenbauer parameters",
-        "body": "<div class=\"math-block boundary\"><p class=\"block-label\">Preprint claims</p><p>Nguyen-Dang’s Jacobi preprint also treats standard \\(P_n^{(a,b)}\\) with fixed distinct nonnegative integers \\(a,b\\). Theorem 1.3 claims irreducibility and group \\(S_n\\) for every sufficiently large \\(n\\), with an effective parameter-dependent threshold.</p><p>For integer \\(r\\ge0\\), \\(m\\ge1\\), and \\(\\delta\\in\\{0,1\\}\\), set \\(G_{m,r,\\delta}=C_{2m+\\delta}^{r+1/2}(x)/x^\\delta\\), using the usual Gegenbauer polynomial. Theorem 1.4 claims irreducibility of this degree-\\(2m\\) polynomial when \\(m\\ge\\max\\{100r,1000\\}\\), and when \\(m\\ge\\max\\{8r,M_0\\}\\) for an effective absolute \\(M_0\\).</p></div>",
+        "body": "<div class=\"math-block boundary\"><p class=\"block-label\">Preprint claims</p><p>Nguyen-Dang’s Jacobi preprint also treats standard \\(P_n^{(a,b)}\\) with fixed distinct nonnegative integers \\(a,b\\). Theorem 1.3 claims irreducibility and group \\(S_n\\) for every sufficiently large \\(n\\), with an effective parameter-dependent threshold.</p><p>For integer \\(r\\ge0\\), \\(m\\ge1\\), and \\(\\delta\\in\\{0,1\\}\\), set \\(G_{m,r,\\delta}=C_{2m+\\delta}^{r+1/2}(x)/x^\\delta\\), using the usual Gegenbauer polynomial. Theorem 1.4 claims irreducibility of this degree-\\(2m\\) polynomial when \\(m\\ge\\max\\{100r,1000\\}\\), and when \\(m\\ge\\max\\{8r,M_0\\}\\) for an effective absolute \\(M_0\\).</p></div><div class=\"math-block theorem\"><p class=\"block-label\">Complete fixed parameters \\(5/2\\) and \\(7/2\\)</p><p>The <a href=\"../named-polynomials/notes/jacobi-gegenbauer-complete-irreducibility.html\">direct symmetric proof and exact finite certificates</a> show that \\(C_n^{(5/2)}(X)/X^{n\\bmod2}\\) is irreducible for every \\(n\\ge2\\). At parameter \\(7/2\\), it is irreducible for every \\(n\\ge3\\); the sole nonconstant exception is</p>\\[C_2^{(7/2)}(X)=\\frac72(3X-1)(3X+1).\\]<p>These are complete fixed-parameter sequences. They neither assert irreducibility for every half-integral parameter in every degree nor prove all powers of these two fixed residual families. The separate order-two Gegenbauer result concerns \\(\\lambda=2\\).</p></div>",
         "citations": [
           {
             "key": "NguyenDang2026Jacobi",
             "locator": "Theorems 1.3–1.4 and equations (1.2)–(1.3), arXiv:2611.35364v1 (26 November 2026)"
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Second and third Legendre derivatives”; “A direct proof of the symmetric criterion”",
+            "note": "Complete fixed parameters 5/2 and 7/2, including the sole quadratic exception."
           }
         ]
       },
@@ -1898,9 +1984,9 @@
       {
         "id": "stieltjes-legendre",
         "title": "Are \\(P_{2m}\\) and \\(P_{2m+1}/x\\) always irreducible over \\(\\mathbb Q\\)?",
-        "status": "Settled",
+        "status": "Claimed",
         "scope": "The standard Legendre polynomials and all integers m≥1.",
-        "body": "<p>Yes. Deng’s Theorem 1.1 proves irreducibility for every \\(m\\ge1\\). The resultant argument and its exact finite completion have been independently checked in the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">complete Legendre chapter</a>. Nguyen-Dang’s Theorem 1.5 also contains the result. Both cited manuscripts remain preprints.</p>",
+        "body": "<p>Yes. Deng’s Theorem 1.1 proves irreducibility for every \\(m\\ge1\\). The resultant argument and its exact finite completion have been independently checked in the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">complete Legendre chapter</a>. Nguyen-Dang’s Theorem 1.5 also contains the result. Both cited manuscripts remain preprints.</p><p>The <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-direct-resultants.html\">11 December direct proof</a> supplies another complete resultant argument and exact finite bridge within the Atlas notes. The question retains the publication-aware status Claimed because the resolving sources are preprints or unpublished research notes.</p>",
         "citations": [
           {
             "key": "CullinanHajir2014",
@@ -1914,6 +2000,11 @@
           {
             "key": "NguyenDang2026Jacobi",
             "locator": "Theorem 1.5, arXiv:2611.35364v1 (26 November 2026)"
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Legendre irreducibility with a direct proof”",
+            "note": "Complete unpublished proof, with an analytic tail and exact finite certificates."
           }
         ]
       },
@@ -1933,9 +2024,9 @@
       {
         "id": "legendre-full-group",
         "title": "Are the reduced and full Legendre groups \\(S_m\\) and \\(C_2\\wr S_m\\)?",
-        "status": "Settled",
+        "status": "Claimed",
         "scope": "\\(m\\ge1\\), \\(\\delta\\in\\{0,1\\}\\); standard Legendre polynomials over \\(\\mathbb Q\\), with the forced factor \\(x^\\delta\\) removed.",
-        "body": "<p>Yes. For \\(P_{2m+\\delta}(x)/x^\\delta=Q_{m,\\delta}(x^2)\\), the groups are \\(S_m\\) on the squared roots and \\(C_2\\wr S_m\\) on all \\(2m\\) nonzero roots. Deng’s audited irreducibility theorem supplies the hypothesis of Nguyen-Dang’s audited Theorem 5.9. The <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">complete proof</a> covers every degree and both parities. The cited source manuscripts remain preprints.</p>",
+        "body": "<p>Yes. For \\(P_{2m+\\delta}(x)/x^\\delta=Q_{m,\\delta}(x^2)\\), the groups are \\(S_m\\) on the squared roots and \\(C_2\\wr S_m\\) on all \\(2m\\) nonzero roots. Deng’s audited irreducibility theorem supplies the hypothesis of Nguyen-Dang’s audited Theorem 5.9. The <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">complete proof</a> covers every degree and both parities. The cited source manuscripts remain preprints.</p><p>The status Claimed records the publication status of the resolving sources; the complete audited mathematical statement remains unchanged.</p>",
         "citations": [
           {
             "key": "CullinanHajir2014",
@@ -1990,9 +2081,9 @@
       {
         "id": "legendre-common-nonzero-roots",
         "title": "Can distinct Legendre polynomials share a nonzero root?",
-        "status": "Settled",
+        "status": "Claimed",
         "scope": "Integers \\(m,n\\ge1\\), \\(m\\ne n\\); the Legendre polynomials \\(P_n(x)=(2^n n!)^{-1}(d/dx)^n(x^2-1)^n\\).",
-        "body": "<p>No. After removing the forced zero, every positive-degree Legendre residual is irreducible over \\(\\mathbb Q\\). A shared nonzero root forces two such residuals to have equal degree. For distinct indices the only possibility is \\(2m\\) and \\(2m+1\\); a common root of consecutive Legendre polynomials propagates down the three-term recurrence to \\(P_0=1\\), which is impossible. The case \\(P_1=x\\) has no nonzero root. This is a direct corollary of the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">audited Legendre irreducibility theorem</a>, without requiring a separate common-root argument or any assertion involving derivatives.</p>",
+        "body": "<p>No. After removing the forced zero, every positive-degree Legendre residual is irreducible over \\(\\mathbb Q\\). A shared nonzero root forces two such residuals to have equal degree. For distinct indices the only possibility is \\(2m\\) and \\(2m+1\\); a common root of consecutive Legendre polynomials propagates down the three-term recurrence to \\(P_0=1\\), which is impossible. The case \\(P_1=x\\) has no nonzero root. This is a direct corollary of the <a href=\"https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/legendre-complete-groups.html\">audited Legendre irreducibility theorem</a>, without requiring a separate common-root argument or any assertion involving derivatives.</p><p>The irreducibility input is supplied by a preprint and by complete unpublished Atlas proofs. The resulting common-root conclusion therefore retains the publication-aware status Claimed.</p>",
         "citations": [
           {
             "key": "Deng2026Legendre",
@@ -2003,6 +2094,11 @@
             "key": "CullinanHajir2014",
             "locator": "§1",
             "note": "Standard Legendre normalization and three-term recurrence."
+          },
+          {
+            "key": "NguyenDang2026CompleteIrreducibility",
+            "locator": "“Legendre irreducibility with a direct proof”",
+            "note": "The complete irreducibility input also gives the displayed recurrence deduction."
           }
         ]
       }
