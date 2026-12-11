@@ -55,7 +55,7 @@ The 23-family rational-composition index has exactly nine classical families,
 eleven basic hypergeometric families allowing every fixed nonzero base that
 is not a root of unity, and three whose present proof requires transcendental
 `q`. The other listed parameters remain algebraically independent. The fixed
-rational map has coefficients independent of them, and is substituted into
+nonconstant rational map has coefficients independent of them, and is substituted into
 the stated polynomial or spectral coordinate. Denominator clearing gives the
 exact degree `n max(deg U,deg V)`.
 
@@ -122,6 +122,9 @@ probabilists' initial residual `X^(2d)+1` is irreducible only for powers of two
 `d`, whereas the corresponding nonconstant physicists' seed is strongly
 irreducible. The general two-row record remains partial; the first two rows
 and the sixteen diagonal squareclasses are separately stated complete scopes.
+The diagonal all-power theorem has the narrower seven odd squareclasses and
+odd-square-multiplier hypotheses; the two-row catalogue cross-reference now
+explicitly distinguishes these power subfamilies from the full base theorem.
 Arbitrary positive scaling is not inferred from the two conventional
 normalizations.
 
