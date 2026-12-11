@@ -16,6 +16,93 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "editions.json").read_text())
 REPO = HERE.parents[1]
 
+# The manuscript package and the website have different file layouts. Keep
+# these editorial adaptations explicit, so regeneration preserves working
+# reproduction instructions without changing the mathematical source.
+WEB_COPY_REPLACEMENTS = {
+    "third-geometric-irreducibility-proof": [
+        (
+            "The accompanying exact verification files are included in the same directory.",
+            'The exact verification inputs and replay instructions are documented in the '
+            '<a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/selected_families">'
+            'repository’s selected-family verification guide</a>.',
+        ),
+    ],
+    "gould-hopper-complete-verification": [
+        (
+            "The file <code>gould_hopper_complete_report.tex</code> contains",
+            "In the supplied manuscript package, <code>gould_hopper_complete_report.tex</code> contains",
+        ),
+        (
+            "The <code>sources</code> directory preserves",
+            "That package’s <code>sources</code> directory preserves",
+        ),
+        (
+            "<p>Run each listed verifier from a checkout retaining its adjacent certificate files. The report may be compiled with</p>",
+            '<p>From the repository root, use Python 3.12 and follow the '
+            '<a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">'
+            'completed-family verification guide</a>:</p>\n'
+            '<pre><code>python -m pip install -r scripts/completed_families/requirements.txt\n'
+            'python -B scripts/completed_families/run_certificates.py --group gould-hopper</code></pre>\n'
+            '<p>This runs the nine new Gould–Hopper verifiers after checking the packaged hashes and restoring the '
+            'compressed ledgers to their exact original bytes. The earlier cubic, quartic and expanded-region checks '
+            'are documented in the <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/continuation_families">'
+            'continuation-family guide</a>; the inherited core and fixed-order checks are documented in the '
+            '<a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/selected_families">'
+            'selected-family guide</a>.</p>\n'
+            '<p>Within the supplied manuscript package, the standalone report may be compiled with</p>',
+        ),
+    ],
+    "gould-hopper-fixed-arithmetic-rule": [
+        (
+            "The remaining unrestricted large-order core problem is unchanged by a specialization theorem.",
+            "The remaining unrestricted large-order core Galois-group problem is unchanged by a specialization theorem.",
+        ),
+    ],
+    "bateman-uniform-successor": [
+        (
+            "<em>A uniform binary theorem for terminating Bateman polynomials</em>",
+            '<a href="bateman-uniform-binary.html"><em>A uniform binary theorem for terminating Bateman polynomials</em></a>',
+        ),
+    ],
+    "bateman-odd-prime-obstruction": [
+        (
+            "<p>The accompanying Python program uses exact integer and rational arithmetic and requires only the Python standard library. Run</p>\n"
+            "<pre><code>python odd_prime_counterexample_verify.py</code></pre>",
+            "<p>The accompanying Python program uses exact integer and rational arithmetic and requires only the Python standard library. "
+            "From the repository root, run this check with Python 3.12:</p>\n"
+            "<pre><code>python -B scripts/completed_families/run_certificates.py --only bateman_odd_prime_obstruction</code></pre>",
+        ),
+    ],
+}
+
+
+def adapt_web_copy(slug, chunk):
+    for old, new in WEB_COPY_REPLACEMENTS.get(slug, []):
+        occurrences = chunk.count(old)
+        if occurrences != 1:
+            raise ValueError(f"Expected one web-copy source passage in {slug}; found {occurrences}")
+        chunk = chunk.replace(old, new, 1)
+    return chunk
+
+
+def companion_navigation(document):
+    if not document["key"].startswith("bateman-"):
+        return ""
+    identifier = document["prefix"] + "-companion-proofs"
+    companions = [
+        other["units"][0] for other in CONFIG["documents"]
+        if other["key"].startswith("bateman-") and other["key"] != document["key"]
+    ]
+    links = "".join(
+        '<li><a href="' + other["slug"] + '.html">' + html.escape(other["title"]) + "</a></li>"
+        for other in companions
+    )
+    return (
+        '<nav aria-labelledby="' + identifier + '"><h2 id="' + identifier + '">'
+        'Companion Bateman proofs</h2><ul>' + links + "</ul></nav>\n"
+    )
+
 
 def pandoc(source):
     process = subprocess.run(
@@ -213,6 +300,8 @@ def render_document(document, directory, output):
             chunk += '<h2 id="' + prefix + '-references">References</h2>\n'
             chunk += '\n'.join(text for key, text in rendered_refs.items() if key in cited) + '\n'
         chunk = re.sub(r'href="#([^"]+)"', link, chunk)
+        chunk = adapt_web_copy(slug, chunk)
+        chunk += companion_navigation(document)
         chunk += '<h2 id="' + prefix + '-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/completed_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>\n'
         chunk = re.sub(r'class="(theorem|lemma|proposition|corollary|remark)"', r'class="\1 math-block"', chunk)
         chunk = chunk.replace('https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/', '')

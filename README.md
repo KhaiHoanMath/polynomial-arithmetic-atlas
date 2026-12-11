@@ -3,16 +3,49 @@
 © 2026 Khai-Hoan Nguyen-Dang. All rights reserved. See [LICENSE](LICENSE).
 
 A reference website on polynomial irreducibility and Galois groups, with results,
-methods, examples, and annotated sources. The edition updated on 10 December
-2026 contains 76 articles, 120 questions, 476 references, and 20 connected diagrams
+methods, examples, and annotated sources. The edition updated on 11 December
+2026 contains 76 articles, 120 questions, 484 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
 
+## Completed Gould–Hopper, third-derivative and Bateman families
+
+The five reviewed manuscripts dated 10 December 2026 add **29 complete proof
+chapters and overview pages**. The current website contains **527 scoped
+catalogue records, 186 proof chapters and 292 HTML pages**. The catalogue's
+[results overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#new-results)
+links all nine new records with their precise complete or partial status.
+
+- **Gould–Hopper residuals:** irreducibility at both fixed signs in every order
+  and folded degree; exact quadratic-core groups in all orders; full arithmetic
+  groups in folded degrees 3–256; and exact groups in the larger stated regions.
+  The unrestricted arithmetic-group question remains partial.
+  [Complete report and chapter guide](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/gould-hopper-complete-arithmetic.html).
+- **Third geometric derivatives:** all-index irreducibility and complete group
+  classifications for eight fixed cofactors and for cofactors dividing `p−1`
+  or `p+1`, with all four offsets. The exceptional sextic and the even-square
+  alternating cases are explicit; the unrestricted group question remains partial.
+  [Complete infinite families](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/third-geometric-complete-families.html).
+- **Terminating Bateman polynomials:** uniform binary and successor theorems
+  without a binary-exponent cutoff, giving six further complete symmetric-group
+  families. The degree-366 obstruction concerns a proposed local theorem at an
+  odd prime and makes no rational reducibility claim.
+  [Uniform binary theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/bateman-uniform-binary.html)
+  and [successor theorem](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/bateman-uniform-successor.html).
+
+The [completed-family verification guide](scripts/completed_families/README.md)
+records fourteen exact programs and all 23 required input files, with their
+original byte counts and SHA-256 digests. Its runner restores the compressed
+ledgers and checks every input before execution. Both CI workflows require
+these checks in addition to the earlier proof gates. The website publishes
+rendered pages and display assets; the repository retains the build and
+verification inputs.
+
 ## Ore and further polynomial families · 10 December 2026
 
 The [reviewed continuation](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/polynomial-arithmetic-continuation.html)
-adds ten proof chapters and a scope guide. The current website has **518 scoped
+added ten proof chapters and a scope guide. That edition contained **518 scoped
 catalogue records, 157 proof chapters and 263 HTML pages**.
 
 - **Ore scalar pencils:** every coefficient support and rank, including
@@ -56,7 +89,7 @@ for proof checks, source versions and editorial corrections.
 The [revised manuscript](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/selected-polynomial-families.html)
 adds fifteen proof chapters and a scope and verification guide. The catalogue
 in that edition contained 511 scoped entries and 146 proof chapters; the
-continuation below extends it to 518 entries and 157 chapters.
+Ore continuation extended it to 518 entries and 157 chapters.
 
 - Gutkin residuals, order-two Gegenbauer residuals, and Boros–Moll polynomials
   have complete irreducibility and group statements, including the exceptional
