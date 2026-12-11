@@ -1,7 +1,8 @@
 """Render the two preserved uniform-family reports as linked proof chapters.
 
 The reports are kept unchanged in literature/manuscripts.  This renderer only
-adapts heading levels, links, historical catalogue wording, and navigation.
+adapts heading levels, links, historical catalogue wording, and navigation,
+and clarifies the label of one constant leading coefficient in the prose.
 Pandoc is needed for regeneration; it is not needed for the website build.
 """
 
@@ -83,6 +84,7 @@ def render_report(key):
             return 'href="' + (owner + '.html' if owner != slug else '') + '#' + identifier + '"'
 
         body = re.sub(r'href="#([^"]+)"', link, body)
+        body = body.replace("with nonzero constant coefficient", "with nonzero constant leading coefficient")
         body = body.replace("The live catalogue consulted in this round contains 540 entries.",
                             "The report compared its results with a 540-record catalogue snapshot.")
         body = body.replace("The current catalogue contains 540 entries.",
