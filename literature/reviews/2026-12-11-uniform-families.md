@@ -151,8 +151,10 @@ The normalized portrait definitions, complete-section restriction, integral
 disk estimates, grid/codimension argument and parameter thresholds were
 examined in the supplied manuscript. Its local-group and global conditional
 statements are presented with their distinct hypotheses. The uniform theorem
-is retained as an unpublished manuscript claim, rather than being labelled
-as a settled published conjecture.
+retains a provisional review label. Repeated independent checks of the central
+local, geometric and lattice steps found no definite gap, but this review is
+not an exhaustive independent verification of every argument and dependency.
+Its unpublished status is a bibliographic fact, not evidence against the proof.
 
 The four quadratic portraits `(6,3)`, `(6,4)`, `(6,5)` and `(7,3)` have
 independent finite proofs of the groups `S_96`, `S_192`, `S_465` and `S_189`.
