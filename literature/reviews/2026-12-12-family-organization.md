@@ -140,8 +140,8 @@ references**, all citation keys, and rendered mathematics. External URL
 references here are checked as document references, not claimed to have all
 been fetched afresh.
 
-All **72 JavaScript tests** passed. These include the eight new migration tests
-and eleven catalogue tests. The migration tests independently inspect the
+All **73 JavaScript tests** passed. These include the eight new migration tests
+and twelve catalogue tests. The migration tests independently inspect the
 generated pages and verify:
 
 - contiguous source partitions with no gaps or overlaps;
@@ -163,3 +163,10 @@ Local DOM interaction checks supplement these tests. Actual browser layout and
 the complete public file set are checked on the deployed edition; their final
 release status is recorded by the publication workflow rather than assumed by
 this pre-publication review.
+
+The live-browser review identified an HTML-escaping defect in plain-text
+summary inequalities. The follow-up corrects all three summary fields in the
+catalogue, contribution cards, family guides, and both scope-index routes. A
+browser-DOM regression now checks the complete scope and both conclusion texts
+for all 73 selected results, preventing a literal `n<m` or `0<a<b` from being
+interpreted as an HTML element. The mathematical source statements are unchanged.

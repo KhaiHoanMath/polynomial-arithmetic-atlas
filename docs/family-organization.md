@@ -68,7 +68,9 @@ coordinate changes that do not preserve a parameter-power assertion.
 entry has a family, category, selection reason, exact scope, separate
 irreducibility and Galois conclusions, catalogue IDs, and proof links. Do not
 construct this list by mechanically selecting all records with `Proved` in a
-status column.
+status column. The `scope`, `irreducibility`, and `galois` fields are plain
+text; the renderer escapes HTML metacharacters so inequalities such as `n<m`
+remain visible in every summary view.
 
 ## Mathematical boundaries
 

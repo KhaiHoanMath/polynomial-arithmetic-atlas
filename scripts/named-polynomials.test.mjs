@@ -54,7 +54,7 @@ test('new results render the curated whole-family and uniform-scope registry',()
    assert.equal(card.dataset.familyId,h.family);
    assert.equal(card.querySelector('h3').textContent,h.title);
    assert.ok(new URL(card.querySelector('h3 a').href).pathname.endsWith(`/named-polynomials/families/${h.family}.html`));
-   assert.ok(card.querySelector('.family-highlight-scope').textContent.trim(),h.id+' has a visible scope');
+   assert.equal(card.querySelector('.family-highlight-scope').textContent,h.scope,h.id+' preserves the complete scope text');
    assert.equal(card.querySelectorAll('.family-highlight-links a').length,h.proofs.length,h.id+' exposes every selected proof');
    for(const field of ['reason','scope','irreducibility','galois'])assert.ok(h[field]?.trim(),h.id+' states '+field);
    for(const id of h.entryIds)assert.ok(d.getElementById('item-'+id)?.matches('[data-named-entry]'),h.id+' links a real scoped record: '+id);
@@ -232,4 +232,30 @@ test('Borisov links distinguish the complete classification from the earlier off
  }
  assert.ok(entry.querySelector('details a[href*="borisov-powerful-offsets.html"]'));
  assert.ok(current.every(h=>h.includes('/borisov-complete-')));
+});
+
+test('every highlighted scope and conclusion survives browser HTML parsing', async()=>{
+ const pages=new Map();
+ const add=(path,highlight,selector)=>{const items=pages.get(path)??[];items.push({highlight,selector});pages.set(path,items);};
+ for(const h of highlights){
+  add('named-polynomials/contributions.html',h,`[data-highlight-id="${h.id}"]`);
+  add(`named-polynomials/families/${h.family}.html`,h,'.family-current article');
+  add('named-polynomials/scopes.html',h,'tbody tr');
+  add('named-polynomials/notes/uniform-families-scope-index.html',h,'tbody tr');
+ }
+ for(const [path,items] of pages){
+  const page=new JSDOM(await readFile(new URL('dist/'+path,base),'utf8'));
+  try{
+   for(const {highlight:h,selector} of items){
+    const card=[...page.window.document.querySelectorAll(selector)].find(el=>el.querySelector('h3, th a')?.textContent===h.title);
+    assert.ok(card,`${path}: ${h.id} is rendered`);
+    const cells=card.tagName==='TR'?[card.querySelector('th p'),...card.querySelectorAll('td')]:[card.querySelector('p'),...card.querySelectorAll('dd')];
+    assert.equal(cells.length,3,`${path}: ${h.id} has separate scope and conclusion fields`);
+    for(const [i,field] of ['scope','irreducibility','galois'].entries()){
+     assert.equal(cells[i]?.textContent,h[field],`${path}: ${h.id} preserves all ${field} text, including inequalities`);
+     assert.equal(cells[i]?.querySelectorAll('*').length,0,`${path}: ${h.id} plain ${field} text must not become HTML tags`);
+    }
+   }
+  }finally{page.window.close();}
+ }
 });
