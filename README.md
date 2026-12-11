@@ -4,7 +4,7 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 11 December
-2026 contains 76 articles, 120 questions, 493 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 494 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.

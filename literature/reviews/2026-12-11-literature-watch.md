@@ -86,3 +86,30 @@ regressions cover the observed defects:
 This verifies the local repair. A later live scan can still report genuine
 provider failures or backlog, and its result must be assessed from its own
 coverage digest.
+
+## First live run after the repair
+
+[Run 48727439128](https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/actions/runs/48727439128),
+automatically triggered by commit `aa9258c2881533d9ee98ccea78928cf7ae0b041e`,
+completed successfully on 11 December 2026 at 06:23:24 UTC (14:23:24 China
+Standard Time). Both the collection and persistence jobs succeeded. The live
+job passed all 64 tests and reported `complete: true`, **132 requests**,
+**1,353 saved candidate records**, and 29 source/query coverage entries.
+
+The matching [digest at state commit `f2ab3601679594d585fdc9fef57c2fbd5e28704a`](https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/f2ab3601679594d585fdc9fef57c2fbd5e28704a/digest.md)
+has scan time `2026-12-11T06:20:08Z`. All 28 actively checked source/query entries
+were `ok`, including Crossref discovery and journal searches, DOI metadata and
+correction checks, and all three HAL queries. No failed or truncated source was
+reported. The earlier HAL retrieval problem recovered without changes to its
+queries or error handling, and the incomplete-coverage alarm was correctly
+skipped for this completed scan.
+
+The reference checks retain their rotating scope: this run checked **100 of
+183** registered arXiv identifiers, **50 of 340** Crossref DOI metadata records,
+and **50 of 340** Crossref correction lookups. It did not check every registered
+reference in one run. The remaining coverage entry explicitly reports **21
+non-Crossref DOIs as not-covered**, including the three Dagstuhl DataCite
+identifiers; no automatic DataCite update coverage is claimed. Candidate
+collection also remains separate from editorial verification of mathematical
+claims. The successful live result verifies this run, without suppressing
+alarms for any future provider failures.

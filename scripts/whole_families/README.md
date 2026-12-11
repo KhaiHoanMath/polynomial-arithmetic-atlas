@@ -126,9 +126,10 @@ records byte for byte, in addition to requiring every assertion to pass.
 
 ## Atlas supplementary identities
 
-The separate SymPy script below checks the three supplementary proofs added
-by this Atlas edition. It reconstructs the two exceptional Hahn quadratics
-from their terminating hypergeometric sums; checks the centered shape
+The separate SymPy script below checks identities and normalizations in the
+three orthogonal supplements added by this Atlas edition. It reconstructs
+the two exceptional Hahn quadratics from their terminating hypergeometric
+sums; checks the centered shape
 `r=3/2` through degree eight, including its recurrence, split fibers,
 squarefree residual constants and Jacobi–Gegenbauer relation; and compares
 210 radial Zernike factorial expansions with the Jacobi normalization.

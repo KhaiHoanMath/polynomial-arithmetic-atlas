@@ -1,6 +1,6 @@
 # Primary-source and bibliography review — 11 December 2026
 
-This review records the external inputs used when checking the attached complete-family and irreducibility reports. The bibliography changes preserve every existing citation identifier and number. Seven external primary references were added at numbers 510–516, followed by two records for the supplied reports at numbers 517–518. The existing Bullock–Davis, Nagura and Nguyen-Dang Jacobi records were updated within the scopes below.
+This review records the external inputs used when checking the attached complete-family and irreducibility reports. The bibliography changes preserve every existing citation identifier and number. Seven external primary references were added at numbers 510–516, followed by two records for the supplied reports at numbers 517–518. A subsequent related-preprint lead was added at number 519. The existing Bullock–Davis, Nagura and Nguyen-Dang Jacobi records were updated within the scopes below.
 
 The mathematical audit of the attached arguments is separate from bibliographic verification. In particular, an externally cited theorem is credited to its original authors, and a version comparison does not turn an earlier proof audit into an audit of every page of a later version.
 
@@ -85,6 +85,10 @@ The existing Nagura reference, number 491, retains its prime-interval use in the
 
 The version comparison covered Theorems 1.1–1.6, Corollary 1.7, Lemmas 2.2–2.7, Lemmas 3.2–3.3, Theorem 3.4, Lemma 5.11 and Lemma C.1. Their numbering and hypotheses agree between the compared versions; bracketed bibliography numbers changed. This finding preserves the validity of those statement locators. The record distinguishes that comparison from the earlier, specifically scoped proof and certificate audits and does not claim a new full audit of v2.
 
+## Related preprint found by the restored collector
+
+Reference 519 records [Wei Xie’s second Zenodo deposit](https://zenodo.org/records/25076675), dated 11 December 2026; the filename’s `v75` identifies an internal version. Only scoped preprint claims are listed. The Atlas’s proved statuses and proof dependencies are unchanged.
+
 ## Validation scope
 
-The reference identifiers and numbers already present before this change were preserved. New numbers 510–518 were allocated after the previous maximum of 509, without filling old gaps. Only the three existing entries named above and the bibliography’s checked-through date were changed. The content validator checks the complete citation graph, duplicate DOI/arXiv identifiers, URLs, subject indices and escaped mathematical strings. The article edits are confined to capelli-composition and newman-pentanomials; their pre-existing sections and question identifiers remain available. This review does not change a theorem’s catalogue status by itself.
+The reference identifiers and numbers already present before this change were preserved. New numbers 510–519 were allocated after the previous maximum of 509, without filling old gaps. Only the three existing entries named above and the bibliography’s checked-through date were changed. The content validator checks the complete citation graph, duplicate DOI/arXiv identifiers, URLs, subject indices and escaped mathematical strings. The article edits cover `capelli-composition`, `newman-pentanomials` and `orthogonal-families`; their pre-existing sections and question identifiers remain available. This review does not change a theorem’s catalogue status by itself.

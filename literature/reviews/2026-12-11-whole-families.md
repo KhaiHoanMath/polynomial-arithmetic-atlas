@@ -9,7 +9,7 @@ claim.
 
 ## Edition and provenance
 
-The edition contains 76 articles, 120 question records, 493 bibliography records,
+The edition contains 76 articles, 120 question records, 494 bibliography records,
 20 diagrams, 540 scoped catalogue records and 221 proof chapters. There are
 327 rendered HTML pages. The update adds 13 scoped catalogue records and revises
 21 existing records; it does not identify the record count with a count of
@@ -266,7 +266,13 @@ The repository review also diagnosed the most recent incomplete-coverage alert
 from the existing literature collector. Its candidate records had been saved
 successfully. A narrow repair correctly classifies Dagstuhl DOIs as outside
 Crossref coverage and spaces Crossref requests according to its current public
-query limit. All 64 offline collector tests pass. The incomplete-coverage alarm
-and recorded HAL retrieval failures remain visible. The separate
-[operational review](2026-12-11-literature-watch.md) gives the observed logs,
-primary-source documentation and precise verification limits.
+query limit. The automatically triggered
+[live run 48727439128](https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/actions/runs/48727439128)
+then passed all 64 tests, collected **1,353 candidate records in 132 requests**,
+and saved its state successfully. All 28 actively checked source/query entries
+were complete, including the Crossref and HAL queries; that scan explicitly
+marked 21 non-Crossref DOIs outside automatic coverage. The reference checks use rotating
+batches, not a full bibliography review in one run. The incomplete-coverage
+alarm remains in place. The separate
+[operational review](2026-12-11-literature-watch.md#first-live-run-after-the-repair)
+links the exact persisted digest and documents the checked batch sizes.

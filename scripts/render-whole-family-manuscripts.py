@@ -155,7 +155,8 @@ def render_sparse(source_directory):
     source = source.replace("The current Atlas labels its uniform irreducibility assertion as claimed\nin a supplied manuscript.", "The earlier Atlas attributed its uniform irreducibility assertion to a supplied manuscript.")
     source = source.replace("necklace polynomials and their logarithmic derivatives", "necklace polynomials and their higher normalized derivatives")
     source = source.replace("Atlas already reports", "Atlas previously reported")
-    process = subprocess.run(["pandoc", "--from=markdown+tex_math_single_backslash", "--to=html5", "--mathjax", "--wrap=none"], input=source, text=True, capture_output=True, check=True)
+    source = source.replace("first-in-the-\nliterature priority", "historical priority")
+    process = subprocess.run(["pandoc", "--from=markdown+tex_math_single_backslash+autolink_bare_uris", "--to=html5", "--mathjax", "--wrap=none"], input=source, text=True, capture_output=True, check=True)
     if process.stderr.strip():
         raise ValueError(process.stderr)
     raw = process.stdout

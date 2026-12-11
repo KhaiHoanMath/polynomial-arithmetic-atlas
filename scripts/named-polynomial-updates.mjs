@@ -522,7 +522,7 @@ export async function applyNamedUpdates(context){
   }
   const file='named-polynomials.html';
   const html=context.pages[file]();
-  // Derive the review totals from the final catalogue, after every scoped update.
+  // Derive both displayed status tables from the final catalogue, after every scoped update.
   const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
   const counts={irr:Object.fromEntries(statuses.map(s=>[s,0])),gal:Object.fromEntries(statuses.map(s=>[s,0]))};
   const records=[...html.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)];
@@ -698,11 +698,12 @@ export async function applyNamedUpdates(context){
     <nav class="named-group-nav" aria-label="Jump to results by scope">${jumps}</nav>
     <div class="named-result-groups">${sections}</div>
   </details>`;
-  context.pages[file]=()=>once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
-
   const table=`<table><caption>Determinations in the stated scope</caption><thead><tr><th>Status</th><th>Irreducibility / factorization</th><th>Galois group</th></tr></thead><tbody>${statuses.map(s=>`<tr><th scope="row">${s}</th><td>${counts.irr[s]}</td><td>${counts.gal[s]}</td></tr>`).join('')}<tr><th scope="row">Total</th><td>${records.length}</td><td>${records.length}</td></tr></tbody></table>`;
+  const tablePattern=/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/;
+  const indexedCatalogue=once(html,/<div class="container named-page">/,opening=>opening+index,'catalogue update index');
+  context.pages[file]=finishedPage(once(indexedCatalogue,tablePattern,table,'catalogue determination totals'));
   const review=context.pages['named-polynomials/review.html']();
-  context.pages['named-polynomials/review.html']=()=>once(review,/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/,table,'current determination totals');
+  context.pages['named-polynomials/review.html']=finishedPage(once(review,tablePattern,table,'review determination totals'));
 }
 
 async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){

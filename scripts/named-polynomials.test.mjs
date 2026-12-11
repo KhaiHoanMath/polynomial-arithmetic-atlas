@@ -63,14 +63,20 @@ test('new results distinguish whole families, subfamilies and partial records',(
  assert.equal(targets.get('item-yamamura-logarithmic-taylor'),'partial-results');
 });
 
-test('review totals agree with the final scoped catalogue',async()=>{
+test('catalogue and review status tables agree with every final scoped entry',async()=>{
+ assert.equal(rows.length,540,'the current edition contains 540 scoped records');
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
- const caption=[...review.window.document.querySelectorAll('caption')].find(e=>e.textContent==='Determinations in the stated scope');
- assert.ok(caption,'the review includes its determination table');
- for(const row of caption.closest('table').querySelectorAll('tbody tr')){
-  const [status,ir,g]=[...row.children].map(e=>e.textContent.trim());
-  assert.equal(Number(ir),status==='Total'?rows.length:rows.filter(r=>r.irStatus===status).length,`${status}: irreducibility`);
-  assert.equal(Number(g),status==='Total'?rows.length:rows.filter(r=>r.gStatus===status).length,`${status}: Galois group`);
+ const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
+ for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
+  const captions=[...document.querySelectorAll('caption')].filter(e=>e.textContent==='Determinations in the stated scope');
+  assert.equal(captions.length,1,`${label} includes one determination table`);
+  const displayed=[...captions[0].closest('table').querySelectorAll('tbody tr')];
+  assert.deepEqual(displayed.map(row=>row.children[0].textContent.trim()),statuses,`${label}: every status appears once`);
+  for(const row of displayed){
+   const [status,ir,g]=[...row.children].map(e=>e.textContent.trim());
+   assert.equal(Number(ir),status==='Total'?rows.length:rows.filter(r=>r.irStatus===status).length,`${label}, ${status}: irreducibility`);
+   assert.equal(Number(g),status==='Total'?rows.length:rows.filter(r=>r.gStatus===status).length,`${label}, ${status}: Galois group`);
+  }
  }
  review.window.close();
 });
