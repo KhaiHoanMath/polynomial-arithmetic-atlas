@@ -1,0 +1,130 @@
+<span id="uniform-methods-verification-theorem"></span>
+<aside class="named-latest-result"><p><strong>Current reproduction commands.</strong> Use the <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">repository verification guide</a> and its <code>run_certificates.py</code> entry point. The package inventory and commands below describe the supplied source archive, including its original build script and assembled PDF. Those archive-root paths are historical; the repository preserves the manuscript sources and verification inputs in the layout documented by the guide. Complete finite proof inputs and illustrative identity checks have separate roles.</p></aside>
+<p class="named-proof-overview"><a href="uniform-methods-overview.html">Report overview</a> · Chapter 13.</p>
+<h2 id="uniform-methods-verification-verification-provenance-and-reproducibility">Verification, provenance, and reproducibility</h2>
+<h3 id="uniform-methods-verification-what-this-round-adds">1. What this round adds</h3>
+<p>The comparison is with the earlier complete-family reports described in the supplied attachment, especially the 103-page report. Those reports already contained many generic-parameter theorems. Their existence is not counted as a new result here. The additional scopes proved in this report are the following.</p>
+<ul>
+<li>The all-degree numerical Laguerre classification is extended from the earlier band through 50, and beyond the October 2026 preprint’s band through 1000, to every integral parameter from 0 through 1806. The negative band down to \(-1806\) is completely classified as well.</li>
+<li>Necklace results now include all indices at every coprime integer level under the supported-exponent condition, all power substitutions at the stated nonunit coprime levels, and the large-level theorem with its exact exceptions. The prime-power index classification and ternary exponent extension are proved uniformly.</li>
+<li>The symmetric-pencil criterion and the positive nonsymmetric-pencil criterion are if-and-only-if theorems. Their arithmetic application fixes continuous dual Hahn or Wilson shape pairs on each of 57 rational sum lines, with difference of absolute value at most one. Every line supplies infinitely many fixed pairs, and no degree is omitted.</li>
+<li>The Newton-parameter arguments fix more shapes than the preceding generic theorems. Every singular shape in the stated Hahn, q-Hahn, little q-Jacobi, Jacobi, and continuous Hahn families is explicitly factored.</li>
+<li>Several q-families now have a complete numerical-base classification, including roots of unity under the specified polynomial continuation. The big q-Hermite Laurent argument applies to every complex base that is not a root of unity, with the zero base handled separately.</li>
+<li>Translation upgrades multiple Hermite and connected graph families to every rational substitution. The one-moving-potential graph theorem classifies the fixed and moving factors for every matrix and vertex.</li>
+</ul>
+<p>These statements concern their displayed coefficient fields. A theorem over \(\mathbb C(b)\) is a complete theorem with \(b\) independent; it is not an assertion about every number substituted for \(b\). Likewise, the finite numerical Laguerre band is not a proof for all unbounded integral parameters. The original Fubini/Eulerian problem is not claimed to be solved by these results.</p>
+<h3 id="uniform-methods-verification-which-calculations-are-proof-certificates">2. Which calculations are proof certificates</h3>
+<p>The positive Laguerre proof first reduces every possible factor in every degree to explicitly bounded arithmetic sets. Its principal verifier then regenerates these sets, rather than assuming that a supplied list is exhaustive. It uses only exact integer arithmetic and the Python standard library. It verifies primality of the prime witnesses, recomputes every Newton-polygon exclusion, and checks the final integer-root candidates by exact modular evaluation.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Positive-parameter certificate</th>
+<th style="text-align: right;">Checked count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>41-smooth integers below the published complete bound</td>
+<td style="text-align: right;">2,026,471</td>
+</tr>
+<tr class="even">
+<td>Consecutive 41-smooth pairs</td>
+<td style="text-align: right;">869</td>
+</tr>
+<tr class="odd">
+<td>Candidate triples with factor degree 2 through 6</td>
+<td style="text-align: right;">2,007,108</td>
+</tr>
+<tr class="even">
+<td>Triples excluded by an exact prime witness</td>
+<td style="text-align: right;">1,986,005</td>
+</tr>
+<tr class="odd">
+<td>Triples excluded by a Newton polygon</td>
+<td style="text-align: right;">21,103</td>
+</tr>
+<tr class="even">
+<td>Initial possible linear-factor index pairs</td>
+<td style="text-align: right;">123,203</td>
+</tr>
+<tr class="odd">
+<td>Final integer-root candidates evaluated nonzero</td>
+<td style="text-align: right;">311</td>
+</tr>
+<tr class="even">
+<td>Shifted prime-product blocks</td>
+<td style="text-align: right;">295,970</td>
+</tr>
+</tbody>
+</table>
+<p>The independent positive-parameter replay uses Legendre factorial valuations, rational slopes, and a separately constructed sieve. It checks all 21,103 local certificates and all 295,970 blocks. The smallest prime margin in the latter calculation is 86. The principal verifier also checks the large-prime witnesses and all linear-root reductions.</p>
+<p>For negative parameters, the identity in that chapter leaves only the finite triangle \(n\ge2\), \(r\ge0\), \(n+r\le1805\). The generator and independent replay use different orientations of the Newton polygon and different algorithms for the permitted factor-degree sums. Every pair and every supplied prime are checked.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Negative-parameter certificate</th>
+<th style="text-align: right;">Checked count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Complete triangle</td>
+<td style="text-align: right;">1,628,110</td>
+</tr>
+<tr class="even">
+<td>Prime witnesses replayed</td>
+<td style="text-align: right;">6,184,009</td>
+</tr>
+<tr class="odd">
+<td>Cases settled by Newton polygons alone</td>
+<td style="text-align: right;">1,627,861</td>
+</tr>
+<tr class="even">
+<td>Cases finished by positivity or the cubic argument</td>
+<td style="text-align: right;">244</td>
+</tr>
+<tr class="odd">
+<td>Explicit final cases</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>The five final cases are settled by four exact consecutive-integer root brackets, using the proved uniqueness of the real root, and one complete irreducibility certificate modulo 23. All these verifiers use only standard-library integer arithmetic. No floating-point root estimates, probabilistic primality tests, or general-purpose factorization answers are proof inputs.</p>
+<p>The q-family, fixed-shape, balanced-shape, and necklace computations are different: they are optional exact diagnostics for the formulas and exceptional factors. The infinite theorems are proved algebraically in the text and do not depend on finite factorization experiments. The diagnostic scripts state their SymPy or python-flint dependency.</p>
+<h3 id="uniform-methods-verification-replaying-the-certificates">3. Replaying the certificates</h3>
+<p>The archive preserves the relative directory structure <code>classical/extension_1806</code>, <code>combinatorial</code>, <code>algebraic</code>, and <code>root</code>. After extraction, run the following commands from its top directory.</p>
+<div class="sourceCode" id="uniform-methods-verification-cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="uniform-methods-verification-cb1-1"><a href="#uniform-methods-verification-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> classical/extension_1806/verify_laguerre_classification.py</span>
+<span id="uniform-methods-verification-cb1-2"><a href="#uniform-methods-verification-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> classical/extension_1806/audit_laguerre_independently.py</span>
+<span id="uniform-methods-verification-cb1-3"><a href="#uniform-methods-verification-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-O2</span> <span class="dt">\</span></span>
+<span id="uniform-methods-verification-cb1-4"><a href="#uniform-methods-verification-cb1-4" aria-hidden="true" tabindex="-1"></a>  combinatorial/replay_negative_laguerre.cpp <span class="at">-o</span> replay_negative</span>
+<span id="uniform-methods-verification-cb1-5"><a href="#uniform-methods-verification-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./replay_negative</span> root/negative_laguerre_1806.tsv 1806</span>
+<span id="uniform-methods-verification-cb1-6"><a href="#uniform-methods-verification-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> combinatorial/negative_laguerre_five.py</span>
+<span id="uniform-methods-verification-cb1-7"><a href="#uniform-methods-verification-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> classical/verify_balanced_cdh_exception.py</span></code></pre></div>
+<p>Python 3.10 or later and a C++17 compiler suffice. Do not pass Python’s <code>-O</code> option: some independent verifiers deliberately use assertions and reject optimized execution. The positive verifier writes a report with <code>"status": "PASS"</code> only after all its checks succeed. The independent negative replay asserts the complete counts and the precise five-case residual list. The five-case verifier then certifies each residual.</p>
+<p>The source archive contains the proof chapters, the assembled Markdown and LaTeX, the final certificate data, the verification programs, and the recorded verification outputs. Optional witness-generation programs are identified separately; their factorization dependency is not needed to verify the supplied certificates. A SHA-256 manifest records the exact files. Earlier intermediate bounds are not needed and are omitted.</p>
+<p>The assembled PDF can be regenerated from the included LaTeX with a Unicode-capable TeX engine. The build script also regenerates the LaTeX from the chapter Markdown using Pandoc. The mathematical content of the Markdown, LaTeX, and PDF is the same.</p>
+<h3 id="uniform-methods-verification-primary-sources-and-the-role-of-each-input">4. Primary sources and the role of each input</h3>
+<p>The proof chapters cite definitions and exact theorem numbers near their use. The following consolidated list makes the logical dependencies explicit.</p>
+<ol type="1">
+<li><strong>Shanta Laishram and T. N. Shorey, <em>Extensions of Schur’s irreducibility results</em>, 2011.</strong> Theorem 1 supplies the numerical Laguerre classification through parameter 50. Theorem 2 excludes factor degrees \(k\ge2\) when \(a\le5k\). <a href="https://arxiv.org/pdf/1306.0754" class="uri">https://arxiv.org/pdf/1306.0754</a>.</li>
+<li><strong>Shanta Laishram and T. N. Shorey, <em>Greatest prime divisor of a product of consecutive integers</em>, Acta Arithmetica 120 (2005).</strong> Theorem 1(a) gives the explicit \(2k\) prime bound used in the unbounded-degree reduction. <a href="https://www.impan.pl/shop/en/publication/transaction/download/product/82021" class="uri">https://www.impan.pl/shop/en/publication/transaction/download/product/82021</a>.</li>
+<li><strong>D. H. Lehmer, <em>On a problem of Størmer</em>, Illinois Journal of Mathematics 8 (1964), 57–79.</strong> Table A gives the exhaustive bound and count for consecutive 41-smooth integers. This is the external completeness input for the smooth-number enumeration; the verifier regenerates all pairs below that bound. <a href="https://doi.org/10.1215/ijm/1256067456" class="uri">https://doi.org/10.1215/ijm/1256067456</a>.</li>
+<li><strong>P. Erdős and J. L. Selfridge, <em>The product of consecutive integers is never a power</em>, Illinois Journal of Mathematics 19 (1975), 292–301.</strong> Theorem 1 gives the primitive valuation vector of the constant terms used by the norm-degree argument. <a href="https://www.renyi.hu/~p_erdos/1975-46.pdf" class="uri">https://www.renyi.hu/~p_erdos/1975-46.pdf</a>.</li>
+<li><strong>Das, Dutta, Laishram and Nair, arXiv:2610.10614v1, 7 October 2026.</strong> Theorem 1.1 states the preceding all-degree Laguerre range through parameter 1000. It is used for comparison, not as an unchecked proof dependency. The present local reductions and certificate verifications are given independently. <a href="https://arxiv.org/abs/2610.10614" class="uri">https://arxiv.org/abs/2610.10614</a>.</li>
+<li><strong>M. Mazur and B. V. Petrenko, <em>Generalizations of Arnold’s version of Euler’s theorem for matrices</em>, Japanese Journal of Mathematics 5 (2010), 183–189.</strong> The trace congruence for necklace polynomials is classical. The chapter reproduces its integer-matrix proof before using it to exclude powers in a root field. <a href="https://people.math.binghamton.edu/mazur/papers/pub5.pdf" class="uri">https://people.math.binghamton.edu/mazur/papers/pub5.pdf</a>.</li>
+<li><strong>E. S. Selmer, <em>On the irreducibility of certain trinomials</em>, Mathematica Scandinavica 4 (1956), 287–302.</strong> This is the classical trinomial background for the prime-power necklace discussion. Equation (10.3), p. 300, already implies the odd-flat square obstruction used here; its elementary coefficient proof is reproduced. The even-index companion and the trace/norm combination are also proved explicitly. <a href="https://doi.org/10.7146/math.scand.a-10478" class="uri">https://doi.org/10.7146/math.scand.a-10478</a>.</li>
+<li><strong>A. Schinzel, <em>Solved and unsolved problems on polynomials</em>, Banach Center Publications 34 (1995), 149–159.</strong> The opening theorem states the characteristic-zero binomial criterion, including the exceptional fourth-power condition. The necklace proof uses this precise signed criterion. <a href="https://bibliotekanauki.pl/articles/1359644.pdf" class="uri">https://bibliotekanauki.pl/articles/1359644.pdf</a>.</li>
+<li><strong>Elizabeth Rowlinson, <em>New proofs for two theorems of Capelli</em>, Canadian Mathematical Bulletin 7 (1964), 431–433.</strong> The composition criterion transfers binomial irreducibility in a root field to polynomial composition. <a href="https://doi.org/10.4153/CMB-1964-042-9" class="uri">https://doi.org/10.4153/CMB-1964-042-9</a>.</li>
+<li><strong>Shanta Laishram, <em>On the Galois groups of generalized Laguerre Polynomials</em>, Hardy–Ramanujan Journal 37 (2014), 8–12.</strong> Theorem 1.1 and its proof supply the fractional-parameter primitivity input. The omitted small alternating-group case is corrected by a direct discriminant and Eisenstein calculation in this report. <a href="https://hrj.episciences.org/1317/pdf" class="uri">https://hrj.episciences.org/1317/pdf</a>.</li>
+<li><strong>Shanta Laishram, Saranya G. Nair and T. N. Shorey, <em>Irreducibility of extensions of Laguerre polynomials</em>, arXiv:1901.01072.</strong> Theorem 2 gives \(S_n\) for all the half-integral parameters used here, with one explicitly stated exception. The associated exceptional continuous dual Hahn cubic is resolved directly in this report. <a href="https://arxiv.org/pdf/1901.01072" class="uri">https://arxiv.org/pdf/1901.01072</a>.</li>
+<li><strong>P. Banerjee, M. Filaseta, C. Finch and J. Leidy, <em>On classifying Laguerre polynomials which have Galois group the alternating group</em>, Journal de Théorie des Nombres de Bordeaux 25 (2013), 1–30.</strong> The introduction records the exact classical Schur assertions at parameters 0 and 1 used by the balanced-shape proof. <a href="https://www.numdam.org/article/JTNB_2013__25_1_1_0.pdf" class="uri">https://www.numdam.org/article/JTNB_2013__25_1_1_0.pdf</a>.</li>
+<li><strong>R. Koekoek and R. F. Swarttouw, <em>The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue</em>, report 98-17.</strong> The cited finite sums, recurrences, limits, and changes of normalization define the named families. Irreducibility and composition arguments are supplied in this report. <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf" class="uri">https://tudelft.roelofkoekoek.nl/documents/as98.pdf</a>.</li>
+<li><strong>NIST Digital Library of Mathematical Functions</strong>, §§17.6, 18.5, 18.20, and 18.27. These supply standard finite-sum and terminating hypergeometric identities used to check the explicit normalizations and singular-parameter shifts. <a href="https://dlmf.nist.gov/17.6" class="uri">https://dlmf.nist.gov/17.6</a>, <a href="https://dlmf.nist.gov/18.5" class="uri">https://dlmf.nist.gov/18.5</a>, <a href="https://dlmf.nist.gov/18.20" class="uri">https://dlmf.nist.gov/18.20</a>, <a href="https://dlmf.nist.gov/18.27" class="uri">https://dlmf.nist.gov/18.27</a>.</li>
+<li><strong>Polynomial Arithmetic Atlas, multiple-polynomial proof note.</strong> The base multiple-Hermite irreducibility argument is reproduced with attribution. The rational-substitution extension is proved here by the independent common-translation lemma. <a href="multiple.html#proof-multiple--absolute-irreducibility-and-complete-arithmetic-groups" class="uri">multiple.html#proof-multiple--absolute-irreducibility-and-complete-arithmetic-groups</a>.</li>
+<li><strong>T. S. Motzkin and O. Taussky, <em>Pairs of matrices with property L</em>, Transactions of the American Mathematical Society 73 (1952), 108–114.</strong> The Hermitian property-L commutativity theorem is the classical antecedent of the elementary real-symmetric trace argument reproduced in the pencil chapter. See also the exact statement in Kopáček, <em>On pairs of matrices with property L</em>, Theorem 1. <a href="https://doi.org/10.1090/S0002-9947-1952-0049855-8" class="uri">https://doi.org/10.1090/S0002-9947-1952-0049855-8</a>; <a href="https://www.dml.cz/bitstream/handle/10338.dmlcz/105126/CommentatMathUnivCarol_008-1967-3_8.pdf" class="uri">https://www.dml.cz/bitstream/handle/10338.dmlcz/105126/CommentatMathUnivCarol_008-1967-3_8.pdf</a>.</li>
+<li><strong>V. Spiridonov and A. Zhedanov, <em>Zeros and orthogonality of the Askey–Wilson polynomials for q a root of unity</em>, Duke Mathematical Journal 89 (1997), 283–305.</strong> Equations (1.6)–(1.10) fix the monic recurrence and normalization; (2.4)–(2.5) give the classical Chebyshev block constant. That constant is also derived directly from the finite sum in the Askey–Wilson chapter. Irreducibility of every block and residual follows from the proved fixed-base big q-Hermite theorem and monic specialization. <a href="https://arxiv.org/pdf/q-alg/9605034" class="uri">https://arxiv.org/pdf/q-alg/9605034</a>.</li>
+<li><strong>I. Schur, <em>Arithmetische Eigenschaften der Potenzsummen einer algebraischen Gleichung</em>, Compositio Mathematica 4 (1937), 432–444.</strong> Theorems I–II, p. 433, give the relevant power-sum congruences; Section 2, pp. 435–437, supplies the formal Euler-product proof. Schur explicitly credits W. Jänichen’s 1921 antecedent. The necklace chapter includes the same classical proof in integer-matrix notation. <a href="https://www.numdam.org/item/CM_1937__4__432_0.pdf" class="uri">https://www.numdam.org/item/CM_1937__4__432_0.pdf</a>.</li>
+<li><strong>P. Banerjee and A. Kundu, <em>On an irreducibility question concerning palindromic non-cyclotomic 0,1-polynomials</em>, INTEGERS 24 (2024), A71.</strong> Theorem 3, p. 5, and its proof give the even-degree mod-4 obstruction behind the even necklace companion lemma. The application to the specific odd polynomial and its quadratic companion is proved in full in this report. <a href="https://math.colgate.edu/~integers/y71/y71.pdf" class="uri">https://math.colgate.edu/~integers/y71/y71.pdf</a>.</li>
+</ol>
+<p>No general historical-priority claim is made for these deductions. The precise contribution is the proved collection of complete scopes above, together with all exceptional factorizations and reproducible arithmetic certificates.</p>
+<h2 id="uniform-methods-verification-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

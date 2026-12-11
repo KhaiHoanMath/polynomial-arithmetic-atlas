@@ -1,0 +1,368 @@
+<span id="necklace-level-compositions-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-methods-overview.html">Report overview</a> · Chapter 4.</p>
+<h2 id="necklace-level-compositions-uniform-necklace-irreducibility-and-the-exact-prime-power-classification">Uniform necklace irreducibility and the exact prime-power classification</h2>
+<h3 id="necklace-level-compositions-exact-scope-and-main-theorem">Exact scope and main theorem</h3>
+<p>Put <span class="named-equation">\[
+P_N(X)=\sum_{a\mid N}\mu(a)X^{N/a}.
+\]</span> Thus \(P_N/N\) is the usual necklace polynomial, while \(P_N\) is its integral numerator. For a prime \(p\) and \(r\geq1\), <span class="named-equation">\[
+P_{p^r}(X)=X^{p^r}-X^{p^{r-1}}.
+\]</span></p>
+<p>A uniform statement proved here applies to indices with arbitrarily many distinct prime factors.</p>
+<p><strong>Main uniform theorem.</strong> Let \(N\geq2\), let \(q\) be prime, and let \(e\geq0\). If <span class="named-equation">\[
+ q\nmid N\qquad\text{or}\qquad q^{2^e}\geq2^{\omega(N)},
+\]</span> then both \(P_N(X^u)-q^{2^e}\) and \(P_N(X^u)+q^{2^e}\) are irreducible over \(\mathbb Q\) for every \(u\geq1\), apart from the following exact dyadic exceptions: \(N=2^r,q=2\), with the negative constant at \(e=0\), or the positive constant at \(e=2\) when \(2^{r-1}u\) is even. Here \(\omega(N)\) is the number of distinct prime divisors of \(N\). Every exceptional irreducible factor is displayed in Theorem 1 below.</p>
+<p>In particular, <span class="named-equation">\[
+ \boxed{P_N(X^u)\pm2^{2^e}\text{ is irreducible for every odd }N>1,
+        \text{ every }u\geq1,\text{ and every }e\geq0.}
+\]</span> Section 8 proves this theorem uniformly. The next theorem supplies the complete classification at every prime-power index, including the even indices and every exceptional irreducible factor.</p>
+<p><strong>Theorem 1.</strong> Let \(p,q\) be any primes, let \(r,u\geq1\), and let \(e\geq0\). Set <span class="named-equation">\[
+d=p^{r-1}u,\qquad C=q^{2^e}.
+\]</span> The complete irreducibility classification over \(\mathbb Q\) of both polynomials <span class="named-equation">\[
+P_{p^r}(X^u)-C=X^{pd}-X^d-C,
+\qquad
+P_{p^r}(X^u)+C=X^{pd}-X^d+C
+\]</span> is as follows.</p>
+<ol type="1">
+<li><p>If \(p\) is odd, both polynomials are irreducible, for every choice of \(q,r,u,e\).</p></li>
+<li><p>If \(p=2\), the polynomial with negative constant term is irreducible except when \(q=2,e=0\). In that exception its complete irreducible factorization is <span class="named-equation">\[
+X^{2d}-X^d-2=(X^d-2)
+\prod_{\substack{a\mid2d\\a\nmid d}}\Phi_a(X).
+\]</span></p></li>
+<li><p>If \(p=2\), the polynomial with positive constant term is irreducible except when \(q=2,e=2\) and \(d\) is even. In that exception:</p>
+<ul>
+<li>if \(d=2v\) with \(v\) odd, the complete irreducible factorization is <span class="named-equation">\[
+X^{4v}-X^{2v}+16
+ =(X^{2v}-3X^v+4)(X^{2v}+3X^v+4);
+\]</span></li>
+<li>if \(d=4h\), the complete irreducible factorization is <span class="named-equation">\[
+X^{8h}-X^{4h}+16
+ =(X^{4h}-3X^{2h}+4)
+  (X^{2h}-X^h+2)(X^{2h}+X^h+2).
+\]</span></li>
+</ul></li>
+</ol>
+<p>Every displayed factor is irreducible. There are no implicit lower bounds, exceptional prime lists, or finite verification assumptions in this theorem.</p>
+<p>The new uniform step, beyond the previously supplied dyadic and cubic cases, treats every odd prime \(p\) at once. The same argument actually treats every odd integer in place of \(p\). The dyadic boundary is included with a complete factorization so that the statement covers all prime-power indices without an omitted prime.</p>
+<h3 id="necklace-level-compositions-the-two-composition-facts-used">1. The two composition facts used</h3>
+<p>Let \(f\in\mathbb Q[Y]\) be irreducible, let \(\alpha\) be a root, and put \(K=\mathbb Q(\alpha)\). Capelli’s composition lemma says <span class="named-equation">\[
+f(X^v)\text{ is irreducible over }\mathbb Q
+\quad\Longleftrightarrow\quad
+X^v-\alpha\text{ is irreducible over }K.
+\]</span> The binomial criterion in characteristic zero says that \(X^v-\alpha\) is irreducible precisely when <span class="named-equation">\[
+\alpha\notin K^\ell\quad\text{for every prime }\ell\mid v,
+\]</span> and additionally <span class="named-equation">\[
+\alpha\notin-4K^4\quad\text{if }4\mid v.
+\]</span> In particular, proving that neither \(\alpha\) nor \(-\alpha\) is a square excludes both the square obstruction and the last obstruction, since <span class="named-equation">\[
+\alpha=-4\gamma^4\implies-\alpha=(2\gamma^2)^2.
+\]</span></p>
+<p>If \(N_{K/\mathbb Q}(\alpha)=\pm q^k\), an equality \(\alpha=\beta^\ell\) forces \(\ell\mid k\), by taking the \(q\)-adic valuation of the norm. When \(k=2^e\), this excludes every odd prime \(\ell\).</p>
+<p>We also use the following particularly convenient consequence. If \(f\) is monic irreducible and \(|f(0)|\) is prime, then \(f(X^v)\) is irreducible for every \(v\geq1\). Indeed, for \(\beta^v=\alpha\), set <span class="named-equation">\[
+h=[\mathbb Q(\beta):\mathbb Q(\alpha)]\leq v.
+\]</span> Norms give <span class="named-equation">\[
+N_{\mathbb Q(\beta)/\mathbb Q}(\beta)^v
+ =N_{K/\mathbb Q}(\alpha)^h.
+\]</span> The valuation at the prime \(|f(0)|\) gives \(v\mid h\), hence \(h=v\). Therefore \([\mathbb Q(\beta):\mathbb Q]=v\deg f\), as required. This argument includes the exceptional fourth-power condition automatically.</p>
+<h3 id="necklace-level-compositions-irreducibility-of-the-seed-trinomials">2. Irreducibility of the seed trinomials</h3>
+<p><strong>Lemma 2.</strong> Let \(q\) be prime, \(k\geq1\), and \(n\geq2\). The polynomials <span class="named-equation">\[
+Y^n-Y+q^k,\qquad Y^n-Y-q^k
+\]</span> are irreducible over \(\mathbb Q\), with the sole exception <span class="named-equation">\[
+q=2,\quad k=1,\quad n\text{ even},\quad Y^n-Y-2.
+\]</span> In that exception the quotient <span class="named-equation">\[
+R_n(Y)=\frac{Y^n-Y-2}{Y+1}
+\]</span> is monic irreducible with constant term \(-2\).</p>
+<p><strong>Proof.</strong> First suppose \(q^k>2\). If \(|z|\leq1\), then <span class="named-equation">\[
+|z^n-z|\leq|z|^n+|z|\leq2<q^k.
+\]</span> Thus all roots of either polynomial lie strictly outside the closed unit disk. If the polynomial factored nontrivially in \(\mathbb Z[Y]\), both monic factors would have nonzero integer constant terms of absolute value greater than one. Since their product is \(\pm q^k\), both constants would be divisible by \(q\). Modulo \(q\), their product would therefore be divisible by \(Y^2\). This is impossible because <span class="named-equation">\[
+Y^n-Y\pmod q
+\]</span> has a simple zero at \(Y=0\).</p>
+<p>Suppose \(q^k=2\). No root has modulus less than one. For \(Y^n-Y-2\), a unit-modulus root must satisfy \(|z+2|=1\), forcing \(z=-1\); this is a root exactly when \(n\) is even. For \(Y^n-Y+2\), a unit-modulus root must satisfy \(|z-2|=1\), forcing \(z=1\), which is not a root. Hence the preceding factor-constant argument applies except to the indicated even-degree negative-constant polynomial.</p>
+<p>In that remaining case \(-1\) is a simple root, because the derivative there is \(-n-1\ne0\), and every other root lies strictly outside the unit disk. The quotient \(R_n\) has constant term \(-2\). A factorization of \(R_n\) would give two nonzero integer constants of absolute value greater than one whose product has absolute value two, a contradiction. \(\square\)</p>
+<p>This elementary argument reproduces the relevant seed irreducibility result; compare Koley–Reddy, Theorem 2, for the prime-power-constant trinomials. No unproved seed irreducibility is being assumed.</p>
+<h3 id="necklace-level-compositions-a-coefficient-obstruction-to-squares-in-odd-degree">3. A coefficient obstruction to squares in odd degree</h3>
+<p><strong>Lemma 3.</strong> Let \(n\geq3\) be odd, let \(c\in\mathbb Z\), and suppose <span class="named-equation">\[
+f(Y)=Y^n-Y-c
+\]</span> is irreducible. If \(\alpha\) is a root and \(K=\mathbb Q(\alpha)\), then neither \(\alpha\) nor \(-\alpha\) is a square in \(K\).</p>
+<p><strong>Proof.</strong> Suppose \(\alpha=\beta^2\) with \(\beta\in K\). The element \(\beta\) is integral, and \(\mathbb Q(\beta)=K\), since \(\alpha=\beta^2\) generates \(K\). Let \(g\in\mathbb Z[X]\) be its monic minimal polynomial, of degree \(n\). The roots give <span class="named-equation">\[
+f(X^2)=-g(X)g(-X).
+\]</span> Write <span class="named-equation">\[
+g(X)=A(X^2)+XB(X^2),
+\qquad A,B\in\mathbb Z[Y].
+\]</span> Then <span class="named-equation">\[
+Y^n-Y-c=YB(Y)^2-A(Y)^2.\tag{1}
+\]</span> In characteristic two, the even-power terms of the right side come entirely from \(A(Y)^2\), and the odd-power terms entirely from \(YB(Y)^2\). Since \(n\) is odd, comparison with the left side shows <span class="named-equation">\[
+A(Y)\equiv A(0)\pmod2,\qquad
+B(Y)\equiv Y^{(n-1)/2}+1\pmod2.
+\]</span> In particular \(A'(0)\) is even and \(B(0)\) is odd. Comparing the coefficient of \(Y\) in (1) gives <span class="named-equation">\[
+-1=B(0)^2-2A(0)A'(0)\equiv1\pmod4,
+\]</span> a contradiction.</p>
+<p>The element \(-\alpha\) has irreducible minimal polynomial <span class="named-equation">\[
+-f(-Y)=Y^n-Y+c,
+\]</span> which has exactly the same form. The same argument applies. \(\square\)</p>
+<p>The calculation is related to Selmer’s classical method for \(f(X^2)\). Here the entire special case needed for arbitrary odd seed degree has been proved, including even constant terms; it is not inferred from numerical checks.</p>
+<p><strong>Corollary 4.</strong> For every odd \(n\geq3\), every prime \(q\), every \(e\geq0\), and every \(v\geq1\), both <span class="named-equation">\[
+X^{nv}-X^v-q^{2^e},\qquad
+X^{nv}-X^v+q^{2^e}
+\]</span> are irreducible over \(\mathbb Q\).</p>
+<p><strong>Proof.</strong> Lemma 2 proves seed irreducibility. Norms exclude every odd-prime power in the root field. Lemma 3 excludes squares of either sign, and hence the exceptional fourth-power condition. Capelli’s criterion proves the conclusion for every \(v\). \(\square\)</p>
+<p>This proves Theorem 1 for every odd prime \(p\), after taking \(n=p\) and \(v=d\).</p>
+<h3 id="necklace-level-compositions-the-dyadic-prime-and-every-exceptional-factor">4. The dyadic prime and every exceptional factor</h3>
+<p>For completeness, we prove the precise quadratic cases needed for Theorem 1, rather than invoking the previously supplied full integer-level classification.</p>
+<p>Consider <span class="named-equation">\[
+f_-(Y)=Y^2-Y-q^{2^e}.
+\]</span> By Lemma 2 it is irreducible except for \(q=2,e=0\). In an irreducible case a root \(\alpha\) has norm \(-q^{2^e}<0\). Therefore neither \(\alpha\) nor \(-\alpha\) is a square, since the degree is even. Odd-prime powers are excluded by the norm valuation, so all \(f_-(X^d)\) are irreducible. In the exceptional case <span class="named-equation">\[
+f_-(X^d)=(X^d-2)(X^d+1).
+\]</span> The first factor is Eisenstein at two, and the exact cyclotomic factorization of the second is the product in Theorem 1.</p>
+<p>Next consider <span class="named-equation">\[
+f_+(Y)=Y^2-Y+q^{2^e}.
+\]</span> It is irreducible by Lemma 2. Its root field \(K\) is imaginary quadratic, and a root \(\alpha\) has trace one and norm \(q^{2^e}\). Odd-prime power obstructions are again excluded by norms.</p>
+<p>If \(\alpha=\beta^2\), integrality gives integers <span class="named-equation">\[
+t=\operatorname{Tr}(\beta),\qquad b=N(\beta)>0
+\]</span> such that <span class="named-equation">\[
+t^2-2b=1,\qquad b^2=q^{2^e}.\tag{2}
+\]</span> For \(e=0\), the second equation is impossible. For \(e\geq1\), we have \(b=q^{2^{e-1}}\), and \(t\) is odd. Write \(|t|=2a+1\), where \(a\geq1\). Equation (2) becomes <span class="named-equation">\[
+q^{2^{e-1}}=2a(a+1).
+\]</span> Since \(a\) and \(a+1\) are coprime, a prime power on the left forces <span class="named-equation">\[
+q=2,\quad a=1,\quad b=4,\quad e=2.
+\]</span> Conversely, when \(q=2,e=2\), a root of \(Y^2-Y+16\) is the square of an element with trace three and norm four, as the displayed factorization below also shows.</p>
+<p>The remaining binomial obstruction is impossible for every trace-one quadratic integer. Indeed, if \(\alpha=-4\gamma^4\), put \(\delta=2\gamma\). Then \(\delta^4=-4\alpha\) is integral, so \(\delta\) is integral. Write \(s=\operatorname{Tr}(\delta)\), \(t=N(\delta)\), both integers. Taking traces yields <span class="named-equation">\[
+s^4-4s^2t+2t^2=-4.
+\]</span> Modulo four, \(s\) must be even; modulo sixteen, this then gives <span class="named-equation">\[
+t^2\equiv6\pmod8,
+\]</span> which is impossible.</p>
+<p>Thus \(f_+(X^d)\) is irreducible unless \(q=2,e=2\) and \(d\) is even. Write \(d=2v\). The exact identity is <span class="named-equation">\[
+X^{4v}-X^{2v}+16
+ =(X^{2v}-3X^v+4)(X^{2v}+3X^v+4).\tag{3}
+\]</span></p>
+<p>We check every factor, including the second factor when \(v\) is even. Put <span class="named-equation">\[
+g_-(Y)=Y^2-3Y+4,\qquad g_+(Y)=Y^2+3Y+4.
+\]</span> Both have discriminant \(-7\), so are irreducible. For a root \(\theta\) of \(g_-\), a hypothetical square root in its quadratic field would have integer trace \(s\) and norm \(t\in\{2,-2\}\). The trace equation <span class="named-equation">\[
+s^2-2t=3
+\]</span> would require \(s^2=7\) or \(s^2=-1\), both impossible. Odd-prime powers are excluded by the norm \(N(\theta)=4\). Finally, if \(\theta=-4\gamma^4\), norms would give <span class="named-equation">\[
+4=16N(\gamma)^4,
+\]</span> which is impossible by the two-adic valuation. Therefore \(g_-(X^v)\) is irreducible for every \(v\geq1\).</p>
+<p>For \(g_+\), every composition \(g_+(X^v)\) with \(v\) odd is irreducible: every prime divisor of \(v\) is odd, whereas the norm has valuation two at two. If \(v=2h\), there is the factorization <span class="named-equation">\[
+g_+(X^{2h})=(X^{2h}-X^h+2)(X^{2h}+X^h+2).
+\]</span> Both quadratic seeds \(Y^2\pm Y+2\) have discriminant \(-7\), and have prime constant term two. The norm argument in Section 1 shows that both remain irreducible after every power substitution. Substituting these facts into (3) gives exactly the two exceptional factorization formulas in Theorem 1, and completes its proof.</p>
+<h3 id="necklace-level-compositions-a-general-odd-prime-obstruction-and-further-full-level-families">5. A general odd-prime obstruction and further full level families</h3>
+<p>There is a useful extension beyond exponents that are powers of two. It is convenient to state it because its proof is uniform in the degree and in the prime exponent.</p>
+<p>For a monic polynomial \(h\in\mathbb Z[Y]\) with roots \(\gamma_1,\ldots,\gamma_n\), write <span class="named-equation">\[
+\mathcal P_\ell(h)(Y)=\prod_{i=1}^n(Y-\gamma_i^\ell).
+\]</span> This is a monic integer polynomial. Its coefficients are universal integer polynomials in the coefficients of \(h\).</p>
+<p><strong>Lemma 5.</strong> If \(f\in\mathbb Z[Y]\) is monic irreducible and a root of \(f\) is an \(\ell\)-th power in its root field, where \(\ell\) is prime, then <span class="named-equation">\[
+f\equiv\mathcal P_\ell(f)\pmod{\ell^2}.\tag{4}
+\]</span></p>
+<p><strong>Proof.</strong> Let \(\alpha=\beta^\ell\), and let \(g\) be the monic integer minimal polynomial of \(\beta\). Both root fields agree, so \(\deg g=\deg f\), and \(f=\mathcal P_\ell(g)\). In characteristic \(\ell\), the coefficient of each degree in \(\mathcal P_\ell(g)\) is the \(\ell\)-th power of the corresponding coefficient of \(g\). Since the coefficients are integers, it follows that \(f\equiv g\pmod\ell\).</p>
+<p>More precisely, if \(C\) is any universal coefficient polynomial for \(\mathcal P_\ell\), its reduction modulo \(\ell\) is a single coefficient variable raised to the \(\ell\)-th power. All formal partial derivatives of \(C\) are therefore divisible by \(\ell\). Consequently changing any coefficient of its argument by a multiple of \(\ell\) changes \(C\) by a multiple of \(\ell^2\). Apply this to \(g\equiv f\pmod\ell\): <span class="named-equation">\[
+f=\mathcal P_\ell(g)\equiv\mathcal P_\ell(f)\pmod{\ell^2}.
+\]</span> \(\square\)</p>
+<p>The general use of congruences modulo \(\ell^2\) for Capelli composition problems has a direct published predecessor in Banerjee (2024). We prove the required congruence here and make no priority claim for the congruence method.</p>
+<p><strong>Lemma 6.</strong> Let \(n\geq3\), let \(\ell\leq n\) be an odd prime, and let \(f(Y)=Y^n-Y-c\in\mathbb Z[Y]\) be irreducible. A root of \(f\) is not an \(\ell\)-th power in its root field if either <span class="named-equation">\[
+\ell\nmid c\qquad\text{or}\qquad n\equiv1\pmod\ell.
+\]</span></p>
+<p><strong>Proof.</strong> Let \(\zeta\) be a primitive \(\ell\)-th root of unity. Since \(\ell\) is odd, <span class="named-equation">\[
+\mathcal P_\ell(f)(X^\ell)
+ =\prod_{j=0}^{\ell-1}
+  (\zeta^{nj}X^n-\zeta^jX-c).
+\]</span> Choose \(b\in\{0,\ldots,\ell-1\}\) with \(n+b\equiv0\pmod\ell\). The contribution from selecting exactly one leading term is <span class="named-equation">\[
+\ell(-1)^b c^{\ell-1-b}X^{n+b}.
+\tag{5}
+\]</span> To verify (5), use <span class="named-equation">\[
+\frac{X^\ell+c^\ell}{c+\zeta^jX}
+ =\sum_{b=0}^{\ell-1}(-1)^b
+ c^{\ell-1-b}\zeta^{jb}X^b
+\]</span> and sum \(\zeta^{j(n+b)}\) over \(j\). The identity is polynomial, so it remains valid at \(c=0\).</p>
+<p>No term selecting two or more leading terms can contribute to degree \(n+b\), because <span class="named-equation">\[
+n+b\leq n+\ell-1<2n.
+\]</span> The contribution selecting no leading terms is \(-X^\ell-c^\ell\). Thus the coefficient of \(Y^{(n+b)/\ell}\) in \(\mathcal P_\ell(f)-f\) is exactly <span class="named-equation">\[
+\ell(-1)^b c^{\ell-1-b}.
+\]</span> When \(n=\ell\), the common \(-Y\) term cancels and the same formula holds. When \(n>\ell\), this coefficient is at a degree strictly between one and \(n\), where \(f\) has zero coefficient. It is nonzero modulo \(\ell^2\) if \(\ell\nmid c\); it is also nonzero if \(n\equiv1\pmod\ell\), because then \(b=\ell-1\) and the power of \(c\) is zero. This contradicts Lemma 5 whenever a root is an \(\ell\)-th power. \(\square\)</p>
+<p><strong>Theorem 7.</strong> Let \(n\geq3\) be odd, \(q\) prime, and \(k\geq1\). Suppose that every odd prime \(\ell\mid k\) satisfies <span class="named-equation">\[
+\ell\leq n,
+\qquad
+\ell\ne q\ \text{or}\ n\equiv1\pmod\ell.
+\tag{6}
+\]</span> Then for every \(v\geq1\), both <span class="named-equation">\[
+X^{nv}-X^v-q^k,
+\qquad X^{nv}-X^v+q^k
+\]</span> are irreducible over \(\mathbb Q\).</p>
+<p><strong>Proof.</strong> Seed irreducibility follows from Lemma 2. If a prime \(\ell\) does not divide \(k\), the root norm excludes an \(\ell\)-th power. All odd primes dividing \(k\) are handled by Lemma 6 and (6). Lemma 3 excludes the square and exceptional fourth-power obstructions. Capelli finishes the proof for every \(v\). \(\square\)</p>
+<p>Consequently, for every odd prime \(p\), every \(r,u\geq1\), and every \(q,k\) satisfying (6) with \(n=p\), both <span class="named-equation">\[
+P_{p^r}(X^u)\pm q^k
+\]</span> are irreducible. Two especially simple whole families are:</p>
+<ul>
+<li>\(q>p\), and every prime divisor of \(k\) is at most \(p\);</li>
+<li>\(q=2\), and every odd prime divisor of \(k\) is at most \(p\).</li>
+</ul>
+<p>The exponents \(k\), the indices \(p^r\), and the substitution exponents \(u\) are unbounded. Theorem 1 is the exception-free \(k=2^e\) case for odd \(p\), completed at \(p=2\) by the exact quadratic analysis.</p>
+<h3 id="necklace-level-compositions-a-further-all-degree-negative-constant-family">6. A further all-degree negative-constant family</h3>
+<p>The even seed degrees with negative constant require no additional square calculation. Combining the preceding proof with the negative norm gives the following complete statement.</p>
+<p><strong>Corollary 8.</strong> For all \(n\geq2\), all primes \(q\), all \(e\geq0\), and all \(v\geq1\), <span class="named-equation">\[
+X^{nv}-X^v-q^{2^e}
+\]</span> is irreducible except precisely when \(n\) is even and \(q=2,e=0\). In those exceptions, <span class="named-equation">\[
+X^{nv}-X^v-2
+ =R_n(X^v)
+  \prod_{\substack{a\mid2v\\a\nmid v}}\Phi_a(X),
+\qquad R_n(Y)=\frac{Y^n-Y-2}{Y+1},
+\]</span> and every displayed factor is irreducible.</p>
+<p>Indeed, when \(n\) is even and the seed is irreducible, the norm of a root and of its negative is \(-q^{2^e}<0\), excluding both squares. In the exceptional case, Lemma 2 and the prime-constant-term norm argument show that \(R_n(X^v)\) is irreducible for every \(v\).</p>
+<p>The positive-constant case also has a complete all-degree theorem when the constant is an odd prime power.</p>
+<p><strong>Corollary 9.</strong> For every \(n\geq2\), every odd prime \(q\), every \(e\geq0\), and every \(v\geq1\), both <span class="named-equation">\[
+X^{nv}-X^v-q^{2^e},\qquad X^{nv}-X^v+q^{2^e}
+\]</span> are irreducible over \(\mathbb Q\).</p>
+<p>Only the even degrees \(n=2m\geq4\) with positive constant remain to be justified; odd degrees and degree two were proved above. Suppose a root of \(Y^{2m}-Y+c\), with \(c\) odd, were a square in its root field. The same minimal-polynomial argument gives <span class="named-equation">\[
+Y^{2m}-Y+c=A(Y)^2-YB(Y)^2,
+\]</span> where \(A\) is monic of degree \(m\), and \(\deg B\leq m-1\). Modulo two, <span class="named-equation">\[
+A(Y)\equiv Y^m+1,\qquad B(Y)\equiv1.
+\]</span> Because \(m\geq2\), the coefficient of \(Y^m\) in \(A(Y)^2\) is two modulo four: the two endpoint terms contribute \(2A(0)\), while every other term is divisible by four. The coefficient of \(Y^m\) in \(YB(Y)^2\) is divisible by four: the relevant coefficient of \(B(Y)^2\) has positive degree, every positive-degree coefficient of \(B\) is even, and the cross terms have a further factor two. This contradicts the zero coefficient of \(Y^m\) in the trinomial.</p>
+<p>For the negative of the root, the reflected polynomial is \(Y^{2m}+Y+c\). The same reductions modulo two force \(A'(0)\) even and \(B(0)\) odd. Its coefficient of \(Y\) would therefore be <span class="named-equation">\[
+2A(0)A'(0)-B(0)^2\equiv-1\pmod4,
+\]</span> contrary to its actual value \(+1\). Thus neither sign of the root is a square. Norms and Capelli complete the proof. This is the relevant odd-constant special case of Selmer’s Theorem 4, with the needed calculation supplied explicitly.</p>
+<h3 id="necklace-level-compositions-the-cubic-seed-at-every-prime-base-and-every-23-smooth-exponent">7. The cubic seed at every prime base and every 2,3-smooth exponent</h3>
+<p>The exclusion in Theorem 7 of the coincidence \(q=\ell=3\) when \(n=3\) can be removed by an exact trace calculation.</p>
+<p><strong>Lemma 10.</strong> Let \(q\) be any prime, let \(k\geq1\), and let \(c=\pm q^k\). A root of \(Y^3-Y-c\) is not a cube in its root field.</p>
+<p><strong>Proof.</strong> Suppose \(\alpha=\beta^3\). Seed irreducibility and \(\mathbb Q(\alpha)=\mathbb Q(\beta)\) give a monic integral minimal polynomial <span class="named-equation">\[
+ g(X)=X^3-tX^2+sX-v
+\]</span> for \(\beta\), where \(v^3=c\). In particular, if \(3\nmid k\), the norm already gives a contradiction. The sum of the cubes of the roots of \(g\) is the trace of \(\alpha\), namely zero. Thus <span class="named-equation">\[
+ t^3-3ts+3v=0.
+\]</span> It follows that \(t=3z\) for an integer \(z\), and <span class="named-equation">\[
+ v=3z(s-3z^2).
+\tag{7}
+\]</span> If \(q\ne3\), equation (7) contradicts \(v=\pm q^{k/3}\).</p>
+<p>Suppose therefore that \(q=3\), and put \(w=s-3z^2\). The pairwise products of the conjugates of \(\alpha\) sum to \(-1\). Applying the same cubic power-sum identity to the three pairwise products of the conjugates of \(\beta\) gives <span class="named-equation">\[
+ s^3-3tsv+3v^2=-1.
+\tag{8}
+\]</span> Reducing (8) modulo three shows \(s\equiv-1\pmod3\), and therefore \(w\equiv-1\pmod3\). Equation (7) and the prime-power form of \(v\) force \(w=\pm3^b\) for an integer \(b\geq0\). Consequently \(w=-1\). As \(v\ne0\), we also have \(z\ne0\). Substitute \(s=3z^2-1\), \(t=3z\), and \(v=-3z\) into (8). Its left-hand side is <span class="named-equation">\[
+ -1+9z^2+54z^4+27z^6>-1,
+\]</span> a contradiction. This proves the lemma for both signs of \(c\). \(\square\)</p>
+<p><strong>Corollary 11.</strong> For every prime \(q\), all integers \(a,b\geq0\), and all integers \(r,u\geq1\), both polynomials <span class="named-equation">\[
+ P_{3^r}(X^u)-q^{2^a3^b},
+ \qquad P_{3^r}(X^u)+q^{2^a3^b}
+\]</span> are irreducible over \(\mathbb Q\), with no exceptions.</p>
+<p>Indeed, the cubic seed is irreducible by Lemma 2; Lemma 3 excludes square and exceptional fourth-power obstructions, Lemma 10 excludes cubes, and the norm excludes every other prime power. Capelli’s criterion then applies to every substitution exponent \(3^{r-1}u\).</p>
+<p>This corollary includes the previously treated prime base \(q=3\) without any restriction on the power of three in the exponent. It is a uniform trace argument, and uses no finite verification input.</p>
+<h3 id="necklace-level-compositions-uniform-theorems-for-all-necklace-indices">8. Uniform theorems for all necklace indices</h3>
+<p id="necklace-level-compositions-a-coefficient-gap-obstruction-to-square-roots"><strong>8.1 A coefficient-gap obstruction to square roots</strong></p>
+<p><strong>Lemma 12.</strong> Let \(F\in\mathbb Z[Y]\) be monic and odd, with \(\deg F\geq3\), and suppose every coefficient of \(F\) belongs to \(\{-1,0,1\}\), with a nonzero coefficient of \(Y\). If \(F(Y)-c\) is irreducible for an integer \(c\), neither a root nor its negative is a square in the root field.</p>
+<p>This lemma is a direct specialization of Selmer’s criterion (10.3), on p. 300 of his 1956 paper: an irreducible monic polynomial whose first nonzero coefficient below the leading term is odd and has an even degree gap remains irreducible under \(Y\mapsto Y^2\). Apply that criterion to \(F(Y)-c\) and \(F(Y)+c\). The coefficient proof below also records the local obstruction needed for the even-index argument.</p>
+<p><strong>Proof.</strong> The argument preceding equation (1) applies to every monic irreducible polynomial of odd degree. A square root would therefore imply <span class="named-equation">\[
+ F(Y)-c=YB(Y)^2-A(Y)^2
+ \qquad (A,B\in\mathbb Z[Y]).
+\tag{9}
+\]</span> Since \(F\) is odd, comparison of even-degree coefficients modulo two shows that every nonconstant coefficient of \(A\) is even. Consequently every positive-degree coefficient of \(A^2\) is divisible by four. The nonzero linear coefficient of \(F\) also shows that \(B(0)\) is odd.</p>
+<p>If the linear coefficient of \(F\) is \(-1\), equation (9) gives the same immediate contradiction \(-1\equiv B(0)^2\equiv1\pmod4\) as Lemma 3.</p>
+<p>Suppose its linear coefficient is \(+1\). Let \(t\geq3\) be the least nonlinear exponent with nonzero coefficient in \(F\), and put \(s=(t-1)/2\). The coefficient at exponent \(t\) is \(\pm1\). Reducing (9) modulo two, the coefficients \(B_1,\ldots,B_{s-1}\) are even, while \(B_s\) is odd. Hence <span class="named-equation">\[
+ [Y^s]B(Y)^2
+ =2B_0B_s+\sum_{i=1}^{s-1}B_iB_{s-i}
+ \equiv2\pmod4.
+\]</span> But \(2\leq s+1<t\), so \([Y^{s+1}]F=0\) by the definition of \(t\). The coefficient of \(Y^{s+1}\) in (9) would therefore be both zero and two modulo four, a contradiction.</p>
+<p>Finally, the negative of a root has minimal polynomial \(F(Y)+c\), because \(F\) is odd. The same calculation applies without change. \(\square\)</p>
+<p id="necklace-level-compositions-the-even-index-companion-to-the-coefficient-gap-lemma"><strong>8.2 The even-index companion to the coefficient-gap lemma</strong></p>
+<p><strong>Lemma 12 bis.</strong> Let \(H\in\mathbb Z[Y]\) be monic and odd of degree \(s\geq3\), with coefficients in \(\{-1,0,1\}\) and nonzero linear coefficient. If <span class="named-equation">\[
+ H(Y^2)-H(Y)+c
+\]</span> is irreducible for an integer \(c\), neither a root nor its negative is a square in the root field.</p>
+<p>The underlying congruence is the published criterion of Banerjee and Kundu, Theorem 3, p. 5: for monic irreducible \(f\) of even degree, reducibility of \(f(X^2)\) implies \(f(X^2)\equiv f(X)f(-X)\pmod4\). Their proof explicitly applies to arbitrary integer coefficients. Applied to \(f=H(X^2)\pm H(X)+c\), this gives the coefficient obstructions below. The displayed argument supplies this application in full; no assertion of historical priority for the companion statement is made.</p>
+<p><strong>Proof.</strong> Write \(\varepsilon\in\{0,1\}\) for the parity of \(c\), and let \(\sigma\in\{-1,1\}\). A square root in the root field of the irreducible polynomial <span class="named-equation">\[
+ f_\sigma(Y)=H(Y^2)+\sigma H(Y)+c
+\]</span> would give <span class="named-equation">\[
+ f_\sigma(Y)=A(Y)^2-YB(Y)^2,
+\]</span> where \(A\) is monic of degree \(s\), and \(\deg B\leq s-1\). This follows by decomposing the monic degree-\(2s\) minimal polynomial of the square root into its even and odd parts, exactly as before. Reduction modulo two gives <span class="named-equation">\[
+ A\equiv H+\varepsilon,\qquad B^2\equiv H/Y\pmod2.
+\tag{10}
+\]</span></p>
+<p>The coefficient of \(Y^s\) in \(A^2\) is \(2\varepsilon\) modulo four. Indeed, the endpoints give \(2A_0A_s\), and each other pair has a positive even index, whose coefficient of \(A\) is even; the paired cross term is therefore divisible by four. The coefficient of \(Y^s\) in \(YB^2\) is one modulo four: the coefficient \(B_{(s-1)/2}\) is odd, every coefficient of \(B\) above it is even, and every noncentral paired product contributing to \([Y^{s-1}]B^2\) has such an even factor. Thus the coefficient of \(Y^s\) forces <span class="named-equation">\[
+ \sigma\equiv2\varepsilon-1\pmod4.
+\]</span> As both sides are \(\pm1\), this leaves exactly the sign \(\sigma=2\varepsilon-1\).</p>
+<p>The coefficient of \(Y\) on the right is also \(2A_0A_1-B_0^2\equiv2\varepsilon-1=\sigma\pmod4\). If the linear coefficient of \(H\) is \(-1\), the actual coefficient is \(-\sigma\), a contradiction.</p>
+<p>If the linear coefficient is \(+1\), let \(t\geq3\) be the first nonlinear exponent of \(H\), and put \(r=(t+1)/2\). Since \(2\leq r<t\), the coefficient of \(Y^r\) in \(f_\sigma\) is one when \(r=2\), and zero otherwise. By (10), the same is true modulo four for \([Y^r]A^2\): below exponent \(t\), its only odd nonconstant coefficient is \(A_1\). In contrast, <span class="named-equation">\[
+ [Y^{r-1}]B^2\equiv2B_0B_{r-1}\equiv2\pmod4,
+\]</span> because \(B_1,\ldots,B_{r-2}\) are even and \(B_{r-1}\) is odd. This gives a contradiction at coefficient \(Y^r\).</p>
+<p>Finally, reflection \(Y\mapsto-Y\) exchanges the two signs \(\sigma\), since \(H\) is odd. Both a root and its negative are therefore excluded from being squares. The argument imposed no parity restriction on \(c\). \(\square\)</p>
+<p id="necklace-level-compositions-the-classical-trace-divisibility-with-a-complete-proof"><strong>8.3 The classical trace divisibility, with a complete proof</strong></p>
+<p><strong>Lemma 13.</strong> If a monic integer polynomial of degree \(d\) divides \(P_m(Y)-c\), then \(m\mid cd\). In particular, if \(\gcd(m,c)=1\), the polynomial \(P_m(Y)-c\) is irreducible.</p>
+<p><strong>Proof.</strong> Let \(A\) be the integral companion matrix of the monic divisor. Its characteristic polynomial annihilates \(A\), so \(P_m(A)=cI_d\). Every integral matrix satisfies the necklace trace divisibility <span class="named-equation">\[
+ m\mid\sum_{a\mid m}\mu(a)\operatorname{Tr}(A^{m/a}).
+\tag{11}
+\]</span> For completeness, put \(D(T)=\det(I-TA)\). The formal power series \(D(T)^{-1}\) belongs to \(1+T\mathbb Z[[T]]\), and therefore has a unique expansion <span class="named-equation">\[
+ D(T)^{-1}=\prod_{j\geq1}(1-T^j)^{-b_j},\qquad b_j\in\mathbb Z.
+\]</span> The integers \(b_j\) are obtained successively by matching the coefficient of \(T^j\); at each step later factors have no effect on that coefficient. Logarithmic differentiation gives <span class="named-equation">\[
+ \operatorname{Tr}(A^n)=\sum_{j\mid n}j b_j.
+\]</span> Möbius inversion proves (11). Taking the trace of \(P_m(A)=cI_d\) now yields \(m\mid cd\). When \(\gcd(m,c)=1\), every nonconstant monic divisor has degree at least \(m\), proving irreducibility. \(\square\)</p>
+<p>The trace divisibility is the classical matrix necklace congruence. Schur states its power-sum form in Theorems I and II on p. 433 of his 1937 paper, explicitly credits W. Jänichen’s 1921 paper, and gives the formal Euler-product argument in Section 2, pp. 435–437. The Atlas already uses its coprime-level consequence, with Schur and Mazur–Petrenko as references. The proof above is included to make the additional power-substitution conclusion self-contained.</p>
+<p id="necklace-level-compositions-the-uniform-theorem-and-its-complete-proof"><strong>8.4 The uniform theorem and its complete proof</strong></p>
+<p><strong>Theorem 14.</strong> Let \(N\geq2\), let \(q\) be prime, and let \(e\geq0\). Suppose <span class="named-equation">\[
+ q\nmid N\quad\text{or}\quad q^{2^e}\geq2^{\omega(N)}.
+\tag{12}
+\]</span> Then, for every integer \(u\geq1\), both polynomials <span class="named-equation">\[
+ P_N(X^u)-q^{2^e},\qquad P_N(X^u)+q^{2^e}
+\]</span> are irreducible over \(\mathbb Q\), except precisely for the dyadic cases in Theorem 1: \(N=2^r,q=2\), with negative constant at \(e=0\), or positive constant at \(e=2\) and \(2^{r-1}u\) even. Their complete irreducible factorizations are those displayed there.</p>
+<p><strong>Proof.</strong> Write \(m=\operatorname{rad}(N)\) and \(D=N/m\). Then <span class="named-equation">\[
+ P_N(X^u)=P_m(X^{Du}).
+\]</span> The case \(m=2\) is exactly the dyadic classification already proved in Theorem 1, so assume \(m>2\). The integer \(m\) is squarefree. Thus \(P_m\) is monic, every coefficient is in \(\{-1,0,1\}\), and its linear coefficient is \(\mu(m)=\pm1\). There are exactly \(2^{\omega(N)}\) nonzero coefficients. Also \(P_m(1)=P_m(-1)=0\). For odd \(m\), the latter identity follows from oddness; for \(m=2s>2\), use \(P_m(Y)=P_s(Y^2)-P_s(Y)\), with \(s>1\) odd.</p>
+<p>Put \(C=q^{2^e}\). If \(q\nmid N\), Lemma 13 proves the irreducibility of both seeds \(P_m(Y)\pm C\).</p>
+<p>Otherwise, condition (12) gives \(C\geq2^{\omega(N)}\). For \(|z|<1\), the sum of the absolute values of the terms of \(P_m(z)\) is strictly smaller than \(2^{\omega(N)}\), so neither seed has a root there. A root on \(|z|=1\) could occur only in the equality case \(C=2^{\omega(N)}\), and equality in the triangle inequality would force every signed monomial to point in the real direction of \(\pm C\). In particular, the linear term \(\mu(m)z\) would be real, forcing \(z=\pm1\). This contradicts \(P_m(\pm1)=0\). All seed roots therefore lie strictly outside the closed unit disk.</p>
+<p>As in Lemma 2, a nontrivial monic factorization would give two constant terms divisible by \(q\), since their absolute values exceed one and their product has absolute value \(q^{2^e}\). Modulo \(q\), this would force \(Y^2\mid P_m(Y)\), contradicting its linear coefficient \(\mu(m)=\pm1\). Thus both seeds are irreducible in this case too.</p>
+<p>For odd \(m\), Lemma 12 excludes squares of both signs of a seed root. For even \(m=2s>2\), apply Lemma 12 bis with \(H=P_s\); its hypotheses hold because \(s\) is odd and squarefree, with \(s\geq3\). The norm has absolute value \(q^{2^e}\), so it excludes every odd-prime power. The negative-square exclusion also excludes the exceptional \(-4K^4\) obstruction. Capelli’s criterion therefore proves irreducibility after every substitution exponent \(Du\), as required. \(\square\)</p>
+<p>This proves, without any bound on the index, the following full families:</p>
+<ul>
+<li>\(P_N(X^u)\pm2^{2^e}\), for every odd \(N>1\), every \(u\geq1\), and every \(e\geq0\);</li>
+<li>\(P_N(X^u)\pm q^{2^e}\), for every \(N\geq2\) coprime to the arbitrary prime \(q\), every \(u\geq1\), and every \(e\geq0\);</li>
+<li>the same polynomials for every \(N\geq2\), including indices divisible by \(q\), whenever \(q^{2^e}\geq2^{\omega(N)}\), with exactly the stated dyadic exceptions and complete factorizations.</li>
+</ul>
+<p>The first two conclusions have no restriction on the number of distinct prime factors of \(N\). The size condition in the third is explicit; no assertion is made about cases that satisfy neither alternative in (12).</p>
+<p id="necklace-level-compositions-composite-levels-and-a-trace-obstruction-to-higher-powers"><strong>8.5 Composite levels and a trace obstruction to higher powers</strong></p>
+<p>For an integer \(C\) with \(|C|>1\), define its maximal power exponent by <span class="named-equation">\[
+ h(C)=\gcd\{v_p(|C|):p\mid C\}.
+\]</span> Thus \(h(C)=1\) exactly when \(|C|\) is not a proper integral power.</p>
+<p><strong>Theorem 15.</strong> Let \(N\geq2\) and let \(C\in\mathbb Z\) satisfy \(|C|>1\) and \(\gcd(N,C)=1\). If every prime divisor of \(h(C)\) divides \(2N\), then <span class="named-equation">\[
+ P_N(X^u)-C
+\]</span> is irreducible over \(\mathbb Q\) for every \(u\geq1\).</p>
+<p><strong>Proof.</strong> Again put \(m=\operatorname{rad}(N)\). Lemma 13 proves that \(f(Y)=P_m(Y)-C\) is irreducible. Let \(\alpha\) be a root, and let \(K=\mathbb Q(\alpha)\), of degree \(m\).</p>
+<p>We first exclude every prime power whose exponent is a prime divisor of \(m\). If \(\ell\mid m\) is prime and \(\alpha=\beta^\ell\) with \(\beta\in K\), then \(\mathbb Q(\beta)=K\), and \(\beta\) is an algebraic integer of degree \(m\). Since \(\ell\mid m\), <span class="named-equation">\[
+ P_{m\ell}(Y)=P_m(Y^\ell),
+\]</span> and consequently \(P_{m\ell}(\beta)=C\). The minimal polynomial of \(\beta\) is a monic divisor of \(P_{m\ell}(Y)-C\). Lemma 13 gives <span class="named-equation">\[
+ m\ell\mid Cm,
+\]</span> so \(\ell\mid C\), contrary to \(\gcd(m,C)=1\).</p>
+<p>The norm of \(\alpha\) has absolute value \(|C|\). If \(\alpha\) were an \(\ell\)-th power for any prime \(\ell\), every prime valuation of \(|C|\) would be divisible by \(\ell\); hence \(\ell\mid h(C)\). By hypothesis, every such prime is either two or a divisor of \(m\). The latter primes have just been excluded. If \(m\) is odd, Lemma 12 excludes squares of both signs, and also excludes the exceptional \(-4K^4\) obstruction.</p>
+<p>If \(m\) is even, the trace argument already excludes squares because \(2\mid m\). Moreover \(C\) is odd, and <span class="named-equation">\[
+ f(X^4)=P_{4m}(X)-C
+\]</span> is irreducible by Lemma 13, since \(\gcd(4m,C)=1\). By Capelli’s criterion this excludes the exceptional \(-4K^4\) obstruction as well. Thus every required obstruction is excluded in both parities. Capelli’s criterion proves every power substitution of \(f\), including the exponent \(uN/m\) required here. \(\square\)</p>
+<p>For prime-power levels, Theorem 15 has the particularly transparent form: for every \(N\geq2\), if \(q\nmid N\) and every odd prime divisor of \(k\) divides \(N\), then both \(P_N(X^u)\pm q^k\) are irreducible for all \(u\geq1\). For example, <span class="named-equation">\[
+ P_N(X^u)\pm2^{\,2^aN^b}
+\]</span> is irreducible for every odd \(N>1\), all \(a,b\geq0\), and all \(u\geq1\). Composite values of \(C\) are allowed as well; no prime-power hypothesis occurs in Theorem 15 itself.</p>
+<p><strong>Corollary 16.</strong> Let \(N\geq2\), let \(C\in\mathbb Z\) satisfy \(\gcd(N,C)=1\), and let \(u\geq1\) have all its prime factors among those dividing \(2N\). Then <span class="named-equation">\[
+ P_N(X^u)-C
+\]</span> is irreducible over \(\mathbb Q\). In particular, every coprime integer level remains irreducible after every dyadic substitution \(u=2^e\), with \(e\geq0\).</p>
+<p><strong>Proof.</strong> For odd \(N\), Lemma 13 gives seed irreducibility at level \(C\). The trace argument in the proof of Theorem 15 excludes an \(\ell\)-th power for every odd prime \(\ell\mid N\), while Lemma 12 excludes the square and exceptional fourth-power obstructions. Every prime dividing the required substitution exponent \(uN/\operatorname{rad}(N)\) is among those primes or is two, so Capelli applies.</p>
+<p>For even \(N\), every prime divisor of \(u\) already divides \(N\). The identity \(P_N(X^u)=P_{Nu}(X)\) follows directly from the Möbius formula, because \(N\) and \(Nu\) have the same squarefree divisors. The level \(C\) is still coprime to \(Nu\), so Lemma 13 finishes this case. \(\square\)</p>
+<p>At the boundary index \(N=1\), one has \(P_1(X)=X\). Thus \(P_1(X^{2^e})+1=\Phi_{2^{e+1}}(X)\) is irreducible for every \(e\geq0\), while \(P_1(X^{2^e})-1\) is irreducible only when \(e=0\). For \(e\geq1\), its complete irreducible factorization is <span class="named-equation">\[
+ X^{2^e}-1=\prod_{j=0}^{e}\Phi_{2^j}(X).
+\]</span> Consequently the positive unit level after a dyadic substitution is irreducible for every index \(N\geq1\); the negative unit level has exactly the stated boundary exceptions.</p>
+<p id="necklace-level-compositions-a-reducible-level-below-the-size-bound-completely-factored"><strong>8.6 A reducible level below the size bound, completely factored</strong></p>
+<p>The seed condition in Theorem 14 cannot be discarded. At index six and level three, one has the exact identity <span class="named-equation">\[
+ P_6(X)-3
+ =(X^2-X+1)(X^4+X^3-2X-3).
+\tag{13}
+\]</span> This example has \(3\mid6\) and \(3<2^{\omega(6)}=4\), so it lies outside both alternatives of (12).</p>
+<p>The quartic <span class="named-equation">\[
+ G(X)=X^4+X^3-2X-3
+\]</span> is irreducible modulo two. Its reduction \(X^4+X^3+1\) has no root in \(\mathbb F_2\), and its remainder on division by the only monic irreducible quadratic \(X^2+X+1\) is \(X\). A reducible quartic without a linear factor would have two quadratic factors, so these checks prove irreducibility. Since \(|G(0)|=3\) is prime, the norm argument in Section 1 shows that \(G(X^d)\) is irreducible for every \(d\geq1\).</p>
+<p>Consequently the entire family of indices \(N=2^a3^b\), with \(a,b\geq1\), has the following complete irreducible factorization at level three, for every \(u\geq1\). Put \(d=2^{a-1}3^{b-1}u\). Then <span class="named-equation">\[
+ \boxed{
+ P_{2^a3^b}(X^u)-3
+ =G(X^d)
+  \prod_{\substack{t\mid d\\\gcd(6,d/t)=1}}\Phi_{6t}(X).
+ }
+\]</span> Indeed, \(P_{2^a3^b}(X^u)=P_6(X^d)\), and \(\Phi_6(X^d)=\prod_{t\mid d,\,\gcd(6,d/t)=1}\Phi_{6t}(X)\). The latter identity follows by classifying the orders of roots of unity whose \(d\)-th powers have order six. Each displayed factor is irreducible, so this is a complete factorization for every parameter in the stated family.</p>
+<h3 id="necklace-level-compositions-sources-and-provenance">Sources and provenance</h3>
+<ul>
+<li>Elizabeth Rowlinson, <em>New proofs for two theorems of Capelli</em>, Canadian Mathematical Bulletin <strong>7</strong> (1964), 431–433, <a href="https://doi.org/10.4153/CMB-1964-042-9">DOI 10.4153/CMB-1964-042-9</a>. This is a source for Capelli’s composition lemma.</li>
+<li>A. Schinzel, <em>Solved and unsolved problems on polynomials</em>, in <em>Panoramas of Mathematics</em>, Banach Center Publications <strong>34</strong> (1995), 149–159, the opening theorem on p. 149, <a href="https://bibliotekanauki.pl/articles/1359644.pdf">primary text</a>. This supplies the general-field binomial criterion, including the exceptional \(-4K^4\) case; Rowlinson supplies the composition lemma.</li>
+<li>E. S. Selmer, <em>On the irreducibility of certain trinomials</em>, Mathematica Scandinavica <strong>4</strong> (1956), 287–302, especially Sections 9–10 and Theorem 4, <a href="https://doi.org/10.7146/math.scand.a-10478">DOI 10.7146/math.scand.a-10478</a>. Lemma 12 is a direct specialization of his equation (10.3), p. 300; its proof is retained above. The primary scan was inspected. The even-constant hypothesis in his second displayed criterion is \(2\mid b\), rather than \(2\nmid b\).</li>
+<li>B. Koley and A. Satyanarayana Reddy, <em>Irreducibility criterion for certain trinomials</em>, <a href="https://arxiv.org/abs/1907.03959">arXiv:1907.03959</a>, Theorem 2. Its seed irreducibility input is reproduced above by the root-location and simple-zero argument.</li>
+<li>P. Banerjee, <em>Variations on a theorem of Capelli</em>, International Journal of Number Theory <strong>20</strong> (2024), no. 3, 893–913, <a href="https://doi.org/10.1142/S1793042124500465">DOI 10.1142/S1793042124500465</a>. The publisher’s preview establishes the precedent for composition obstructions modulo a prime square; the proof used here is supplied in full.</li>
+<li>P. Banerjee and A. Kundu, <em>On an irreducibility question concerning palindromic non-cyclotomic 0,1-polynomials</em>, INTEGERS <strong>24</strong> (2024), A71, Theorem 3, p. 5, <a href="https://math.colgate.edu/~integers/y71/y71.pdf">primary text</a>, <a href="https://doi.org/10.5281/zenodo.13331507">DOI 10.5281/zenodo.13331507</a>. Their general congruence for monic irreducible polynomials of even degree is the published criterion behind the coefficient argument in Lemma 12 bis.</li>
+<li>I. Schur, <em>Arithmetische Eigenschaften der Potenzsummen einer algebraischen Gleichung</em>, Compositio Mathematica <strong>4</strong> (1937), 432–444, Theorems I–II, p. 433, and Section 2, pp. 435–437, <a href="https://www.numdam.org/item/CM_1937__4__432_0.pdf">primary scan</a>. These contain the power-sum congruence and Euler-product proof used in Lemma 13. Schur explicitly attributes the underlying theorem to W. Jänichen, <em>Über die Verallgemeinerung einer Gaußschen Formel aus der Theorie der höheren Kongruenzen</em>, Sitzungsberichte der Berliner Mathematischen Gesellschaft <strong>20</strong> (1921), 23–29.</li>
+<li>M. Mazur and B. V. Petrenko, <em>Generalizations of Arnold’s version of Euler’s theorem for matrices</em>, Japanese Journal of Mathematics <strong>5</strong> (2010), 183–189, <a href="https://doi.org/10.1007/s11537-010-1023-9">DOI 10.1007/s11537-010-1023-9</a>. The matrix necklace congruence used in Lemma 13 is classical and is proved directly above; the stronger congruence for power transforms also has this published predecessor.</li>
+</ul>
+<p>All unbounded conclusions above follow from the displayed proofs. The accompanying exact computations are diagnostic checks of the identities and theorem boundaries, not substitutes for the uniform arguments.</p>
+<h2 id="necklace-level-compositions-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

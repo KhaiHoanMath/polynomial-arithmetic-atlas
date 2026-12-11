@@ -1,0 +1,174 @@
+<span id="laguerre-negative-integral-band-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-methods-overview.html">Report overview</a> · Chapter 3.</p>
+<h2 id="laguerre-negative-integral-band-every-negative-integral-laguerre-parameter-down-to--1806">Every negative integral Laguerre parameter down to \(-1806\)</h2>
+<p>The positive-parameter theorem in the preceding chapter extends to all integers \(-1806\leq\alpha\leq1806\), after the forced zero factor is identified. This is an assertion in every degree, not a computation up to a fixed degree. The only finite calculation required for the negative parameters lies in an explicitly bounded triangle; it has two independent exact verifiers, and the five cases left by the local tests are resolved below.</p>
+<p>Throughout put <span class="named-equation">\[
+P_{n,\alpha}(X)=(-1)^n n!L_n^{(\alpha)}(X),\qquad P_{0,\alpha}=1.
+\]</span> For integral \(\alpha\), this is a monic polynomial in \(\mathbb Z[X]\).</p>
+<h3 id="laguerre-negative-integral-band-the-complete-classification">1. The complete classification</h3>
+<p><strong>Theorem.</strong> Let \(1\leq m\leq1806\) and \(n\geq1\).</p>
+<ul>
+<li>If \(n<m\), the polynomial \(P_{n,-m}\) is irreducible over \(\mathbb Q\).</li>
+<li>If \(n\geq m\), its exact forced-factor identity is <span class="named-equation">\[
+\boxed{P_{n,-m}(X)=X^mP_{n-m,m}(X).} \tag{1}
+\]</span> The residual is the constant unit when \(n=m\), is linear when \(n=m+1\), and otherwise is irreducible except in the following completely specified cases: <span class="named-equation">\[
+(n,m)=(t^2,t^2-2),\quad 2\leq t\leq42,
+\qquad (n,m)=(9,5),(27,23). \tag{2}
+\]</span> In the first cases its two factors are <span class="named-equation">\[
+(X-t(t-1))(X-t(t+1)). \tag{3}
+\]</span> In the last two cases its factors are, respectively, <span class="named-equation">\[
+(X-6)(X^3-30X^2+252X-504), \tag{4}
+\]</span> <span class="named-equation">\[
+(X-30)(X^3-78X^2+1872X-14040). \tag{5}
+\]</span> Both displayed cubic factors are irreducible.</li>
+</ul>
+<p>Thus (1)–(5), together with the positive-parameter chapter, give the complete irreducible factorization for every degree and every integral parameter in \([-1806,1806]\). Repeated copies of \(X\) in (1) have exact multiplicity \(m\), since \(P_{n-m,m}(0)\ne0\).</p>
+<p>The classical identity <span class="named-equation">\[
+L_n^{(-m)}(X)=\frac{(n-m)!}{n!}(-X)^mL_{n-m}^{(m)}(X)
+\quad(n\geq m)
+\]</span> follows at once by shifting the finite coefficient sum, for example the formula in DLMF 18.5.12. Therefore the only remaining assertion is the finite but fully bounded range \(n<m\). Its proof occupies the next sections.</p>
+<h3 id="laguerre-negative-integral-band-the-negative-parameter-triangle">2. The negative-parameter triangle</h3>
+<p>For \(n<m\), write \(r=m-n-1\geq0\). The generalized binomial identity \(\binom{-s}{j}=(-1)^j\binom{s+j-1}{j}\) gives <span class="named-equation">\[
+\begin{aligned}
+P_{n,-m}(X)&=g_{n,r}(X),\\
+g_{n,r}(X)&=\sum_{j=0}^n
+\binom nj\frac{(n+r-j)!}{r!}\,X^j\\
+&=n!\sum_{j=0}^n\binom{n+r-j}{n-j}\frac{X^j}{j!}.
+\end{aligned} \tag{6}
+\]</span> In particular \(g_{n,r}\) is monic and integral, with <span class="named-equation">\[
+g_{n,r}(0)=(r+1)(r+2)\cdots(r+n). \tag{7}
+\]</span> For \(n=1\), it is \(X+r+1\), so is irreducible. All other cases lie in the exact triangle <span class="named-equation">\[
+\mathcal T=\{(n,r):n\geq2,\ r\geq0,\ n+r\leq1805\}.
+\tag{8}
+\]</span> Its cardinality is <span class="named-equation">\[
+\sum_{n=2}^{1805}(1806-n)
+=\frac{1804\cdot1805}{2}=1\,628\,110. \tag{9}
+\]</span> There is no unbounded parameter left in (8).</p>
+<h3 id="laguerre-negative-integral-band-exact-newton-polygon-exclusions">3. Exact Newton-polygon exclusions</h3>
+<p>Here is the elementary local criterion used for the triangle. Let \(f(X)=\sum_{j=0}^n c_jX^j\) be an integral polynomial with nonzero constant and leading coefficients, and let \(p\) be prime. Form the lower convex hull of <span class="named-equation">\[
+(j,v_p(c_j)),\quad 0\leq j\leq n.
+\]</span> For an edge of horizontal width \(w\) and vertical difference \(h\), put <span class="named-equation">\[
+d=\frac{w}{\gcd(w,|h|)}.
+\tag{10}
+\]</span> Every rational factor must select from the roots corresponding to this edge a number of roots in <span class="named-equation">\[
+\{0,d,2d,\ldots,w\}. \tag{11}
+\]</span> Indeed, the Newton polygon gives a common root valuation with denominator \(d\) in lowest terms. Within the roots of a rational factor, those of each fixed valuation form a Galois-stable multiset over \(\mathbb Q_p\). Their product belongs to \(\mathbb Q_p\), so its valuation is an integer; therefore the cardinality is divisible by \(d\). The argument also covers horizontal edges, for which \(d=1\), and counts repeated roots with their multiplicities.</p>
+<p>Let \(D_p(f)\) be the set of sums obtained by taking one permitted cardinality (11) from every edge. A factor of degree \(k\) must satisfy \(k\in D_p(f)\) for every tested prime. If <span class="named-equation">\[
+\{1,\ldots,\lfloor n/2\rfloor\}
+\cap\bigcap_pD_p(f)=\varnothing,
+\tag{12}
+\]</span> then \(f\) is irreducible: any proper factorization has a factor of degree at most \(n/2\).</p>
+<p>For (6), all coefficient valuations are particularly simple. In the ordinary coefficient orientation they are <span class="named-equation">\[
+v_p(c_j)=v_p(n!)-v_p(j!)+v_p((n+r-j)!)
+-v_p((n-j)!)-v_p(r!). \tag{13}
+\]</span> In the reciprocal orientation, with \(i=n-j\), the same points have ordinates <span class="named-equation">\[
+v_p\binom ni+v_p((r+i)!)-v_p(r!). \tag{14}
+\]</span> Reflection of the polygon preserves every width and every denominator in (10). All factorial valuations are computed by the exact formula <span class="named-equation">\[
+v_p(t!)=\sum_{a\geq1}\left\lfloor t/p^a\right\rfloor. \tag{15}
+\]</span> No polynomial factorization, floating-point root calculation, or probabilistic primality test is involved.</p>
+<p>The certificate generator visits every pair in (8) in lexicographic order. It begins with all degrees from zero to \(\lfloor n/2\rfloor\), then intersects with the local degree sets. It records only primes which strictly reduce that set. The certificate therefore contains enough information to reproduce every exclusion, without trusting the generator’s choice of primes.</p>
+<p>The independent verifier uses (13), direct Legendre valuations, and a sliding-window bounded convolution for (11). The generator instead uses (14), incrementally tabulated valuations, and binary grouping for the bounded sums. Both construct convex hulls by integer cross-products. The verifier checks each witness prime by trial division, checks every row and its order, checks every resulting degree set, and requires the exact set of residual cases stated below.</p>
+<p>The complete output is:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Outcome</th>
+<th style="text-align: right;">Number of parameter pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All proper factor degrees excluded by Newton polygons</td>
+<td style="text-align: right;">1,627,861</td>
+</tr>
+<tr class="even">
+<td>Only degree one remains, with \(n\) even or \(n=3\)</td>
+<td style="text-align: right;">244</td>
+</tr>
+<tr class="odd">
+<td>Residual cases listed in Section 5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td style="text-align: right;">1,628,110</td>
+</tr>
+</tbody>
+</table>
+<p>There are 6,184,009 prime witnesses in the independently replayed certificate. The two verifiers agree on every one of the final degree sets. The remaining arguments are elementary and exact.</p>
+<h3 id="laguerre-negative-integral-band-positivity-and-the-cubic-boundary">4. Positivity and the cubic boundary</h3>
+<p>Expanding the integrand and integrating each monomial gives the identity <span class="named-equation">\[
+\boxed{g_{n,r}(x)=\frac1{r!}\int_0^\infty
+e^{-t}t^r(t+x)^n\,dt.} \tag{16}
+\]</span> For even \(n\), this is strictly positive for every real \(x\). Consequently there is no real root, and in particular no rational linear factor.</p>
+<p>For odd \(n\), differentiating the finite polynomial identity gives <span class="named-equation">\[
+g'_{n,r}(x)=\frac{n}{r!}\int_0^\infty
+e^{-t}t^r(t+x)^{n-1}\,dt>0. \tag{17}
+\]</span> Thus \(g_{n,r}\) has exactly one real root.</p>
+<p>For \(n=3\), put \(a=r+1\). Direct expansion yields <span class="named-equation">\[
+g_{3,r}(Y-a)=Y^3+3aY+2a. \tag{18}
+\]</span> Its values at \(Y=-1,0\) are \(-a-1\) and \(2a\). Its unique real root therefore lies strictly between two consecutive integers. Since a rational root of a monic integral polynomial is an integer, \(g_{3,r}\) has no rational root. This proves irreducibility for every \(r\geq0\), independently of the triangle bound.</p>
+<p>Equations (16)–(18) exclude the 244 degree-one cases in the table.</p>
+<h3 id="laguerre-negative-integral-band-the-five-final-certificates">5. The five final certificates</h3>
+<p>The local degree intersection in (12) leaves exactly <span class="named-equation">\[
+\begin{array}{c|c|c}
+n&r&\text{remaining proper factor degrees}\\\hline
+5&95&1\\
+5&1295&1\\
+7&1023&1\\
+9&47&2\\
+15&111&1.
+\end{array} \tag{19}
+\]</span></p>
+<p>For the four odd-degree linear cases, the following integer evaluations put the unique real root between consecutive integers. Strict monotonicity is supplied by (17).</p>
+<p><span class="named-equation">\[
+\begin{aligned}
+g_{5,95}(-98)&=-95\,648,&
+g_{5,95}(-97)&=46\,463,\\
+g_{5,1295}(-1298)&=-16\,842\,848,&
+g_{5,1295}(-1297)&=8\,403\,263,\\
+g_{7,1023}(-1026)&=-58\,900\,608,&
+g_{7,1023}(-1025)&=113\,088\,101\,375.
+\end{aligned}
+\]</span> The fourth bracket is <span class="named-equation">\[
+\begin{aligned}
+g_{15,111}(-117)&=-202\,976\,815\,757\,890\,581\,693<0,\\
+g_{15,111}(-116)&=358\,495\,922\,855\,662\,157\,824>0.
+\end{aligned}
+\]</span></p>
+<p>For \((n,r)=(9,47)\), the entire polynomial is irreducible modulo 23. Its reduction is <span class="named-equation">\[
+\begin{aligned}
+f(X)={}&X^9+18X^8+9X^7+15X^6+9X^5\\
+&+8X^4+22X^3+13X^2+12X+21
+\quad\text{in }\mathbb F_{23}[X].
+\end{aligned} \tag{20}
+\]</span> Exact repeated squaring gives <span class="named-equation">\[
+\begin{aligned}
+X^{23^3}\bmod f={}&X^8+3X^7+14X^6+12X^5+2X^4\\
+&+5X^3+22X^2+6X+21,
+\end{aligned} \tag{21}
+\]</span> and the Euclidean algorithm gives <span class="named-equation">\[
+\gcd\bigl(f,X^{23^3}-X\bigr)=1,
+\qquad X^{23^9}\equiv X\pmod f. \tag{22}
+\]</span> These two identities prove irreducibility. The last identity makes every irreducible factor degree divide 9 and makes the polynomial squarefree; the gcd excludes degrees 1 and 3. Only degree 9 remains. The supplied short Python verifier recomputes (20)–(22) using integer arithmetic modulo 23 and also recomputes every displayed integer evaluation.</p>
+<p>This excludes all five cases in (19), completes the triangle (8), and proves the theorem.</p>
+<h3 id="laguerre-negative-integral-band-every-power-substitution-and-the-exact-degree-one-boundaries">6. Every power substitution and the exact degree-one boundaries</h3>
+<p>If a monic irreducible polynomial \(f\) has a root \(\alpha\) such that the greatest common divisor of the nonzero prime valuations of \(|N_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)|\) is one, then \(f(X^d)\) is irreducible for every \(d\geq1\). To see this, let \(\beta^d=\alpha\) and put \(h=[\mathbb Q(\beta):\mathbb Q(\alpha)]\leq d\). Taking absolute norms and then any prime valuation gives <span class="named-equation">\[
+d\,v_p\bigl(N_{\mathbb Q(\beta)/\mathbb Q}(\beta)\bigr)
+=h\,v_p\bigl(N_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)\bigr).
+\]</span> The gcd hypothesis implies \(d\mid h\), hence \(h=d\). The degree tower proves the claim.</p>
+<p>For every irreducible negative-band residual of degree at least two, the norm is, up to sign, a product of at least two consecutive positive integers: use (7) when \(n<m\), and use (1) and the positive-parameter formula when \(n\geq m\). The Erdős–Selfridge theorem says that such a product is never a proper power. Its nonzero valuations therefore have gcd one. Consequently <strong>every such residual remains irreducible after every substitution \(X\mapsto X^d\)</strong>.</p>
+<p>Each factor in (3)–(5) also remains irreducible after every power substitution. The linear-factor norms are the consecutive products \(t(t-1),t(t+1),6,30\); the cubic-factor norms are 504 and 14040, whose nonzero valuations have gcd one. Thus (1), (3)–(5), with \(X\) replaced by \(X^d\), retain exactly the displayed irreducible factors and the forced multiplicity \(md\) of zero.</p>
+<p>Degree-one cores require their own exact binomial criterion. If \(A>1\) is an integer, write <span class="named-equation">\[
+h(A)=\gcd\{v_p(A):p\mid A\}.
+\]</span></p>
+<ul>
+<li>When \(n=m+1\), the core after substitution is \(X^d-(m+1)\). It is irreducible exactly when \(\gcd(d,h(m+1))=1\).</li>
+<li>When \(n=1<m\), it is \(X^d+(m-1)\). It is irreducible exactly when \(m-1\) is not an \(\ell\)-th power for any odd prime \(\ell\mid d\), and it is not of the form \(4b^4\), \(b\in\mathbb Z\), when \(4\mid d\). This statement includes \(m=2\): \(X^d+1\) is irreducible precisely when \(d\) is a power of two.</li>
+<li>When \(n=m\), the core is the constant unit and the full polynomial is \(X^{md}\).</li>
+</ul>
+<p>These are the usual binomial irreducibility conditions, with the sign and the Sophie Germain exception retained. They prevent an incorrect all-powers assertion at degree one.</p>
+<h3 id="laguerre-negative-integral-band-sources-and-reproducibility">Sources and reproducibility</h3>
+<p>The coefficient identities and negative-parameter identity can be checked directly from (6), or compared with <a href="https://dlmf.nist.gov/18.5">DLMF §18.5</a>. The only non-elementary input for the power-substitution conclusion is P. Erdős and J. L. Selfridge, <em>The product of consecutive integers is never a power</em>, Illinois Journal of Mathematics 19 (1975), 292–301, <a href="https://www.renyi.hu/~p_erdos/1975-46.pdf">Theorem 1</a>. For the signed binomial criterion, see A. Schinzel, <em>Solved and unsolved problems on polynomials</em>, Banach Center Publications 34 (1995), <a href="https://bibliotekanauki.pl/articles/1359644.pdf">the opening theorem</a>. The positive-parameter classification and its precise published inputs are proved and listed in the preceding chapter.</p>
+<p>The source archive supplies the generator, the full triangle certificate, an independent C++17 replay, the five-case Python verifier, and exact verification logs. Each verifier uses only its language’s standard library. The mathematical proof explains why the bounded enumeration is exhaustive and why every recorded exclusion implies the asserted result.</p>
+<h2 id="laguerre-negative-integral-band-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

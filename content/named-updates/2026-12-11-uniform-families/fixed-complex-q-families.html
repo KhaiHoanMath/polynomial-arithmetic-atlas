@@ -1,0 +1,364 @@
+<span id="fixed-complex-q-families-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-methods-overview.html">Report overview</a> · Chapter 9.</p>
+<h2 id="fixed-complex-q-families-further-complete-families-at-fixed-bases">Further complete families at fixed bases</h2>
+<h3 id="fixed-complex-q-families-scope-and-conventions">Scope and conventions</h3>
+<p>All irreducibility assertions below are in characteristic zero. The shape letters displayed in a function field are indeterminates. A fixed substitution has coefficients independent of those shape letters. Thus a theorem over \(\mathbb C(a)\) is a geometric function-field theorem, not a claim about every numerical specialization of \(a\).</p>
+<p>The earlier 103-page dossier proved rational composition theorems for 23 generic orthogonal families. It did not include little q-Jacobi in that list. It proved the continuous big q-Hermite rational-composition theorem with q transcendental, and did not classify every rational numerical base. The earlier 88-page dossier treated power substitutions for Al-Salam–Carlitz I/II and several related families, with q nonzero and not a root of unity. The results here add arbitrary polynomial substitutions, fixed-base theorems, and exact root-of-unity factorizations. No historical-priority claim is made for these deductions.</p>
+<p>For \(q\ne0\), write <span class="named-equation">\[
+(A;q)_k=\prod_{j=0}^{k-1}(1-Aq^j),\qquad
+{n\brack k}_q\in\mathbb Z[q]
+\]</span> for the q-Pochhammer symbol and Gaussian binomial polynomial. Gaussian binomials at roots of unity mean their polynomial values. In a terminating series, we cancel <span class="named-equation">\[
+\frac{(q^{-n};q)_k}{(q;q)_k}
+=(-1)^kq^{-nk+\binom{k}{2}}{n\brack k}_q
+\tag{0.1}
+\]</span> before specializing q. This specifies the canonical coefficientwise continuation at a root of unity and removes any ambiguity from a displayed hypergeometric quotient of zeros.</p>
+<p>The standard definitions and normalizations are in Koekoek–Swarttouw, <em>The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue</em>, report 98-17, §§3.12, 3.18, 3.20–3.25. Primary source: <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf" class="uri">https://tudelft.roelofkoekoek.nl/documents/as98.pdf</a>. The finite q-binomial theorem and conventions are also in DLMF §17.2: <a href="https://dlmf.nist.gov/17.2" class="uri">https://dlmf.nist.gov/17.2</a>.</p>
+<h3 id="fixed-complex-q-families-two-elementary-base-change-principles">1. Two elementary base-change principles</h3>
+<p id="fixed-complex-q-families-lemma-1.1-polynomial-substitutions-from-a-split-place-at-infinity"><strong>Lemma 1.1: polynomial substitutions from a split place at infinity</strong></p>
+<p>Let k be algebraically closed of characteristic zero, and let \(F(T,Y)\in k[T,Y]\) be irreducible, with positive degree in both variables. Suppose that its splitting field in T over \(k(Y)\) is unramified at \(Y=\infty\). Then, for every nonconstant \(G\in k[X]\), <span class="named-equation">\[
+F(T,G(X))\text{ is irreducible in }k(T)[X].
+\tag{1.1}
+\]</span></p>
+<p><strong>Proof.</strong> Put \(K=k(Y)\), let E be the splitting field in T, and embed \(K\subset L=k(X)\) by \(Y=G(X)\). Let \(M=E\cap L\). The place at infinity of L is the unique place over infinity of K, and is totally ramified. Every intermediate extension of L/K consequently has one place over infinity and ramification index equal to its degree. On the other hand, M/K is unramified there because M is contained in E. Hence \([M:K]=1\). Since E/K is Galois, E and L are linearly disjoint. The transitive action on the T-roots survives the base change. Thus \(F(T,G)\) is irreducible over \(k(X)\) as a polynomial in T.</p>
+<p>The coefficients of F, viewed as a polynomial in T, have gcd one in \(k[Y]\): otherwise their common factor would factor F. A Bézout relation for these coefficients survives substitution \(Y=G\), so the new polynomial is primitive over \(k[X]\). Gauss’s lemma now gives (1.1). Its X-degree is \((\deg_YF)\deg G\). \(\square\)</p>
+<p id="fixed-complex-q-families-lemma-1.2-rational-substitutions-avoiding-all-constant-branch-values"><strong>Lemma 1.2: rational substitutions avoiding all constant branch values</strong></p>
+<p>Let k be algebraically closed of characteristic zero and let \(\Omega\) be an algebraically closed extension of k. Suppose that \(F(T,Y)\in\Omega[T,Y]\) is irreducible, with positive degree in both variables, and its splitting field E in T over \(\Omega(Y)\) is unramified at each \(Y=c\), \(c\in k\cup\{\infty\}\). For any nonconstant rational map \(G=U/V\in k(X)\), with coprime U,V and \(d=\deg_YF\), the polynomial <span class="named-equation">\[
+V^dF(T,U/V)
+\tag{1.2}
+\]</span> is irreducible in \(\Omega(T)[X]\), and has X-degree \(d\max(\deg U,\deg V)\).</p>
+<p><strong>Proof.</strong> All branch values of \(\Omega(X)/\Omega(Y)\) lie in \(k\cup\{\infty\}\). Its intersection with E is unramified at those places because E is, and at all other places because the rational cover is. Riemann–Hurwitz excludes a nontrivial everywhere-unramified cover of the projective line. The intersection is therefore \(\Omega(Y)\), and the same Galois argument preserves irreducibility in T.</p>
+<p>There is no content in X. At a point where V is nonzero, content would mean that \(F(T,c)\) vanishes identically in T, and hence that \(Y-c\) divides F. At a zero of V the value of (1.2) is the nonzero leading Y-coefficient of F times \(U^d\). The same reasoning at \(X=\infty\) gives the stated degree. Gauss’s lemma finishes the proof. \(\square\)</p>
+<h3 id="fixed-complex-q-families-two-newton-bases-and-a-monomial-basis">2. Two Newton bases and a monomial basis</h3>
+<p id="fixed-complex-q-families-theorem-2.1"><strong>Theorem 2.1</strong></p>
+<p>Fix \(n\ge1\), distinct complex numbers \(a_0,\ldots,a_{n-1}\), and distinct complex numbers \(b_0,\ldots,b_{n-1}\). The two lists may intersect. Fix \(\lambda_0,\ldots,\lambda_n\in\mathbb C\), with \(\lambda_0\lambda_n\ne0\); intermediate coefficients may vanish. Set <span class="named-equation">\[
+A_k(T)=\prod_{j=k}^{n-1}(T-a_j),\qquad
+B_k(Z)=\prod_{j=0}^{k-1}(Z-b_j),
+\]</span> <span class="named-equation">\[
+F(T,Z,Y)=\sum_{k=0}^n\lambda_k B_k(Z)Y^kA_k(T).
+\tag{2.1}
+\]</span> For every fixed nonconstant rational \(G=U/V\in\mathbb C(X)\), in lowest terms, <span class="named-equation">\[
+\boxed{V^nF(T,Z,U/V)\text{ is irreducible over }\mathbb C(T,Z).}
+\tag{2.2}
+\]</span> Its degree is \(n\deg G\), where \(\deg G=\max(\deg U,\deg V)\).</p>
+<p><strong>Proof.</strong> Take \(\Omega=\overline{\mathbb C(Z)}\). As a polynomial in Y over \(\Omega[T]\), F is Eisenstein at \(T-a_{n-1}\): its leading Y-coefficient is \(\lambda_nB_n(Z)\), a nonzero constant of \(\Omega\); every other coefficient contains \(T-a_{n-1}\); and the constant coefficient \(\lambda_0A_0(T)\) contains it exactly once. Thus F is irreducible over \(\Omega(T)\), and consequently over \(\Omega(Y)\) in T. Its T-leading coefficient is the nonzero constant \(\lambda_0\).</p>
+<p>For any fixed \(y\in\mathbb C\), specialize Z to \(b_0\). Then <span class="named-equation">\[
+F(T,b_0,y)=\lambda_0A_0(T)
+\]</span> has n distinct roots. Hence the T-discriminant at \(Y=y\) is a nonzero polynomial in Z. It is a unit for the \(Y=y\) valuation over \(\Omega\). All finite constant Y-values are therefore unramified.</p>
+<p>At infinity, put \(s=Y^{-1}\), \(T=R/s\). The polynomial \(s^nF(R/s,Z,s^{-1})\) reduces at \(s=0\) to <span class="named-equation">\[
+Q(R,Z)=\sum_{k=0}^n\lambda_kB_k(Z)R^{n-k}.
+\tag{2.3}
+\]</span> This is Eisenstein at \(Z-b_0\), now as a polynomial in R. It is irreducible over \(\mathbb C(Z)\), and hence separable in characteristic zero. Its constant coefficient is nonzero. Its n distinct nonzero roots in \(\Omega\) lift to power series in s. Thus all original T-roots lie in \(\Omega((s))\), and infinity is unramified. Lemma 1.2 proves the assertion. \(\square\)</p>
+<p>This theorem is a distinct complement to the previous three-Newton-bases theorem: the spectral basis here is \(1,Y,\ldots,Y^n\), whose nodes coincide. The proof instead uses Eisenstein at the final denominator node.</p>
+<p id="fixed-complex-q-families-theorem-2.2-little-q-jacobi-every-base-and-every-rational-map"><strong>Theorem 2.2: little q-Jacobi, every base and every rational map</strong></p>
+<p>For \(q\ne0\) define the canceled polynomial <span class="named-equation">\[
+J_n(A,C,Y;q)=\sum_{k=0}^n\lambda_{n,k}(q)(C;q)_k
+ (Aq^k;q)_{n-k}Y^k,
+\tag{2.4}
+\]</span> where <span class="named-equation">\[
+\lambda_{n,k}(q)=(-1)^kq^{\binom{k}{2}-(n-1)k}{n\brack k}_q.
+\tag{2.5}
+\]</span> For q not a root of unity this is <span class="named-equation">\[
+J_n=(A;q)_n\,{}_2\phi_1(q^{-n},C;A;q,qY).
+\]</span> The standard little q-Jacobi polynomial is obtained by <span class="named-equation">\[
+A=aq,\qquad C=abq^{n+1}.
+\tag{2.6}
+\]</span> These parameters generate the same function field as a,b for every fixed \(q\ne0\). The standard definition is Koekoek–Swarttouw (3.12.1), also DLMF §18.27(iv), <a href="https://dlmf.nist.gov/18.27" class="uri">https://dlmf.nist.gov/18.27</a>.</p>
+<p>Let \(G=U/V\in\mathbb C(X)\) be nonconstant and in lowest terms.</p>
+<ol type="1">
+<li>If q is not a root of unity, then \(V^nJ_n(A,C,G;q)\) is irreducible over \(\mathbb C(A,C)\) for every \(n\ge1\).</li>
+<li>If q has order \(\ell\), write \(n=m\ell+r\), \(0\le r<\ell\). The complete irreducible factorization is <span class="named-equation">\[
+V^nJ_n(A,C,U/V;q)=
+\bigl((1-A^\ell)V^\ell-(1-C^\ell)U^\ell\bigr)^m
+\bigl(V^rJ_r(A,C,U/V;q)\bigr).
+\tag{2.7}
+\]</span> The final factor is one when \(r=0\). Every displayed nonconstant factor is irreducible. If r&gt;0, the two factors are distinct, since their degrees are \(\ell\deg G\) and \(r\deg G\).</li>
+</ol>
+<p>Consequently, for all nonzero q, the composition is irreducible exactly when q is not a root of unity or \(n\le\operatorname{ord}(q)\).</p>
+<p><strong>Proof in the irreducible range.</strong> For q not a root of unity, or for \(n\le\ell=\operatorname{ord}(q)\), the nodes \(q^{-j}\), \(0\le j<n\), are distinct. Both \((C;q)_k\) and \((Aq^k;q)_{n-k}\) are nonzero scalar multiples of the prefix and suffix Newton products in Theorem 2.1. Their endpoint coefficients are nonzero: \(\lambda_{n,0}=1\) and \(\lambda_{n,n}=(-1)^nq^{-n(n-1)/2}\). Thus Theorem 2.1 applies, including \(n=\ell\), when the intermediate Gaussian coefficients vanish.</p>
+<p><strong>Proof of the block factorization.</strong> The finite q-binomial identity <span class="named-equation">\[
+\prod_{j=0}^{n-1}(1+q^jZ)
+=\sum_{k=0}^nq^{\binom{k}{2}}{n\brack k}_qZ^k
+\tag{2.8}
+\]</span> follows by induction. At a primitive \(\ell\)th root, \(\prod_{j=0}^{\ell-1}(1+q^jZ)=1-(-Z)^\ell\). Comparing coefficients in \(n=m\ell+r\) gives, for \(k=s\ell+t\) with \(0\le t<\ell\), <span class="named-equation">\[
+\lambda_{n,s\ell+t}=
+\begin{cases}
+\binom ms(-1)^s\lambda_{r,t},&0\le t\le r,\\
+0,&r<t<\ell.
+\end{cases}
+\tag{2.9}
+\]</span> Also <span class="named-equation">\[
+(C;q)_{s\ell+t}=(1-C^\ell)^s(C;q)_t,
+\]</span> <span class="named-equation">\[
+(Aq^{s\ell+t};q)_{n-s\ell-t}
+=(1-A^\ell)^{m-s}(Aq^t;q)_{r-t}.
+\]</span> The sum over s is an ordinary binomial expansion, yielding <span class="named-equation">\[
+J_n=\bigl(1-A^\ell-(1-C^\ell)Y^\ell\bigr)^mJ_r.
+\]</span> After clearing V, this is (2.7). The irreducibility just proved for degrees \(\ell\) and r completes the classification. \(\square\)</p>
+<h3 id="fixed-complex-q-families-one-newton-basis-and-polynomial-substitutions">3. One Newton basis and polynomial substitutions</h3>
+<p id="fixed-complex-q-families-lemma-3.1"><strong>Lemma 3.1</strong></p>
+<p>Let \(b_0,\ldots,b_{n-1}\) be distinct complex numbers and \(\gamma_0\gamma_n\ne0\). Then <span class="named-equation">\[
+Q(T,Y)=\sum_{k=0}^n\gamma_k
+ \prod_{j<k}(T-b_j)Y^k
+\tag{3.1}
+\]</span> satisfies <span class="named-equation">\[
+Q(T,G(X))\text{ irreducible over }\mathbb C(T)
+\]</span> for every nonconstant polynomial G.</p>
+<p><strong>Proof.</strong> Let \(D=\deg G\), and work at the prime \(\pi=T-b_0\). Reduction modulo \(\pi\) gives \(Q(T,G(X))\equiv\gamma_0\), a nonzero constant. Its coefficient of \(X^{nD}\) is <span class="named-equation">\[
+\gamma_n\prod_{j<n}(T-b_j)\operatorname{lc}(G)^n,
+\]</span> which has \(\pi\)-valuation exactly one because the nodes are distinct. The reciprocal polynomial \(X^{nD}Q(T,G(X^{-1}))\) therefore has a unit leading coefficient, all other coefficients divisible by \(\pi\), and constant coefficient not divisible by \(\pi^2\). Eisenstein proves its irreducibility over \(\mathbb C(T)\), and reciprocal reversal proves the assertion. \(\square\)</p>
+<p id="fixed-complex-q-families-theorem-3.2-alternative-q-charlier-every-nonzero-base"><strong>Theorem 3.2: alternative q-Charlier, every nonzero base</strong></p>
+<p>Define, for \(q\ne0\), <span class="named-equation">\[
+K_n(Y;a;q)=\sum_{k=0}^n\lambda_{n,k}(q)(-aq^n;q)_kY^k.
+\tag{3.2}
+\]</span> For nonsingular q this is the standard \({}_2\phi_1(q^{-n},-aq^n;0;q,qY)\), Koekoek–Swarttouw (3.22.1). For every fixed nonconstant polynomial G, the complete answer over \(\mathbb C(a)\) is:</p>
+<ul>
+<li>If q is not a root of unity, \(K_n(G;a;q)\) is irreducible for every \(n\ge1\).</li>
+<li>If q has order \(\ell\) and \(n=m\ell+r\), \(0\le r<\ell\), then <span class="named-equation">\[
+\boxed{K_n(G;a;q)=
+\bigl(1-(1-(-a)^\ell)G^\ell\bigr)^m K_r(G;a;q).}
+\tag{3.3}
+\]</span> Every displayed nonconstant factor is irreducible; the last is one for \(r=0\).</li>
+</ul>
+<p>Thus irreducibility holds exactly when q is not a root of unity or \(n\le\operatorname{ord}(q)\).</p>
+<p><strong>Proof.</strong> In degrees \(n\le\operatorname{ord}(q)\), or at a non-root-of-unity base, the factors \((-aq^n;q)_k\) form a Newton basis in a with distinct nodes. The endpoint coefficients in (3.2) are nonzero. Lemma 3.1 gives every polynomial substitution. At a root of order \(\ell\), equation (2.9) and <span class="named-equation">\[
+(-aq^n;q)_{s\ell+t}
+=(1-(-a)^\ell)^s(-aq^r;q)_t
+\]</span> give (3.3) by the binomial theorem. The block is \(K_\ell\), and its irreducibility is included in the preceding argument. \(\square\)</p>
+<h3 id="fixed-complex-q-families-al-salamcarlitz-i-and-ii-all-complex-bases-and-all-degrees">4. Al-Salam–Carlitz I and II: all complex bases and all degrees</h3>
+<p>Use the monic normalization <span class="named-equation">\[
+U_n(Y;a,q)=\sum_{k=0}^n {n\brack k}_q
+ (-a)^{n-k}q^{\binom{n-k}{2}}
+ \prod_{j=0}^{k-1}(Y-q^j).
+\tag{4.1}
+\]</span> This is exactly Koekoek–Swarttouw’s \(U_n^{(a)}(Y;q)\), equation (3.24.1), after using (0.1). It is polynomial in q,a,Y, so \(q=0\) and all roots of unity are defined without regularization. Its recurrence is <span class="named-equation">\[
+U_0=1,\quad U_1=Y-a-1,
+\]</span> <span class="named-equation">\[
+U_{j+1}=(Y-(a+1)q^j)U_j
+ +a q^{j-1}(1-q^j)U_{j-1}\quad(j\ge1).
+\tag{4.2}
+\]</span> For \(q\ne0\) put <span class="named-equation">\[
+V_n(Y;a,q)=U_n(Y;a,q^{-1}),
+\tag{4.3}
+\]</span> the standard Al-Salam–Carlitz II family (the exact inversion identity is the remark after Koekoek–Swarttouw (3.25.12)).</p>
+<p id="fixed-complex-q-families-theorem-4.1"><strong>Theorem 4.1</strong></p>
+<p>Let \(G\in\mathbb C[X]\) be nonconstant.</p>
+<ol type="1">
+<li>For every fixed nonzero q that is not a root of unity, both \(U_n(G;a,q)\) and \(V_n(G;a,q)\) are irreducible over \(\mathbb C(a)\), for every \(n\ge1\).</li>
+<li>For every root of unity q of order \(\ell\), write \(n=m\ell+r\), \(0\le r<\ell\). The exact irreducible factorizations are <span class="named-equation">\[
+\boxed{U_n(G;a,q)=(G^\ell-a^\ell-1)^mU_r(G;a,q),}
+\tag{4.4}
+\]</span> <span class="named-equation">\[
+\boxed{V_n(G;a,q)=(G^\ell-a^\ell-1)^mV_r(G;a,q).}
+\tag{4.5}
+\]</span> The final factor is one if \(r=0\), and each displayed nonconstant factor is irreducible. In particular, either composition is irreducible exactly when \(n\le\ell\).</li>
+<li>At \(q=0\), \(U_1(G)\)=\(G-a-1\) is irreducible, and for \(n\ge2\), <span class="named-equation">\[
+\boxed{U_n(G;a,0)=G^{n-2}(G-1)(G-a).}
+\tag{4.6}
+\]</span> The factor \(G-a\) is irreducible over \(\mathbb C(a)\); the other factors are exactly the constant-field factorizations of G and \(G-1\), with the indicated multiplicities.</li>
+</ol>
+<p>Thus the theorem treats every complex base at which each family is defined, every index, and every polynomial substitution.</p>
+<p><strong>Irreducibility in degrees with distinct nodes.</strong> Regard U as a polynomial in a over \(\mathbb C[Y]\). Its leading a-coefficient is \((-1)^nq^{\binom n2}\ne0\). Every other a-coefficient in (4.1) is divisible by \(Y-1\), whereas its constant coefficient \(\prod_{j<n}(Y-q^j)\) has a simple zero there whenever the n nodes are distinct. Hence U is Eisenstein at \(Y=1\).</p>
+<p>At \(Y=\infty\) set \(a=RY\) and divide by \(Y^n\). The reduction is <span class="named-equation">\[
+\sum_{k=0}^n{n\brack k}_q(-R)^{n-k}q^{\binom{n-k}{2}}
+=(R;q)_n.
+\tag{4.7}
+\]</span> Its n roots \(1,q^{-1},\ldots,q^{-(n-1)}\) are distinct. Therefore the splitting field in a is unramified at infinity of Y. Lemma 1.1 gives every polynomial substitution. This argument applies both at a non-root-of-unity base and whenever \(n\le\operatorname{ord}(q)\), including \(n=\operatorname{ord}(q)\).</p>
+<p><strong>Complete root-of-unity factorization.</strong> At a primitive \(\ell\)th root, the finite q-binomial theorem makes the intermediate coefficients of (4.1) at \(n=\ell\) vanish. Since \(q^{\ell(\ell-1)/2}=(-1)^{\ell-1}\), it follows that <span class="named-equation">\[
+U_\ell(Y;a,q)=Y^\ell-a^\ell-1.
+\]</span> The recurrence coefficients in (4.2) have period \(\ell\), and the coefficient of \(U_{j-1}\) vanishes whenever \(\ell\) divides j. Starting at each such break gives \(U_{m\ell+r}=U_\ell^mU_r\) by induction. This proves (4.4), and (4.3) proves (4.5). Irreducibility of the blocks and of the remaining degree-r factors was proved above.</p>
+<p>At \(q=0\), recurrence (4.2) first gives \(U_2=(Y-1)(Y-a)\), and thereafter \(U_{j+1}=YU_j\) for \(j\ge2\). This proves (4.6), including every multiplicity. \(\square\)</p>
+<h3 id="fixed-complex-q-families-wall-q-laguerre-and-q-charlier-at-every-positive-real-base">5. Wall, q-Laguerre, and q-Charlier at every positive real base</h3>
+<p id="fixed-complex-q-families-lemma-5.1-simplicity-of-rogersszegő-polynomials"><strong>Lemma 5.1: simplicity of Rogers–Szegő polynomials</strong></p>
+<p>For every real \(q>0\) with \(q\ne1\) and every \(n\ge1\), <span class="named-equation">\[
+R_n(Z;q)=\sum_{k=0}^n{n\brack k}_q Z^k
+\tag{5.1}
+\]</span> has n distinct nonzero roots.</p>
+<p><strong>Proof.</strong> Define monic continuous q-Hermite polynomials by <span class="named-equation">\[
+h_0=1,\quad h_1=T,\quad
+h_{j+1}=Th_j-(1-q^j)h_{j-1}.
+\]</span> An induction gives <span class="named-equation">\[
+R_n(z^2;q)=z^nh_n(z+z^{-1};q).
+\tag{5.2}
+\]</span> For \(0<q<1\), \(h_n\) is the characteristic polynomial of a real symmetric tridiagonal matrix with off-diagonal entries \(\sqrt{1-q^j}\). Every eigenspace has dimension at most one, by the three-term recurrence for an eigenvector starting from its first coordinate; symmetry therefore makes all eigenvalues simple. Each row sum in absolute value is strictly less than 2, so all eigenvalues lie in (−2,2).</p>
+<p>For \(q>1\), the polynomials \(i^{-n}h_n(iT;q)\) instead have the positive recurrence coefficients \(q^j-1\), and the same real-symmetric-matrix argument gives simple real zeros. Thus the \(h_n\) zeros are simple imaginary numbers, in particular not \(\pm2\). In both cases \(h_n\) has simple roots and does not vanish at \(\pm2\). The map \(z\mapsto z+z^{-1}\) has nonzero derivative except at \(z=\pm1\). Equation (5.2) consequently has \(2n\) distinct nonzero roots as a polynomial in z. Hence \(R_n\) has n distinct roots. Its constant coefficient is one. \(\square\)</p>
+<p id="fixed-complex-q-families-theorem-5.2"><strong>Theorem 5.2</strong></p>
+<p>Fix any real \(q>0\), \(q\ne1\). Let a (or A below) be indeterminate. For every \(n\ge1\) and every nonconstant polynomial \(G\in\mathbb C[X]\), the following are irreducible over the respective shape field \(\mathbb C(a)\) or \(\mathbb C(A)\):</p>
+<ul>
+<li>little q-Laguerre / Wall \(p_n(G;a\mid q)\);</li>
+<li>q-Laguerre \(L_n(G;A,q)\), with \(A=q^\alpha\) used as the independent shape;</li>
+<li>q-Charlier \(C_n(G;a;q)\).</li>
+</ul>
+<p>Here nonzero shape-dependent normalization factors are immaterial.</p>
+<p><strong>Proof for Wall.</strong> Put \(A=aq\) and clear the denominator: <span class="named-equation">\[
+W_n(A,Y;q)=(A;q)_np_n(Y;a\mid q)
+=\sum_{k=0}^n\lambda_{n,k}(q)
+ (Aq^k;q)_{n-k}Y^k.
+\tag{5.3}
+\]</span> As a polynomial in Y, this is Eisenstein at \(A=q^{1-n}\): the constant term \((A;q)_n\) has valuation one, every intermediate term contains \(1-Aq^{n-1}\), and the leading Y-coefficient is nonzero and independent of A. Thus \(W_n\) is irreducible in both orientations.</p>
+<p>At \(Y=\infty\) put \(A=RY\) and divide by \(Y^n\). The resulting residual polynomial is <span class="named-equation">\[
+(-1)^nq^{\binom n2}
+ R^nR_n(q^{1-n}/R;q).
+\tag{5.4}
+\]</span> Lemma 5.1 makes its n roots distinct and nonzero. Hence the splitting field in A over \(\mathbb C(Y)\) is unramified at infinity, and Lemma 1.1 applies.</p>
+<p><strong>Transfers.</strong> With \(A=q^\alpha\) independent, the exact standard identities are <span class="named-equation">\[
+p_n(Y;A^{-1}\mid q^{-1})
+=\frac{(q;q)_n}{(Aq;q)_n}L_n(-Y;A,q),
+\tag{5.5}
+\]</span> <span class="named-equation">\[
+C_n(-Y;-A^{-1};q)=(q;q)_nL_n(Y;A,q).
+\tag{5.6}
+\]</span> They are respectively the remarks following Koekoek–Swarttouw (3.20.11) and (3.23.12); they can also be verified directly from their terminating sums by (0.1). Since \(q^{-1}\) is again positive and unequal to one, (5.5) gives the q-Laguerre assertion, and (5.6) gives q-Charlier. The parameter changes \(A\leftrightarrow A^{-1}\) are rational changes of function field. \(\square\)</p>
+<p id="fixed-complex-q-families-a-necessary-boundary-on-the-base-range"><strong>A necessary boundary on the base range</strong></p>
+<p>The positive-base theorem for Wall polynomials cannot be enlarged to every complex base while retaining every polynomial substitution. From (5.3), <span class="named-equation">\[
+W_2(A,Y;-3)=-\frac13
+\bigl(9A^2+6AY-6A+Y^2+2Y-3\bigr).
+\]</span> Consequently the exact identity <span class="named-equation">\[
+\boxed{W_2(A,1-X^2;-3)
+=-\frac13(3A-X^2-2X)(3A-X^2+2X)}
+\tag{5.7}
+\]</span> gives a reducible polynomial composition at a fixed non-root-of-unity base. This also explains why simplicity at infinity was checked explicitly in Lemma 5.1: at \(q=-3\), the relevant Rogers–Szegő polynomial is \(R_2(Z;-3)=(Z-1)^2\).</p>
+<h3 id="fixed-complex-q-families-continuous-big-q-hermite-every-complex-base">6. Continuous big q-Hermite: every complex base</h3>
+<p>Write <span class="named-equation">\[
+P_0(Y;a,q)=1,\qquad P_1(Y;a,q)=Y-a,
+\]</span> <span class="named-equation">\[
+P_{j+1}(Y;a,q)=(Y-aq^j)P_j(Y;a,q)
+ -(1-q^j)P_{j-1}(Y;a,q)\quad(j\ge1).
+\tag{6.1}
+\]</span> Then \(P_n(Y;a,q)=H_n(Y/2;a\mid q)\), the monic continuous big q-Hermite normalization; source: Koekoek–Swarttouw (3.18.4). Its coefficients are polynomials in \(q,a,Y\), so (6.1) defines its canonical coefficientwise continuation at every complex base.</p>
+<p>Let <span class="named-equation">\[
+D_\ell(Y)=2T_\ell(Y/2)
+\]</span> be the monic Chebyshev polynomial, characterized by <span class="named-equation">\[
+D_\ell(z+z^{-1})=z^\ell+z^{-\ell}.
+\tag{6.2}
+\]</span> For \(\ell\ge1\), it has \(\ell\) distinct roots \(2\cos((2j-1)\pi/(2\ell))\), \(1\le j\le\ell\).</p>
+<p id="fixed-complex-q-families-theorem-6.1-complete-complex-base-classification"><strong>Theorem 6.1: complete complex-base classification</strong></p>
+<p>For every \(q\in\mathbb C\), every \(n\ge1\), and every nonconstant \(G\in\mathbb C[X]\), the following gives the complete factorization over \(\mathbb C(a)\).</p>
+<ol type="1">
+<li>If \(q=0\), or if \(q\ne0\) is not a root of unity, then \(P_n(G;a,q)\) is irreducible for every \(n\).</li>
+<li>If \(q\) has order \(\ell\), write \(n=m\ell+r\), \(0\le r<\ell\). Then <span class="named-equation">\[
+\boxed{P_n(G;a,q)=
+\bigl(D_\ell(G)-a^\ell\bigr)^mP_r(G;a,q).}
+\tag{6.3}
+\]</span> Every displayed nonconstant factor is irreducible. The final factor is one if \(r=0\); otherwise its degree \(r\deg G\) is smaller than the block degree \(\ell\deg G\), so the factors are distinct.</li>
+</ol>
+<p>Thus, at every nonzero complex base, irreducibility holds exactly when \(q\) is not a root of unity or \(n\le\operatorname{ord}(q)\). At \(q=0\) it holds in every positive degree. These assertions include all complex algebraic bases, not only rational, positive, or transcendental ones.</p>
+<p id="fixed-complex-q-families-a-finite-identity-that-locates-the-first-correction-to-each-root"><strong>A finite identity that locates the first correction to each root</strong></p>
+<p>The following identity is polynomial in \(q,a\) and Laurent polynomial in \(z\): <span class="named-equation">\[
+\boxed{P_n(z+z^{-1};a,q)=
+\sum_{k=0}^n {n\brack k}_q(az;q)_kz^{n-2k}.}
+\tag{6.4}
+\]</span> Here is a formal-series proof that does not require infinite products. First work with \(q\) indeterminate and define <span class="named-equation">\[
+E(t)=\sum_{m\ge0}\frac{t^m}{(q;q)_m},\qquad
+H_A(t)=\sum_{k\ge0}\frac{(A;q)_kt^k}{(q;q)_k}.
+\]</span> Coefficient comparison gives <span class="named-equation">\[
+(1-t)E(t)=E(qt),\qquad
+(1-t)H_A(t)=(1-At)H_A(qt).
+\]</span> Therefore \(F(t)=E(zt)H_{az}(t/z)\) satisfies <span class="named-equation">\[
+(1-(z+z^{-1})t+t^2)F(t)=(1-at)F(qt),\qquad F(0)=1.
+\]</span> Its coefficients, written as \(P_n/(q;q)_n\), obey exactly (6.1). The coefficient of \(t^n\) in the product is the right side of (6.4) divided by \((q;q)_n\). This proves the identity for indeterminate \(q\); cancellation leaves polynomials in \(q\), so it holds at every complex base as well.</p>
+<p id="fixed-complex-q-families-base-irreducibility-whenever-qsne1-for-1le-sle-n"><strong>Base irreducibility whenever \(q^s\ne1\) for \(1\le s\le n\)</strong></p>
+<p>Assume \(q\ne0\) and \(q^s\ne1\) for \(1\le s\le n\). The highest total-degree part of \(P_n(Y;a,q)\) is \(\prod_{j=0}^{n-1}(Y-aq^j)\). Its distinct slopes give formal Laurent roots \(\theta_j(a)\in\mathbb C((a^{-1}))\) with \(\theta_j(a)\sim aq^j\), \(0\le j<n\).</p>
+<p>Put <span class="named-equation">\[
+\eta_j=aq^j+a^{-1}q^{-j},\qquad
+r_j=2(n-j)-1.
+\]</span> In (6.4), take \(z=a^{-1}q^{-j}\). Since \((q^{-j};q)_k=0\) for \(k>j\), this gives <span class="named-equation">\[
+P_n(\eta_j;a,q)=
+\sum_{k=0}^j{n\brack k}_q(q^{-j};q)_k
+ a^{2k-n}q^{-j(n-2k)}.
+\tag{6.5}
+\]</span> Its highest power of \(a\) is \(a^{2j-n}\), with nonzero coefficient: all factors in \({n\brack j}_q\) and \((q^{-j};q)_j\) are nonzero under the stated hypothesis. On the other hand, <span class="named-equation">\[
+P_n(\eta_j)=
+(\eta_j-\theta_j)\prod_{i\ne j}(\eta_j-\theta_i),
+\]</span> where the latter product has leading term \(a^{n-1}\prod_{i\ne j}(q^j-q^i)\ne0\). Consequently <span class="named-equation">\[
+\boxed{\theta_j(a)=aq^j+a^{-1}q^{-j}
+-c_j a^{-r_j}+O(a^{-r_j-1}),}
+\tag{6.6}
+\]</span> with <span class="named-equation">\[
+c_j=
+\frac{{n\brack j}_q(q^{-j};q)_j q^{-j(n-2j)}}
+ {\prod_{i\ne j}(q^j-q^i)}
+=\frac{{n\brack j}_q q^{-jr_j}}{(q;q)_{n-1-j}}
+\ne0.
+\tag{6.7}
+\]</span> The key point is that the first correction beyond \(aq^j+a^{-1}q^{-j}\) occurs at a different order for each \(j\).</p>
+<p>Suppose \(P_n\) had a proper monic factor over \(\mathbb C(a)\). Its coefficients lie in \(\mathbb C[a]\), because \(P_n\) is monic and \(\mathbb C[a]\) is integrally closed. Its roots select a nonempty proper subset of the \(\theta_j\). Replace that factor by its monic complement if necessary, so that the selected subset \(S\) does not contain \(n-1\). Let \(k=\max S\); then \(k\le n-2\), hence \(r_k\ge3\). In the trace \(\sum_{j\in S}\theta_j\), the coefficient of \(a^{-r_k}\) is exactly \(-c_k\ne0\): all smaller indices have strictly later corrections, while their two explicit terms have exponents \(1\) and \(-1\). This contradicts the fact that the trace is a polynomial in \(a\). Therefore \(P_n\) is irreducible. The case \(n=1\) is immediate.</p>
+<p>This proves base irreducibility for every non-root-of-unity base and, at a root of order \(\ell\), for every \(n<\ell\). No restriction involving 0–1 polynomials, positivity, or the degree of the base over \(\mathbb Q\) is needed.</p>
+<p id="fixed-complex-q-families-root-of-unity-blocks-and-polynomial-substitutions"><strong>Root-of-unity blocks and polynomial substitutions</strong></p>
+<p>At a primitive \(\ell\)th root, all intermediate Gaussian coefficients in (6.4) at degree \(\ell\) vanish, and \((az;q)_\ell=1-a^\ell z^\ell\). Thus <span class="named-equation">\[
+P_\ell(z+z^{-1};a,q)=z^\ell+z^{-\ell}-a^\ell,
+\]</span> or <span class="named-equation">\[
+P_\ell(Y;a,q)=D_\ell(Y)-a^\ell.
+\tag{6.8}
+\]</span> This polynomial is irreducible: as a polynomial in \(a\) it is Eisenstein at \(Y-\rho\), for any simple root \(\rho\) of \(D_\ell\). The same argument includes \(\ell=1\).</p>
+<p>For all the degrees just proved irreducible, the powers \(1,q,\ldots,q^{n-1}\) are distinct. At \(Y=\infty\), put \(a=RY\). The degree-\(n\) reduction is <span class="named-equation">\[
+Y^{-n}P_n(Y;RY,q)\longrightarrow
+\prod_{j=0}^{n-1}(1-Rq^j).
+\tag{6.9}
+\]</span> Its roots are distinct and nonzero. Thus the splitting field in \(a\) over \(\mathbb C(Y)\) is unramified at infinity. Lemma 1.1 proves irreducibility after every polynomial substitution \(Y=G(X)\), both for \(n<\ell\) and for the block \(n=\ell\), and in every degree when \(q\) is not a root of unity.</p>
+<p>At a root of order \(\ell\), recurrence (6.1) has periodic coefficients, and its preceding-polynomial coefficient vanishes whenever \(\ell\mid j\). Induction starting at each such break gives \(P_{m\ell+r}=P_\ell^mP_r\). This proves (6.3), including every multiplicity.</p>
+<p id="fixed-complex-q-families-the-base-zero-and-the-boundary-between-polynomial-and-rational-maps"><strong>The base zero and the boundary between polynomial and rational maps</strong></p>
+<p>At \(q=0\), recurrence (6.1) gives <span class="named-equation">\[
+P_n(Y;a,0)=U_n(Y/2)-aU_{n-1}(Y/2),
+\tag{6.10}
+\]</span> where \(U_n\) is the ordinary Chebyshev polynomial of the second kind. Consecutive \(U\)’s are coprime by their recurrence. Their compositions with any polynomial \(G\) remain coprime. The expression is primitive and linear in \(a\), so Gauss’s lemma proves irreducibility. The same argument, using homogeneous numerator polynomials, also allows every rational \(G\) at this base.</p>
+<p>At other fixed bases, arbitrary rational substitutions cannot replace polynomial substitutions in the theorem. The exact example at \(q=2\) is <span class="named-equation">\[
+\boxed{(2t)^2P_2\!\left(\frac{t^2+8}{2t};a,2\right)
+=(2at-t^2-4)(4at-t^2-16).}
+\tag{6.11}
+\]</span> Thus the stronger universal rational-map assertion is false, even though every polynomial substitution is covered by Theorem 6.1.</p>
+<h3 id="fixed-complex-q-families-al-salamchihara-and-q-meixnerpollaczek-every-complex-base">7. Al-Salam–Chihara and q-Meixner–Pollaczek: every complex base</h3>
+<p>Use the monic spectral normalization <span class="named-equation">\[
+Q_0=1,\qquad Q_1=Y-a-b,
+\]</span> <span class="named-equation">\[
+Q_{j+1}=(Y-(a+b)q^j)Q_j
+ -(1-q^j)(1-abq^{j-1})Q_{j-1}\quad(j\ge1).
+\tag{7.1}
+\]</span> Thus \(Q_n(Y;a,b;q)\) is the standard Al-Salam–Chihara polynomial at spectral argument \(Y/2\); its coefficients are polynomial in \(q,a,b,Y\). The recurrence is Koekoek–Swarttouw (3.8.4).</p>
+<p>Define the monic q-Meixner–Pollaczek continuation by <span class="named-equation">\[
+\Pi_n(Y;a,z;q)=Q_n(Y;az,a/z;q),
+\tag{7.2}
+\]</span> where \(a,z\) are independent. Away from singular bases, putting \(z=e^{i\phi}\) gives <span class="named-equation">\[
+\Pi_n(Y;a,z;q)=(q;q)_n P_n(Y/2;a,\phi\mid q)
+\tag{7.3}
+\]</span> by Koekoek–Swarttouw (3.9.1). At roots of unity and at zero, (7.1)–(7.2) specify the canonical monic coefficientwise continuation; no division by a vanishing \((q;q)_n\) is used.</p>
+<p id="fixed-complex-q-families-theorem-7.1-complete-complex-base-classifications"><strong>Theorem 7.1: complete complex-base classifications</strong></p>
+<p>For every \(q\in\mathbb C\), every \(n\ge1\), and every nonconstant \(G\in\mathbb C[X]\), the following gives the complete factorization over \(\mathbb C(a,b)\) and \(\mathbb C(a,z)\), respectively.</p>
+<ol type="1">
+<li>If \(q=0\), or if \(q\ne0\) is not a root of unity, then both \(Q_n(G;a,b;q)\) and \(\Pi_n(G;a,z;q)\) are irreducible in every positive degree.</li>
+<li>If \(q\) has order \(\ell\), write \(n=m\ell+r\), \(0\le r<\ell\). Then <span class="named-equation">\[
+\boxed{Q_n(G;a,b;q)=
+\bigl(D_\ell(G)-a^\ell-b^\ell\bigr)^m Q_r(G;a,b;q),}
+\tag{7.4}
+\]</span> <span class="named-equation">\[
+\boxed{\Pi_n(G;a,z;q)=
+\bigl(D_\ell(G)-a^\ell(z^\ell+z^{-\ell})\bigr)^m
+\Pi_r(G;a,z;q).}
+\tag{7.5}
+\]</span> Each displayed nonconstant factor is irreducible. The final factor is one when \(r=0\), and otherwise is distinct from the block by its smaller degree.</li>
+</ol>
+<p>The exact irreducibility criterion at every nonzero base is again: \(q\) is not a root of unity or \(n\le\operatorname{ord}(q)\). The base zero is irreducible in every positive degree.</p>
+<p><strong>Irreducibility in the stated range.</strong> The specialization \(b=0\) in (7.1) is the big q-Hermite recurrence. Thus \(Q_n(G;a,0;q)\) is irreducible by Theorem 6.1 whenever \(q=0\), \(q\) is not a root of unity, or \(n\le\operatorname{ord}(q)\). After division by \(\operatorname{lc}(G)^n\), the polynomial is monic in \(X\). Any monic factorization over \(\mathbb C(a,b)\) is integral at \(b=0\) and reduces to a factorization with the same positive degrees. The irreducible reduction excludes this. Hence \(Q_n(G;a,b;q)\) is irreducible.</p>
+<p>For (7.2), put \(u=az,v=a/z\) and \(K=\mathbb C(u,v)\). The field extension <span class="named-equation">\[
+K\subset\mathbb C(a,z)=K(\sqrt{uv})
+\]</span> is quadratic and ramified at \(v=0\). The splitting field of \(Q_n(G;u,v;q)\) over \(K\) is unramified there: its specialization at \(v=0\) is the irreducible, hence separable, big q-Hermite composition, and the leading coefficient in \(X\) is a nonzero constant. The quadratic extension cannot be contained in that splitting field. Their intersection is \(K\), so linear disjointness preserves irreducibility. This proves the q-Meixner–Pollaczek assertion, including the complete block degree at a root of unity.</p>
+<p><strong>Exact root-of-unity blocks.</strong> The finite convolution identity is <span class="named-equation">\[
+Q_n(Y;a,b;q)=\sum_{k=0}^n{n\brack k}_q
+ (-b)^kq^{\binom k2}P_{n-k}(Y;a,q).
+\tag{7.6}
+\]</span> One formal proof uses <span class="named-equation">\[
+E_b(t)=\sum_{k\ge0}
+\frac{(-b)^kq^{\binom k2}t^k}{(q;q)_k},
+\qquad E_b(t)=(1-bt)E_b(qt).
+\]</span> Multiplying the generating series of \(P_n/(q;q)_n\), whose functional equation was proved above, by \(E_b\) gives <span class="named-equation">\[
+(1-Yt+t^2)F(t)=(1-at)(1-bt)F(qt).
+\]</span> Coefficient comparison is exactly (7.1), proving (7.6) first for indeterminate \(q\), and then for every base by polynomial continuation.</p>
+<p>At degree \(\ell\) and a primitive \(\ell\)th root, only the two endpoint terms in (7.6) survive. Since \((-b)^\ell q^{\ell(\ell-1)/2}=-b^\ell\), equation (6.8) gives <span class="named-equation">\[
+Q_\ell(Y;a,b;q)=D_\ell(Y)-a^\ell-b^\ell.
+\tag{7.7}
+\]</span> The coefficients of (7.1) have period \(\ell\), and the preceding coefficient vanishes whenever \(\ell\mid j\). Induction gives \(Q_{m\ell+r}=Q_\ell^mQ_r\). Substituting \(a\mapsto az\), \(b\mapsto a/z\) gives (7.5). All displayed irreducible factors were proved irreducible in the preceding range argument, so these formulas complete every base and every degree. \(\square\)</p>
+<p>For orientation, \(D_1(G)=G\) and \(D_2(G)=G^2-2\). Thus \(q=1\) gives powers of \(G-a-b\) or \(G-a(z+z^{-1})\), and \(q=-1\) gives the blocks \(G^2-a^2-b^2-2\) or \(G^2-a^2(z^2+z^{-2})-2\). These are instances of the same uniform classification.</p>
+<h3 id="fixed-complex-q-families-verification-and-proof-dependence">8. Verification and proof dependence</h3>
+<p>The proofs above are uniform. No theorem is inferred from finite factorization data. The accompanying exact verifier checked 412 identities: finite-series normalizations and transfers; root-of-unity blocks; Al-Salam–Chihara and big q-Hermite finite identities; the exact first correction constants (6.7) at sixty parameter/index pairs; and the rational counterexample (6.11). All checks passed. They diagnose transcription; the arguments prove every index.</p>
+<p>Beyond elementary algebra, formal power series, and valuation theory, the only external theorem needed in these proofs is Riemann–Hurwitz in Lemma 1.2. All polynomial base-change arguments, the factor-trace argument, and the irreducible block classifications are proved here. Standard sources are used to identify the named normalizations.</p>
+<p>For historical context, root-of-unity zero formulas for the larger Askey–Wilson family were studied by Spiridonov–Zhedanov, <em>Zeros and orthogonality of the Askey–Wilson polynomials for q a root of unity</em>, Duke Mathematical Journal 89 (1997), 283–305, especially equations (2.4)–(2.5): <a href="https://arxiv.org/pdf/q-alg/9605034" class="uri">https://arxiv.org/pdf/q-alg/9605034</a>. The Chebyshev block identities above are compatible specializations of that formula and have also been derived directly. No historical-priority claim is made for the block identities or for the irreducibility deductions.</p>
+<h2 id="fixed-complex-q-families-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

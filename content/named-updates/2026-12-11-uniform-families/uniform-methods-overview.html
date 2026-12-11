@@ -1,0 +1,180 @@
+<span id="uniform-methods-overview-theorem"></span>
+<aside class="named-latest-result"><p><strong>Expanded positive-parameter range.</strong> The <a href="laguerre-integral-complete-band.html">subsequent classification through parameter 2160</a> includes this report’s positive band. The negative-parameter classification here still has its separate bound 1806.</p></aside>
+<nav aria-labelledby="uniform-methods-overview-chapters"><h2 id="uniform-methods-overview-chapters">Proof chapters</h2><ol><li><a href="laguerre-integral-earlier-band.html">Complete Laguerre irreducibility classification for integer parameters from 0 through 1806</a></li><li><a href="laguerre-negative-integral-band.html">Every negative integral Laguerre parameter down to −1806</a></li><li><a href="necklace-level-compositions.html">Uniform necklace irreducibility and the exact prime-power classification</a></li><li><a href="balanced-continuous-dual-hahn.html">Balanced continuous dual Hahn: complete polynomial-composition families</a></li><li><a href="positive-pencil-fixed-sum-families.html">Positive matrix pencils and fifty-seven complete fixed-sum Hahn families</a></li><li><a href="newton-translation-principles.html">Polynomial pullbacks of one Newton expansion, and rational pullbacks from a free translation</a></li><li><a href="fixed-shape-hahn-little-q-jacobi.html">Hahn and little q-Jacobi with only one free shape parameter</a></li><li><a href="fixed-complex-q-families.html">Further complete families at fixed bases</a></li><li><a href="askey-wilson-complex-bases.html">Continuous q-Hahn, continuous dual q-Hahn and Askey–Wilson at every complex base</a></li><li><a href="multiple-hermite-rational-compositions.html">Arbitrary rational substitutions in multiple Hermite polynomials</a></li><li><a href="one-moving-graph-potential.html">One moving diagonal potential: a complete factorization for every graph</a></li><li><a href="uniform-methods-verification.html">Verification, provenance, and reproducibility</a></li></ol></nav>
+<h2 id="uniform-methods-overview-results-and-precise-scope">Results and precise scope</h2>
+<p>This report gives complete proofs for further families in the <a href="../../named-polynomials.html">Polynomial Arithmetic Atlas</a>, compared with the earlier 88-page report and the 103-page report described in the supplied attachment. The report compared its results with a 540-record catalogue snapshot. The results below add numerical parameter ranges, fixed-parameter theorems, and composition statements beyond those reports. Existing base theorems retain their attribution.</p>
+<p>Every statement has a specified coefficient field and covers every index in its displayed family. Where a family necessarily contains reducible members, their complete exceptional list and factorization are given. The arithmetic Laguerre theorem uses finite exact certificates after a proved reduction of the unbounded degree; the other principal arguments are uniform algebraic proofs. Numerical experiments are used only to check formulas and do not establish any infinite assertion.</p>
+<p>A polynomial is called <strong>strongly irreducible</strong> here if its substitution \(X\mapsto X^d\) is irreducible for every integer \(d\geq1\). A result over \(\mathbb C(t)\) leaves \(t\) indeterminate. It does not imply the same assertion after \(t\) is assigned every numerical value. Every polynomial or rational substitution in a function-field theorem has coefficients independent of the displayed free family parameters.</p>
+<h3 id="uniform-methods-overview-a.-a-complete-arithmetic-laguerre-classification">A. A complete arithmetic Laguerre classification</h3>
+<p>Put <span class="named-equation">\[
+P_{n,a}(X)=(-1)^n n!L_n^{(a)}(X).
+\]</span> For every \(n\geq1\) and every integer \(0\leq a\leq1806\), \(P_{n,a}\) is irreducible over \(\mathbb Q\), except exactly <span class="named-equation">\[
+\boxed{n=2,\quad a=t^2-2,\quad 2\leq t\leq42,}
+\]</span> and <span class="named-equation">\[
+\boxed{(n,a)=(4,5),(4,23).}
+\]</span> Every exceptional factor is explicitly displayed in the proof. Every nonexceptional polynomial of degree at least two, and every irreducible factor in the exceptional list, remains irreducible after every power substitution.</p>
+<p>In particular, the set <span class="named-equation">\[
+\mathcal A_{\rm new}=
+\{1001,1002,\ldots,1806\}
+\setminus\{t^2-2:32\leq t\leq42\}
+\]</span> has <strong>795 members</strong>, and for each fixed \(a\in\mathcal A_{\rm new}\), the entire sequence \(L_n^{(a)}\), \(n\geq1\), is irreducible. For \(n\geq2\), all its power substitutions are also irreducible. These parameter values lie beyond the range through 1000 stated in Das–Dutta–Laishram–Nair’s October 2026 preprint. Within the complete band through 1806 there are 1765 fixed parameter sequences with no exceptional degree; 1721 of them lie above the preceding reports’ band through 50.</p>
+<p>The proof is independent of the new preprint’s internal lemmas. It uses the published Laishram–Shorey theorems and Lehmer’s exhaustive bound for consecutive 41-smooth integers, together with explicit local arguments proved here. The final finite proof covers 2,007,108 small-factor candidates, 123,203 initial linear-factor candidates, and 295,970 shifted prime blocks. The independent replay has no unresolved case.</p>
+<p>The negative band is complete as well. For \(1\leq m\leq1806\), <span class="named-equation">\[
+P_{n,-m}=X^mP_{n-m,m}\qquad(n\geq m),
+\]</span> while every \(P_{n,-m}\) with \(1\leq n<m\) is irreducible. The finite triangle needed for the latter assertion contains exactly 1,628,110 cases; all are settled by exact certificates and five explicit final checks. Thus every integral parameter in \([-1806,1806]\) and every degree has a complete factorization, including the forced zero multiplicity and all exceptional residuals.</p>
+<p>The same theorem gives complete families of rectangular rook polynomials and complete-bipartite matching polynomials for every offset \(0\leq a\leq1806\). Their exact changes of variable and their degree-one binomial boundaries are included in the arithmetic chapter.</p>
+<h3 id="uniform-methods-overview-b.-necklace-levels-in-all-indices-and-all-allowed-compositions">B. Necklace levels in all indices and all allowed compositions</h3>
+<p>Write <span class="named-equation">\[
+P_N(X)=\sum_{d\mid N}\mu(d)X^{N/d}
+\]</span> for the integral necklace numerator. This notation is independent of the Laguerre notation in the preceding section.</p>
+<p>For <strong>every</strong> \(N\geq2\), every \(e\geq0\), and either sign, <span class="named-equation">\[
+\boxed{P_N(X^{2^e})\pm1\text{ is irreducible over }\mathbb Q.}
+\]</span> More generally, for every integer \(C\) coprime to \(N\), the polynomial \(P_N(X^u)-C\) is irreducible whenever every prime divisor of \(u\) divides \(2N\).</p>
+<p>There is also a strong irreducibility theorem for many nonunit levels. For a nonzero integer \(C\) with \(|C|>1\), put <span class="named-equation">\[
+h(C)=\gcd\{v_p(|C|):p\mid C\}.
+\]</span> If <span class="named-equation">\[
+\boxed{N\geq2,\qquad \gcd(N,C)=1,\qquad
+\operatorname{rad}(h(C))\mid\operatorname{rad}(2N),}
+\]</span> then <span class="named-equation">\[
+\boxed{P_N(X^u)-C\text{ is irreducible for every }u\geq1.}
+\]</span> In particular, for every prime \(q\nmid N\), every \(e\geq0\), and every \(u\geq1\), both \(P_N(X^u)\pm q^{2^e}\) are irreducible. Taking \(q=2\) gives every odd index, with no size restriction.</p>
+<p>For levels \(q^{2^e}\), the coprimality condition can be replaced by \(q^{2^e}\geq2^{\omega(N)}\), for every index, with exactly the two dyadic exception classes and their fully irreducible factorizations specified in the proof. The report also gives a complete classification at every prime-power index and these levels without the size condition. At ternary indices the level exponent can be any \(2^a3^b\), for every prime defining the level.</p>
+<p>The proof combines the classical integer-matrix trace congruences with a coefficient-gap obstruction to squares in necklace root fields, norms, and Capelli’s theorem. Each ingredient needed for the new deductions is stated and proved in the necklace chapter.</p>
+<h3 id="uniform-methods-overview-c.-a-complete-symmetric-matrix-pencil-criterion">C. A complete symmetric-matrix-pencil criterion</h3>
+<p>Let \(k\subset\mathbb R\) be a number field, let \(n\geq2\), and let \(L,K\) be real symmetric matrices such that <span class="named-equation">\[
+F(T,Y)=\det(YI-TL-K)\in k[T,Y].
+\]</span> Suppose the characteristic polynomial of \(L\) is irreducible over \(k\) and its Galois group acts primitively on its roots. Then, for every nonconstant polynomial \(G\in\mathbb C[X]\), <span class="named-equation">\[
+\boxed{F(T,G(X))\text{ is irreducible over }\mathbb C(T)
+\quad\Longleftrightarrow\quad [L,K]\ne0.}
+\]</span> If the matrices commute, the report instead gives the complete factorization into the \(n\) distinct irreducible factors \(G(X)-\lambda_jT-\mu_j\).</p>
+<p>This criterion uses arithmetic information on the leading homogeneous form to prove geometric irreducibility of a plane curve. A hypothetical factorization gives an invariant partition of the leading slopes; primitivity allows only one factor or affine linear factors. Real symmetry and a trace-of-square identity rule out the latter exactly when the matrices do not commute. A split place at infinity then handles every polynomial substitution.</p>
+<p>A second complete criterion treats nonsymmetric pencils. Let \(L\) be positive definite and symmetric, let \(M\) be symmetric, and put <span class="named-equation">\[
+K=\theta LM+(1-\theta)ML+\kappa I,
+\qquad 0\le\theta\le1.
+\]</span> Under the same arithmetic leading-polynomial hypothesis and coefficient field condition, every polynomial pullback of \(\det(YI-TL-K)\) is irreducible if and only if \([L,M]\ne0\). The proof uses strictly positive products \(K_{ij}K_{ji}\) in an orthonormal eigenbasis of \(L\). This gives the infinite fixed-pair families below.</p>
+<h3 id="uniform-methods-overview-d.-infinite-fixed-pair-families-on-fifty-seven-sum-lines">D. Infinite fixed-pair families on fifty-seven sum lines</h3>
+<p>Define <span class="named-equation">\[
+\begin{aligned}
+\mathcal B={}&
+\left\{\frac18,\frac16,\frac14,\frac13,\frac38,\frac12,
+\frac58,\frac23,\frac34,\frac56,\frac78,1\right\}\\
+&\cup\left\{\frac{2u+3}{4}:-1\leq u\leq45,\ u\in\mathbb Z\right\}.
+\end{aligned}
+\]</span> This set has 57 elements. The balanced cases first give every fixed \(a\in\mathcal B\). The nonsymmetric-pencil argument strengthens them as follows: for every rational pair \((a,c)\) such that <span class="named-equation">\[
+a+c\in2\mathcal B,\qquad |a-c|\le1,
+\]</span> every \(n\geq1\), and every nonconstant \(G\in\mathbb C[X]\), <span class="named-equation">\[
+\boxed{S_n(G(X);a,b,c)\text{ is irreducible over }\mathbb C(b),}
+\]</span> where \(S_n(Y;a,b,c)\) is the continuous dual Hahn polynomial in the spectral coordinate \(Y=x^2\). No positive degree is omitted, including the small cases where the auxiliary Laguerre polynomial has a reducible leading form. Each of the 57 sums supplies infinitely many fixed pairs. The theorem also permits real \(a,c\) with \((a-c)^2\in\mathbb Q\) in the same interval. A particularly simple full subfamily is <span class="named-equation">\[
+a\in\mathbb Q\cap[0,1],\qquad c=1-a,
+\qquad n\ge1.
+\]</span></p>
+<p>The regular monic Wilson limit gives, in every degree, <span class="named-equation">\[
+\boxed{W_n(G(X);a,b,c,d)\text{ is irreducible over }\mathbb C(b,d),}
+\]</span> with \(b,d\) independent. These results fix two of the named shape parameters, beyond the earlier theorems with all shapes independent. The fixed-sum and difference restrictions are substantive: an explicit positive unbalanced degree-two counterexample outside the stated bands is given in the proof.</p>
+<h3 id="uniform-methods-overview-e.-fixed-first-shapes-including-every-singular-case">E. Fixed first shapes, including every singular case</h3>
+<p>A simple parameter-Newton theorem proves more complete families. If <span class="named-equation">\[
+F(T,Y)=\sum_{j=0}^n c_j
+\left(\prod_{i<j}(T-a_i)\right)B_j(Y),
+\]</span> where the \(a_i\) are distinct, \(\deg B_j=j\), and \(c_0c_n\ne0\), then \(F(T,G(X))\) is irreducible over \(\mathbb C(T)\) for every nonconstant polynomial \(G\). The reciprocal polynomial is Eisenstein at \(T-a_0\).</p>
+<p>The applications cover every index, with all singular fixed shapes factored explicitly:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Named family</th>
+<th>Fixed data</th>
+<th>Remaining free parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jacobi</td>
+<td>Every complex first shape \(\alpha\)</td>
+<td>\(\beta\)</td>
+</tr>
+<tr class="even">
+<td>Hahn</td>
+<td>Every integer cutoff \(N\), every complex \(\alpha\), every \(1\leq n\leq N\)</td>
+<td>\(\beta\)</td>
+</tr>
+<tr class="odd">
+<td>q-Hahn</td>
+<td>Every fixed nonzero non-root-of-unity \(q\), every cutoff, every complex first shape</td>
+<td>Second shape</td>
+</tr>
+<tr class="even">
+<td>Little q-Jacobi</td>
+<td>Every such \(q\), every complex lower shape</td>
+<td>Upper shape</td>
+</tr>
+<tr class="odd">
+<td>Continuous Hahn</td>
+<td>Every fixed complex triple \((a,c,d)\)</td>
+<td>\(b\)</td>
+</tr>
+</tbody>
+</table>
+<p>For nonsingular shapes the entire composition is irreducible. Singular shapes give explicitly specified constant-field factors and one irreducible residual, or only the constant-field factors when its degree is zero. The same theorem gives generalized Bessel polynomials at every fixed nonzero scale with a free shape, and truncated binomial expansions with a free upper parameter, after every polynomial substitution.</p>
+<h3 id="uniform-methods-overview-f.-complete-base-classifications-for-further-q-families">F. Complete base classifications for further q-families</h3>
+<p>The q-chapter fixes the numerical base rather than leaving it transcendental. Shape parameters remain independent as stated there.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Complete base range and added substitution scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Little q-Jacobi</td>
+<td>Every nonzero complex \(q\); every rational substitution; complete root-of-unity blocks</td>
+</tr>
+<tr class="even">
+<td>Alternative q-Charlier</td>
+<td>Every nonzero complex \(q\); every polynomial substitution; complete root-of-unity blocks</td>
+</tr>
+<tr class="odd">
+<td>Al-Salam–Carlitz I and II</td>
+<td>Every complex base at which defined; every polynomial substitution; exact root-of-unity and zero-base factorizations</td>
+</tr>
+<tr class="even">
+<td>Continuous big q-Hermite</td>
+<td>Every complex base; every polynomial substitution; complete root-of-unity blocks</td>
+</tr>
+<tr class="odd">
+<td>Al-Salam–Chihara and q-Meixner–Pollaczek</td>
+<td>Every complex base in the specified monic continuation; every polynomial substitution; complete root-of-unity blocks</td>
+</tr>
+<tr class="even">
+<td>Continuous dual q-Hahn, continuous q-Hahn, and Askey–Wilson</td>
+<td>Every complex base in the specified monic continuation; every polynomial substitution; complete root-of-unity blocks</td>
+</tr>
+<tr class="odd">
+<td>Wall, q-Laguerre, q-Charlier</td>
+<td>Every real \(q>0\), \(q\ne1\); every polynomial substitution</td>
+</tr>
+</tbody>
+</table>
+<p>At roots of unity, a terminating hypergeometric quotient may be written as \(0/0\). The report specifies coefficientwise cancellation or the monic recurrence before specialization; the resulting polynomial family and every exceptional multiplicity are unambiguous.</p>
+<p>For example, if \(q\) has order \(\ell\), and \(n=m\ell+r\) with \(0\le r<\ell\), the monic big q-Hermite polynomial has the complete factorization <span class="named-equation">\[
+H_n(G/2;a\mid q)
+=\bigl(2T_\ell(G/2)-a^\ell\bigr)^m H_r(G/2;a\mid q).
+\]</span> Every nonconstant displayed factor is irreducible over \(\mathbb C(a)\). The Askey–Wilson chapter gives the corresponding classical block constant with its four free shapes, and proves the irreducibility of each block and residual after every polynomial substitution.</p>
+<h3 id="uniform-methods-overview-g.-arbitrary-rational-substitutions-from-translations">G. Arbitrary rational substitutions from translations</h3>
+<p>If \(f\in K[Y]\) is irreducible and \(b\) is independent, then for every nonconstant rational \(G=U/V\in K(X)\), <span class="named-equation">\[
+V^{\deg f}f(U/V-b)
+\]</span> is irreducible over \(K(b)\), of degree \((\deg f)\max(\deg U,\deg V)\). A primitive-polynomial argument in the variable \(b\) proves this directly.</p>
+<p>Consequently every multiple Hermite polynomial with at least two active independent centers remains irreducible after every rational substitution, in every positive multi-index. The base absolute irreducibility proof is reproduced with attribution. The same conclusion holds for the characteristic polynomial of every connected weighted graph with independent diagonal potentials. Disconnected graphs have their exact component factorization.</p>
+<p>With only one diagonal potential left free, every graph still has a complete classification: remove the gcd of its original characteristic polynomial and that of the vertex-deleted matrix. The remaining moving factor is irreducible after every rational substitution. The fixed factors, their multiplicities, and every possible degree loss at infinity are described exactly.</p>
+<h3 id="uniform-methods-overview-what-is-and-is-not-being-completed">What is and is not being completed</h3>
+<p>The new assertions above are complete within the displayed definitions, fields, and parameter sets. They do not assert irreducibility for all integer Laguerre parameters, all integer necklace levels, arbitrary numerical specializations of free shapes, or the still-unresolved full Eulerian/Fubini family. In particular, a function-field theorem is kept distinct from a theorem over \(\mathbb Q\).</p>
+<p>The report documents proofs and their exact inputs; it makes no blanket historical-priority claim for the underlying classical tools or for corollaries that may have appeared elsewhere. The final chapter records the comparison with the previous reports, the external theorems used, the verification counts, and the complete source-archive instructions.</p>
+<h2 id="uniform-methods-overview-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

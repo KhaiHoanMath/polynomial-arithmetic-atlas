@@ -843,16 +843,17 @@
     "title": "Gleason and Misiurewicz polynomials",
     "kind": "family",
     "subject": "dynamics",
-    "summary": "Gleason and Misiurewicz polynomials record periodic and strictly preperiodic critical points. Their irreducibility asks whether the corresponding parameters form one Galois orbit.",
+    "summary": "Gleason and Misiurewicz polynomials record critical portraits. Published results, a supplied uniform prime-degree manuscript, exact group examples, and the remaining conjectures are distinguished by their precise scope.",
     "level": "Intermediate",
     "field": "Q and cyclotomic fields",
     "status": "Research overview",
-    "checked": "2026-11-12",
+    "checked": "2026-12-11",
     "questionsAnswered": [
       "Which polynomial records an exact critical period or tail?",
-      "Which irreducibility cases are known?",
-      "How do these parameter polynomials relate to dynatomic curves?",
-      "What changes in higher degree?"
+      "What uniform prime-degree range is proved in the supplied manuscript?",
+      "What are the local splitting groups, and when is the global group symmetric?",
+      "Why does odd prime degree force block systems?",
+      "Which general irreducibility questions remain open?"
     ],
     "prerequisites": [
       "composition-iteration",
@@ -941,13 +942,111 @@
         ]
       },
       {
+        "id": "uniform-prime-degree",
+        "title": "A uniform prime-degree range",
+        "body": "<p>The supplied manuscript <em>Uniform irreducibility and Galois groups of Misiurewicz polynomials</em>, dated 5 November 2026, proves the following range. It is recorded here as an unpublished manuscript result.</p><p>Let \\(p\\) be prime, \\(r=m-1\\), \\(D_{p,n}=\\sum_{d\\mid n}\\mu(n/d)p^{d-1}\\), and \\(E=p^r-\\mathbf1_{n\\mid r}\\). Write \\(M^\\zeta_{p,m,n}=G^\\zeta_{p,m,n}\\) for the branch defined above, and put</p>\\[F_{p,m,n}=\\prod_{a=1}^{p-1}M^{\\zeta^a}_{p,m,n}\\in\\mathbb Z[c],\\qquad\\deg F_{p,m,n}=(p-1)ED_{p,n}.\\]<div class=\"math-block theorem\"><p class=\"block-label\">Manuscript theorem</p><p>For every prime \\(p\\), every \\(m\\ge6\\), and every \\(n\\ge1\\), the polynomial \\(F_{p,m,n}\\) is irreducible over \\(\\mathbb Q\\), and each branch is irreducible over \\(\\mathbb Q(\\zeta)\\). For odd \\(p\\), the same holds for \\(m\\ge2\\) whenever \\(n=1\\) or \\(E\\ge47\\).</p></div><p>The bound is independent of the period. For example, all periods are covered for odd \\(p\\) when \\(m\\ge5\\), for \\(p\\ge5\\) when \\(m\\ge4\\), and for \\(p\\ge7\\) when \\(m\\ge3\\). A branch root recovers \\(\\zeta=a_{m+n-1}(\\alpha)/a_{m-1}(\\alpha)\\), so the rational and cyclotomic assertions are equivalent by the tower law.</p><p>The unrestricted branch conjecture and the periodic-critical Gleason conjecture remain separate. The additional quadratic preperiod-five estimates mentioned in an accompanying supplement are not used here.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorem 1.1 and Section 3",
+            "note": "Supplied manuscript; not a published resolution of the full conjecture."
+          }
+        ]
+      },
+      {
+        "id": "uniform-proof",
+        "title": "Why the bound does not depend on the period",
+        "body": "<p>A smallest rational factor would have degree \\((p-1)Ek\\), where \\(0&lt;k\\le D_{p,n}/2\\) is a sum of residue-factor degrees of the squarefree reduction of \\(G_{p,n}\\). This comes from Eisenstein local factors after translating by unramified lifts of the periodic-critical residue roots.</p><p>The proof then uses the smooth marked periodic curve, its reduced infinity divisor \\(A\\), and the <em>complete</em> space \\(H^0(C,\\mathcal O(RA))\\). Gao–Ou provide affine smoothness and geometric irreducibility. A projective complete-intersection model and complementary-component duality give \\(\\deg A=D_{p,n}\\), \\(2g-2\\le\\gamma D_{p,n}\\), and surjectivity of the polynomial section space when \\(R&gt;\\gamma=(p-1)n-p-1\\).</p><p>On the chosen integral disks, the coefficient of order \\(h\\) of a weighted-degree-\\(R\\) section has valuation at least \\(\\max\\{0,\\lceil(h-R)/(p-1)\\rceil\\}\\). Requiring divisibility by \\(p^\\nu\\) defines a lattice of index at most \\(p^{kT}\\), where</p>\\[T=(R+1)\\nu+\\frac{(p-1)\\nu(\\nu-1)}2.\\]<p>The span of lattice vectors with coefficients at most \\(p^b\\) has codimension strictly less than \\(kT/b\\). If their complex norms are less than \\(p^\\nu\\), the product formula forces them to vanish at all \\(n\\) cycle markings of each root of the factor. Provided the resulting space has dimension greater than \\(g\\), Riemann–Roch identifies the zero-divisor degree with the codimension. Consequently</p>\\[E&lt;\\frac{T}{n(p-1)b}.\\]<p>The choices \\((R,\\nu,b)=(25(p-1)n,20n,15n)\\) give \\(E&lt;47\\) for odd \\(p\\). Sharper binary digit-sum bounds, with separate exact checks at periods four and five, give \\(E&lt;31\\) in degree two. The <a href=\"../named-polynomials/notes/dynamical-portraits.html#dynamical-portraits-uniform-proof\">proof note</a> gives the section basis, disk expansion, lattice estimate, Riemann–Roch step, and all numerical inequalities.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Section 3, especially Proposition 3.1 and the numerical choices"
+          },
+          {
+            "key": "GaoOu2014Dynatomic",
+            "locator": "Theorems 1.1–1.2"
+          },
+          {
+            "key": "StacksCurveDuality",
+            "locator": "Lemma 53.4.6"
+          },
+          {
+            "key": "Goksel2020Misiurewicz",
+            "locator": "Theorem 1.4"
+          }
+        ]
+      },
+      {
+        "id": "local-splitting",
+        "title": "Splitting fields at the degree prime",
+        "body": "<p>The same manuscript calculates the local splitting group for every \\(m\\ge2,n\\ge1\\) with \\(q=p^{m-1}&gt;2\\). Set</p>\\[\\nu_0=\\frac n{\\gcd(n,m-1)},\\quad h=\\gcd(\\nu_0,p-1),\\quad s=\\operatorname{lcm}(n,(m-1)(p-1)),\\quad e_0=(p-1)(q-1),\\]\\[B=\\mathbb F_{p^{(m-1)(p-1)}},\\quad k=\\mathbb F_{p^s},\\quad W=\\begin{cases}(k/B,+)&h=1,\\\\(k,+)&h&gt;1.\\end{cases}\\]<p>There is one special convention: when \\(p=2,n=2,m-1\\) is odd, use \\(s=m-1\\), \\(k=B=\\mathbb F_q\\), and \\(W=(\\mathbb F_q,+)\\). For the splitting field \\(L\\) of \\(F_{p,m,n}\\) over \\(\\mathbb Q_p\\),</p>\\[\\operatorname{Gal}(L/\\mathbb Q_p)\\simeq W\\rtimes(C_{e_0}\\rtimes C_s),\\quad I_0=W\\rtimes C_{e_0},\\quad I_1=W,\\quad I_2=1.\\]<p>Scalar multiplication gives the tame action, and Frobenius acts by the \\(p\\)-th power map. The ramification index is \\(e_0|W|\\), residue degree \\(s\\), and different exponent \\(|W|(e_0+1)-2\\). The extension is tame exactly when \\(n\\mid m-1\\). These statements describe the local splitting field; the global group may be larger.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorems 1.2 and 2.1; Section 2",
+            "note": "The explicit trace spaces include the quadratic period-two exception."
+          }
+        ]
+      },
+      {
+        "id": "quadratic-groups",
+        "title": "Conditions for a full symmetric global group",
+        "body": "<p>For the quadratic family, write \\(M_{m,n}=F_{2,m,n}\\). The manuscript proves that for every \\(m\\ge3,n\\ge1\\), the global splitting group is generated by inertia at odd primes. The local different gives a root-discriminant bound that excludes a nontrivial Galois quotient unramified outside two.</p><p>If \\(M_{m,n}\\) is irreducible, either of these further hypotheses implies \\(\\operatorname{Gal}(M_{m,n}/\\mathbb Q)=S_{\\deg M_{m,n}}\\):</p><ul><li>the odd part of the discriminant of the root field \\(\\mathbb Q(\\alpha)\\) is squarefree;</li><li>at every odd prime \\(\\ell\\), \\(\\deg\\gcd(\\overline M_{m,n},\\overline M_{m,n}')\\le1\\).</li></ul><p>In each case odd inertia is generated by transpositions. Together with transitivity, this proves the symmetric group. The manuscript supplies irreducibility for \\(m\\ge6\\); the additional inertia or discriminant hypothesis remains essential.</p><p>For period two and every even \\(m\\ge4\\), the sharper criterion is</p>\\[\\operatorname{Gal}(M_{m,2}/\\mathbb Q)=S_{2^{m-1}}\\quad\\Longleftrightarrow\\quad\\operatorname{disc}(M_{m,2})\\notin\\mathbb Q^{\\times2}.\\]<p>This criterion uses the classification of finite simple groups. It does not establish nonsquareness for every even tail, and the manuscript leaves universal alternating-group containment for all quadratic portraits as a question.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorem 1.3; Section 4, including the period-two criterion"
+          }
+        ]
+      },
+      {
+        "id": "odd-prime-blocks",
+        "title": "Odd prime degree: scaling and branch blocks",
+        "body": "<p>For every odd prime \\(p\\), all \\(m\\ge2\\), and all \\(n\\ge1\\), the recurrence gives \\(a_j(\\eta c)=\\eta a_j(c)\\) when \\(\\eta^{p-1}=1\\). Consequently</p>\\[F_{p,m,n}(c)=H_{p,m,n}(c^{p-1}),\\qquad\\deg H_{p,m,n}=ED_{p,n},\\qquad H_{p,m,n}(0)=\\begin{cases}p&n=1,\\\\1&n&gt;1.\\end{cases}\\]<p>The Galois action preserves scaling fibers of size \\(p-1\\). Thus the full rational polynomial never has full symmetric group on all its roots. In the manuscript's irreducible range its action is imprimitive. The exact composition-discriminant identity gives</p>\\[\\operatorname{disc}(F_{p,m,n})\\in\\begin{cases}p\\mathbb Q^{\\times2}&n=1,\\\\\\mathbb Q^{\\times2}&n&gt;1.\\end{cases}\\]<p>Even after passing to \\(t=c^{p-1}\\), a root of \\(H\\) recovers its cyclotomic branch through the orbit relation. The reduced rational polynomial therefore has a second invariant partition into \\(p-1\\) branch blocks. The appropriate remaining symmetric-group problem concerns a reduced branch over \\(\\mathbb Q(\\zeta)\\).</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorem 1.4 and Section 5.2",
+            "note": "Scaling and discriminant statements apply to every strict portrait, independently of the uniform irreducibility range."
+          }
+        ]
+      },
+      {
+        "id": "portrait-group-examples",
+        "title": "Four larger quadratic group examples",
+        "body": "<p>The displayed reductions in the supplied manuscript were independently regenerated from the integer critical recurrence. Every listed factor was checked by modular Frobenius and gcd identities, and the products and squarefreeness were verified exactly.</p><table><thead><tr><th>Portrait</th><th>Group</th><th>First reduction</th><th>Second reduction</th></tr></thead><tbody><tr><td>\\((6,3)\\)</td><td>\\(S_{96}\\)</td><td>13: 6, 7, 10, 73</td><td>3: 16, 18, 62</td></tr><tr><td>\\((6,4)\\)</td><td>\\(S_{192}\\)</td><td>13: 4, 6, 23, 24, 26, 109</td><td>11: 7, 85, 100</td></tr><tr><td>\\((6,5)\\)</td><td>\\(S_{465}\\)</td><td>7: 5, 6, 8, 16, 18, 65, 347</td><td>5: 11, 25, 53, 68, 141, 167</td></tr><tr><td>\\((7,3)\\)</td><td>\\(S_{189}\\)</td><td>3: 24, 53, 112</td><td>41: 1, 188</td></tr></tbody></table><p>These four irreducibility assertions have a proof using the finite reductions and the published local factor restriction, independent of the new uniform theorem. Period three is covered by Goksel’s Corollary 1.5. For \\((6,4)\\), any smallest rational factor would have degree 64; no subset of the mod-13 degrees sums to 64. For \\((6,5)\\), its degree would be 155; the mod-7 factor of degree 347 is too large, while all remaining degrees sum to 118.</p><p>Entries after each prime are irreducible factor degrees. Together with this irreducibility, the first three rows give a prime cycle longer than half the total degree, hence primitivity and alternating-group containment; the second reduction has odd sign. For \\((7,3)\\), the 188-cycle gives double transitivity, and the other reduction isolates a 53-cycle. Jordan's theorem then applies.</p><p>The <a href=\"../named-polynomials/notes/dynamical-portraits.html#dynamical-portraits-examples\">proof note</a> explains these inferences and the reduced sextic example with group \\(S_3\\wr C_2\\). The exact computations concern these examples; the all-period irreducibility theorem rests on the preceding geometric argument.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Section 4, example after the period-two criterion; Section 5.2, reduced sextic",
+            "note": "Eight finite-field factorizations and the reduced sextic identity/discriminant replayed exactly on 11 December 2026."
+          },
+          {
+            "key": "LidlNiederreiter1997",
+            "locator": "Chapter 3, irreducible polynomials"
+          },
+          {
+            "key": "Goksel2020Misiurewicz",
+            "locator": "Theorem 1.4 and its proof; Corollaries 1.5–1.6; Example 1.8"
+          },
+          {
+            "key": "Jones2014Cycles",
+            "locator": "Theorem 1.1"
+          }
+        ]
+      },
+      {
         "id": "units",
         "title": "Polynomial values and algebraic units",
-        "body": "<p>Let \\(c_0\\) be a root of \\(G_{m,n}\\) for the quadratic family \\(z^2+c\\), with \\(m\\ge2\\), and suppose \\(1\\le\\ell<n\\) divides \\(n\\). The non-unit conjecture predicts that \\(G_{m,\\ell}(c_0)\\) is not an algebraic unit. Benedetto–Goksel prove this when \\(\\ell\\) is a prime at most \\(1024\\), assuming both \\(G_{m,\\ell}\\) and \\(G_{m,n}\\) are irreducible over \\(\\mathbb Q\\).</p><p>The value is a product of differences between \\(c_0\\) and roots of \\(G_{m,\\ell}\\). A non-unit product shows that at least one difference is a non-unit. To conclude this for every difference, one needs further Galois information, such as irreducibility over \\(\\mathbb Q(c_0)\\).</p>",
+        "body": "<p>Let \\(c_0\\) be a root of \\(G_{m,n}\\) for the quadratic family \\(z^2+c\\), with \\(m\\ge2\\), and suppose \\(1\\le\\ell<n\\) divides \\(n\\). The non-unit conjecture predicts that \\(G_{m,\\ell}(c_0)\\) is not an algebraic unit. Benedetto–Goksel prove this when \\(\\ell\\) is a prime at most \\(1024\\), assuming both \\(G_{m,\\ell}\\) and \\(G_{m,n}\\) are irreducible over \\(\\mathbb Q\\).</p><p>The value is a product of differences between \\(c_0\\) and roots of \\(G_{m,\\ell}\\). A non-unit product shows that at least one difference is a non-unit. To conclude this for every difference, one needs further Galois information, such as irreducibility over \\(\\mathbb Q(c_0)\\).</p><p>The supplied uniform manuscript removes those rational irreducibility assumptions when \\(m\\ge6\\). It also proves a statement about every individual difference: let \\(j\\in\\{1,2\\}\\), \\(n&gt;j\\), and \\(n\\nmid m-1\\); when \\(j=2\\), assume additionally that \\(m\\) is odd and \\(n\\) is even. For every root \\(\\alpha\\) of \\(M_{m,n}\\) and every root \\(\\beta\\) of \\(M_{m,j}\\), the difference \\(\\alpha-\\beta\\) is a non-unit. Their root fields are linearly disjoint. The proof uses the coprime local ramification indices \\(2^{m-1}\\) and \\(2^{m-1}-1\\) to prove irreducibility over \\(\\mathbb Q(\\alpha)\\), then applies the norm identity. These additional assertions retain the manuscript's unpublished status.</p>",
         "citations": [
           {
             "key": "BenedettoGoksel2026NonUnit",
             "locator": "Introduction, Questions 1.1–1.2 and Theorem 1.3"
+          },
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Corollary 1.5 and Section 5.3"
           }
         ]
       },
@@ -1070,7 +1169,7 @@
         "title": "Are the normalized Misiurewicz polynomials irreducible?",
         "status": "Open",
         "scope": "d,m≥2; n≥1; ζ≠1 a d-th root of unity; base field Q(ζ)",
-        "body": "<p>Conjecture 1.1 asserts irreducibility of \\(G_{d,m,n}^{\\zeta}\\). Even the full quadratic family remains unresolved in the cited 2026 paper. Removing lower-period factors and fixing \\(\\zeta\\) are part of the statement.</p>",
+        "body": "<p>Conjecture 1.1 asserts irreducibility of \\(G_{d,m,n}^{\\zeta}\\) for the entire displayed scope. The supplied uniform manuscript proves a prime-degree range with \\(m\\ge6\\), and a stronger explicit odd-prime range. The full conjecture still includes the remaining small tails and composite degrees. Removing lower-period factors and fixing \\(\\zeta\\) are part of the statement. The scoped unpublished result is recorded separately below.</p>",
         "citations": [
           {
             "key": "BenedettoGoksel2024UnitsII",
@@ -1079,6 +1178,23 @@
           {
             "key": "BenedettoGoksel2026NonUnit",
             "locator": "Introduction before Question 1.1"
+          },
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorem 1.1"
+          }
+        ]
+      },
+      {
+        "id": "misiurewicz-uniform-prime-degree",
+        "title": "Uniform irreducibility of prime-degree Misiurewicz polynomials for tails at least six.",
+        "status": "Claimed",
+        "scope": "p prime; m≥6; every n≥1; F_(p,m,n) over Q and each normalized branch over Q(ζ_p)",
+        "body": "<p>The supplied manuscript dated 5 November 2026 gives a proof for every period, uniformly in \\(p\\), once \\(m\\ge6\\). For odd \\(p\\), it also covers every \\(m\\ge2\\) with \\(n=1\\) or \\(p^{m-1}-\\mathbf1_{n\\mid m-1}\\ge47\\). The proof uses complete section spaces on a marked periodic curve, integral disks, a coefficient lattice, and Riemann–Roch. The status records an unpublished manuscript result; it does not mark the unrestricted branch or Gleason conjecture settled.</p>",
+        "citations": [
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorem 1.1 and Section 3"
           }
         ]
       },
@@ -1104,11 +1220,15 @@
         "title": "Determine the Galois groups of Misiurewicz polynomials.",
         "status": "Research direction",
         "scope": "Normalized G_{d,m,n}^ζ over Q(ζ), with d,m≥2, n≥1, ζ^d=1 and ζ≠1",
-        "body": "<p>For \\(f_{d,c}(z)=z^d+c\\), let \\(G_{d,m,n}^{\\zeta}\\) be the monic polynomial whose roots have exact critical tail \\(m\\), period \\(n\\), and collision relation \\(a_{m+n-1}=\\zeta a_{m-1}\\), where \\(a_j=f_{d,c}^{\\circ j}(0)\\). Determine its permutation group over \\(\\mathbb Q(\\zeta)\\). The article gives the normalization removing periodic critical parameters. The general irreducibility problem remains open; the symmetric-group conjecture for quadratic Gleason polynomials is a separate question.</p>",
+        "body": "<p>Determine the permutation group of the normalized branch \\(G_{d,m,n}^{\\zeta}\\) over \\(\\mathbb Q(\\zeta)\\), after the stated lower-period factors are removed. The supplied prime-degree manuscript determines the local group at \\(p=d\\), proves conditional symmetric-group criteria in degree two, and gives exact larger examples. For odd prime degree, scaling forces blocks on the branch itself; after removing that symmetry, the remaining question concerns the reduced branch over \\(\\mathbb Q(\\zeta)\\). The general global group problem remains open.</p>",
         "citations": [
           {
             "key": "BenedettoGoksel2024UnitsII",
             "locator": "Equation (2), Conjecture 1.1 and the following discussion"
+          },
+          {
+            "key": "NguyenDang2026MisiurewiczUniform",
+            "locator": "Theorems 1.2–1.4 and Section 6"
           }
         ]
       }

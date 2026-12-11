@@ -1,0 +1,61 @@
+<span id="laguerre-two-block-newton-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 3.</p>
+<h2 id="laguerre-two-block-newton-a-short-two-block-newton-polygon-lemma-for-integral-laguerre-polynomials">A short two-block Newton polygon lemma for integral Laguerre polynomials</h2>
+<p>This is an independent proof and extension of the consequence called Lemma 4.3 in Das–Dutta–Laishram–Nair, arXiv:2610.10614. It does not use that preprint’s more involved Lemmas 4.1–4.2.</p>
+<p>Put <span class="named-equation">\[
+f_{n,a}(X)=(-1)^n n!L_n^{(a)}(X)
+=\sum_{j=0}^n(-1)^{n-j}A_jX^j,
+\qquad A_j=\binom nj\frac{(n+a)!}{(a+j)!}.
+\]</span> Throughout, \(0\le a\le2160\) and \(1\le k\le n/2\). Fix a prime \(p\ge\max(13,2k+1)\) dividing \(n(n-1)\cdots(n-k+1)\). Write <span class="named-equation">\[
+l=n\bmod p<k,\quad u=v_p(n-l)\ge1,
+\quad 1\le j_0\le p,\quad p\mid a+j_0,
+\quad t=v_p(a+j_0).
+\]</span></p>
+<p><strong>Lemma.</strong> If \(f_{n,a}\) has a factor of degree \(k\) over \(\mathbb Q\), then <span class="named-equation">\[
+u=1,\qquad t=2,\qquad l<j_0\le k\le j_0+l.
+\]</span> In particular, if \(p\ge\max(47,2k+1)\), no such factor exists.</p>
+<p>The same proof gives the parameter-free local formulation: for any nonnegative integer \(a\), the conclusion holds whenever \(p\ge2k+1\) and \(a\le p^3-3p+2\). The bound 2160 and threshold 13 merely provide a convenient uniform specialization.</p>
+<h3 id="laguerre-two-block-newton-newton-polygon-convention">Newton polygon convention</h3>
+<p>Define <span class="named-equation">\[
+E(j)=v_p(A_0)-v_p(A_j)
+=v_p((a+1)\cdots(a+j))-v_p\binom nj,
+\qquad E(0)=0.
+\]</span> The upper concave hull of the points \((j,E(j))\), read from left to right, is the lower Newton polygon of the reversed polynomial after reflection and translation. Its slopes are nonnegative and nonincreasing. A positive edge with reduced slope \(r/s\) contributes to any rational factor a horizontal length divisible by \(s\). In particular, an edge of slope strictly between \(0\) and \(1/k\) cannot contribute to a factor of degree \(k\). These statements follow from the usual product theorem for Newton polygons.</p>
+<h3 id="laguerre-two-block-newton-a-finite-window-for-all-steep-edges">A finite window for all steep edges</h3>
+<p>If \(E(j)/j\ge1/k\), put \(v=\max_{1\le i\le j}v_p(a+i)\). For each \(r\le v\), a block of \(j\) consecutive integers contains at most \(1+\lfloor(j-1)/p^r\rfloor\) multiples of \(p^r\). Thus <span class="named-equation">\[
+E(j)\le v_p((a+1)\cdots(a+j))
+\le v+v_p((j-1)!)<v+\frac j{p-1}.
+\]</span> Consequently <span class="named-equation">\[
+j<\frac{k(p-1)}{p-1-k}v\le2kv,
+\qquad p^v\le a+j<2160+(p-1)v.
+\]</span> The last inequality is impossible for \(p\ge13\) and \(v\ge3\): for \(v=3\), \(p^3>2160+3(p-1)\), and the inequality only becomes stronger as \(v\) increases. Hence \(v\le2\) and <span class="named-equation">\[
+j<4k\le2p-2.
+\]</span> Every edge of slope at least \(1/k\) ends at an index \(j\) with \(E(j)/j\ge1/k\), since all preceding slopes are at least that large. It therefore suffices to inspect \(0\le j<2p\).</p>
+<h3 id="laguerre-two-block-newton-exact-values-in-the-first-two-blocks">Exact values in the first two blocks</h3>
+<p>For \(0\le j<p\), <span class="named-equation">\[
+E(j)=t\,[j\ge j_0]-u\,[j>l].
+\]</span> Here brackets denote indicator functions. For \(j=p+h\le n\), \(0\le h<p\), let <span class="named-equation">\[
+t_2=v_p(a+j_0+p),\qquad w=v_p(n-l-p).
+\]</span> If \(n-l=p\), only \(h\le l\) occurs, so the term involving \(w\) is absent. Otherwise \(w\ge1\), and <span class="named-equation">\[
+E(p+h)=t+t_2[h\ge j_0]-u+1-w[h>l].
+\]</span> Both \(t,t_2\) are at most \(2\), and at most one of them equals \(2\). This uses \(2160+2p<p^3\), and the fact that the two arguments differ by \(p\).</p>
+<p id="laguerre-two-block-newton-case-1-j_0le-l"><strong>Case 1: \(j_0\le l\)</strong></p>
+<p>The point \((j_0,t)\) is the first vertex of positive height. To see that it is indeed the endpoint of the initial edge, all later points before \(p+j_0\) have height at most \(t\), and for the rest of the second block the quotient is at most \((t+2)/(p+j_0)<t/j_0\), since \(2j_0<p\le tp\). Points beyond the finite window cannot supersede this edge, whose slope exceeds \(1/k\).</p>
+<p>Any point in the second block of height larger than \(t\) is at horizontal distance at least \(p\) from \(j_0\) and has height at most \(t+2\). Thus every slope after \((j_0,t)\) is less than \(1/k\), since \(2/p<1/k\). The initial edge has length \(j_0\).</p>
+<p>The zero-slope edge has length exactly \(l-j_0\): for \(0\le r\le l-j_0\), both \(\binom nr\) and \((n+a)\cdots(n+a-r+1)\) are prime to \(p\), and the latter product becomes divisible by \(p\) at \(r=l-j_0+1\), remaining so thereafter. Therefore a factor of degree at most \(k\) can receive total degree at most \(j_0+(l-j_0)=l<k\). Contradiction.</p>
+<p id="laguerre-two-block-newton-case-2-j_0l-and-tle-u"><strong>Case 2: \(j_0>l\) and \(t\le u\)</strong></p>
+<p>For \(j<p\), \(E(j)\le0\). In the second block, \(E(j)\le2\). Since \(p>2k\), all quotients \(E(j)/j\) are strictly below \(1/k\). The finite-window argument then shows that every positive slope is below \(1/k\).</p>
+<p>When \(j_0>l\), the zero-slope edge has length exactly \(l\). Indeed, \((n+a)\bmod p=p+l-j_0\ge l\), so the first \(l\) reversed coefficients are units. For \(r>l\), the expression \(A_{n-r}=(n)_r\binom{n+a}{r}\) contains the factor \(n-l\) and is divisible by \(p\). Thus the horizontal edge has length \(l<k\), and a factor of degree \(k\) is impossible.</p>
+<p id="laguerre-two-block-newton-case-3-j_0l-and-tu"><strong>Case 3: \(j_0>l\) and \(t>u\)</strong></p>
+<p>Since \(t\le2\) and \(u\ge1\), necessarily \(t=2,u=1\), and then \(t_2=1\). Before \(p\), the first point of positive height is \((j_0,1)\), and all these heights are at most \(1\). In the second block all heights are at most \(2\).</p>
+<p>If \(j_0>k\), all quotients \(E(j)/j\) are below \(1/k\), an impossibility as in Case 2. Hence \(j_0\le k\). The initial edge is precisely the primitive edge from \((0,0)\) to \((j_0,1)\). Every later edge has slope below \(1/k\), because in the second block the slope from \((j_0,1)\) is at most \(1/(p-j_0)<1/k\). The zero-slope edge has length \(l\). Thus a factor of degree \(k>l\) must use the entire primitive initial edge, and can use at most \(l\) further degrees from the horizontal edge. This gives \(j_0\le k\le j_0+l\), proving the lemma.</p>
+<p>For the final assertion, \(t=2\) and \(j_0\le k\) give <span class="named-equation">\[
+a\ge p^2-j_0\ge p^2-k\ge p^2-\frac{p-1}{2}.
+\]</span> For \(p\ge47\), this is at least \(47^2-23=2186\), contradicting \(a\le2160\).</p>
+<h3 id="laguerre-two-block-newton-general-short-right-slope-certificate">General short right-slope certificate</h3>
+<p>For a prime \(p\ge2k+1\), let \(V\) be the largest nonnegative integer satisfying <span class="named-equation">\[
+p^V\le2160+2kV.
+\]</span> The same argument shows that every \(j\) satisfying \(kE(j)\ge j\) has \(j<2kV\). Thus, if <span class="named-equation">\[
+kE(j)<j\quad(1\le j\le\min(n,2kV-1)),
+\]</span> all positive Newton slopes are below \(1/k\). If \(p\) divides either \(n(n-1)\cdots(n-k+1)\) or \((n+a)(n+a-1)\cdots(n+a-k+1)\), the zero-slope edge has length at most \(k-1\). This follows immediately from the two expressions \(A_{n-r}=(n)_r\binom{n+a}{r}=\binom nr(n+a)_r\), where parentheses here denote falling factorials. Hence there is no degree-\(k\) factor. This certificate uses only integer valuations of a short list of small differences; no polynomial factorization routine is required.</p>
+<h2 id="laguerre-two-block-newton-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

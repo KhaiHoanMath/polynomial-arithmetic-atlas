@@ -1,0 +1,2675 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,
+urlcolor=blue!40!black,pdfauthor={Khai-Hoan Nguyen-Dang},
+pdftitle={Uniform irreducibility and Galois groups of Misiurewicz polynomials}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.12em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\AAGL}{\operatorname{A\Gamma L}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Uniform irreducibility and Galois groups\\
+of Misiurewicz polynomials}
+\author{Khai-Hoan Nguyen-Dang}
+\date{5 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $f_c(z)=z^p+c$, with $p$ prime, we prove that the parameters
+with exact critical preperiod $m\ge6$ and eventual period $n\ge1$
+form one Galois orbit over $\Q$. The bound on $m$ is independent
+of both $p$ and $n$; for odd $p$, it suffices that
+$p^{m-1}-\mathbf1_{n\mid m-1}\ge47$.
+We also determine the splitting group over $\Q_p$, its action on
+the roots, and its ramification filtration. The relations among
+residue clusters and cyclotomic branches are governed by finite-field
+trace spaces, and the splitting extension is weakly ramified.
+In degree two, the local different implies that odd-prime inertia
+generates the global Galois group. It follows that, throughout the
+uniform irreducibility range, squarefreeness of the odd part of the
+root-field discriminant implies the full symmetric group.
+In odd degree we determine the block systems forced by scaling and
+compute the discriminant squareclass. Applications include uniform
+Galois orbits in the unicritical moduli parameter and non-unit
+differences of Misiurewicz parameters.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 37P15, 11R09; Secondary 11R32, 11S15, 14H25, 37F10.
+
+\noindent\textbf{Keywords.}
+Misiurewicz polynomial; critical orbit; irreducibility; dynatomic curve;
+Galois group; ramification; discriminant.
+
+\section{Introduction}\label{intro:section}
+
+A critical portrait records when a critical orbit first becomes
+periodic and the length of its eventual cycle. In the family
+$f_c(z)=z^p+c$, prescribing a finite portrait selects finitely many
+algebraic parameters. Does the portrait determine a single Galois
+orbit? We prove that it does for every prime degree and every
+eventual period once the preperiod is at least six. We then study
+the finer question of the permutations induced on these parameters
+by their local and global Galois groups.
+
+The irreducibility question asks whether the critical portrait
+determines the parameter up to arithmetic conjugacy. In degree two,
+these parameters lie on the boundary of the Mandelbrot set, whose
+geometry was developed by Douady and Hubbard \cite{DH}. Milnor discussed
+the arithmetic conjugacy question in the unicritical family
+\cite{Milnor}. Buff--Epstein--Koch subsequently showed that
+irreducibility of certain parameter polynomials can establish
+geometric irreducibility of critical-orbit loci in larger moduli
+spaces \cite{BEK}. Thus even a finite Galois-orbit question can have
+consequences for the geometry of families of maps.
+
+Hutz--Towsley give exact portrait polynomials and their multiplicities
+\cite{HT}. Benedetto--Goksel study their root-of-unity branches and
+formulate the branch irreducibility conjecture
+\cite[Conjecture 1.1]{BG2}. Earlier results include period one in
+prime degree, the first three periods in degree two, and period two
+in degree three; see \cite{BEK} and
+\cite[Corollaries 1.5--1.6]{Goksel2020}. Goksel's local factor
+restrictions \cite[Theorem 1.4]{Goksel2020} and the factorization
+modulo two studied by Buff--Floyd--Koch--Parry \cite{BFKP}
+constrain a rational factor through its reduction. The obstacle to
+a uniform theorem is to exclude every proper collection of the
+allowed residue factors, with no bound on the eventual period.
+
+\subsection{Portrait polynomials and uniform irreducibility}
+
+Fix a prime $p$ and put
+\[
+ a_0(c)=0,\qquad a_{j+1}(c)=a_j(c)^p+c.
+\]
+The critical point $0$ has \emph{exact portrait} $(m,n)$ if $m$
+is the least nonnegative integer for which $a_m(c)$ is periodic,
+and $n$ is its exact period. Strict preperiodicity forces $m\ge2$.
+We henceforth assume $m\ge2$ and $n\ge1$.
+At the first collision there is a unique nontrivial $p$th root of
+unity $\zeta$ such that
+$a_{m+n-1}(c)=\zeta a_{m-1}(c)$.
+
+We use the periodic-critical polynomial and its degree
+\[
+ G_{p,n}(c)=\prod_{d\mid n}a_d(c)^{\mu(n/d)},\qquad
+ D_{p,n}=\sum_{d\mid n}\mu(n/d)p^{d-1},
+\]
+where $\mu$ is the M\"obius function. Throughout the paper we write
+\[
+ r=m-1,\qquad q=p^r,\qquad
+ \delta=\mathbf1_{n\mid r},\qquad E=q-\delta.
+\]
+Thus $\delta$ is $1$ when $n$ divides $r$, and $0$ otherwise.
+For a primitive $p$th root of unity $\zeta$, define
+\begin{equation}\label{lp:eq:branch}
+ M^\zeta_{p,m,n}(c)=G_{p,n}(c)^{-\delta}
+ \prod_{d\mid n}(a_{r+d}(c)-\zeta a_r(c))^{\mu(n/d)}.
+\end{equation}
+This is a monic polynomial in $\Z[\zeta][c]$ of degree $ED_{p,n}$.
+Its roots are simple and have the indicated exact portrait and
+branch relation \cite[Theorem 2.1]{BG1}. The branches have disjoint
+root sets, and their product is the monic rational polynomial
+\begin{equation}\label{lp:eq:full}
+ F_{p,m,n}(c)=\prod_{a\in\F_p^\times}M^{\zeta^a}_{p,m,n}(c)
+ \in\Z[c],\qquad \deg F_{p,m,n}=(p-1)ED_{p,n}.
+\end{equation}
+In degree two there is one branch; our central quadratic family is
+$M_{m,n}=F_{2,m,n}$.
+The polynomial $M^\zeta_{p,m,n}$ is denoted $G^\zeta_{p,m,n}$
+by Benedetto--Goksel. We reserve $G_{p,n}$ for the
+periodic-critical, or Gleason, polynomial.
+
+\begin{theorem}\label{theorem}\label{up:main}
+For every prime $p$, every $m\ge6$, and every $n\ge1$,
+$F_{p,m,n}$ is irreducible over $\Q$, and
+$M^\zeta_{p,m,n}$ is irreducible over $\Q(\zeta)$.
+For odd $p$, the same conclusions hold for $m\ge2$ whenever
+$n=1$ or $p^{m-1}-\mathbf1_{n\mid m-1}\ge47$.
+\end{theorem}
+
+This proves the prime-degree part of the branch conjecture in a
+range uniform in the eventual period. In particular, all odd
+prime degrees already admit $m\ge5$. The independence of $n$ is
+the main point: the degrees of the defining polynomials grow
+exponentially with $n$. The periodic-critical case $m=0$ remains
+outside the theorem.
+
+\subsection{Splitting fields at the degree prime}
+
+For a separable polynomial $P$ over a field $K$, we write
+$\Gal(P/K)$ for its splitting group acting on the roots.
+The local theorem concerns the prime equal to the degree of
+$f_c$. We give the full group and ramification data explicitly.
+
+For a positive integer $s$, let $C_s$ denote a cyclic group of
+order $s$, and let $U_s/\Q_p$
+be the unramified extension of degree $s$. Regard all finite fields
+below as subfields of a fixed algebraic closure of $\F_p$.
+Retaining $r=m-1$ and $q=p^r$, set
+\begin{equation}\label{lp:eq:full-data}
+ \nu=\frac{n}{\gcd(n,r)},\qquad h=\gcd(\nu,p-1),\qquad
+ s=\operatorname{lcm}(n,r(p-1)),\qquad e_0=(p-1)(q-1),
+\end{equation}
+and define
+\[
+ B=\F_{p^{r(p-1)}},\qquad k=\F_{p^s},\qquad
+ W=\begin{cases}
+      (k/B,+),&h=1,\\
+      (k,+),&h>1.
+    \end{cases}
+\]
+There is one exceptional convention: when $p=2$, $n=2$, and
+$r$ is odd, take $s=r$, $k=B=\F_q$, and $W=(\F_q,+)$.
+The field $B$ contains the group $\mu_{e_0}$ of $e_0$th roots
+of unity. It acts on $W$ by scalar multiplication; Frobenius
+acts by the $p$th power map. On $k/B$ these actions mean
+$x+B\mapsto ax+B$, for $a\in\mu_{e_0}$, and
+$x+B\mapsto x^p+B$, respectively.
+
+\begin{theorem}\label{theorem:local}\label{lp:thm:full}
+Let $p$ be prime, $m\ge2$, and $n\ge1$, and assume $q>2$.
+Let $L/\Q_p$ be the splitting field of $F_{p,m,n}$.
+With the preceding notation,
+\begin{equation}\label{lp:eq:full-group}
+ \Gal(L/\Q_p)\simeq W\rtimes(C_{e_0}\rtimes C_s),
+\end{equation}
+where $C_{e_0}=\mu_{e_0}$ acts by scalars, and a generator
+of $C_s$ acts by the $p$th power map on both $W$ and $\mu_{e_0}$.
+The lower ramification groups are
+\[
+ I_0=W\rtimes C_{e_0},\qquad I_1=W,\qquad I_2=1.
+\]
+In particular $L/\Q_p$ is weakly ramified. Its ramification
+index, residue degree, and different exponent are
+\[
+ e(L/\Q_p)=e_0|W|,\qquad f(L/\Q_p)=s,\qquad
+ v_L(\mathfrak D_{L/\Q_p})=|W|(e_0+1)-2,
+\]
+where $v_L(L^\times)=\Z$. Its maximal tamely ramified
+subextension is
+\[
+ L^W=U_s(\varpi),\qquad \varpi^{e_0}=-p.
+\]
+The extension is tame precisely when $n\mid r$; in that case
+$W=0$.
+\end{theorem}
+
+The hypothesis $q>2$ means $m\ge2$ for odd $p$ and $m\ge3$
+for $p=2$. Theorem~\ref{lp:thm:branch} also determines
+the splitting field of each branch over $\Q_p(\zeta)$.
+Section~\ref{lp:sec:local} proves these assertions and gives
+the natural permutation action in \eqref{lp:eq:action}.
+
+\subsection{Global Galois groups}
+
+The local different has a global consequence in degree two.
+For a number field $K$, write $\Disc(K)$ for its field
+discriminant, distinguished from the polynomial discriminant
+$\Disc(P)$. The odd part of a nonzero integer is its absolute
+value divided by the largest power of two that divides it.
+
+\begin{theorem}\label{theorem:global}\label{gc:uniform-symmetric-criterion}
+Let $m\ge3$ and $n\ge1$, put $N=\deg M_{m,n}$, and let
+$\mathcal N/\Q$ be the splitting field of $M_{m,n}$.
+Then $\Gal(\mathcal N/\Q)$ is generated by the inertia groups
+at all primes of $\mathcal N$ above odd rational primes.
+Equivalently, $\mathcal N$ has no nontrivial Galois subextension
+of $\Q$ unramified outside two.
+
+Suppose in addition that $M_{m,n}$ is irreducible over $\Q$.
+If every inertia group at an odd prime acts on its roots as a
+group generated by transpositions, then
+\[
+ \Gal(M_{m,n}/\Q)=S_N.
+\]
+In particular, for any root $\alpha$ and $K=\Q(\alpha)$,
+either of the following conditions is sufficient:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item the odd part of $|\Disc(K)|$ is squarefree;
+\item for every odd prime $\ell$, the reduction modulo $\ell$
+satisfies $\deg\gcd(\overline M_{m,n},\overline M_{m,n}')\le1$.
+\end{enumerate}
+Squarefreeness of the odd part of $\Disc(M_{m,n})$ implies
+\textup{(i)}. The irreducibility hypothesis holds for every
+$m\ge6$ and $n\ge1$ by Theorem~\ref{up:main}.
+\end{theorem}
+
+The generation assertion is unconditional. The symmetric-group
+criterion has the additional hypotheses just stated. Its proof
+in Section~\ref{gc:section} uses the local different to rule out
+a Galois quotient unramified outside two, and then uses inertia
+to generate the symmetric group. No separate primitivity theorem
+or classification of finite simple groups is needed. For even
+$m\ge4$, the period-two case admits the sharper criterion
+\[
+ \Gal(M_{m,2}/\Q)=S_{2^{m-1}}
+ \quad\Longleftrightarrow\quad
+ \Disc(M_{m,2})\notin\Q^{\times2};
+\]
+see Corollary~\ref{pt:criterion}. This last result uses the
+classification of finite simple groups.
+
+In odd prime degree, scaling forces a different global structure.
+The next theorem records the obstruction and the discriminant
+squareclass for every strict critical portrait.
+
+\begin{theorem}\label{theorem:odd-degree}\label{gc:prime-scaling-discriminant}
+Let $p$ be an odd prime, $m\ge2$, and $n\ge1$.
+There is a monic polynomial $H_{p,m,n}\in\Z[t]$ of degree $ED_{p,n}$
+such that
+\[
+ F_{p,m,n}(c)=H_{p,m,n}(c^{p-1}),\qquad
+ H_{p,m,n}(0)=
+ \begin{cases}
+ p,&n=1,\\
+ 1,&n>1.
+ \end{cases}
+\]
+The global Galois action preserves the fibers of
+$c\mapsto c^{p-1}$, each containing $p-1$ roots. Moreover
+\begin{equation}\label{gc:prime-disc-squareclass}
+ \Disc(F_{p,m,n})\in
+ \begin{cases}
+ p\Q^{\times2},&n=1,\\
+ \Q^{\times2},&n>1.
+ \end{cases}
+\end{equation}
+In particular the full rational polynomial never has symmetric
+Galois group on all its roots. For $m\ge6$ its action is
+transitive and imprimitive; for $n>1$ it consists of even
+permutations. If $v_0=v_p\Disc(F_{p,m,n})$, then also
+\[
+ p^{-v_0}\Disc(F_{p,m,n})\equiv1\pmod p.
+\]
+\end{theorem}
+
+Passing to the moduli parameter $t=c^{p-1}$ removes the scaling
+fibers, but the rational reduced polynomial still has cyclotomic
+branch blocks. Section~\ref{app:sec:scaling} describes both block
+systems. The remaining symmetric-group question is therefore
+posed for a reduced branch over $\Q(\zeta)$ in
+Question~\ref{other:odd-question}.
+
+\subsection{Arithmetic consequences}
+
+Uniform irreducibility also gives one rational Galois orbit of
+unicritical conjugacy classes with each portrait in the theorem's
+range; see Corollary~\ref{app:moduli}. A second application
+concerns differences of parameters. Benedetto--Goksel ask when
+such differences can be algebraic units \cite[Question 1.1]{BG2026}.
+Their non-unit value results, combined with uniform irreducibility
+and the local ramification calculation, give the following
+conclusion for every pair in the stated families.
+
+\begin{corollary}\label{corollary:nonunit-differences}\label{app:differences}
+Let $m\ge6$, let $j\in\{1,2\}$, and let $n>j$.
+Assume $n\nmid m-1$; if $j=2$, assume also that $m$ is odd
+and $n$ is even. For any roots $\alpha$ of $M_{m,n}$ and
+$\beta$ of $M_{m,j}$, the difference $\alpha-\beta$ is not
+an algebraic unit. Moreover, $\Q(\alpha)$ and $\Q(\beta)$
+are linearly disjoint over $\Q$, and there is a prime of
+$\Q(\alpha,\beta)$ above an odd rational prime at which
+$\alpha$ and $\beta$ have the same reduction.
+\end{corollary}
+
+The condition $n\nmid m-1$ supplies the relative irreducibility
+needed to pass from a non-unit polynomial value to each individual
+difference. Section~\ref{app:section} gives the proof and specifies
+the multiplier and resultant inputs from \cite{BG2,BG2026}.
+
+\subsection{Proofs and organization}
+
+The irreducibility proof uses the smooth marked periodic curve,
+whose affine geometry is due to Gao--Ou \cite{GO}; see also
+Buff--Tan Lei \cite{BT} for the quadratic theory. A projective
+complete intersection gives complete spaces of sections and an
+explicit basis. Critical iterates control their complex norms,
+while integral $p$-adic disks control their coefficient tails.
+For a hypothetical rational factor, a lattice estimate produces
+many sections satisfying both bounds. The product formula forces
+them to vanish at every marking of that factor. Riemann--Roch
+then bounds the zero divisor by the codimension of the section
+space. The resulting inequality bounds $E$ independently of $n$.
+The use of local analytic estimates on complete spaces of sections
+is related to the arithmetic algebraization method of
+Bost--Chambert-Loir \cite[proof of Theorem 6.1]{BCL}.
+Here the curve is already algebraic; the lattice estimate and
+Riemann--Roch exclude a proper collection of local factors.
+
+The local proof starts with strongly Eisenstein factors. Their
+individual affine splitting groups belong to the classical theory
+of Romano and Greve--Pauli \cite{Romano,GP}; the corresponding
+three-term extensions for $r\ge2$ are also covered by Fejzullahu--Keating
+\cite{FK}. The main additional
+calculation concerns the common subfields of different clusters.
+Models of the form $X^q+\lambda X+\lambda[u]$ make the wild
+characters additive in $u$; finite-field trace duality computes
+their compositum and its cyclotomic descent. The different obtained
+in this calculation is the input to the global ramification lemma.
+
+The proofs are arranged by their dependencies. Section~\ref{lp:sec:local}
+establishes the local factor and splitting-field calculations.
+Section~\ref{up:section} proves uniform irreducibility, and
+Section~\ref{gc:section} gives the quadratic global criteria.
+Section~\ref{app:section} treats scaling, moduli, and non-unit
+differences. Section~\ref{other:section} states the remaining
+Galois questions. Appendix~\ref{other:appendix} gives an exact
+example showing that weak ramification at the degree prime does
+not extend to every rational place.
+
+\section{Splitting fields at the degree prime}\label{lp:sec:local}
+\subsection{Local notation and the splitting theorems}
+
+Inside a fixed algebraic closure of $\Q_p$, let $U_s/\Q_p$ be the
+unramified extension of degree $s$, put
+\[
+ K=\Q_p(\zeta),\qquad \lambda=1-\zeta,\qquad K_s=KU_s,
+\]
+and normalize $v(\lambda)=1$, so $v(p)=p-1$.
+The notation $C_s$ means a cyclic group of order $s$.
+The affine semilinear group $\operatorname{A\Gamma L}_1(\F_q)$
+consists of the maps $x\mapsto ax^{p^j}+b$, with
+$a\in\F_q^\times$, $b\in\F_q$, and $j\in\Z/r\Z$.
+All ramification groups below have lower numbering. Different
+exponents use the integer-valued valuation of the larger field.
+
+\begin{theorem}[One branch]\label{lp:thm:branch}
+Assume $q>2$.
+Let $L^{\zeta}/K$ be the splitting field of $M_{p,m,n}^{\zeta}$.
+If $n\mid r$, then
+\[
+ L^{\zeta}=K_r(\tau),\qquad \tau^{q-1}=-\lambda,
+ \qquad \Gal(L^{\zeta}/K)=C_{q-1}\rtimes C_r,
+\]
+where Frobenius raises tame inertia to its $p$th power.
+The ramification index, residue degree, and different exponent are
+$q-1$, $r$, and $q-2$.
+
+If $n\nmid r$ and $(p,n)\ne(2,2)$, put
+$\ell=\operatorname{lcm}(n,r)$. Then
+\[
+ \Gal(L^{\zeta}/K)
+ \simeq (\F_{p^{\ell}}/\F_q,+)
+       \rtimes(\F_q^\times\rtimes C_{\ell}).
+\]
+The actions are scalar multiplication and the $p$th power map.
+Moreover
+\[
+ e(L^{\zeta}/K)=p^{\ell-r}(q-1),\qquad
+ f(L^{\zeta}/K)=\ell,
+ \qquad
+ v_{L^{\zeta}}(\mathfrak D_{L^{\zeta}/K})=p^{\ell}-2.
+\]
+Wild inertia is the additive quotient and the second ramification
+group is trivial. In the remaining case $p=2$, $n=2$, $r$ odd,
+the group is $\operatorname{A\Gamma L}_1(\F_q)$, with ramification
+index $q(q-1)$, residue degree $r$, and different exponent $q^2-2$.
+\end{theorem}
+
+For the full rational polynomial we use the notation
+$\nu,h,s,e_0,B,k,W$ of Theorem~\ref{lp:thm:full}.
+Its proof follows the branch calculation and the analysis of the
+relations among conjugate branches.
+
+The arithmetic of the root fields in the next lemma is compatible
+with Goksel's factor restrictions and local index theorem
+\cite[Theorems 1.4 and 1.9]{Goksel2020}. The new issue in the splitting
+field is the correlation among the distinct residue clusters and
+among the $p-1$ branches. The valuation scale also appears in
+Benedetto--Goksel \cite[Theorem 3.3]{BG1}.
+
+\subsection{Local factors and their models}
+
+Reduction modulo $\lambda$ gives
+\begin{equation}\label{lp:eq:reduction}
+ \overline a_j(c)=c+c^p+\cdots+c^{p^{j-1}},\qquad
+ \overline a_j'(c)=1,\qquad
+ \overline M_{p,m,n}^{\zeta}=\overline G_{p,n}^{\,E}.
+\end{equation}
+Thus $\overline G_{p,n}$ is squarefree. Let $\mathcal R_n$ be its
+root set. A root $b\in\mathcal R_n$ has exact critical period $n$
+in characteristic $p$. Let $\beta_b$ be its Hensel lift to a root
+of $G_{p,n}$, and let $Q_{\zeta,b}$ be the degree-$E$ local factor
+reducing to $(c-b)^E$.
+
+\begin{lemma}[The first two coefficients]\label{lp:lem:coefficients}
+The polynomial
+\[
+ P_{\zeta,b}(X)=Q_{\zeta,b}(\beta_b+X)
+\]
+is Eisenstein over the unramified extension of $K$ generated by
+$\beta_b$. If $n\nmid r$ and
+$P_{\zeta,b}=X^q+\sum_{j<q}c_jX^j$, then
+\[
+ c_0/\lambda\equiv u_b:=\overline a_r(b)\ne0,
+ \qquad c_1/\lambda\equiv1\pmod\lambda.
+\]
+If $n\mid r$, its constant coefficient divided by $\lambda$
+reduces to one.
+\end{lemma}
+\begin{proof}
+Put $H=a_{r+n}-\zeta a_r$. Near $b$,
+\[
+ H(c)=(c-\beta_b)^\delta Q_{\zeta,b}(c)J_b(c),\qquad
+ \overline J_b(c)=
+ \left(\frac{\overline a_n(c)}{c-b}\right)^q.
+\]
+The discarded lower-period factors are units on this disk.
+Consequently $J_b(\beta_b)\equiv1$ and
+$J_b'(\beta_b)\equiv0\pmod\lambda$.
+Every positive-index derivative satisfies $a_j'\equiv1\pmod p$.
+For odd $p$, $v(p)=p-1\ge2$ gives
+$H'(\beta_b)/\lambda\equiv1\pmod\lambda$.
+For $p=2$, the same congruence follows from
+\[
+ H'/2=a_{r+n-1}a'_{r+n-1}+a_{r-1}a'_{r-1}+1
+       \equiv1\pmod2
+\]
+at $\beta_b$, by periodicity; for $r=1$ the second term is zero
+and the first contains $a_n(\beta_b)=0$.
+If $n\nmid r$, then $H(\beta_b)=\lambda a_r(\beta_b)$,
+where $a_r(\beta_b)$ is a unit. Evaluation and differentiation of
+the factorization give the asserted residues of $c_0,c_1$.
+If $n\mid r$, then
+$H'(\beta_b)=\lambda a_n'(\beta_b)$, and differentiation gives
+the asserted constant coefficient. In both cases the reduction
+of the shifted factor is $X^E$, and the constant coefficient has
+valuation one, proving the Eisenstein assertion.
+\end{proof}
+
+\begin{corollary}[Irreducible local blocks]\label{lp:cor:blocks}
+Let $\phi$ be an irreducible factor of $\overline G_{p,n}$ of degree
+$d$. The corresponding factor of $M_{p,m,n}^{\zeta}$ over $K$
+is irreducible of degree $Ed$. The corresponding factor of
+$F_{p,m,n}$ over $\Q_p$ is irreducible of degree $(p-1)Ed$.
+A root of the latter has residue degree $d$ and ramification index
+$(p-1)E$ over $\Q_p$.
+\end{corollary}
+\begin{proof}
+Put $d=[\F_p(b):\F_p]$, so $\beta_b\in U_d$.
+The shifted branch factors are conjugate
+over $U_d$, so their product
+\[
+ \mathcal P_b(X)=\prod_{a\in\F_p^\times}P_{\zeta^a,b}(X)
+ \in\OO_{U_d}[X]
+\]
+reduces modulo $\lambda$ to $X^{(p-1)E}$. Its nonleading
+coefficients therefore have positive valuation in the unramified
+field $U_d$, and are divisible by $p$. Its constant coefficient
+has $p$-valuation one. Thus $\mathcal P_b$ is Eisenstein of degree
+$(p-1)E$ over $U_d$.
+
+For a root $\alpha$ of $Q_{\zeta,b}$, Hensel lifting inside $\Q_p(\alpha)$
+puts $\beta_b$ and $U_d$ in that field. The preceding Eisenstein
+polynomial gives degree $(p-1)E$ over $U_d$ and total ramification.
+The analogous branch calculation over $K_d$ gives degree $E$.
+These degrees exhaust the two stated Hensel factors. Finally,
+\[
+ \zeta=\frac{a_{r+n}(\alpha)}{a_r(\alpha)}\in\Q_p(\alpha),
+\]
+as will also be useful when descending the splitting field.
+\end{proof}
+
+\begin{remark}
+In fact $d=n$ or $d=n/p$, with the second possibility only when
+$p\mid n$. If $d$ is the Frobenius period of $b$, then
+$a_{kd}(b)=k\Tr_{\F_{p^d}/\F_p}(b)$. The exact critical period
+is $d$ when this trace is zero, and $pd$ otherwise.
+\end{remark}
+
+We first record how root ratios determine the residue field. This
+step does not assume that the base already contains $\F_q$ in its
+residue field.
+
+\begin{lemma}[Residue ratios]\label{lp:lem:ratios}
+Let $K_0$ be a finite extension of $\Q_p$, with normalized valuation
+$v$, and let $q=p^r\ge2$. Suppose $P\in\OO_{K_0}[X]$ is Eisenstein
+of degree $q$ and its linear coefficient has valuation one.
+In its splitting field, every nonzero root difference has valuation
+$1/(q-1)$. Choose distinct roots $\rho,\rho_1$ and put
+$\eta=\rho_1-\rho$. Then the reductions of
+\[
+ \frac{\rho'-\rho}{\eta}\qquad(P(\rho')=0)
+\]
+are exactly $\F_q$. In particular the splitting field has a
+residue field containing $\F_q$.
+The same residue-field conclusion holds for an Eisenstein
+polynomial of degree $q-1$, using ratios of its roots.
+\end{lemma}
+\begin{proof}
+One has $v(\rho)=1/q$ and $v(P'(\rho))=1$. Every other
+nonleading Taylor coefficient of $P(\rho+Y)$ has valuation at
+least one: the nonleading coefficients of $P$ have positive valuation and every
+intermediate binomial coefficient of the $q$th power is divisible
+by $p$. Hence $P(\rho+Y)/Y$ has the single Newton side
+$(0,1)\longrightarrow(q-1,0)$. This gives the stated valuations.
+Since $\eta$ is a root of this ramification polynomial,
+\[
+ \overline{\eta^{-q}P(\rho+\eta Y)}=Y^q-Y.
+\]
+Its reduction is separable, so the normalized roots have distinct
+reductions, necessarily all the elements of $\F_q$.
+
+In the tame case, if $\rho$ is one root and $e=q-1$, then
+$P(\rho Y)/P(0)$ reduces to $1-Y^e$. The root ratios therefore
+give every $e$th root of unity in the residue field. These generate
+$\F_q$ over $\F_p$ (with the case $q=2$ immediate).
+\end{proof}
+
+The next lemma applies to ramified base fields as well as unramified
+ones. The affine Galois group of a single strongly Eisenstein
+polynomial is classical, by Romano \cite{Romano}; see also
+Greve--Pauli \cite{GP}. For $r\ge2$, the individual fields also
+fall within Fejzullahu--Keating's classification of three-term
+Eisenstein extensions with two indices of inseparability
+\cite[Theorem 4.4 and Section 7]{FK}.
+The general description of primitive local extensions by Kummer
+modules is developed in Del Corso--Dvornicich--Monge
+\cite[Theorem 3.2]{DDM}. We give the model calculation needed to
+identify the character relations for this family and descend its
+compositum to $\Q_p$.
+
+\begin{lemma}[Strongly Eisenstein models]\label{lp:lem:models}
+Let $K_0$ be a finite extension of $\Q_p$, with uniformizer $\pi_0$,
+residue field $k$, and valuation normalized by $v(\pi_0)=1$.
+Let $q=p^r>2$ and suppose $\F_q\subseteq k$.
+Here an Eisenstein polynomial is called strongly Eisenstein when
+its linear coefficient also has valuation one.
+For $u\in k$, let $[u]$ denote its Teichmuller lift, and put
+\[
+ A_u(X)=X^q+\pi_0X+\pi_0[u],\qquad
+ \tau^{q-1}=-\pi_0,\qquad T=K_0(\tau).
+\]
+An Eisenstein polynomial $P=X^q+\sum_{j<q}c_jX^j$ with
+$c_0/\pi_0\equiv u\ne0$ and $c_1/\pi_0\equiv1$ has the same
+splitting field as $A_u$.
+
+For a nonempty finite set $S\subset k^\times$, let $V=\Span_{\F_q}S$.
+The compositum $L_S$ of the model splitting fields depends only
+on $V$, is totally ramified over $K_0$, and
+\[
+ \Gal(L_S/K_0)=V^\vee\rtimes\F_q^\times,
+ \qquad V^\vee=\operatorname{Hom}_{\F_q}(V,\F_q),
+\]
+with scalar action. Its lower groups are
+$I_0=V^\vee\rtimes\F_q^\times$, $I_1=V^\vee$, $I_2=1$, and its
+different exponent is $q|V|-2$.
+\end{lemma}
+\begin{proof}
+\emph{One polynomial.}
+Let $\rho$ be a root of a strongly Eisenstein polynomial $P$
+of degree $q$.
+Choose another root $\rho_1$ and put $\eta=\rho_1-\rho$.
+By Lemma~\ref{lp:lem:ratios}, adjoining $\eta$ to $K_0(\rho)$
+has degree $q-1$: its valuation has that
+denominator relative to $K_0(\rho)$, and its ramification
+polynomial has degree $q-1$. This extension is totally ramified.
+Since $\F_q$ is already in the residue field of $K_0$, Hensel
+lifting the normalized ramification polynomial gives all the
+roots in $K_0(\rho,\eta)$. The splitting field therefore has
+degree $q(q-1)$ and is totally ramified. The labels
+$\overline{(\rho'-\rho)/\eta}\in\F_q$ transform by affine
+maps: an automorphism sends them to $az+b$, with
+$a=\overline{g\eta/\eta}$ and
+$b=\overline{(g\rho-\rho)/\eta}$. Its faithful action thus has
+the full order of $\AGL_1(\F_q)$.
+The root field has different exponent $q$, and the remaining
+extension has tame index $q-1$. Its normal closure has different
+exponent $q^2-2$, exactly the contribution of $I_0$ and $I_1$;
+therefore $I_2=1$.
+
+\emph{Comparison with the model.}
+Under the two coefficient conditions, a nonzero difference
+$\eta$ satisfies $\eta^{q-1}/(-\pi_0)\in1+\mathfrak m$.
+The prime-to-$p$ power map on principal units supplies $\tau$ in
+the splitting field. For a root $\rho$ of $P$,
+\[
+ v(A_u(\rho))
+ \ge\min\{2,\,2+1/q,\,1+2/q\}=1+2/q.
+\]
+Writing $y=\rho/\tau$ and
+$B_u(Y)=Y^q-Y-[u]/\tau$, we obtain
+\[
+ v(B_u(y))\ge\frac{q-2}{q(q-1)}>0,
+ \qquad v(y)=-\frac1{q(q-1)}.
+\]
+The polynomial $B_u(y+Z)$ is integral with unit linear
+coefficient. Indeed $v(qy^{q-1})=rv(p)-1/q>0$, while
+\[
+ v\!\left(\binom qj y^{q-j}\right)
+ \ge v(p)-\frac{q-j}{q(q-1)}>0\quad(1<j<q).
+\]
+Hensel's lemma gives a model root at distance of valuation
+strictly greater than $1/(q-1)$ from each root of $P$.
+The resulting roots are distinct, by Lemma~\ref{lp:lem:ratios}.
+Thus the model splitting field is contained in that of $P$.
+Both have degree $q(q-1)$, so they coincide inside the fixed
+algebraic closure.
+
+\emph{Composita and characters.}
+Each nonzero model contains $T$ and has affine group. For their
+compositum put $W=\Gal(L_S/T)$. Coordinates defined by dividing
+root differences by $\tau$ embed $\Gal(L_S/K_0)$ into
+$\F_q^S\rtimes\F_q^\times$, with a common scalar multiplier.
+Thus $W$ is an $\F_q$-vector space and a lift of a nontrivial
+scalar generator has order $q-1$, splitting the extension.
+Its commutator subgroup is $W$, since $(a-1)W=W$ for $a\ne1$.
+The maximal abelian subfield is the totally ramified field $T$.
+Since an unramified subextension would be cyclic, the entire
+compositum is totally ramified.
+
+For any model that splits in the compositum, choose a root
+$\rho_u$ and define
+\[
+ \chi_u(w)=\overline{(w\rho_u-\rho_u)/\tau}\in\F_q.
+\]
+This is independent of the chosen root, since normalized root
+differences have residues in $\F_q$ and $W$ fixes both
+$\tau$ and $\F_q$. The common scalar conjugation makes it an
+$\F_q$-linear character on $W$.
+Choose $\rho_0=0$. If the $u$ and $v$ models split, then
+\[
+ v(A_{u+v}(\rho_u+\rho_v))\ge2:
+\]
+the mixed binomial terms have valuation at least $v(p)+1\ge2$,
+and $\pi_0([u]+[v]-[u+v])$ also has valuation at least two.
+The preceding Hensel estimate gives a root of $A_{u+v}$ whose
+difference from $\rho_u+\rho_v$ has valuation greater than
+$1/(q-1)$. For $u+v\ne0$, normality and Eisenstein
+irreducibility give all its roots; $A_0=X(X^{q-1}+\pi_0)$ already
+splits over $T$. Hence $\chi_{u+v}=\chi_u+\chi_v$.
+For $a\in\F_q$, the identity $[a]^q=[a]$ gives
+$\chi_{au}=a\chi_u$ exactly. This constructs all models in $V$.
+A nonzero model has degree $q$ over $T$, so its character is
+nonzero. Thus $V\longrightarrow W^\vee$, $u\mapsto\chi_u$,
+is injective. The original characters also separate $W$;
+the resulting pairing is therefore perfect and identifies
+$W$ with $V^\vee$.
+
+Every model quotient has its sole positive upper break at
+$1/(q-1)$. Compatibility with quotients \cite[Chapter IV]{Serre}
+and faithfulness of their product exclude larger breaks. Since
+$|I_0:I_1|=q-1$, the Herbrand function has
+$\varphi(1)=1/(q-1)$, so $I_2=1$. Hilbert's formula gives the
+stated different exponent.
+\end{proof}
+
+\subsection{The branch trace space}
+
+\begin{lemma}\label{lp:lem:trace}
+Put $g=\gcd(n,r)$ and $\ell=\operatorname{lcm}(n,r)$.
+For $n\ge2$,
+\[
+ \Span_{\F_q}\{\overline a_r(b):b\in\mathcal R_n\}
+ =\ker\Tr_{\F_{p^\ell}/\F_q}.
+\]
+Furthermore $\mathcal R_n$ generates $\F_{p^n}$ as a field
+unless $(p,n)=(2,2)$; in that case $\mathcal R_2=\{1\}$.
+\end{lemma}
+\begin{proof}
+The roots of $\overline a_n$ form
+$\mathcal U_n=\ker\Tr_{\F_{p^n}/\F_p}$. The exact-period roots span
+this space, since
+\[
+ D_{p,n}\ge p^{n-1}-\sum_{j=1}^{\lfloor n/2\rfloor}p^{j-1}>p^{n-2}
+\]
+for odd $p$, and also for $p=2$, $n\ge3$. A proper subspace of
+$\mathcal U_n$ has at most $p^{n-2}$ elements. In the remaining case
+$\mathcal R_2=\{1\}$ spans $\mathcal U_2$. For $n\ge3$ a proper subfield
+has dimension at most $n/2<n-1$. For $n=2$ and odd $p$, a nonzero trace-zero
+element cannot lie in $\F_p$. This proves the field-generation
+claim, including its sole exception.
+
+Let $\mathcal F(x)=x^p$ on $\F_{p^n}$. The adjoint of
+$\overline a_r=1+\mathcal F+\cdots+\mathcal F^{r-1}$ under the
+trace pairing is $\mathcal F^{1-r}\overline a_r$.
+Since $\mathcal U_n^\perp=\F_p$, the orthogonal of
+$\overline a_r(\mathcal U_n)$ consists of the $x$ for which
+$\mathcal F^{1-r}\overline a_r(x)\in\F_p$. Applying
+$\mathcal F-1$ identifies it with
+$\ker(\mathcal F^r-1)=\F_{p^g}$. Therefore
+\[
+ \overline a_r(\mathcal U_n)=\ker\Tr_{\F_{p^n}/\F_{p^g}}.
+\]
+The trace from $\F_{p^\ell}$ to $\F_q$ restricts on
+$\F_{p^n}$ to the trace to $\F_{p^g}$.
+The two finite fields are linearly disjoint over their intersection
+$\F_{p^g}$; extending scalars therefore gives the asserted kernel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lp:thm:branch}]
+If $n\mid r$, all $\beta_b$ lie in $K_r$. The coefficient lemma
+and $\tau^{q-1}=-\lambda$ give
+\[
+ Q_{\zeta,b}(\beta_b+\tau Y)/\lambda\equiv1-Y^{q-1}.
+\]
+Hensel's lemma puts every root in $K_r(\tau)$. Conversely the
+shifted roots force ramification $q-1$, and
+Lemma~\ref{lp:lem:ratios} forces residue degree at least $r$.
+These degrees exhaust $K_r(\tau)/K$, proving equality and the
+tame statement.
+
+Suppose $n\nmid r$ and $(p,n)\ne(2,2)$. The residue field of
+$L^\zeta$ contains $\F_{p^n}$ by Lemma~\ref{lp:lem:trace}, and
+contains $\F_q$ by Lemma~\ref{lp:lem:ratios}. Hence
+$K_\ell\subseteq L^\zeta$. Over this field the coefficient and
+model lemmas identify $L^\zeta$ with the compositum for
+\[
+ V=\ker\Tr_{\F_{p^\ell}/\F_q}.
+\]
+In the exceptional case $p=2$, $n=2$, $r$ odd, one has
+$\mathcal R_2=\{1\}$ and $\overline a_r(1)=1$.
+The difference ratios put $K_r=U_r$ in the splitting field;
+the same model lemma applies over $U_r$ with $V=\F_q$.
+Write $\ell_0=\ell$ in the first case and $\ell_0=r$ in the
+exceptional case. In both cases the field is totally ramified
+over $K_{\ell_0}$ and its wild group is $V^\vee$.
+The trace pairing identifies this with $\F_{p^\ell}/\F_q$ in
+the first case and with $\F_q$ in the second.
+The character identity for a Frobenius fixing $\tau$ is
+\[
+ \chi_{u^p}(\sigma w\sigma^{-1})=\chi_u(w)^p,
+\]
+so Frobenius acts on this quotient by $x\mapsto x^p$.
+
+For clarity, put $\mathcal D=\Gal(L^\zeta/K)$ and choose a tame complement
+$C\simeq\F_q^\times$ to wild inertia $W$. Conjugates of $C$
+are $W$-conjugate, because a nontrivial scalar generator has a
+unique affine fixed point. Consequently
+\[
+ \mathcal D=W N_{\mathcal D}(C),\qquad
+ W\cap N_{\mathcal D}(C)=W^C=0.
+\]
+The normalizer therefore maps isomorphically onto the quotient
+$\Gal(K_{\ell_0}(\tau)/K)=\F_q^\times\rtimes C_{\ell_0}$.
+This gives the asserted semidirect product, including when
+$p\mid\ell_0$. The model lemma supplies all ramification and
+different formulas.
+\end{proof}
+
+\subsection{Combining the root-of-unity branches}
+
+In this subsection assume $q>2$, $n\nmid r$, and $(p,n)\ne(2,2)$.
+For $a\in\F_p^\times$, write
+$\lambda_a=1-\zeta^a$. Its ratio to $\lambda$ has residue $a$.
+Choose
+\[
+ \tau_a^{q-1}=-\lambda_a,\qquad
+ \gamma_a=\tau_a/\tau,\qquad b_a=\overline{\gamma_a}.
+\]
+The branch theorem puts every $\tau_a$ in the full splitting field.
+Then
+\begin{equation}\label{lp:eq:eigenline}
+ b_a^{q-1}=a,\qquad b_a^q=a b_a.
+\end{equation}
+The choices of $b_a$ differ by $\F_q^\times$.
+For a primitive $a\in\F_p^\times$, its Frobenius orbit over
+$\F_q$ has length $p-1$. Thus the full splitting field contains
+$B=\F_{q^{p-1}}$ in its residue field. Together with
+$\mathcal R_n$, this forces the residue subfield
+$k=\F_{p^s}$, with $s$ as in \eqref{lp:eq:full-data}.
+All $\gamma_a$ can be chosen in $K_s$: lift $b_a$ by its
+Teichmuller unit and then take the unique $(q-1)$st root of the
+remaining principal unit.
+
+Scaling the $a$th branch model by $X=\gamma_aY$ gives
+\[
+ \gamma_a^{-q}
+ \bigl(X^q+\lambda_aX+\lambda_a[u]\bigr)\bigm|_{X=\gamma_aY}
+ =Y^q+\lambda Y+\lambda[u]/\gamma_a.
+\]
+By Lemma~\ref{lp:lem:models}, its splitting field is the fixed-
+$\lambda$ model with residue parameter $u/b_a$.
+Consequently the full character space is
+\begin{equation}\label{lp:eq:all-parameters}
+ V_{\rm all}
+ =\Span_{\F_q}\{b_a^{-1}\overline a_r(b):
+                  a\in\F_p^\times,\ b\in\mathcal R_n\}.
+\end{equation}
+
+\begin{lemma}\label{lp:lem:all-trace}
+With the notation of Theorem~\ref{lp:thm:full},
+\[
+ V_{\rm all}=\begin{cases}
+ \ker\Tr_{k/B},&h=1,\\
+ k,&h>1.
+ \end{cases}
+\]
+Its dual over $\F_q$ is respectively $k/B$ or $k$, under the
+trace pairing from $k$ to $\F_q$.
+\end{lemma}
+\begin{proof}
+The eigenlines in \eqref{lp:eq:eigenline}, for the distinct eigenvalues
+$a\in\F_p^\times$, span $B$ over $\F_q$. For example, choosing
+a generator $a_0$ and a corresponding $b_0$ gives the basis
+$1,b_0,\ldots,b_0^{p-2}$. Hence
+\[
+ V_{\rm all}=B\cdot V_0,
+ \qquad V_0=\ker\Tr_{\F_{q^\nu}/\F_q}.
+\]
+The intersection of $B$ and $\F_{q^\nu}$ is $\F_{q^h}$.
+If $h=1$, extension of scalars preserves the trace kernel.
+If $h>1$, no proper $\F_{q^h}$-linear subspace of
+$\F_{q^\nu}$ can contain the $\F_q$-hyperplane $V_0$:
+its dimension over $\F_q$ would be at most $\nu-h<\nu-1$.
+Thus $\F_{q^h}V_0=\F_{q^\nu}$, and then $BV_0=k$.
+For $v\in\ker\Tr_{k/B}$ and $c\in B$,
+\[
+ \Tr_{k/\F_q}(cv)=
+ \Tr_{B/\F_q}\bigl(c\Tr_{k/B}(v)\bigr)=0.
+\]
+Dimension then identifies its annihilator with $B$; the
+annihilator of $k$ is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lp:thm:full}]
+The exceptional case $p=2$, $n=2$, $r$ odd is already proved
+in Theorem~\ref{lp:thm:branch}, so exclude it below.
+Every root contains $\zeta$ by Corollary~\ref{lp:cor:blocks}, so
+$K\subseteq L$. In the wild case the residue lower bound above
+puts $K_s$ inside $L$. The model lemma and
+\eqref{lp:eq:all-parameters} identify $L/K_s$ as a totally ramified
+extension with group
+\[
+ W\rtimes\F_q^\times,
+\]
+where $W$ is precisely the group in the statement. In particular
+the absolute residue degree is exactly $s$, and the fixed field
+of wild inertia is $T=K_s(\tau)$.
+
+We describe this tame field over $\Q_p$. The element $\tau$
+satisfies
+\[
+ \Phi_p(1+\tau^{q-1})=0.
+\]
+This is an Eisenstein polynomial of degree $e_0$, so
+$\Q_p(\tau)/\Q_p$ is totally ramified and contains $K$.
+Also
+\[
+ \operatorname{ord}_{e_0}(p)=r(p-1).
+\]
+Indeed, divisibility by $q-1$ first forces an exponent divisible
+by $r$; the quotient $(q^j-1)/(q-1)$ is congruent to $j$ modulo
+$p-1$. Thus $\mu_{e_0}\subset U_s$.
+For odd $p$, $\lambda^{p-1}/(-p)\in1+\mathfrak m_K$; choose
+$\eta\in1+\mathfrak m_K$ with
+$\eta^{e_0}=\lambda^{p-1}/(-p)$. Then
+$\varpi=\tau/\eta$ satisfies $\varpi^{e_0}=-p$. For $p=2$,
+simply take $\varpi=\tau$. In both cases
+\[
+ T=U_s(\tau)=U_s(\varpi).
+\]
+Indeed $\Q_p(\varpi)\subseteq\Q_p(\tau)$ and both fields
+have degree $e_0$, by their Eisenstein polynomials.
+Consequently
+$\Gal(T/\Q_p)=C_{e_0}\rtimes C_s$; an unramified Frobenius
+can fix $\tau$, because $U_s$ and the totally ramified field
+$\Q_p(\tau)$ are linearly disjoint.
+
+It remains to identify the tame action on $W$. Let $g$ be an
+inertia lift and put $t=\overline{g\tau/\tau}\in\mu_{e_0}$.
+Then $g\zeta=\zeta^a$ with $t^{q-1}=a$.
+The ratio $g\tau/\tau$ belongs to $K_s$, by the same
+principal-unit lifting used for the $\gamma_a$.
+For a root $\rho_u$ of the fixed-$\lambda$ model, scaling
+$g\rho_u$ by $g\tau/\tau$ and applying the close-root
+correspondence gives the parameter $u/t$. Therefore
+\begin{equation}\label{lp:eq:tame-character}
+ \chi_{u/t}(gwg^{-1})=\chi_u(w).
+\end{equation}
+Under the trace pairing this says $g:w_x\mapsto w_{tx}$.
+A Frobenius fixing $\tau$ also fixes $K$ and gives
+$\sigma:w_x\mapsto w_{x^p}$.
+
+The inertia extension splits: a lift $g$ of a generator
+$t\in\mu_{e_0}$ has
+$g^{e_0}\in W$ fixed by $t$; the scalar $t\ne1$ has no nonzero
+fixed vector, so $g^{e_0}=1$. Thus $I=W\rtimes C_{e_0}$.
+All complements are $W$-conjugate, and $W^{C_{e_0}}=0$.
+The normalizer argument in the branch proof therefore identifies
+a complement to $W$ with $\Gal(T/\Q_p)$, giving
+\eqref{lp:eq:full-group} even when $p\mid s$.
+
+The model lemma gives weak ramification over $K_s$. Lower
+ramification groups commute with passage to subgroups. Since
+$K_s/U_s$ is tame, every absolute higher group is already in
+$\Gal(L/K_s)$; thus the absolute $I_1$ is $W$ and $I_2=1$.
+Hilbert's formula gives $|W|(e_0+1)-2$. Equivalently,
+transitivity of the different gives the independent check
+\[
+ |W|(q-1)(p-2)+(q|W|-2)=|W|(e_0+1)-2.
+\]
+The positive upper break is $1/e_0$ over $\Q_p$, rather than
+$1/(q-1)$ over $K$.
+
+If $n\mid r$, all residue roots belong to $\F_q$. Each branch
+has splitting field $K_r(\tau_a)$ by Theorem~\ref{lp:thm:branch}.
+All these fields lie in $U_{r(p-1)}(\tau)$, since the ratios
+$\tau_a/\tau$ can be lifted there as above. Conversely, their
+compositum contains $\tau$ and has a residue field containing
+$B$, by the same eigenline calculation. It therefore contains
+$U_{r(p-1)}(\tau)$. Equality proves the tame case, with
+$W=0$ and $s=r(p-1)$; its group and different are those of
+the tame field already described.
+\end{proof}
+
+\subsection{The permutation action}
+
+The full-group formula has a concrete action on the roots.
+Under the hypotheses of Theorem~\ref{lp:thm:full}, suppose
+$n\nmid r$ and put
+\[
+ L_a=\{z\in B:z^q=az\}=b_a\F_q\qquad(a\in\F_p^\times).
+\]
+These are the distinct eigenspaces of the $q$th power map on $B$.
+The roots of $F_{p,m,n}$ may be labeled by
+\[
+ \{(a,b,z):a\in\F_p^\times,\ b\in\mathcal R_n,\ z\in L_a\}.
+\]
+For $x\in W$, represented in $k$, $t\in\mu_{e_0}$, and a
+suitable arithmetic Frobenius $\sigma$, the generators act as
+\begin{equation}\label{lp:eq:action}
+ \begin{aligned}
+ w_x:(a,b,z)&\longmapsto
+ \left(a,b,z+b_a\Tr_{k/\F_q}
+          \left(\frac{x\,\overline a_r(b)}{b_a}\right)\right),\\
+ t:(a,b,z)&\longmapsto(at^{q-1},b,tz),\\
+ \sigma:(a,b,z)&\longmapsto(a,b^p,z^p).
+ \end{aligned}
+\end{equation}
+The first expression is independent of the choice of $b_a$ up to
+$\F_q^\times$. In the quotient case $W=k/B$, it is also
+independent of the representative $x$, because all parameters
+$\overline a_r(b)/b_a$ belong to $\ker\Tr_{k/B}$.
+
+Here is a compatible choice of origins. Choose the tame complement
+$C_{e_0}$ constructed above. Its subgroup $C_{q-1}$ fixes each
+branch and each residue cluster, and has a unique fixed root
+$\rho_{a,b}$ there. Label $\alpha$ by
+$z=\overline{(\alpha-\rho_{a,b})/\tau}\in L_a$.
+The model comparison identifies the translation character with
+$\chi_{\overline a_r(b)/b_a}$, giving the first formula.
+Both the tame complement and its normalizing Frobenius permute
+these distinguished roots, which gives the remaining formulas.
+The trace identity verifies
+$t w_x t^{-1}=w_{tx}$ and
+$\sigma w_x\sigma^{-1}=w_{x^p}$ directly.
+
+If $n\mid r$, the root labels are instead
+$\mathcal R_n\times\mu_{e_0}$; the tame action is
+$(b,z)\mapsto(b,tz)$ and Frobenius acts by
+$(b,z)\mapsto(b^p,z^p)$.
+
+\subsection{The discriminant at the degree prime}
+
+\begin{proposition}\label{lp:prop:disc}
+For every prime $p$ and $m\ge2$, the full rational polynomial satisfies
+\[
+ v_p\Disc(F_{p,m,n})
+ =D_{p,n}\bigl((p-1)(q-\delta)-\delta\bigr).
+\]
+\end{proposition}
+\begin{proof}
+In the wild case the derivative of the branch factor at a root
+has $\lambda$-valuation one. The other $p-2$ branch factors in
+the same residue cluster also have valuation one. Hence the
+full derivative has $p$-valuation one, giving the asserted
+valuation when $\delta=0$.
+In the tame case, Corollary~\ref{lp:cor:blocks} gives a shifted
+Eisenstein cluster of degree $e_0=(p-1)(q-1)$ over $U_d$.
+Its different exponent is $e_0-1$, and resultants between distinct
+residue clusters are units. Summing over the $D_{p,n}$ residue
+roots proves the valuation formula for every prime.
+
+\end{proof}
+
+
+\section{Uniform irreducibility in prime degree}\label{up:section}
+
+We prove Theorem~\ref{up:main}.
+The quadratic case requires a sharper final estimate; the geometry and
+the auxiliary-section construction are the same. The argument uses complete spaces of sections on a
+marked periodic curve. Completeness allows us to compare the number
+of imposed zeros with the codimension of the resulting section space.
+
+
+
+Here and below irreducibility of the full rational polynomial is
+equivalent to irreducibility of a branch over $\Q(\zeta)$.
+Indeed, if $\alpha$ is a root of that branch, then
+\begin{equation}\label{up:zeta}
+ \zeta=\frac{a_{m+n-1}(\alpha)}{a_{m-1}(\alpha)}\in\Q(\alpha).
+\end{equation}
+The denominator is nonzero because the critical point is strictly
+preperiodic. The tower law and the degrees of the polynomials prove the
+equivalence.
+
+\subsection{The local restriction on a rational factor}
+
+Fix $p,m,n$, and abbreviate $D=D_{p,n}$ and
+$E=p^{m-1}-\mathbf1_{n\mid m-1}$.
+Modulo $p$, the critical iterates are the additive polynomials
+\[
+ A_j(c)=c+c^p+\cdots+c^{p^{j-1}}.
+\]
+Since $A_j'=1$, the reduction $\overline G_{p,n}$ is squarefree.
+Write
+\[
+ \overline G_{p,n}=\prod_i\varphi_i,\qquad d_i=\deg\varphi_i.
+\]
+The local block calculation in Section~\ref{lp:sec:local} gives one
+irreducible factor of $F_{p,m,n}$ over $\Q_p$ above each
+$\varphi_i^{(p-1)E}$, of degree $(p-1)Ed_i$.
+If $F_{p,m,n}$ is reducible, choose a monic irreducible factor
+$F_0\in\Z[c]$ of smallest degree. Then
+\begin{equation}\label{up:factor}
+ \deg F_0=(p-1)Ek,\qquad k=\sum_{i\in S}d_i,\qquad 0<k\le D/2.
+\end{equation}
+This restriction uses only the factorization of $\overline G_{p,n}$,
+without any assumption on irreducibility of $G_{p,n}$ over $\Q$.
+It is the prime-degree form of the local restriction in Goksel's work \cite[Theorem 1.4]{Goksel2020}; the
+cyclotomic proof here also identifies the individual local factors.
+
+If $n=1$, there is just one residue root, namely $0$, so the same local
+calculation proves irreducibility immediately. Equivalently,
+$F_{p,m,1}$ is Eisenstein at $p$. We assume $n\ge2$ for the rest of
+the proof.
+
+\subsection{The marked curve and its complete section spaces}
+
+Let
+\[
+ \Phi_{p,n}(c,z)=\prod_{d\mid n}(f_c^d(z)-z)^{\mu(n/d)}.
+\]
+This is a monic polynomial in $\Z[c,z]$. Indeed, over $\Q(c)$
+the iterates $f_c^d(z)-z$ are separable, as their specializations at
+$c=0$ show. The roots of exact period $n$ form a Galois-stable
+subset, and their monic product is the displayed expression.
+Its coefficients are integral over the integrally closed ring
+$\Z[c]$, so they belong to that ring. Monicity excludes vertical
+components. Thus $\Phi_{p,n}=0$ is the reduced closure of the
+exact-period, nonparabolic locus.
+Gao--Ou prove that the affine curve $\Phi_{p,n}=0$ is smooth and
+geometrically irreducible \cite[Theorems 1.1--1.2]{GO}. Their theorem
+includes the points on the boundary of the exact-period locus. We use
+the following projective model to control its sections at infinity.
+
+Let $Y_n\subset\PP^n$ have coordinates
+$[z_0:\cdots:z_{n-1}:t]$, set $z_n=z_0$, and impose
+\begin{equation}\label{up:CI}
+ z_i^p-z_0^p=t^{p-1}(z_{i+1}-z_1),\qquad 1\le i<n.
+\end{equation}
+On $t=1$ this is the curve $f_c^n(z_0)=z_0$, with
+$c=z_1-z_0^p$. At infinity $z_0\ne0$ and each $z_i/z_0$ is a
+$p$th root of unity. In the chart $z_0=1$, the Jacobian in
+$z_1,\ldots,z_{n-1}$ is diagonal at $t=0$, with nonzero entries
+$pz_i^{p-1}$. Thus $Y_n$ is smooth at infinity, and $t$ is a
+local parameter there. Its affine coordinate ring is free over
+$\Q[c]$, since $f_c^n(z)-z$ is monic in $z$. Every affine
+component therefore dominates the $c$-line. The separable fiber
+$z^{p^n}-z$ at $c=0$ shows that all these components are
+generically reduced. Since infinity is finite, the equations have the
+expected codimension $n-1$ and form a complete intersection.
+There are no embedded components, so $Y_n$ is reduced.
+Adjunction gives
+\[
+ \omega_{Y_n}=\OO_{Y_n}(\gamma),\qquad
+ \gamma=(p-1)n-p-1.
+\]
+
+Let $C$ be the component corresponding to $\Phi_{p,n}$, and let
+$A$ be its reduced divisor at infinity. The affine smoothness theorem
+and the preceding calculation make $C$ a smooth projective,
+geometrically integral curve; write $g$ for its genus. Since $t$
+vanishes simply along $A$, one has $\OO_C(1)=\OO_C(A)$.
+On the affine chart we continue to write $z_i$ for $z_i/t$. Each has pole divisor
+$A$, whereas $c$ has pole divisor $pA$. Since
+$\deg_z\Phi_{p,n}=pD$, we have
+\begin{equation}\label{up:geometry}
+ \deg A=D,\qquad 2g-2\le\gamma D.
+\end{equation}
+Moreover, for $R>\gamma$ the restriction map
+\begin{equation}\label{up:restriction}
+ H^0(Y_n,\OO_{Y_n}(R))\longrightarrow
+ H^0(C,\OO_C(RA))
+\end{equation}
+is onto. Here is the duality argument, to specify precisely the
+completeness assertion. Let $C'$ be the reduced union of the other
+components. Complementary-component duality on the reduced Gorenstein
+curve $Y_n$ identifies the ideal sheaf of $C$ with
+$\omega_{C'}(-\gamma)$; see \cite[Lemma 53.4.6]{StacksDuality}.
+In particular the relevant exact sequence is
+\[
+ 0\longrightarrow\omega_{C'}(R-\gamma)
+ \longrightarrow\OO_{Y_n}(R)
+ \longrightarrow\OO_C(RA)\longrightarrow0,
+\]
+where sheaves on $C'$ and $C$ are pushed forward to $Y_n$.
+The obstruction to \eqref{up:restriction} is therefore
+$H^1(C',\omega_{C'}(R-\gamma))$, dual to
+$H^0(C',\OO_{C'}(\gamma-R))$, which is zero because $R>\gamma$
+and $\OO_{C'}(1)$ has positive degree on every component. The same duality
+injects $\omega_C$ into $\OO_C(\gamma)$ and proves the genus bound.
+
+For $i=\sum_{h\ge0}\epsilon_hp^h$, $0\le\epsilon_h<p$, put
+\[
+ B_i(c)=\prod_{h\ge0}a_{h+1}(c)^{\epsilon_h}.
+\]
+This is monic integral of degree $i$. Give $c$ weight $p$ and every
+$z_j$ weight $1$. The functions
+\begin{equation}\label{up:basis}
+ \mathcal B_R=\{B_i(c)z_0^{e_0}\cdots z_{n-1}^{e_{n-1}}:
+          0\le e_j<p,\ pi+\textstyle\sum_j e_j\le R\}
+\end{equation}
+viewed as sections by homogenizing to degree $R$, form a basis of
+$H^0(Y_n,\OO_{Y_n}(R))$ for every integer $R\ge0$.
+Indeed, as polynomials in
+$z_0$, the orbit monomials are monic of the distinct degrees
+$0,\ldots,p^n-1$ and hence form a $\Q[c]$-basis of the affine
+coordinate ring. Replacing powers of $c$ by the monic triangular
+basis $B_i$ preserves independence. Their counting series is
+\[
+ \frac{(1+u+\cdots+u^{p-1})^n}{(1-u)(1-u^p)}
+ =\frac{(1-u^p)^{n-1}}{(1-u)^{n+1}},
+\]
+the Hilbert series of \eqref{up:CI}. The Koszul resolution gives
+$H^1(\PP^n,\mathcal I_{Y_n}(R))=0$, so the homogeneous coordinate
+space is the full space of sections. Thus \eqref{up:basis} restricts to a spanning set
+of $H^0(C,\OO_C(RA))$ whenever $R>\gamma$.
+
+Write $\rho_p=2^{1/(p-1)}$. For a postcritically finite parameter,
+every critical iterate and every periodic point has absolute value at
+most $\rho_p$. This follows directly from the escape inequality
+$|z^p+c|\ge |z|^p-|c|$ and $\rho_p^p=2\rho_p$.
+The base-$p$ digit sum $s_p(i)$ satisfies
+\[
+ |B_i(c)|\le 2^{s_p(i)/(p-1)}\le i+1.
+\]
+For example the last inequality follows by applying
+$2^{e/(p-1)}\le e+1$ to each digit and observing that
+$\prod_h(\epsilon_h+1)\le i+1$.
+Let $\mathcal A_{p,n}(R)$ be the sum, over the basis
+\eqref{up:basis}, of the bounds
+$\rho_p^{s_p(i)+\sum_j e_j}$. Summing first over $i$ and then
+over the orbit exponents gives
+\begin{equation}\label{up:arch}
+ \mathcal A_{p,n}(R)
+ \le (2p)^n\,
+ \frac{(\lfloor R/p\rfloor+1)(\lfloor R/p\rfloor+2)}2.
+\end{equation}
+Thus a coefficient vector of sup norm at most $B$ gives a section
+of absolute value at most $B\mathcal A_{p,n}(R)$ at every marked
+critical-cycle point.
+
+\subsection{Disks over the unramified field}
+
+Let $b$ be a root of $\varphi_i$, let $K_i/\Q_p$ be unramified of
+degree $d_i$, and let $\beta\in\OO_{K_i}$ be its unique lift which
+is a zero of $G_{p,n}$. Put $\lambda=1-\zeta$ and work temporarily
+over $K_i(\zeta)$. Translating the marked point to $0$ gives
+\[
+ u=z^p+c-z,\qquad s=\lambda z,
+\]
+and the integral recurrence
+\begin{equation}\label{up:translated}
+ w_0=0,\qquad
+ w_{j+1}=w_j^p+
+ \sum_{a=1}^{p-1}\binom pa\lambda^{a-p}s^{p-a}w_j^a+u.
+\end{equation}
+Each displayed coefficient is integral: its $\lambda$-valuation is
+$a-1$. Moreover $w_n(0,u)=a_n(u)$ and $a_n'(\beta)$ is a unit.
+The integral implicit-function theorem gives a unique series
+$U_\beta(s)\in\OO_{K_i(\zeta)}[[s]]$ with $U_\beta(0)=\beta$
+and $w_n(s,U_\beta(s))=0$. For every proper divisor $d\mid n$,
+$w_d(0,\beta)=a_d(\beta)$ is a unit, since $b$ has exact
+critical period $n$. Thus the resulting solution lies on $C$.
+Putting $W_{j,\beta}(s)=w_j(s,U_\beta(s))$ gives the disk
+\begin{equation}\label{up:disk}
+ c(z)=U_\beta(\lambda z)+z-z^p,
+ \qquad z_j=z+W_{j,\beta}(\lambda z).
+\end{equation}
+The series in $z$ converge whenever $|\lambda z|_p<1$, hence on
+a disk strictly larger than the closed unit disk.
+
+The series $c(z)$ is defined over the unramified field $K_i$.
+Indeed, $\Phi_{p,n}(c,0)=G_{p,n}(c)$ and
+$\partial_c\Phi_{p,n}(\beta,0)=G_{p,n}'(\beta)$ is a unit.
+The original equation consequently has a unique integral formal
+solution $c(z)\in\OO_{K_i}[[z]]$ with constant term $\beta$.
+Uniqueness identifies this solution with \eqref{up:disk}.
+All the orbit-coordinate series descend as well.
+
+Normalize $v_p(p)=1$. For an integral polynomial $P$ of weighted
+degree at most $R$, write its expansion on this disk as $\sum_h p_{\beta,h}z^h$. Formula
+\eqref{up:disk}, multiplication of power series, and then the
+integrality of the unramified valuation give
+\begin{equation}\label{up:tail}
+ v_p(p_{\beta,h})\ge
+ \max\left\{0,\left\lceil\frac{h-R}{p-1}\right\rceil\right\}.
+\end{equation}
+The rounding in this bound is justified by descent; it must not be
+made while working only over $K_i(\zeta)$.
+
+For a root $\alpha$ of $F_0$, mark all
+points of its eventual cycle:
+\[
+ P_{\alpha,j}=(\alpha,a_{m+j}(\alpha)),\qquad 0\le j<n.
+\]
+At a $p$-adic embedding, the reduction of their $u$-coordinate is
+\[
+ \overline{a_{m+j+1}(\alpha)-a_{m+j}(\alpha)}
+       =\bar\alpha^{\,p^{m+j}}.
+\]
+The selected residue factors in \eqref{up:factor} are Frobenius
+stable. Also $z=a_{m+j}(\alpha)$ is integral, so $s=\lambda z$
+lies in the maximal ideal. At the displayed residue of $u$,
+the equation $w_n(s,u)=0$ has a unique Hensel lift, because its
+$u$-derivative reduces to $A_n'=1$. It follows that
+$u=U_\beta(s)$ for one of the selected $\beta$.
+Hence all $n$ markings, at every $p$-adic embedding, belong to
+the selected closed unit disks.
+
+\subsection{The lattice and the zero divisor}
+
+\begin{proposition}\label{up:auxiliary}
+Assume $n\ge2$, and suppose $F_{p,m,n}$ has a nonconstant monic
+factor $F_0\in\Z[c]$ of degree $(p-1)Ek$, for an integer
+$k$ with $0<k\le D/2$.
+Let $R,b,\nu$ be positive integers with $R>\gamma$, and put
+\[
+ T_p(R,\nu)=(R+1)\nu+\frac{(p-1)\nu(\nu-1)}2.
+\]
+If
+\begin{equation}\label{up:criterion}
+ p^b\mathcal A_{p,n}(R)<p^\nu,
+ \qquad
+ \frac{kT_p(R,\nu)}b\le(R-\gamma)D-1,
+\end{equation}
+then
+\begin{equation}\label{up:Ebound}
+ E<\frac{T_p(R,\nu)}{n(p-1)b}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the basis \eqref{up:basis} to identify its integral coefficient
+vectors with $\Z^L$. For one $\beta$ above each residue factor
+selected by $F_0$, impose the coefficient congruences
+$p_{\beta,h}\in p^\nu\OO_{K_i}$ for every $h\ge0$.
+Only finitely many are nonautomatic by \eqref{up:tail}.
+They define a finite-index lattice $\Lambda\subset\Z^L$, and
+every section in $\Lambda$ is divisible by $p^\nu$ on the
+selected closed unit disks. Its index satisfies
+\begin{equation}\label{up:index}
+ [\Z^L:\Lambda]\le p^{kT_p(R,\nu)}.
+\end{equation}
+To see this, coefficients of orders $0,\ldots,R$ cost at most
+$\nu$ digits each. For each $j=1,\ldots,\nu-1$ there are
+$p-1$ further coefficients whose automatic valuation in
+\eqref{up:tail} is $j$, and each costs at most $\nu-j$ digits.
+An unramified degree $d_i$ multiplies this count by $d_i$.
+Residue-conjugate disks impose no additional conditions.
+
+We recall an elementary lattice bound. If a lattice in $\Z^L$ has
+index $I$, $B$ is a positive integer, and $W_0$ is the rational span of its vectors in
+$[-B,B]^L$, then
+\[
+ (B+1)^{\operatorname{codim}W_0}\le I.
+\]
+Partition the grid $\{0,\ldots,B\}^L$ into lattice cosets.
+Each nonempty part lies in a translate of $W_0$, and projection
+onto $\dim W_0$ suitable coordinates bounds its size by
+$(B+1)^{\dim W_0}$. Counting proves the inequality.
+For $B=p^b$, \eqref{up:index} therefore gives
+\[
+ \operatorname{codim}W_0<kT_p(R,\nu)/b.
+\]
+
+Let $W$ be the image of $W_0$ in
+$V=H^0(C,\OO_C(RA))$. Surjectivity in \eqref{up:restriction}
+gives
+\[
+ \operatorname{codim}_V W<kT_p(R,\nu)/b.
+\]
+By Riemann--Roch and \eqref{up:geometry},
+$\dim V-g\ge(R-\gamma)D-1$, so $\dim W>g$.
+
+Every generating section $P$ of $W$ vanishes at every
+$P_{\alpha,j}$. Indeed, $P(P_{\alpha,j})/p^\nu$ is an algebraic
+integer at the primes above $p$ by the disk conditions, and at all
+other finite primes by its denominator. Every complex conjugate has
+absolute value less than $1$ by \eqref{up:criterion}. Its field
+norm is therefore an integer of absolute value less than $1$, so it
+is zero.
+
+The marked points are pairwise distinct and stable under Galois.
+Their sum is therefore a reduced divisor $Z$ defined over $\Q$,
+disjoint from $A$, of degree $n(p-1)Ek$. Thus
+$W\subset H^0(C,\OO_C(RA-Z))$. If a line bundle $L'$ has more
+than $g$ sections, it is nonspecial: otherwise multiplication by a
+nonzero section of $\omega_C\otimes(L')^{-1}$ would inject its
+sections into the $g$-dimensional space of differentials.
+Apply this to $L'=\OO_C(RA-Z)$. The bundle $\OO_C(RA)$ is also
+nonspecial, since $RD>\gamma D\ge2g-2$.
+Riemann--Roch therefore identifies $\deg Z$ with the codimension
+of $H^0(C,\OO_C(RA-Z))$ in $V$. Hence
+\[
+ n(p-1)Ek=\deg Z\le\operatorname{codim}_V W
+                 <\frac{kT_p(R,\nu)}b.
+\]
+Dividing by $n(p-1)k$ proves \eqref{up:Ebound}.
+\end{proof}
+
+\subsection{A uniform numerical choice}
+
+Take
+\[
+ R=25(p-1)n,\qquad \nu=20n,\qquad b=15n.
+\]
+Then
+\[
+ T_p(R,\nu)=700(p-1)n^2+10(3-p)n.
+\]
+The archimedean inequality follows from \eqref{up:arch} and
+\[
+ \frac{(25n+1)(25n+2)}2 < (p^4/2)^n\qquad(p\ge3,\ n\ge2).
+\]
+At the smallest values $p=3,n=2$ this reads
+$1326<6561/4$. Increasing $p$ improves the inequality. As $n$
+increases, the ratio of consecutive normalized left sides is at
+most $(3/2)^2/(81/2)=1/18$, which proves it for every $n\ge2$.
+Thus $\mathcal A_{p,n}(R)<p^{5n}=p^{\nu-b}$.
+
+Using $k\le D/2$, the difference between the right side and the
+left side of the dimension condition in \eqref{up:criterion} is
+at least
+\[
+ \left(\frac23(p-1)n+\frac43p\right)D-1>0.
+\]
+Consequently \eqref{up:Ebound} gives
+\[
+ E<\frac{140}{3}+\frac{2(3-p)}{3(p-1)n}
+ \le\frac{140}{3}<47.
+\]
+This contradicts $E\ge47$ and proves the odd-prime assertions of
+Theorem~\ref{up:main}.
+
+The odd-prime criterion gives all periods when $p\ge3,m\ge5$;
+when $p\ge5,m\ge4$; when $p\ge7,m\ge3$; and when $p\ge47,m\ge2$.
+The period-one cases with smaller $E$ are already covered by the
+Eisenstein argument.
+
+\subsection{The sharper quadratic estimate}
+
+All the geometric and lattice arguments above remain valid for $p=2$:
+one takes $\zeta=-1$, $\lambda=2$, and
+$T_2(R,\nu)=(R+1)\nu+\nu(\nu-1)/2$.
+The first three reduced Gleason polynomials are
+\[
+ \overline G_{2,1}=c,\qquad
+ \overline G_{2,2}=c+1,\qquad
+ \overline G_{2,3}=c^3+c+1.
+\]
+They are irreducible, so the local block lemma settles $n\le3$.
+For larger $n$ we improve \eqref{up:arch} by keeping the binary
+digit sum. Put $s(a)=\sum_{i=0}^a2^{s_2(i)}$, with $s(a)=0$ for
+$a<0$. The basis norm sum satisfies
+\[
+ \mathcal A_{2,n}(R)
+ \le\sum_{j=0}^n\binom nj2^j
+       s\!\left(\left\lfloor\frac{R-j}{2}\right\rfloor\right)
+ \le 3^n s(\lfloor R/2\rfloor).
+\]
+For $n\ge6$ take $R=15n$, $\nu=12n$, and $b=9n$.
+Then $T_2=252n^2+6n$. The archimedean condition is
+\[
+ 3^n s(\lfloor15n/2\rfloor)<8^n.
+\]
+For $n=6,7$ the left sides are respectively $260253$ and $981963$,
+smaller than $262144$ and $2097152$. For $n\ge8$, use
+$2^{s_2(i)}\le i+1$ and the continuous majorant
+\[
+ 3^n s(\lfloor15n/2\rfloor)
+ \le 3^n\frac{(15n/2+1)(15n/2+2)}2.
+\]
+At $n=8$ this majorant is $12406851<16777216$, and its ratio after division by $8^n$
+decreases by a factor at most
+$\frac38((n+1)/n)^2\le243/512$.
+For the dimension condition,
+\[
+ \frac{kT_2}{b}\le(14n+1/3)D
+       <(14n+3)D-1=(R-n+3)D-1.
+\]
+The general criterion therefore gives
+$E<28+2/(3n)<29$, contrary to $E\ge31$ when $m\ge6$.
+
+For $n=4$ the residue factors have degrees $2$ and $4$; indeed
+\[
+ \overline G_{2,4}=(c^2+c+1)(c^4+c+1).
+\]
+For $n=5$ every residue root has Frobenius degree $5$, so the
+factor degrees are $5,5,5$. Thus the smallest proper rational
+factor has $k=2$ and $k=5$, respectively. Use
+\[
+\begin{array}{c|rrrrrrr}
+n&D&k&R&\nu&b&T_2&3^n s(\lfloor R/2\rfloor)\\ \hline
+4&6&2&60&48&33&4056&17091\\
+5&15&5&75&60&43&6330&66339.
+\end{array}
+\]
+The archimedean inequalities are $17091<2^{15}$ and
+$66339<2^{17}$. The dimension inequalities are
+$8112/33<353$ and $31650/43<1094$.
+Finally the degree bounds are $E<338/11<31$ and
+$E<1266/43<31$. This completes the proof of
+Theorem~\ref{up:main}.
+
+\begin{remark}
+For quadratic preperiod five, the same method admits more delicate
+norm estimates. The additional ranges $n\le5$ and $n\ge29$ are
+recorded, with the full numerical argument and the use of Hoeffding's
+bounded-variable estimate, in the separate supplementary note
+\cite{Supplement,Hoeffding}. They play no role in the uniform
+theorems or in the Galois criteria of the present paper.
+\end{remark}
+
+\section{Global Galois groups in degree two}\label{gc:section}
+Throughout this section $M_{m,n}=F_{2,m,n}$ and $D_n=D_{2,n}$.
+We first show that the local ramification at two forces the global
+group to be generated by inertia elsewhere. This reduces symmetry
+to explicit conditions at odd primes.
+
+\subsection{Generation by inertia away from two}
+
+For a number field $L$, let
+$\operatorname{rd}(L)=|\Disc(L)|^{1/[L:\Q]}$ be its root discriminant.
+The following lemma isolates the arithmetic input.
+
+\begin{lemma}\label{gc:ramification-principle}
+Let $\mathcal N/\Q$ be a finite Galois extension. Suppose a completion
+at two has ramification index $e_2$ and different exponent $d_2$ with
+$d_2/e_2<4/3$, and its inertia group has abelianization of odd order.
+Then $\Gal(\mathcal N/\Q)$ is generated by the inertia groups at
+all primes above odd rational primes.
+\end{lemma}
+\begin{proof}
+Let $H$ be the subgroup generated by those inertia groups. They are
+closed under conjugation, so $H$ is normal and its fixed field $L$
+is Galois over $\Q$ and unramified outside two. Transitivity of the
+different in the tower of completions gives
+\[
+ \frac{d(L_{\mathfrak p}/\Q_2)}{e(L_{\mathfrak p}/\Q_2)}
+ \le\frac{d_2}{e_2}.
+\]
+Hence
+\begin{equation}\label{gc:small-global-rootdisc}
+ \operatorname{rd}(L)
+ =2^{d(L_{\mathfrak p}/\Q_2)/e(L_{\mathfrak p}/\Q_2)}<2^{4/3}.
+\end{equation}
+
+Minkowski's bound for degree $h$ and $s$ complex places is
+\[
+ \operatorname{rd}(L)\ge
+ \left(\frac\pi4\right)^{2s/h}
+ \left(\frac{h^h}{h!}\right)^{2/h}
+\]
+\cite[Theorem 4.3]{Milne}. The sequence $(h^h/h!)^{1/h}$ is
+increasing: the successive ratios of $h^h/h!$ are $(1+1/h)^h$,
+which increase, as follows term by term from the binomial expansion;
+their geometric means therefore increase as well.
+If $h\ge3$ is odd, the Galois field $L$ is totally real, and
+\[
+ \operatorname{rd}(L)\ge(9/2)^{2/3}>2^{4/3}.
+\]
+If $h\ge4$ is even, the same bound gives
+\[
+ \operatorname{rd}(L)\ge
+ \frac\pi4\left(\frac{4^4}{4!}\right)^{1/2}
+ =\pi\sqrt{\frac23}>2^{4/3}.
+\]
+Both contradict \eqref{gc:small-global-rootdisc}.
+For $h=2$, inertia at two maps trivially to $\Gal(L/\Q)$,
+since its abelianization has odd order. The field $L$ would then
+be unramified at every finite prime, again impossible by
+Minkowski's theorem. Thus $L=\Q$.
+\end{proof}
+
+\begin{proposition}\label{gc:odd-inertia-generation}
+For every $m\ge3$ and $n\ge1$, the global splitting group of
+$M_{m,n}$ is generated by inertia at odd primes. Equivalently,
+its splitting field has no nontrivial Galois subextension of
+$\Q$ unramified outside two. No irreducibility hypothesis is needed.
+\end{proposition}
+\begin{proof}
+Put $q=2^{m-1}\ge4$. Theorem~\ref{lp:thm:full} gives
+\begin{equation}\label{gc:small-local-different}
+ \frac{d_2}{e_2}<\frac{q}{q-1}\le\frac43.
+\end{equation}
+In the tame case the quotient is $(q-2)/(q-1)$. In the wild case,
+if $w$ is the order of wild inertia, it is $(qw-2)/(w(q-1))$.
+Tame inertia has odd order. In the wild case inertia is
+$W\rtimes\F_q^\times$, whose commutator subgroup is $W$:
+for $a\in\F_q^\times\setminus\{1\}$, multiplication by $a-1$
+is invertible on $W$. Its abelianization is therefore of odd order.
+Apply Lemma~\ref{gc:ramification-principle}.
+\end{proof}
+
+The lemma also applies to a weakly ramified local extension at two
+with inertia $W\rtimes C_t$, where $t\ge3$ is odd and
+$W^{C_t}=0$. Indeed, its inertia abelianization is $C_t$, and
+Hilbert's formula gives $d_2/e_2=1+1/t-2/(t|W|)<4/3$.
+For the portrait family, the bound $m\ge3$ cannot be removed:
+$M_{2,2}(c)=c^2+1$ has splitting field $\Q(i)$, ramified only at two.
+
+\subsection{Transpositions and the symmetric group}
+
+
+\begin{proof}[Proof of Theorem~\ref{gc:uniform-symmetric-criterion}]
+Proposition~\ref{gc:odd-inertia-generation} proves the generation
+assertion. Under the irreducibility hypothesis, the global group
+is transitive.
+By Proposition~\ref{gc:odd-inertia-generation}, it is generated
+by transpositions under the stated hypothesis. The graph on the
+roots whose edges are those transpositions is connected, because
+the group is transitive. Its edge transpositions generate $S_N$.
+
+For (i), if $p$ is an odd ramified prime, write
+$p\OO_K=\prod_i\mathfrak p_i^{e_i}$, with residue degrees $f_i$
+and local different exponents $d_i$. Squarefreeness gives
+\[
+ 1=v_p(\Disc K)=\sum_i f_i d_i.
+\]
+Thus exactly one pair satisfies $f_i=d_i=1$, and every other
+local different exponent is zero. The first extension is tame
+with $e_i=2$: a wild extension at an odd prime would have
+$d_i\ge e_i\ge p>1$. All remaining extensions are unramified.
+Inertia therefore has exactly one orbit of length two on the
+roots, and fixes every other root. It is generated by a
+transposition. This is the usual discriminant--inertia argument;
+compare \cite[\S3, Case 1]{Kondo1995}.
+
+For (ii), a reduction with gcd degree at most one is squarefree,
+or has exactly one double root, which is rational over $\F_p$,
+and all other roots simple. Over an unramified extension,
+Hensel factorization separates the corresponding quadratic
+factor from the simple linear factors. Inertia fixes the latter
+roots and acts on at most two roots, so it is trivial or generated
+by a transposition. Finally,
+$\Disc(M_{m,n})=[\OO_K:\Z[\alpha]]^2\Disc K$ proves the last
+assertion.
+\end{proof}
+
+\subsection{Small odd-prime collisions and primitivity}
+
+The trace description of wild inertia also restricts possible global
+blocks and gives a second route to the symmetric group.
+
+\begin{lemma}\label{gc:blocks-coprime}
+Let $m\ge6$, $n\ge2$, $r=m-1$, and $q=2^r$, and assume
+$\gcd(n,r)=1$. Every nontrivial block in the global action on the
+roots of $M_{m,n}$ is a union of whole residue clusters at $2$.
+In particular its size is divisible by $q$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal R_n$ be the roots of $\overline G_{2,n}$ and put
+$u_b=\overline a_r(b)$. The trace-parameter calculation in the
+local theorem shows that $\overline a_r$ is injective on the
+trace-zero space of $\F_{2^n}$ when $\gcd(n,r)=1$.
+Thus the $u_b$ are distinct and nonzero. No two are proportional
+over $\F_q$: their ratio would lie in
+$\F_{2^n}\cap\F_q=\F_2$ and hence would equal one.
+The corresponding translation characters of wild inertia
+therefore have distinct kernels.
+
+Let $B$ be a global block and $C_b$ one residue cluster.
+Its intersection with $C_b$ is a block for the action of inertia
+on $C_b$, which is the primitive action of $\AGL_1(\F_q)$.
+Hence $|B\cap C_b|$ is $0$, $1$, or $q$.
+If $C_b\subseteq B$, inertia stabilizes $B$, because it preserves
+$C_b$; consequently $B$ is a union of its orbits, the clusters.
+
+Otherwise suppose that $B$ contains points from distinct clusters
+$C_b$ and $C_{b'}$, with one point in each. Every element of
+wild inertia in the kernel of the first translation character
+fixes the first point, hence stabilizes $B$. It must then fix the
+unique point of $B$ in $C_{b'}$. The first character kernel is
+therefore contained in the second. Since both have codimension
+one over $\F_q$, they are equal, a contradiction.
+Thus a block of size greater than one contains a whole cluster,
+and the assertion follows.
+\end{proof}
+
+\begin{proposition}\label{gc:collision-primitivity}
+Under the hypotheses of Lemma~\ref{gc:blocks-coprime}, suppose
+that, at every odd prime $\ell$,
+\begin{equation}\label{gc:collision-bound}
+ c_\ell:=\deg\gcd(\overline M_{m,n},\overline M_{m,n}')<q.
+\end{equation}
+Then the global Galois group is primitive.
+If in addition $v_\ell(\Disc(M_{m,n}))=1$ for some odd prime
+$\ell$, it is the full symmetric group.
+\end{proposition}
+\begin{proof}
+If $\overline M=\prod_i\varphi_i^{e_i}$, the number of roots
+of $M$ lying above repeated residue roots is
+\[
+ R_\ell=\sum_{e_i\ge2}e_i\deg\varphi_i\le2c_\ell.
+\]
+For $\ell\nmid e_i$, the corresponding contribution to the gcd
+is $(e_i-1)\deg\varphi_i$; for $\ell\mid e_i$ it is
+$e_i\deg\varphi_i$. This proves the inequality also in the
+inseparable cases. Inertia fixes every root above a simple
+residue root, so every inertia element at $\ell$ moves fewer
+than $2q$ roots.
+
+If a block system existed, each block would have size at least
+$q$ by Lemma~\ref{gc:blocks-coprime}. An element moving a block
+moves at least two whole blocks and therefore at least $2q$
+roots. Thus every odd-prime inertia group fixes every block.
+Proposition~\ref{gc:odd-inertia-generation} makes the entire
+Galois group act trivially on the block system. Transitivity
+then forces the block system to be trivial, proving primitivity.
+The additional discriminant valuation gives a transposition
+by the local argument in Theorem~\ref{gc:uniform-symmetric-criterion}.
+A primitive group containing a transposition is symmetric.
+\end{proof}
+
+\begin{corollary}\label{gc:jordan-certificate}
+Let $m\ge6$, $n\ge1$, and $N=\deg M_{m,n}$. If a squarefree
+reduction at some rational prime has an irreducible factor of
+prime degree $t$ with
+\[
+ N/2<t\le N-3,
+\]
+then $A_N\subseteq\Gal(M_{m,n}/\Q)$, and consequently
+\[
+ \Gal(M_{m,n}/\Q)=S_N
+ \quad\Longleftrightarrow\quad
+ \Disc(M_{m,n})\notin\Q^{\times2}.
+\]
+More generally, once primitivity is known, it suffices that one
+factor have prime degree $t\le N-3$ and that no other factor
+degree be divisible by $t$.
+\end{corollary}
+\begin{proof}
+The factor degrees are the cycle lengths of a Frobenius element.
+Raising it to the least common multiple of all other cycle
+lengths gives a $t$-cycle. In the first case $t>N/2$.
+Any nontrivial block system has block size and number of blocks
+at most $N/2<t$, so an element of order $t$ could act neither
+on the blocks nor within them. This contradiction proves
+primitivity. Jordan's prime-cycle theorem now gives the
+alternating-group inclusion \cite[Theorem 1.1]{JonesCycles}.
+The discriminant character distinguishes the two possibilities.
+\end{proof}
+
+When $\gcd(n,m-1)=1$ and $D_n>1$, the threshold $N/2$ in the
+first part can be improved to
+\[
+ \max\{D_n,N/s\},
+ \qquad s=\text{the least prime divisor of }D_n,
+\]
+provided the factor of prime degree $t$ is the only factor whose
+degree is divisible by $t$. Indeed, every nontrivial proper block has size
+$qj$, with $j$ a proper divisor of $D_n$, by
+Lemma~\ref{gc:blocks-coprime}. Its size is at most $N/s$ and
+the number of blocks is at most $D_n$, so the same order argument
+applies. Alternatively, Proposition~\ref{gc:collision-primitivity}
+supplies primitivity without any large-cycle condition.
+
+\subsection{The discriminant criterion in period two}\label{pt:section}
+
+The full discriminant criterion does hold in the period-two family
+with even preperiod. We retain it because it illustrates exactly
+which extra group-theoretic input completes the local calculation.
+
+\begin{lemma}\label{pt:affine}
+Let $r\ge3$ and $q=2^r$. A subgroup $H\le S_q$ containing the
+natural $\AGL_1(\F_q)$ either contains $A_q$ or is contained,
+after relabeling, in $\AGL(r,2)$. Consequently an odd permutation
+in $H$ forces $H=S_q$.
+\end{lemma}
+\begin{proof}
+The group is doubly transitive. Burnside's socle theorem
+\cite[Theorem 4.1B]{DM} gives either the affine case, or a
+nonabelian simple socle $T$ with $T\le H\le\operatorname{Aut}(T)$.
+In the second case $T$ is transitive, and a point stabilizer
+in $T$ has index $2^r$. Guralnick's prime-power index theorem
+\cite[Theorem 1]{Guralnick1983} gives $T=A_q$ or
+\[
+ T=\operatorname{PSL}_s(u),\qquad
+ 1+u+\cdots+u^{s-1}=2^r;
+\]
+the exceptional indices in that theorem are odd.
+
+Here $u$ is odd. An odd divisor of $s$ greater than one would
+give a nontrivial odd divisor of the geometric sum. Thus $s$ is
+a power of two. If $4\mid s$, the factor $u^2+1\equiv2\pmod8$
+again has a nontrivial odd divisor, so $s=2$ and $u+1=2^r$.
+Write $u=v^a$ with $v$ an odd prime. An even $a$ would give
+$u+1\equiv2\pmod8$, whereas an odd $a>1$ gives the nontrivial
+odd factor $(v^a+1)/(v+1)$. Hence $u$ is prime and
+$H\le\operatorname{PGL}_2(u)$.
+
+An elementary abelian two-subgroup of $\operatorname{PGL}_2$
+in odd characteristic has rank at most two. To see this,
+diagonalize one involution over the algebraic closure. Its
+projective centralizer consists of diagonal and antidiagonal
+matrices. The intersection of an elementary abelian subgroup
+with the diagonal torus, and its quotient by that intersection,
+each have order at most two. This contradicts the translation
+subgroup $C_2^r$ in $H$. Thus $T=A_q$.
+
+Finally $\AGL(r,2)$ consists of even permutations for $r\ge3$:
+translations interchange $2^{r-1}$ pairs, and the linear group
+is generated by transvections, each interchanging $2^{r-2}$
+pairs. This proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{pt:criterion}
+For every even $m\ge4$, put $q=2^{m-1}$. Then
+$\Gal(M_{m,2}/\Q)$ is doubly transitive and
+\[
+ \Gal(M_{m,2}/\Q)=S_q
+ \quad\Longleftrightarrow\quad
+ \Disc(M_{m,2})\notin\Q^{\times2}.
+\]
+\end{corollary}
+\begin{proof}
+There is one residue cluster at two. The local theorem identifies
+its decomposition group as $\operatorname{A\Gamma L}_1(\F_q)$,
+which contains $\AGL_1(\F_q)$ in its natural action. Apply
+Lemma~\ref{pt:affine} and the discriminant character.
+\end{proof}
+
+The use of Guralnick's theorem here invokes the classification
+of finite simple groups. That dependence is confined to this
+period-two criterion. It does not enter uniform irreducibility,
+the local splitting-field calculation, or generation by odd-prime
+inertia. The corollary does not prove that the discriminant is
+nonsquare for every even preperiod.
+
+For comparison, the full local group at two acts evenly on the
+roots of $M_{m,n}$ for every $m\ge4$ and every $n$. Indeed,
+the affine maps inside a wild cluster act evenly by the argument
+above, and each cluster has even size. In the tame case the
+within-cluster maps on $\F_q^\times$ are even, and the remaining
+sign is that of Frobenius on the roots of $\overline G_{2,n}$.
+This last sign is even: Frobenius acts evenly on the trace-zero
+space of $\F_{2^n}$ for $n\ge4$, because every linear map of
+an $\F_2$-space of dimension at least three is even. The cases
+$n\le3$ are immediate, and induction through
+$\overline a_n=\prod_{d\mid n}\overline G_{2,d}$ proves the
+assertion for the exact-period subsets. Consequently
+\[
+ \Disc(M_{m,n})\in\Q_2^{\times2}\qquad(m\ge4).
+\]
+Global nonsquareness must therefore be detected away from this
+local decomposition group.
+
+\begin{example}\label{gc:certified-examples}
+Omay \cite{Omay} computes the group $S_6$ for the quadratic
+portrait $(2,3)$. The preceding criteria give the following
+higher-degree examples:
+\[
+\begin{aligned}
+ \Gal(M_{6,3}/\Q)=S_{96},\qquad
+ &\Gal(M_{6,4}/\Q)=S_{192},\\
+ \Gal(M_{6,5}/\Q)=S_{465},\qquad
+ &\Gal(M_{7,3}/\Q)=S_{189}.
+\end{aligned}
+\]
+The table records factor degrees in squarefree reductions; each row
+therefore supplies a Frobenius cycle type.
+\[
+\begin{array}{c|c|l|c|l}
+ (m,n)&p&\text{factor degrees}&p'&\text{factor degrees}\\\hline
+ (6,3)&13&(6,7,10,73)&3&(16,18,62)\\
+ (6,4)&13&(4,6,23,24,26,109)&11&(7,85,100)\\
+ (6,5)&7&(5,6,8,16,18,65,347)&5&(11,25,53,68,141,167)\\
+ (7,3)&3&(24,53,112)&41&(1,188)
+\end{array}
+\]
+For the first three portraits, the prime cycle in the first column
+has length greater than half the total degree, so
+Corollary~\ref{gc:jordan-certificate} gives $A_N$. The second
+column supplies an odd permutation. For $(7,3)$, the $188$-cycle
+and transitivity give double transitivity. The first column then
+supplies a $53$-cycle, and Jordan's theorem again gives $A_{189}$;
+the $188$-cycle is odd.
+
+These computations have exact finite certificates. The integer
+polynomials were reconstructed from the critical recurrence with
+all divisions checked in $\Z[c]$. For each displayed reduction,
+independent polynomial arithmetic verifies the product of the
+listed factors, its derivative gcd, and the identities
+\[
+ X^{p^d}\equiv X\pmod f,\qquad
+ \gcd\bigl(f,X^{p^{d/\ell}}-X\bigr)=1
+ \quad(\ell\text{ prime},\ \ell\mid d)
+\]
+for every monic factor $f$ of degree $d$. These are the finite-field
+irreducibility criterion. The factor coefficients and certificates
+are included with the computational supplement.
+\end{example}
+
+\paragraph{Reduction modulo primes.}
+For a portrait with $\Gal(M_{m,n}/\Q)=S_N$, Chebotarev's theorem
+\cite{Chebotarev} gives the natural density of primes at which
+$M_{m,n}$ has exactly $j$ roots as
+\[
+ \frac1{j!}\sum_{i=0}^{N-j}\frac{(-1)^i}{i!},\qquad 0\le j\le N.
+\]
+This is the proportion of permutations with $j$ fixed points.
+The roots count parameters of exact critical portrait $(m,n)$ after
+excluding the primes dividing $2\Disc(M_{m,n})$ and the resultants
+$\operatorname{Res}(M_{m,n},a_v-a_u)$ for $0\le u<v<m+n$.
+These resultants are nonzero because the first $m+n$ orbit entries
+are distinct in characteristic zero. Outside this finite set the
+same distinctness survives reduction, and the critical relation
+$a_{m+n}=a_m$ still holds. The converse follows from the defining
+portrait identity. Thus these exclusions do not change the densities.
+The sextic instance of this standard deduction is treated in
+\cite{Omay}.
+
+\section{Arithmetic consequences}\label{app:section}
+
+\subsection{The moduli parameter}
+
+For $c\ne0$, the change of variables $z=cw$ conjugates $z^p+c$
+to $c^{p-1}w^p+1$. Two members of the monic centered family are
+linearly conjugate precisely when their parameters differ by a
+$(p-1)$st root of unity. Thus $t=c^{p-1}$ is the natural
+parameter on its space of conjugacy classes, as in
+Buff--Epstein--Koch \cite[Section 3]{BEK}.
+
+\begin{corollary}\label{app:moduli}
+For every prime $p$, every $m\ge6$, and every $n\ge1$, the
+unicritical conjugacy classes with exact critical portrait
+$(m,n)$ form one Galois orbit over $\Q$. For odd $p$, the
+reduced branch polynomial $H^\zeta_{p,m,n}(t)$ is irreducible
+over $\Q(\zeta)$ in every range of Theorem~\ref{up:main}.
+\end{corollary}
+\begin{proof}
+A factorization of a reduced polynomial in $t$ would give a
+factorization after substituting $t=c^{p-1}$. Apply
+Theorem~\ref{up:main} and the equivalence between a rational
+full polynomial and its cyclotomic branch. The Galois action
+on the parameter roots descends to their scaling classes.
+\end{proof}
+
+This concerns the finite set of unicritical classes. Geometric
+irreducibility of critical-orbit loci in larger moduli spaces
+requires additional arguments, as in the prefixed results of
+Buff--Epstein--Koch and Patra \cite{BEK,Patra}, and Patra's
+period-two cubic results \cite{Patra2}.
+
+\subsection{Scaling blocks and discriminants in odd prime degree}\label{app:sec:scaling}
+
+For this subsection let $p$ be an odd prime, $m\ge2$, and
+$n\ge1$. Retain the notation $G_{p,n}$, $D_{p,n}$,
+$M^\zeta_{p,m,n}$, and $F_{p,m,n}$ for the prime-degree family.
+Put
+\[
+ d=p-1,\qquad q=p^{m-1},\qquad
+ E=q-\mathbf1_{n\mid m-1},\qquad k=ED_{p,n}.
+\]
+Thus $\deg F_{p,m,n}=dk$.
+
+
+\begin{proof}[Proof of Theorem~\ref{gc:prime-scaling-discriminant}]
+If $\eta^{p-1}=1$, then the critical recurrence gives
+$a_j(\eta c)=\eta a_j(c)$ for every $j$.
+In the defining product for a branch polynomial, the resulting
+scaling exponent is
+\[
+ (1-\mathbf1_{n\mid m-1})\sum_{e\mid n}\mu(n/e)=0.
+\]
+Thus each $M^\zeta_{p,m,n}$, and hence its full rational product,
+is a polynomial in $c^{p-1}$. Monicity gives the stated degree.
+Since $a_j(c)=c+O(c^p)$ for $j\ge1$, evaluation at zero gives
+\[
+ M^\zeta_{p,m,n}(0)=
+ \begin{cases}
+ 1-\zeta,&n=1,\\
+ 1,&n>1.
+ \end{cases}
+\]
+Taking the product over all nontrivial $p$th roots of unity
+proves the formula for $H_{p,m,n}(0)$.
+
+We use the following exact composition identity, valid for a
+monic separable polynomial $H$ of degree $k$ with $H(0)\ne0$:
+\begin{equation}\label{gc:composition-discriminant}
+ \Disc(H(X^d))
+ =(-1)^{kd(d-1)/2}d^{dk}H(0)^{d-1}\Disc(H)^d.
+\end{equation}
+Indeed, if $b_1,\ldots,b_k$ are the roots of $H$, apply the
+product formula for discriminants to
+$H(X^d)=\prod_i(X^d-b_i)$. The individual discriminants are
+$(-1)^{(d-1)(d-2)/2}d^d b_i^{d-1}$, and the pairwise
+resultants are $(b_i-b_j)^d$. Their product gives
+\eqref{gc:composition-discriminant}.
+
+Here $d$ is even, and $k$ is even as well. For $n=1$,
+$k=q-1$; for $n>1$, the degree formula gives
+\[
+ D_{p,n}\equiv\sum_{e\mid n}\mu(n/e)=0\pmod2.
+\]
+Consequently $kd/2$ is even. In
+\eqref{gc:composition-discriminant} all factors except $H(0)$
+are rational squares, proving \eqref{gc:prime-disc-squareclass}.
+For the unit congruence put $h_0=v_p\Disc(H_{p,m,n})$.
+Since $H_{p,m,n}(0)$ is $1$ or $p$, the same identity gives
+\[
+ p^{-v_0}\Disc(F_{p,m,n})
+ =d^{dk}\bigl(p^{-h_0}\Disc(H_{p,m,n})\bigr)^d
+ \equiv1\pmod p,
+\]
+because $d=p-1$ and $dk$ is even.
+
+The polynomial $F_{p,m,n}$ is separable and has nonzero constant
+term, so every fiber over a root of $H_{p,m,n}$ consists of
+exactly $d$ distinct roots. These fibers are Galois-invariant
+as a partition. Both $d$ and $k$ exceed one. Thus the full
+symmetric group cannot preserve this partition. The uniform
+irreducibility theorem supplies transitivity for $m\ge6$, and
+the square discriminant gives containment of the Galois group in
+$A_{dk}$ when $n>1$.
+\end{proof}
+
+The scaling constraint can be recorded more precisely. Choose a
+primitive $d$th root $\eta$, and one root $\alpha_i$ above each
+root of $H_{p,m,n}$. The splitting field contains $\eta$, since
+$\eta=\eta\alpha_i/\alpha_i$ is a ratio of roots. Label the roots
+by $(i,j)$, representing $\eta^j\alpha_i$, with $j\in\Z/d\Z$.
+Every Galois automorphism has the form
+\begin{equation}\label{gc:scaling-action}
+ (i,j)\longmapsto(\sigma(i),a j+b_i),
+ \qquad
+ a\in(\Z/d\Z)^\times,\quad b_i\in\Z/d\Z.
+\end{equation}
+This embeds the group in
+\[
+ C_d^k\rtimes\bigl(S_k\times(\Z/d\Z)^\times\bigr).
+\]
+As $d$ and $k$ are even, its sign is $(-1)^{\sum_i b_i}$.
+Equivalently,
+\[
+ \left(\prod_i\alpha_i\right)^{d/2}
+ =\sqrt{H_{p,m,n}(0)}
+\]
+up to a choice of sign, and its Galois character is exactly
+$(-1)^{\sum_i b_i}$. For $p=3$ and $n>1$, the resulting ambient
+group is the even signed permutation group
+$C_2^{k-1}\rtimes S_k$, the Weyl group of type $D_k$.
+Further restrictions come from the cyclotomic branch
+factorization; equality with this ambient group is not asserted.
+Indeed, write $a_j(c)=cP_j(c^d)$ and
+$M^\zeta_{p,m,n}(c)=H^\zeta_{p,m,n}(c^d)$. A root $t$ of
+$H_{p,m,n}$ still recovers its branch through
+\[
+ \zeta=\frac{P_{m+n-1}(t)}{P_{m-1}(t)}.
+\]
+Thus the roots of $H_{p,m,n}$ have a Galois-invariant partition
+into $p-1$ cyclotomic branches, each of size $k/(p-1)$, and
+\[
+ \Gal(H_{p,m,n}/\Q)\le S_{k/d}\wr C_d.
+\]
+Here the cyclic quotient is the action on $\Q(\zeta_p)$.
+When $k>p-1$, this is another nontrivial block system; in
+particular the rational reduced polynomial also has an imprimitive
+action for $m\ge6$. The natural remaining symmetric-group question
+concerns $H^\zeta_{p,m,n}$ over $\Q(\zeta)$, after fixing a branch
+and removing the scaling symmetry.
+
+For $n=1$, \eqref{gc:prime-disc-squareclass} also shows that the
+splitting field contains $\Q(\sqrt p)$. Every root $\alpha$
+recovers a primitive $p$th root of unity through
+\[
+ \zeta=\frac{a_{m+n-1}(\alpha)}{a_{m-1}(\alpha)},
+\]
+so the splitting field contains $\Q(\zeta_p)$ as well.
+In particular it contains $i$ when $p\equiv3\pmod4$ and $n=1$,
+since the quadratic subfield of $\Q(\zeta_p)$ is
+$\Q(\sqrt{-p})$ in this case \cite{Washington}.
+
+These block systems obstruct a symmetric-group statement for the
+full prime-degree polynomial. For instance,
+$F_{3,6,1}$ is irreducible of degree $484$ and has nonsquare
+rational discriminant, of square class $3$, but its scaling
+fibers have size two. Its Galois group is therefore imprimitive
+and is not $S_{484}$.
+
+
+\begin{corollary}
+\label{lp:cor:reduced-field}
+Let $p$ be odd and $n\nmid m-1$. Write
+$F_{p,m,n}(c)=H_{p,m,n}(c^{p-1})$.
+Then $F_{p,m,n}$ and $H_{p,m,n}$ have the same splitting field
+over $\Q_p$. Consequently Theorem~\ref{lp:thm:full} also gives
+the complete local group and ramification of the reduced
+parameter polynomial.
+\end{corollary}
+\begin{proof}
+Use the local notation $r,\nu,s,B,k,W,e_0$ of
+Theorem~\ref{lp:thm:full}, and put $\mathcal F(x)=x^p$ on $k$.
+Let $L_0\subseteq L$ be the respective splitting fields of
+$H_{p,m,n}$ and $F_{p,m,n}$, and put
+$N=\Gal(L/L_0)$. Since $\mu_{p-1}\subset\Q_p$, adjoining
+$(p-1)$st roots of the roots of $H_{p,m,n}$ gives a group $N$
+of order prime to $p$. It is normal in
+$\mathcal D=\Gal(L/\Q_p)$. The wild group $W$ of
+Theorem~\ref{lp:thm:full} therefore satisfies
+$[N,W]\subseteq N\cap W=1$.
+
+We claim that the complement $C_{e_0}\rtimes C_s$ acts
+faithfully on $W$, so $C_{\mathcal D}(W)=W$ and $N=1$.
+For $W=k$ this follows at once from the action
+$x\mapsto t x^{p^j}$. In the quotient case $W=k/B$, the
+integer $\nu=n/\gcd(n,r)$ is greater than one and coprime to
+$p-1$. Thus $\nu$ is odd and at least three, and
+$\dim_{\F_p}B=s/\nu\le s/3$.
+If $x\mapsto t x^{p^j}$ is the identity on $k/B$, the image
+of $t\mathcal F^j-1$ on $k$ is contained in $B$.
+For $j\not\equiv0\pmod s$, its kernel has dimension at most
+$\gcd(s,j)\le s/2$: the ratio of two nonzero solutions lies
+in $\F_{p^{\gcd(s,j)}}$. Its image has dimension at least
+$s/2>s/\nu$, a contradiction.
+For $j\equiv0\pmod s$, multiplication by $t-1$ has image
+zero or all of $k$, forcing $t=1$. This proves faithfulness
+and the corollary.
+\end{proof}
+
+
+\begin{proposition}\label{lp:prop:reduced-sextic}
+For $(p,m,n)=(3,2,2)$ one has $F_{3,2,2}(c)=H(c^2)$, where
+\[
+ H(t)=t^6+3t^5+3t^4+2t^3+3t^2+1.
+\]
+The global Galois group of $H$ is the full wreath product
+$S_3\wr C_2$ in its degree-six action. Its discriminant is
+$-3^6\cdot43$.
+\end{proposition}
+\begin{proof}
+Writing $\zeta=\zeta_3$, direct substitution gives
+\[
+ H(t)=\bigl(t^3+(2+\zeta)t^2+1\bigr)
+       \bigl(t^3+(2+\zeta^2)t^2+1\bigr).
+\]
+A root $t$ of the first cubic recovers
+$\zeta=-(t^3+2t^2+1)/t^2$; roots of the second recover
+$\zeta^2$. Hence the global group preserves this pair of
+three-element blocks and embeds in $S_3\wr C_2$, of order $72$.
+
+Theorem~\ref{lp:thm:full} gives the local group of $F_{3,2,2}$
+as $\F_9\rtimes(C_4\rtimes C_2)$, also of order $72$.
+Since $2\nmid1$, Corollary~\ref{lp:cor:reduced-field} identifies
+this field with the local splitting field of $H$. Its group
+embeds in the global group of $H$. The local lower bound and
+the global upper bound both equal $72$, proving the assertion.
+
+The discriminant of the first cubic is $-3(13+8\zeta)$, of norm
+$3^3\cdot43$, and the resultant of the two cubics is
+$(\zeta^2-\zeta)^3$. The discriminant product formula gives
+$\Disc(H)=3^3\cdot43\,(-3)^3=-3^6\cdot43$.
+\end{proof}
+
+
+\subsection{Non-unit values in the quadratic family}
+
+Li proved that the difference of two singular moduli is never an
+algebraic unit \cite[Corollary 1.3]{Li}. Benedetto--Goksel posed the
+analogous question for Misiurewicz parameters \cite[Question 1.1]{BG2026}.
+Uniform irreducibility makes several of their non-unit value results
+unconditional and, together with the local ramification calculation,
+gives the following results for entire families of portraits.
+
+\begin{corollary}\label{app:values}
+Let $m\ge6$, let $\alpha$ be a root of $M_{m,n}$, and let
+$1\le j\le n$. If $j\nmid n$, then $M_{m,j}(\alpha)$ is an
+algebraic unit. It is not a unit if $j=1$, if $j=n$, or if
+$j\le1024$ is a prime divisor of $n$. Hence the unit criterion
+\[
+ M_{m,j}(\alpha)\in\OO_{\Q(\alpha)}^\times
+ \quad\Longleftrightarrow\quad j\nmid n
+\]
+holds for every $1\le j\le n$ when $n$ is $1$, a prime, or a
+product of two primes at most $1024$, allowing equal primes.
+\end{corollary}
+\begin{proof}
+The unit assertion is \cite[Proposition 2.1]{BG2}.
+The case $j=1<n$ follows from \cite[Theorem 1.7]{BG2} and
+Theorem~\ref{up:main}. For a proper prime divisor $j\le1024$,
+apply \cite[Theorem 1.3]{BG2026}, whose irreducibility hypotheses
+for both parameter polynomials are supplied by
+Theorem~\ref{up:main}. For $j=n$ the value is zero. The listed
+periods have no other proper divisors.
+\end{proof}
+
+Benedetto--Goksel distinguish the question about individual differences
+from the corresponding question about polynomial values
+\cite[Questions 1.1 and 1.2]{BG2026}. To pass from a non-unit value
+to every individual difference, it suffices to prove irreducibility
+over the other parameter field. Here the coprime ramification indices
+$q$ and $q-1$ at two supply that step.
+
+
+\begin{proof}[Proof of Corollary~\ref{app:differences}]
+Put $q=2^{m-1}$ and $K=\Q(\alpha)$. Every completion of $K$
+at two has ramification index $q$, by
+Corollary~\ref{lp:cor:blocks}. The polynomial $M_{m,1}$ is
+Eisenstein of degree $q-1$ over $\Q_2$. For odd $m$,
+$M_{m,2}(X-1)$ has the same property. A root of either shifted
+polynomial has valuation $q/(q-1)$ in the valuation normalized
+on a completion $K_v$. Its denominator forces its degree over
+$K_v$ to be at least $q-1$. Thus the polynomial remains
+irreducible over $K_v$, and hence over $K$.
+
+For $j=1$, or for $j=2$ in the second case, this proves linear
+disjointness and gives
+\[
+ \operatorname{Norm}_{K(\beta)/K}(\alpha-\beta)
+      =M_{m,j}(\alpha).
+\]
+The right side is a non-unit by Corollary~\ref{app:values}.
+A unit has unit norm, so every indicated difference is a
+non-unit. Finally its reductions cannot coincide at two,
+because they belong to the disjoint root sets of
+$\overline G_{2,n}$ and $\overline G_{2,j}$. Any prime dividing
+the difference must therefore lie above an odd rational prime.
+\end{proof}
+
+The multiplier and resultant arguments giving non-unit values are
+due to Benedetto--Goksel. Uniform irreducibility supplies their
+hypotheses in our range. Relative irreducibility, obtained from the
+local ramification indices, yields the assertion about every pair
+and the linear disjointness of the parameter fields.
+
+\section{Further questions}\label{other:section}
+
+\subsection{Alternating-group containment in degree two}
+
+\begin{question}\label{other:quadratic-question}
+For every $m\ge6$ and $n\ge1$, does the global group of
+$M_{m,n}$ contain $A_{\deg M_{m,n}}$?
+\end{question}
+
+An affirmative answer would give the unrestricted equivalence
+between the symmetric group and a nonsquare discriminant. The
+criteria of Section~\ref{gc:section} establish this conclusion
+under explicit conditions at odd primes. The local action at two,
+even together with a nonsquare discriminant, cannot force the
+required alternating-group inclusion, for the following reasons.
+
+Put $D_n=D_{2,n}$ and $E=2^{m-1}-\mathbf1_{n\mid m-1}$.
+First, if $D_n>1$, the computed local action preserves the $D_n$
+residue clusters, each of size $E$. It is contained in the
+proper transitive imprimitive group
+\[
+ S_{E}\wr S_{D_n}
+\]
+in its action on $ED_n$ letters. This overgroup contains
+odd permutations. Thus transitivity and the full local action
+cannot force primitivity.
+
+There is an obstruction even in prime degree. For $(m,n)=(6,1)$,
+the local group is $C_{31}\rtimes C_5$, with the complement
+acting on $C_{31}$ by squaring. This is a subgroup of the
+proper, doubly transitive group $\AGL_1(\F_{31})$, which contains
+odd permutations. The same situation occurs in an explicit
+number field. The polynomial
+\[
+ P(X)=X^{31}+2
+\]
+is Eisenstein at $2$, has splitting group
+$C_{31}\rtimes C_{30}=\AGL_1(\F_{31})$ over $\Q$, and has the
+same splitting field at $2$ as $M_{6,1}$:
+\[
+ U_5(\tau),\qquad \tau^{31}=-2.
+\]
+To verify the global degree, adjoin $\mu_{31}$ first. At a prime
+above $2$ this cyclotomic extension is unramified, so $P$ remains
+Eisenstein and has degree $31$. The cyclotomic automorphisms
+supply the full multiplier group of order $30$.
+Moreover
+\[
+ \Disc(P)=-31^{31}2^{30},
+\]
+which is a nonsquare in $\Q$ and a square in $\Q_2$.
+This is not a counterexample within the Misiurewicz family.
+It proves that family-specific arithmetic beyond these local and
+sign data is needed for a universal quadratic symmetric-group
+assertion.
+
+
+\subsection{Reduced branches in odd degree}
+
+\begin{question}\label{other:odd-question}
+For odd $p$, write
+$M^\zeta_{p,m,n}(c)=H^\zeta_{p,m,n}(c^{p-1})$.
+What is the Galois group of the reduced polynomial
+$H^\zeta_{p,m,n}$ over $\Q(\zeta)$?
+\end{question}
+
+Theorem~\ref{up:main} supplies transitivity in its full uniform
+range. The rotational block system has been removed, and the
+cyclotomic branch has been fixed. These are necessary preliminary
+steps before a symmetric-group question in odd degree can be
+formulated without the structural obstructions of
+Theorem~\ref{gc:prime-scaling-discriminant}.
+
+\subsection{The periodic-critical case}
+
+The periodic-critical case $m=0$ is a separate problem. Ramadas
+\cite[Theorem 1.1]{Ramadas} relates irreducibility of the Gleason
+polynomial to the geometry of periodic-critical quadratic moduli
+curves; its irreducibility hypothesis is not supplied here. None of
+the arguments here proves irreducibility of the Gleason
+polynomials. The recent exact-portrait factorization of
+Mihalache--Vigneron \cite{MV2026} concerns the decomposition of
+critical-relation polynomials by dynamical portraits; it does not
+assert rational irreducibility of the resulting factors.
+
+\subsection{Related Galois representations}
+
+The Galois action on critical parameters is also distinct from the
+arboreal action on iterated preimages of a point for a fixed map.
+Benedetto--Ghioca--Juul--Tucker determine the latter groups for
+strictly preperiodic quadratic maps under explicit arithmetic
+conditions \cite{BGJT}. Uniform irreducibility makes the parameter
+fields for a fixed portrait conjugate, but does not by itself verify
+the square-class conditions involving the chosen basepoint in those
+arboreal criteria. Establishing such a relation would require
+additional arithmetic information.
+
+\appendix
+\section{Ramification at other primes}\label{other:appendix}
+
+The local theorem concerns the prime equal to the degree. At an odd
+prime in the quadratic family, the reduced period may drop, and the
+splitting field need not be weakly ramified. We give a finite exact
+certificate for this distinction.
+
+\begin{proposition}\label{other:reduction}
+Let $\alpha$ be a root of $M_{m,n}$ and let $v$ lie above an
+odd prime $\ell$. The reduced critical orbit has exact preperiod
+$m$, although its period may be smaller than $n$.
+If $\ell\nmid\Disc(M_{m,n})$, the local splitting extension is
+unramified and cyclic. Its degree is the least common multiple of
+the degrees of the irreducible factors of
+$\overline M_{m,n}\in\F_\ell[c]$.
+\end{proposition}
+\begin{proof}
+Benedetto--Goksel prove that every nonzero entry of the critical
+orbit is a unit away from the degree
+\cite[Theorem 3.3(1)]{BG1}. In degree two,
+$a_{m+n-1}(\alpha)=-a_{m-1}(\alpha)$, and the two sides have
+distinct reductions because $2a_{m-1}(\alpha)$ is a unit at $v$.
+If the reduced critical orbit had preperiod at most $m-1$,
+these two entries would be equal: its period divides $n$, since
+$a_{m+n}=a_m$ still holds. This contradiction proves the first
+assertion. The second is the usual unramified Hensel lifting
+of a squarefree finite-field factorization.
+\end{proof}
+
+The reduction cannot therefore acquire a periodic critical point
+at an odd prime. It can nevertheless have multiple roots in the
+parameter polynomial, and the associated local extensions need
+not be tame.
+
+\begin{example}[Failure of weak ramification at three]\label{other:wild}
+Let $K/\Q_3$ be the unramified quartic extension and let
+$\beta\in\OO_K$ satisfy
+\[
+ \beta^4+2\beta^3+\beta^2+1=0.
+\]
+The reduced critical orbit has exact portrait $(6,5)$, and its
+cycle multiplier is $1+2\bar\beta+2\bar\beta^2$, of order $8$.
+For the period $360=5\cdot8\cdot3^2$, the residue class of
+$\beta$ is a cluster of multiplicity six in $M_{6,360}$, and
+\[
+ v_3(M_{6,360}(\beta))=1.
+\]
+Hensel factorization separates the monic degree-six factor from a
+complementary factor that is a unit at $\beta$. After translation
+by $\beta$, all nonleading coefficients of this factor are divisible
+by three and its constant coefficient has valuation one. It is
+therefore an Eisenstein sextic. Over $\Q_3$ it gives an
+irreducible factor with residue degree $4$, ramification index
+$6$, and degree $24$.
+
+Here is a finite certificate for the multiplicity and valuation.
+Put $H_d=a_{5+d}+a_5$. The defining quotient is
+\[
+ M_{6,360}=\frac{H_{24}H_{36}H_{60}H_{360}}
+                    {H_{12}H_{72}H_{120}H_{180}}.
+\]
+Truncated critical recurrences give the following exact data:
+\[
+\begin{array}{c|rrrrrrrr}
+d&12&24&36&60&72&120&180&360\\\hline
+\operatorname{ord}_{\bar\beta}\overline H_d&0&0&0&1&0&4&1&10\\
+v_3(H_d(\beta))&0&0&0&1&0&3&1&4.
+\end{array}
+\]
+The signed sums are $6$ and $1$. The accompanying certificate
+uses arithmetic in $(\Z/3^8\Z)[\beta]$ and certifies the
+irreducibility of the displayed residue polynomial by Frobenius
+powers and polynomial gcds.
+
+This example shows that weak ramification need not persist at
+other primes. Write the translated monic cluster factor as
+\[
+ P(X)=X^6+A_5X^5+\cdots+A_0.
+\]
+An exact computer-assisted Hensel computation gives
+\[
+ \bigl(v_3(A_0),\ldots,v_3(A_6)\bigr)
+       =(1,2,2,2,1,2,0),\qquad A_6=1.
+\]
+For a root $\pi$ of $P$, normalize $v_{K(\pi)}(\pi)=1$.
+The six terms of $P'(\pi)$ then have valuations
+\[
+ 12,\ 13,\ 20,\ 9,\ 16,\ 11.
+\]
+The minimum is unique. Since $P$ is Eisenstein,
+$\OO_{K(\pi)}=\OO_K[\pi]$, and the different exponent of
+$K(\pi)/K$ is therefore exactly $9$.
+
+Its normal closure cannot be weakly ramified. Indeed, inertia
+acts transitively on the six embeddings, since $K(\pi)/K$ is
+totally ramified. Its normal wild subgroup has two orbits of
+size three: the common orbit size is a power of three, and the
+wild subgroup cannot act trivially. The tame quotient has even
+order $t\ge2$, because it acts transitively on these two orbits.
+If the second ramification group were trivial, the
+conductor--discriminant formula for this permutation
+representation \cite[Chapter VI]{Serre} would give
+\[
+ v_3\Disc(K(\pi)/K)
+       =(6-1)+\frac{6-2}{t}
+       =5+\frac4t\le7,
+\]
+contrary to the different exponent $9$.
+Weak ramification is preserved by unramified base change and
+Galois quotients. The full splitting field of $M_{6,360}$ over
+$\Q_3$ is consequently not weakly ramified either.
+
+These computations have finite certificates supplied with the
+paper. For the sextic factor, the script
+\texttt{verify\_wild\_sextic\_different.py} computes the
+coefficients modulo $3^8$ by two Hensel procedures. The second
+uses polynomial remainders: for a monic lift
+$P_j=X^6+3(\cdots)$, one has
+$X^{6(j+1)}=0$ modulo $(P_j,3^{j+1})$, which bounds the Taylor
+coefficients needed at each stage. The scripts use truncated recurrences without expanding the full
+Misiurewicz polynomial.
+\end{example}
+
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{0.2em}
+
+\bibitem{BGJT}
+R.~L. Benedetto, D. Ghioca, J. Juul, and T.~J. Tucker,
+\emph{Arboreal Galois groups of postcritically finite quadratic
+polynomials: the strictly preperiodic case}, Canadian Journal of
+Mathematics, First View (2026), 1--43; published online 30 March 2026.
+\href{https://doi.org/10.4153/S0008414X2610217X}{doi:10.4153/S0008414X2610217X}.
+Author version: \href{https://arxiv.org/abs/2507.08347}{arXiv:2507.08347}.
+
+\bibitem{BG1}
+R.~L. Benedetto and V. Goksel,
+\emph{Misiurewicz polynomials and dynamical units, part I},
+International Journal of Number Theory \textbf{19} (2023), no.~6,
+1249--1267.
+\href{https://doi.org/10.1142/S1793042123500616}{doi:10.1142/S1793042123500616}.
+
+\bibitem{BG2}
+R.~L. Benedetto and V. Goksel,
+\emph{Misiurewicz polynomials and dynamical units, part II},
+Research in Number Theory \textbf{10} (2024), article 58.
+\href{https://doi.org/10.1007/s40993-024-00539-0}{doi:10.1007/s40993-024-00539-0}.
+
+\bibitem{BG2026}
+R.~L. Benedetto and V. Goksel,
+\emph{The non-unit conjecture for Misiurewicz parameters},
+Acta Arithmetica \textbf{224} (2026), 117--139.
+\href{https://doi.org/10.4064/aa250908-21-5}{doi:10.4064/aa250908-21-5}.
+Author version: \href{https://arxiv.org/abs/2506.05254}{arXiv:2506.05254}.
+
+\bibitem{BCL}
+J.-B. Bost and A. Chambert-Loir,
+\emph{Analytic curves in algebraic varieties over number fields},
+in \emph{Algebra, Arithmetic, and Geometry: In Honor of Yu.~I. Manin},
+Vol.~I, Progress in Mathematics \textbf{269}, Birkh\"auser Boston,
+2009, pp.~69--124.
+\href{https://doi.org/10.1007/978-0-8176-4745-2_3}{doi:10.1007/978-0-8176-4745-2\_3}.
+Author version: \href{https://arxiv.org/abs/math/0702593}{arXiv:math/0702593}.
+
+\bibitem{BEK}
+X. Buff, A.~L. Epstein, and S. Koch,
+\emph{Prefixed curves in moduli space},
+American Journal of Mathematics \textbf{144} (2022), no.~6,
+1485--1509.
+\href{https://doi.org/10.1353/ajm.2022.0036}{doi:10.1353/ajm.2022.0036}.
+
+\bibitem{BFKP}
+X. Buff, W. Floyd, S. Koch, and W. Parry,
+\emph{Factoring Gleason polynomials modulo 2},
+Journal de Th\'eorie des Nombres de Bordeaux \textbf{34} (2022),
+no.~3, 787--812.
+\href{https://doi.org/10.5802/jtnb.1228}{doi:10.5802/jtnb.1228}.
+
+\bibitem{BT}
+X. Buff and Tan Lei,
+\emph{The quadratic dynatomic curves are smooth and irreducible},
+in \emph{Frontiers in Complex Dynamics: In Celebration of John
+Milnor's 80th Birthday}, A. Bonifant, M. Lyubich, and
+S. Sutherland (eds.), Princeton University Press, 2014, 49--72.
+\href{https://doi.org/10.1515/9781400851317-006}{doi:10.1515/9781400851317-006}.
+
+\bibitem{DDM}
+I. Del Corso, R. Dvornicich, and M. Monge,
+\emph{On wild extensions of a $p$-adic field},
+Journal of Number Theory \textbf{174} (2017), 322--342.
+\href{https://doi.org/10.1016/j.jnt.2016.10.006}{doi:10.1016/j.jnt.2016.10.006}.
+Author version: \href{https://arxiv.org/abs/1601.05939}{arXiv:1601.05939}.
+
+\bibitem{DM}
+J.~D. Dixon and B. Mortimer,
+\emph{Permutation Groups},
+Graduate Texts in Mathematics, vol.~163, Springer, 1996.
+\href{https://doi.org/10.1007/978-1-4612-0731-3}{doi:10.1007/978-1-4612-0731-3}.
+
+\bibitem{DH}
+A. Douady and J.~H. Hubbard,
+\emph{\'Etude dynamique des polyn\^omes complexes},
+Publications Math\'ematiques d'Orsay, parts I and II,
+Universit\'e de Paris-Sud, 1984--1985.
+
+\bibitem{FK}
+E. Fejzullahu and K. Keating,
+\emph{Extensions of local fields given by 3-term Eisenstein polynomials},
+Journal of Number Theory \textbf{240} (2022), 562--592.
+\href{https://doi.org/10.1016/j.jnt.2022.02.009}{doi:10.1016/j.jnt.2022.02.009}.
+Author version: \href{https://arxiv.org/abs/2101.01858}{arXiv:2101.01858}.
+
+\bibitem{GO}
+Y. Gao and Y. Ou,
+\emph{The dynatomic periodic curves for polynomial $z\mapsto z^d+c$
+are smooth and irreducible}, Science China Mathematics \textbf{57}
+(2014), no.~6, 1175--1192.
+\href{https://doi.org/10.1007/s11425-014-4807-1}{doi:10.1007/s11425-014-4807-1}.
+Author version: \href{https://arxiv.org/abs/1304.4751}{arXiv:1304.4751}.
+
+\bibitem{Goksel2020}
+V. Goksel,
+\emph{A note on Misiurewicz polynomials},
+Journal de Th\'eorie des Nombres de Bordeaux \textbf{32} (2020),
+no.~2, 373--385.
+\href{https://doi.org/10.5802/jtnb.1126}{doi:10.5802/jtnb.1126}.
+
+\bibitem{GP}
+C. Greve and S. Pauli,
+\emph{Ramification polygons, splitting fields, and Galois groups of
+Eisenstein polynomials},
+International Journal of Number Theory \textbf{8} (2012), no.~6,
+1401--1424.
+\href{https://doi.org/10.1142/S1793042112500832}{doi:10.1142/S1793042112500832}.
+
+\bibitem{Guralnick1983}
+R.~M. Guralnick,
+\emph{Subgroups of prime power index in a simple group},
+Journal of Algebra \textbf{81} (1983), no.~2, 304--311.
+\href{https://doi.org/10.1016/0021-8693(83)90190-4}{doi:10.1016/0021-8693(83)90190-4}.
+
+\bibitem{Hoeffding}
+W. Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+Journal of the American Statistical Association \textbf{58} (1963),
+no.~301, 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{HT}
+B. Hutz and A. Towsley,
+\emph{Misiurewicz points for polynomial maps and transversality},
+New York Journal of Mathematics \textbf{21} (2015), 297--319.
+\url{https://nyjm.albany.edu/j/2015/21-13v.pdf}.
+
+\bibitem{JonesCycles}
+G.~A. Jones,
+\emph{Primitive permutation groups containing a cycle},
+Bulletin of the Australian Mathematical Society \textbf{89} (2014),
+no.~1, 159--165.
+\href{https://doi.org/10.1017/S000497271300049X}{doi:10.1017/S000497271300049X}.
+Author version: \href{https://arxiv.org/abs/1209.5169}{arXiv:1209.5169}.
+
+\bibitem{Kondo1995}
+T. Kondo,
+\emph{Algebraic number fields with the discriminant equal to that of a
+quadratic number field}, Journal of the Mathematical Society of Japan
+\textbf{47} (1995), no.~1, 31--36.
+\href{https://doi.org/10.2969/jmsj/04710031}{doi:10.2969/jmsj/04710031}.
+
+\bibitem{Li}
+Y. Li, \emph{Singular units and isogenies between CM elliptic curves},
+Compositio Mathematica \textbf{157} (2021), no.~5, 1022--1035.
+\href{https://doi.org/10.1112/S0010437X21007077}{doi:10.1112/S0010437X21007077}.
+Author version: \href{https://arxiv.org/abs/1810.13214}{arXiv:1810.13214}.
+
+\bibitem{MV2026}
+N. Mihalache and F. Vigneron,
+\emph{Factorization of the Misiurewicz--Thurston polynomials},
+New York Journal of Mathematics \textbf{32} (2026), 1010--1016.
+\url{https://nyjm.albany.edu/j/2026/32-39p.pdf}.
+
+\bibitem{Milne}
+J.~S. Milne, \emph{Algebraic Number Theory}, version 3.08,
+19 July 2020, especially Theorems 4.3 and 4.9.
+\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}.
+
+\bibitem{Milnor}
+J. Milnor,
+\emph{Arithmetic of unicritical polynomial maps},
+in \emph{Frontiers in Complex Dynamics: In Celebration of John
+Milnor's 80th Birthday}, A. Bonifant, M. Lyubich, and
+S. Sutherland (eds.), Princeton University Press, 2014, 15--24.
+\href{https://doi.org/10.1515/9781400851317-003}{doi:10.1515/9781400851317-003}.
+
+\bibitem{Supplement}
+K.-H. Nguyen-Dang,
+\emph{Supplementary estimates for uniform irreducibility of quadratic
+Misiurewicz polynomials},
+accompanying note, 2026.
+
+\bibitem{Omay}
+G. Omay,
+\emph{The Galois group of a sextic Misiurewicz polynomial and the
+density of its root counts modulo $p$},
+preprint, Expositio, version exp-20261009-1908f8v1 (2026).
+\url{https://expositio.org/papers/exp-20261009-1908f8/}.
+
+\bibitem{Patra}
+N. Patra,
+\emph{On irreducibility of prefixed algebraic sets in moduli spaces
+of prime degree polynomials}, preprint, version 4, 26 June 2026.
+\href{https://arxiv.org/abs/2305.04778v4}{arXiv:2305.04778v4}.
+
+\bibitem{Patra2}
+N. Patra,
+\emph{Irreducibility of eventually $2$-periodic curves in the moduli
+space of cubic polynomials}, Annali della Scuola Normale Superiore
+di Pisa, Classe di Scienze, to appear; published online 7 March 2025.
+\href{https://doi.org/10.2422/2036-2145.202401_015}{doi:10.2422/2036-2145.202401\_015}.
+Author version: \href{https://arxiv.org/abs/2305.19944}{arXiv:2305.19944}.
+
+\bibitem{Ramadas}
+R. Ramadas,
+\emph{Moduli spaces of quadratic maps: arithmetic and geometry},
+International Mathematics Research Notices \textbf{2024} (2024),
+no.~15, 11364--11370.
+\href{https://doi.org/10.1093/imrn/rnae126}{doi:10.1093/imrn/rnae126}.
+
+\bibitem{Romano}
+D. Romano,
+\emph{Galois Groups of Strongly Eisenstein Polynomials},
+Ph.D. thesis, University of California, Berkeley, 2000.
+
+\bibitem{Serre}
+J.-P. Serre,
+\emph{Local Fields}, translated by M.~J. Greenberg,
+Graduate Texts in Mathematics, vol.~67, Springer, 1979.
+\href{https://doi.org/10.1007/978-1-4757-5673-9}{doi:10.1007/978-1-4757-5673-9}.
+
+\bibitem{StacksDuality}
+The Stacks Project Authors,
+\emph{The Stacks Project}, Section 53.4, especially Lemmas
+53.4.5--53.4.6.
+\url{https://stacks.math.columbia.edu/tag/0E31}.
+
+\bibitem{Chebotarev}
+N. Tschebotareff,
+\emph{Die Bestimmung der Dichtigkeit einer Menge von Primzahlen,
+welche zu einer gegebenen Substitutionsklasse geh\"oren},
+Mathematische Annalen \textbf{95} (1926), 191--228.
+\href{https://doi.org/10.1007/BF01206606}{doi:10.1007/BF01206606}.
+
+\bibitem{Washington}
+L.~C. Washington,
+\emph{Introduction to Cyclotomic Fields}, second edition,
+Graduate Texts in Mathematics, vol.~83, Springer, 1997.
+\href{https://doi.org/10.1007/978-1-4612-1934-7}{doi:10.1007/978-1-4612-1934-7}.
+
+\end{thebibliography}
+\end{document}

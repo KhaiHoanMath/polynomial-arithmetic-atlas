@@ -6,6 +6,7 @@ import {continuationEditions,applyContinuationNotices} from './continuation-edit
 import {completedFamilyEditions,applyCompletedFamilyNotices} from './completed-family-editions.mjs';
 import {wholeFamilyEditions,applyWholeFamilyNotices} from './whole-family-editions.mjs';
 import {furtherFamilyEditions,applyFurtherFamilyNotices} from './further-family-editions.mjs';
+import {uniformFamilyEditions,applyUniformFamilyNotices} from './uniform-family-editions.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -26,6 +27,14 @@ function newCatalogueEntry(row,sources,math){
   if(!row.definition||!row.field||!row.topic||!row.insertBefore)throw Error('A new entry needs a definition, field, topic and insertion point: '+row.id);
   const refs=sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.label)}</a>. ${esc(s.scope)}</li>`).join('');
   return `<article class="named-entry" id="item-${row.id}" data-named-entry data-search="${esc(plain([row.title,row.definition,row.topic].join(' ')))}" data-topic="${esc(row.topic)}" data-outcome="Irreducible in stated scope" data-irr="Proved" data-gal="Proved" data-review="Proof audited" data-contribution="${esc(JSON.stringify(['Proof in these notes']))}"><div class="named-definition"><p class="named-topic">${esc(row.topic)}</p><h2><a href="#item-${row.id}">${esc(row.title)}</a></h2><p>${math(row.definition)}</p><p class="named-field"><strong>Base field</strong> ${math(row.field)}</p></div><div class="named-result"><h3>Irreducibility / factorization</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-result"><h3>Galois group</h3><span class="named-status status-proved">Proved</span><p></p></div><div class="named-entry-footer"><div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span><details><summary>Contribution and attribution</summary><p></p></details></div><p class="named-proof-links"><strong>Proof notes:</strong></p><details class="named-references"><summary>References and review scope</summary><ul>${refs}</ul><p><strong>Review record:</strong></p></details></div></article>`;
+}
+
+function reviewMetadata(row){
+  const review=row.reviewStatus??'Proof audited';
+  const contribution=row.contributionStatus??'Proof in these notes';
+  if(!['Proof audited','Source checked'].includes(review))throw Error('Invalid scoped review status: '+review);
+  if(!['Proof in these notes','Proposed theorem'].includes(contribution))throw Error('Invalid scoped contribution status: '+contribution);
+  return {review,contribution};
 }
 
 const editions=[
@@ -450,7 +459,8 @@ const editions=[
   ...continuationEditions,
   ...completedFamilyEditions,
   ...wholeFamilyEditions,
-  ...furtherFamilyEditions
+  ...furtherFamilyEditions,
+  ...uniformFamilyEditions
 ];
 
 export async function applyNamedUpdates(context){
@@ -460,6 +470,7 @@ export async function applyNamedUpdates(context){
   applyCompletedFamilyNotices(context);
   applyWholeFamilyNotices(context);
   applyFurtherFamilyNotices(context);
+  applyUniformFamilyNotices(context);
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
     'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',
@@ -539,6 +550,10 @@ export async function applyNamedUpdates(context){
   html=once(html,/<select name="topic">[\s\S]*?<\/select>/,
     '<select name="topic"><option value="">All subjects</option>'+topics.map(topic=>`<option value="${topic}">${topic}</option>`).join('')+'</select>',
     'final subject filter');
+  const reviewLabels=[...new Set(records.map(([record])=>record.match(/\bdata-review="([^"]+)"/)?.[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en'));
+  html=once(html,/<select name="review">[\s\S]*?<\/select>/,
+    '<select name="review"><option value="">All review records</option>'+reviewLabels.map(label=>`<option value="${label}">${label}</option>`).join('')+'</select>',
+    'final review filter');
   const determinations=new Map();
   for(const [record] of records){
     const slug=record.match(/\bid="item-([^"]+)"/)?.[1];
@@ -728,6 +743,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   const chapterCount=Object.keys(pages).filter(file=>/^named-polynomials\/notes\/[^/]+\.html$/.test(file)).length+1;
   let catalogue=pages['named-polynomials.html']();
   for(const row of update.entries){
+    const {review,contribution}=reviewMetadata(row);
     if(!/^[a-z0-9-]+$/.test(row.id))throw Error('Invalid update entry ID');
     if(!catalogue.includes(`id="item-${row.id}"`)){
       if(!/^[a-z0-9-]+$/.test(row.insertBefore??''))throw Error('Invalid insertion point for '+row.id);
@@ -769,21 +785,26 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
           row.id+' earlier proofs');
       }
       article=once(article,/(<p class="named-proof-links">)[\s\S]*?(<\/p>)/,whole=>whole.replace('</p>',(whole.includes('<a ')?' · ':' ')+row.sections.map(s=>`<a href="${page}#${s.id}">${esc(s.title)}</a>`).join(' · ')+'</p>'),`${row.id} proof links`);
-      article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' Proof audited. '+math(row.review)+b,`${row.id} review`);
+      article=once(article,/(<p><strong>Review record:<\/strong>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+' '+esc(review)+'. '+math(row.review)+b,`${row.id} review`);
       if(row.replaceReferences){
         const refs=update.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.label)}</a>. ${esc(source.scope)}</li>`).join('');
         article=once(article,/(<details class="named-references"><summary>References and review scope<\/summary><ul>)[\s\S]*?(<\/ul>)/,(_,a,b)=>a+refs+b,`${row.id} current references`);
       }
-      article=article.replace(/data-review="[^"]*"/,'data-review="Proof audited"');
+      article=article.replace(/data-review="[^"]*"/,`data-review="${esc(review)}"`);
       article=article.replace(/data-contribution="([^"]*)"/,(_,old)=>{
         const removed=row.removeContributions??[];
         if(removed.some(label=>label!=='Proposed theorem'))throw Error('Invalid retired contribution label');
         const categories=JSON.parse(old.replaceAll('&quot;','"').replaceAll('&amp;','&')).filter(label=>!removed.includes(label));
-        if(!categories.includes('Proof in these notes'))categories.push('Proof in these notes');
+        if(contribution==='Proposed theorem'){
+          const proof=categories.indexOf('Proof in these notes');
+          if(proof!==-1)categories.splice(proof,1);
+        }
+        if(!categories.includes(contribution))categories.push(contribution);
         return `data-contribution="${esc(JSON.stringify(categories))}"`;
       });
       if(row.removeContributions?.includes('Proposed theorem'))article=article.replace(/<span class="named-status status-proposed-theorem">Proposed theorem<\/span>\s*/g,'');
-      if(!article.includes('>Proof in these notes</span>'))article=article.replace('<div class="named-attribution">','<div class="named-attribution"><span class="named-status status-proved">Proof in these notes</span>');
+      if(contribution==='Proposed theorem')article=article.replace(/<span class="named-status status-proved">Proof in these notes<\/span>\s*/g,'');
+      if(!article.includes('>'+contribution+'</span>'))article=article.replace('<div class="named-attribution">',`<div class="named-attribution"><span class="named-status status-${contribution==='Proposed theorem'?'proposed-theorem':'proved'}">${esc(contribution)}</span>`);
       article=article.replace(/data-search="([^"]*)"/,(_,old)=>`data-search="${row.search?esc(plain(row.search)):old+' '+esc(plain([row.irreducibility,row.galois,row.note].filter(Boolean).join(' ')))}"`);
       // "Proved" requires the whole recorded scope; a new subfamily can change
       // an "Open" record to "Partial" without claiming the general conjecture.

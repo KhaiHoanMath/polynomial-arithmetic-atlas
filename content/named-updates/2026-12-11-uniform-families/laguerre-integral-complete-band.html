@@ -1,0 +1,273 @@
+<span id="laguerre-integral-complete-band-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 2.</p>
+<h2 id="laguerre-integral-complete-band-integral-laguerre-rectangular-rook-and-complete-bipartite-matching-polynomials-a-complete-bounded-parameter-theorem">Integral Laguerre, rectangular rook, and complete bipartite matching polynomials: a complete bounded-parameter theorem</h2>
+<h3 id="laguerre-integral-complete-band-scope-and-attribution">Scope and attribution</h3>
+<p>For <strong>every integer parameter \(0\le a\le2160\)</strong>, the theorem below determines irreducibility in <strong>every degree \(n\ge1\)</strong>. For \(n\ge2\), it also gives the complete irreducible factorization after <strong>every power substitution \(X\mapsto X^d\), \(d\ge1\)</strong>. There is no unverified finite list.</p>
+<p>Laishram–Shorey (2011) proved the base result for \(0\le a\le50\). Das–Dutta–Laishram–Nair, arXiv:2610.10614v1 (7 October 2026), announce the extension to \(a\le1000\). The present argument independently replaces the delicate local Newton-polygon reductions and every finite computation in that preprint; it also rechecks \(a=0,\ldots,50\) and proves the larger range \(a\le2160\). This is an extension of a bounded parameter range, not a claim to resolve all nonnegative integral parameters. No historical priority beyond the literature actually checked is claimed.</p>
+<p>The arithmetic computation is fully reproducible with Python’s standard library:</p>
+<pre><code>python3 laguerre_certificate_2160.py --bound 2160 --output certificate2160_full</code></pre>
+<p>It performs exact integer arithmetic, generates every candidate in the rigorously bounded sets, and uses Newton polygons or nonzero polynomial values modulo primes as certificates. It does not call a polynomial factorization routine. The run completed in approximately 4.4 seconds on this workspace.</p>
+<p>The separately written checker <code>replay_laguerre_certificate_2160.py</code> independently regenerates all candidate sets and verifies every certificate. It uses Legendre factorial valuations instead of valuation recurrences, directly verifies polygon supporting lines instead of rebuilding convex hulls, and evaluates polynomials by a closed Lucas/binomial formula instead of the Laguerre recurrence. It also independently solves all 16383 Pell equations in the finite smooth-number reduction, so no historical exhaustive table is assumed.</p>
+<h3 id="laguerre-integral-complete-band-the-theorem">1. The theorem</h3>
+<p>Set <span class="named-equation">\[
+f_{n,a}(X)=(-1)^n n!L_n^{(a)}(X)
+=\sum_{j=0}^n(-1)^{n-j}\binom nj\frac{(n+a)!}{(a+j)!}X^j.
+\]</span> This is monic with integer coefficients. Put <span class="named-equation">\[
+\mathcal E=\{(2,m^2-2):2\le m\le46\}\cup\{(4,5),(4,23)\}.
+\]</span></p>
+<p><strong>Theorem.</strong> Let \(0\le a\le2160\) and \(n\ge2\) be integers.</p>
+<ol type="1">
+<li>If \((n,a)\notin\mathcal E\), then \(L_n^{(a)}(X^d)\) is irreducible over \(\mathbb Q\) for every integer \(d\ge1\).</li>
+<li>For the quadratic exceptions, <span class="named-equation">\[
+f_{2,m^2-2}(X^d)
+=(X^d-m(m-1))(X^d-m(m+1)),
+\]</span> and these two displayed factors are irreducible for every \(d\ge1\).</li>
+<li>For the two quartic exceptions, <span class="named-equation">\[
+f_{4,5}(X^d)=(X^d-6)(X^{3d}-30X^{2d}+252X^d-504),
+\]</span> <span class="named-equation">\[
+f_{4,23}(X^d)=(X^d-30)(X^{3d}-78X^{2d}+1872X^d-14040),
+\]</span> and again every displayed factor is irreducible.</li>
+</ol>
+<p>For \(n=1\), put \(A=a+1\). Then \(L_1^{(a)}(X^d)=A-X^d\) is irreducible precisely when \(A\) is not a \(p\)-th power in \(\mathbb Z\) for every prime \(p\mid d\). This includes \(A=1\): only \(d=1\) gives irreducibility.</p>
+<p>Consequently <strong>2115 fixed-parameter families</strong> in this range are irreducible in every degree: the excluded parameter values are \(5\) and \(m^2-2\), \(2\le m\le46\). In the range \(1001\le a\le2160\), beyond the 2026 preprint, <strong>1145 complete infinite families</strong> have no exceptional degree. Their members remain irreducible after every power substitution when \(n\ge2\). If one also requires every power substitution at \(n=1\), omit the eighteen further parameters <span class="named-equation">\[\begin{gathered}1023,1088,1155,1224,1295,1330,1368,1443,1520,\\1599,1680,1727,1763,1848,1935,2024,2047,2115.\end{gathered}\]</span> this gives <strong>1127 families irreducible for every \(n\ge1\) and every \(d\ge1\)</strong>.</p>
+<p>The proof of the base case \(d=1\), including its complete finite certificate, occupies Sections 2–6. Section 7 proves every power case.</p>
+<h3 id="laguerre-integral-complete-band-published-inputs">2. Published inputs</h3>
+<p>Only the following substantive published inputs are used for the base irreducibility theorem.</p>
+<p><strong>(P1) Laishram–Shorey (2011), Theorem 2.</strong> If \(1\le k\le n/2\) and \(0\le a\le5k\), then \(L_n^{(a)}\) has no degree-\(k\) factor, except \(k=1\) and \((n,a)=(2,2),(4,5)\). We use this only for \(k\ge6\), where there are no exceptions. Their separate base theorem for \(a\le50\) is not needed here.</p>
+<p><strong>(P2) Laishram–Shorey (2005), Theorem 1(a).</strong> For \(k\ge2\), <span class="named-equation">\[
+P(m(m+1)\cdots(m+k-1))>2k
+\quad\text{if}\quad
+m>\max\left(k+13,\frac{279k}{262}\right).
+\]</span></p>
+<p><strong>(P3) Lehmer (1964), Theorem 1.</strong> Every pair of consecutive 43-smooth integers is obtained from one of 16383 Pell equations \(x^2-2\Delta y^2=1\), where \(\Delta\) ranges over squarefree products of primes at most 43, including 1 and excluding 2, by checking the first 22 multiples of its fundamental positive solution. The exact formulas and two independent implementations are given in the finite Pell reduction chapter and <code>lehmer_pell_replay_43.py</code>. Both implementations recompute all 1153 pairs without any size cutoff, giving <span class="named-equation">\[
+N\le421\,138\,799\,640.
+\]</span> Thus the displayed bound is independently derived from the finite-reduction theorem; it is not an assumption about a historical exhaustive table. The full Laguerre replay recomputes it before checking the remaining certificates.</p>
+<p>We also use the product theorem for Newton polygons, and the elementary valuation formula \(v_p(m!)=(m-s_p(m))/(p-1)\).</p>
+<h3 id="laguerre-integral-complete-band-the-independent-local-newton-argument">3. The independent local Newton argument</h3>
+<p>The companion note the two-block Newton polygon chapter proves the following statement. The decisive inequality is <span class="named-equation">\[
+13^3=2197>2160+3(13-1)=2196.
+\]</span></p>
+<p><strong>Two-block lemma.</strong> Suppose \(p\ge\max(13,2k+1)\) divides \(n(n-1)\cdots(n-k+1)\), and put <span class="named-equation">\[
+l=n\bmod p<k,\quad u=v_p(n-l),\quad
+1\le j_0\le p,\ p\mid a+j_0,\quad t=v_p(a+j_0).
+\]</span> If \(f_{n,a}\) has a factor of degree \(k\), necessarily <span class="named-equation">\[
+u=1,\quad t=2,\quad l<j_0\le k\le j_0+l. \tag{3.1}
+\]</span> In particular, a prime <span class="named-equation">\[
+p\ge\max(47,2k+1)
+\]</span> dividing that final block excludes such a factor. Indeed, (3.1) would imply <span class="named-equation">\[
+a\ge p^2-j_0\ge p^2-k\ge p^2-\frac{p-1}{2}\ge47^2-23=2186,
+\]</span> contrary to \(a\le2160\). Here \(j_0\le k\) strengthens the large-prime exclusion. The endpoint 2160 is the exact uniform range \(a\le13^3-3\cdot13+2\) of the two-block lemma at the smallest prime used in that lemma.</p>
+<p>For completeness, the core of the proof is as follows. Define <span class="named-equation">\[
+E(j)=v_p((a+1)\cdots(a+j))-v_p\binom nj.
+\]</span> If \(E(j)/j\ge1/k\), and \(v\) is the largest valuation in the first product, then <span class="named-equation">\[
+E(j)\le v+v_p((j-1)!)<v+\frac j{p-1},
+\]</span> and consequently \(j<2kv\) and \(p^v<2160+(p-1)v\). Therefore \(v\le2\), and every edge of slope at least \(1/k\) lies inside \(j<2p\). In those two blocks the exact values of \(E\) have only the jumps at \(j_0,l+1,p,p+j_0,p+l+1\). Inspection shows that the only possible steep edge is the primitive edge of width \(j_0\) and height 1 in (3.1); the horizontal edge has width \(l\). The other cases allow total factor degree less than \(k\). The companion proof gives every inequality explicitly.</p>
+<p id="laguerre-integral-complete-band-the-general-short-slope-certificate"><strong>The general short-slope certificate</strong></p>
+<p>For any \(p\ge2k+1\), let \(V\) be the largest nonnegative integer with <span class="named-equation">\[
+p^V\le2160+2kV.
+\]</span> The same estimate shows that a quotient \(E(j)/j\ge1/k\) can occur only for \(j<2kV\). Thus <span class="named-equation">\[
+kE(j)<j\quad\left(1\le j\le\min(n,2kV-1)\right) \tag{3.2}
+\]</span> certifies that every positive Newton slope is below \(1/k\). If \(p\) divides either of the blocks <span class="named-equation">\[
+n(n-1)\cdots(n-k+1),\qquad
+(n+a)(n+a-1)\cdots(n+a-k+1),
+\]</span> the horizontal edge has length at most \(k-1\), so (3.2) excludes a degree-\(k\) factor.</p>
+<p>All valuations in (3.2) are generated by <span class="named-equation">\[
+E(j)-E(j-1)=v_p(a+j)-v_p(n-j+1)+v_p(j).
+\]</span></p>
+<h3 id="laguerre-integral-complete-band-all-possible-factor-degrees-kge24">4. All possible factor degrees \(k\ge24\)</h3>
+<p>By (P1), only \(a>5k\) remains, so \(k\le431\). Put <span class="named-equation">\[
+T(k)=\max\left(2k+13,\left\lfloor\frac{541k}{262}\right\rfloor\right).
+\]</span> If \(n\ge T(k)\), then (P2), applied to \(m=n-k+1\), produces a prime \(p>2k\) in the final \(k\)-block. Since \(k\ge24\), this prime is at least 53, contradicting the two-block lemma. Thus <span class="named-equation">\[
+2k\le n<T(k).
+\]</span></p>
+<p>Set \(s=n+a-k+1\). Since \(a>5k\), one has <span class="named-equation">\[
+6k+2\le s\le2160+T(k)-k.
+\]</span> An exact sieve through 3049 verifies the finite arithmetic statement <span class="named-equation">\[
+P(s(s+1)\cdots(s+k-1))>T(k)-2
+\tag{4.1}
+\]</span> for every \(24\le k\le431\) and every \(s\) in this interval. There are exactly <strong>423694 intervals</strong>. The independently written replay checks each assertion by finding a prime larger than \(T(k)-2\) with a multiple in the interval, rather than by factoring the interval’s entries.</p>
+<p>Choose a prime \(q\) supplied by (4.1). It exceeds \(n-1\) and \(2k\), and is at least 53. It cannot divide any \(a+j\), \(1\le j\le k\): if it also divided \(n+a-i\), \(0\le i<k\), then it would divide the positive integer \(n-i-j<n\), impossible because \(q>n-1\).</p>
+<p>For \(q\ge53\), <span class="named-equation">\[
+q^2>2160+2(q-1)\ge2160+4k,
+\]</span> so the short-slope bound has \(V\le1\). A steep quotient would require \(j<2k<q\). In this window, the first multiple of \(q\) in \(a+1,a+2,\ldots\), if any, occurs after index \(k\) and has valuation exactly 1; the latter follows from \(a+j<2160+q<q^2\). Therefore \(E(j)/j<1/k\) throughout the window. Criterion (3.2) excludes the factor.</p>
+<p>This proves that every remaining proper factor has degree at most 23.</p>
+<h3 id="laguerre-integral-complete-band-factor-degrees-2le-kle23-complete-finite-closure">5. Factor degrees \(2\le k\le23\): complete finite closure</h3>
+<p>If a degree-\(k\) factor exists, every prime divisor of the final \(k\)-block is at most 43, by the two-block lemma and its corollary in Section 3. The Pell computation in (P3) gives the complete set \(\mathcal S\) of 1153 endpoints \(N\) for which \(N(N-1)\) is 43-smooth, without imposing any size cutoff.</p>
+<p>A block \(n-k+1,\ldots,n\) of length \(k\ge2\) is entirely 43-smooth if and only if <span class="named-equation">\[
+n,n-1,\ldots,n-k+2\in\mathcal S.
+\]</span> Indeed, each entry of the block belongs to one of these adjacent pairs. Thus every possible degree endpoint is obtained by exact membership tests in this finite Pell list; there is no need to enumerate all smooth numbers below its maximum. The independently written checker instead strips the fourteen primes from every integer in each block and tests whether the residual is 1.</p>
+<p>The exact endpoint counts, imposing \(n\ge2k\), are:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(k\)</th>
+<th style="text-align: right;">Endpoints</th>
+<th style="text-align: right;">\(k\)</th>
+<th style="text-align: right;">Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1151</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>For each endpoint and each \(0\le a\le2160\), impose (3.1) for every prime \(p\ge\max(13,2k+1)\) in the final block. This leaves exactly <strong>209458 triples \((n,a,k)\)</strong>. The prime 11 is deliberately left to the general certificates, because the uniform two-block estimate at \(p=11\) does not cover this parameter range.</p>
+<p>For each triple, try every prime divisor of both final blocks in Section 3. Exactly <strong>209328</strong> are excluded by the short-slope inequalities (3.2). The remaining <strong>130</strong> are excluded by exact full Newton polygons. Each certificate records its prime and every polygon vertex. For an edge of width \(w\) and height \(h\), any factor contribution must be a multiple of <span class="named-equation">\[
+\frac{w}{\gcd(w,h)}.
+\]</span> The verifier adds all admissible contributions up to degree \(k\) and confirms that \(k\) is absent.</p>
+<p>These are finite proofs by displayed arithmetic rules, not an assumption that a factorization package succeeded. The complete lists are in <code>certificate2160_full/nonlinear_short.json</code> and <code>certificate2160_full/nonlinear_full.json</code>. Their independent replay checks every supporting-line inequality directly against every coefficient valuation.</p>
+<h3 id="laguerre-integral-complete-band-linear-factors-complete-finite-closure">6. Linear factors: complete finite closure</h3>
+<p id="laguerre-integral-complete-band-a-digit-bound-on-prime-powers-dividing-the-degree"><strong>A digit bound on prime powers dividing the degree</strong></p>
+<p>Suppose \(a\ge1\), \(m\ge0\), \(p^m\le a<p^{m+1}\), and \(v_p(n)\ge m+1\). Then <span class="named-equation">\[
+E(j)<\frac j{p-1}\qquad(1\le j\le n). \tag{6.1}
+\]</span> To prove this, put \(w=v_p(j)\). If \(w>m\), adding \(a\) to \(j\) causes no interaction between their nonzero digit positions, so <span class="named-equation">\[
+v_p((a+1)\cdots(a+j))=\frac{j-s_p(j)}{p-1}<\frac j{p-1};
+\]</span> subtracting the nonnegative valuation of \(\binom nj\) proves (6.1).</p>
+<p>If \(w\le m\), the identity \(j\binom nj=n\binom{n-1}{j-1}\) gives <span class="named-equation">\[
+v_p\binom nj\ge v_p(n)-w\ge m+1-w.
+\]</span> The lowest \(w\) digits of \(a+j\) equal those of \(a\), while there is at least one nonzero digit above them. Therefore <span class="named-equation">\[
+s_p(a)-s_p(a+j)\le(m-w+1)(p-1)-1.
+\]</span> Legendre’s formula now gives <span class="named-equation">\[
+E(j)\le\frac{j+(m-w+1)(p-1)-1}{p-1}-(m+1-w)
+=\frac{j-1}{p-1},
+\]</span> proving (6.1).</p>
+<p>Since \(p\mid n\), the horizontal Newton edge has length zero. For every \(p\), (6.1) excludes a linear factor. Consequently a linear factor forces <span class="named-equation">\[
+v_p(n)\le\lfloor\log_p a\rfloor. \tag{6.2}
+\]</span></p>
+<p id="laguerre-integral-complete-band-generating-all-possible-degrees"><strong>Generating all possible degrees</strong></p>
+<p>The case \(a=0\) needs no enumeration. Choose any prime \(p\mid n\). Then \(E(j)\le v_p(j!)<j\) for every \(j\ge1\), and the horizontal edge has length zero. Hence no linear factor exists when \(n\ge2\).</p>
+<p>Now let \(1\le a\le2160\). Every prime divisor of \(n\) is at most 43 by the two-block lemma with \(k=1\). For primes \(13\le p\le43\), (3.1) gives <span class="named-equation">\[
+v_p(n)=1,\qquad p^2\mid a+1. \tag{6.3}
+\]</span> For \(p=3,5,7,11\), try each exponent \(1\le u\le\lfloor\log_p a\rfloor\). A necessary condition for a linear factor is that some index \(j\le2V-1\) satisfy <span class="named-equation">\[
+v_p((a+1)\cdots(a+j))-
+\max\{0,u-v_p(j)\}\ge j. \tag{6.4}
+\]</span> Indeed, the subtracted quantity is a lower bound for \(v_p\binom nj\), and the finite-window estimate covers every possible slope at least 1. Allowing indices \(j>n\) only enlarges the candidate set, and therefore cannot omit a genuine root.</p>
+<p>For \(p=2\), simply allow all exponents in (6.2). Generate every product of the allowed prime powers, independently for every \(1\le a\le2160\). This gives exactly <strong>29332 pairs \((n,a)\)</strong>, with no appeal to the more delicate 3-adic assertions in the 2026 preprint.</p>
+<p>The short-slope certificates exclude <strong>28636</strong> pairs. Full Newton polygons exclude another <strong>432</strong>. Exactly <strong>264 pairs</strong> remain.</p>
+<p id="laguerre-integral-complete-band-a-small-exhaustive-list-of-possible-integer-roots"><strong>A small, exhaustive list of possible integer roots</strong></p>
+<p>Every rational root of the monic integer polynomial \(f_{n,a}\) is an integer. All its roots are positive and less than \(4(n+a+1)\). One direct proof uses the symmetric tridiagonal matrix with diagonal <span class="named-equation">\[
+a+1,a+3,\ldots,a+2n-1
+\]</span> and off-diagonal entries \(\sqrt{j(j+a)}\), \(1\le j<n\). Its characteristic polynomial is \(f_{n,a}\) by the three-term recurrence. The matrix is \(BB^{\mathsf T}\), where \(B\) is lower bidiagonal with diagonal \(\sqrt{a+j}\) and subdiagonal \(\sqrt{j-1}\). It is positive definite. Gershgorin’s theorem, or the elementary row-sum bound on its largest eigenvalue, gives the stated upper bound.</p>
+<p>Write \(r=\operatorname{rad}(n(n+a))\). Every nonleading coefficient is divisible by both \(n\) and \(n+a\), since the coefficient of \(X^{n-j}\), up to sign, is <span class="named-equation">\[
+\binom nj(n+a)_j=(n)_j\binom{n+a}{j}.
+\]</span> Therefore an integer root \(\xi\) must be divisible by \(r\).</p>
+<p>All coefficients other than the leading two are divisible by both \(n-1\) and \(n+a-1\). Hence a root also satisfies <span class="named-equation">\[
+\xi^{n-1}\bigl(\xi-n(n+a)\bigr)\equiv0
+\pmod{n-1},\qquad
+\xi^{n-1}\bigl(\xi-n(n+a)\bigr)\equiv0
+\pmod{n+a-1}. \tag{6.5}
+\]</span></p>
+<p>For the 264 remaining pairs, the radical and size restrictions give <strong>87239</strong> positive integers to try; (6.5) leaves only <strong>433</strong>. Every one is then evaluated modulo a prime by the exact recurrence <span class="named-equation">\[
+f_{0,a}(X)=1,\quad f_{1,a}(X)=X-a-1,
+\]</span> <span class="named-equation">\[
+f_{j+1,a}(X)=(X-(2j+a+1))f_{j,a}(X)-j(j+a)f_{j-1,a}(X).
+\]</span> A single nonzero value proves it is not a root. Exactly <strong>92 true roots</strong> remain, and they are precisely <span class="named-equation">\[
+\xi=m(m\pm1),\qquad(n,a)=(2,m^2-2),\quad2\le m\le46,
+\]</span> together with \((n,a,\xi)=(4,5,6),(4,23,30)\). Their exact vanishing follows from the displayed factorizations in Section 1.</p>
+<p>Together with (P1), Sections 4–6 prove the complete base theorem.</p>
+<h3 id="laguerre-integral-complete-band-every-power-substitution">7. Every power substitution</h3>
+<p>We use the following elementary consequence of Capelli’s composition theorem and the Vahlen–Capelli binomial criterion; precise statements of both appear as Theorems 8.1–8.2 of Abbott (2013).</p>
+<p><strong>Norm lemma.</strong> Let \(g\in\mathbb Q[X]\) be monic, irreducible, and nonconstant, with nonzero constant term. If the prime valuations of \(N=\operatorname{Norm}_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)\), where \(g(\alpha)=0\), have greatest common divisor 1, then \(g(X^d)\) is irreducible for every \(d\ge1\). The norm may have either sign, and valuations may be negative.</p>
+<p>Indeed, by Capelli’s composition theorem, reducibility is equivalent to reducibility of \(X^d-\alpha\) over \(\mathbb Q(\alpha)\). Capelli’s binomial criterion requires either \(\alpha=\beta^p\) for some prime \(p\mid d\), or \(4\mid d\) and \(\alpha=-4\beta^4\). In the first case every rational valuation of \(N\) is divisible by \(p\). In the second case, writing \(r=\deg g\) gives \(N=(-4)^r\operatorname{Norm}(\beta)^4\), so every prime valuation of \(N\) is even. Both possibilities contradict the hypotheses.</p>
+<p>For an irreducible \(f_{n,a}\), <span class="named-equation">\[
+N=(a+1)(a+2)\cdots(a+n).
+\]</span> For \(n\ge2\), the Erdős–Selfridge theorem says that a product of at least two consecutive positive integers is never a proper perfect power. Thus its prime valuations have greatest common divisor 1, and the norm lemma proves irreducibility after every power substitution.</p>
+<p>For each quadratic exception, the two constants \(m(m-1)\) and \(m(m+1)\) are themselves products of two consecutive integers, so each binomial factor is irreducible for every power substitution.</p>
+<p>For the quartic exceptions, the first cubic has no root modulo 5, and the second has no root modulo 11. Thus both are irreducible over \(\mathbb Q\). Their positive norms are <span class="named-equation">\[
+504=2^3\cdot3^2\cdot7,
+\qquad
+14040=2^3\cdot3^3\cdot5\cdot13,
+\]</span> whose valuation gcd is 1. The linear factors have roots 6 and 30, whose valuations also have gcd 1. The norm lemma therefore proves that every factor displayed in Section 1 remains irreducible under every power substitution.</p>
+<p>For \(n=1\), the ordinary rational binomial criterion gives the exact statement in Section 1, since \(a+1\) is positive and the \(-4\)-exception cannot occur.</p>
+<h3 id="laguerre-integral-complete-band-rectangular-rook-and-complete-bipartite-matching-families">8. Rectangular rook and complete bipartite matching families</h3>
+<p>For the \(n\times(n+a)\) rectangle, define its rook polynomial by <span class="named-equation">\[
+R_{n,a}(U)=\sum_{j=0}^n j!\binom nj\binom{n+a}{j}U^j.
+\]</span> An elementary reversal gives <span class="named-equation">\[
+R_{n,a}(U)=(-U)^n f_{n,a}(-1/U).
+\]</span> Consequently \(R_{n,a}\) has exactly the same base irreducibility classification. For \(n\ge2\), every irreducible factor remains irreducible under every power substitution: the roots are \(-1/\alpha\), so their rational norm valuations are the negatives of those used in Section 7. The sign of the norm causes no problem for the exceptional \(-4\)-case: its valuations would still all be even, whereas their gcd is 1. Thus the theorem transfers to every \(R_{n,a}(U^d)\), including the explicit reciprocal factors of the exceptional cases.</p>
+<p>For \(n=1\), \(R_{1,a}(U^d)=1+(a+1)U^d\). It is irreducible exactly when both conditions hold:</p>
+<ul>
+<li>\(a+1\) is not a \(p\)-th power for any odd prime \(p\mid d\);</li>
+<li>if \(4\mid d\), then \(a+1\) is not of the form \(4b^4\), \(b\in\mathbb Z_{>0}\).</li>
+</ul>
+<p>Finally, the matching polynomial of the complete bipartite graph is <span class="named-equation">\[
+\mu(K_{n,n+a};X)
+=\sum_{j=0}^n(-1)^j j!\binom nj\binom{n+a}{j}X^{2n+a-2j}
+=X^a f_{n,a}(X^2).
+\]</span> After removing the forced factor \(X^a\), its irreducibility and complete exceptional factorization, including every further power substitution, follow immediately from Section 1. In particular, for every fixed integral offset \(a\in[0,2160]\), all degrees are completely settled.</p>
+<p>At \(n=1\), the normalized matching core after a further power substitution is \(X^{2d}-(a+1)\). It is irreducible exactly when \(a+1\) is not a \(p\)-th power for every prime \(p\mid2d\).</p>
+<h3 id="laguerre-integral-complete-band-references">References</h3>
+<ol type="1">
+<li>S. Laishram and T. N. Shorey, <em>Extensions of Schur’s irreducibility results</em>, Indagationes Mathematicae 21 (2011), 87–105. Primary full text: <a href="https://arxiv.org/abs/1306.0754" class="uri">https://arxiv.org/abs/1306.0754</a> .</li>
+<li>S. Laishram and T. N. Shorey, <em>The greatest prime divisor of a product of consecutive integers</em>, Acta Arithmetica 120 (2005), 299–306. Primary manuscript: <a href="https://citeseerx.ist.psu.edu/document?doi=ec88b276c7846a175adda6374976b5960f0b5878&amp;repid=rep1&amp;type=pdf" class="uri">https://citeseerx.ist.psu.edu/document?doi=ec88b276c7846a175adda6374976b5960f0b5878&amp;repid=rep1&amp;type=pdf</a> .</li>
+<li>D. H. Lehmer, <em>On a problem of Størmer</em>, Illinois Journal of Mathematics 8 (1964), 57–79. DOI: <a href="https://doi.org/10.1215/ijm/1256067456" class="uri">https://doi.org/10.1215/ijm/1256067456</a> . Theorem 1, pages 62–63, supplies the finite Pell reduction.</li>
+<li>D. T. Das, S. Dutta, S. Laishram and S. G. Nair, <em>Irreducibility of Generalised Laguerre Polynomials for Large Integer Parameters</em>, arXiv:2610.10614v1 (2026). <a href="https://arxiv.org/abs/2610.10614" class="uri">https://arxiv.org/abs/2610.10614</a> .</li>
+<li>P. Erdős and J. L. Selfridge, <em>The product of consecutive integers is never a power</em>, Illinois Journal of Mathematics 19 (1975), 292–301. <a href="https://doi.org/10.1215/ijm/1256050816" class="uri">https://doi.org/10.1215/ijm/1256050816</a> .</li>
+<li>E. Rowlinson, <em>New proofs for two theorems of Capelli</em>, Canadian Mathematical Bulletin 7 (1964), 431–433. <a href="https://doi.org/10.4153/CMB-1964-042-9" class="uri">https://doi.org/10.4153/CMB-1964-042-9</a> . Theorem 1 proves the composition criterion.</li>
+<li>J. Abbott, <em>Bounds on factors in Z[x]</em>, Journal of Symbolic Computation 50 (2013), 532–563. <a href="https://arxiv.org/abs/0904.3057" class="uri">https://arxiv.org/abs/0904.3057</a> . Theorems 8.1–8.2 give both criteria; Proposition 8.4(c) gives the standard norm obstruction for prime powers.</li>
+</ol>
+<h2 id="laguerre-integral-complete-band-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

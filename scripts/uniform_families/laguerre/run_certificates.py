@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Restore and replay the exact supplied Laguerre finite certificates.
+
+Python standard library only for the positive-parameter theorem; the negative
+triangle additionally needs a C++17 compiler. No network access is used.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic
+
+ROOT = Path(__file__).resolve().parent
+EXPECTED_TARGETS = ("positive2160", "positive1806", "negative1806")
+
+
+def checked_path(value: str) -> PurePosixPath:
+    if not isinstance(value, str) or not value or "\\" in value:
+        raise ValueError(f"Invalid input path: {value!r}")
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts or str(path) != value or value == ".":
+        raise ValueError(f"Invalid input path: {value!r}")
+    return path
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def restore(destination: Path) -> tuple[dict, int]:
+    manifest = json.loads((ROOT / "input-manifest.json").read_text())
+    if manifest.get("schema_version") != 1:
+        raise ValueError("Unsupported manifest version")
+    items = manifest["inputs"]
+    expected = {str(checked_path(item["stored_path"])) for item in items}
+    actual = {path.relative_to(ROOT).as_posix()
+              for path in (ROOT / "inputs").rglob("*") if path.is_file()}
+    if expected != actual or len(expected) != len(items):
+        raise ValueError("Stored input inventory differs from the manifest")
+    paths = set()
+    restored_bytes = 0
+    for item in items:
+        path = checked_path(item["path"])
+        stored_path = checked_path(item["stored_path"])
+        if str(path) in paths:
+            raise ValueError(f"Repeated destination: {path}")
+        paths.add(str(path))
+        if item["compression"] not in {"gzip", "none"}:
+            raise ValueError(f"Unknown compression: {path}")
+        suffix = ".gz" if item["compression"] == "gzip" else ""
+        if str(stored_path) != f"inputs/{path}{suffix}":
+            raise ValueError(f"Unexpected storage path: {stored_path}")
+        stored = ROOT / stored_path
+        if stored.is_symlink() or not stored.resolve().is_relative_to((ROOT / "inputs").resolve()):
+            raise ValueError(f"Input is not a regular file in the input tree: {stored_path}")
+        encoded = stored.read_bytes()
+        if len(encoded) != item["stored_bytes"] or digest(encoded) != item["stored_sha256"]:
+            raise ValueError(f"Stored checksum/length mismatch: {path}")
+        if item["compression"] == "gzip":
+            with gzip.open(stored, "rb") as stream:
+                original = stream.read(item["bytes"] + 1)
+        else:
+            original = encoded
+        if len(original) != item["bytes"] or digest(original) != item["sha256"]:
+            raise ValueError(f"Original checksum/length mismatch: {path}")
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(original)
+        restored_bytes += len(original)
+    return manifest, restored_bytes
+
+
+def run(command: list[str], cwd: Path) -> None:
+    subprocess.run(command, cwd=cwd, check=True)
+
+
+def positive(staged: Path) -> None:
+    arithmetic = staged / "round2/arithmetic"
+    run([sys.executable, "replay_laguerre_certificate_2160.py"], arithmetic)
+
+
+def positive1806(staged: Path, manifest: dict) -> None:
+    source = staged / "uniform/classical/extension_1806"
+    expected_principal = json.loads((source / "verification_report.json").read_text())
+    run([sys.executable, "verify_laguerre_classification.py"], source)
+    principal = json.loads((source / "verification_report.json").read_text())
+    # Runtime is the sole intentionally variable field in the original report.
+    if "elapsed_seconds" not in principal or "elapsed_seconds" not in expected_principal:
+        raise ValueError("The principal 1806 report lacks its expected runtime field")
+    principal.pop("elapsed_seconds")
+    expected_principal.pop("elapsed_seconds")
+    if principal != expected_principal:
+        raise ValueError("Principal 1806 mathematical results differ from the original report")
+    run([sys.executable, "audit_laguerre_independently.py"], source)
+    expected = next(item for item in manifest["inputs"]
+                    if item["path"] == "uniform/classical/extension_1806/independent_audit_report.json")
+    regenerated = (source / "independent_audit_report.json").read_bytes()
+    if len(regenerated) != expected["bytes"] or digest(regenerated) != expected["sha256"]:
+        raise ValueError("Independent 1806 report differs from the supplied record")
+    print("Positive 1806 mathematical report matched; independent report regenerated byte for byte.",
+          flush=True)
+
+
+def negative(staged: Path, compiler: str, manifest: dict) -> None:
+    source = staged / "uniform/combinatorial"
+    binary = staged / "replay_negative_laguerre"
+    run([compiler, "-O2", "-std=c++17", str(source / "replay_negative_laguerre.cpp"),
+         "-o", str(binary)], staged)
+    run([str(binary), str(staged / "uniform/root/negative_laguerre_1806.tsv"), "1806"], staged)
+    run([sys.executable, "negative_laguerre_five.py"], source)
+    expected = next(item for item in manifest["inputs"]
+                    if item["path"] == "uniform/combinatorial/negative_laguerre_five.json")
+    regenerated = (source / "negative_laguerre_five.json").read_bytes()
+    if len(regenerated) != expected["bytes"] or digest(regenerated) != expected["sha256"]:
+        raise ValueError("Five-case regenerated certificate differs from the supplied record")
+    print("Five-case certificate regenerated byte for byte.", flush=True)
+
+
+def main() -> None:
+    if not __debug__ or sys.flags.optimize or "PYTHONOPTIMIZE" in os.environ:
+        raise SystemExit("Run without -O and unset PYTHONOPTIMIZE: assertions are proof checks.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", choices=EXPECTED_TARGETS, action="append",
+                        help="Select a target; repeat to select several (the default is all).")
+    parser.add_argument("--check-inputs", action="store_true",
+                        help="Verify and restore all exact input bytes without running the proofs.")
+    parser.add_argument("--cxx", default="g++", help="C++17 compiler executable (default: g++).")
+    args = parser.parse_args()
+    targets = args.only or list(EXPECTED_TARGETS)
+    compiler = shutil.which(args.cxx) if "negative1806" in targets and not args.check_inputs else None
+    if "negative1806" in targets and not args.check_inputs and compiler is None:
+        raise SystemExit(f"C++17 compiler not found: {args.cxx}")
+    start = monotonic()
+    with TemporaryDirectory(prefix="atlas-laguerre-") as directory:
+        staged = Path(directory)
+        manifest, byte_count = restore(staged)
+        print(f"Verified {len(manifest['inputs'])} inputs ({byte_count} original bytes).", flush=True)
+        if not args.check_inputs:
+            for target in EXPECTED_TARGETS:
+                if target not in targets:
+                    continue
+                print(f"Running {target}…", flush=True)
+                if target == "positive2160":
+                    positive(staged)
+                elif target == "positive1806":
+                    positive1806(staged, manifest)
+                else:
+                    negative(staged, compiler, manifest)
+    print(f"PASS ({monotonic() - start:.3f} seconds).", flush=True)
+
+
+if __name__ == "__main__":
+    main()

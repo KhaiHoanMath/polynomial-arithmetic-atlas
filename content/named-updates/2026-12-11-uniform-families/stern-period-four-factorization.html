@@ -1,0 +1,251 @@
+<span id="stern-period-four-factorization-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 15.</p>
+<h2 id="stern-period-four-factorization-complete-irreducible-factors-for-periodic-stern-indices-of-binary-period-at-most-four">Complete irreducible factors for periodic Stern indices of binary period at most four</h2>
+<h3 id="stern-period-four-factorization-scope-and-comparison-with-the-current-atlas">Scope and comparison with the current Atlas</h3>
+<p>Use the ordinary Stern polynomials <span class="named-equation">\[
+S_0=0,\quad S_1=1,\quad S_{2n}=XS_n,\quad S_{2n+1}=S_n+S_{n+1}.
+\]</span> These are the Klavžar–Milutinović–Petr polynomials, not the distinct Dilcher–Stolarsky zero-one recurrence.</p>
+<p>The Atlas snapshot consulted by the report already gave a complete factorization at octal indices with a power-of-two repetition count, and at the hexadecimal indices \((16^k-1)/5\). The theorem below covers <strong>every repeated binary word of length at most four</strong>, every positive repetition count, and every number of trailing zeroes. It supplies every irreducible factor and its multiplicity. In particular it removes the power-of-two restriction in the octal theorem. No statement is made here about arbitrary Stern indices, and historical priority is not asserted.</p>
+<p>The main new ingredient in the argument is an elementary complete factorization criterion for a quartic over totally real fields. It also proves two entire arithmetic families obtained by rational pullback of real cyclotomic polynomials.</p>
+<h3 id="stern-period-four-factorization-a-complete-quartic-criterion-over-totally-real-fields">1. A complete quartic criterion over totally real fields</h3>
+<p>For a totally real algebraic integer \(t\), write <span class="named-equation">\[
+\operatorname{house}(t)=\max_\sigma |\sigma(t)|.
+\]</span> Let \(K\) be any totally real number field containing \(t\), and set <span class="named-equation">\[
+H_t(Y)=(Y^2+1)^2-tY^3.
+\]</span></p>
+<p><strong>Theorem 1.</strong> If \(\operatorname{house}(t)\le4\), then \(H_t\) is irreducible over \(K\), except precisely when <span class="named-equation">\[
+t=0,\qquad t=\sqrt5,\qquad t=-\sqrt5,\qquad t=4,\qquad t=-4.
+\]</span> At zero the complete factorization is \((Y^2+1)^2\). At \(t=-\sqrt5\), put <span class="named-equation">\[
+b=\frac{3+\sqrt5}{2},\qquad d=\frac{3-\sqrt5}{2}=b^{-1}.
+\]</span> Then <span class="named-equation">\[
+H_{-\sqrt5}(Y)=(Y^2+bY+b)(Y^2-dY+d).                 \tag{1}
+\]</span> At \(t=\sqrt5\), replace \(Y\) by \(-Y\) in (1). The other two factorizations are <span class="named-equation">\[
+H_4=(Y-1)(Y^3-3Y^2-Y-1),
+\]</span> <span class="named-equation">\[
+H_{-4}=(Y+1)(Y^3+3Y^2-Y+1).
+\]</span> Every displayed positive-degree factor is irreducible over every totally real extension of its coefficient field.</p>
+<p><strong>Proof.</strong> First suppose a root \(\alpha\) belongs to \(K\). It is an algebraic unit, since \(H_t\) is monic with constant coefficient one. For every real embedding, put \(u=|\sigma(\alpha)|>0\). The root equation gives <span class="named-equation">\[
+|\sigma(t)|=u+2u^{-1}+u^{-3}.
+\]</span> If \(u<1\), AM–GM applied to the four terms \(u,u^{-1},u^{-1},u^{-3}\) makes the right side at least \(4/u>4\). Thus every conjugate of \(\alpha\) has absolute value at least one. Its unit norm forces every absolute value to equal one. Since \(\alpha\) is real, \(\alpha=1\) or \(-1\), giving exactly \(t=4\) or \(-4\). The displayed cubic cofactors have neither of these roots. If one of these cubics factored over a totally real field, it would have a root there, and the argument just given would force that root to be \(1\) or \(-1\). Hence the cubic cofactors are irreducible in every such field.</p>
+<p>Outside \(t=\pm4\), any reducible quartic must therefore factor into two monic quadratics, <span class="named-equation">\[
+H_t=(Y^2+aY+b)(Y^2+cY+d),\qquad a,b,c,d\in\mathcal O_K.
+\]</span> Integrality follows because all four roots are integral. In every real embedding, all real roots of \(H_t\) have the same sign as \(t\), since \(t=(y^2+1)^2/y^3\). A quadratic factor consequently has either a complex conjugate pair or two real roots of the same sign. Its constant coefficient is positive in either case. Thus \(b,d\) are totally positive. Comparing coefficients gives <span class="named-equation">\[
+a+c=-t,\quad ac+b+d=2,\quad ad+bc=0,\quad bd=1.       \tag{2}
+\]</span> Thus \(d=b^{-1}\), \(c=-a/b^2\), and <span class="named-equation">\[
+a^2=b(b-1)^2.                                        \tag{3}
+\]</span> If \(b=1\), then \(a=c=0\), hence \(t=0\). Otherwise set <span class="named-equation">\[
+u=\frac a{b-1}\in K.
+\]</span> Equation (3) gives \(u^2=b\). Both \(u\) and \(u^{-1}\) are algebraic integers, since their squares are the units \(b,b^{-1}\). Therefore <span class="named-equation">\[
+v=u-u^{-1}\in\mathcal O_K.
+\]</span> Using (2), <span class="named-equation">\[
+-t=a+c=(u-u^{-1})^2(u+u^{-1})=v^2(u+u^{-1}).          \tag{4}
+\]</span> In every real embedding, <span class="named-equation">\[
+|\sigma(t)|=|\sigma(v)|^2\sqrt{\sigma(v)^2+4}.
+\]</span> If \(|\sigma(v)|\ge\sqrt2\), the right side is at least \(2\sqrt6>4\). Thus every conjugate of \(v\) has absolute value strictly less than \(\sqrt2\). If \(v\ne0\), the algebraic integer \(v^2-1\) consequently has every conjugate in \((-1,1)\); its integer norm forces it to be zero. Hence \(v=0,1\), or \(-1\). The case \(v=0\) gives \(u^2=1\), contradicting \(b\ne1\). In the other cases, (4) gives \(t^2=5\).</p>
+<p>Conversely, (1) is an exact multiplication, using \(bd=1\), \(b+d=3\), and \(b-d=\sqrt5\). Its quadratic discriminants are \(b(b-4)\) and \(d(d-4)\). Both are negative under both embeddings of \(\mathbb Q(\sqrt5)\), since \(0<b,d<4\). Thus they cannot be squares in a totally real extension. The same holds after replacing \(Y\) by \(-Y\). At zero, \(Y^2+1\) is irreducible over every real field. This proves every assertion. \(\square\)</p>
+<p>In particular, <strong>every nonzero totally real algebraic integer of house at most two gives an irreducible quartic</strong>. This is the only range needed for the Stern applications. The quartic argument uses only integral factor coefficients, coefficient comparison, and integer norms.</p>
+<h3 id="stern-period-four-factorization-a-cubic-criterion-for-cyclotomic-traces">2. A cubic criterion for cyclotomic traces</h3>
+<p>Put <span class="named-equation">\[
+T(Y)=Y^3+Y^2+2Y+1,
+\qquad J_t(Y)=T(Y)-tY^2.
+\]</span></p>
+<p><strong>Theorem 2.</strong> Let \(t\) be a totally real algebraic integer with \(\operatorname{house}(t)\le2\). Over every totally real number field containing \(t\), the cubic \(J_t\) is irreducible except precisely at \(t=-1\), where <span class="named-equation">\[
+J_{-1}(Y)=(Y+1)(Y^2+Y+1).                            \tag{5}
+\]</span> The quadratic in (5) remains irreducible over every totally real field.</p>
+<p><strong>Proof.</strong> Suppose \(\alpha\) is a root in such a field. It is an algebraic integer. We first bound every real root of every conjugate cubic. For \(-2\le t\le2\) and \(y\ge0\), <span class="named-equation">\[
+J_t(y)\ge y^3-y^2+2y+1=y(y^2-y+2)+1>0.
+\]</span> For \(y\le-5/2\), <span class="named-equation">\[
+J_t(y)\le y^3+3y^2+2y+1<0.
+\]</span> The last cubic equals \(-7/8\) at \(-5/2\) and has positive derivative on \(( -\infty,-5/2]\). Thus <span class="named-equation">\[
+-5/2<\sigma(\alpha)<0
+\]</span> for every embedding. Hence the algebraic integer \(\beta=\alpha+1\) has every conjugate in \((-3/2,1)\).</p>
+<p>The elementary Kronecker argument now applies. If \(z+z^{-1}=\beta\), then \(z\) is an algebraic integer and all its conjugates have absolute value one. Kronecker’s theorem makes \(z\) a root of unity, so \(\beta=\zeta+\zeta^{-1}\). If \(d\) is the order of \(\zeta\), the stated interval excludes \(d=1,2,5,6\): the corresponding conjugates include respectively \(2,-2\), \(-(1+\sqrt5)/2\), and \(1\). It excludes every \(d\ge7\), since \(2\cos(2\pi/d)>1\) is a conjugate. Only \(d=3,4\) remain, giving \(\beta=-1,0\), or \(\alpha=-2,-1\).</p>
+<p>The root \(-2\) would give \(t=-7/4\), impossible for an algebraic integer. The root \(-1\) gives exactly \(t=-1\), and (5) follows by division. A reducible cubic has a linear factor, completing the proof. \(\square\)</p>
+<h3 id="stern-period-four-factorization-three-complete-rational-pullbacks-of-real-cyclotomic-polynomials">3. Three complete rational pullbacks of real cyclotomic polynomials</h3>
+<p>For \(d\ge3\), let <span class="named-equation">\[
+\Psi_d(Z)=\prod_{a\in(\mathbb Z/d\mathbb Z)^\times/\{\pm1\}}
+\bigl(Z-\zeta_d^a-\zeta_d^{-a}\bigr),\qquad
+\delta_d=\varphi(d)/2.
+\]</span> Cyclotomic conjugacy proves that \(\Psi_d\in\mathbb Z[Z]\) is monic irreducible of degree \(\delta_d\), and <span class="named-equation">\[
+\Phi_d(X)=X^{\delta_d}\Psi_d(X+X^{-1}).                \tag{6}
+\]</span> Define three polynomials <span class="named-equation">\[
+\begin{aligned}
+C_d(X)&=X^{3\delta_d}
+\Psi_d\!\left(\frac{(X^2+1)^2}{X^3}\right),\\
+B_d(X)&=X^{3\delta_d}
+\Psi_d\!\left(\frac{(X+1)^4}{X^3}-2\right),\\
+E_d(X)&=X^{2\delta_d}
+\Psi_d\!\left(\frac{T(X)}{X^2}\right).
+\end{aligned}                                      \tag{7}
+\]</span> These are monic integral polynomials, with constant coefficient one, of degrees respectively \(4\delta_d,4\delta_d,3\delta_d\).</p>
+<p><strong>Theorem 3.</strong> For every integer \(d\ge3\):</p>
+<ol type="1">
+<li>\(C_d\) is irreducible over \(\mathbb Q\), except at \(d=4\), where \(C_4=(X^2+1)^2\).</li>
+<li>\(B_d\) is irreducible over \(\mathbb Q\), with no exceptions.</li>
+<li>\(E_d\) is irreducible over \(\mathbb Q\), except at \(d=3\), where \(E_3=(X+1)\Phi_3(X)\).</li>
+</ol>
+<p><strong>Proof for \(C_d\) and \(E_d\).</strong> Let \(t=\zeta_d+\zeta_d^{-1}\), \(K=\mathbb Q(t)\). All conjugates of \(t\) lie in \((-2,2)\); \(t=0\) exactly at \(d=4\), and \(t=-1\) exactly at \(d=3\). Theorem 1 proves irreducibility of \(H_t\) over \(K\) in the first nonexceptional case. If \(\alpha\) is a root, then <span class="named-equation">\[
+t=\frac{(\alpha^2+1)^2}{\alpha^3}\in\mathbb Q(\alpha).
+\]</span> Thus \([\mathbb Q(\alpha):\mathbb Q]=4\delta_d\), exactly the degree of \(C_d\); the norm product in (7) is irreducible. The same argument, using Theorem 2 and \(t=T(\alpha)/\alpha^2\), proves the assertion for \(E_d\). The exceptional factorizations are direct.</p>
+<p><strong>Proof for \(B_d\).</strong> The exact trace identities are <span class="named-equation">\[
+\Psi_d(Z^2-2)=
+\begin{cases}
+\Psi_{2d}(Z),&2\mid d,\\
+\Psi_d(Z)\Psi_{2d}(Z),&2\nmid d.
+\end{cases}                                       \tag{8}
+\]</span> They follow by squaring a primitive root of unity and comparing degrees and monic leading coefficients. Consequently <span class="named-equation">\[
+B_d(Y^2)=
+\begin{cases}
+C_{2d}(Y),&2\mid d,\\
+C_d(Y)C_{2d}(Y),&2\nmid d.
+\end{cases}                                       \tag{9}
+\]</span> If \(d\) is even, \(2d\ge8\), so \(C_{2d}\) is irreducible and therefore so is \(B_d\). If \(d\) is odd, the two factors in (9) are irreducible, distinct, and satisfy <span class="named-equation">\[
+C_d(-Y)=C_{2d}(Y).                                  \tag{10}
+\]</span> They are distinct because a common nonzero root would give a trace of both a primitive \(d\)-th and a primitive \(2d\)-th root of unity. Equality of traces identifies roots up to inversion, which is impossible for different orders. Thus neither factor is even. A proper factorization of \(B_d(X)\) would yield a proper even factor of \(B_d(Y^2)\), whereas its only two nonconstant proper monic factors are the non-even polynomials in (10). This contradiction proves irreducibility in every remaining case. \(\square\)</p>
+<p>Equation (9) also gives the <strong>complete factorization of every square composition \(B_d(Y^2)\)</strong>: it is irreducible for even \(d\), and has exactly two displayed irreducible factors for odd \(d\).</p>
+<h3 id="stern-period-four-factorization-transfer-matrices-for-every-repeated-binary-word">4. Transfer matrices for every repeated binary word</h3>
+<p>Put <span class="named-equation">\[
+M_0=\begin{pmatrix}X&0\\1&1\end{pmatrix},\qquad
+M_1=\begin{pmatrix}1&1\\0&X\end{pmatrix}.
+\]</span> Then <span class="named-equation">\[
+\binom{S_{2n}}{S_{2n+1}}=M_0\binom{S_n}{S_{n+1}},
+\qquad
+\binom{S_{2n+1}}{S_{2n+2}}=M_1\binom{S_n}{S_{n+1}}.
+\]</span> For a binary word of length \(r\) representing \(b\), with leading zeroes permitted, let \(M_b\) be the corresponding product of these matrices in the order in which the digits act. Repeating the word \(k\) times gives the integer <span class="named-equation">\[
+n=bN_{r,k},\qquad N_{r,k}=\frac{2^{rk}-1}{2^r-1}.
+\]</span> Define the Lucas polynomials <span class="named-equation">\[
+U_0(A,B)=0,\quad U_1(A,B)=1,\quad
+U_{k+1}(A,B)=A U_k(A,B)-B U_{k-1}(A,B).
+\]</span> Cayley–Hamilton gives <span class="named-equation">\[
+M_b^k=U_k(\operatorname{tr}M_b,X^r)M_b
+-X^r U_{k-1}(\operatorname{tr}M_b,X^r)I.
+\]</span> Since \((S_0,S_1)^t=(0,1)^t\) and the upper-right entry of \(M_b\) is \(S_b\), we obtain the exact identity <span class="named-equation">\[
+\boxed{
+S_{2^h bN_{r,k}}(X)=X^h S_b(X)
+U_k(\operatorname{tr}M_b,X^r).
+}                                                   \tag{11}
+\]</span> This is valid for every \(h\ge0\), every positive \(r,k\), and \(1\le b<2^r\). The rest of the proof completely factors its Lucas term when \(r\le4\).</p>
+<h3 id="stern-period-four-factorization-all-octal-repetition-counts">5. All octal repetition counts</h3>
+<p>For \(r=3\), all six digits \(b=1,\ldots,6\) have <span class="named-equation">\[
+\operatorname{tr}M_b=(X+1)^2=:A,
+\qquad \det M_b=X^3.
+\]</span> The elementary cyclotomic factorization of a Lucas polynomial gives <span class="named-equation">\[
+U_k(A,B)=A^{[2\mid k]}
+\prod_{\substack{d\mid k\\d\ge3}}
+B^{\delta_d}\Psi_d(A^2/B-2).                         \tag{12}
+\]</span> One can prove (12) by taking \(A=\alpha+\beta\), \(B=\alpha\beta\): then \(U_k=(\alpha^k-\beta^k)/(\alpha-\beta)\); the primitive \(d\)-th roots occurring in \(\alpha/\beta\) give each displayed factor. Both sides are polynomial identities, so this argument proves them without any specialization restriction.</p>
+<p>Substituting \(A=(X+1)^2\), \(B=X^3\), and using Theorem 3 gives the complete factorization <span class="named-equation">\[
+\boxed{
+S_{2^h b(8^k-1)/7}(X)=
+X^h S_b(X)(X+1)^{2[2\mid k]}
+\prod_{\substack{d\mid k\\d\ge3}}B_d(X),
+\quad 1\le b\le6.
+}                                                   \tag{13}
+\]</span> Every \(B_d\) in (13) is irreducible and occurs once. Distinct \(d\) give distinct factors, since their defining values \((X+1)^4/X^3-2\) are disjoint primitive trace sets. No \(B_d\) has a root at \(0,-1,-1/2\), so there is no overlap with the elementary prefactors \(S_b\).</p>
+<p>The elementary prefactors are <span class="named-equation">\[
+S_1=1,\quad S_2=X,\quad S_3=X+1,\quad S_4=X^2,
+\quad S_5=2X+1,\quad S_6=X(X+1).
+\]</span> Thus (13) specifies all multiplicities explicitly. At the remaining octal digit \(b=7\), <span class="named-equation">\[
+S_{2^h(8^k-1)}=X^h\frac{X^{3k}-1}{X-1}
+=X^h\prod_{\substack{d\mid3k\\d>1}}\Phi_d(X).
+\]</span></p>
+<p>In particular, <span class="named-equation">\[
+\boxed{S_{(8^k-1)/7}\text{ is irreducible over }\mathbb Q
+\quad\Longleftrightarrow\quad k\text{ is an odd prime}.}
+\]</span> Here \(k=1\) gives the unit. Every even \(k\) has the displayed double factor \(X+1\); every odd composite \(k\) has at least two distinct factors \(B_d\). At an odd prime \(k\), the whole polynomial is the single irreducible \(B_k\).</p>
+<p>For \(k=2^J\), (13) specializes to the existing Atlas factorization, with its factors of degrees \(4,8,\ldots,2^J\). Formula (13) covers all other repetition counts as well.</p>
+<h3 id="stern-period-four-factorization-all-hexadecimal-words-the-cubic-class">6. All hexadecimal words: the cubic class</h3>
+<p>For length four, the trace of the word matrix is one of the following:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Digits \(b\)</th>
+<th>Trace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>\(1,2,4,7,8,11,13,14\)</td>
+<td>\(T=X^3+X^2+2X+1\)</td>
+</tr>
+<tr class="even">
+<td>\(3,6,9,12\)</td>
+<td>\(T_B=3X^2+2X+1\)</td>
+</tr>
+<tr class="odd">
+<td>\(5,10\)</td>
+<td>\(T_C=2X^2+4X+1\)</td>
+</tr>
+</tbody>
+</table>
+<p>Each determinant is \(X^4\). Direct multiplication of the sixteen possible word matrices verifies the table; it also follows by grouping cyclic words and interchanging their zero and one digits.</p>
+<p>For any \(A\), the factorization with square determinant is <span class="named-equation">\[
+U_k(A,X^4)=
+\prod_{\substack{d\mid2k\\d>2}}
+X^{2\delta_d}\Psi_d(A/X^2).                         \tag{14}
+\]</span> Indeed the roots in the trace coordinate are exactly \(2\cos(\pi j/k)\), \(1\le j<k\); their primitive orders are all \(d>2\) dividing \(2k\).</p>
+<p>For the first row of the table, (14), (5), and Theorem 3 give <span class="named-equation">\[
+\boxed{
+S_{2^h b(16^k-1)/15}(X)=X^h S_b(X)
+\bigl((X+1)\Phi_3(X)\bigr)^{[3\mid k]}
+\prod_{\substack{d\mid2k\\d>2, d\ne3}}E_d(X).
+}                                                   \tag{15}
+\]</span> Every \(E_d\) in the product is irreducible. Its degree is \(3\varphi(d)/2\), and its constant coefficient is one. Distinct indices give disjoint primitive trace sets and hence distinct factors. The exception in (15) is complete. In particular the single-digit family \(S_{(16^k-1)/15}\) is irreducible exactly at \(k=2\).</p>
+<h3 id="stern-period-four-factorization-the-remaining-hexadecimal-classes-and-smaller-periods">7. The remaining hexadecimal classes and smaller periods</h3>
+<p>Define the irreducible rational transforms <span class="named-equation">\[
+A_d(X)=X^{\delta_d}\Psi_d(2+X^{-1}),\qquad d\ge3.
+\]</span> They are integral, have constant coefficient one, and are irreducible over \(\mathbb Q\), since a fractional-linear substitution preserves irreducibility. For \(r=2\), digits \(b=1,2\) have trace \(1+2X\) and determinant \(X^2\). Hence <span class="named-equation">\[
+S_{2^h b(4^k-1)/3}
+=X^hS_b(X)\prod_{\substack{d\mid2k\\d>2}}A_d(X).
+                                                               \tag{16}
+\]</span></p>
+<p>For the hexadecimal trace \(T_C=(1+2X)^2-2X^2\), the Lucas doubling identity gives <span class="named-equation">\[
+U_k(T_C,X^4)=\frac{U_{2k}(1+2X,X^2)}{1+2X}
+=\prod_{\substack{d\mid4k\\d>2, d\ne4}}A_d(X),     \tag{17}
+\]</span> because \(A_4=2X+1\). Substitution of (17) in (11) covers both digits \(b=5,10\) completely.</p>
+<p>For the trace \(T_B\), define sine-orbit polynomials as follows. For odd \(d>1\), let <span class="named-equation">\[
+\Gamma_d(Z)=\prod_{a\in(\mathbb Z/d\mathbb Z)^\times}
+\bigl(Z-(\zeta_d^a-\zeta_d^{-a})\bigr),
+\quad \epsilon_d=\varphi(d).
+\]</span> For \(4\mid d\), \(d\ge8\), use the same product with the pairs \(a\sim d/2-a\) identified, and put \(\epsilon_d=\varphi(d)/2\). The values in each product are distinct. To see this, if \(z-z^{-1}=w-w^{-1}\), then \(w=z\) or \(w=-z^{-1}\). For odd \(d\), the latter has order \(2d\), so no identification occurs within the primitive \(d\)-th roots. For \(4\mid d\), it has the same order and gives exactly the stated two-element pairing. Galois conjugacy now proves that each \(\Gamma_d\) is monic integral irreducible of degree \(\epsilon_d\).</p>
+<p>Put <span class="named-equation">\[
+G_d(X)=X^{\epsilon_d}\Gamma_d(1+X^{-1}).
+\]</span> Every \(G_d\) is irreducible over \(\mathbb Q\), again by the fractional-linear substitution. Since \(\Gamma_d\) has purely imaginary nonzero roots, \(\Gamma_d(1)\ne0\); thus no degree is lost, and \(G_d\) has constant coefficient one.</p>
+<p>The exact remaining factorization is <span class="named-equation">\[
+\boxed{
+U_k(T_B,X^4)=
+\prod_{\substack{d\mid k\\d>1\ \mathrm{odd}}}G_d(X)
+\prod_{\substack{d\mid4k\\4\mid d,\ d\ge8}}G_d(X).
+}                                                   \tag{18}
+\]</span> To prove it, write \(Z=1+X^{-1}\). Then \(T_B/X^2=Z^2+2\). The roots of (14) therefore satisfy <span class="named-equation">\[
+Z=\eta-\eta^{-1},\qquad \eta^{4k}=1,
+\qquad \eta\notin\{1,-1,i,-i\}.
+\]</span> The involution \(\eta\mapsto-\eta^{-1}\) identifies exactly two roots in each fiber. Odd orders \(d\) and orders \(2d\) give the same orbit; choose its odd representative, necessarily dividing \(k\). Orders divisible by four and at least eight give their separate orbits. These are precisely the two products in (18). Both sides have the same roots, degree, and constant coefficient one, proving the identity. Putting (18) into (11) treats all four digits \(b=3,6,9,12\).</p>
+<p>Finally, an all-one word has index \(2^{rk}-1\), and <span class="named-equation">\[
+S_{2^h(2^{rk}-1)}=X^h\frac{X^{rk}-1}{X-1}
+=X^h\prod_{\substack{d\mid rk\\d>1}}\Phi_d(X).       \tag{19}
+\]</span> This covers \(r=1\) and the remaining digit in each larger period.</p>
+<p>For complete multiplicities the elementary initial polynomials are <span class="named-equation">\[
+\begin{array}{c|lc|l}
+b&S_b&b&S_b\\\hline
+1&1&2&X\\
+3&X+1&4&X^2\\
+5&2X+1&6&X(X+1)\\
+7&X^2+X+1&8&X^3\\
+9&(X+1)^2&10&X(2X+1)\\
+11&X^2+3X+1&12&X^2(X+1)\\
+13&2X^2+2X+1&14&X(X^2+X+1)\\
+15&(X+1)(X^2+1)&&
+\end{array}
+\]</span> The quadratic factors in this table are irreducible, by their discriminants \(-3,5,-4,-4\), as applicable. Equations (13), (15)–(19), together with this table, are a complete factorization for every index \(2^h b(2^{rk}-1)/(2^r-1)\), with \(1\le r\le4\), \(h\ge0\), \(k\ge1\), and \(1\le b<2^r\).</p>
+<h3 id="stern-period-four-factorization-verification-ingredients-and-attribution">8. Verification, ingredients, and attribution</h3>
+<p>The infinite assertions follow from Theorems 1–3 and the exact transfer and cyclotomic identities, not from numerical tests. The elementary Kronecker theorem is used only in the cubic argument. The quartic proof uses integral factor coefficients, coefficient comparison, and the integer norm, and requires no cyclotomic-integer classification theorem.</p>
+<p>The companion standard-library script <code>verify_periodic_stern.py</code> checks all 26 word matrices for lengths at most four and 312 exact transfer identities (twelve repetition counts per word). It also gives independently replayable Rabin certificates for the small octal blocks \(B_3,B_5,B_7\) at primes \(2,17,2\). These three certificates are optional diagnostics; the uniform proof above has no finite exceptions that depend on them. In addition, it checks 120 exact factorization identities, consisting of all five product formulas at repetition counts \(1\le k\le24\), and 46 square-composition identities (9) for \(3\le d\le48\).</p>
+<p>The Stern recurrence and the distinction between the two named Stern families are standard. The current Atlas’s prior dyadic-octal and hexadecimal theorem is retained in its stated scope. The present proof supplies the additional all-repetition theorem and the full period-four classification. Historical priority for these deductions has not been established by the focused literature search.</p>
+<p>Primary background:</p>
+<ul>
+<li>S. Klavžar, U. Milutinović and C. Petr, <em>Stern polynomials</em>, Advances in Applied Mathematics 39 (2007), 86–95, the defining ordinary recurrence.</li>
+<li>K. Dilcher, M. Kidwai and H. Tomkins, <em>Zeros and irreducibility of Stern polynomials</em>, Publicationes Mathematicae Debrecen 90 (2017), 407–433. <a href="https://publi.math.unideb.hu/paper/2146/download/10_5486_PMD_2017_7620.pdf" class="uri">https://publi.math.unideb.hu/paper/2146/download/10_5486_PMD_2017_7620.pdf</a></li>
+<li>The Atlas’s ordinary Stern row and its linked periodic-index proof, <a href="../../named-polynomials.html#item-stern-polynomials-klavzarmilutinovicpetr" class="uri">../../named-polynomials.html#item-stern-polynomials-klavzarmilutinovicpetr</a></li>
+</ul>
+<h2 id="stern-period-four-factorization-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

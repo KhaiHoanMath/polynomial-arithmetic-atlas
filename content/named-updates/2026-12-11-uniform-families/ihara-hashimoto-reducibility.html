@@ -1,0 +1,44 @@
+<span id="ihara-hashimoto-reducibility-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 19.</p>
+<h2 id="ihara-hashimoto-reducibility-ihara-reciprocals-and-hashimoto-polynomials-the-whole-graph-family">Ihara reciprocals and Hashimoto polynomials: the whole graph family</h2>
+<p>This short observation settles the irreducibility question for the entire Ihara–Hashimoto entry, although it does not factor all of its residual polynomials or determine their Galois groups.</p>
+<p>Let \(G\) be a finite undirected graph, and replace each edge by its two oriented arcs. Reversal has no fixed arc. The argument allows parallel edges; a loop, if present, is also represented by its two orientations. Let \(B_G\) be the nonbacktracking matrix: <span class="named-equation">\[
+ (B_G)_{e,f}=
+ \begin{cases}
+ 1,&\text{the head of }e\text{ is the tail of }f,\ f\ne\bar e,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]</span> Set <span class="named-equation">\[
+ I_G(u)=\det(I-uB_G),\qquad
+ H_G(X)=\det(XI-B_G).
+\]</span></p>
+<p><strong>Theorem.</strong></p>
+<ol type="1">
+<li>If \(G\) is a forest, \(I_G=1\). If \(G\) contains a cycle, then \((1-u)^2\) divides \(I_G\).</li>
+<li>If \(G\) has at least one edge, \(H_G\) is reducible over \(\mathbb Q\). If it has no edges, \(H_G=1\).</li>
+</ol>
+<p>Consequently no nonconstant Ihara reciprocal in this full graph family is irreducible. The same holds for every positive-degree Hashimoto characteristic polynomial.</p>
+<h3 id="ihara-hashimoto-reducibility-proof">Proof</h3>
+<p>The matrices decompose by connected components, so their determinants multiply. We first work with a connected component.</p>
+<p>Deleting a leaf and its incident edge does not change \(I_G\). To see this directly, let \(e\) point into the leaf. The \(e\)th row of \(B_G\) is zero, and the \(\bar e\)th column is zero. Expanding the determinant of \(I-uB_G\) successively along the corresponding row and column deletes both arcs and contributes factors equal to one. Repeating this pruning proves \(I_G=1\) for every forest.</p>
+<p>Write \(g=|E|-|V|+1\) for the cycle rank of a connected component. If \(g=1\), pruning its leaves leaves a single cycle of length \(\ell\ge1\). Its two orientations give two disjoint directed cycles for the nonbacktracking operator. Thus <span class="named-equation">\[
+ I_G(u)=(1-u^\ell)^2,
+\]</span> and in particular \((1-u)^2\) divides it.</p>
+<p>Suppose \(g\ge2\). Consider functions \(f\) on the oriented arcs satisfying <span class="named-equation">\[
+ f(\bar e)=-f(e),\qquad
+ \sum_{\operatorname{tail}(e)=v}f(e)=0
+ \quad\text{for each vertex }v.
+\]</span> This is the space of circulations on the graph. Choose one orientation for each edge. The vertex-edge incidence matrix of a connected graph has rank \(|V|-1\) over \(\mathbb Q\), so the circulation space has dimension \(|E|-|V|+1=g\). Loops have zero incidence columns and are counted correctly by this formula.</p>
+<p>For every such circulation and every arc \(e\), <span class="named-equation">\[
+ (B_Gf)(e)
+ =\sum_{\operatorname{tail}(f')=\operatorname{head}(e),\ f'\ne\bar e}f(f')
+ =-f(\bar e)=f(e).
+\]</span> Thus the eigenvalue one has geometric multiplicity at least \(g\ge2\). Its algebraic multiplicity is at least two, proving \((1-u)^2\mid I_G(u)\).</p>
+<p>For disconnected graphs, any cyclic component supplies the same factor. This proves the first assertion in every case.</p>
+<p>Finally, if \(m=|E|\), then <span class="named-equation">\[
+ H_G(X)=X^{2m}I_G(1/X).
+\]</span> If \(G\) is a forest with an edge, this is \(X^{2m}\), with \(2m\ge2\). Otherwise the cyclic-component argument gives \((X-1)^2\mid H_G(X)\). In both cases the characteristic polynomial is reducible. The zero-edge case has an empty matrix and determinant one. \(\square\)</p>
+<h3 id="ihara-hashimoto-reducibility-relation-to-the-atlas-and-the-literature">Relation to the Atlas and the literature</h3>
+<p>Before this integration, the Atlas entry recorded reducibility for cycles, complete graphs, and complete bipartite graphs. The proof above gives the same conclusion for <strong>every</strong> finite undirected graph and identifies the forest unit case. This is an elementary completion of the irreducibility column; the residual factorization and Galois-group questions remain distinct.</p>
+<p>For the standard determinant interpretation and examples, see H. Bass, <em>The Ihara–Selberg zeta function of a tree lattice</em>, International Journal of Mathematics <strong>3</strong> (1992), 717–797, DOI <a href="https://doi.org/10.1142/S0129167X92000357" class="uri">https://doi.org/10.1142/S0129167X92000357</a>. A recent primary exposition is M. Chico, T. W. Mattman, and A. Richards, <em>Ihara zeta functions for some simple graph families</em>, arXiv:2501.00639, <a href="https://arxiv.org/abs/2501.00639" class="uri">https://arxiv.org/abs/2501.00639</a>. The proof here does not require the Bass determinant formula. No historical-priority assertion is made.</p>
+<h2 id="ihara-hashimoto-reducibility-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

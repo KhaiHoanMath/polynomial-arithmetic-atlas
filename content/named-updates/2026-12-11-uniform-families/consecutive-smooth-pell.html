@@ -1,0 +1,79 @@
+<span id="consecutive-smooth-pell-theorem"></span>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 4.</p>
+<h2 id="consecutive-smooth-pell-an-independent-finite-derivation-of-the-consecutive-43-smooth-bound">An independent finite derivation of the consecutive 43-smooth bound</h2>
+<p>The Laguerre proof uses the exact implication <span class="named-equation">\[
+P(N(N-1))\le43\quad\Longrightarrow\quad N\le421\,138\,799\,640.
+\tag{1}
+\]</span> Here \(P\) denotes the largest prime factor. The accompanying computation derives (1) from a published finite reduction, without assuming the bound, a search cutoff, or the accuracy of a historical exhaustive table.</p>
+<h3 id="consecutive-smooth-pell-the-published-finite-reduction">1. The published finite reduction</h3>
+<p>Let <span class="named-equation">\[
+\mathcal P=\{2,3,5,7,11,13,17,19,23,29,31,37,41,43\}
+\]</span> and let \(Q\) consist of all positive integers with prime factors in \(\mathcal P\). Lehmer’s Theorem 1 in <em>On a problem of Størmer</em>, Illinois Journal of Mathematics <strong>8</strong> (1964), 57–79, gives the following exact finite reduction.</p>
+<p>For each squarefree product \(\Delta\) of primes in \(\mathcal P\), including \(1\) but excluding \(2\), let <span class="named-equation">\[
+x_1+y_1\sqrt{2\Delta}
+\]</span> be the least positive solution of \(x^2-2\Delta y^2=1\), and define <span class="named-equation">\[
+x_m+y_m\sqrt{2\Delta}=(x_1+y_1\sqrt{2\Delta})^m.
+\]</span> Every consecutive pair \(N-1,N\in Q\) has <span class="named-equation">\[
+N=\frac{x_m+1}{2}
+\]</span> for one of these \(2^{14}-1=16383\) values of \(\Delta\), with \(1\le m\le22\) and \(y_m\in Q\). Conversely each such solution gives a consecutive pair. The finite limit is \(\max(3,(43+1)/2)=22\). This is the theorem used; its previously tabulated outputs are not assumptions.</p>
+<h3 id="consecutive-smooth-pell-exact-computation-of-all-fundamental-solutions">2. Exact computation of all fundamental solutions</h3>
+<p>The first implementation generates all squarefree products by successively either inserting or omitting each prime. Unique prime factorization makes the list exhaustive and nonredundant. The excluded value \(\Delta=2\) is the only one for which \(2\Delta\) is a square.</p>
+<p>For \(D=2\Delta\), write \(a_0=\lfloor\sqrt D\rfloor\). The usual complete-quotient recursion is <span class="named-equation">\[
+m_{i+1}=d_i a_i-m_i,
+\qquad d_{i+1}=\frac{D-m_{i+1}^2}{d_i},
+\qquad a_{i+1}=\left\lfloor\frac{a_0+m_{i+1}}{d_{i+1}}\right\rfloor,
+\]</span> starting from \((m_0,d_0,a_0)=(0,1,a_0)\). It uses integers only. The period ends when \(a_L=2a_0\). If \(L\) is even, the fundamental Pell solution is the convergent of index \(L-1\); if \(L\) is odd, it is the convergent of index \(2L-1\). This standard continued-fraction theorem determines the least solution, not merely some solution. The code also verifies \(x_1^2-Dy_1^2=1\) exactly.</p>
+<p>The second implementation does not use the period-parity termination rule. It updates continued-fraction convergents until their Pell residual is exactly 1. The first such convergent gives the fundamental positive solution. It generates the squarefree inputs recursively, independently of the first implementation’s iterative subset construction.</p>
+<p>For every fundamental solution, the next multiples are obtained from <span class="named-equation">\[
+x_{m+1}=x_1x_m+Dy_1y_m,
+\qquad y_{m+1}=y_1x_m+x_1y_m.
+\]</span> Membership in \(Q\) is determined by removing every power of the fourteen permitted primes and checking whether the residual equals 1. This needs no factorization of the remaining integer. If \(y_1\notin Q\), all multiples are discarded, because \(y_1\mid y_m\); that divisibility follows directly from the recurrence. Otherwise every index \(1\le m\le22\) is tested. No inequality involving \(N\) is imposed anywhere.</p>
+<h3 id="consecutive-smooth-pell-outputs-and-independent-agreement">3. Outputs and independent agreement</h3>
+<p>The two implementations both give:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Exact quantity</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pell equations solved</td>
+<td style="text-align: right;">16383</td>
+</tr>
+<tr class="even">
+<td>Fundamental solutions with \(y_1\in Q\)</td>
+<td style="text-align: right;">1021</td>
+</tr>
+<tr class="odd">
+<td>Consecutive pairs</td>
+<td style="text-align: right;">1153</td>
+</tr>
+<tr class="even">
+<td>Largest endpoint \(N\)</td>
+<td style="text-align: right;">421138799640</td>
+</tr>
+<tr class="odd">
+<td>Largest continued-fraction period in this implementation</td>
+<td style="text-align: right;">36536</td>
+</tr>
+</tbody>
+</table>
+<p>Their complete pair lists and witnesses agree byte for byte. Each witness is <span class="named-equation">\[
+(N,\Delta,m,x_1,y_1),
+\]</span> so an individual pair can be checked by a single Pell recurrence. The largest pair can also be checked directly from <span class="named-equation">\[
+421\,138\,799\,640=2^3 3^5\cdot5\cdot13^4\cdot37\cdot41,
+\]</span> <span class="named-equation">\[
+421\,138\,799\,639=17\cdot19\cdot23^2\cdot31\cdot43^3.
+\]</span> The computation establishes that no other pair exceeds it. Together with Lehmer’s finite-reduction theorem, this proves (1).</p>
+<p>The complete quotient-period list has SHA-256 digest</p>
+<pre><code>dcd8e09987331bd93737bcd085aa907104306b4d909f09c6007d946392bdcbae</code></pre>
+<p>The digest is only a comparison aid; the mathematical verification uses every exact integer computation, not a hash assumption.</p>
+<h3 id="consecutive-smooth-pell-reproduction">4. Reproduction</h3>
+<p>All commands use only Python’s standard library and should be run from the directory containing the files. Do not use <code>python -O</code>, because assertions form part of the checker.</p>
+<div class="sourceCode" id="consecutive-smooth-pell-cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="consecutive-smooth-pell-cb3-1"><a href="#consecutive-smooth-pell-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> lehmer_pell_replay_43.py <span class="at">--output</span> pell43_certificate</span>
+<span id="consecutive-smooth-pell-cb3-2"><a href="#consecutive-smooth-pell-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> lehmer_pell_replay_43.py <span class="at">--method</span> residual <span class="at">--verify</span> pell43_certificate</span></code></pre></div>
+<p>The first run took about 9 seconds in this workspace. <code>replay_laguerre_certificate_2160.py</code> automatically runs the second computation and verifies every stored pair and witness before checking the Laguerre certificates. Thus the full replay independently re-establishes the smooth bound as well as the irreducibility certificates.</p>
+<p>The published dependency is Lehmer’s Theorem 1, not his Tables A or I. Primary source: <a href="https://doi.org/10.1215/ijm/1256067456" class="uri">https://doi.org/10.1215/ijm/1256067456</a> .</p>
+<h2 id="consecutive-smooth-pell-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

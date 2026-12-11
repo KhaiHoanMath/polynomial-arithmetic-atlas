@@ -87,7 +87,7 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
                for source in sorted((ROOT / "scripts/continuation_families").rglob("*"))
                if source.is_file() and "__pycache__" not in source.parts)
 REMOVED.append("scripts/continuation-editions.mjs")
-for directory in ("scripts/completed_families", "scripts/whole_families", "scripts/further_families",
+for directory in ("scripts/completed_families", "scripts/whole_families", "scripts/further_families", "scripts/uniform_families",
                   "literature/manuscripts"):
     REMOVED.extend(source.relative_to(ROOT).as_posix()
                    for source in sorted((ROOT / directory).rglob("*"))
@@ -98,7 +98,10 @@ REMOVED.extend(("scripts/completed-family-editions.mjs",
                 "scripts/render-whole-family-manuscripts.py",
                 "scripts/further-family-editions.mjs",
                 "scripts/further-family-chapters.json",
-                "scripts/render-further-family-manuscripts.py"))
+                "scripts/render-further-family-manuscripts.py",
+                "scripts/uniform-family-editions.mjs",
+                "scripts/uniform-family-chapters.json",
+                "scripts/render-uniform-family-manuscripts.py"))
 REMOVED = list(dict.fromkeys(REMOVED))
 
 def check(item):
@@ -129,9 +132,9 @@ def check(item):
 def main():
     pages = [(p.relative_to(DIST).as_posix(), p.read_bytes())
              for p in sorted(DIST.rglob("*.html"))]
-    display_assets = [("assets/" + name, (DIST / "assets" / name).read_bytes())
-                      for name in ("site.css", "diagrams.css", "site.js",
-                                   "named-polynomials.css", "named-polynomials.js")]
+    display_assets = [(path.relative_to(DIST).as_posix(), path.read_bytes())
+                      for path in sorted((DIST / "assets").rglob("*"))
+                      if path.is_file()]
     if not pages:
         raise SystemExit("No built HTML to verify.")
     tasks = pages + display_assets + [(path, None) for path in REMOVED]
@@ -141,7 +144,7 @@ def main():
         print("\n".join(failures), file=sys.stderr)
         raise SystemExit(1)
     print(f"Verified {len(pages)} live HTML pages byte for byte; "
-          "display CSS and JavaScript match; "
+          f"all {len(display_assets)} display assets match; "
           f"{len(REMOVED)} withdrawn or private file paths returned 404.")
 
 if __name__ == "__main__":

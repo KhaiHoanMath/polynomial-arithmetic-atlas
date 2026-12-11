@@ -64,7 +64,7 @@ test('new results distinguish whole families, subfamilies and partial records',(
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
- assert.equal(rows.length,593,'the current edition contains 593 scoped records');
+ assert.equal(rows.length,647,'the current edition contains 647 scoped records');
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
  for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
@@ -118,6 +118,36 @@ test('further composition records keep expanded root actions separate from base 
  assert.equal(d.getElementById('item-multiaffine-polynomials-dominant-monomial-pullbacks').dataset.gal,'Not applicable');
 });
 
+test('uniform families retain scoped groups and unpublished portrait labels',()=>{
+ for(const id of ['laguerre-integral-complete-band','laguerre-negative-integral-band','rook-integral-offset-complete-band','matching-integral-offset-complete-band','necklace-prime-power-level-uniform','stern-period-four-factorization']){
+  const entry=d.getElementById('item-'+id);
+  assert.ok(entry,id+' exists');
+  assert.equal(entry.dataset.irr,'Proved',id);
+  assert.equal(entry.dataset.gal,'Not determined',id+' does not infer a full group');
+ }
+ const eventual=d.getElementById('item-generalized-laguerre-fixed-parameter');
+ assert.equal(eventual.dataset.irr,'Proved','the published eventual theorem retains its stated scope');
+ assert.match(eventual.textContent,/sufficiently large/);
+ assert.match(eventual.textContent,/do not provide a complete initial-degree classification for every rational parameter/);
+ assert.equal(d.getElementById('item-hajir-laguerre').dataset.irr,'Open','the unrestricted negative family remains open');
+ const portrait=d.getElementById('item-prime-degree-misiurewicz-uniform');
+ assert.equal(portrait.dataset.irr,'Claimed');
+ assert.equal(portrait.dataset.review,'Source checked');
+ assert.deepEqual(JSON.parse(portrait.dataset.contribution),['Proposed theorem']);
+ assert.doesNotMatch(portrait.querySelector('.named-attribution').textContent,/Proof in these notes/);
+ const ihara=d.getElementById('item-ihara-zeta-reciprocal-and-hashimoto-polynomial');
+ assert.equal(ihara.dataset.irr,'Proved');
+ assert.equal(ihara.dataset.gal,'Partial');
+ assert.equal(ihara.dataset.outcome,'Factorization criterion');
+});
+
+test('every final review category is available in the review filter',()=>{
+ const offered=[...form.elements.namedItem('review').options].map(option=>option.value).filter(Boolean).sort();
+ const present=[...new Set([...d.querySelectorAll('[data-named-entry]')].map(row=>row.dataset.review))].sort();
+ assert.deepEqual(offered,present);
+ assert.ok(offered.includes('Source checked'));
+});
+
 test('catalogue filters, provenance and deep links work on generated records',async()=>{
  assert.equal(d.querySelectorAll('[data-named-entry]').length,rows.length);
  assert.deepEqual(visible(),rows.filter(r=>r.irStatus==='Proved'&&r.gStatus==='Open').map(r=>r.id).sort());
@@ -128,6 +158,10 @@ test('catalogue filters, provenance and deep links work on generated records',as
  form.reset();await tick();
  assert.equal(visible().length,rows.length);
  assert.equal(new URL(w.location.href).search,'');
+ set('review','Source checked');
+ assert.ok(visible().includes('prime-degree-misiurewicz-uniform'));
+ assert.ok(!visible().includes('laguerre-integral-complete-band'));
+ form.reset();await tick();
  set('q','Delannoy');
  assert.ok(visible().includes('legendre-parity'),'the Legendre normalization is discoverable by its Delannoy alias');
  set('q','');set('contribution','Proposed theorem');

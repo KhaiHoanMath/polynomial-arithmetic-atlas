@@ -133,6 +133,10 @@ Two specific proof limitations are recorded publicly:
   under the weaker restrictions has not been verified. The exact reducible
   examples are checked separately. This is a proof concern, not a counterexample
   to the classification.
+  The independent 11 December uniform-family proof now establishes the
+  larger positive integral band through 2160 without using this preprint's
+  Lemma 6.1(iii). The old diagram remains a source-specific account; its
+  notice links to the new theorem and complete certificate replay.
 
 The Fekete fixed-field statement is explicitly presented as an elementary
 corollary of a published recurrence, with its proof supplied. Its “Published”
@@ -351,3 +355,26 @@ middle-derivative theorem. Full group conclusions are restricted to their
 proved ranges; the broad third-derivative, Gould–Hopper and sine/cosine
 records retain Partial group status. Standalone chapter notation, equation
 numbers, author references and links to earlier results were checked.
+
+## Uniform-family reports and dynamical portraits (11 December 2026)
+
+The two supplied complete-family TeX reports are preserved unchanged and
+rendered into 35 proof chapters. An independent source-to-page comparison
+checks all 6,452 mathematical expressions, with only equivalent notation and
+array spacing normalized. The separate portrait manuscript has its own
+source record and expanded proof discussion.
+
+Catalogue records keep their coefficient fields, fixed/free parameter
+distinctions, normalization, exceptional factors and substitution hypotheses.
+The positive Laguerre endpoint 2160 and negative endpoint 1806 are independent
+bounds. A proof of irreducibility alone does not upgrade a full-group column.
+The uniform dynamical manuscript remains labelled Claimed/Source checked;
+its finite symmetric-group examples have independent published-local and
+finite-field proofs. The general Misiurewicz conjectures remain Open.
+
+The new required uniform-family CI job replays all retained finite proof
+inputs and the named diagnostics, with their different roles documented.
+Checks take place in temporary directories and validate original input
+hashes. Existing deployment verification gates are retained. See
+`literature/reviews/2026-12-11-uniform-families.md` and
+`scripts/uniform_families/README.md` for the exact review and commands.

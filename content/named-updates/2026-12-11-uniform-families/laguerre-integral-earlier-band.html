@@ -1,0 +1,371 @@
+<span id="laguerre-integral-earlier-band-theorem"></span>
+<aside class="named-latest-result"><p><strong>Expanded positive-parameter range.</strong> The <a href="laguerre-integral-complete-band.html">subsequent classification through parameter 2160</a> includes this report’s positive band. The negative-parameter classification here still has its separate bound 1806.</p></aside>
+<p class="named-proof-overview"><a href="uniform-methods-overview.html">Report overview</a> · Chapter 2.</p>
+<h2 id="laguerre-integral-earlier-band-complete-laguerre-irreducibility-classification-for-integer-parameters-from-0-through-1806">Complete Laguerre irreducibility classification for integer parameters from 0 through 1806</h2>
+<h3 id="laguerre-integral-earlier-band-theorem-and-exact-scope">Theorem and exact scope</h3>
+<p>For nonnegative integers \(n,a\), define</p>
+<p><span class="named-equation">\[
+ L_n^{(a)}(X)=\sum_{j=0}^n\binom{n+a}{n-j}\frac{(-X)^j}{j!},
+ \qquad P_{n,a}(X)=(-1)^n n!L_n^{(a)}(X).
+\]</span></p>
+<p><strong>Theorem.</strong> For every \(n\ge1\) and every integer \(0\le a\le1806\), the polynomial \(L_n^{(a)}\) is irreducible over \(\mathbb Q\), except precisely in the following cases:</p>
+<ol type="1">
+<li>\(n=2\) and \(a=m^2-2\), where \(2\le m\le42\);</li>
+<li>\((n,a)=(4,5)\) or \((4,23)\).</li>
+</ol>
+<p>The complete exceptional factorizations are</p>
+<p><span class="named-equation">\[
+ P_{2,m^2-2}(X)=(X-m(m-1))(X-m(m+1)),
+\]</span> <span class="named-equation">\[
+ P_{4,5}(X)=(X-6)(X^3-30X^2+252X-504),
+\]</span> <span class="named-equation">\[
+ P_{4,23}(X)=(X-30)(X^3-78X^2+1872X-14040),
+\]</span></p>
+<p>and the displayed cubic factors are irreducible. At \(n=0\), the polynomial is the unit \(1\).</p>
+<p>Consequently, every fixed parameter</p>
+<p><span class="named-equation">\[
+ a\in\{0,1,\ldots,1806\}\setminus
+ \bigl(\{m^2-2:2\le m\le42\}\cup\{5\}\bigr)
+\]</span></p>
+<p>gives an irreducible polynomial for <strong>every</strong> index \(n\ge1\). There are 1,765 such parameter sequences. Of these, 1,721 have \(a\ge51\) and are additional to the preceding reports’ range \(0\le a\le50\). The other 42 parameter values have exactly the low-degree exceptions above; no exceptional index remains unspecified.</p>
+<p>Das–Dutta–Laishram–Nair, arXiv:2610.10614v1 (7 October 2026), announced the analogous classification through \(a=1000\). The present proof independently reconstructs that range and extends it through \(a=1806\). The unbounded index is first reduced by the theorems and local lemmas below. Every resulting finite case then has an independently replayable integer certificate. This documents an extension of the stated preprint range; it does not assert historical priority after an exhaustive literature search.</p>
+<p>There is a specific reason for reconstructing the proof: the statement and proof of Lemma 6.1(iii) in that preprint, printed pp. 13–14, do not match. A conjunction in the statement becomes a disjunction in the proof, and additional valuation cases appear in the proof. The argument below takes none of the preprint’s new lemmas or Sage enumerations as an unchecked input: every local estimate needed here is proved explicitly. Some elementary estimates, including the digit-sum bound, also occur in that literature.</p>
+<h3 id="laguerre-integral-earlier-band-exactly-stated-external-inputs">Exactly stated external inputs</h3>
+<p>The base classification uses three published papers, in the following four statements.</p>
+<p><strong>LS11a.</strong> S. Laishram and T. N. Shorey, <em>Extensions of Schur’s irreducibility results</em>, Indagationes Mathematicae 21 (2011), 87–105, Theorem 1: the foregoing classification holds for every \(n\ge1\) and every integer \(0\le a\le50\). <a href="https://arxiv.org/pdf/1306.0754">Primary text</a>.</p>
+<p><strong>LS11b.</strong> Theorem 2 of the same paper: if \(2\le k\le n/2\) and \(0\le a\le5k\), then \(L_n^{(a)}\) has no rational factor of degree \(k\). The paper’s separate \(k=1\) clause is not used.</p>
+<p><strong>LS05.</strong> S. Laishram and T. N. Shorey, <em>The greatest prime divisor of a product of consecutive integers</em>, Acta Arithmetica 120 (2005), 299–306, Theorem 1(a): if \(k\ge2\) and</p>
+<p><span class="named-equation">\[
+ u>\max(k+13,279k/262),
+\]</span></p>
+<p>then the greatest prime divisor of \(u(u+1)\cdots(u+k-1)\) exceeds \(2k\). <a href="https://doi.org/10.4064/aa120-3-5">DOI</a>; <a href="https://www.impan.pl/shop/en/publication/transaction/download/product/82021">primary text</a>.</p>
+<p><strong>Lehmer64.</strong> D. H. Lehmer, <em>On a problem of Størmer</em>, Illinois Journal of Mathematics 8 (1964), 57–79. Theorem 7 defines \(S_1\) as the largest \(S\) for which \(S(S+1)\) has its prime factors in a prescribed set. Table A, p. 66, row \(t=13,q_t=41\), gives exactly 869 consecutive 41-smooth pairs and</p>
+<p><span class="named-equation">\[
+ S_1=63{,}927{,}525{,}375.
+\]</span></p>
+<p>Therefore, if \(n,n-1\) are both 41-smooth, then \(n\le63{,}927{,}525{,}376\). Here an integer is <em>41-smooth</em> if all its prime divisors are at most 41. <a href="https://doi.org/10.1215/ijm/1256067456">DOI</a>; <a href="https://scispace.com/pdf/on-a-problem-of-stormer-2mpsudvm07.pdf">mirror of the authored paper</a>. This is an exhaustive published bound. The verifier regenerates every smooth number and every consecutive pair below it.</p>
+<p>It remains to handle \(51\le a\le1806\). By Gauss’s lemma, reducibility of the monic integral polynomial \(P_{n,a}\) implies a monic integral factor of some degree \(k\) with \(1\le k\le n/2\). For \(k\ge2\), LS11b forces \(a>5k\), hence \(k\le361\).</p>
+<h3 id="laguerre-integral-earlier-band-two-elementary-local-tools">1. Two elementary local tools</h3>
+<p>Write \(P_{n,a}(X)=\sum_{j=0}^n c_jX^j\). For a prime \(p\), let \(v_p\) denote the valuation normalized by \(v_p(p)=1\). Then</p>
+<p><span class="named-equation">\[
+ c_j=(-1)^{n+j}\binom nj\prod_{r=j+1}^n(a+r),
+ \qquad
+ h_j=v_p(c_j)-v_p(c_0)
+ =v_p\binom nj-v_p\prod_{r=1}^j(a+r).
+\]</span></p>
+<p>The lower Newton polygon of the points \((j,h_j)\) describes the valuations of the roots of \(P_{n,a}\). An edge of horizontal width \(w\) and downward height \(h>0\) gives exactly \(w\) roots of valuation \(h/w\), counted with multiplicity. We use the standard Newton polygon theorem over \(\mathbb Q_p\) in this form.</p>
+<p id="laguerre-integral-earlier-band-divisibility-within-a-root-valuation-packet"><strong>1.1 Divisibility within a root-valuation packet</strong></p>
+<p>Let a monic factor \(F\in\mathbb Q_p[X]\) have degree at most \(k\). Among its roots, those of any fixed valuation form a Galois-stable multiset. Their product belongs to \(\mathbb Q_p\), so its valuation is an integer. Consequently, if a packet has valuation \(h/w\), the number of its roots selected by \(F\) is divisible by</p>
+<p><span class="named-equation">\[
+ d=\frac{w}{\gcd(w,h)}.
+\]</span></p>
+<p>In particular, <strong>no root with valuation strictly between \(0\) and \(1/k\) can occur in \(F\)</strong>: the valuation of the product of the selected roots would lie strictly between 0 and 1.</p>
+<p>All roots of a monic integral polynomial have nonnegative \(p\)-adic valuation. To exclude a factor of degree \(k\), it therefore suffices to retain the unit roots and the packets of valuation at least \(1/k\), and to show that their permitted cardinalities cannot sum to \(k\).</p>
+<p id="laguerre-integral-earlier-band-exact-number-of-unit-roots"><strong>1.2 Exact number of unit roots</strong></p>
+<p>Let \(l\in\{0,\ldots,p-1\}\) be the residue of \(n\) modulo \(p\). Let \(j_0\) be the least positive integer satisfying \(p\mid a+j_0\), so \(1\le j_0\le p\). Modulo \(p\),</p>
+<p><span class="named-equation">\[
+ P_{n,a}(X)\equiv X^{n-l}P_{l,a}(X).
+\]</span></p>
+<p>Indeed, coefficients of degrees \(j<n-p+1\) vanish because their product of \(n-j\) consecutive integers contains a multiple of \(p\). In the remaining coefficients, Lucas’s theorem gives zero unless \(j\ge n-l\), and reduces each nonzero binomial coefficient to the corresponding coefficient of degree \(l\). The shorter products reduce to the corresponding products for \(l\) as well.</p>
+<p>The number of \(p\)-adic unit roots, counted with multiplicity, is therefore</p>
+<p><span class="named-equation">\[
+ u=\begin{cases}l-j_0,&j_0\le l,\\l,&j_0>l.\end{cases}
+\]</span></p>
+<p>For the degree-\(l\) polynomial, this follows directly: if \(j_0\le l\), its coefficient of \(X^{j_0}\) is a unit and all lower coefficients vanish modulo \(p\); otherwise its constant term is a unit.</p>
+<h3 id="laguerre-integral-earlier-band-a-large-prime-residue-criterion">2. A large-prime residue criterion</h3>
+<p><strong>Lemma.</strong> Let \(p\) be a prime satisfying \(2k<p\) and \(a\le p^2-p\). With \(l,j_0\) as above, a necessary condition for a rational factor of degree \(k\) is</p>
+<p><span class="named-equation">\[
+\begin{cases}
+ k\le l,&j_0>l,\\
+ k\le l-j_0\quad\text{or}\quad j_0\le k\le l,&j_0\le l.
+\end{cases} \tag{R}
+\]</span></p>
+<p><strong>Proof.</strong> Put \(q=(a+j_0)/p\), so \(1\le q\le p\). For \(1\le q\le p-1\) and \(t\ge0\),</p>
+<p><span class="named-equation">\[
+ v_p((q+1)\cdots(q+t))\le v_p((p-1+t)!)\le t.
+\]</span></p>
+<p>For \(t\ge1\), the last inequality follows from Legendre’s formula and</p>
+<p><span class="named-equation">\[
+ v_p((p-1+t)!)\le\frac{p+t-2}{p-1}\le t;
+\]</span></p>
+<p>the case \(t=0\) is immediate.</p>
+<p>Suppose first that \(j_0\le l\). Then \(q\le p-1\) and \(j_0<p\). Lucas’s theorem gives \(h_{j_0}=-1\), while \(h_j\ge0\) for \(j<j_0\). For \(j\ge j_0\), put \(t=\lfloor(j-j_0)/p\rfloor\). The terms divisible by \(p\) in \((a+1)\cdots(a+j)\) are \(pq,p(q+1),\ldots,p(q+t)\), so</p>
+<p><span class="named-equation">\[
+ h_j\ge-1-2t\ge-1-\frac{2(j-j_0)}p. \tag{1}
+\]</span></p>
+<p>If \(j_0>k\), the right side is strictly greater than \(-j/k\). This holds at \(j=j_0\) and persists because \(2/p<1/k\). Thus every positive root valuation is smaller than \(1/k\). Only the \(l-j_0\) unit roots can contribute to the factor, requiring \(k\le l-j_0\).</p>
+<p>If \(j_0\le k\), then \(j_0<p/2\). The first lower-hull edge is exactly the segment from \((0,0)\) to \((j_0,-1)\): earlier points lie above it, and (1) puts every later point above its extension. Inequality (1) also shows that all later edges have slope at least \(-2/p\). Hence every other positive root valuation is smaller than \(1/k\). The first packet has exactly \(j_0\) roots of valuation \(1/j_0\); a rational factor selects either none or all of them. Adding at most \(l-j_0\) unit roots gives the two alternatives in (R).</p>
+<p>Next suppose \(j_0>l\) and \(q\le p-1\). For \(j\ge j_0\), write \(j=sp+r\), where \(0\le r<p\). If \(r\ge j_0\), there are \(s+1\) divisible terms in the product, with total valuation at most \(1+2s\). Since \(r>l\), Lucas’s theorem gives \(v_p\binom nj\ge1\). Therefore</p>
+<p><span class="named-equation">\[
+ h_j\ge-2s>-2j/p.
+\]</span></p>
+<p>If \(r<j_0\), there are \(s\) divisible terms, with total valuation at most \(2s-1\), and</p>
+<p><span class="named-equation">\[
+ h_j\ge1-2s>-2j/p.
+\]</span></p>
+<p>For \(j<j_0\), we have \(h_j\ge0\). Every positive root valuation is therefore smaller than \(1/k\), so only the \(l\) unit roots can contribute. This requires \(k\le l\).</p>
+<p>Finally, \(q=p\) forces \(a=p^2-p\) and \(j_0=p>l\). For \(m=\lfloor j/p\rfloor\),</p>
+<p><span class="named-equation">\[
+ v_p((a+1)\cdots(a+j))
+ =m+v_p(p(p+1)\cdots(p+m-1))\le2m\le2j/p,
+\]</span></p>
+<p>because, for \(m\ge1\),</p>
+<p><span class="named-equation">\[
+ v_p((p+m-1)!)\le\frac{p+m-2}{p-1}\le m.
+\]</span></p>
+<p>Again every positive valuation is smaller than \(1/k\). This proves the lemma. \(\square\)</p>
+<p><strong>Corollary 1.</strong> If \(p>2k\), \(p^2-p\ge a\), and \(p\) divides \(n(n-1)\cdots(n-k+1)\), then \(P_{n,a}\) has no factor of degree \(k\). Indeed, \(l<k\), whereas every alternative in (R) requires \(k\le l\).</p>
+<p><strong>Corollary 2.</strong> If \(p>2k\), \(p^2-p\ge a\), and \(p\) divides</p>
+<p><span class="named-equation">\[
+ (n+a)(n+a-1)\cdots(n+a-k+1)
+\]</span></p>
+<p>but does not divide \((a+1)\cdots(a+k)\), then \(P_{n,a}\) has no factor of degree \(k\).</p>
+<p>To prove this, the second condition gives \(j_0>k\). Put \(r=(n+a)\bmod p\); the first condition gives \(0\le r<k\). If \(j_0\le l\), then \(r=l-j_0<k\), contradicting (R). If \(j_0>l\), then \(r=l+p-j_0\ge l\), so \(l<k\), again contradicting (R).</p>
+<h3 id="laguerre-integral-earlier-band-exact-finite-newton-polygon-certificates">3. Exact finite Newton-polygon certificates</h3>
+<p>For \(2\le k\le6\) and every prime \(p\ge k+2\), all root packets of valuation at least \(1/k\) can be determined using only coefficient indices \(0,\ldots,149\), or all coefficients if \(n<150\).</p>
+<p>Among \(j\) consecutive integers, choose the term at position \(r\) with greatest \(p\)-adic valuation \(v\). Every other term has valuation at most the valuation of its difference from that term. The product of these differences has absolute value \((r-1)!(j-r)!\), which divides \((j-1)!\). Consequently,</p>
+<p><span class="named-equation">\[
+ v_p((a+1)\cdots(a+j))\le v+v_p((j-1)!)
+ \le\log_p(1806+j)+\frac{j-1}{p-1}.
+\]</span></p>
+<p>For the permitted \(k,p\), we have</p>
+<p><span class="named-equation">\[
+ \frac1k-\frac1{p-1}\ge\frac1{30},\qquad p\ge5.
+\]</span></p>
+<p>For \(j\ge150\), the preceding product valuation is less than \(j/k\), because</p>
+<p><span class="named-equation">\[
+ 5^j>(1806+j)^{30}.
+\]</span></p>
+<p>This inequality holds at \(j=150\), since \(5^{150}=3125^{30}>1956^{30}\). For induction, the quotient</p>
+<p><span class="named-equation">\[
+ \left(1+\frac1{1806+j}\right)^{30}
+ \le\frac1{1-30/(1806+j)}<5
+\]</span></p>
+<p>proves the next instance. Thus \(h_j>-j/k\) for every \(j\ge150\).</p>
+<p>The lower hull has increasing slopes. Every edge of slope at most \(-1/k\) starts on or below the line \(y=-x/k\), because all previous slopes are at most \(-1/k\); its continuation remains below that line. Later points satisfying \(h_j>-j/k\) cannot remove or create such an edge. This proves the finite truncation.</p>
+<p>The verifier computes \(h_j\) exactly from</p>
+<p><span class="named-equation">\[
+ v_p\binom nj=v_p\binom n{j-1}+v_p(n-j+1)-v_p(j),
+\]</span></p>
+<p>constructs the lower convex hull with integer cross-products, and retains every downward edge of width \(w\) and height \(h\) satisfying \(hk\ge w\). Set \(d=w/\gcd(w,h)\). Starting from the possible unit-root counts \(0,\ldots,\min(u,k)\), it adds the choices</p>
+<p><span class="named-equation">\[
+ 0,d,2d,\ldots,d\left\lfloor\frac{\min(w,k)}d\right\rfloor
+\]</span></p>
+<p>from each retained packet, discarding sums exceeding \(k\). If \(k\) does not occur, a rational factor of degree \(k\) is impossible. For smaller primes \(p<k+2\), when \(n\le1000\), it uses the entire Newton polygon. Every exclusion is a necessary consequence of the packet-divisibility argument.</p>
+<h3 id="laguerre-integral-earlier-band-excluding-every-linear-factor-when-nge4">4. Excluding every linear factor when \(n\ge4\)</h3>
+<p>Let \(51\le a\le1806\), and suppose \(\xi\) is an integer root of \(P_{n,a}\). Every prime \(p\mid n(n+a)\) divides all nonleading coefficients. If \(p\mid n+a\), this follows from their product formula. If \(p\mid n\), a product of length at least \(p\) is divisible by \(p\); for a shorter product, Lucas’s theorem makes the binomial coefficient divisible by \(p\). Thus</p>
+<p><span class="named-equation">\[
+ \operatorname{rad}(n(n+a))\mid\xi.
+\]</span></p>
+<p>The \(p\)-adic triangle inequality applied to \(P_{n,a}(\xi)=0\) implies that some \(j\ge1\) satisfies</p>
+<p><span class="named-equation">\[
+ v_p((a+1)\cdots(a+j))-v_p\binom nj
+ \ge j\,v_p(\xi)\ge j. \tag{2}
+\]</span></p>
+<p>For every odd prime \(p\) and \(j\ge13\), however,</p>
+<p><span class="named-equation">\[
+ v_p((a+1)\cdots(a+j))
+ \le\log_3(1806+j)+\frac{j-1}2<j.
+\]</span></p>
+<p>Indeed, \(3^{j+1}>(1806+j)^2\) holds at \(j=13\) and persists by induction. Therefore, for every odd \(p\mid n(n+a)\), condition (2) must hold at some \(j\le12\).</p>
+<p>If \(p\mid n\) and \(u=v_p(n)\), then</p>
+<p><span class="named-equation">\[
+ v_p\binom nj\ge u-v_p(j).
+\]</span></p>
+<p>This gives the following necessary bounds.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Prime \(p\)</th>
+<th>Upper bound for \(u=v_p(n)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>\(2,3\)</td>
+<td>\(\lfloor\log_p a\rfloor\)</td>
+</tr>
+<tr class="even">
+<td>\(5\)</td>
+<td>\(\max\{v_5(a+1)-1,v_5(a+2)-2,v_5(a+3)-3\}\)</td>
+</tr>
+<tr class="odd">
+<td>\(7,11\)</td>
+<td>\(\max\{v_p(a+1)-1,v_p(a+2)-2\}\)</td>
+</tr>
+<tr class="even">
+<td>\(13\le p\le41\)</td>
+<td>\(v_p(a+1)-1\)</td>
+</tr>
+<tr class="odd">
+<td>\(p\ge43\)</td>
+<td>Impossible</td>
+</tr>
+</tbody>
+</table>
+<p>For \(p\ge43\), the first twelve terms are below \(43^2\), and the block has length less than \(p\). Its valuation is at most 1, whereas the binomial valuation is at least \(u\ge1\). For \(13\le p\le41\), the product valuation is at most \(2+v_p((j-1)!)\), excluding \(j\ge3\); the case \(j=2\) also fails after subtracting \(u\), leaving only \(j=1\).</p>
+<p>For \(p=7,11\), all twelve terms are below \(p^4\), and the product valuation is at most \(3+v_p((j-1)!)\). This excludes \(j\ge4\), while \(j=3\) fails after subtracting \(u\). For \(p=5\), the bound \(4+v_5((j-1)!)\) excludes \(j\ge5\), and \(j=4\) fails after subtracting \(u\). In the remaining cases \(j<p\), at most one of the first \(j\) terms is divisible by \(p\), giving the bounds in the table.</p>
+<p>For \(p=2,3\), put \(m=\lfloor\log_p a\rfloor\), and suppose \(u\ge m+1\). Write \(w=v_p(j)\). If \(w>m\), adding \(a\) to \(j\) in base \(p\) involves no carries, so the product valuation equals \(v_p(j!)<j/(p-1)\). If \(w\le m\), the lower \(w\) digits are unchanged and the higher part of \(a+j\) is positive. Writing \(s_p\) for base-\(p\) digit sum, we obtain</p>
+<p><span class="named-equation">\[
+ s_p(a)-s_p(a+j)\le(m-w+1)(p-1)-1.
+\]</span></p>
+<p>Legendre’s formula and \(v_p\binom nj\ge u-w\) now give</p>
+<p><span class="named-equation">\[
+ v_p((a+1)\cdots(a+j))-v_p\binom nj
+ \le\frac{j-1}{p-1}<j,
+\]</span></p>
+<p>contradicting (2). This proves the first line of the table.</p>
+<p>For each \(a=51,\ldots,1806\), the verifier enumerates every exponent of 2 and 3 within the displayed bounds, together with the Cartesian product of <strong>all</strong> allowed prime-power ranges for \(p\ge5\). Multiple odd primes are permitted. For each generated \(n\ge4\), it checks (2), using \(j\le12\), for every odd prime dividing \(n(n+a)\).</p>
+<p>The remaining possible integer roots have an exact finite bound. The Jacobi matrix for \(P_{n,a}\) has diagonal entries \(2r+a+1\), where \(0\le r<n\), and off-diagonal entries \(\sqrt{(r+1)(r+a+1)}\). It is \(BB^{\mathsf T}\), where \(B\) is lower bidiagonal with diagonal \(\sqrt{a+r+1}\) and subdiagonal \(\sqrt r\). Thus it is positive definite. Its maximum absolute row sum is at most</p>
+<p><span class="named-equation">\[
+ 2n+a-1+2\sqrt{n(n+a)}\le4n+2a-1.
+\]</span></p>
+<p>Consequently every root satisfies</p>
+<p><span class="named-equation">\[
+ 0<\xi<4n+2a.
+\]</span></p>
+<p>For \(j\le n-2\), the coefficient \(c_j\) is divisible by both \(n-1\) and \(n+a-1\). The latter divisibility is immediate. For the former, put \(r=n-j\ge2\) and write</p>
+<p><span class="named-equation">\[
+ c_j=\pm n(n-1)\binom{n-2}{j}
+ \frac{(a+j+1)\cdots(a+n)}{r(r-1)}.
+\]</span></p>
+<p>The quotient is integral because a product of \(r\) consecutive integers is divisible by \(r!\). Reducing \(P_{n,a}(\xi)\) modulo the two integers gives</p>
+<p><span class="named-equation">\[
+ \xi\equiv a+1\pmod{(n-1)/\gcd(\xi^{n-1},n-1)},
+\]</span> <span class="named-equation">\[
+ \xi\equiv1-a\pmod{(n+a-1)/\gcd(\xi^{n-1},n+a-1)}.
+\]</span></p>
+<p>The verifier enumerates the multiples of \(\operatorname{rad}(n(n+a))\) in the stated interval and applies these congruences by modular exponentiation. Finally, it evaluates \(P_{n,a}(\xi)\) modulo \(1{,}000{,}000{,}007\), using</p>
+<p><span class="named-equation">\[
+ P_{0,a}(\xi)=1,\qquad P_{1,a}(\xi)=\xi-a-1,
+\]</span> <span class="named-equation">\[
+ P_{r+1,a}(\xi)
+ =(\xi-2r-a-1)P_{r,a}(\xi)-r(r+a)P_{r-1,a}(\xi).
+\]</span></p>
+<p>Every surviving value has nonzero residue. Primality of the chosen modulus is unnecessary.</p>
+<p>The regenerated counts are 123,203 initial \((n,a)\) pairs, 475 after the twelve-coefficient conditions, 102,792 possible integer-root multiples, and 311 after the two congruences. All 311 final modular evaluations are nonzero. The largest \(n\) after the first filter is 15,360; the largest \(n\) in the final evaluation list is 1,024. Thus every possible integer root in the entire parameter range is excluded.</p>
+<h3 id="laguerre-integral-earlier-band-factor-degrees-two-through-six">5. Factor degrees two through six</h3>
+<p>A factor of degree \(2\le k\le6\) forces every prime divisor of \(n(n-1)\cdots(n-k+1)\) to be at most 41. Any prime \(p\ge43\) would satisfy \(p>2k\) and \(p^2-p\ge1806\), so Corollary 1 would exclude the factor. In particular, \(n,n-1\) are 41-smooth, and Lehmer64 gives</p>
+<p><span class="named-equation">\[
+ n\le63{,}927{,}525{,}376.
+\]</span></p>
+<p>Using the primes \(2,3,5,7,11,13,17,19,23,29,31,37,41\), the verifier generates all 2,026,471 smooth numbers up to this bound. It recovers 869 consecutive pairs and the correct maximal endpoint. Imposing \(n\ge2k\) and smoothness of the last \(k\) integers gives the following complete candidate counts.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Factor degree \(k\)</th>
+<th style="text-align: right;">Number of possible \(n\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">867</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">138</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table>
+<p>There are 1,143 pairs \((k,n)\). Combining each with every \(a=51,\ldots,1806\) gives 2,007,108 triples. For each triple, the certificate either supplies a prime dividing one of \(n+a,\ldots,n+a-k+1\), satisfying \(p>2k\) and \(p^2-p\ge a\), for which (R) fails; or it supplies a prime giving the Newton-polygon exclusion from Section 3.</p>
+<p>There are 1,986,005 exclusions of the first kind. Each prime witness is checked by deterministic trial division, exact divisibility, the two inequalities, and condition (R). The remaining counts are 19,860, 1,137, 106, 0, and 0 for \(k=2,3,4,5,6\), respectively. All 21,103 local certificates exclude the proposed factor degree, with no remainder.</p>
+<h3 id="laguerre-integral-earlier-band-every-factor-degree-from-seven-through-361">6. Every factor degree from seven through 361</h3>
+<p id="laguerre-integral-earlier-band-degrees-seven-through-21"><strong>6.1 Degrees seven through 21</strong></p>
+<p>The regenerated smooth set and Lehmer’s exhaustive bound show that the only endpoints \(n\ge7\) of seven consecutive 41-smooth positive integers are</p>
+<p><span class="named-equation">\[
+ n=7,8,\ldots,42.
+\]</span></p>
+<p>The verifier checks this using all smooth consecutive pairs and their five preceding integers. For six consecutive terms there is one extra endpoint, \(290\); this is why \(k=6\) was included explicitly in Section 5. The seven-term list has no extra endpoint, since \(284=4\cdot71\) breaks that extra block.</p>
+<p>Suppose \(7\le k\le21\). If \(n\ge43\), the final seven terms of \(n-k+1,\ldots,n\) have a prime divisor \(p\ge43\). Then \(p>2k\) and \(p^2-p\ge1806\), so Corollary 1 excludes the factor. Therefore \(n\le42\).</p>
+<p>Put \(M=n+a\). Since \(n\ge2k\) and \(a>5k\), we have \(M\ge7k+1\ge50\). The seven-term block ending at \(M\) therefore has a prime divisor \(p\ge43\). It divides the \(k\)-term block ending at \(M\) and exceeds \(n-1\). If it also divided \(a+j\), where \(1\le j\le k\), then for some \(0\le i<k\) it would divide</p>
+<p><span class="named-equation">\[
+ (n+a-i)-(a+j)=n-i-j,
+ \qquad1\le n-i-j\le n-1<p,
+\]</span></p>
+<p>which is impossible. Corollary 2 excludes the factor.</p>
+<p id="laguerre-integral-earlier-band-degrees-22-through-361"><strong>6.2 Degrees 22 through 361</strong></p>
+<p>Suppose \(22\le k\le361\). If \(n\ge2k+23\), then \(u=n-k+1\ge k+24\), and</p>
+<p><span class="named-equation">\[
+ 262(k+24)>279k
+\]</span></p>
+<p>because \(17k\le6137<6288\). Thus \(u>\max(k+13,279k/262)\). By LS05, a prime \(p>2k\) divides the \(k\)-term block ending at \(n\). Here \(p\ge47\), so \(p^2-p\ge1806\), and Corollary 1 excludes the factor. Only \(n\le2k+22\) remains.</p>
+<p>Again put \(M=n+a\). Then</p>
+<p><span class="named-equation">\[
+ 7k+1\le M\le2k+1828\le2550.
+\]</span></p>
+<p>An exact greatest-prime-factor sieve of \(1,\ldots,2550\) verifies, for every permitted \(k,M\), that</p>
+<p><span class="named-equation">\[
+ P^+((M-k+1)\cdots M)>2k+21\ge n-1,
+\]</span></p>
+<p>where \(P^+(t)\) denotes the greatest prime divisor of \(t>1\). All 295,970 pairs \((k,M)\) are regenerated, and the minimum strict margin is 86.</p>
+<p>Choose such a prime \(p\). It satisfies \(p>2k\) and \(p^2-p\ge1806\). It cannot divide \((a+1)\cdots(a+k)\), since it would then divide a positive integer \(n-i-j\le n-1<p\). Corollary 2 excludes the factor. This completes every possible factor degree.</p>
+<h3 id="laguerre-integral-earlier-band-small-degrees-and-the-exact-exceptional-factors">7. Small degrees and the exact exceptional factors</h3>
+<p>For \(n=1\), the polynomial \(P_{1,a}=X-a-1\) is linear. For \(n=2\), its discriminant is \(4(a+2)\), so reducibility occurs exactly when \(a+2=m^2\), giving the displayed factors.</p>
+<p>For \(n=3\), substitute \(X=Y+a+3\) and put \(b=a+3\ge3\). Then</p>
+<p><span class="named-equation">\[
+ P_{3,a}(Y+a+3)=Y^3-3bY-2b.
+\]</span></p>
+<p>An integer root \(y\) would give \(b=y^3/(3y+2)\), hence \(3y+2\mid8\). The divisors of 8 congruent to 2 modulo 3 give \(y=0,-1,2,-2\) and \(b=0,1,1,2\), respectively. None has \(b\ge3\). Thus every cubic is irreducible, independently of the parameter bound.</p>
+<p>The quartic exceptions lie in \(a\le50\) and are supplied by LS11a. Their first cubic factor reduces modulo 5 to \(X^3+2X+1\), which has no root in \(\mathbb F_5\). The second reduces modulo 7 to \(X^3-X^2+3X+2\), which has no root in \(\mathbb F_7\). A cubic without a root is irreducible. The verifier replays these finite-field checks as well.</p>
+<h3 id="laguerre-integral-earlier-band-arbitrary-power-substitutions-and-combinatorial-consequences">8. Arbitrary power substitutions and combinatorial consequences</h3>
+<p>Every nonexceptional \(P_{n,a}(X^d)\), with \(n\ge2\) and \(d\ge1\), is irreducible over \(\mathbb Q\). We use the following norm argument and the theorem of P. Erdős and J. L. Selfridge, <em>The product of consecutive integers is never a power</em>, Illinois Journal of Mathematics 19 (1975), 292–301: a product of at least two consecutive positive integers is never a proper power. <a href="https://www.renyi.hu/~p_erdos/1975-46.pdf">Primary text, Theorem 1</a>.</p>
+<p>Let \(f\in\mathbb Z[X]\) be monic and irreducible, with a nonzero root \(\alpha\). Suppose the greatest common divisor of the nonzero prime valuations of \(\lvert N_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)\rvert\) is 1. For \(\beta^d=\alpha\), put</p>
+<p><span class="named-equation">\[
+ h=[\mathbb Q(\beta):\mathbb Q(\alpha)]\le d.
+\]</span></p>
+<p>Taking absolute norms and valuations gives, for every prime \(p\),</p>
+<p><span class="named-equation">\[
+ d\,v_p\!\left(N_{\mathbb Q(\beta)/\mathbb Q}(\beta)\right)
+ =h\,v_p\!\left(N_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)\right).
+\]</span></p>
+<p>The gcd assumption implies \(d\mid h\), hence \(h=d\). The degree tower proves that \(f(X^d)\) is irreducible.</p>
+<p>For Laguerre,</p>
+<p><span class="named-equation">\[
+ \left|N_{\mathbb Q(\alpha)/\mathbb Q}(\alpha)\right|
+ =(a+1)\cdots(a+n).
+\]</span></p>
+<p>Its nonzero prime valuations have gcd 1 by Erdős–Selfridge. In each quadratic exceptional case, the constants \(m(m-1)\) and \(m(m+1)\) are likewise products of consecutive integers and hence are not proper powers. The quartic cubic constants are</p>
+<p><span class="named-equation">\[
+ 504=2^3\cdot3^2\cdot7,\qquad
+ 14040=2^3\cdot3^3\cdot5\cdot13,
+\]</span></p>
+<p>both with valuation gcd 1; the linear constants 6 and 30 have the same property. Therefore substituting \(X^d\) into every displayed exceptional factor gives its <strong>complete irreducible factorization for every \(d\ge1\)</strong>.</p>
+<p>The same argument applies to \(f(-X^d)\). Taking reciprocals gives the corresponding classification, for every \(n\ge2\), for the rectangular rook polynomials</p>
+<p><span class="named-equation">\[
+ R_{n,a}(X)=\sum_{j=0}^n j!\binom nj\binom{n+a}jX^j
+ =n!X^nL_n^{(a)}(-1/X)
+\]</span></p>
+<p>and all their power substitutions. The matching polynomial of the complete bipartite graph \(K_{n,n+a}\) is</p>
+<p><span class="named-equation">\[
+ \mu(K_{n,n+a};X)=X^aP_{n,a}(X^2).
+\]</span></p>
+<p>After removal of the forced factor \(X^a\), it therefore has the same exceptional classification for \(n\ge2\). Every exceptional factor remains irreducible after each further power substitution.</p>
+<p>The case \(n=1\) has its own exact criterion. Put \(A=a+1\). If \(A>1\), define</p>
+<p><span class="named-equation">\[
+ h(A)=\gcd\{v_p(A):p\mid A\},\qquad h(1)=0.
+\]</span></p>
+<p>Then</p>
+<p><span class="named-equation">\[
+ L_1^{(a)}(X^d)=A-X^d
+ \quad\text{is irreducible over }\mathbb Q
+ \quad\Longleftrightarrow\quad\gcd(d,h(A))=1.
+\]</span></p>
+<p>For sufficiency, choose \(\beta^d=A\) and put \(e=[\mathbb Q(\beta):\mathbb Q]\le d\). Taking norms gives \(d\,v_p(N(\beta))=e\,v_p(A)\) for every prime. Coprimality implies \(d\mid e\), hence \(e=d\). For necessity, a prime \(q\) dividing both \(d\) and \(h(A)\) gives \(A=B^q\) with \(B\in\mathbb Z\), so \(X^d-A\) is a difference of \(q\)th powers. If \(A=1\), irreducibility holds exactly when \(d=1\). This completes the low-degree boundary without extending the \(n\ge2\) norm conclusion beyond its hypotheses.</p>
+<h3 id="laguerre-integral-earlier-band-reproducibility-and-logical-limits">Reproducibility and logical limits</h3>
+<p>Run <code>verify_laguerre_classification.py</code> with Python in the certificate directory, with <code>higher_prime_witnesses.json</code> and <code>higher_local_certificates.json</code>. The verifier imports only Python’s standard library. It regenerates every candidate list, checks each prime by deterministic trial division, and computes all Newton polygons and modular evaluations with exact integer arithmetic. The accompanying <code>verification_report.json</code> records its completed result.</p>
+<p>A second independent audit uses Legendre factorial valuations and rational slopes, instead of the generator’s incremental binomial valuations and integer-cross-product hull implementation. It replays all 21,103 local exclusions and all 295,970 finite bridge blocks. Thus the central finite arithmetic has two separate implementations.</p>
+<p>The theorem covers <strong>every \(n\)</strong> for the stated finite set of parameters \(a\). It makes no assertion about the still broader classification for all nonnegative integer \(a\). The passage from an unbounded index to an exhaustive finite certificate is justified by LS11, LS05, Lehmer64, and the proved local criterion (R).</p>
+<h2 id="laguerre-integral-earlier-band-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>

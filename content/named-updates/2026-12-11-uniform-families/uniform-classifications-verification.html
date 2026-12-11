@@ -1,0 +1,134 @@
+<span id="uniform-classifications-verification-theorem"></span>
+<aside class="named-latest-result"><p><strong>Current reproduction commands.</strong> Use the <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">repository verification guide</a> and its <code>run_certificates.py</code> entry point. The package inventory and commands below describe the supplied source archive, including its original build script and assembled PDF. Those archive-root paths are historical; the repository preserves the manuscript sources and verification inputs in the layout documented by the guide. Complete finite proof inputs and illustrative identity checks have separate roles.</p></aside>
+<p class="named-proof-overview"><a href="uniform-classifications-overview.html">Report overview</a> · Chapter 22.</p>
+<h2 id="uniform-classifications-verification-verification-published-dependencies-and-reproducibility">Verification, published dependencies, and reproducibility</h2>
+<h3 id="uniform-classifications-verification-what-the-proofs-establish">1. What the proofs establish</h3>
+<p>Every theorem in this dossier specifies its coefficient field and its complete parameter range. The arithmetic assertions over the rationals concern numerical coefficients. The geometric assertions over a function field retain their displayed indeterminate parameter. A fixed-shape theorem is stronger than a generic-shape theorem, but neither is a claim about every numerical specialization of the remaining parameter.</p>
+<p>The unbounded degree claims do not rest on computations up to a large degree. The Laguerre argument first proves that every possible factor belongs to a finite, explicitly generated candidate set. The exact arithmetic certificates then exhaust that set. The other infinite-family conclusions follow from the written ramification, field-degree, norm, or factorization arguments. Their finite symbolic checks verify identities and exceptional formulas used in those arguments.</p>
+<h3 id="uniform-classifications-verification-the-complete-integer-laguerre-certificate">2. The complete integer Laguerre certificate</h3>
+<p>The arithmetic package uses only Python’s standard library. The independent replay was run separately during assembly and returned:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Exact check</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pell equations independently solved</td>
+<td style="text-align: right;">16383</td>
+</tr>
+<tr class="even">
+<td>Consecutive 43-smooth pairs recovered</td>
+<td style="text-align: right;">1153</td>
+</tr>
+<tr class="odd">
+<td>Nonlinear factor candidates verified</td>
+<td style="text-align: right;">209458</td>
+</tr>
+<tr class="even">
+<td>Linear-factor candidate pairs verified</td>
+<td style="text-align: right;">29332</td>
+</tr>
+<tr class="odd">
+<td>Exact surviving integer roots</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr class="even">
+<td>Large-degree prime-interval inequalities verified</td>
+<td style="text-align: right;">423694</td>
+</tr>
+<tr class="odd">
+<td>Overall result</td>
+<td style="text-align: right;">PASS</td>
+</tr>
+</tbody>
+</table>
+<p>The second run completed in 38.247 seconds in this workspace. Runtime is incidental; the certificate consists of exact integer equalities, inequalities, and set comparisons. The 92 roots are exactly those in the theorem’s explicit exceptional factors.</p>
+<p>From the arithmetic directory in the accompanying archive, the command is:</p>
+<pre><code>python3 replay_laguerre_certificate_2160.py</code></pre>
+<p>The README in that directory explains regeneration of the stored data as well. Do not run Python with optimization that removes assertions. The checker independently recomputes the Pell list, generates all possible degrees and parameter pairs, and validates every Newton-polygon or modular-value exclusion. It does not invoke a polynomial-factorization package.</p>
+<h3 id="uniform-classifications-verification-independent-algebraic-and-geometric-checks">3. Independent algebraic and geometric checks</h3>
+<p>The archive preserves the following exact identity verifiers and their successful output records:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check family</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Charlier rational classification</td>
+<td>Cubic parametrizations, discriminants, exceptional factors, and the elementary index calculation</td>
+</tr>
+<tr class="even">
+<td>Signed Hermite input</td>
+<td>Exact small-degree discriminants and finite prime choices in the geometric group proof</td>
+</tr>
+<tr class="odd">
+<td>Meixner and universal Newton identities</td>
+<td>Reflection, normalizations, and the sharp rational degree-four example</td>
+</tr>
+<tr class="even">
+<td>Six basic polynomial normalizations</td>
+<td>Exact coefficient arrays and the affine/quantum transformation</td>
+</tr>
+<tr class="odd">
+<td>q-ASC and q-Charlier</td>
+<td>Projective identity, cubic singular locus and parametrization, quartic obstruction, and quadratic boundaries</td>
+</tr>
+<tr class="even">
+<td>q-Meixner</td>
+<td>Cubic fixed-shape resultant, quartic coefficient ratios, two eliminants, and a small-prime Bézout identity</td>
+</tr>
+<tr class="odd">
+<td>Independent q-Meixner audits</td>
+<td>Separately derived multiplication matrices, integer Sylvester determinants, and a second Bézout certificate</td>
+</tr>
+<tr class="even">
+<td>Periodic Stern</td>
+<td>Transfer matrices, complete word classes, primitive factors, and their exact identities</td>
+</tr>
+<tr class="odd">
+<td>Quadratic-trace Lucas</td>
+<td>Cyclotomic norms, the two companion factorizations, alternating octal indices, and the six-digit word class</td>
+</tr>
+<tr class="even">
+<td>Classical rational parameter powers</td>
+<td>Every low-degree identity and exceptional factorization</td>
+</tr>
+<tr class="odd">
+<td>q-Meixner residual powers</td>
+<td>Independent trace and norm identities; the remaining square obstruction has genus four</td>
+</tr>
+<tr class="even">
+<td>Integer quartic and octic</td>
+<td>Exact factors and multiplication checks at all 1001 integers from −500 to 500</td>
+</tr>
+</tbody>
+</table>
+<p>The last bounded coefficient check supplements the complete symbolic proof; it is not the reason the all-integer theorem holds. The q-Meixner quartic audit certifies the eliminants through exact determinants at enough integer values to meet proved degree bounds, and separately checks coprimality modulo a small prime. The cubic audit similarly certifies its two-variable elimination by exact interpolation with explicit degree bounds. These checks verify polynomial identities, not numerical approximations to roots.</p>
+<p>Some symbolic verifiers use SymPy 1.14.0. Their output records state the dependency. The elementary Stern, classical identity, Hermite, and arithmetic replay scripts use the standard library where indicated in their own headers. The supplied proofs do not treat a general-purpose factorization routine’s output as an unproved infinite-family assertion.</p>
+<h3 id="uniform-classifications-verification-published-inputs-and-the-conclusions-drawn-from-them">4. Published inputs and the conclusions drawn from them</h3>
+<p>The following primary sources are the principal non-elementary inputs. The relevant chapters state exactly where each is used.</p>
+<ol type="1">
+<li>S. Laishram and T. N. Shorey, <em>Extensions of Schur’s irreducibility results</em>, Indagationes Mathematicae 21 (2011), 87–105, Theorem 2. It excludes a degree-k factor of an integral Laguerre polynomial when the nonnegative parameter is at most 5k, with the stated linear exceptions. Primary manuscript: <a href="https://arxiv.org/abs/1306.0754" class="uri">https://arxiv.org/abs/1306.0754</a> .</li>
+<li>S. Laishram and T. N. Shorey, <em>The greatest prime divisor of a product of consecutive integers</em>, Acta Arithmetica 120 (2005), 299–306, Theorem 1(a). It supplies the large-prime divisor for the long-degree range. Primary manuscript: <a href="https://citeseerx.ist.psu.edu/document?doi=ec88b276c7846a175adda6374976b5960f0b5878&amp;repid=rep1&amp;type=pdf" class="uri">https://citeseerx.ist.psu.edu/document?doi=ec88b276c7846a175adda6374976b5960f0b5878&amp;repid=rep1&amp;type=pdf</a> .</li>
+<li>D. H. Lehmer, <em>On a problem of Størmer</em>, Illinois Journal of Mathematics 8 (1964), 57–79, Theorem 1. It gives a finite Pell procedure for all consecutive integers supported on a fixed prime set. The procedure, rather than a historical table, is recomputed here. <a href="https://doi.org/10.1215/ijm/1256067456" class="uri">https://doi.org/10.1215/ijm/1256067456</a> .</li>
+<li>P. Erdős and J. L. Selfridge, <em>The product of consecutive integers is never a power</em>, Illinois Journal of Mathematics 19 (1975), 292–301. Together with the explicitly proved norm obstruction and Capelli’s criterion, this gives all power substitutions for every irreducible integral Laguerre polynomial in the proved range. <a href="https://doi.org/10.1215/ijm/1256050816" class="uri">https://doi.org/10.1215/ijm/1256050816</a> .</li>
+<li>J. Abbott, <em>Bounds on factors in Z[x]</em>, Journal of Symbolic Computation 50 (2013), 532–563, Theorems 8.1–8.2. These give the composition and binomial criteria, including the exceptional negative-four case over fields that do not contain all roots of unity. <a href="https://arxiv.org/abs/0904.3057" class="uri">https://arxiv.org/abs/0904.3057</a> .</li>
+<li>P. Müller, <em>Finiteness results for Hilbert’s irreducibility theorem</em>, Annales de l’Institut Fourier 52 (2002), 983–1015, Lemma 4.15(a). Its following remark credits Guralnick’s earlier observation. The required genus comparison is proved in full in the Newton chapter using permutation modules and invariant differentials. <a href="https://www.numdam.org/item/10.5802/aif.1907.pdf" class="uri">https://www.numdam.org/item/10.5802/aif.1907.pdf</a> .</li>
+<li>R. Koekoek and R. F. Swarttouw, <em>The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue</em> (1998). Its finite definitions and exact transformations fix the named-family normalizations. The rational-substitution and fixed-shape conclusions are proved in this dossier. <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf" class="uri">https://tudelft.roelofkoekoek.nl/documents/as98.pdf</a> .</li>
+<li>S. Laishram, <em>On the Galois groups of generalized Laguerre polynomials</em>, Hardy–Ramanujan Journal 37 (2014), 8–12, Theorem 1.1 at the parameters ±1/2. This is the published symmetric-group input for the reduced Hermite polynomials; the additional signed kernel and Charlier group arguments are supplied in full. <a href="https://hrj.episciences.org/1317/pdf" class="uri">https://hrj.episciences.org/1317/pdf</a> .</li>
+<li>J. Cullinan and F. Hajir, <em>Primes of prescribed congruence class in short intervals</em>, Integers 12 (2012), A56, and J. Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy 28 (1952), 177–181. The exact ranges used in the signed-Hermite argument and all smaller cases appear in that appendix. <a href="https://math.colgate.edu/~integers/m56/m56.pdf" class="uri">https://math.colgate.edu/~integers/m56/m56.pdf</a> ; <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf" class="uri">https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf</a> .</li>
+<li>K. Dilcher, M. Kidwai and H. Tomkins, <em>Zeros and irreducibility of Stern polynomials</em>, Publ. Math. Debrecen 90 (2017), 407–433, and K. Dilcher and H. Tomkins, <em>Square classes and divisibility properties of Stern polynomials</em>, Integers 18 (2018), A29. These are antecedents for the Stern constructions and the alternating-octal recurrence. All transfer identities and irreducibility arguments used here are proved in the chapters. <a href="https://publi.math.unideb.hu/paper/2146/download/10_5486_PMD_2017_7620.pdf" class="uri">https://publi.math.unideb.hu/paper/2146/download/10_5486_PMD_2017_7620.pdf</a> ; <a href="https://math.colgate.edu/~integers/s29/s29.pdf" class="uri">https://math.colgate.edu/~integers/s29/s29.pdf</a> .</li>
+</ol>
+<p>For comparison with the immediately preceding arithmetic range, D. T. Das, S. Dutta, S. Laishram and S. G. Nair, <em>Irreducibility of Generalised Laguerre Polynomials for Large Integer Parameters</em>, arXiv:2610.10614v1 (7 October 2026), announces the range through 1000. The present proof redoes all required local and finite steps and establishes the larger endpoint 2160. It does not assume that preprint’s finite calculations. <a href="https://arxiv.org/abs/2610.10614" class="uri">https://arxiv.org/abs/2610.10614</a> .</p>
+<p>The statements proved here are not accompanied by a claim of exhaustive historical priority. Existing generic seed theorems, published structural inputs, and newly supplied scope extensions are distinguished in the Atlas correspondence chapter. The unrestricted Padé/Hajir problem and the unrestricted numerical specializations of the generic families are not consequences of these proofs.</p>
+<h2 id="uniform-classifications-verification-verification-guide">Verification and source record</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/uniform_families">verification guide</a> identifies the exact source files and reproducible checks. The unbounded conclusions use the mathematical arguments in this chapter; finite diagnostics retain their stated ranges.</p>
