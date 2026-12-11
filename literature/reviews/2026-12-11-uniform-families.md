@@ -115,6 +115,10 @@ The web summaries were checked independently of the full proofs. This caught
 and corrected an ambiguity in the Al-Salam–Carlitz base summary: its
 non-root-of-unity irreducibility clause now explicitly requires `q≠0`, in
 agreement with the separately stated zero-base factorization.
+The rational-composition chapter summary also retains the nonzero-base
+hypothesis. The little q-Jacobi definition explicitly excludes constant
+spectral maps, and the zero-shape big q-Laguerre summary describes a complete
+factorization: after a rational pullback, its factors need not be linear.
 
 ### Necklace, sparse families and norm descent
 
