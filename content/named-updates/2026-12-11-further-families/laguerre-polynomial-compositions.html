@@ -1,0 +1,212 @@
+<span id="laguerre-polynomial-compositions-theorem"></span>
+<p class="named-proof-overview"><a href="further-composition-families.html">Further composition theorems and complete arithmetic families</a> · Chapter 9.</p>
+<h2 id="laguerre-polynomial-compositions-laguerre-polynomials-after-every-polynomial-substitution">Laguerre polynomials after every polynomial substitution</h2>
+<h3 id="laguerre-polynomial-compositions-complete-theorem-1">Complete theorem</h3>
+<p>Let <span class="named-equation">\[
+L_n^{(\alpha)}(Y)=\sum_{j=0}^n\binom{n+\alpha}{n-j}\frac{(-Y)^j}{j!},
+\]</span> where \(\alpha\) is transcendental, and let \(G(X)\in\mathbb C[X]\) be any nonconstant polynomial independent of \(\alpha\).</p>
+<p><strong>Theorem.</strong> For every \(n=1\) or \(n\ge3\), <span class="named-equation">\[
+\boxed{L_n^{(\alpha)}(G(X))\text{ is irreducible over }\mathbb C(\alpha).}
+\]</span> For \(n=2\), it is irreducible exactly when \(4G+1\) is not a square in \(\mathbb C[X]\). If \(4G+1=H^2\), its complete factorization is <span class="named-equation">\[
+\boxed{
+L_2^{(\alpha)}(G(X))
+=\frac18(2\alpha-2G+3-H)(2\alpha-2G+3+H),
+}
+\tag{1}
+\]</span> and both factors are irreducible over \(\mathbb C(\alpha)\).</p>
+<p>For \(G\in\mathbb Q[X]\), the same assertions hold over \(\mathbb Q(\alpha)\), with the exception interpreted as a square in \(\mathbb Q[X]\). In every case the degree in \(X\) is \(n\deg G\). All factors in (1) are distinct.</p>
+<p>In particular \(L_n^{(\alpha)}(X^u)\) is irreducible for every \(n,u\ge1\). Indeed \(4X^u+1\) has only simple roots and therefore is never a square.</p>
+<p>The proof below includes the needed Charlier group argument and a complete proof of the signed Hermite group input. The published input concerning Laguerre groups is only the full \(S_m\) theorem for parameters \(\pm\tfrac12\), not an unproved assertion about generic groups.</p>
+<h3 id="laguerre-polynomial-compositions-a-polynomial-base-change-lemma">1. A polynomial base-change lemma</h3>
+<p>Let \(F(T,Y)\in\mathbb C[Y,T]\) be monic of degree \(n\) in \(T\). Suppose its splitting field \(E/\mathbb C(Y)\) has group \(S_n\), and the ramification index above \(Y=\infty\) is \(e<n\). Then <span class="named-equation">\[
+F(T,G(X))\text{ is irreducible over }\mathbb C(X)
+\tag{2}
+\]</span> for every nonconstant polynomial \(G\).</p>
+<p>To prove this, embed \(L=\mathbb C(X)\), with \(Y=G(X)\), and \(E\) in a common algebraic closure. Put \(M=E\cap L\). The polynomial map has exactly one point above infinity, totally ramified. The same is true in the intermediate field \(M\), so <span class="named-equation">\[
+[M:\mathbb C(Y)]=e(M/\mathbb C(Y))\le e<n.
+\]</span> The residue fields are \(\mathbb C\). Since \(E/\mathbb C(Y)\) is Galois, the group after base change is \(H=\operatorname{Gal}(E/M)\), of index \([M:\mathbb C(Y)]\) in \(S_n\). If \(H\) were intransitive, preserving an orbit of size \(1\le k<n\), then <span class="named-equation">\[
+[S_n:H]\ge\binom nk\ge n,
+\]</span> contradiction. Thus \(H\) is transitive, proving (2).</p>
+<p>For clarity, the restriction identity used here is valid without assuming \(L\) Galois. In a finite Galois closure, if \(N\) fixes \(E\) and \(J\) fixes \(L\), then \(N\) is normal, \(M\) is fixed by \(NJ\), and \([J:J\cap N]=[NJ:N]\).</p>
+<h3 id="laguerre-polynomial-compositions-the-precise-signed-hermite-input">2. The precise signed Hermite input</h3>
+<p>Let \(H_N\) be the physicists’ Hermite polynomial, \(N=2m+\delta\), \(m\ge1\), \(\delta\in\{0,1\}\). We prove that the group of \(H_N(X)/X^\delta\) is <span class="named-equation">\[
+W_m=C_2^m\rtimes S_m
+\tag{3}
+\]</span> on its nonzero roots.</p>
+<p>Set <span class="named-equation">\[
+q_{m,\delta}(Y)
+=\sum_{j=0}^m\frac{(-1)^{m-j}N!}{(m-j)!(2j+\delta)!}Y^j
+=(-4)^m m!L_m^{(\delta-1/2)}(Y/4).
+\tag{4}
+\]</span> Then \(H_N(Z/2)=Z^\delta q_{m,\delta}(Z^2)\), and \(q\) is monic. The published theorem of Laishram, Theorem 1.1 at \(\alpha=\pm\tfrac12\), says that the group of \(q\) is \(S_m\), with no exceptions in these two parameter ranges. Let \(K\subseteq\mathbb F_2^m\) be the kernel on the opposite pairs. It is invariant under all permutations of its coordinates.</p>
+<p>If \(K\) contains a vector of weight \(0<k<m\), its permutation orbit spans the even-weight subspace: subtract two \(k\)-subsets differing by one element to obtain every \(e_i+e_j\). If it also contains any odd-weight vector, it equals \(\mathbb F_2^m\). An odd proper weight alone gives both conclusions.</p>
+<p id="laguerre-polynomial-compositions-local-flip-vectors"><strong>Local flip vectors</strong></p>
+<p>Let \(m<p\le N\) be an odd prime and set <span class="named-equation">\[
+k=\frac{p+1-2\delta}{2}.
+\]</span> In (4), the coefficients below power \(k\) have \(p\)-valuation one and those at or above \(k\) have valuation zero. This follows immediately from the factorials, since \(N<2p\). Thus <span class="named-equation">\[
+q(Y)\equiv Y^k h(Y)\pmod p,\qquad h(0)\ne0.
+\]</span> The differential equation <span class="named-equation">\[
+4Yq''+(4\delta+2-Y)q'+mq=0
+\]</span> shows that \(h\) is separable: a nonzero root of multiplicity \(2\le b\le m<p\) would give a nonzero lowest-order term from \(4Yq''\), contradicting the equation.</p>
+<p>Hensel factorization of \(q(Z^2)\) separates the zero cluster of size \(2k\) from the other simple roots. Its monic factor is Eisenstein, because its constant coefficient has valuation one. Since \(2k=p\pm1\), the ramification is tame. Inertia gives one \(2k\)-cycle fixing the other roots. Negation commutes with this cycle, has no fixed points, and hence is its \(k\)-th power on the cluster. This produces in \(K\) a vector of weight \(k\).</p>
+<p id="laguerre-polynomial-compositions-all-degrees-including-the-small-cases"><strong>All degrees, including the small cases</strong></p>
+<p>We use two published prime interval results. Nagura gives a prime in \((x,6x/5)\) for \(x\ge25\). Cullinan–Hajir explicitly state on published p. 2 (author-preprint p. 1) that for \(x\ge7\), \((x,2x]\) contains a prime in each of the classes 1 and 3 modulo 4.</p>
+<p>If \(\delta=1\) and \(m\ge7\), choose \(p\equiv3\pmod4\) in \((m,2m]\). The resulting \(k=(p-1)/2\) is odd and satisfies \(0<k<m\), proving \(K=\mathbb F_2^m\).</p>
+<p>If \(\delta=0\) and \(m\ge25\), Nagura first gives a prime \(q\in(m,6m/5)\). Its weight \((q+1)/2\) is proper and nonzero, so \(K\) contains the even-weight subspace. A prime \(p\equiv1\pmod4\) in \((m,2m]\) gives an odd-weight vector. This vector is allowed to have weight \(m\). Together the two vectors prove \(K=\mathbb F_2^m\).</p>
+<p>The remaining local choices are:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(\delta\)</th>
+<th style="text-align: right;">\(m\)</th>
+<th>Prime choices and resulting weights</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>\(p=3\), weight 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td>\(p=5,7\), weights 2 and 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4 through 6</td>
+<td>\(p=7\), weight 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td>\(p=5\), weight 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td>\(p=11,13\), weights 6 and 7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8 through 12</td>
+<td>\(p=13\), weight 7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13 through 16</td>
+<td>\(p=17\), weight 9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17 through 24</td>
+<td>\(p=29\), weight 15</td>
+</tr>
+</tbody>
+</table>
+<p>For \(m=1\), both residuals are irreducible quadratics: \(H_2=4X^2-2\), \(H_3/X=8X^2-12\).</p>
+<p>For \(\delta=0,m=2\), <span class="named-equation">\[
+q(Y)=Y^2-12Y+12\equiv(Y-3)(Y-4)\pmod5.
+\]</span> Exactly one of 3 and 4 is a nonsquare modulo 5. Frobenius therefore flips exactly one pair. For \(\delta=0,m=3\), <span class="named-equation">\[
+q(Y)=Y^3-30Y^2+180Y-120
+\equiv(Y-4)(Y-12)(Y-14)\pmod{23}.
+\]</span> The roots 4 and 12 are squares modulo 23, whereas 14 is a nonsquare, again giving one pair flip.</p>
+<p>Only \(\delta=0,m=5,6\) remain. The prime 7 supplies the proper weight 4 in both cases, so the even-weight kernel is present. The product \(d\) of the roots of \(q\), and its discriminant \(D\), have the following exact values and factorizations:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(m\)</th>
+<th>\(d\)</th>
+<th>\(D\)</th>
+<th>Squareclasses \((d,D)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>\(2^5 3^3 5\cdot7=30240\)</td>
+<td>\(2^{40}3^{12}5^7 7^3\)</td>
+<td>\((210,35)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>\(2^6 3^3 5\cdot7\cdot11=665280\)</td>
+<td>\(2^{61}3^{18}5^7 7^3 11^5\)</td>
+<td>\((1155,770)\)</td>
+</tr>
+</tbody>
+</table>
+<p>These finite discriminant identities are checked by the supplied exact Sylvester-determinant verifier. The splitting field of an \(S_m\)-polynomial has exactly one quadratic subfield, generated by \(\sqrt D\). Since the class of \(d\) is neither 1 nor \(D\), \(\sqrt d\) lies outside that splitting field. It lies in the signed splitting field as the product of one square root from every pair. Some kernel element negates it, supplying an odd-weight vector. Thus the kernel is full in these last cases too. This completes the proof of (3) for every degree.</p>
+<h3 id="laguerre-polynomial-compositions-charlier-has-geometric-group-s_n-in-its-usual-variable">3. Charlier has geometric group \(S_n\) in its usual variable</h3>
+<p>Define <span class="named-equation">\[
+\mathcal C_n(Y;A)=\sum_{k=0}^n\binom nk(-A)^{n-k}Y^{\underline k}.
+\tag{5}
+\]</span> We prove that its group as a polynomial in \(Y\) over \(\mathbb C(A)\) is \(S_n\).</p>
+<p>First it is irreducible. As a polynomial in \(A\), \((-1)^n\mathcal C_n\) is Eisenstein at the prime \(Y\) in \(\mathbb Q[Y]\): every coefficient other than the leading one is divisible by \(Y\), and its constant coefficient \(Y^{\underline n}\) has a simple zero there. Gauss’s lemma, in both variable orders, gives irreducibility over \(\mathbb Q(A)\). Thus the arithmetic group is transitive.</p>
+<p>The recurrence <span class="named-equation">\[
+\mathcal C_{j+1}=(Y-A-j)\mathcal C_j-jA\mathcal C_{j-1}
+\]</span> becomes, on setting <span class="named-equation">\[
+D_j(Z,t)=t^j\mathcal C_j(2/t^2+Z/t;2/t^2),
+\]</span> <span class="named-equation">\[
+D_{j+1}=(Z-jt)D_j-2jD_{j-1}.
+\]</span> At \(t=0\), this is the separable polynomial \(H_j(Z/2)\). The group (3) therefore embeds in the generic arithmetic group, with one additional fixed root when \(n\) is odd. This is the usual separable specialization argument: Hensel lifting at \(t=0\) realizes the Hermite splitting group as a local decomposition subgroup; making the rational parameter change can only decrease the generic group.</p>
+<p>For odd \(n\ge3\), the stabilizer of the extra fixed point contains a group transitive on all other roots. Transitivity of the full group makes it doubly transitive. It also contains a transposition. A primitive permutation group containing a transposition is \(S_n\): the graph of all conjugates of that transposition has components forming blocks, so it is connected, and its edge transpositions generate \(S_n\).</p>
+<p>For even \(n=2m\ge4\), any nontrivial block system must be the Hermite pair partition. Indeed the individual pair flips cannot move entire blocks of size greater than one, so each block is a union of Hermite pairs; the full \(S_m\) on the pairs leaves only singleton pair blocks or the whole set.</p>
+<p>Suppose this pair partition were invariant. At infinity, the Hensel expansions have the form <span class="named-equation">\[
+\alpha=A+h/t+O(1),\qquad A=2/t^2,
+\]</span> where \(h\) ranges over the distinct Hermite roots and paired roots have opposite \(h\). Thus for paired roots \(\alpha,\alpha^*\), <span class="named-equation">\[
+y=\alpha+\alpha^*-2A
+\]</span> and all its group conjugates are bounded at this place. They are integral over \(\mathbb Q[A]\), since the original polynomial is monic. The coefficients of the minimal polynomial of \(y\) consequently lie in \(\mathbb Q[A]\) and are bounded at infinity, so they are rational constants.</p>
+<p>At \(A=0\), the polynomial is \(Y^{\underline n}\), with distinct rational roots. Hensel lifting embeds its splitting field in \(\mathbb Q((A))\), whose elements algebraic over \(\mathbb Q\) are rational. Hence \(y\in\mathbb Q\). Transitivity forces one common pair sum \(2A+c\), and the sum of all roots gives \(c=n-1\).</p>
+<p>This would make all roots opposite after centering at \(A+(n-1)/2\). Their third centered power sum would be zero. However, the tridiagonal characteristic matrix of \(\mathcal C_n\) has diagonal \(A+j\), \(0\le j<n\), and neighboring off-diagonal products \(jA\), \(1\le j<n\). Centering its diagonal gives <span class="named-equation">\[
+\operatorname{tr}(J-(A+(n-1)/2)I)^3
+=3A\sum_{j=1}^{n-1}j(2j-n)
+=\frac12 A n(n-1)(n-2)\ne0.
+\]</span> This contradiction proves primitivity, and the transposition gives \(S_n\). For \(n=2\), the discriminant \(4A+1\) proves the same assertion directly; \(n=1\) is immediate.</p>
+<p>The rational split fiber at \(A=0\) also proves that the splitting field has constant field exactly \(\mathbb Q\). Thus its geometric group over \(\overline{\mathbb Q}(A)\), and hence over \(\mathbb C(A)\), equals its arithmetic group: <span class="named-equation">\[
+\boxed{\operatorname{Gal}_Y(\mathcal C_n(Y;A)/\mathbb C(A))=S_n.}
+\tag{6}
+\]</span></p>
+<h3 id="laguerre-polynomial-compositions-the-infinity-ramification-in-this-orientation">4. The infinity ramification in this orientation</h3>
+<p>The generating function of (5) is <span class="named-equation">\[
+\sum_{n\ge0}\mathcal C_n(Y;A)\frac{t^n}{n!}=e^{-At}(1+t)^Y.
+\]</span> Set \(A=z^2\), \(Y=z^2+zR\), and replace \(t\) by \(t/z\). The right side is <span class="named-equation">\[
+\exp\!\left(-zt+(z^2+zR)\log(1+t/z)\right)
+=\exp\!\left(Rt-\frac{t^2}{2}+O(z^{-1})\right).
+\]</span> Therefore <span class="named-equation">\[
+z^{-n}\mathcal C_n(z^2+zR;z^2)\longrightarrow\operatorname{He}_n(R).
+\tag{7}
+\]</span> The Hermite roots are simple, as follows from the three-term recurrence and derivative identity. Simple-root lifting constructs every branch as <span class="named-equation">\[
+Y=z^2+\rho z+c_0+c_1z^{-1}+\cdots.
+\]</span> The splitting field at infinity thus embeds into \(\mathbb C((A^{-1/2}))\), and its ramification index divides two. It equals two for \(n\ge2\), since at least one Hermite root \(\rho\) is nonzero. The upper bound suffices for the next step.</p>
+<h3 id="laguerre-polynomial-compositions-applying-polynomial-base-change-and-settling-the-exception">5. Applying polynomial base change and settling the exception</h3>
+<p>For \(n\ge3\), (6) and (7) satisfy the base-change lemma with \(e=2<n\). Therefore <span class="named-equation">\[
+\mathcal C_n(T;G(X))
+\]</span> is irreducible in \(\mathbb C(X)[T]\). The finite sum gives the exact identity <span class="named-equation">\[
+\mathcal C_n(\alpha+n;Y)=n!L_n^{(\alpha)}(Y).
+\tag{8}
+\]</span> Replace \(T\) by \(\alpha+n\). Since the polynomial is monic in \(T\), Gauss’s lemma makes it irreducible in \(\mathbb C[X,\alpha]\). Localization at the nonzero polynomials in \(\alpha\) preserves irreducibility, because its positive \(X\)-degree prevents it from becoming a unit. This proves the theorem for every \(n\ge3\). The case \(n=1\) is \(\alpha+1-G(X)\), handled by its linear dependence on \(\alpha\).</p>
+<p>For \(n=2\), <span class="named-equation">\[
+2L_2^{(\alpha)}(G)=\alpha^2+(3-2G)\alpha+G^2-4G+2.
+\]</span> Its discriminant as a quadratic in \(\alpha\) is \(4G+1\). A rational function square in \(\mathbb C(X)\) that is a polynomial is a polynomial square, by unique factorization. Thus the precise obstruction is the one stated, and (1) is the complete factorization. Each factor in (1) is linear in \(\alpha\), with nonzero constant leading coefficient. Since \(\deg H=\tfrac12\deg G<\deg G\), each factor also has positive \(X\)-degree \(\deg G\), so neither becomes a unit upon localization in \(\alpha\). Applying Gauss’s lemma in the reverse variable order proves both factors irreducible over \(\mathbb C(\alpha)\). Their distinctness follows from \(H\ne0\), since \(G\) is nonconstant. The same quadratic argument over \(\mathbb Q\) gives the rational square criterion. This finishes every case.</p>
+<h3 id="laguerre-polynomial-compositions-exact-finite-verification">Exact finite verification</h3>
+<p>The only finite data used in the signed Hermite argument are independently checked by <code>verify_hermite_input.py</code>, which uses the Python standard library only. It reconstructs the two small polynomials directly from (4), verifies their modular roots and quadratic characters, checks all 24 rows represented by the finite prime-choice ranges, and recomputes the two discriminants from their Sylvester determinants with exact fraction-free elimination. The replay passed with two finite-field certificates and two exact discriminants.</p>
+<pre class="text"><code>python verify_hermite_input.py</code></pre>
+<p>The verifier writes <code>hermite_input_verification.json</code>. No numerical approximation or external factorization oracle enters these finite checks.</p>
+<h3 id="laguerre-polynomial-compositions-sources-and-attribution">Sources and attribution</h3>
+<p>The all-polynomial composition theorem is derived here. The Charlier group argument reproduces and independently checks the Atlas’s Hermite-limit and centered-trace proof; its inputs and finite exceptions are fully supplied above. No claim of historical priority is made.</p>
+<ol type="1">
+<li>NIST DLMF §18.5, generalized Laguerre finite sum, and §§18.20, 18.23, Charlier finite sum and generating function: <a href="https://dlmf.nist.gov/18.5" class="uri">https://dlmf.nist.gov/18.5</a> ; <a href="https://dlmf.nist.gov/18.20" class="uri">https://dlmf.nist.gov/18.20</a> ; <a href="https://dlmf.nist.gov/18.23" class="uri">https://dlmf.nist.gov/18.23</a> .</li>
+<li>S. Laishram, <em>On the Galois groups of generalized Laguerre polynomials</em>, Hardy–Ramanujan Journal <strong>37</strong> (2014), 8–12, Theorem 1.1. The parameters \(\pm1/2\) have full symmetric group in every degree and are outside all listed exceptions. <a href="https://hrj.episciences.org/1317" class="uri">https://hrj.episciences.org/1317</a> ; author PDF <a href="https://www.isid.ac.in/~shanta/PAPERS/Gal-SL.pdf" class="uri">https://www.isid.ac.in/~shanta/PAPERS/Gal-SL.pdf</a> .</li>
+<li>J. Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy <strong>28</strong> (1952), 177–181. <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf" class="uri">https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf</a> .</li>
+<li>J. Cullinan and F. Hajir, <em>Primes of prescribed congruence class in short intervals</em>, Integers <strong>12</strong> (2012), A56, 4 pp. Published p. 2 states the proved modulo-four consequence used above for every \(x\ge7\); Theorem 1 and its finite prime bounds imply it. <a href="https://math.colgate.edu/~integers/m56/m56.pdf" class="uri">https://math.colgate.edu/~integers/m56/m56.pdf</a> ; author preprint <a href="https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf" class="uri">https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf</a> .</li>
+<li>Atlas, Charlier argument: <a href="special.html#proof-special--charlier-meixner-and-gegenbauer-polynomials-with-indeterminate-parameters" class="uri">special.html#proof-special--charlier-meixner-and-gegenbauer-polynomials-with-indeterminate-parameters</a> . Constant-field argument: <a href="round2-orthogonal.html#proof-round2-orthogonal--geometric-groups-of-generic-askey-families" class="uri">round2-orthogonal.html#proof-round2-orthogonal--geometric-groups-of-generic-askey-families</a> . Signed Hermite input: <a href="hermite.html" class="uri">hermite.html</a> .</li>
+</ol>
+<h2 id="laguerre-polynomial-compositions-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the original source hashes, exact finite proof certificates, and separate illustrative diagnostics. The <a href="further-composition-verification.html">source review</a> records attribution and the limits of each conclusion.</p>

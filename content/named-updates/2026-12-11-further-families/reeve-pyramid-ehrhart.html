@@ -1,0 +1,76 @@
+<span id="reeve-pyramid-ehrhart-theorem"></span>
+<p class="named-proof-overview"><a href="further-arithmetic-families.html">Further arithmetic families, exact exceptions and coordinate powers</a> · Section 21. The theorem and equation numbers agree with the source report.</p>
+<h2 id="ffi-sec-reeve-ehrhart">Complete Ehrhart factorizations for every Reeve pyramid</h2>
+<p>For integers \(d\ge3\), \(m\ge1\), define the lattice simplex <span class="named-equation">\[\mathcal R_{d,m}=
+\operatorname{conv}\bigl(0,e_1,e_2,e_1+e_2+me_3,e_4,\ldots,e_d\bigr).\]</span> Thus \(\mathcal R_{3,m}\) is Reeve’s tetrahedron of height \(m\), and \(\mathcal R_{d,m}\) is its \((d-3)\)-fold unit-height lattice pyramid. Its Ehrhart polynomial counts <span class="named-equation">\[L_{d,m}(t)=\#(t\mathcal R_{d,m}\cap\mathbb Z^d)\qquad(t\in\mathbb Z_{\ge0}).\]</span> We classify all rational irreducible factors for every \(d,m\), and also prove unrestricted power substitution for the residual at generic height and at a complete prime-height scope.</p>
+<p>The geometric family is classical: see J. E. Reeve, <a href="https://doi.org/10.1112/plms/s3-7.1.378"><em>On the volume of lattice polyhedra</em></a>, Proc. London Math. Soc. (3) <strong>7</strong> (1957), 378–395. The exact tetrahedron convention and its Ehrhart formula appear in <a href="https://matthbeck.github.io/papers/ccd.pdf">Beck–Robins, <em>Computing the Continuous Discretely</em></a>, second edition, Example 3.22, printed pp. 78–79; the pyramid series identity is their Theorem 2.4, printed p. 37. We include the required counting argument, so no arithmetic conclusion is being inferred from an uncited computation.</p>
+<h3 id="ffi-the-exact-normalization-and-complete-integer-height-theorem">The exact normalization and complete integer-height theorem</h3>
+<p>Put <span class="named-equation">\[Q_{d,m}(T)=mT^2+(2d-m)T+d(d-1),\qquad
+A_d=d^2(d^2-1),\]</span> and define the finite, explicit set <span class="named-equation">\[\mathcal S_d=\{1\}\ \cup\
+\left\{\,2d^2+a+\frac{A_d}{a}:
+        a\mid A_d,\quad1\le a\le\sqrt{A_d}\,\right\}.\]</span></p>
+<div id="ffi-thm-reeve-factorization" class="theorem math-block">
+<p><strong>Theorem 21.1</strong>.  <em>For every \(d\ge3\) and \(m\ge1\), <span id="ffi-eq-reeve-factorization"></span><span class="named-equation">\[
+L_{d,m}(T)=\frac1{d!}
+\left(\prod_{j=1}^{d-2}(T+j)\right)Q_{d,m}(T).\tag{21.1}\]</span> The quadratic residual \(Q_{d,m}\) is irreducible over \(\mathbb Q\) if and only if \(m\notin\mathcal S_d\). If \(m\in\mathcal S_d\), put <span class="named-equation">\[s=\sqrt{\Delta_{d,m}},\qquad
+\Delta_{d,m}=m^2-4d^2m+4d^2.\]</span> Then \(s\) is a positive integer and the complete residual factorization is <span class="named-equation">\[Q_{d,m}(T)=
+m\left(T-\frac{m-2d+s}{2m}\right)
+ \left(T-\frac{m-2d-s}{2m}\right).\]</span> Every factor in the resulting full factorization of \(L_{d,m}\) is distinct. Its splitting field is \(\mathbb Q\) when \(m\in\mathcal S_d\), and \(\mathbb Q(\sqrt{\Delta_{d,m}})\) otherwise; the respective groups are trivial and \(C_2\).</em></p>
+</div>
+<div class="proof">
+<p><em>Counting proof of <a href="#ffi-eq-reeve-factorization">(21.1)</a>.</em> For the tetrahedron, homogenize its four vertices to <span class="named-equation">\[(0,0,0,1),\ (1,0,0,1),\ (0,1,0,1),\ (1,1,m,1).\]</span> The lattice points in their half-open fundamental parallelepiped are the origin and \(m-1\) points of height two. Indeed, if the coefficient of the fourth ray is \(k/m\), \(1\le k<m\), integrality of the first two coordinates forces both corresponding ray coefficients to be \(1-k/m\). Integrality of the height forces the first ray coefficient to be \(k/m\). Their total height is \(2\). For \(k=0\) all coefficients are zero.</p>
+<p>Every lattice point in the cone is uniquely one of these representatives plus a nonnegative integer combination of the four rays. The height generating series is therefore <span class="named-equation">\[\sum_{t\ge0}L_{3,m}(t)z^t
+ =\frac{1+(m-1)z^2}{(1-z)^4}.\]</span> This also proves \(h^*(z)=1+(m-1)z^2\) directly.</p>
+<p>For a unit-height lattice pyramid over a polytope \(P\), slicing at integral heights gives <span class="named-equation">\[L_{\operatorname{pyr}(P)}(t)=\sum_{j=0}^t L_P(j).\]</span> Hence each pyramid multiplies the series by \((1-z)^{-1}\) and leaves its \(h^*\)-numerator unchanged. It follows that <span class="named-equation">\[\sum_{t\ge0}L_{d,m}(t)z^t
+ =\frac{1+(m-1)z^2}{(1-z)^{d+1}},\]</span> and coefficient extraction gives <span class="named-equation">\[L_{d,m}(T)=\binom{T+d}{d}+(m-1)\binom{T+d-2}{d}.\]</span> Extracting the common factors \(T+1,\ldots,T+d-2\) leaves <span class="named-equation">\[(T+d-1)(T+d)+(m-1)T(T-1)=Q_{d,m}(T),\]</span> as claimed. ◻</p>
+</div>
+<div class="proof">
+<p><em>Arithmetic classification.</em> A quadratic with integer coefficients splits over \(\mathbb Q\) precisely when its discriminant is an integer square. Here <span class="named-equation">\[\Delta_{d,m}=(m-2d^2)^2-4A_d.\]</span> If this equals \(s^2\), the integers \(m-2d^2\) and \(s\) have the same parity, and <span class="named-equation">\[a=\frac{m-2d^2-s}{2},\qquad
+b=\frac{m-2d^2+s}{2}\]</span> satisfy <span class="named-equation">\[ab=A_d,\qquad m=2d^2+a+b.\]</span> They have the same sign. If they are positive, these are exactly the positive-divisor cases defining \(\mathcal S_d\).</p>
+<p>If they are negative, write \(a=-a_0,b=-b_0\) with \(a_0b_0=A_d\). Since <span class="named-equation">\[2\sqrt{A_d}=2d\sqrt{d^2-1}>2d^2-2,\]</span> the integer \(a_0+b_0\) is at least \(2d^2-1\). Positivity of \(m=2d^2-a_0-b_0\) then forces \(m=1\). This case does occur, with \(\{a_0,b_0\}=\{d^2-1,d^2\}\). Conversely every listed divisor pair gives a square discriminant.</p>
+<p>There is never a double quadratic root: \(A_d\) is nonsquare, because \(d^2-1\) lies strictly between consecutive squares. Nor can a residual root coincide with a removed root. For \(1\le j\le d-2\) and \(m\ge1\), <span class="named-equation">\[\begin{split}
+Q_{d,m}(-j)
+ &=mj(j+1)+d(d-1-2j)\\
+ &\ge(j-d)(j-d+1)>0.
+\end{split}\]</span> This proves the full factorization and all multiplicity claims. Only the residual can contribute a nontrivial splitting field, giving the stated groups. ◻</p>
+</div>
+<div id="ffi-web-statement-21-2" class="corollary math-block">
+<p><strong>Corollary 21.2</strong> (Uniform irreducible height ranges).  <em>For every \(d\ge3\), the residual is irreducible throughout <span class="named-equation">\[2\le m\le4d^2-2
+\qquad\hbox{and}\qquad
+m>d^4+d^2+1.\]</span> The heights \(m=1\) and \(m=4d^2-1\) always split. The largest split height is exactly \(d^4+d^2+1\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The discriminant is negative on the stated finite interval: its maximum there occurs at an endpoint, where it equals \(4-4d^2<0\). Among positive divisor pairs \(ab=A_d\), the sum \(a+b\) is largest at \(\{a,b\}=\{1,A_d\}\). Thus the largest exceptional height is <span class="named-equation">\[2d^2+1+A_d=d^4+d^2+1.\]</span> The pair \(\{d^2-1,d^2\}\) gives \(m=4d^2-1\). The case \(m=1\) was proved above. ◻</p>
+</div>
+<h3 id="ffi-every-original-reeve-tetrahedron-explicitly">Every original Reeve tetrahedron, explicitly</h3>
+<p>For \(d=3\), the complete exceptional height list is <span class="named-equation">\[\mathcal S_3=\{1,35,36,40,45,56,91\}.\]</span> The exact factors of \(Q_{3,m}\) are <span class="named-equation">\[\begin{array}{c|l}
+m&Q_{3,m}(T)\\ \hline
+1&(T+2)(T+3)\\
+35&(5T-2)(7T-3)\\
+36&6(2T-1)(3T-1)\\
+40&2(5T-3)(4T-1)\\
+45&3(3T-2)(5T-1)\\
+56&2(4T-3)(7T-1)\\
+91&(7T-6)(13T-1).
+\end{array}\]</span> Every other positive height has one irreducible quadratic residual, in addition to the factor \(T+1\) in the Ehrhart polynomial. This list follows from the divisors of \(A_3=72\), rather than from a bounded search in the height.</p>
+<h3 id="ffi-every-power-at-an-indeterminate-height">Every power at an indeterminate height</h3>
+<div id="ffi-thm-reeve-generic-powers" class="theorem math-block">
+<p><strong>Theorem 21.3</strong>.  <em>For every \(d\ge3\), every \(e\ge1\), and an indeterminate \(M\), <span class="named-equation">\[Q_{d,M}(X^e)=MX^{2e}+(2d-M)X^e+d(d-1)\]</span> is irreducible over \(\mathbb C(M)\), and hence over \(\mathbb Q(M)\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The discriminant in \(M\) is <span class="named-equation">\[M^2-4d^2M+4d^2.\]</span> Its two roots are distinct, because its own discriminant is \(16d^2(d^2-1)\ne0\). Thus it is not a square in \(\mathbb C(M)\), and \(Q_{d,M}\) is irreducible there. For a root \(\alpha\), its norm over \(K=\mathbb C(M)\) is <span class="named-equation">\[N_{K(\alpha)/K}(\alpha)=\frac{d(d-1)}M,\]</span> which has valuation \(-1\) at \(M=0\). If \(\beta^e=\alpha\) and \(h=[K(\beta):K(\alpha)]\le e\), the norm identity gives <span class="named-equation">\[N_{K(\beta)/K}(\beta)^e
+ =\left(\frac{d(d-1)}M\right)^h.\]</span> Taking that valuation implies \(e\mid h\), so \(h=e\). Therefore \([K(\beta):K]=2e\), proving irreducibility. ◻</p>
+</div>
+<h3 id="ffi-a-complete-numerical-prime-height-power-family">A complete numerical prime-height power family</h3>
+<div id="ffi-thm-reeve-prime-powers" class="theorem math-block">
+<p><strong>Theorem 21.4</strong>.  <em>For every \(d\ge3\), every odd prime \(p\nmid d\), and every \(e\ge1\), the numerical polynomial <span class="named-equation">\[Q_{d,p}(X^e)\]</span> is irreducible over \(\mathbb Q\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> First \(Q_{d,p}\) is irreducible. If \(p\le4d^2-2\), its discriminant is negative. Otherwise \(p>2d\), and it is primitive, since \(p\nmid2d\). A rational factorization would have the integral form <span class="named-equation">\[(pT-a)(T-b),\qquad a,b\in\mathbb Z_{>0}.\]</span> Indeed its two roots would be positive, and Gauss’s lemma assigns the prime leading coefficient to one linear factor. Comparing the linear term gives <span class="named-equation">\[pb+a=p-2d,\qquad\hbox{or}\qquad
+p(b-1)+a=-2d,\]</span> which is impossible.</p>
+<p>Consider its reciprocal <span class="named-equation">\[d(d-1)Y^2+(2d-p)Y+p.\]</span> Modulo \(p\), zero is a simple root, because \(2d\) is a unit. Hensel lifting gives a root \(\eta\in p\mathbb Z_p\). Its valuation is exactly one: in its defining equation the constant term has valuation one, the linear coefficient is a unit, and the quadratic term has valuation at least two if \(v_p(\eta)\ge1\). Thus the irreducible quadratic root field has an embedding into \(\mathbb Q_p\) taking \(\alpha=\eta^{-1}\) to an element of valuation \(-1\).</p>
+<p>In this root field, \(Y^e-\alpha^{-1}\) is Eisenstein for the restricted discrete valuation. Hence \(X^e-\alpha\) is irreducible as well, by reversal. The field-degree tower now gives irreducibility of \(Q_{d,p}(X^e)\). ◻</p>
+</div>
+<p>For example \(d=4,p=3\) has monic residual norm \(4\), whose valuation gcd is two; the local root valuation still proves every power. Thus the prime-height argument does not require a primitive rational norm.</p>
+<p>These are complete theorems for the explicitly defined Reeve-pyramid family. They leave the unrestricted Ehrhart-polynomial problem at other lattice polytopes separate. The arithmetic deductions and power extensions above are proved in full, with no historical-priority claim.</p>
+<h2 id="ffi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

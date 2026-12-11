@@ -64,7 +64,7 @@ test('new results distinguish whole families, subfamilies and partial records',(
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
- assert.equal(rows.length,540,'the current edition contains 540 scoped records');
+ assert.equal(rows.length,593,'the current edition contains 593 scoped records');
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
  for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
@@ -95,6 +95,27 @@ test('orthogonal proof rendering preserves certificate filenames and the unlabel
  assert.match(norm,/<strong>Remark 2\.4<\/strong>/);
  assert.doesNotMatch(norm,/<strong>Remark 4<\/strong>/);
  guideDOM.window.close();
+});
+
+test('every final catalogue subject is available in the subject filter',()=>{
+ const offered=[...form.elements.namedItem('topic').options].map(option=>option.value).filter(Boolean).sort();
+ const present=[...new Set([...d.querySelectorAll('[data-named-entry]')].map(row=>row.dataset.topic))].sort();
+ assert.deepEqual(offered,present,'scoped additions must remain discoverable by subject');
+});
+
+test('further composition records keep expanded root actions separate from base groups',()=>{
+ for(const id of ['jacobi-independent-parameters','q-hahn','continuous-big-q-hermite']){
+  const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.gal,'Proved',id+' retains its established base group');
+  assert.match(entry.querySelector('.named-note').textContent,/original|earlier/i);
+ }
+ for(const id of ['charlier-polynomial-compositions','hahn-fixed-cutoff-rational-compositions','krawtchouk-fixed-cutoff-polynomial-compositions']){
+  const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.irr,'Proved');
+  assert.equal(entry.dataset.gal,'Not determined');
+ }
+ assert.equal(d.getElementById('item-ihara-paley-complete-factors-and-groups').dataset.gal,'Proved');
+ assert.equal(d.getElementById('item-multiaffine-polynomials-dominant-monomial-pullbacks').dataset.gal,'Not applicable');
 });
 
 test('catalogue filters, provenance and deep links work on generated records',async()=>{

@@ -228,7 +228,7 @@ def render_document(document, directory, output):
     raw = re.sub(r'<span class="math (?:inline|display)">([\s\S]*?)</span>', mathematics, raw)
     raw = re.sub(r'\bid="([^"]+)"', lambda match: 'id="' + anchor(match.group(1)) + '"', raw)
     for key, number in labels.items():
-        pattern = r'(<div id="' + re.escape(anchor(key)) + r'" class="(?:theorem|lemma|proposition|corollary|remark)">\s*<p><strong>)([A-Za-z]+) [A-Za-z\d.]+(</strong>)'
+        pattern = r'(<div id="' + re.escape(anchor(key)) + r'" class="(?:theorem|lemma|proposition|corollary|remark|definition|example)">\s*<p><(?:strong|em)>)([A-Za-z]+) [A-Za-z\d.]+(</(?:strong|em)>)'
         raw = re.sub(pattern, lambda match: match.group(1) + match.group(2) + " " + number + match.group(3), raw)
 
     if document["kind"] == "single":

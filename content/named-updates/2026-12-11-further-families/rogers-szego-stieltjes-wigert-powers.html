@@ -1,0 +1,131 @@
+<span id="rogers-szego-stieltjes-wigert-powers-theorem"></span>
+<p class="named-proof-overview"><a href="further-composition-families.html">Further composition theorems and complete arithmetic families</a> · Chapter 17.</p>
+<h2 id="rogers-szego-stieltjes-wigert-powers-complete-power-families-for-rogersszegő-and-stieltjeswigert">Complete power families for Rogers–Szegő and Stieltjes–Wigert</h2>
+<p>Throughout \(q\) is transcendental, \(n=2m+\delta\), \(m\ge1\), \(\delta\in\{0,1\}\). Define</p>
+<p><span class="named-equation">\[
+\mathcal R_n(X;q)=\sum_{k=0}^n {n\brack k}_q X^k,
+\qquad
+\mathcal S_n(X;q)=\sum_{k=0}^n(-1)^k q^{k^2}{n\brack k}_q X^k.
+\]</span></p>
+<p>The first is the Rogers–Szegő polynomial; the second is the standard Stieltjes–Wigert polynomial multiplied by \((q;q)_n\), a nonzero scalar in \(\mathbb Q(q)\). The exact normalizations and relations are given by NIST DLMF (18.27.18), (18.28.16), together with the Gaussian-binomial identities.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-theorem-1">Theorem</h3>
+<p>For every \(n\ge2\), \(u\ge1\), both</p>
+<p><span class="named-equation">\[
+\boxed{\frac{\mathcal R_n(X^u;q)}{(X^u+1)^\delta}}
+\qquad\text{and}\qquad
+\boxed{\frac{\mathcal S_n(X^u;q)}{(X^u-q^{-n})^\delta}}
+\]</span></p>
+<p>are irreducible over \(\mathbb C(q)\), and hence over \(\mathbb Q(q)\).</p>
+<p>The full forced factors have the following complete irreducible factorizations over \(\mathbb Q(q)\):</p>
+<p><span class="named-equation">\[
+X^u+1=\prod_{\substack{e\mid2u\\e\nmid u}}\Phi_e(X),
+\tag{1}
+\]</span></p>
+<p>and, writing \(g=\gcd(u,n)\), \(u=gu_0\), \(n=gn_0\),</p>
+<p><span class="named-equation">\[
+X^u-q^{-n}
+=q^{-n}\prod_{e\mid g}\Phi_e(q^{n_0}X^{u_0}).
+\tag{2}
+\]</span></p>
+<p>Every displayed factor in (2) is irreducible over \(\mathbb Q(q)\). Thus these formulas give complete factorizations for every positive index and every power, with the degree-zero residual cases \(n=0,1\) interpreted directly.</p>
+<p>The Atlas already proves the seed generic residuals irreducible. This note supplies independent seed proofs and the full power scope. It makes no numerical-specialization assertion.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-rogersszegő-seed-irreducibility">1. Rogers–Szegő seed irreducibility</h3>
+<p>The Gaussian recurrence gives</p>
+<p><span class="named-equation">\[
+\mathcal R_{n+1}(X;q)
+=(1+X)\mathcal R_n(X;q)-X(1-q^n)\mathcal R_{n-1}(X;q).
+\tag{3}
+\]</span></p>
+<p>The standard symmetry \({n\brack k}_q={n\brack n-k}_q\) gives the root \(-1\) when \(n\) is odd. Put \(T_n=\mathcal R_n/(X+1)^\delta\).</p>
+<p>Substitute \(q=1+t^2/2\), \(X=-1+tY\). Induction using (3) proves that \(t^{-n}\mathcal R_n(-1+tY;1+t^2/2)\) is a monic polynomial in \(Y\) with coefficients regular at \(t=0\). Its limit obeys</p>
+<p><span class="named-equation">\[
+G_{n+1}=YG_n-\frac n2G_{n-1},\qquad G_0=1,G_1=Y,
+\]</span></p>
+<p>so it is \(2^{-n}H_n(Y)\), the monic physicists’ Hermite polynomial. Removing \(X+1=tY\) gives the noncentral Hermite residual. Schur’s theorem and monic specialization therefore prove \(T_n\) irreducible over \(\mathbb Q(q)\).</p>
+<p>We also need geometric irreducibility. The coefficient \({n\brack k}_q\) is monic of degree \(k(n-k)\) in \(q\). At \(q=\infty\), the Newton polygon has all edges of length one, with distinct integral root orders. Every root lifts to a Laurent series in \(\mathbb Q((q^{-1}))\), with leading term</p>
+<p><span class="named-equation">\[
+\alpha_k\sim-q^{n-2k-1},\qquad 0\le k\le n-1.
+\tag{4}
+\]</span></p>
+<p>For odd \(n\), the unique order-zero branch is the exact root \(-1\), which is removed. Hence the splitting field of \(T_n\) has constant field \(\mathbb Q\): all algebraic constants in \(\mathbb Q((q^{-1}))\) are rational. Arithmetic transitivity therefore remains true over \(\mathbb C(q)\), proving geometric irreducibility.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-a-binomial-observation">2. A binomial observation</h3>
+<p>If a field \(K\) contains all roots of unity and \(a\in K^\times\) is not a \(p\)-th power for any prime \(p\), then \(Z^u-a\) is irreducible over \(K\) for every \(u\ge1\).</p>
+<p>Indeed, if \(\beta^u=a\), then \(K(\beta)/K\) is a splitting field, and its Galois group is a subgroup of the cyclic group \(\mu_u\). If its order is \(h<u\), then \(\beta^h\in K\), so \(a\) is a proper \((u/h)\)-th power, a contradiction.</p>
+<p>If \(F\) is irreducible over \(K_0\), and \(\alpha\) is a root, irreducibility of \(Z^u-\alpha\) over \(K_0(\alpha)\) implies irreducibility of \(F(X^u)\) by the tower degree formula.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-even-rogersszegő-degree">3. Even Rogers–Szegő degree</h3>
+<p>For even \(n\), (4) includes a root branch of order \(-1\) at infinity. The corresponding root field \(K=\mathbb C(q,\alpha)\) has an integer-valued place with \(v(\alpha)=-1\). No prime power in \(K\) can have this valuation. Section 2 proves every power substitution.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-the-odd-degree-square-obstruction">4. The odd-degree square obstruction</h3>
+<p>Suppose \(n=2m+1\ge3\). Formula (4) includes a root branch of order \(-2\). Consequently, if \(\alpha\) were a \(p\)-th power in \(K=\mathbb C(q,\alpha)\), then \(p=2\). It remains to rule out a square.</p>
+<p>The continuous \(q\)-Hermite relation is</p>
+<p><span class="named-equation">\[
+H_n\!\left(\frac{z+z^{-1}}2\mid q\right)
+=z^{-n}\mathcal R_n(z^2;q).
+\tag{5}
+\]</span></p>
+<p>The noncentral continuous \(q\)-Hermite residual is geometrically irreducible of degree \(2m\), by the complete recurrence theorem in the three-integer q-Hermite chapter (its geometric seed proof is independent of the present note).</p>
+<p>Assume \(z^2=\alpha\) for some \(z\in K\), and put</p>
+<p><span class="named-equation">\[
+y=(z+z^{-1})/2.
+\]</span></p>
+<p>We have \(y\ne0\), because \(\alpha\ne-1\). Equation (5) says that \(y\) is a root of the noncentral continuous \(q\)-Hermite residual. Both root fields have degree \(2m\), so</p>
+<p><span class="named-equation">\[
+K=\mathbb C(q,y).
+\]</span></p>
+<p>But then</p>
+<p><span class="named-equation">\[
+y^2-1=((z-z^{-1})/2)^2
+\tag{6}
+\]</span></p>
+<p>would be a square in this field. We prove that it is not.</p>
+<p>Set</p>
+<p><span class="named-equation">\[
+A(q)=\frac12H_n(1\mid q)
+=\frac12\sum_{k=0}^n{n\brack k}_q.
+\tag{7}
+\]</span></p>
+<p>Pairing the terms \(k,n-k\) shows that \(A\in\mathbb Z[q]\). Its degree is \(D=m(m+1)\), and its two leading coefficients are both one. Indeed, only the two middle Gaussian coefficients attain degree \(D\); each has next coefficient one, while every other summand has degree at most \(D-2\).</p>
+<p>The monic coefficient lemma proved in the three-integer q-Hermite chapter shows that \(A\) is not a square in \(\mathbb C[q]\). Thus it has a complex zero \(q_0\) of odd multiplicity.</p>
+<p>The monic minimal polynomial of \(y\) is</p>
+<p><span class="named-equation">\[
+f(Y)=\frac{H_n(Y\mid q)}{2^nY}.
+\]</span></p>
+<p>Its coefficients lie in \(\mathbb C[q]\), so \(y\) is integral at every finite place of the base. Moreover,</p>
+<p><span class="named-equation">\[
+N_{K/\mathbb C(q)}(y-1)=f(1)
+=2^{1-n}A(q),
+\tag{8}
+\]</span></p>
+<p>up to the irrelevant sign (the degree is even). The valuation of (8) at \(q_0\) is odd. It is the sum of the normalized valuations of \(y-1\) over places above \(q_0\), because all residue fields equal \(\mathbb C\). Thus some such place has odd positive valuation of \(y-1\). At that place \(y+1\) is a unit, so \(y^2-1\) has odd valuation. This contradicts (6).</p>
+<p>Therefore \(\alpha\) is not a square, and Section 2 proves every power substitution also in odd degree.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-stieltjeswigert">5. Stieltjes–Wigert</h3>
+<p>The Gaussian inversion identity gives</p>
+<p><span class="named-equation">\[
+\mathcal S_n(X;q)=\mathcal R_n(-q^nX;q^{-1}).
+\tag{9}
+\]</span></p>
+<p>Thus its parity residual is geometrically irreducible by Section 1, since (9) is an invertible linear change of variable over \(\mathbb C(q)\). For odd \(n\), the removed Rogers root \(-1\) corresponds exactly to \(X=q^{-n}\).</p>
+<p>At \(q=0\), (4) and (9) give root branches</p>
+<p><span class="named-equation">\[
+\alpha_k\sim q^{-(2n-2k-1)},\qquad0\le k\le n-1.
+\tag{10}
+\]</span></p>
+<p>The branch with \(k=n-1\) has order \(-1\). It is never the removed central branch when \(n\ge2\). This integer valuation excludes every proper prime power in its root field, proving all compositions by Section 2.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-completeness-of-the-forced-factors">6. Completeness of the forced factors</h3>
+<p>Formula (1) is the usual cyclotomic factorization of \(X^u+1\). For (2), write</p>
+<p><span class="named-equation">\[
+q^nX^u-1=(q^{n_0}X^{u_0})^g-1.
+\]</span></p>
+<p>To verify irreducibility of a factor \(\Phi_e(q^{n_0}X^{u_0})\), let \(\beta\) be a root and put \(\zeta=q^{n_0}\beta^{u_0}\). Then \(\zeta\) is a primitive \(e\)-th root of unity and belongs to \(\mathbb Q(q,\beta)\). Over \(\mathbb Q(\zeta)(q)\), the polynomial</p>
+<p><span class="named-equation">\[
+X^{u_0}-\zeta q^{-n_0}
+\]</span></p>
+<p>is irreducible: if \(h\le u_0\) is the extension degree of a root, taking its norm and the valuation at \(q=0\) gives \(u_0\mid h n_0\), and \(\gcd(u_0,n_0)=1\) forces \(h=u_0\). Thus \(\beta\) has degree \(u_0\varphi(e)\) over \(\mathbb Q(q)\), exactly the displayed polynomial’s degree.</p>
+<p>The seed polynomials have simple roots by their distinct infinity branches. Hence their central factor is simple and coprime to the residual. A substituted Bézout identity preserves that coprimality after every power substitution. All factors in the complete formulas occur once.</p>
+<h3 id="rogers-szego-stieltjes-wigert-powers-sources">Sources</h3>
+<ul>
+<li>NIST DLMF (18.28.16), continuous \(q\)-Hermite finite Fourier expansion: <a href="https://dlmf.nist.gov/18.28" class="uri">https://dlmf.nist.gov/18.28</a></li>
+<li>NIST DLMF (18.27.18), Stieltjes–Wigert finite series: <a href="https://dlmf.nist.gov/18.27" class="uri">https://dlmf.nist.gov/18.27</a></li>
+<li>Schur’s Hermite theorem as restated in Laishram–Shorey, JNT (2016), author’s primary text <a href="https://arxiv.org/pdf/1306.0736" class="uri">https://arxiv.org/pdf/1306.0736</a>.</li>
+</ul>
+<p>The recurrence, Gaussian inversion and all field arguments are derived explicitly above. No claim at fixed numerical \(q\) follows merely from these function-field results.</p>
+<h2 id="rogers-szego-stieltjes-wigert-powers-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the original source hashes, exact finite proof certificates, and separate illustrative diagnostics. The <a href="further-composition-verification.html">source review</a> records attribution and the limits of each conclusion.</p>

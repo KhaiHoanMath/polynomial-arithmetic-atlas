@@ -1,0 +1,94 @@
+<span id="ihara-bass-complete-factors-theorem"></span>
+<p class="named-proof-overview"><a href="further-arithmetic-families.html">Further arithmetic families, exact exceptions and coordinate powers</a> · Section 20. The theorem and equation numbers agree with the source report.</p>
+<h2 id="ffi-sec-ihara-complete">Complete Ihara factorizations for four graph families</h2>
+<p>The current Atlas’s general Ihara row records complete graphs, cycles and complete bipartite graphs, while retaining Partial status for general graphs. Here the complete irreducible factors are determined for every Hamming graph, every Johnson graph, every Grassmann graph, and every Paley graph. Hypercubes are included as Hamming graphs. For Paley graphs the exact Galois group has a particularly short classification, with two exceptional nonsquare orders.</p>
+<p>These results are deductions from classical determinant and spectral identities, followed by the elementary arithmetic proved below. No historical priority claim is made.</p>
+<h3 id="ffi-basss-identity-and-the-complete-integral-spectrum-rule">Bass’s identity and the complete integral-spectrum rule</h3>
+<p>Let \(G\) have \(N\) vertices and \(M\) undirected edges. Write <span class="named-equation">\[H_G(X)=\det(XI-B_G),\qquad
+Z_G(u)=\zeta_G(u)^{-1}=\det(I-uB_G),\]</span> where \(B_G\) is its \(2M\)-by-\(2M\) nonbacktracking matrix. The two conventions satisfy <span class="named-equation">\[Z_G(u)=u^{2M}H_G(1/u).\]</span> They agree with Definitions 1.1–1.2 of the Atlas’s primary Ihara source: <a href="https://arxiv.org/html/2501.00639v1">Chico, Mattman and Richards, <em>Ihara zeta functions for some simple graph families</em></a>.</p>
+<div id="ffi-prop-ihara-integral" class="proposition math-block">
+<p><strong>Proposition 20.1</strong>.  <em>Suppose \(G\) is \(D\)-regular, \(D\ge2\), and all its adjacency eigenvalues \(\lambda\) are integers, with multiplicities \(m_\lambda\). Put \(a=D-1\). Then <span id="ffi-eq-ihara-hashimoto"></span><span class="named-equation">\[\begin{aligned}
+H_G(X)&=(X^2-1)^{M-N}
+       \prod_\lambda(X^2-\lambda X+a)^{m_\lambda},
+       \end{aligned}\tag{20.1}\]</span> <span id="ffi-eq-ihara-reciprocal"></span><span class="named-equation">\[\begin{aligned}
+Z_G(u)&=(1-u^2)^{M-N}
+       \prod_\lambda(1-\lambda u+au^2)^{m_\lambda}.
+       
+\end{aligned}\tag{20.2}\]</span> Every quadratic is irreducible over \(\mathbb Q\), except precisely when <span class="named-equation">\[|\lambda|=r+a/r\qquad\text{for a positive divisor }r\mid a.
+\tag{*}\]</span> In that case, with \(\epsilon=\operatorname{sgn}\lambda\), its complete factorization is <span class="named-equation">\[X^2-\lambda X+a=(X-\epsilon r)(X-\epsilon a/r).\]</span> When \(r^2=a\), this is a repeated linear factor. Together with the two linear factors of \(X^2-1\), these formulas give every irreducible factor and its multiplicity.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We include the determinant identity. Index both orientations of each edge, let \(T,H\) be the \(N\)-by-\(2M\) tail and head incidence matrices, and let \(J\) reverse the arcs. Then <span class="named-equation">\[B_G=H^{\mathsf T}T-J,\qquad J^2=I,\qquad
+TH^{\mathsf T}=A_G,\qquad TJH^{\mathsf T}=D_G.\]</span> Sylvester’s determinant identity gives <span class="named-equation">\[\begin{aligned}
+\det(I-uB_G)
+&=\det(I+uJ)\det\!\left(I-uT(I+uJ)^{-1}H^{\mathsf T}\right)\\
+&=(1-u^2)^M
+  \det\!\left(I-\frac{uA_G-u^2D_G}{1-u^2}\right)\\
+&=(1-u^2)^{M-N}
+  \det\!\left(I-uA_G+u^2(D_G-I)\right).
+\end{aligned}\]</span> This calculation in rational functions proves a polynomial identity. For \(D_G=DI\), diagonalize \(A_G\) to obtain the displayed products. Also \(M-N=N(D-2)/2\ge0\).</p>
+<p>A rational root of the monic integral quadratic is an integer. Its two integer roots have product \(a>0\), hence the same sign. They are precisely \(\epsilon r,\epsilon a/r\), proving the criterion. ◻</p>
+</div>
+<p>This is the Bass determinant identity (H. Bass, <em>The Ihara–Selberg zeta function of a tree lattice</em>, Int. J. Math. 3 (1992), 717–797). A primary proof and discussion also appear in <a href="https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/bass.pdf">Foata–Zeilberger, <em>A combinatorial proof of Bass’s evaluations of the Ihara–Selberg zeta function for graphs</em></a>, Trans. AMS 351 (1999), 2257–2274. The proof above supplies all that is used here.</p>
+<p>The splitting field in Proposition <a href="#ffi-prop-ihara-integral">20.1</a> is <span class="named-equation">\[\mathbb Q\bigl(\sqrt{\lambda^2-4a}:\lambda^2-4a\ne0\bigr).\]</span> Its group is \(C_2^\rho\), where \(\rho\) is the rank of these rational square classes. Thus ordinary integer factorization determines the group exactly at every parameter, as well as all irreducible factors.</p>
+<h3 id="ffi-hamming-johnson-and-grassmann-graphs">Hamming, Johnson and Grassmann graphs</h3>
+<p>Here are all inputs to Proposition <a href="#ffi-prop-ihara-integral">20.1</a>. The classical spectra are recorded in <a href="https://homepages.cwi.nl/~aeb/math/ipm/ipm.pdf">Brouwer–Haemers, <em>Spectra of Graphs</em></a>, Springer (2012), Sections 12.4.1–12.4.3. The following ranges have no upper bound.</p>
+<p id="ffi-hamming-graphs-"><strong>Hamming graphs.</strong></p>
+<p>For \(H(d,q)\), \(d\ge1,q\ge2\), <span class="named-equation">\[N=q^d,\qquad D=d(q-1),\qquad
+\lambda_j=d(q-1)-qj,\qquad
+m_j=\binom dj(q-1)^j,\quad 0\le j\le d.\]</span> Indeed, \(H(d,q)\) is the Cartesian product of \(d\) copies of \(K_q\): their adjacency eigenvalues add. Each quadratic in <a href="#ffi-eq-ihara-hashimoto">(20.1)</a> is decided by \((*)\).</p>
+<p>In particular, for the hypercube \(Q_d=H(d,2)\), \(d\ge2\), <span class="named-equation">\[H_{Q_d}(X)=
+(X^2-1)^{2^{d-1}(d-2)}
+\prod_{j=0}^d
+\bigl(X^2-(d-2j)X+d-1\bigr)^{\binom dj}.\]</span> The quadratic at \(j\) is irreducible exactly when no positive divisor \(r\mid d-1\) satisfies \(|d-2j|=r+(d-1)/r\).</p>
+<p id="ffi-johnson-graphs-"><strong>Johnson graphs.</strong></p>
+<p>For \(J(n,k)\), \(1\le k\le n/2\), <span class="named-equation">\[N=\binom nk,\qquad D=k(n-k),\]</span> <span class="named-equation">\[\lambda_j=(k-j)(n-k-j)-j,\qquad
+m_j=\binom nj-\binom n{j-1},\quad 0\le j\le k.\]</span> Take \(\binom n{-1}=0\). Again \((*)\) classifies every quadratic. Complementation of subsets extends the statement to all \(0\le k\le n\).</p>
+<p id="ffi-grassmann-graphs-"><strong>Grassmann graphs.</strong></p>
+<p>Let \(q\ge2\) be a prime power. For \(\mathrm{Gr}_q(n,k)\), \(1\le k\le n/2\), write <span class="named-equation">\[[r]_q=\frac{q^r-1}{q-1},\qquad
+\genfrac{[}{]}{0pt}{}{n}{j}_q=
+\frac{(q^n-1)\cdots(q^{n-j+1}-1)}
+     {(q^j-1)\cdots(q-1)}.\]</span> Then <span class="named-equation">\[N=\genfrac{[}{]}{0pt}{}{n}{k}_q,\qquad D=q[k]_q[n-k]_q,\]</span> <span class="named-equation">\[\lambda_j=q^{j+1}[k-j]_q[n-k-j]_q-[j]_q,\qquad
+m_j=\genfrac{[}{]}{0pt}{}{n}{j}_q-\genfrac{[}{]}{0pt}{}{n}{j-1}_q,\quad 0\le j\le k.\]</span> Use \(\genfrac{[}{]}{0pt}{}{n}{-1}_q=0\). These are integers, so the same divisor rule gives a complete factorization. Duality extends the range to all \(0\le k\le n\).</p>
+<p>The only degree-one cases above are \(H(1,2)=J(2,1)=K_2\): here \(Z_G=1\) and \(H_G=X^2\). Single-vertex cases have \(Z_G=H_G=1\). Every other case has \(D\ge2\) and is covered by the proposition, including every repeated factor.</p>
+<h3 id="ffi-paley-graphs-every-irreducible-factor">Paley graphs: every irreducible factor</h3>
+<p>Let \(q\ge5\) be a prime power with \(q\equiv1\pmod4\), and let \(\mathrm{Paley}(q)\) join elements of \(\mathbb F_q\) whose difference is a nonzero square. Set <span class="named-equation">\[a=\frac{q-3}{2},\qquad e=\frac{q(q-5)}4,\qquad m=\frac{q-1}{2},\]</span> and define <span class="named-equation">\[P_q(X)=X^4+X^3+\frac{3q-11}{4}X^2+aX+a^2.\]</span></p>
+<div id="ffi-thm-paley-factors" class="theorem math-block">
+<p><strong>Theorem 20.2</strong>.  <em>For every such \(q\), <span class="named-equation">\[H_{\mathrm{Paley}(q)}(X)
+=(X^2-1)^e(X-1)(X-a)P_q(X)^m.\]</span> If \(q\) is nonsquare, \(P_q\) is irreducible over \(\mathbb Q\). If \(q=s^2\), its complete factorization is <span class="named-equation">\[P_q(X)=
+\left(X^2-\frac{s-1}{2}X+a\right)
+\left(X^2+\frac{s+1}{2}X+a\right),\]</span> and both quadratics are irreducible over \(\mathbb Q\). These formulas exhaust all irreducible factors, with multiplicities added when the displayed linear factors coincide.</em></p>
+</div>
+<p>The corresponding reciprocal is <span class="named-equation">\[\begin{split}
+Z_{\mathrm{Paley}(q)}(u)
+={}&(1-u^2)^e(1-u)(1-au)\\
+&{}\cdot
+\left(a^2u^4+au^3+\frac{3q-11}{4}u^2+u+1\right)^m.
+\end{split}\]</span> At \(q=5\), \(P_5=\Phi_5\), so the Hashimoto polynomial is \((X-1)^2\Phi_5(X)^2=(X^5-1)^2\), consistently with \(\mathrm{Paley}(5)=C_5\).</p>
+<div class="proof">
+<p><em>Proof.</em> The standard Paley spectrum, with multiplicities, is <span class="named-equation">\[\frac{q-1}{2}\ (1),\qquad
+\theta_\pm=\frac{-1\pm\sqrt q}{2}\ \left(\frac{q-1}{2}\right).\]</span> See Brouwer–Haemers, Proposition 9.1.1. The determinant formula gives the stated product, since <span class="named-equation">\[(X^2-\theta_+X+a)(X^2-\theta_-X+a)=P_q(X).\]</span> The two discriminants are <span class="named-equation">\[\delta_\pm=\frac{25-7q\mp2\sqrt q}{4}.\]</span> Both are negative for \(q\ge5\), since \(2\sqrt q\le q\) and \(25-6q<0\).</p>
+<p>If \(q\) is nonsquare, put \(K=\mathbb Q(\sqrt q)\). Both quadratics are irreducible over the real field \(K\). For a root \(\alpha\) of the first one, <span class="named-equation">\[\theta_+=\alpha+\frac a\alpha\in\mathbb Q(\alpha),\]</span> so \(K\subseteq\mathbb Q(\alpha)\), and <span class="named-equation">\[[\mathbb Q(\alpha):\mathbb Q]=[\mathbb Q(\alpha):K][K:\mathbb Q]=2\cdot2=4.\]</span> Thus \(P_q\) is irreducible. For square \(q\), the displayed quadratic factors have integral coefficients and negative discriminants. ◻</p>
+</div>
+<h3 id="ffi-the-exact-paley-galois-groups">The exact Paley Galois groups</h3>
+<div id="ffi-thm-paley-groups" class="theorem math-block">
+<p><strong>Theorem 20.3</strong>.  <em>Let \(D_4\) denote the dihedral group of order eight. Then <span class="named-equation">\[\mathop{\mathrm{Gal}}(H_{\mathrm{Paley}(q)}/\mathbb Q)\cong
+\begin{cases}
+C_2\times C_2,&q\text{ is a square},\\
+C_4,&q=5\text{ or }q=125,\\
+D_4,&q\text{ is nonsquare and }q\notin\{5,125\}.
+\end{cases}\]</span> At both exceptional orders the splitting field is \(\mathbb Q(\zeta_5)\). The same groups apply to the reciprocal Ihara polynomials.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> All factors outside \(P_q\) are rational linear factors. Write <span class="named-equation">\[N_q=\delta_+\delta_-=
+\frac{49q^2-354q+625}{16},\qquad Q_q=16N_q.\]</span> For \(q\ge9\), <span class="named-equation">\[(7q-26)^2<Q_q<(7q-25)^2:\]</span> the lower difference is \(10q-51>0\), and the upper difference is \(4q>0\). These are squares of consecutive positive integers, so \(N_q\) is not a rational square. At \(q=5\), \(N_5=5\), also nonsquare. If \(q\) is square, the two negative rational discriminants are nonsquares with nonsquare product. They define distinct quadratic fields, giving \(C_2\times C_2\).</p>
+<p>Suppose \(q\) is nonsquare, and put \(K=\mathbb Q(\sqrt q)\). The splitting field is <span class="named-equation">\[L=K(\sqrt{\delta_+},\sqrt{\delta_-}).\]</span> Both discriminants are nonsquares in \(K\). A rational number is a square in \(K\) exactly when its rational square class is \(1\) or \(q\). Since \(N_q\) is not a rational square, \([L:K]=2\) precisely when \(N_q/q\) is a rational square, and otherwise \([L:K]=4\).</p>
+<p>In the degree-two case write \(N_q=qc^2\), \(c\in\mathbb Q^\times\). If \(\alpha=\sqrt{\delta_+}\), then \(\beta=c\sqrt q/\alpha=\sqrt{\delta_-}\) lies in \(K(\alpha)\). A lift of the nontrivial automorphism of \(K/\mathbb Q\) sends \(\alpha\) to \(\beta\) and then \(\beta\) to \(-\alpha\), hence has order four. Thus the group is \(C_4\). Otherwise its order is eight and it acts on the two quadratic root pairs, giving the full \(D_4\).</p>
+<p>It remains to determine exactly when \(N_q/q\) is square. Write \(q=p^f\) with \(f\) odd. If \(p\ne5\), then <span class="named-equation">\[Q_q\equiv625\pmod p,\qquad v_p(N_q/q)=-f,\]</span> which is odd. If \(p=5\), \(f\ge5\), the valuations of \(49q^2,-354q,625\) are \(2f,f,4\), so <span class="named-equation">\[v_5(N_q/q)=4-f,\]</span> also odd. The only remaining orders are \(q=5,125\), and <span class="named-equation">\[N_5/5=1,\qquad N_{125}/125=361=19^2.\]</span> Both therefore give \(C_4\).</p>
+<p>Finally \(P_5=\Phi_5\), and the two fields have the same quadratic subfield \(\mathbb Q(\sqrt5)\). With the stated choice of signs, <span class="named-equation">\[\frac{\delta_+(125)}{\delta_+(5)}
+=105-20\sqrt5=(10-\sqrt5)^2.\]</span> The quadratic extensions of \(\mathbb Q(\sqrt5)\) are identical, proving that both splitting fields are \(\mathbb Q(\zeta_5)\). ◻</p>
+</div>
+<h3 id="ffi-the-whole-strongly-regular-class">The whole strongly regular class</h3>
+<p>Brouwer–Haemers, Theorem 9.1.3(iv), shows that the restricted adjacency eigenvalues of a strongly regular graph are integers unless it is a conference graph. Consequently Proposition <a href="#ffi-prop-ihara-integral">20.1</a> completely classifies the factors in the integral case, while Theorem <a href="#ffi-thm-paley-factors">20.2</a> and its proof apply to every conference graph, since the same spectrum depends only on its order \(v\).</p>
+<p>For nonsquare conference orders that are not prime powers, the exact group is still \(C_4\) when \(N_v/v\) is a rational square, and \(D_4\) otherwise. Square orders give \(C_2\times C_2\). The prime-power hypothesis was used only to reduce the cyclic condition to the two explicit Paley orders \(5,125\).</p>
+<h2 id="ffi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

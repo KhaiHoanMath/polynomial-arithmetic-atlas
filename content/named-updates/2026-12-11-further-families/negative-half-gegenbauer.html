@@ -1,0 +1,59 @@
+<span id="negative-half-gegenbauer-theorem"></span>
+<p class="named-proof-overview"><a href="further-arithmetic-families.html">Further arithmetic families, exact exceptions and coordinate powers</a> · Section 17. The theorem and equation numbers agree with the source report.</p>
+<h2 id="ffi-sec-negative-half-gegenbauer">Thirteen complete negative-half Gegenbauer families</h2>
+<p>The negative half-integral parameters require care: the usual conversion to Jacobi polynomials can contain a zero divided by zero. We use the Gegenbauer generating function directly, <span class="named-equation">\[(1-2Xt+t^2)^{-\lambda}=\sum_{n\ge0}C_n^{(\lambda)}(X)t^n,\]</span> as in <a href="https://dlmf.nist.gov/18.12.E4">NIST DLMF 18.12.4</a>. For \(\lambda=1/2-r\) this defines a nonzero degree-\(n\) polynomial at every \(n\ge0\).</p>
+<p>For \(1\le r\le13\), let \(A_{r,n}\) be the primitive integral polynomial with positive leading coefficient proportional to <span id="ffi-eq-negative-gegenbauer-residual"></span><span class="named-equation">\[
+ \frac{C_n^{(1/2-r)}(X)}
+ {X^{n\bmod2}(X^2-1)^{r\mathbf1_{\{n\ge2r\}}}}.\tag{17.1}\]</span> Both removed factors have exactly the indicated multiplicities. We give a complete base factorization at every index; this section does not claim an all-power theorem for the low-degree factors.</p>
+<p>Define the following exact irreducible cyclotomic transforms for \(d>2\): <span id="ffi-eq-mobius-cyclotomic"></span><span class="named-equation">\[
+ F_d(X)=\operatorname{prim}_{+}\!\left[
+ (X-1)^{\varphi(d)}
+ \Phi_d\!\left(\frac{X+1}{X-1}\right)\right],\tag{17.2}\]</span> where \(\operatorname{prim}_{+}\) means divide the integer coefficient content and choose positive leading coefficient. This formula is an explicit polynomial definition, not a factorization oracle.</p>
+<div id="ffi-thm-negative-half-gegenbauer" class="theorem math-block">
+<p><strong>Theorem 17.1</strong>.  <em>For every \(1\le r\le13\) and every \(n\ge0\), the complete irreducible factorization of \(A_{r,n}\) is given by the following rules.</em></p>
+<ol>
+<li><p><em>At \(n=0,1,2r,2r+1\), it is a unit.</em></p></li>
+<li><p><em>For \(n\ge2r+2\), <span class="named-equation">\[A_{r,n}=G_{r,n-2r},\]</span> where the right side has the complete factorization in Theorem <a href="gegenbauer-fourteen-positive-shapes.html#ffi-thm-gegenbauer-fourteen">10.1</a>.</em></p></li>
+<li><p><em>If \(2\le n<2r\) and \(n\notin\{r-1,r\}\), then \(A_{r,n}\) is irreducible.</em></p></li>
+<li><p><em>At either middle index with \(n\ge2\), the complete factorization is <span class="named-equation">\[A_{r,r-1}=\prod_{\substack{d\mid r\\d>2}}F_d(X),\qquad
+ A_{r,r}=\prod_{\substack{d\mid2r\\d\nmid r,\ d>2}}F_d(X).\]</span> Every \(F_d\) in these products is irreducible over \(\mathbb Q\), and all factors are distinct.</em></p></li>
+</ol>
+</div>
+<p>For clarity, the reducible low-degree residuals occur at exactly these nine indices; the notation \(F_d\) refers to the explicit formula <a href="#ffi-eq-mobius-cyclotomic">(17.2)</a>. <span class="named-equation">\[\begin{array}{c|c|l}
+r&n&A_{r,n}\\\hline
+6&5&F_3F_6\\
+6&6&F_4F_{12}\\
+8&7&F_4F_8\\
+9&8&F_3F_9\\
+9&9&F_6F_{18}\\
+10&9&F_5F_{10}\\
+10&10&F_4F_{20}\\
+12&11&F_3F_4F_6F_{12}\\
+12&12&F_8F_{24}.
+\end{array}\]</span> For example \(F_3=3X^2+1\), \(F_4=X^2+1\), \(F_6=X^2+3\), \(F_8=X^4+6X^2+1\), and \(F_{12}=X^4+14X^2+1\). The five further reducible indices inherited from the positive band are <span class="named-equation">\[(r,n)=(3,8),(5,19),(10,24),(11,24),(11,25),\]</span> with precisely the factors listed in Theorem <a href="gegenbauer-fourteen-positive-shapes.html#ffi-thm-gegenbauer-fourteen">10.1</a>, after the index shift. In particular the five parameters \(r=1,2,4,7,13\) have irreducible residuals at every nonunit index. The other eight parameters have the complete finite exception lists just specified.</p>
+<h3 id="ffi-an-endpoint-identity-without-singular-normalization">An endpoint identity without singular normalization</h3>
+<p>For every integer \(r\ge1\) and \(n\ge2r\), <span id="ffi-eq-negative-gegenbauer-endpoint"></span><span class="named-equation">\[
+ C_n^{(1/2-r)}(X)
+ =(-1)^r\bigl((2r-1)!!\bigr)^2\frac{(n-2r)!}{n!}
+ (X^2-1)^r C_{n-2r}^{(r+1/2)}(X).\tag{17.3}\]</span> Here is a direct proof. The Gegenbauer differential equation is <span class="named-equation">\[(1-X^2)y''-(2\lambda+1)Xy'+n(n+2\lambda)y=0;\]</span> see <a href="https://dlmf.nist.gov/18.8">DLMF Table 18.8.1</a>. For \(\lambda=1/2-r\), substitution of \(y=(X^2-1)^rz\) gives <span class="named-equation">\[(1-X^2)z''-(2r+2)Xz'
+ +(n-2r)(n+1)z=0.\]</span> This is exactly the equation for \(C_{n-2r}^{(r+1/2)}\). There cannot be a nonzero solution of the original equation of degree \(j<n\) when \(n\ge2r\): its leading coefficient would be multiplied by <span class="named-equation">\[(n-j)(n+j+1-2r)\ne0.\]</span> Thus two degree-\(n\) polynomial solutions are proportional. Their leading coefficients are \(2^n(1/2-r)_n/n!\) and \(2^{n-2r}(r+1/2)_{n-2r}/(n-2r)!\). Their ratio is <span class="named-equation">\[4^r(1/2-r)_{2r}\frac{(n-2r)!}{n!}
+ =(-1)^r\bigl((2r-1)!!\bigr)^2\frac{(n-2r)!}{n!},\]</span> proving <a href="#ffi-eq-negative-gegenbauer-endpoint">(17.3)</a>.</p>
+<p>For positive \(r+1/2\), the endpoint values \(C_k^{(r+1/2)}(1)=(2r+1)_k/k!\) and their signed values at \(-1\) are nonzero. The endpoint multiplicity in <a href="#ffi-eq-negative-gegenbauer-endpoint">(17.3)</a> is therefore exactly \(r\). For \(n<2r\), the endpoint value \((1-2r)_n/n!\) is nonzero, so there is no endpoint factor. The finite Gegenbauer expansion shows that the coefficient of \(X^{n\bmod2}\) is nonzero at every index because \(\lambda=1/2-r\) is not an integer. Hence the central multiplicity is also exactly the one removed in <a href="#ffi-eq-negative-gegenbauer-residual">(17.1)</a>. The endpoint identity now proves all assertions for \(n\ge2r\).</p>
+<h3 id="ffi-the-middle-degrees-are-cyclotomic-transforms">The middle degrees are cyclotomic transforms</h3>
+<p>At the two middle degrees the finite binomial expansion gives, up to nonzero rational constants, <span class="named-equation">\[C_{r-1}^{(1/2-r)}(X)\ \sim\ (X+1)^r-(X-1)^r,
+ \qquad
+ C_r^{(1/2-r)}(X)\ \sim\ (X+1)^r+(X-1)^r.\]</span> These identities can also be verified in the differential equation: both \((X+1)^r\) and \((X-1)^r\) solve it, and the sum and difference have the required degrees and parities. Within either parity the coefficient recursion is unique: the only other degree with the same eigenvalue is the opposite-parity degree among \(r-1,r\). Their nonzero leading coefficients therefore give the stated proportionalities.</p>
+<p>Set \(Z=(X+1)/(X-1)\) and use the complete cyclotomic identities <span class="named-equation">\[Z^r-1=\prod_{d\mid r}\Phi_d(Z),\qquad
+ Z^r+1=\prod_{\substack{d\mid2r\\d\nmid r}}\Phi_d(Z).\]</span> The transformed factor at \(d=1\) is the constant \(2\), and the factor at \(d=2\) is \(2X\). Removing the forced central factor leaves exactly the two products in the theorem.</p>
+<p>For \(d>2\), the fractional-linear substitution is invertible. A factorization of the transformed polynomial would therefore yield a factorization of the irreducible cyclotomic polynomial \(\Phi_d\), after clearing powers of the denominator. No factor is lost at infinity, since \(\Phi_d(1)\ne0\). Thus each \(F_d\) is irreducible over \(\mathbb Q\) and has degree \(\varphi(d)\). Different values of \(d\) give disjoint root sets, because their cyclotomic roots have different orders and the fractional-linear map is injective. This proves the complete, squarefree middle-degree factorization for every \(r\), not only for \(r\le13\).</p>
+<h3 id="ffi-the-complete-finite-bridge-below-the-endpoint-range">The complete finite bridge below the endpoint range</h3>
+<p>There are exactly \(156\) pairs with \(1\le r\le13\) and \(2\le n<2r\). The middle-degree argument handles \(23\) of them. For the remaining \(133\), the supplied exact modular certificates prove irreducibility. They retain \(241\) prime reductions, and the largest prime used is only \(61\).</p>
+<p>The generator reconstructs the input from the finite expansion <span class="named-equation">\[C_n^{(\lambda)}(X)=
+ \sum_{j=0}^{\lfloor n/2\rfloor}
+ \frac{(-1)^j(\lambda)_{n-j}(2X)^{n-2j}}{j!(n-2j)!}.\]</span> The independent replay instead uses the integer three-term recurrence for \(n!C_n^{(1/2-r)}\). It removes the central factor, makes the polynomial primitive with positive leading coefficient, and checks every stored modular coefficient list. Each finite-field factor is verified by Rabin’s criterion, every product is checked, and the intersection of possible proper factor degrees is empty. The replay calls no factorization routine.</p>
+<p>The same replay checks all \(23\) middle cases by reconstructing the cyclotomic transforms in <a href="#ffi-eq-mobius-cyclotomic">(17.2)</a> and multiplying them. It verifies that the nine low-degree reducible indices are exactly those in the displayed table. The files are</p>
+<div class="center">
+<p><code>negative_gegenbauer_finite_certificates.json</code>, <code>replay_negative_gegenbauer_certificates.py</code>.</p>
+</div>
+<p>The common <code>replay_all.py</code> includes this entire check. Thus the finite bridge, the exact middle identities and the proved endpoint identity cover every index of all thirteen stated families.</p>
+<h2 id="ffi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

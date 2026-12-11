@@ -5,6 +5,7 @@ import {selectedFamilyEditions,applySelectedFamilyNotices} from './selected-fami
 import {continuationEditions,applyContinuationNotices} from './continuation-editions.mjs';
 import {completedFamilyEditions,applyCompletedFamilyNotices} from './completed-family-editions.mjs';
 import {wholeFamilyEditions,applyWholeFamilyNotices} from './whole-family-editions.mjs';
+import {furtherFamilyEditions,applyFurtherFamilyNotices} from './further-family-editions.mjs';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -448,7 +449,8 @@ const editions=[
   ...selectedFamilyEditions,
   ...continuationEditions,
   ...completedFamilyEditions,
-  ...wholeFamilyEditions
+  ...wholeFamilyEditions,
+  ...furtherFamilyEditions
 ];
 
 export async function applyNamedUpdates(context){
@@ -457,6 +459,7 @@ export async function applyNamedUpdates(context){
   applyContinuationNotices(context);
   applyCompletedFamilyNotices(context);
   applyWholeFamilyNotices(context);
+  applyFurtherFamilyNotices(context);
   const auditNotices={
     'round2-geometry':'The complete Fano and twist-knot Riley proofs were independently checked on 9 December 2026. The current statements and expanded arguments are in <a href="fano-all-planes-groups.html">Finite Fano problems in every plane dimension</a> and <a href="riley-twist-complete-groups.html">Twist-knot Riley polynomials</a>. The broader two-bridge problem retains its separate partial status.',
     'guide':'The 9 December 2026 checks establish the complete stated groups for <a href="legendre-complete-groups.html">Legendre and type-B Narayana residuals</a>, <a href="lobatto-complete-groups.html">Gauss–Lobatto and type-A Narayana residuals</a>, <a href="radau-endpoint-complete-groups.html">Gauss–Radau polynomials</a>, and <a href="kaneko-zagier-independent-audit.html">all four Kaneko–Zagier families</a>. The additional fixed Jacobi pairs <a href="jacobi-two-zero-complete-groups.html">(2,0)</a>, <a href="jacobi-three-zero-complete-groups.html">(3,0)</a>, <a href="jacobi-four-zero-complete-groups.html">(4,0)</a> and <a href="jacobi-five-zero-complete-groups.html">(5,0)</a> are also complete in every degree, together with the corresponding Zernike groups and their exact exceptional cases. Each proof records its exact finite inputs and infinite-range argument.',
@@ -521,11 +524,21 @@ export async function applyNamedUpdates(context){
     context.pages[path]=()=>once(before,heading,h=>h+'<p>'+note+'</p>',section);
   }
   const file='named-polynomials.html';
-  const html=context.pages[file]();
+  let html=context.pages[file]();
   // Derive both displayed status tables from the final catalogue, after every scoped update.
   const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable'];
   const counts={irr:Object.fromEntries(statuses.map(s=>[s,0])),gal:Object.fromEntries(statuses.map(s=>[s,0]))};
   const records=[...html.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)];
+  // Scoped additions can introduce a subject after the original page is built.
+  // Derive the choices from the final records so every subject is filterable.
+  const topics=[...new Set(records.map(([record])=>{
+    const topic=record.match(/\bdata-topic="([^"]+)"/)?.[1];
+    if(!topic)throw Error('A final catalogue record has no subject');
+    return topic;
+  }))].sort((a,b)=>a.localeCompare(b,'en'));
+  html=once(html,/<select name="topic">[\s\S]*?<\/select>/,
+    '<select name="topic"><option value="">All subjects</option>'+topics.map(topic=>`<option value="${topic}">${topic}</option>`).join('')+'</select>',
+    'final subject filter');
   const determinations=new Map();
   for(const [record] of records){
     const slug=record.match(/\bid="item-([^"]+)"/)?.[1];

@@ -1,0 +1,55 @@
+<span id="centered-hahn-fourteen-shapes-theorem"></span>
+<p class="named-proof-overview"><a href="further-arithmetic-families.html">Further arithmetic families, exact exceptions and coordinate powers</a> · Section 12. The theorem and equation numbers agree with the source report.</p>
+<h2 id="ffi-sec-centered-hahn-fourteen">Fourteen complete centered Hahn families</h2>
+<p>The new Gegenbauer range has a complete discrete counterpart. Here the cutoff \(N\) is an indeterminate, and irreducibility is over its rational function field. The cases \(r=0,1,2,3\) were covered in the preceding report; the additional fixed shapes are \(r=4,\ldots,13\).</p>
+<p>The standard Hahn definition is <span class="named-equation">\[Q_n(x;r,r,N)={}_3F_2\!\left(
+ \begin{matrix}-n,n+2r+1,-x\\r+1,-N\end{matrix};1\right).\]</span> See <a href="https://dlmf.nist.gov/18.20.E5">NIST DLMF, equation 18.20.5</a>. Use its monic polynomial normalization and centered residual <span id="ffi-eq-new-hahn-normalization"></span><span class="named-equation">\[
+ H_{n,r}(x,N)=\frac{(r+1)_n(-N)_n}{(n+2r+1)_n}Q_n(x;r,r,N),\qquad
+ R_{n,r}(X,N)=\frac{H_{n,r}(X+N/2,N)}{X^{n\bmod2}}.\tag{12.1}\]</span> The cleared expression below defines \(H_{n,r}\) even at values of \(N\) where the displayed hypergeometric expression has apparent poles.</p>
+<div id="ffi-thm-centered-hahn-fourteen" class="theorem math-block">
+<p><strong>Theorem 12.1</strong>.  <em>For every integer \(0\le r\le13\), every \(n\ge2\), and every \(d\ge1\), <span class="named-equation">\[R_{n,r}(X^d,N)\]</span> is irreducible over both \(\mathbb Q(N)\) and \(\mathbb C(N)\). The parity residuals at \(n=0,1\) are units. For odd \(n\ge3\), the raw centered polynomial after substitution has the central linear factor \(X\) with multiplicity \(d\) and one other irreducible factor, up to a nonzero scalar.</em></p>
+</div>
+<p>This assertion does not say that the polynomial stays irreducible after every numerical specialization of \(N\). In fact, a rational completely split specialization is an essential part of the proof.</p>
+<h3 id="ffi-the-monic-limit-and-the-simple-rational-split-fiber">The monic limit and the simple rational split fiber</h3>
+<p>The finite expression <span id="ffi-eq-new-hahn-cleared"></span><span class="named-equation">\[
+ H_{n,r}(x,N)=\frac{(r+1)_n}{(n+2r+1)_n}
+ \sum_{j=0}^n
+ \frac{(-n)_j(n+2r+1)_j}{(r+1)_j j!}
+ (-x)_j(-N+j)_{n-j}\tag{12.2}\]</span> shows that \(H_{n,r}\in\mathbb Q[N,x]\), is monic of degree \(n\) in \(x\), and has total degree at most \(n\). The Hahn recurrence <a href="https://dlmf.nist.gov/18.22.E2">DLMF 18.22.2–18.22.3</a> gives, on writing \(h_j(X,N)=H_{j,r}(X+N/2,N)\), <span id="ffi-eq-new-centered-hahn-recurrence"></span><span class="named-equation">\[
+ h_0=1,\quad h_1=X,\quad
+ h_{j+1}=Xh_j-\lambda_j(N)h_{j-1},\qquad
+ \lambda_j(N)=
+ \frac{j(j+2r)((N+r+1)^2-(j+r)^2)}
+ {4(2j+2r-1)(2j+2r+1)}.\tag{12.3}\]</span> For example, the coefficient is the product \(A_{j-1}C_j\) in that recurrence, where <span class="named-equation">\[A_{j-1}=\frac{(j+2r)(j+r)(N-j+1)}{(2j+2r-1)(2j+2r)},\qquad
+ C_j=\frac{j(j+2r+N+1)(j+r)}{(2j+2r)(2j+2r+1)}.\]</span> Their common factor \((j+r)^2\) cancels, and \(A_j+C_j=N/2\). Thus \(h_n\) has parity \(n\), and \(R_{n,r}\) is monic in \(X\) with degree and total degree \(s=n-\delta\), where \(\delta=n\bmod2\).</p>
+<p>Taking the top homogeneous part of <a href="#ffi-eq-new-hahn-cleared">(12.2)</a> gives <span id="ffi-eq-new-hahn-limit"></span><span class="named-equation">\[
+ \left.t^sR_{n,r}(Z/t,1/t)\right|_{t=0}
+ =\frac{n!}{(n+2r+1)_n}\frac{P_n^{(r,r)}(2Z)}{Z^\delta}.\tag{12.4}\]</span> Its leading coefficient is one. If this polynomial is irreducible over \(\mathbb Q\), so is \(R_{n,r}\) over \(\mathbb Q(N)\): a monic factorization of the left side over \(\mathbb Q(t)\) has factors in \(\mathbb Q[t,Z]\), by integral closedness, and specialization at \(t=0\) preserves their positive \(Z\)-degrees. The limit is therefore irreducible whenever the Gegenbauer residual in Theorem <a href="gegenbauer-fourteen-positive-shapes.html#ffi-thm-gegenbauer-fourteen">10.1</a> is.</p>
+<p>Next put \(N=n-1\) in <a href="#ffi-eq-new-hahn-cleared">(12.2)</a>. Every summand with \(j<n\) contains the zero factor in \((-N+j)_{n-j}\); the final summand is \((-1)^n(-x)_n\). Consequently <span class="named-equation">\[H_{n,r}(x,n-1)=\prod_{j=0}^{n-1}(x-j),\qquad
+ h_n(X,n-1)=\prod_{j=0}^{n-1}\left(X+\frac{n-1}{2}-j\right).\]</span> These are distinct rational roots. Removing the single central root when \(n\) is odd leaves a simple split fiber for \(R_{n,r}\).</p>
+<p>We record why this rational fiber upgrades arithmetic irreducibility to geometric irreducibility. If a monic \(F(X,N)\in\mathbb Q[N,X]\) is irreducible over \(\mathbb Q(N)\) and \(F(X,a)\) splits into distinct linear factors over \(\mathbb Q\), put \(t=N-a\). Successive coefficient comparison lifts each simple root uniquely to a root in \(\mathbb Q[[t]]\); at each step one divides by the nonzero derivative at the original root. These series account for all roots of \(F\). A monic factor over \(\mathbb C(N)\) belongs to \(\mathbb C[N,X]\), again by integral closedness. It is a product of a subset of these lifted roots, so its coefficients lie in both \(\mathbb C[t]\) and \(\mathbb Q[[t]]\), whose intersection is \(\mathbb Q[t]\). It would therefore give a factor over \(\mathbb Q(N)\), a contradiction. This proves the desired upgrade to \(\mathbb C(N)\).</p>
+<h3 id="ffi-the-five-exceptional-limits-are-all-repaired">The five exceptional limits are all repaired</h3>
+<p>The general quadratic formulas from <a href="#ffi-eq-new-centered-hahn-recurrence">(12.3)</a> are <span class="named-equation">\[R_{2,r}=X^2-\frac{N(N+2r+2)}{4(2r+3)},\qquad
+ R_{3,r}=X^2-
+ \frac{3(N+r+1)^2-(r+1)(3r+7)}{4(2r+5)}.\]</span> For every \(r\ge0\), their constant coefficients have two distinct zeros as polynomials in \(N\), so are not squares in \(\mathbb C(N)\). Thus these quadratics are irreducible over \(\mathbb C(N)\). This handles the limits \((r,n)=(3,2),(11,2),(11,3)\).</p>
+<p>The remaining two cases have irreducible rational specializations. After making them primitive, the recurrence at \(N=n\) gives <span class="named-equation">\[\begin{aligned}
+ (r,n,N)=(5,9,9):\quad
+ &441600X^8-17516800X^6+216626144X^4\\
+ &\hspace{28mm}-917243920X^2+954061101,\\
+ (r,n,N)=(10,4,4):\quad
+ &225X^4-925X^2+364.
+\end{aligned}\]</span> Their monic reductions are respectively <span class="named-equation">\[f_{53}=X^8+31X^6+23X^4+39X^2+51\in\mathbb F_{53}[X],\qquad
+ f_{17}=X^4+11X^2+6\in\mathbb F_{17}[X].\]</span> Exact modular powering gives <span class="named-equation">\[X^{53^4}\equiv-X\pmod{f_{53}},\qquad
+ X^{17^2}\equiv-X\pmod{f_{17}}.\]</span> For a degree \(2^a\) polynomial over a field of odd prime order \(p\), the congruence \(X^{p^{2^{a-1}}}\equiv-X\) and a nonzero constant term imply irreducibility: iterating the congruence gives \(X^{p^{2^a}}\equiv X\), and <span class="named-equation">\[\gcd\bigl(f,X^{p^{2^{a-1}}}-X\bigr)=\gcd(f,-2X)=1.\]</span> These are exactly the two conditions in Rabin’s criterion, since \(2\) is the only prime divisor of the degree. Thus both specializations are irreducible. Monicity implies irreducibility of their generic \(R_{n,r}\) over \(\mathbb Q(N)\); the split-fiber argument proves it over \(\mathbb C(N)\) as well. The two displayed congruences and the original rational coefficient lists are replayed, without factorization, by <code>verify_hahn_exceptions.py</code>, called from the common <code>replay_all.py</code>.</p>
+<h3 id="ffi-a-squarefree-constant-coefficient-at-every-index">A squarefree constant coefficient at every index</h3>
+<p>The following elementary recurrence lemma supplies a valuation of one. Let \(a_1<a_2<\cdots\) be positive real numbers, let \(c_j>0\), put \(\lambda_j(V)=c_j(V-a_j)\), and define <span class="named-equation">\[q_0=1,\quad q_1=X,\quad
+ q_{j+1}=Xq_j-\lambda_j(V)q_{j-1}.\]</span> Set \(A_m(V)=q_{2m}(0,V)\) and \(B_m(V)=[X]q_{2m+1}(X,V)\). Evaluation and coefficient comparison give <span class="named-equation">\[A_m=(-1)^m\prod_{j=1}^m\lambda_{2j-1},\qquad
+ B_m=A_m-\lambda_{2m}B_{m-1},\qquad A_0=B_0=1.\]</span> Writing \(S_m=B_m/A_m\) and \(r_j=\lambda_{2j}/\lambda_{2j-1}\), we obtain <span class="named-equation">\[S_m=1+r_mS_{m-1}
+ =\sum_{k=0}^m\prod_{j=k+1}^m r_j.\]</span> Every residue at a pole \(a_{2i-1}\) is strictly negative: the residue of \(r_i\) is \((c_{2i}/c_{2i-1})(a_{2i-1}-a_{2i})<0\), and all other factors in a summand containing \(r_i\) are positive at that point. At least one summand contains \(r_i\), so cancellation cannot occur. Hence <span class="named-equation">\[S_m(V)=C+\sum_{i=1}^m\frac{b_i}{V-a_{2i-1}},\qquad
+ C>0,\quad b_i<0,\]</span> and \(S_m'(V)>0\) between the poles. Just to the right of \(a_{2i-1}\) it tends to \(-\infty\). At \(V=a_{2i}\) the summands containing \(r_i\) vanish; each remaining summand contains only indices greater than \(i\) and is positive. Therefore \(S_m\) has exactly one simple zero in every interval \((a_{2i-1},a_{2i})\). Since \(\deg B_m=m\), these account for all its roots.</p>
+<p>It follows that both \(A_m\) and \(B_m\) have distinct positive zeros. Consequently \(A_m(U^2)\) and \(B_m(U^2)\) are nonconstant squarefree polynomials in \(U\): a positive simple zero has two distinct nonzero square roots, and roots from different zeros cannot coincide.</p>
+<p>Apply this with <span class="named-equation">\[U=N+r+1,\qquad a_j=(j+r)^2,\qquad
+ c_j=\frac{j(j+2r)}{4(2j+2r-1)(2j+2r+1)}.\]</span> All hypotheses hold for \(r\ge0\) by <a href="#ffi-eq-new-centered-hahn-recurrence">(12.3)</a>. Thus \(R_{n,r}(0,N)\) is nonconstant and squarefree for every \(n\ge2\).</p>
+<p>Finally let \(K=\mathbb C(N)\), choose any simple zero of that constant, and let \(v\) be its order valuation. For a root \(\theta\) of the irreducible monic residual, a root \(\beta^d=\theta\), and \(e=[K(\beta):K(\theta)]\le d\), the norm identity gives <span class="named-equation">\[N_{K(\beta)/K}(\beta)^d
+   =N_{K(\theta)/K}(\theta)^e.\]</span> The right side has valuation \(e\) because the monic residual constant has valuation one. Therefore \(d\mid e\), and \(e=d\). The degree of \(\beta\) over \(K\) is \(d\deg R_{n,r}\), proving the all-power assertion over \(\mathbb C(N)\), and hence over \(\mathbb Q(N)\). This completes Theorem <a href="#ffi-thm-centered-hahn-fourteen">12.1</a>.</p>
+<h2 id="ffi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

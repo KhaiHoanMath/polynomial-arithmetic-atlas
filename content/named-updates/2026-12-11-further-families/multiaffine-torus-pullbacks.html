@@ -1,0 +1,99 @@
+<span id="multiaffine-torus-pullbacks-theorem"></span>
+<p class="named-proof-overview"><a href="further-arithmetic-families.html">Further arithmetic families, exact exceptions and coordinate powers</a> · Section 18. The theorem and equation numbers agree with the source report.</p>
+<h2 id="ffi-sec-multiaffine-powers">Coordinate powers of multiaffine combinatorial polynomials</h2>
+<p>This section extends the current Atlas’s complete base theorems for independent-activity independence and matching polynomials, Kirchhoff polynomials, multivariate Tutte polynomials, and graph Schrödinger polynomials. Every positive exponent is allowed in every independent activity, and the univariate formulations also allow every positive power in the polynomial variable. The activities remain algebraically independent. All exceptional components are classified explicitly.</p>
+<h3 id="ffi-a-general-theorem-and-its-elementary-proof">A general theorem and its elementary proof</h3>
+<div id="ffi-thm-multiaffine-powers" class="theorem math-block">
+<p><strong>Theorem 18.1</strong> (Multiaffine coordinate powers).  <em>Let \(k\) be algebraically closed of characteristic zero. If \(F\in k[Z_1,\ldots,Z_s]\) is irreducible, multiaffine, and has at least three nonzero monomials, then <span class="named-equation">\[F(Z_1^{a_1},\ldots,Z_s^{a_s})\]</span> is irreducible for every choice of positive integers \(a_i\). Thus the statement is absolute irreducibility over any characteristic-zero field over which \(F\) is absolutely irreducible.</em></p>
+</div>
+<p>The monomial-count hypothesis is necessary: \(Z_1+Z_2\) is irreducible, whereas \(Z_1^2+Z_2^2\) splits over \(k\).</p>
+<div id="ffi-lem-coordinate-powers-coprime" class="lemma math-block">
+<p><strong>Lemma 18.2</strong>.  <em>The substitution <span class="named-equation">\[\phi:k[Y_1,\ldots,Y_t]\longrightarrow k[Z_1,\ldots,Z_t],
+\qquad Y_i\longmapsto Z_i^{a_i},\]</span> preserves the property that a finite tuple of polynomials has no common nonconstant divisor. If \(P\) is squarefree, the noncoordinate irreducible factors of \(\phi(P)\) have multiplicity one.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(\Gamma=\prod_i\mu_{a_i}\) act by \(Z_i\mapsto\zeta_iZ_i\). Its invariant ring is exactly \(\phi(k[\mathbf Y])\). If a nonconstant irreducible \(h\) divided all \(\phi(P_j)\), the product <span class="named-equation">\[N(h)=\prod_{\sigma\in\Gamma}\sigma(h)\]</span> would be nonconstant, invariant, and would divide every \(\phi(P_j)^{|\Gamma|}\). Write \(N(h)=\phi(H)\). Each polynomial quotient \(\phi(P_j)^{|\Gamma|}/N(h)\) is invariant and therefore lies in \(\phi(k[\mathbf Y])\). Hence \(H\mid P_j^{|\Gamma|}\) for all \(j\), contradicting coprimality.</p>
+<p>Now suppose \(h^2\mid\phi(P)\), where \(h\) is not a scalar multiple of a coordinate \(Z_i\). The chain rule and characteristic zero give <span class="named-equation">\[h\mid\phi(P),\qquad
+h\mid\phi\left(\frac{\partial P}{\partial Y_i}\right)
+\quad\text{for all }i,\]</span> because \(h\nmid a_iZ_i^{a_i-1}\). A squarefree characteristic-zero polynomial satisfies <span class="named-equation">\[\gcd\left(P,\frac{\partial P}{\partial Y_1},\ldots,
+             \frac{\partial P}{\partial Y_t}\right)=1.\]</span> The first assertion gives the required contradiction. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a>.</em> Choose any variable occurring in \(F\), and write <span class="named-equation">\[F=A(\mathbf Z')+Z_sB(\mathbf Z').\]</span> Both coefficients are nonzero: otherwise irreducibility would force \(F\) to be a single coordinate monomial. Also \(\gcd(A,B)=1\). They are multiaffine, hence squarefree. Since \(F\) has at least three monomials, at least one of \(A,B\) is nonmonomial.</p>
+<p>After coordinate powers in \(\mathbf Z'\), the coefficients \(A^\phi,B^\phi\) remain coprime. If \(A\) is nonmonomial, \(A^\phi\) has a noncoordinate irreducible divisor \(\pi\). Lemma <a href="#ffi-lem-coordinate-powers-coprime">18.2</a> gives <span class="named-equation">\[v_\pi(A^\phi)=1,\qquad v_\pi(B^\phi)=0.\]</span> The polynomial \(A^\phi+Z_s^{a_s}B^\phi\) is Eisenstein at \(\pi\). It is primitive over \(k[\mathbf Z']\), so Gauss’s lemma proves irreducibility in the full polynomial ring. If \(B\) is nonmonomial instead, apply the same argument to the reciprocal in \(Z_s\). ◻</p>
+</div>
+<div id="ffi-web-statement-18-3" class="remark math-block">
+<p><em>Remark 18.3</em> (General monomial pullbacks).  Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a> gives in particular stability under every common coordinate power. Lemma <a href="generic-symmetric-monomial-pullbacks.html#ffi-lem-monomial-pullback">22.2</a> therefore extends it to every dominant monomial map of algebraic tori. Irreducibility is then understood in the Laurent polynomial ring; coordinate monomials are units there. The positive-exponent statements below also specify the ordinary polynomial-ring factors.</p>
+</div>
+<h3 id="ffi-subsec-multiaffine-binomials">The exact binomial exceptions</h3>
+<p>For positive \(a,b\), put \(g=\gcd(a,b)\), \(a_0=a/g\), \(b_0=b/g\), and define <span class="named-equation">\[\Phi_h^{\mathrm{hom}}(A,B)=B^{\varphi(h)}\Phi_h(A/B).\]</span> The complete factorizations over \(\mathbb Q\) are <span id="ffi-eq-binomial-minus"></span><span class="named-equation">\[\begin{aligned}
+U^a-V^b
+ &=\prod_{h\mid g}\Phi_h^{\mathrm{hom}}(U^{a_0},V^{b_0}),\end{aligned}\tag{18.1}\]</span> <span id="ffi-eq-binomial-plus"></span><span class="named-equation">\[\begin{aligned}
+U^a+V^b
+ &=\prod_{\substack{h\mid2g\\h\nmid g}}
+      \Phi_h^{\mathrm{hom}}(U^{a_0},V^{b_0}).
+\end{aligned}\tag{18.2}\]</span> Every displayed factor is irreducible. Indeed, the exponent-difference vector \((a_0,-b_0)\) is primitive in \(\mathbb Z^2\). A unimodular monomial change in the Laurent ring reduces the assertion to irreducibility of \(\Phi_h\); no coordinate factor occurs when returning to the polynomial ring. Over algebraically closed constants the factors are instead <span class="named-equation">\[U^{a_0}-\zeta V^{b_0},\qquad
+\zeta^g=1\quad\hbox{or}\quad\zeta^g=-1,\]</span> for the minus and plus signs respectively. All are distinct and irreducible. These assertions also hold when one variable is treated as a coefficient-field parameter.</p>
+<h3 id="ffi-independence-polynomials-with-arbitrary-activity-powers">Independence polynomials with arbitrary activity powers</h3>
+<p>For a finite simple graph \(G\), independent variables \(z_v\), and positive integers \(a_v,w_v\), define <span class="named-equation">\[I_{G,\mathbf a,\mathbf w}(T)=
+\sum_{S\text{ independent}}
+\left(\prod_{v\in S}z_v^{a_v}\right)T^{\sum_{v\in S}w_v}.\]</span></p>
+<div id="ffi-thm-weighted-independence-powers" class="theorem math-block">
+<p><strong>Theorem 18.4</strong>.  <em>If \(G\) is connected and has at least two vertices, \(I_{G,\mathbf a,\mathbf w}(T)\) is irreducible over \(\mathbb C(\mathbf z)\) for every positive \(\mathbf a,\mathbf w\). In particular every \(T\mapsto T^d\), \(d\ge1\), is allowed. For arbitrary \(G\), its complete factorization is obtained from its connected components, with the isolated-vertex factors specified below.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The ordinary multivariate independence polynomial <span class="named-equation">\[I_G(\mathbf z)=\sum_{S\text{ independent}}z_S\]</span> is multiaffine. Any factorization assigns disjoint variable sets to its two factors. Normalize their constant coefficients to one. Since every singleton coefficient is one, an edge crossing the variable partition would force the coefficient of its two-vertex monomial to be one; in \(I_G\) this coefficient is zero. Connectedness therefore proves irreducibility. There are at least three monomials, so Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a> applies to \(I_G(z_v^{a_v})\).</p>
+<p>For completeness the weighted univariate passage is elementary. Put \(L=\operatorname{lcm}_v a_v\), introduce \(U\), and set \(e_v=Lw_v/a_v\). The Laurent-ring automorphism <span class="named-equation">\[z_v\longmapsto z_vU^{e_v}\]</span> sends \(I_G(z_v^{a_v})\) to \(I_{G,\mathbf a,\mathbf w}(U^L)\). The latter is irreducible in \(k[\mathbf z,U,U^{-1}]\). Its constant coefficient in \(U\) is one, so it is irreducible in \(k[\mathbf z,U]\) as well. A factorization before \(T=U^L\) would remain one after the substitution, with both factors nonconstant. This proves irreducibility in \(k[\mathbf z,T]\); Gauss’s lemma gives irreducibility over \(k(\mathbf z)\). ◻</p>
+</div>
+<p>An isolated vertex contributes \(1+z^aT^w\). Put \(g=\gcd(a,w)\) and \(Y=z^{a/g}T^{w/g}\). Its complete rational factorization is <span class="named-equation">\[1+Y^g=\prod_{\substack{h\mid2g\\h\nmid g}}\Phi_h(Y),\]</span> with every factor irreducible over \(\mathbb Q(\mathbf z)\). Over \(\mathbb C(\mathbf z)\), the factors are \(Y-\zeta\), \(\zeta^g=-1\). The primitive exponent vector \((a/g,w/g)\) justifies irreducibility exactly as above. The empty graph contributes the unit \(1\). Fixed nonzero scalar multipliers on individual activities are permitted, since they are absorbed by rescaling the independent variables over algebraically closed constants.</p>
+<h3 id="ffi-matching-and-rook-polynomials">Matching and rook polynomials</h3>
+<p>Let \(G=(V,E)\) be loopless, \(N=|V|\), and \(\nu=\nu(G)\). For independent \(w_e\) and positive integers \(a_e\), set <span class="named-equation">\[\mu_{G,\mathbf a}(X)=
+\sum_{M\text{ matching}}(-1)^{|M|}
+\left(\prod_{e\in M}w_e^{a_e}\right)X^{N-2|M|},
+\qquad
+R_{G,\mathbf a}(X)=\frac{\mu_{G,\mathbf a}(X)}{X^{N-2\nu}}.\]</span> The zero multiplicity \(N-2\nu\) is exact, because the maximum-matching coefficient is a nonzero polynomial in independent variables.</p>
+<div id="ffi-web-statement-18-5" class="theorem math-block">
+<p><strong>Theorem 18.5</strong>.  <em>For every connected \(G\) with at least two edges, every positive edge-exponent vector, and every \(d\ge1\), <span class="named-equation">\[R_{G,\mathbf a}(X^d)\]</span> is irreducible over \(\mathbb C(\mathbf w)\), of degree \(2d\nu\). The complete factors for a disconnected graph are those of its edge-containing components. A one-edge component of weight \(w^a\) has the explicit factors of \(X^{2d}-w^a\) in <a href="#ffi-eq-binomial-minus">(18.1)</a>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The line graph \(L(G)\) is connected with at least two vertices, and <span class="named-equation">\[R_{G,\mathbf a}(X^d)=
+X^{2d\nu}I_{L(G)}(-w_e^{a_e}X^{-2d}:e\in E).\]</span> It is the reciprocal of \(I_{L(G)}(-w_e^{a_e}T^{2d})\), which is irreducible by Theorem <a href="#ffi-thm-weighted-independence-powers">18.4</a>. ◻</p>
+</div>
+<p>For squared edge weights, a one-edge component gives exactly \(X^d-w\) and \(X^d+w\), both irreducible for every \(d\). For unsquared independent activities, even a one-edge component is irreducible after every power. Isolated vertices contribute only the zero factor already removed. For the full substituted matching polynomial, that zero factor is \(X^{d(N-2\nu)}\).</p>
+<p>The standard definitions and the line-graph identification appear in <a href="https://www.numdam.org/article/ALCO_2019__2_5_781_0.pdf">Leake–Ryder, <em>Generalizations of the Matching Polynomial to the Multivariate Independence Polynomial</em></a>, Algebraic Combinatorics 2 (2019), 781–802, especially Section 3. A rook polynomial with independent cell activities is the matching generating polynomial of the bipartite row-column graph, so the same complete component classification applies. No conclusion about equal numerical activities is being inferred.</p>
+<h3 id="ffi-kirchhoff-and-matroid-basis-polynomials">Kirchhoff and matroid basis polynomials</h3>
+<p>For a finite matroid \(M\) on \(E\), let <span class="named-equation">\[B_M(\mathbf z)=\sum_{B\text{ basis}}\prod_{e\in B}z_e.\]</span></p>
+<div id="ffi-web-statement-18-6" class="theorem math-block">
+<p><strong>Theorem 18.6</strong>.  <em>If \(M\) is connected with at least three elements, then <span class="named-equation">\[B_M(z_e^{a_e}:e\in E)\]</span> is absolutely irreducible for every positive exponent vector. For arbitrary \(M\), direct-sum components give the full factorization: loops contribute no variables; a singleton coloop gives \(z_e^{a_e}\); a connected two-element component gives \(z_1^{a_1}+z_2^{a_2}\), with the exact factors in <a href="#ffi-eq-binomial-plus">(18.2)</a>; every larger component gives one irreducible factor.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> In a factorization of the base polynomial, multiaffinity partitions the variables between the factors. Since \(B_M\) is homogeneous, both factors are homogeneous. Every basis would have a fixed number of elements in one variable block \(A\), giving <span class="named-equation">\[r(A)+r(E\setminus A)=r(M).\]</span> This is the direct-sum criterion, contrary to connectedness.</p>
+<p>A connected matroid with at least three elements has at least three bases. A unique basis would make every element a loop or a coloop. If there were only two bases, basis exchange would force them to differ in one element. Their common elements would be coloops, and elements outside their union would be loops, leaving only two elements in a connected matroid. Thus Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a> applies. The small components are as stated. ◻</p>
+</div>
+<p>The spanning-tree case uses the cycle matroid. A connected graph need not have a connected cycle matroid: bridges give singleton coloop components, and blocks meeting at cut vertices factor separately. The standard basis-polynomial framework is developed in <a href="https://arxiv.org/abs/1301.2449">Scott–Sokal, <em>Complete monotonicity for inverse powers of some combinatorially defined polynomials</em></a>, Acta Math. 213 (2014), 323–392. The proof needed here has been included above.</p>
+<h3 id="ffi-multivariate-tutte-polynomials-all-edge-powers-and-all-q-powers">Multivariate Tutte polynomials: all edge powers and all q-powers</h3>
+<p>Use the normalization <span class="named-equation">\[\widehat Z_M(q,\mathbf v)=
+\sum_{A\subseteq E}q^{r(M)-r(A)}\prod_{e\in A}v_e.\]</span> This is the normalization in <a href="https://arxiv.org/abs/1006.3869">Bohn–Cameron–Müller, <em>Galois groups of multivariate Tutte polynomials</em></a>, J. Algebraic Combin. 36 (2012), 223–230, opening definitions, Theorem 1 and Lemma 3.</p>
+<div id="ffi-web-statement-18-7" class="theorem math-block">
+<p><strong>Theorem 18.7</strong>.  <em>For every connected matroid with at least two elements, every \(d\ge1\), and every positive vector \(a_e\), <span class="named-equation">\[\widehat Z_M(X^d,z_e^{a_e}:e\in E)\]</span> is irreducible over \(\mathbb C(\mathbf z)\), of degree \(d\,r(M)\). For arbitrary matroids, direct sums give the complete factorization. A singleton loop is a coefficient-field unit \(1+z_e^{a_e}\). A singleton coloop gives \(X^d+z_e^{a_e}\), with the exact binomial factors in <a href="#ffi-eq-binomial-plus">(18.2)</a>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Over an algebraically closed field containing \(q\ne0,1\), the multiaffine polynomial <span class="named-equation">\[q^{-r(M)}\widehat Z_M(q,\mathbf v)
+=\sum_{A\subseteq E}q^{-r(A)}v_A\]</span> has constant coefficient one. In a factorization the variables split between factors, which can each be normalized to have constant one. A circuit \(C\) crossing that partition has both parts independent. Multiplication would give coefficient \(q^{-|C|}\) on \(v_C\), while the actual coefficient is \(q^{-(|C|-1)}\), a contradiction to \(q\ne1\). The circuit characterization of connectedness proves irreducibility.</p>
+<p>Set \(q=X^d\) and work over the algebraic closure of \(\mathbb C(X)\). There are at least four monomials in the edge variables, so Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a> permits every \(v_e=z_e^{a_e}\). The coefficient of the full edge monomial is one. The resulting polynomial is therefore primitive over \(\mathbb C[X]\); Gauss’s lemma gives irreducibility in \(\mathbb C[X,\mathbf z]\), and then over \(\mathbb C(\mathbf z)\) as a polynomial in \(X\). Its positive degree is \(d\,r(M)\); its leading coefficient is one since the connected matroid has no loops. ◻</p>
+</div>
+<p>The statement uses independent activities. It does not infer a power theorem for the ordinary two-variable Tutte polynomial or for arbitrary numerical edge specializations.</p>
+<h3 id="ffi-graph-schr-dinger-polynomials">Graph Schrödinger polynomials</h3>
+<p>Let \(A=(a_{ij})\) be symmetric over a characteristic-zero field \(k\). Its support graph has an edge \(ij\) when \(a_{ij}\ne0\), \(i\ne j\). Use independent variables \(z_1,\ldots,z_N\).</p>
+<div id="ffi-web-statement-18-8" class="theorem math-block">
+<p><strong>Theorem 18.8</strong>.  <em>If the support graph is connected and \(N\ge2\), then <span class="named-equation">\[\det\!\left(X^dI-A-
+\operatorname{diag}(z_1^{b_1},\ldots,z_N^{b_N})\right)\]</span> is irreducible over \(\overline{k}(\mathbf z)\) for every positive \(d,b_1,\ldots,b_N\). Its degree is \(dN\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(A_0\) have the off-diagonal entries of \(A\) and zero diagonal. The multiaffine polynomial <span class="named-equation">\[F(\mathbf Y)=\det(\operatorname{diag}(Y_i)-A_0)\]</span> has top coefficient one, zero coefficient on each monomial missing one variable, and coefficient \(-a_{ij}^2\) on the monomial missing exactly \(Y_i,Y_j\).</p>
+<p>A factorization partitions the variables. Normalize the factors’ top coefficients to one. Their missing-one coefficients must vanish, so the coefficient missing one variable from each block would vanish. A crossing edge contradicts this. Thus \(F\) is absolutely irreducible.</p>
+<p>Translate \(Y_i=X^d-a_{ii}-z_i\) over \(\overline{k}(X)\). The resulting determinant has at least three monomials in the \(z_i\): the top monomial and the monomials missing one potential, whose coefficients are nonzero scalar multiples of \(X^d-a_{ii}\). Theorem <a href="#ffi-thm-multiaffine-powers">18.1</a> permits every \(z_i\mapsto z_i^{b_i}\). The full potential monomial has coefficient \((-1)^N\), so Gauss’s lemma gives irreducibility in \(\overline{k}[X,\mathbf z]\), then in \(\overline{k}(\mathbf z)[X]\). ◻</p>
+</div>
+<p>For disconnected support, multiply over connected components. A singleton with diagonal entry \(c\ne0\) gives \(X^d-z^b-c\), which is absolutely irreducible by Eisenstein at any simple root of \(z^b+c\). A zero-diagonal singleton gives \(X^d-z^b\), with the complete factors of <a href="#ffi-eq-binomial-minus">(18.1)</a> over \(\mathbb Q\), or the displayed primitive binomials over algebraically closed constants. This includes every isolated-vertex case.</p>
+<p>The standard independent-potential determinant convention appears in <a href="https://arxiv.org/abs/1408.6943">Bacher, <em>Counting Invertible Schrödinger Operators over Finite Fields for Trees, Cycles and Complete Graphs</em></a>, Electron. J. Combin. 22(4) (2015), P4.40. All irreducibility arguments used here are proved above. No historical priority claim is attached to these extensions.</p>
+<h2 id="ffi-proof-inputs-and-source-record">Verification and source</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the finite proof inputs, their exact checks and the relation to earlier certificates. The proofs retain their stated base fields and parameter ranges.</p>

@@ -1,0 +1,102 @@
+<span id="charlier-polynomial-compositions-theorem"></span>
+<p class="named-proof-overview"><a href="further-composition-families.html">Further composition theorems and complete arithmetic families</a> · Chapter 8.</p>
+<h2 id="charlier-polynomial-compositions-charlier-polynomials-after-every-polynomial-substitution">Charlier polynomials after every polynomial substitution</h2>
+<h3 id="charlier-polynomial-compositions-complete-statement">Complete statement</h3>
+<p>Let <span class="named-equation">\[
+\mathcal C_n(Y;A)=\sum_{k=0}^n\binom nk(-A)^{n-k}Y^{\underline k},
+\qquad
+Y^{\underline k}=Y(Y-1)\cdots(Y-k+1).
+\]</span> The parameter \(A\) is transcendental. The normalization is monic in \(Y\); its exponential generating function is <span class="named-equation">\[
+\sum_{n\ge0}\mathcal C_n(Y;A)\frac{t^n}{n!}=e^{-At}(1+t)^Y.
+\tag{1}
+\]</span></p>
+<p><strong>Theorem.</strong> Let \(G(X)\in\mathbb C[X]\) be any nonconstant polynomial whose coefficients are independent of \(A\).</p>
+<ul>
+<li>For every \(n=1\) or \(n\ge3\), the polynomial \(\mathcal C_n(G(X);A)\) is irreducible over \(\mathbb C(A)\).</li>
+<li>For \(n=2\), it is irreducible over \(\mathbb C(A)\) exactly when \(G\) is not a square in \(\mathbb C[X]\). If \(G=H^2\), its complete factorization is <span class="named-equation">\[
+\mathcal C_2(G(X);A)
+=(A-H(X)^2-H(X))(A-H(X)^2+H(X)),
+\tag{2}
+\]</span> and both factors are irreducible over \(\mathbb C(A)\).</li>
+</ul>
+<p>For \(G\in\mathbb Q[X]\), the same assertions hold over \(\mathbb Q(A)\), with the degree-two exception interpreted as a square in \(\mathbb Q[X]\). In every case the degree in \(X\) is \(n\deg G\).</p>
+<p>In particular, for all \(n,u\ge1\), the power composition \(\mathcal C_n(X^u;A)\) is irreducible except exactly when \(n=2\) and \(u\) is even. Formula (2) gives its two irreducible factors in every exceptional case.</p>
+<p>This strengthens the separate all-power proof. The parameter remains transcendental; no assertion about every numerical value of \(A\) is intended.</p>
+<h3 id="charlier-polynomial-compositions-a-polynomial-base-change-principle">1. A polynomial base-change principle</h3>
+<p><strong>Lemma.</strong> Let \(F(T,Y)\in\mathbb C[Y,T]\) be monic of degree \(n\) in \(T\), and suppose its splitting field \(E/\mathbb C(Y)\) has Galois group \(S_n\), in its natural action on the roots. Suppose also that the ramification index of \(E\) above \(Y=\infty\) is \(e<n\). Then for every nonconstant polynomial \(G\in\mathbb C[X]\), <span class="named-equation">\[
+F(T,G(X))
+\]</span> is irreducible in \(\mathbb C(X)[T]\).</p>
+<p><strong>Proof.</strong> Embed \(L=\mathbb C(X)\), with \(Y=G(X)\), and \(E\) in a common algebraic closure of \(\mathbb C(Y)\), and put \(M=E\cap L\). The map \(X\mapsto G(X)\) has exactly one point above \(Y=\infty\), totally ramified. Its intermediate field \(M\) also has a unique point above infinity, with residue field \(\mathbb C\). Consequently <span class="named-equation">\[
+[M:\mathbb C(Y)]=e(M/\mathbb C(Y))\le e.
+\tag{3}
+\]</span> The inequality follows from the tower law for ramification indices, since \(M\subset E\).</p>
+<p>Because \(E/\mathbb C(Y)\) is Galois, restriction identifies <span class="named-equation">\[
+\operatorname{Gal}(EL/L)=\operatorname{Gal}(E/M)=H\subseteq S_n,
+\]</span> and \([S_n:H]=[M:\mathbb C(Y)]<n\). Any intransitive subgroup \(H\) preserves one of its orbits, a subset of cardinality \(k\) with \(1\le k<n\). Therefore <span class="named-equation">\[
+[S_n:H]\ge\binom nk\ge n,
+\]</span> a contradiction. Thus \(H\) acts transitively on the roots, proving the lemma. \(\square\)</p>
+<p>For completeness, the restriction identity can be checked in a finite Galois extension containing both fields. If \(N\) fixes \(E\) and \(J\) fixes \(L\), then \(N\) is normal, the intersection \(E\cap L\) is fixed by \(NJ\), and \([J:J\cap N]=[NJ:N]\). This gives the asserted equality of degrees and restriction groups.</p>
+<p>The same argument works when the ramification index is replaced by any upper bound smaller than \(n\). The lemma is a general field-theoretic observation; its application below is proved explicitly.</p>
+<h3 id="charlier-polynomial-compositions-the-charlier-galois-group-when-the-polynomial-variable-is-the-parameter">2. The Charlier Galois group when the polynomial variable is the parameter</h3>
+<p>We now regard \((-1)^n\mathcal C_n(Y;A)\) as a monic polynomial in \(A\) over \(\mathbb C(Y)\).</p>
+<p>For integers \(0\le k<n\), the defining finite sum gives <span class="named-equation">\[
+\mathcal C_n(k;A)=(-A)^{n-k}k!L_k^{(n-k)}(A).
+\tag{4}
+\]</span> Indeed, <span class="named-equation">\[
+L_k^{(n-k)}(A)=\sum_{j=0}^k\binom n{k-j}\frac{(-A)^j}{j!},
+\]</span> and a change of index proves (4).</p>
+<p>Every root of \(L_k^{(n-k)}\) is nonzero and simple. Its constant term is \(\binom nk\ne0\). Direct substitution of its displayed finite sum gives the differential equation <span class="named-equation">\[
+A L''+(n-k+1-A)L'+kL=0.
+\]</span> At a nonzero common zero of \(L,L'\), this equation and its successive derivatives would force every derivative of \(L\) to vanish, which is impossible for a nonzero polynomial. Thus all its roots are simple. This argument needs no irreducibility theorem for Laguerre polynomials.</p>
+<p>Set \(Y=k+s\). The constant coefficient in \(A\) is <span class="named-equation">\[
+\mathcal C_n(Y;0)=Y^{\underline n},
+\]</span> which has a simple zero at \(Y=k\). All coefficients of \(A^j\) for \(j<n-k\) vanish at \(Y=k\), while the coefficient of \(A^{n-k}\) is a unit. Hence the Newton polygon contains the edge <span class="named-equation">\[
+(0,1)\longrightarrow(n-k,0).
+\tag{5}
+\]</span> The other \(k\) roots are simple nonzero roots of (4), so they lift to unramified power series in \(s\). The edge (5) gives \(n-k\) roots of valuation \(1/(n-k)\). They form one tamely ramified local packet of degree \(n-k\), on which inertia acts as an \((n-k)\)-cycle. Equivalently, after \(s=t^{n-k}\), their leading terms are the distinct \((n-k)\)-th roots of one nonzero constant, and simple-root lifting constructs every branch.</p>
+<p>At \(k=0\), the polynomial is Eisenstein in \(A\) at \(Y\), and is therefore irreducible. The Galois group is transitive. For \(n\ge3\), the fibers \(k=1\) and \(k=n-2\) supply an \((n-1)\)-cycle and a transposition.</p>
+<p>A transitive group containing an \((n-1)\)-cycle is doubly transitive: the stabilizer of the fixed letter of that cycle acts transitively on the remaining letters, and transitivity transports this assertion to every letter. In particular the group is primitive. A primitive permutation group containing a transposition is \(S_n\). To see this without a classification theorem, form the graph whose edges are all conjugates of that transposition. Its connected components form a block system. Primitivity makes the graph connected, and the transpositions on a connected graph generate \(S_n\).</p>
+<p>We have proved <span class="named-equation">\[
+\boxed{\operatorname{Gal}_A(\mathcal C_n(Y;A)/\mathbb C(Y))=S_n}
+\qquad(n\ge3).
+\tag{6}
+\]</span></p>
+<h3 id="charlier-polynomial-compositions-ramification-at-infinity-has-index-two">3. Ramification at infinity has index two</h3>
+<p>Put \(Y=z^2\), \(A=z^2+zR\), and substitute \(t/z\) for \(t\) in (1). The generating function becomes <span class="named-equation">\[
+\exp\!\left(-(z+R)t+z^2\log(1+t/z)\right)
+=\exp\!\left(-Rt-\frac{t^2}{2}+O(z^{-1})\right).
+\]</span> Coefficient extraction gives the polynomial limit <span class="named-equation">\[
+z^{-n}\mathcal C_n(z^2;z^2+zR)
+\longrightarrow(-1)^n\operatorname{He}_n(R)
+\qquad(z^{-1}\to0),
+\tag{7}
+\]</span> where \(\operatorname{He}_n\) is the probabilists’ Hermite polynomial.</p>
+<p>The Hermite roots are simple. For example, the recurrence and derivative identities <span class="named-equation">\[
+\operatorname{He}_{j+1}=R\operatorname{He}_j-j\operatorname{He}_{j-1},
+\qquad
+\operatorname{He}_j'=j\operatorname{He}_{j-1}
+\]</span> show that a repeated root would be common to all earlier polynomials, eventually to \(\operatorname{He}_0=1\).</p>
+<p>Simple-root lifting in (7) constructs all roots in the form <span class="named-equation">\[
+A=z^2+\rho z+c_0+c_1z^{-1}+c_2z^{-2}+\cdots,
+\tag{8}
+\]</span> with \(\rho\) running through the Hermite roots. Thus the splitting field embeds at infinity into \(\mathbb C((Y^{-1/2}))\), and its ramification index divides two. For \(n\ge2\), at least one Hermite root is nonzero, so (8) also shows that the index is exactly two. Only the upper bound is needed below.</p>
+<h3 id="charlier-polynomial-compositions-completion-of-the-theorem">4. Completion of the theorem</h3>
+<p>For \(n\ge3\), equations (6) and (8) meet the hypotheses of the base-change lemma with \(e=2<n\). Therefore \(\mathcal C_n(G(X);A)\) is irreducible in \(\mathbb C(X)[A]\).</p>
+<p>Its leading coefficient in \(A\) is \((-1)^n\), so Gauss’s lemma gives irreducibility in \(\mathbb C[X,A]\). Localizing at the nonzero polynomials in \(A\) gives irreducibility in \(\mathbb C(A)[X]\), since its positive degree \(n\deg G\) prevents it from becoming a unit.</p>
+<p>When \(n=1\), the polynomial is \(G(X)-A\), irreducible by the same linear-parameter application of Gauss’s lemma.</p>
+<p>When \(n=2\), direct expansion gives <span class="named-equation">\[
+\mathcal C_2(G;A)=(A-G)^2-G.
+\]</span> As a quadratic in \(A\) over \(\mathbb C(X)\), it is reducible exactly when \(G\) is a square in \(\mathbb C(X)\), equivalently in \(\mathbb C[X]\). Formula (2) follows. Each factor is linear in \(A\), with coefficient one, and hence irreducible after applying Gauss’s lemma in the reverse order. The identical argument over \(\mathbb Q\) gives the exact rational square criterion. This completes every parameter case. \(\square\)</p>
+<h3 id="charlier-polynomial-compositions-scope-and-attribution">Scope and attribution</h3>
+<p>The finite-sum and generating-function normalizations are standard; see NIST DLMF §§18.20 and 18.23. The theorem, the explicit local cycle proof, and the polynomial base-change application above are proved here. This note makes no historical-priority claim.</p>
+<p>The restriction to polynomial maps is material. At degree three, setting <span class="named-equation">\[
+Y=\frac{Z^3}{3Z+2},\qquad A=Y+Z
+\]</span> gives \(\mathcal C_3(Y;A)=0\), since <span class="named-equation">\[
+-\mathcal C_3(Y;Y+Z)=Z^3-Y(3Z+2).
+\]</span> Thus arbitrary rational substitutions cannot replace polynomial substitutions in the theorem.</p>
+<p>Primary normalization references:</p>
+<ul>
+<li>NIST Digital Library of Mathematical Functions, §18.20: <a href="https://dlmf.nist.gov/18.20" class="uri">https://dlmf.nist.gov/18.20</a></li>
+<li>NIST Digital Library of Mathematical Functions, §18.23: <a href="https://dlmf.nist.gov/18.23" class="uri">https://dlmf.nist.gov/18.23</a></li>
+</ul>
+<h2 id="charlier-polynomial-compositions-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the original source hashes, exact finite proof certificates, and separate illustrative diagnostics. The <a href="further-composition-verification.html">source review</a> records attribution and the limits of each conclusion.</p>

@@ -4,15 +4,48 @@
 
 A reference website on polynomial irreducibility and Galois groups, with results,
 methods, examples, and annotated sources. The edition updated on 11 December
-2026 contains 76 articles, 120 questions, 494 references, and 20 connected diagrams
+2026 contains 76 articles, 120 questions, 527 references, and 20 connected diagrams
 across 12 subjects.
 The collection is selective; cited source versions and verification limits are
 recorded in the entries.
 
+## Further composition theorems and exact arithmetic exceptions
+
+The two further reviewed reports add **45 proof chapters and 53 scoped
+catalogue records**, and extend **33 existing records**. The current website
+contains **593 scoped records, 266 proof chapters and 372 HTML pages**.
+The [composition overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/further-composition-families.html)
+and [arithmetic overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/further-arithmetic-families.html)
+lead to the complete statements, proofs and exceptional factors.
+
+- **Rational compositions:** 23 generic orthogonal families, with exact
+  polynomial coordinates and distinct hypotheses for fixed or transcendental
+  `q`; fixed-cutoff Hahn and q-Hahn have their own full rational-composition
+  theorem. Fixed-cutoff Krawtchouk has a polynomial-composition theorem and an
+  explicit counterexample to the unrestricted rational extension.
+- **Arithmetic and powers:** complete Taylor scopes, 72 fixed Laguerre
+  parameters, fourteen positive-half and thirteen negative-half Gegenbauer
+  families, necklace levels and Hermite Wronskians. All stated exceptions and
+  unit cases are retained. Negative-half Gegenbauer's low-index result is
+  base factorization, with separate power transfers in the stated range.
+- **Further exact families:** integer Salem–Boyd and four adjacent Chebyshev
+  families; specified Stern sequences; multiaffine, symmetric and Riley
+  monomial substitutions; complete Reeve-pyramid and Ihara–Bass factors.
+  The Paley graph groups include the two cyclic cases at orders 5 and 125.
+
+The [verification guide](scripts/further_families/README.md) preserves **60
+original inputs** and provides all **12 required replay targets**. The
+independent transcription check compares **6,182 original math expressions**
+across all 45 chapters, together with the numbered statements and references.
+All new scopes keep their coefficient fields explicit; earlier Galois-group
+theorems retain their original hypotheses. The
+[integration review](literature/reviews/2026-12-11-further-families.md) records
+the mathematical boundaries, source corrections and verification evidence.
+
 ## Whole families and every power substitution · 11 December 2026
 
 The two reviewed reports add **35 proof chapters** and **13 scoped catalogue
-records**. The current website contains **540 scoped records, 221 proof chapters
+records**. That edition contained **540 scoped records, 221 proof chapters
 and 327 HTML pages**. The [results overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#new-results)
 keeps complete group determinations separate from complete irreducibility results
 whose exact groups remain only partly known.

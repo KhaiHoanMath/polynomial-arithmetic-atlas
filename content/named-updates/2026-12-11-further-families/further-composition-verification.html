@@ -1,0 +1,105 @@
+<span id="further-composition-verification-theorem"></span>
+<aside class="named-latest-result"><p><strong>Current verification commands.</strong> Original package paths below are restored in a temporary directory by the repository replay script.</p><pre><code>python -m pip install -r scripts/further_families/requirements.txt
+python -B scripts/further_families/run_certificates.py --group composition</code></pre><p>The comparison with earlier Atlas entries records the baseline consulted by the manuscript.</p></aside>
+<p class="named-proof-overview"><a href="further-composition-families.html">Further composition theorems and complete arithmetic families</a> · Chapter 19.</p>
+<h2 id="further-composition-verification-verification-provenance-and-how-to-use-the-source-archive">Verification, provenance, and how to use the source archive</h2>
+<h3 id="further-composition-verification-what-is-proved-and-what-is-a-diagnostic">1. What is proved, and what is a diagnostic</h3>
+<p>Every theorem in this dossier has a proof covering its entire displayed parameter range. The numerical examples and bounded symbolic checks are diagnostics for identities and exceptional cases. They are not used to infer an infinite assertion.</p>
+<p>There are two explicit finite portions of proofs. The signed Hermite group argument has a small table of prime choices, two modular splitting calculations, and two discriminants. The Wronskian argument proves an infinite range by local factor-degree exclusions and explicit prime distribution, then uses exact certificates for every index below its threshold. These finite portions are part of the proof and have reproducible verifiers.</p>
+<p>The source archive contains all chapters, the family index, the verification programs, the exact certificates, and a SHA-256 manifest. The programs and their corresponding JSON files are kept in their original relative directories. No uploaded source article is needed to replay a certificate.</p>
+<h3 id="further-composition-verification-exact-proof-certificates">2. Exact proof certificates</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Certificate</th>
+<th>Complete range</th>
+<th>What is verified</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signed Hermite kernel</td>
+<td>All 24 finite prime-choice rows, two small modular cases, and the two remaining discriminants</td>
+<td>Trial division, exact modular root and square tests, and exact fraction-free Sylvester determinants</td>
+</tr>
+<tr class="even">
+<td>Probabilists’ diagonal Hermite Wronskians</td>
+<td>All 161 admissible indices below 1000</td>
+<td>617 modular witnesses and 5,049 individual finite-field irreducibility checks</td>
+</tr>
+<tr class="odd">
+<td>Remaining physicists’ diagonal Hermite Wronskians</td>
+<td>All 15 remaining small indices</td>
+<td>62 modular witnesses and 514 individual finite-field irreducibility checks</td>
+</tr>
+<tr class="even">
+<td>Suitable-prime interval chain</td>
+<td>All 43 listed primes and all interval gaps</td>
+<td>Trial-division primality, Euler-criterion character tests, exact overlap inequalities, and the complete admissibility check in the one gap</td>
+</tr>
+</tbody>
+</table>
+<p>The Wronskian certificate verifier reconstructs each polynomial from the explicit factorial formula for Hermite coefficients and then takes a derivative Wronskian. Certificate generation uses the three-term recurrence instead. This provides a separate check on the polynomial being certified.</p>
+<p>For every supplied finite-field factor \(g\) of degree \(d\), the verifier checks the exact Rabin criterion <span class="named-equation">\[
+X^{p^d}\equiv X\pmod g,
+\qquad
+\gcd\bigl(g,X^{p^{d/r}}-X\bigr)=1
+\quad\text{for each prime }r\mid d.
+\]</span> It also multiplies all factors back, checks squarefreeness, and intersects the subset-sum sets of possible rational factor degrees. Positivity excludes odd rational factor degrees. An empty intersection excludes every remaining proper degree. Thus the verifier checks a proof certificate, rather than trusting a factorization command’s irreducibility label.</p>
+<p>Run the proof verifiers from the archive root with Python 3 and <code>python-flint</code> installed:</p>
+<pre class="text"><code>python arithmetic/verify_hermite_input.py
+python arithmetic/wronskian_certificates.py verify
+python arithmetic/wronskian_physics_certificates.py verify</code></pre>
+<p>The first command uses only the Python standard library. The two Wronskian commands use <code>python-flint</code> for exact modular polynomial arithmetic. Their <code>verify</code> modes read the supplied JSON certificates and independently validate them. The generation modes are not needed.</p>
+<h3 id="further-composition-verification-symbolic-diagnostics-and-independent-proof-checking">3. Symbolic diagnostics and independent proof checking</h3>
+<p>The Salem–Boyd diagnostic checks all 1,326 combinations with \(2\le N\le40\), \(-8\le t\le8\), and both signs, including the complete cyclotomic parts and every low-degree multiplicity. The Chebyshev diagnostic checks all four Laurent identities, the endpoint factorization tables, integer-parameter exceptions, and examples of the all-power theorem. Their correctness in unrestricted degrees follows from the proofs.</p>
+<p>The Stern diagnostics check the three exact unit-circle inequalities, the recurrence identities for the six offset families, the five-point distance identities, the reciprocal gcd certificates, and the exhaustive index classification through 10,000. The Euclidean descent in the proof establishes that classification for all indices. The sparse residuals are covered by a uniform factor-flip argument, and the prime-leading residuals by the unit-disk argument.</p>
+<p>The generic diagnostics check the finite-series normalizations, parameter reversals, q-recurrences, and representative power compositions. The proofs give exact statements in every degree; no generic result is inferred from a list of numerical parameter choices. In particular the Jacobi argument is verified at the level of its full finite sum, discriminant specialization, and infinity limit.</p>
+<p>The final Newton-basis chapter has a separate exact diagnostic with 260 checks of the Hahn and q-Hahn normalizations, the two reciprocal limits, the split parameter fiber, and the last-term specialization used in the content argument. Its theorem covers every fixed integer cutoff and every admissible degree by the written valuation and branch-locus proof. The fixed-cutoff diagnostic is <code>generic/verify_fixed_cutoff_hahn.py</code>, with its record <code>generic/fixed_cutoff_hahn_diagnostics.json</code>.</p>
+<p>Every main chapter was read independently against its defining formulas and its key intermediate lemmas. The final check specifically included the following points:</p>
+<ul>
+<li>the distinction between a polynomial’s coordinate and the auxiliary square-root or q-lattice coordinate;</li>
+<li>the two orientations of the Charlier polynomial and their different Galois arguments;</li>
+<li>preservation of positive factor degree when applying Gauss’s lemma in the opposite variable order;</li>
+<li>exact parameter fields for continuous q-Hahn and q-Meixner–Pollaczek, including the latter’s quadratic extension;</li>
+<li>every exception in the integer Salem–Boyd and Chebyshev classifications;</li>
+<li>the separation of the infinite Wronskian argument from the exhaustively certified finite range.</li>
+</ul>
+<p>The archive’s <code>arithmetic/source_ledger.md</code> and <code>generic/source_and_scope_ledger.md</code> give the theorem-by-theorem input ledger. The mathematical arguments are in the chapters themselves.</p>
+<h3 id="further-composition-verification-comparison-with-the-consulted-atlas">4. Comparison with the consulted Atlas</h3>
+<p>The catalogue consulted is <a href="../../named-polynomials.html" class="uri">../../named-polynomials.html</a> . Its retrieved HTML has SHA-256 digest</p>
+<pre class="text"><code>5bbf2af50c35a32c42aa01460c879667b646cfdeedc4e44a358011f621df2e21</code></pre>
+<p>The comparison uses the displayed entry text. The principal extensions are the complete integer specializations of linear-seed Salem–Boyd and quasi-Chebyshev families; arbitrary composition theorems for generic orthogonal families; further complete Stern families; and fifteen additional squareclasses for diagonal Hermite Wronskians, with the stated normalization and scaling extensions.</p>
+<p>The authoritative rational-composition index has exactly 23 distinct Atlas family identifiers. An alternative proof of a family does not count it twice. Charlier, Laguerre, the three q-Hermite families, Rogers–Szegő, and Stieltjes–Wigert are separate composition/classification theorems and are not included in that count.</p>
+<p>Within that same index, the Hahn and q-Hahn results are strengthened to every fixed integer cutoff \(N\ge1\), every degree \(1\le n\le N\), and every fixed nonconstant rational composition. Their two shape parameters remain independent. The q-Hahn result permits every fixed nonzero q that is not a root of unity. These statements follow from the general three-list Newton-basis theorem proved in the dedicated chapter.</p>
+<p>The complete ranges proved here do not assert irreducibility for all numerical specializations of generic parameters, all Stern indices, or arbitrary Hermite partitions. Likewise no unrestricted all-pairs exponential Padé theorem is deduced. These distinctions are part of the theorem statements, not unproved cases hidden inside them.</p>
+<p>Historical priority for the extensions has not been established. The results are presented as proofs and extensions relative to the consulted catalogue, with established ingredients attributed explicitly.</p>
+<h3 id="further-composition-verification-principal-references">5. Principal references</h3>
+<ol type="1">
+<li>NIST Digital Library of Mathematical Functions, §§18.5, 18.20, 18.23, 18.25–18.28. Standard finite sums, recurrences, and polynomial coordinates. <a href="https://dlmf.nist.gov/18" class="uri">https://dlmf.nist.gov/18</a></li>
+<li>R. Koekoek and R. F. Swarttouw, <em>The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue</em>, report 98-17. <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf" class="uri">https://tudelft.roelofkoekoek.nl/documents/as98.pdf</a></li>
+<li>E. Hironaka, <em>Salem–Boyd sequences and Hopf plumbing</em>, Osaka Journal of Mathematics <strong>43</strong> (2006), 497–516. DOI <a href="https://doi.org/10.18910/8978" class="uri">https://doi.org/10.18910/8978</a>. <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/8978/1781ojm.pdf" class="uri">https://ir.library.osaka-u.ac.jp/repo/ouka/all/8978/1781ojm.pdf</a></li>
+<li>M. Filaseta and I. Solan, <em>An extension of a theorem of Ljunggren</em>, Mathematica Scandinavica <strong>84</strong> (1999), 5–10. DOI <a href="https://doi.org/10.7146/math.scand.a-13928" class="uri">https://doi.org/10.7146/math.scand.a-13928</a>. The positive few-term case needed here is also proved directly. <a href="https://journals.msp.org/mscand/article/download/968/967/999" class="uri">https://journals.msp.org/mscand/article/download/968/967/999</a></li>
+<li>K. Dilcher and L. Ericksen, <em>Reducibility and irreducibility of Stern (0,1)-polynomials</em>, Communications in Mathematics <strong>22</strong> (2014), 77–102. <a href="https://dml.cz/manakin/handle/10338.dmlcz/143908" class="uri">https://dml.cz/manakin/handle/10338.dmlcz/143908</a></li>
+<li>M. Ulas and O. Ulas, <em>On certain arithmetic properties of Stern polynomials</em>, arXiv:1102.5109. <a href="https://arxiv.org/abs/1102.5109" class="uri">https://arxiv.org/abs/1102.5109</a></li>
+<li>S. Laishram and T. N. Shorey, <em>Irreducibility of generalized Hermite–Laguerre polynomials III</em>, Journal of Number Theory <strong>164</strong> (2016), 303–322. DOI <a href="https://doi.org/10.1016/j.jnt.2016.01.003" class="uri">https://doi.org/10.1016/j.jnt.2016.01.003</a>. <a href="https://www.isid.ac.in/~statmath/2015/isid201517.pdf" class="uri">https://www.isid.ac.in/~statmath/2015/isid201517.pdf</a></li>
+<li>S. Laishram, <em>On the Galois groups of generalized Laguerre polynomials</em>, Hardy–Ramanujan Journal <strong>37</strong> (2014), 8–12, Theorem 1.1. DOI <a href="https://doi.org/10.46298/hrj.2014.1317" class="uri">https://doi.org/10.46298/hrj.2014.1317</a>. <a href="https://hrj.episciences.org/1317/pdf#page=1" class="uri">https://hrj.episciences.org/1317/pdf#page=1</a></li>
+<li>J. Cullinan and F. Hajir, <em>Primes of prescribed congruence class in short intervals</em>, Integers <strong>12</strong> (2012), A56, 4 pp. Published p. 2 states the modulo-four consequence used here: for every real \(x\ge7\), \((x,2x]\) contains a prime in each odd residue class modulo four. Published paper: <a href="https://math.colgate.edu/~integers/m56/m56.pdf" class="uri">https://math.colgate.edu/~integers/m56/m56.pdf</a> . Author preprint: <a href="https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf" class="uri">https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf</a> .</li>
+<li>C. Grosu and C. Grosu, <em>The irreducibility of some Wronskian Hermite polynomials</em>, Indagationes Mathematicae <strong>32</strong> (2021), 456–497. DOI <a href="https://doi.org/10.1016/j.indag.2020.12.004" class="uri">https://doi.org/10.1016/j.indag.2020.12.004</a>. <a href="https://arxiv.org/abs/2007.00065" class="uri">https://arxiv.org/abs/2007.00065</a></li>
+<li>S. G. Nair and T. N. Shorey, <em>Lower bounds for the greatest prime factor of product of consecutive positive integers</em>, Journal of Number Theory <strong>159</strong> (2016), 307–328. DOI <a href="https://doi.org/10.1016/j.jnt.2015.07.014" class="uri">https://doi.org/10.1016/j.jnt.2015.07.014</a>. The exact prime-block statement used is also reproduced as Grosu–Grosu, Theorem 18.</li>
+<li>J. Nagura, <em>On the interval containing at least one prime number</em>, Proceedings of the Japan Academy <strong>28</strong> (1952), 177–181. <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf" class="uri">https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf</a></li>
+<li>M. A. Bennett, G. Martin, K. O’Bryant and A. Rechnitzer, <em>Explicit bounds for primes in arithmetic progressions</em>, Illinois Journal of Mathematics <strong>62</strong> (2018), 427–532, Theorem 1.2. <a href="https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf" class="uri">https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf</a></li>
+<li>N. Bonneux and M. Stevens, <em>Recurrence Relations for Wronskian Hermite Polynomials</em>, SIGMA <strong>14</strong> (2018), 048, Proposition 3.8. DOI <a href="https://doi.org/10.3842/SIGMA.2018.048" class="uri">https://doi.org/10.3842/SIGMA.2018.048</a>. <a href="https://arxiv.org/abs/1801.07980" class="uri">https://arxiv.org/abs/1801.07980</a></li>
+<li>L. Bartholdi and T. G. Ceccherini-Silberstein, <em>Growth series of some hyperbolic graphs and Salem numbers</em>, Geometriae Dedicata <strong>90</strong> (2002), 107–114, §3, Proposition 6 and Theorem 1. DOI <a href="https://doi.org/10.1023/A:1014902918849" class="uri">https://doi.org/10.1023/A:1014902918849</a>. <a href="https://arxiv.org/abs/math/9910067" class="uri">https://arxiv.org/abs/math/9910067</a></li>
+<li>J. McKee and C. Smyth, <em>Short Salem polynomials</em>, arXiv:2605.19013v1 (2026), Table 3. <a href="https://arxiv.org/html/2605.19013v1" class="uri">https://arxiv.org/html/2605.19013v1</a></li>
+<li>S. Streeter, <em>Hilbert property for double conic bundles and del Pezzo varieties</em>, Mathematical Research Letters <strong>28</strong> (2021), 271–283, Lemma 2.8. DOI <a href="https://doi.org/10.4310/MRL.2021.V28.N1.A11" class="uri">https://doi.org/10.4310/MRL.2021.V28.N1.A11</a>. <a href="https://purehost.bath.ac.uk/ws/files/220934569/MRL_28_01_A11.pdf" class="uri">https://purehost.bath.ac.uk/ws/files/220934569/MRL_28_01_A11.pdf</a></li>
+<li>J. Gutiérrez and J. Jiménez Urroz, <em>On some classes of irreducible polynomials</em>, Journal of Symbolic Computation <strong>105</strong> (2021), 64–70, §2, Proposition 1. DOI <a href="https://doi.org/10.1016/j.jsc.2019.08.005" class="uri">https://doi.org/10.1016/j.jsc.2019.08.005</a>. <a href="https://arxiv.org/abs/1903.08441" class="uri">https://arxiv.org/abs/1903.08441</a></li>
+<li>D. J. Grubb, <em>Factoring Chebyshev Polynomials</em>, Fibonacci Quarterly <strong>52</strong> (2014), 360–366, Theorems 2.1, 2.4, and 2.6. DOI <a href="https://doi.org/10.1080/00150517.2014.12427886" class="uri">https://doi.org/10.1080/00150517.2014.12427886</a>. <a href="https://fq.math.ca/Papers1/52-4/DJGrubb4282014.pdf" class="uri">https://fq.math.ca/Papers1/52-4/DJGrubb4282014.pdf</a></li>
+<li>D. Stankov, <em>On linear combinations of Chebyshev polynomials</em>, Publications de l’Institut Mathématique <strong>97(111)</strong> (2015), 57–67. <a href="https://arxiv.org/abs/1311.2230" class="uri">https://arxiv.org/abs/1311.2230</a></li>
+</ol>
+<h2 id="further-composition-verification-verification">Verification and sources</h2><p>The <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/further_families">repository verification guide</a> records the original source hashes, exact finite proof certificates, and separate illustrative diagnostics. The <a href="further-composition-verification.html">source review</a> records attribution and the limits of each conclusion.</p>

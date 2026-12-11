@@ -87,7 +87,7 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
                for source in sorted((ROOT / "scripts/continuation_families").rglob("*"))
                if source.is_file() and "__pycache__" not in source.parts)
 REMOVED.append("scripts/continuation-editions.mjs")
-for directory in ("scripts/completed_families", "scripts/whole_families",
+for directory in ("scripts/completed_families", "scripts/whole_families", "scripts/further_families",
                   "literature/manuscripts"):
     REMOVED.extend(source.relative_to(ROOT).as_posix()
                    for source in sorted((ROOT / directory).rglob("*"))
@@ -95,7 +95,10 @@ for directory in ("scripts/completed_families", "scripts/whole_families",
 REMOVED.extend(("scripts/completed-family-editions.mjs",
                 "scripts/whole-family-editions.mjs",
                 "scripts/whole-family-chapters.json",
-                "scripts/render-whole-family-manuscripts.py"))
+                "scripts/render-whole-family-manuscripts.py",
+                "scripts/further-family-editions.mjs",
+                "scripts/further-family-chapters.json",
+                "scripts/render-further-family-manuscripts.py"))
 REMOVED = list(dict.fromkeys(REMOVED))
 
 def check(item):
