@@ -181,6 +181,31 @@ uses the published title, with its arXiv title variant distinguished. Source
 authorship and preprint/publication versions are not merged when their
 metadata differ.
 
+### An additional low-degree source boundary
+
+The final primary-PDF check found a discrepancy outside the half-parameter
+range used here. Laishram's 2014 Theorem 1.1 omits the pair
+`(alpha,n)=(-2/3,3)` from its displayed exception list. Directly from the
+standard finite sum,
+
+\[
+-162L_3^{(-2/3)}(Y/3)=Y^3-21Y^2+84Y-28.
+\]
+
+This cubic is Eisenstein at 7 and has discriminant `571536=756²`.
+Its Galois group is therefore `A₃=C₃`, not `S₃`. The same paper's Lemma 2.3
+already includes this square-discriminant case. The journal PDF was checked
+visually as well as through its extracted text. The shared bibliography now
+records this explicit boundary and links directly to the publisher's PDF.
+
+A read-only review of all twelve assembled catalogue records citing this
+source found no `S₃` assertion for this member. The new signed-Hermite proof
+uses only the unaffected `alpha=±1/2` range. The new thirds/quarters
+irreducibility theorem uses the separate Laishram–Shorey ordinary-variable
+result, and its arbitrary-power Galois group remains “Not determined.” No
+claim of a corrected all-parameter Galois classification is inferred from
+this single cubic calculation.
+
 ## Verification and editorial repairs
 
 All twelve recovered replay targets passed. Principal finite coverage includes
