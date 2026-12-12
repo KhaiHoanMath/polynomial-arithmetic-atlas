@@ -125,8 +125,9 @@ function mergeFamily(map,f){
   f={...f,group:f.group==='basic-hypergeometric'?'q-orthogonal':f.group};
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.id))throw Error('Invalid family ID '+f.id);
   const previous=map.get(f.id);
-  if(!previous){map.set(f.id,{...f,primary:[...(f.primary??[])],sections:[...(f.sections??[])],applicationNotes:[...(f.applicationNotes??[])],entryIds:[...(f.entryIds??[])],introHtml:f.introHtml??'',patterns:f.entryPattern?[f.entryPattern]:[],shared:[...(f.shared??[])],notes:[]});return;}
+  if(!previous){map.set(f.id,{...f,primary:[...(f.primary??[])],currentProofs:[...(f.currentProofs??[])],sections:[...(f.sections??[])],applicationNotes:[...(f.applicationNotes??[])],entryIds:[...(f.entryIds??[])],introHtml:f.introHtml??'',patterns:f.entryPattern?[f.entryPattern]:[],shared:[...(f.shared??[])],notes:[]});return;}
   previous.primary.push(...(f.primary??[]));previous.sections.push(...(f.sections??[]));previous.entryIds.push(...(f.entryIds??[]));
+  previous.currentProofs.push(...(f.currentProofs??[]));
   previous.applicationNotes.push(...(f.applicationNotes??[]));
   if(f.entryPattern)previous.patterns.push(f.entryPattern);
   if(f.introHtml)previous.introHtml+='\n'+f.introHtml;
@@ -144,7 +145,7 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false}
 
 export async function organizeFamilies(context){
   const {root,pages,titles,math}=context;
-  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
+  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q','family-organization-groups'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
   const highlightsData=JSON.parse(await readFile(new URL('content/family-highlights.json',root),'utf8'));
   const highlights=Array.isArray(highlightsData)?highlightsData:highlightsData.highlights;
   const families=new Map(),noteOwners=new Map(),routes=new Map(),defaults=new Map(),audit=[];
@@ -281,7 +282,9 @@ export async function organizeFamilies(context){
     };
     const highlightedNotes=[...new Set(current.flatMap(h=>h.proofs.map(p=>notePath(p.slug))))];
     const preferred=f.notes.filter(p=>f.primary.includes(posix.basename(p,'.html'))&&!isEarlier(p));
-    const visibleNotes=highlightedNotes.length?highlightedNotes:(preferred.length?preferred:f.notes.filter(p=>!isEarlier(p))).slice(0,5);
+    const currentNotes=[...new Set([...f.currentProofs.map(notePath),...highlightedNotes])];
+    for(const p of currentNotes)if(!f.notes.includes(p))throw Error('Current proof is not owned by family '+f.id+': '+p);
+    const visibleNotes=currentNotes.length?currentNotes:(preferred.length?preferred:f.notes.filter(p=>!isEarlier(p))).slice(0,5);
     const moreNotes=f.notes.filter(p=>!visibleNotes.includes(p));
     const proofItem=p=>`<li><a href="../notes/${posix.basename(p)}">${esc(titles[p])}</a></li>`;
     const proofList=visibleNotes.map(proofItem).join('');
@@ -331,11 +334,28 @@ export async function organizeFamilies(context){
   const reviewHistory='named-polynomials/review-history.html';
   pages[reviewHistory]=finished(oldReview.replace(/(<link rel="canonical" href=")[^"]+/,`$1${new URL(reviewHistory,context.siteURL).href}`).replace(/(<meta property="og:url" content=")[^"]+/,`$1${new URL(reviewHistory,context.siteURL).href}`));titles[reviewHistory]='Earlier editorial reviews';
   const determinationTable=oldReview.match(/<table><caption>Determinations in the stated scope<\/caption>[\s\S]*?<\/table>/)?.[0];
-  const reviewContent=`<div class="container narrow page-content prose-page">${nav('')}<h2>Family organization and scope review</h2><p>The edition of 12 December 2026 organizes the ${records.length} scoped catalogue records by mathematical family. ${sourceRanges.size} mixed proof notes have been separated into ${splitTargets.size} family and method notes. The original proof text, formulas, exceptional cases and source references are preserved; the previous URLs lead to the corresponding arguments.</p><h2>Selection of prominent results</h2><p>The <a href="contributions.html#new-results">${highlights.length} selected results</a> cover complete families, finitely exceptional families, full coefficient regions, or substantial uniform subfamilies. Partial statements, finite examples and proposed theorems remain in their family pages. A complete irreducibility theorem is assessed independently of its Galois-group status.</p><h2>Current catalogue determinations</h2><div class="table-scroll">${determinationTable}</div><h2>Proof and source verification</h2><p>The mathematical sources and finite certificates retain their existing verification requirements. The organization check additionally compares every moved proof interval, its formulas and anchors with the original rendered argument, and checks the compatibility links. The <a href="sources.html">source register</a> records attribution; the <a href="review-history.html">earlier editorial reviews</a> retain their dated proof assessments and literature comparisons.</p><p><a href="proofs.html">Families and proofs</a> · <a href="scopes.html">Exact scopes</a> · <a href="../methods.html">Methods</a></p></div>`;
+  const reviewContent=`<div class="container narrow page-content prose-page">${nav('')}<h2>Family organization and scope review</h2><p>The edition of 12 December 2026 organizes the ${records.length} scoped catalogue records by mathematical family. ${sourceRanges.size} mixed proof notes have been separated into ${splitTargets.size} family and method notes. The original proof text, formulas, exceptional cases and source references are preserved; the previous URLs lead to the corresponding arguments.</p><h2>Complete family group review</h2><p>The attached group manuscripts have been revised into 33 family chapters and four shared method chapters. Complete Galois conclusions update 24 existing records. Three distinct records cover native-coordinate Carlitz powers, native-coordinate Charlier powers, and rook polynomials with independent cell activities. The broader Carlitz monomial and Charlier affine-substitution records retain partial group status.</p><p>The new proofs distinguish geometric and arithmetic groups, their actual root actions, constant fields, unit cases and forced factors. The review corrects the count to eighteen ordered Hahn endpoint shapes and retains the base variable in the reciprocal splitting-field formula. The source check compares all 5,810 mathematical expressions with the revised Markdown. Stern and Hahn finite proof inputs are replayed exhaustively; finite diagnostic samples are labelled separately from infinite-range proofs. The detailed repository review is <code>literature/reviews/2026-12-12-family-groups.md</code>.</p><h2>Selection of prominent results</h2><p>The <a href="contributions.html#new-results">${highlights.length} selected results</a> cover complete families, finitely exceptional families, full coefficient regions, or substantial uniform subfamilies. Partial statements, finite examples and proposed theorems remain in their family pages. A complete irreducibility theorem is assessed independently of its Galois-group status.</p><h2>Current catalogue determinations</h2><div class="table-scroll">${determinationTable}</div><h2>Proof and source verification</h2><p>The mathematical sources and finite certificates retain their existing verification requirements. The organization check additionally compares every moved proof interval, its formulas and anchors with the original rendered argument, and checks the compatibility links. The <a href="sources.html">source register</a> records attribution; the <a href="review-history.html">earlier editorial reviews</a> retain their dated proof assessments and literature comparisons.</p><p><a href="proofs.html">Families and proofs</a> · <a href="scopes.html">Exact scopes</a> · <a href="../methods.html">Methods</a></p></div>`;
   pages['named-polynomials/review.html']=finished(pageBuilder(context,'named-polynomials/review.html','Review and verification','Mathematical scopes, source attribution and preservation of the family proofs.',reviewContent));titles['named-polynomials/review.html']='Review and verification';
   // Old report indexes become source correspondence, never competing main views.
   for(const slug of sourceSlugs){if(slug==='uniform-families-scope-index')continue;const page=notePath(slug);if(!pages[page])throw Error('Missing source guide '+slug);let html=pages[page]();html=html.replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)">)/,'$1<aside class="named-reader family-source-notice"><p><a href="../proofs.html">Browse by family</a> · <a href="../scopes.html">Current scope index</a>. This page preserves the source report and its proof correspondence.</p></aside>');pages[page]=finished(html);}
   for(const [page,source] of originalNotes){if(sourceRanges.has(posix.basename(page,'.html'))||sourceSlugs.has(posix.basename(page,'.html')))continue;const owners=noteOwners.get(page)??[];if(!owners.length)continue;let html=pages[page]();const links=owners.map(id=>`<a href="../families/${id}.html">${esc(families.get(id).title)}</a>`).join(' · ');html=html.replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)">)/,`$1<nav class="family-breadcrumb" aria-label="Family guide">${links} · <a href="../proofs.html">All families</a></nav>`);html=html.replace(/<p class="eyebrow">Proof notes · [^<]+<\/p>/,'<p class="eyebrow">Family proof note</p>');pages[page]=finished(html);}
+  // Put current destinations outside preserved proof intervals. Earlier proofs
+  // retain their original mathematics and anchors without competing as the
+  // current statement of a theorem that has since been completed.
+  for(const [page,render] of Object.entries(pages)){
+    if(!page.startsWith('named-polynomials/notes/'))continue;
+    const slug=posix.basename(page,'.html');
+    const sources=splitTargets.get(page)?.parts.map(part=>part.source)??[slug];
+    const owners=noteOwners.get(page)??[];
+    const replacements=[...new Set(sources.flatMap(source=>[earlier.get(source)?.by??[]].flat()))]
+      .filter(replacement=>replacement!==slug&&pages[notePath(replacement)]&&
+        (sourceRanges.has(slug)||(noteOwners.get(notePath(replacement))??[]).some(id=>owners.includes(id))));
+    if(!replacements.length)continue;
+    const links=replacements.map(replacement=>`<a href="${replacement}.html">${esc(titles[notePath(replacement)])}</a>`).join(' · ');
+    const notice=`<aside class="named-reader family-current-proof-notice"><p><strong>Current complete proof.</strong> ${links}. The earlier argument below retains its original scope.</p></aside>`;
+    const html=render().replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)[^"]*">)/,opening=>opening+notice);
+    pages[page]=finished(html);
+  }
   for(const [page,render] of Object.entries(pages))pages[page]=finished(rebase(render(),page,page,routes,defaults));
   const report={date:'2026-12-12',originalNotes:originalNotes.size,splitSources:sourceRanges.size,splitNotes:splitTargets.size,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
   await mkdir(new URL('.build/',root),{recursive:true});await writeFile(new URL('.build/family-organization-audit.json',root),JSON.stringify(report,null,2)+'\n');

@@ -1,0 +1,544 @@
+<!-- Reviewed family source: literature/manuscripts/2026-12-12-family-groups/stern-at-most-five-terms-groups.md -->
+<p>The theorem gives every irreducible factor and the exact arithmetic Galois group over \(\mathbb Q\) for every positive index having at most five terms, followed by any positive power substitution. The recurrence used here is the Dilcher–Stolarsky \((0,1)\)-recurrence.</p>
+<p><span id="stern-at-most-five-terms-groups-theorem"></span></p>
+<h2 id="statement">1. Statement</h2>
+<p>Use the Dilcher–Stolarsky recurrence</p>
+<p>\[
+a(0;X)=0,\quad a(1;X)=1,\quad
+a(2m;X)=a(m;X^2),\quad
+a(2m+1;X)=X a(m;X^2)+a(m+1;X^2).
+\]</p>
+<p>The positive indices with at most five terms are exactly</p>
+<p>\[
+n=2^h b,\qquad h\ge0,\qquad
+b\in\{1,3,5,7,9,11,13,15,17,31\}.
+\]</p>
+<p>Let \(u\ge1\) and put \(d=2^h u\). Then \(a(n;X^u)=a(b;X^d)\), and the following table gives its complete factorization over \(\mathbb Q\).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Seed \(b\)</th>
+<th>Polynomial \(a(b;X^d)\)</th>
+<th style="text-align: right;">Noncyclotomic degree \(r\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>\(1\)</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>\(X^d+1\)</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>\(\Phi_3(X^d)\)</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>\(f_7(X^d),\ f_7=X^3+X+1\)</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>\(f_9(X^d),\ f_9=X^4+X^2+X+1\)</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>\(f_{11}(X^d),\ f_{11}=X^5+X^4+X^3+X+1\)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>\(f_{13}(X^d),\ f_{13}=X^6+X^5+X^2+X+1\)</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>\(f_{15}(X^d),\ f_{15}=X^7+X^3+X+1\)</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>\(\Phi_5(X^d)f_{17}(X^d),\ f_{17}=X^4-X^3+1\)</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>31</td>
+<td>\(f_{31}(X^d),\ f_{31}=X^{15}+X^7+X^3+X+1\)</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+<p>The seed discriminants are</p>
+<p>\[
+\begin{aligned}
+D_7&amp;=-31,&amp;D_9&amp;=257,&amp;D_{11}&amp;=3889,\\
+D_{13}&amp;=-36235=-5\cdot7247,\\
+D_{15}&amp;=-2237303=-1291\cdot1733,&amp;D_{17}&amp;=229,\\
+D_{31}&amp;=-16030344159744351023\\
+&amp;=-29\cdot1334239\cdot414296455333.
+\end{aligned}
+\]</p>
+<p>Every \(f_b(X^d)\) in this table is irreducible for every \(d\ge1\). For a prime \(\ell\), writing \(d=\ell^a s\) with \(\gcd(s,\ell)=1\) gives</p>
+<p>\[
+\Phi_\ell(X^d)=\prod_{e\mid s}\Phi_{\ell^{a+1}e}(X),
+\qquad
+X^d+1=\prod_{q\mid 2d,\ q\nmid d}\Phi_q(X).
+\]</p>
+<p>Thus this is a factorization into irreducible factors, including all cyclotomic factors. There are no repetitions.</p>
+<p>For the three entirely cyclotomic cases, the splitting fields and groups are</p>
+<p>\[
+\begin{array}{c|c|c}
+b&amp;\text{splitting field}&amp;\text{Galois group}\\\hline
+1&amp;\mathbb Q&amp;1\\
+3&amp;\mathbb Q(\zeta_{2d})&amp;(\mathbb Z/2d\mathbb Z)^\times\\
+5&amp;\mathbb Q(\zeta_{3d})&amp;(\mathbb Z/3d\mathbb Z)^\times.
+\end{array}
+\]</p>
+<p>Here and below \((\mathbb Z/1\mathbb Z)^\times\) denotes the trivial group.</p>
+<p>For each of the seven remaining seeds, put</p>
+<p>\[
+M=\begin{cases}
+2d,&amp;r\text{ odd},\\
+d,&amp;b=9,13,\\
+5d,&amp;b=17,
+\end{cases}
+\qquad
+C=\mathbb Q(\zeta_M),\qquad
+F_b=\mathbb Q(\sqrt{D_b}).
+\]</p>
+<p>All the displayed \(D_b\) are squarefree and congruent to 1 modulo 4; hence \(D_b\) is the fundamental discriminant of \(F_b\). Define</p>
+<p>\[
+c_b(M)=\begin{cases}2,&amp;|D_b|\mid M,\\1,&amp;|D_b|\nmid M.\end{cases}
+\]</p>
+<p>When \(|D_b|\mid M\), write \(\chi_b(h)=(D_b/h)\) for the quadratic Dirichlet character associated with \(F_b\). The following description is the exact group of the <strong>whole</strong> polynomial \(a(b;X^d)\): it is the subgroup of</p>
+<p>\[
+(\mathbb Z/d\mathbb Z)^r\rtimes
+\left(S_r\times(\mathbb Z/M\mathbb Z)^\times\right)
+\]</p>
+<p>consisting of the triples \((e,\sigma,h)\) satisfying</p>
+<p>\[
+\boxed{\quad
+\operatorname{sgn}\sigma=\chi_b(h)
+\quad\text{if }|D_b|\mid M,
+\quad}
+\tag{1}
+\]</p>
+<p>and</p>
+<p>\[
+\boxed{\quad
+\sum_{i=1}^r e_i\equiv
+\begin{cases}
+0\pmod d,&amp;r\text{ even},\\[2pt]
+(h-1)/2\pmod d,&amp;r\text{ odd}.
+\end{cases}
+\quad}
+\tag{2}
+\]</p>
+<p>In the odd-degree case \(h\) is a unit modulo \(2d\), so it is odd and \((h-1)/2\) is well-defined modulo \(d\). Condition (1) is omitted when the discriminant conductor does not divide \(M\). The action on the translation module is the scalar \(h\) followed by the coordinate permutation \(\sigma\).</p>
+<p>Consequently the exact order is</p>
+<p>\[
+\boxed{\quad
+|G_{b,d}|=\frac{r!\,\varphi(M)\,d^{\,r-1}}{c_b(M)}.
+\quad}
+\tag{3}
+\]</p>
+<p>This includes \(d=1\). No assertion that the constrained group splits as a semidirect product is needed.</p>
+<p>To specify the permutation representation, label the roots of \(f_b\) by \(\alpha_i\), choose \(\beta_i^d=\alpha_i\), and label the roots of \(f_b(X^d)\) by \((i,j)\leftrightarrow\beta_i\zeta_d^j\). Then</p>
+<p>\[
+(i,j)\longmapsto(\sigma(i),h j+e_{\sigma(i)}).
+\tag{4}
+\]</p>
+<p>At seed 17 the remaining roots are \(\zeta_{5d}^{t}\) with \(5\nmid t\), and their action is \(t\mapsto ht\pmod{5d}\). This specifies the simultaneous action on every factor.</p>
+<h2 id="complete-irreducibility-and-its-elementary-proof">2. Complete irreducibility and its elementary proof</h2>
+<p>The positive five-term theorem of Filaseta–Solan, <em>An extension of a theorem of Ljunggren</em>, Math. Scand. <strong>84</strong> (1999), 5–10, Theorem 1, removes all reciprocal irreducible factors. The proof below establishes the needed at-most-five-term specialization directly, including repeated distances in the support.</p>
+<p><strong>Positive few-term lemma.</strong> If a monic integer polynomial \(P\) has constant coefficient 1 and at most five nonzero coefficients, all 1, then in every factorization \(P=AB\) into monic integer polynomials, at least one of \(A,B\) is reciprocal.</p>
+<p>Every such factor has constant coefficient 1: a constant coefficient \(-1\) would give a positive real root, whereas \(P(x)&gt;0\) for \(x&gt;0\). Put \(Q=A^*B\), where star denotes reciprocal. Then \(QQ^*=PP^*\) and \(Q(1)=P(1)=k\), the number of terms. Comparing middle coefficients yields \(\sum q_j^2=k=\sum q_j\). Hence \(\sum q_j(q_j-1)=0\), and all the integers \(q_j\) are 0 or 1. The supports of \(P,Q\) have the same multiset of pairwise distances.</p>
+<p>For at most five points this distance multiset determines the support up to reflection. Here is a direct check that also handles repeated distances. For four points write \(0&lt;a&lt;b&lt;N\), reflecting to arrange \(a+b\le N\). The two largest distances determine \(N,a\), and the sum of distances is \(3N+b-a\), determining \(b\). For five points write \(0&lt;a&lt;b&lt;c&lt;N\), reflecting to arrange \(a+c\le N\). The two largest distances determine \(N,a\); the sum of all distances, \(4N+2(c-a)\), determines \(c\). Remove the six anchor distances among \(0,a,c,N\). The remaining multiset is \(\{b,b-a,c-b,N-b\}\). If another \(b&#39;\ne b\) gives it, equality of the second and third moments gives</p>
+<p>\[
+b+b&#39;=(a+c+N)/2,\qquad
+(c+N-a)(b+b&#39;)=c^2+N^2-a^2.
+\]</p>
+<p>These imply \((N-c)^2=a^2\), so \(a+c=N\) and \(b+b&#39;=N\): precisely reflection. The cases of at most three points are immediate. Therefore \(Q=P\) or \(P^*\), proving respectively \(A=A^*\) or \(B=B^*\).</p>
+<p>For the six positive noncyclotomic seeds other than 17, the reciprocal gcd is 1; this is checked exactly in the accompanying verifier. A Bezout identity for \(f,f^*\) remains a Bezout identity after \(X\mapsto X^d\). Thus \(f(X^d)\) has no reciprocal factor, and the lemma proves irreducibility. At seed 17 apply the lemma to the positive five-term polynomial \(a(17;X^d)=\Phi_5(X^d)f_{17}(X^d)\). The reciprocal gcd of \(f_{17}\) is again 1. If \(f_{17}(X^d)=AB\) were a nontrivial factorization, neither \(A\) nor \(B\) would be reciprocal, and neither would \(\Phi_5(X^d)B\); this contradicts the lemma applied to \(A\cdot\Phi_5(X^d)B\). This proves the all-power irreducibility input used below without any conjecture.</p>
+<p>For completeness, here is the entire index classification. The recurrence has disjoint odd and even supports in its odd-index branch, so all coefficients are 0 or 1 by induction. Put \(s(m)=a(m;1)\), the number of terms. If the adjacent pair at \(m\) is \((v,w)\), the pairs at \(2m\) and \(2m+1\) are respectively \((v,v+w)\) and \((v+w,w)\). Every positive coprime pair has a unique inverse step obtained by subtracting the smaller coordinate from the larger, terminating at \((1,1)\), which occurs at \(m=1\). Therefore every positive coprime pair occurs once. At an odd index \(2m+1\), the number of terms is \(s(m)+s(m+1)\). The complete list with sum at most five is</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Adjacent pair</th>
+<th style="text-align: right;">Index \(m\) of the pair</th>
+<th style="text-align: right;">Odd index \(2m+1\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>\((1,1)\)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>\((1,2)\), \((2,1)\)</td>
+<td style="text-align: right;">2, 3</td>
+<td style="text-align: right;">5, 7</td>
+</tr>
+<tr class="odd">
+<td>\((1,3)\), \((3,1)\)</td>
+<td style="text-align: right;">4, 7</td>
+<td style="text-align: right;">9, 15</td>
+</tr>
+<tr class="even">
+<td>\((1,4)\), \((3,2)\), \((2,3)\), \((4,1)\)</td>
+<td style="text-align: right;">8, 5, 6, 15</td>
+<td style="text-align: right;">17, 11, 13, 31</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining one-term odd index is 1, from the initial pair \((0,1)\). Stripping powers of two preserves the number of terms, so this proves the claimed list of all positive indices. The seed polynomials themselves are recomputed from the recurrence by the verifier.</p>
+<h2 id="exact-finite-seed-certificates">3. Exact finite seed certificates</h2>
+<p>Let \(L_b\) be the splitting field of \(f_b\). The following finite factorizations prove</p>
+<p>\[
+\operatorname{Gal}(L_b/\mathbb Q)=S_r.
+\tag{5}
+\]</p>
+<p>The first prime in each row gives an irreducible reduction and hence transitivity. The other cycle types are the degrees of distinct irreducible factors at the stated good prime.</p>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 36%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(b\)</th>
+<th style="text-align: right;">Prime giving irreducible reduction</th>
+<th>Additional cycle certificates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td>degree 3 and nonsquare discriminant \(-31\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td>at 11: \((1,3)\); at 19: \((1,1,2)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td>at 29: \((2,3)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3</td>
+<td>at 7: \((1,5)\); at 29: \((1,2,3)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td>at 5: \((2,5)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">7</td>
+<td>at 3: \((1,3)\); at 23: \((1,1,2)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">137</td>
+<td>at 71: \((2,13)\)</td>
+</tr>
+</tbody>
+</table>
+<p>A transitive group containing an \((r-1)\)-cycle is doubly transitive. A transitive degree-\(r\) group containing a prime cycle of length \(p&gt;r/2\) is primitive: in a nontrivial system of blocks, both the block size and the number of blocks are smaller than \(p\), so that cycle would act trivially both on blocks and within blocks. In all applicable rows, taking a power of the second displayed permutation gives such a prime cycle; another power gives a transposition. A primitive permutation group containing a transposition is symmetric: the graph of its conjugate transpositions has block components, hence is connected, and edge transpositions generate \(S_r\). This proves (5) using only the displayed exact certificates.</p>
+<p>All discriminants in the statement are computed by an integer Sylvester determinant, and their displayed factorizations are verified. In particular, the maximal abelian subfield of \(L_b\) is exactly \(F_b\), and</p>
+<p>\[
+\zeta_p\notin L_b\quad\text{for every odd prime }p,
+\qquad i\notin L_b.
+\tag{6}
+\]</p>
+<p>Indeed \(S_r^{\mathrm{ab}}=C_2\) for every \(r\ge3\), and none of the seven fields \(F_b\) equals \(\mathbb Q(i)\) or \(\mathbb Q(\sqrt{-3})\).</p>
+<p>The certificate file <code>scripts/family_groups/sparse/stern_seed_certificates.json</code> records every finite-field factor explicitly, with coefficients in increasing order, and proves every factor irreducible by the following elementary criterion: a monic degree-\(m\) factor \(g\in\mathbb F_q[X]\) is irreducible if</p>
+<p>\[
+X^{q^m}\equiv X\pmod g,
+\quad
+\gcd\bigl(g,X^{q^{m/\ell}}-X\bigr)=1
+\quad\text{for every prime }\ell\mid m.
+\]</p>
+<p>For each gcd the certificate includes a Bezout identity equal to 1. The pure-Python <code>scripts/family_groups/sparse/verify_stern_certificates.py</code> checks all products, powers, Bezout identities, discriminants, and Galois cycle arguments using only integer and finite-field arithmetic. Its successful replay checks 7 seeds, 25 finite-field factorizations, 57 irreducible factors, and all 13 Kummer witnesses below. Thus no Galois-group software oracle is part of the proof.</p>
+<h2 id="a-frobenius-certificate-for-kummer-kernels">4. A Frobenius certificate for Kummer kernels</h2>
+<p>Fix a seed \(f\), roots \(\alpha_1,\ldots,\alpha_r\), and a prime \(p\). Choose a good rational prime \(q\equiv1\pmod p\), and factor</p>
+<p>\[
+f\bmod q=\prod_j g_j,\qquad \ell_j=\deg g_j,
+\qquad \rho=\operatorname{lcm}_j\ell_j.
+\]</p>
+<p>Choose a primitive \(p\)-th root \(z\in\mathbb F_q\), and define \(a_j\in\mathbb F_p\) by</p>
+<p>\[
+\bigl((-1)^{\ell_j}g_j(0)\bigr)^{(q-1)/p}=z^{a_j}.
+\]</p>
+<p>If \(\gamma\) is a Frobenius element at this prime in the splitting field of \(f(X^p)\), then \(\gamma^\rho\) fixes \(L(\zeta_p)\) and has Kummer coordinate</p>
+<p>\[
+a_j\rho/\ell_j\pmod p
+\tag{7}
+\]</p>
+<p>on each of the \(\ell_j\) roots belonging to \(g_j\). To see this, over that cycle the \(\ell_j\)-th power of Frobenius multiplies a chosen \(p\)-th root of \(\alpha\) by</p>
+<p>\[
+\alpha^{(q^{\ell_j}-1)/p}
+=\operatorname{Norm}_{\mathbb F_{q^{\ell_j}}/\mathbb F_q}(\alpha)^{(q-1)/p}
+=z^{a_j}.
+\]</p>
+<p>Raising to \(\rho/\ell_j\) gives (7). All the primes used below are distinct from \(p\), do not divide the discriminant, and do not divide the nonzero constant coefficient, so these Frobenius computations are unramified.</p>
+<p>An \(S_r\)-stable vector subspace of \(\mathbb F_p^r\) containing a nonconstant vector contains</p>
+<p>\[
+\operatorname{Aug}_p=\{(v_i):\sum_i v_i=0\}.
+\tag{8}
+\]</p>
+<p>Indeed subtract the vector from a transposition conjugate to obtain a nonzero multiple of \(e_i-e_j\), then permute coordinates. For odd \(p\), Galois conjugation on a Kummer kernel has a possible cyclotomic scalar as well as a permutation; this causes no problem for (8), because the kernel is a vector space and scalar multiplication by any nonzero field element preserves it. We do not use a scalar-free conjugation assertion for odd primes.</p>
+<h2 id="the-full-square-kernel-and-its-persistence-through-every-cyclotomic-extension">5. The full square kernel and its persistence through every cyclotomic extension</h2>
+<p>The following instances of (7) give nonconstant square-kernel vectors. In this and the next witness table, \(a^{[k]}\) means \(k\) consecutive coordinates equal to \(a\). Every coordinate refers to one root; the notation does not abbreviate a permutation cycle. The certificate JSON records all coordinates individually.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(b\)</th>
+<th style="text-align: right;">\(q\)</th>
+<th style="text-align: right;">\(\rho\)</th>
+<th>Kernel vector over \(\mathbb F_2\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>\((0,1,1)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2</td>
+<td>\((0,0,1,1)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td>\((1,0,1,1,1)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">6</td>
+<td>\((0,1,1,0,0,0)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td>\((1,1,0,0,0,0,0)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">2</td>
+<td>\((0,0,1,1)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">24</td>
+<td>\((0^{[7]},1^{[8]})\)</td>
+</tr>
+</tbody>
+</table>
+<p>Write \(T=\operatorname{Spl}(f(X^2))\) and \(N=\operatorname{Gal}(T/L)\). Formula (8) gives \(N\supseteq\operatorname{Aug}_2\). Since \(\prod_i\alpha_i=(-1)^r\), for even \(r\) we may choose square roots with product 1, and \(N\subseteq\operatorname{Aug}_2\). Thus</p>
+<p>\[
+N=\operatorname{Aug}_2\quad(r\text{ even}).
+\]</p>
+<p>For odd \(r\), the product of the square roots is \(\pm i\), so \(i\in T\setminus L\) by (6). Consequently the sum character of \(N\) is nonzero, and</p>
+<p>\[
+N=\mathbb F_2^r\quad(r\text{ odd}).
+\]</p>
+<p>Now let \(C\) be any cyclotomic field and \(E=LC\). In the embedding</p>
+<p>\[
+\operatorname{Gal}(E/\mathbb Q)
+\subseteq S_r\times\operatorname{Gal}(C/\mathbb Q),
+\]</p>
+<p>the subgroup \(\operatorname{Gal}(E/L)\) is central. Therefore the quotient \(\operatorname{Gal}((T\cap E)/L)\) of \(N\) has trivial \(S_r\)-conjugation action.</p>
+<p>The coinvariants of \(\operatorname{Aug}_2\) are zero for \(r\ge3\): the relation obtained by comparing \(e_i+e_j\) and its conjugate under \((j\ k)\) kills \(e_j+e_k\), and these generate augmentation. The coinvariants of the full permutation module \(\mathbb F_2^r\) are its sum quotient \(C_2\). It follows that</p>
+<p>\[
+T\cap E=L\quad(r\text{ even}),\qquad
+T\cap E\subseteq L(i)\quad(r\text{ odd}).
+\tag{9}
+\]</p>
+<p>When \(2\mid d\), the field \(C\) used in the theorem contains \(i\) in the odd-degree case, since \(4\mid2d\). Thus equality holds with \(L(i)\) in that case. Assuming \(2\mid d\), in both parities (9) and elementary square-root Kummer duality show that the square-relation space over \(E\) is precisely</p>
+<p>\[
+\left\{(a_i)\in\mathbb F_2^r:
+\prod_i\alpha_i^{a_i}\in E^{\times2}\right\}
+=\mathbb F_2(1,\ldots,1).
+\tag{10}
+\]</p>
+<p>This step works even if \(L\cap C\) is the real or imaginary discriminant field; no assumption that this intersection is trivial is used. For odd \(d\), square relations are not needed; in particular, when \(r\) and \(d\) are both odd the square-relation space may be zero because \(i\) need not lie in \(C\).</p>
+<h2 id="odd-prime-relations">6. Odd-prime relations</h2>
+<p>We first record the elementary abelian-radical fact used to control arbitrary cyclotomic enlargement.</p>
+<p><strong>Lemma.</strong> Let \(p\) be an odd prime, \(K\) a characteristic-zero field with \(\zeta_p\notin K\), and \(B/K\) a finite abelian extension. If \(v\in K^\times\setminus K^{\times p}\), then \(v\notin B^{\times p}\).</p>
+<p>To prove the necessary binomial irreducibility directly, a monic proper factor of \(X^p-v\), of degree \(1\le m&lt;p\) and constant coefficient \(c\in K\), would give \(w=(-1)^mc\) with \(w^p=v^m\). Integers \(a,b\) with \(am+bp=1\) then give \(v=(w^a v^b)^p\), a contradiction. Thus \(X^p-v\) is irreducible. If a root lay in \(B\), the degree-\(p\) extension it generates would be normal because \(B/K\) is abelian. It would contain all the roots and hence \(\zeta_p\). But \([K(\zeta_p):K]\) divides both \(p\) and \(p-1\), so equals 1, again a contradiction.</p>
+<p>For any odd prime \(p\), no individual root \(\alpha_i\) is a \(p\)-th power in \(L\). Otherwise a \(p\)-th root would lie in the normal extension \(L/\mathbb Q(\alpha_i)\). Strong irreducibility of \(f(X^p)\), proved in Section 2, gives</p>
+<p>\[
+[\mathbb Q(\alpha_i^{1/p}):\mathbb Q(\alpha_i)]=p;
+\]</p>
+<p>normality would then force \(\zeta_p\in L\), contrary to (6). The abelian-radical lemma, applied to \(E/L\), shows that no individual root is a \(p\)-th power in \(E\), either.</p>
+<p>Suppose first that \(p\nmid r\). The relation space</p>
+<p>\[
+R_p(E)=\{a\in\mathbb F_p^r:\prod_i\alpha_i^{a_i}\in E^{\times p}\}
+\]</p>
+<p>is \(S_r\)-stable and contains the diagonal vector, because \(\prod_i\alpha_i=(-1)^r\) is a \(p\)-th power already in \(\mathbb Q\). A nonconstant relation would force it to contain \(\operatorname{Aug}_p\). Since \(p\nmid r\), augmentation together with the diagonal is all of \(\mathbb F_p^r\), contradicting the preceding exclusion of individual powers. Hence</p>
+<p>\[
+R_p(E)=\mathbb F_p(1,\ldots,1)\qquad(p\nmid r).
+\tag{11}
+\]</p>
+<p>Only six seed–prime pairs have odd \(p\mid r\). They are settled by the following exact nonconstant vectors from (7).</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">\(b\)</th>
+<th style="text-align: right;">\(p\)</th>
+<th style="text-align: right;">\(q\)</th>
+<th style="text-align: right;">\(z\)</th>
+<th style="text-align: right;">\(\rho\)</th>
+<th>Kernel vector over \(\mathbb F_p\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">1</td>
+<td>\((2,0,1)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2</td>
+<td>\((3,4,4,2,2)\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2</td>
+<td>\((2,1,2,2,1,1)\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">5</td>
+<td>\((3,1,2^{[5]})\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">60</td>
+<td>\((0^{[3]},2^{[3]},0^{[9]})\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">45</td>
+<td>\((0,1^{[5]},0^{[9]})\)</td>
+</tr>
+</tbody>
+</table>
+<p>Here the kernel over \(L(\zeta_p)\) is contained in augmentation: choose \(p\)-th roots with product \((-1)^r\), which is possible because \(p\) is odd. Each displayed nonconstant vector forces the kernel to contain augmentation. Therefore that kernel equals augmentation, and Kummer duality gives</p>
+<p>\[
+R_p(L(\zeta_p))=\mathbb F_p(1,\ldots,1).
+\]</p>
+<p>Every nondiagonal product of roots is thus not a \(p\)-th power in \(L\). Apply the abelian-radical lemma to each such product and \(E/L\). It remains nonpower in \(E\), proving (11) also for the six exceptional pairs. This argument is insensitive to the cyclotomic character on the Kummer kernel.</p>
+<p>Combining (10)–(11), for every prime \(p\mid d\) the only \(p\)-power relations over \(E\) are diagonal.</p>
+<h2 id="saturation-to-every-prime-power-and-every-positive-exponent">7. Saturation to every prime power and every positive exponent</h2>
+<p>If \(\mu_{p^k}\subset E\), \(v\notin E^{\times p}\), and \(v^a\in E^{\times p^k}\), then \(p^k\mid a\). Indeed, if \(a=p^t b\) with \(t&lt;k\) and \(p\nmid b\), taking out a \(p^t\)-th root leaves</p>
+<p>\[
+v^b=\xi w^{p^{k-t}},\qquad \xi\in\mu_{p^t}.
+\]</p>
+<p>Since \(\mu_{p^k}\subset E\), \(\xi\) itself has a \(p^{k-t}\)-th root in \(E\). Hence \(v^b\in E^{\times p}\), and Bezout with \(b,p\) forces \(v\in E^{\times p}\), a contradiction.</p>
+<p>For distinct \(i,j\), the vector representing \(\alpha_i/\alpha_j\) is nondiagonal in \(\mathbb F_p^r\), because \(r\ge3\). Thus this ratio is not a \(p\)-th power in \(E\). Suppose</p>
+<p>\[
+\prod_i\alpha_i^{a_i}\in E^{\times p^k}.
+\]</p>
+<p>Every transposition of the roots extends to an automorphism of \(E/\mathbb Q\). Divide this relation by its image under \((i\ j)\). We obtain</p>
+<p>\[
+(\alpha_i/\alpha_j)^{a_i-a_j}\in E^{\times p^k}.
+\]</p>
+<p>The preceding paragraph implies \(a_i\equiv a_j\pmod{p^k}\). Consequently every relation modulo \(p^k\) is diagonal. Apply this to each prime power dividing \(d\). By the Chinese remainder theorem, every relation modulo \(d\) is diagonal. Conversely every diagonal vector is a relation: the product of all the roots is 1 in even degree, and in odd degree it is \(-1=\zeta_{2d}^{d}\) with \(\zeta_{2d}\in E\). We have proved the exact relation module</p>
+<p>\[
+\boxed{\quad
+R_d(E)=\{(a,\ldots,a):a\in\mathbb Z/d\mathbb Z\}.
+\quad}
+\tag{12}
+\]</p>
+<p>Ordinary Kummer duality therefore gives</p>
+<p>\[
+\operatorname{Gal}\bigl(E(\beta_1,\ldots,\beta_r)/E\bigr)
+=\operatorname{Aug}_d
+=\{e\in(\mathbb Z/d\mathbb Z)^r:\sum e_i=0\},
+\tag{13}
+\]</p>
+<p>of order \(d^{r-1}\). This is the step that proves the result simultaneously for every positive exponent, including arbitrarily large powers of every prime.</p>
+<h2 id="cyclotomic-intersections-the-exact-arithmetic-group-and-completeness">8. Cyclotomic intersections, the exact arithmetic group, and completeness</h2>
+<p>The splitting field of \(f(X^d)\) contains \(\mu_d\), by taking ratios of roots above a fixed nonzero \(\alpha_i\). When \(r\) is odd, the product of chosen \(d\)-th roots has \(d\)-th power \(-1\); together with \(\mu_d\), it generates \(\mu_{2d}\). Hence \(C=\mathbb Q(\zeta_{2d})\) is genuinely contained in that splitting field. At seed 17 the companion \(\Phi_5(X^d)\) has splitting field exactly \(\mathbb Q(\zeta_{5d})\): it contains the primitive root \(\zeta_{5d}\), and all its roots lie in that field. Thus the \(C\) used in Section 1 is exactly the natural cyclotomic field contained in the whole splitting field in every case.</p>
+<p>Since \(L\cap C\) is abelian over \(\mathbb Q\), (5) implies that it is \(\mathbb Q\) or \(F_b\). The standard conductor criterion for quadratic cyclotomic subfields gives</p>
+<p>\[
+L\cap C=F_b\iff |D_b|\mid M.
+\]</p>
+<p>Therefore</p>
+<p>\[
+[E:\mathbb Q]=r!\varphi(M)/c_b(M),
+\]</p>
+<p>and its automorphisms are exactly the pairs \((\sigma,h)\) satisfying (1). Together with (13), this already proves the group order (3).</p>
+<p>For even \(r\), choose the \(\beta_i\) so that \(\prod\beta_i=1\); for odd \(r\), choose them so that \(\prod\beta_i=\zeta_{2d}\). Applying an automorphism of the form (4) to this identity gives exactly (2). Conversely, the set of all triples satisfying (1)–(2) has size \(r!\varphi(M)d^{r-1}/c_b(M)\): for each allowed \((\sigma,h)\), the sum condition admits \(d^{r-1}\) translation vectors. The actual Galois group embeds into this set and has the same order, so equality follows. This proves the complete arithmetic group and its full permutation representation, including all intersections with the cyclotomic companion at seed 17.</p>
+<p>All boundary cases are included: the unit seed, the two purely cyclotomic seeds, \(d=1\), odd or even \(d\), primes dividing the seed degree, arbitrarily high prime powers, and the discriminant-conductor coincidences. There is no remaining unspecified subgroup or exceptional parameter in this row.</p>
+<h2 id="exact-certificates-and-sources">9. Exact certificates and sources</h2>
+<ul>
+<li><code>scripts/family_groups/sparse/stern_seed_certificates.json</code>: all exact seed, factorization, Bezout, and Kummer data.</li>
+<li><code>scripts/family_groups/sparse/verify_stern_certificates.py</code>: replay using only Python integers and finite-field arithmetic; no CAS dependency.</li>
+<li><code>scripts/family_groups/sparse/build_stern_certificates.py</code>: optional regeneration using Python-FLINT and SymPy. The proof does not trust this generator; the separate verifier rechecks its output.</li>
+</ul>
+<p>Relevant primary references:</p>
+<ol type="1">
+<li>Karl Dilcher and Larry Ericksen, <em>Reducibility and irreducibility of Stern \((0,1)\)-polynomials</em>, Communications in Mathematics <strong>22</strong> (2014), 77–102, <a href="https://dml.cz/manakin/handle/10338.dmlcz/143908">DML record</a>. This supplies the original recurrence and historical setting.</li>
+<li>Michael Filaseta and Ikhalfani Solan, <em>An extension of a theorem of Ljunggren</em>, Mathematica Scandinavica <strong>84</strong> (1999), 5–10, <a href="https://doi.org/10.7146/math.scand.a-13928">DOI</a>. Section 2 above proves the positive specialization directly.</li>
+<li>H. W. Lenstra, Jr., <em>Galois Groups of Radical Extensions</em>, <a href="https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf">Theorem 1.1</a>, for the standard finite Kummer pairing used in (10), (12), and (13).</li>
+<li>J. S. Milne, <em>Algebraic Number Theory</em>, <a href="https://www.jmilne.org/math/CourseNotes/ANTc.pdf">course notes</a>, for Frobenius factorization and cyclotomic ramification; K. Conrad, <a href="https://kconrad.math.uconn.edu/math5211s13/handouts/cyclotomic.pdf">cyclotomic field handout</a>, for elementary cyclotomic structure.</li>
+</ol>
+<p>The finite certificates establish the fixed seed groups and the required nonconstant Kummer vectors. Sections 5–8 prove persistence through every cyclotomic extension and saturation to every positive exponent. The reusable statement is the unit-norm theorem in <a href="arithmetic-kummer-methods.html#unit-norm-theorem">Arithmetic Kummer methods</a>.</p>

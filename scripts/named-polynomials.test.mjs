@@ -104,7 +104,7 @@ test('the contributions page uses the same curated scopes and separate mathemati
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
- assert.equal(rows.length,647,'the current edition contains 647 scoped records');
+ assert.equal(rows.length,650,'the edition keeps existing IDs and adds only the two native-coordinate scopes and independent-cell rook scope');
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
  for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
@@ -179,6 +179,56 @@ test('uniform families retain scoped groups and unpublished portrait labels',()=
  assert.equal(ihara.dataset.irr,'Proved');
  assert.equal(ihara.dataset.gal,'Partial');
  assert.equal(ihara.dataset.outcome,'Factorization criterion');
+});
+
+test('native-coordinate completions do not promote broader substitutions or numerical specializations',()=>{
+ for(const id of ['carlitz-native-coordinate-power-groups','charlier-native-coordinate-power-groups','rook-independent-activity-power-groups']){
+  const entry=d.getElementById('item-'+id);
+  assert.ok(entry,id+' has a distinct scoped record');
+  assert.equal(entry.dataset.irr,'Proved');
+  assert.equal(entry.dataset.gal,'Proved');
+  assert.equal(entry.dataset.review,'Proof audited');
+ }
+ for(const id of ['carlitz-simultaneous-coordinate-powers','charlier-coordinate-powers']){
+  const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.irr,'Proved');
+  assert.equal(entry.dataset.gal,'Partial','the larger pullback scope is not completed by its native-coordinate subfamily');
+ }
+ assert.equal(d.getElementById('item-rectangular-rook-polynomial').dataset.gal,'Partial');
+ assert.equal(d.getElementById('item-rook-integral-offset-complete-band').dataset.gal,'Not determined');
+ assert.equal(d.getElementById('item-hahn-centered-fixed-shapes-all-powers').dataset.gal,'Partial','the existing special-shape group result does not complete all centered shapes');
+ assert.match(d.getElementById('item-rook-independent-activity-power-groups').querySelector('.named-note').textContent,/unsigned norm|sign/);
+});
+
+test('complete power records retain the unit boundaries and full group scopes',()=>{
+ for(const id of ['rogers-szego-residual-all-input-powers','stieltjes-wigert-residual-all-input-powers']){
+  const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.gal,'Proved');
+  const result=[...entry.querySelectorAll('.named-result')].find(e=>e.querySelector('h3')?.textContent==='Galois group');
+  assert.match(result.textContent,/unit[s]? and have trivial groups/,'a unit residual is not assigned a nontrivial power group');
+  const tex=[...result.querySelectorAll('annotation[encoding="application/x-tex"]')].map(e=>e.textContent);
+  assert.ok(tex.some(t=>/n=2m\+\\delta\\ge2/.test(t)),'the nonconstant residual formula retains n≥2');
+ }
+ const carlitz=d.getElementById('item-carlitz-native-coordinate-power-groups');
+ assert.match(carlitz.querySelector('.named-definition').textContent,/R0|R_0/);
+ assert.match(carlitz.textContent,/unit residuals.*trivial groups/);
+ const hahn=d.getElementById('item-hahn-fixed-edge-shapes-all-powers');
+ assert.equal(hahn.dataset.gal,'Proved');
+ assert.match(hahn.querySelector('.named-note').textContent,/eighteen ordered shapes/);
+});
+
+test('finite seed and fixed-level classifications remain on their family pages',async()=>{
+ const selected=new Set(highlights.flatMap(h=>h.entryIds));
+ for(const id of ['dilcher-stolarsky-stern-at-most-five-terms','necklace-level-three-two-three-indices']){
+  assert.equal(d.getElementById('item-'+id).dataset.gal,'Proved');
+  assert.ok(!selected.has(id),'a complete finite-seed scope is not promoted to a major family highlight');
+ }
+ for(const [family,slug] of [['binary-stern','stern-at-most-five-terms-groups'],['necklace','necklace-level-three-groups'],['rook','rook-independent-power-groups']]){
+  const guide=new JSDOM(await readFile(new URL(`dist/named-polynomials/families/${family}.html`,base),'utf8'));
+  const links=guide.window.document.querySelectorAll('#family-proofs > ol a');
+  assert.ok([...links].some(a=>a.getAttribute('href')===`../notes/${slug}.html`),family+' exposes its current complete proof without opening earlier arguments');
+  guide.window.close();
+ }
 });
 
 test('every final review category is available in the review filter',()=>{
