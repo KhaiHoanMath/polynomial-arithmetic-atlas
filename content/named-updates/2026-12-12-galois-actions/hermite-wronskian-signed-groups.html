@@ -1,0 +1,388 @@
+<p>For the diagonal, follow the <a href="#ref-p-projection">action on the squared roots</a> and the <a href="#section-4">sign kernel</a>. For shorter second rows, start with <a href="#section-5">lengths one and two</a> and continue with <a href="hermite-wronskian-rows-three-six.html#section-9">lengths three through six</a>. The <a href="painleve-two-sided-rectangles.html#ref-cor-rect">Painlevé IV rectangles</a> follow from the rational twist rule. The <a href="#section-8">power substitution rule</a> includes the low-degree binomial cases.</p>
+<p>For every positive integer \(n\) the Hermite Wronskian of the rectangular partition \((n,n)\) is irreducible over the rationals. Its Galois group is the full signed permutation group except when \(n\) is even and \(n+1\) is a square, in which case precisely the even sign changes are allowed. For a second row of length at most six every nonconstant residual is irreducible. Its group is the full signed group except for \((11,5)\), with the alternating group on its eight pairs. The proof starts from the degree-exclusion method of Grosu and Grosu. A prime cycle and the exclusion of smaller factors give transitivity on the squared roots in the rectangular case. Then two different local obstructions rule out a common square class in the root field. For every \(n\ge3\), the folded polynomial \(F_{n,n}(cX^D)\) is irreducible for every nonzero rational \(c\) and positive \(D\). We determine its group and the actions for both orientations of the generalized Hermite rectangles with one side two.</p>
+<h2 id="section-1">1. Statements</h2>
+<p>Let \(h_j\) denote the monic probabilists' Hermite polynomials, defined by \(h_0=1\), \(h_1=X\), \(h_{j+1}=Xh_j-jh_{j-1}\). We have \(h'_j=jh_{j-1}\). For a partition \((n,k)\) with \(n\ge k\ge1\) put \(N=n+1\) and</p>
+<p>\[W_{n,k}(X)=\frac{h'_N(X)h_k(X)-h_N(X)h'_k(X)}{N-k}
+          =X^e F_{n,k}(X^2).\]</p>
+<p>Here \(e\) is the multiplicity of zero. With \(\delta=N\bmod 2\) and \(\epsilon=k\bmod 2\) one has</p>
+<p>\[e=\begin{cases}
+ 0&amp;\delta\ne\epsilon,\\
+ 1&amp;\delta=\epsilon=0,\\
+ 3&amp;\delta=\epsilon=1,
+ \end{cases}
+ \qquad d=\deg F_{n,k}=(n+k-e)/2 .\]</p>
+<p>These are monic polynomials in \({\mathbb Z}[X]\) and \({\mathbb Z}[Y]\), respectively. For integrality, the generating function \(\sum h_j(X)t^j/j!
+=\exp(Xt-t^2/2)\) gives \(h_i h_j=\sum_l l!\binom{i}{l}\binom{j}{l}h_{i+j-2l}\) by multiplying two generating functions. Applying this to the determinant yields</p>
+<p>\[W_{n,k}=\sum_{l=0}^k l!\binom{N}{l}\binom{k}{l} h_{N+k-1-2l}.\]</p>
+<p>The formula for \(e\) follows below.</p>
+<p>Write \(B_d={\mathbb F}_2^d\) and \(B_d^0=\{b\in B_d:\sum_i b_i=0\}\). In \(B_d\rtimes S_d\) the blocks are pairs \(\{\pm\sqrt{\alpha_i}\}\) above the \(d\) roots \(\alpha_i\) of \(F_{n,k}\). An entry \(1\) of \(b\) reverses one sign. All fields of definition in this article are over \({\mathbb Q}\).</p>
+<p><strong class="proof-theorem">Theorem 1.</strong> <span class="proof-anchor" id="ref-th-wr"></span> For every \(n\ge1\) the degree-\(2n\) polynomial \(W_{n,n}\) is irreducible. Its Galois group is</p>
+<p>\[\begin{cases}
+ B_n^0\rtimes S_n &amp; \text{if $n$ is even and $n+1$ is a square},\\
+ B_n\rtimes S_n &amp; \text{otherwise}.
+ \end{cases}\]</p>
+<p>For \(1\le k\le6\) and \(n\ge k\) every residual \(F_{n,k}(X^2)\) with \(d&gt;0\) is irreducible. The group is \(B_d\rtimes S_d\) except for \((11,5)\), where it is \(B_8\rtimes A_8\). For \((n,k)=(2,1)\) the residual is \(1\). Any removed zero is fixed.</p>
+<p>For example \(W_{1,1}=X^2+1\) and \(W_{2,2}=X^4+3\) have groups \(C_2\) and the dihedral group of order \(8\). The first loss of a sign occurs at \(n=8\), with order \(2^7\,8!\).</p>
+<p>Grosu and Grosu [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Theorems 1–3] proved irreducibility for the diagonal with \(n+1\) square, and for the nonconstant residuals with \(k\le2\). The more recent Atlas notes [<a href="hermite-wronskian-signed-groups.html#source-5">5</a>] extend diagonal irreducibility to the sixteen square classes for which the squarefree part of \(n+1\) divides \(210\), prove several scaling and power results, and give the all-power factorization when \(k\le2\). The first assertion of Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-2adintro">5</a> also follows from the stronger valuation statement in the diagonal note. Here we treat all \(n\) on the diagonal and compute the groups in the catalogue [<a href="hermite-wronskian-signed-groups.html#source-6">6</a>]. For \(k\le2\) we use the base irreducibility theorems of Grosu and Grosu. For \(3\le k\le6\) the proofs of irreducibility and of the group assertions are in Sections <a href="hermite-wronskian-rows-three-six.html#ref-sec-thirdrow">9</a>–<a href="hermite-wronskian-rows-three-six.html#ref-sec-fivesix">11</a>, including the extension of the power formulas of Sections 7–8 to these rows. On the diagonal we adapt their degree-exclusion argument to the polynomial on the squared roots, using a direct slope estimate and the prime-factor bound of Nair and Shorey. All the finite checks beyond the cited results have explicit certificates.</p>
+<h2 id="section-2">2. Discriminants and the reduction to a square class</h2>
+<h3 id="section-2-1">2.1. A resultant identity</h3>
+<p>Write \(h_N=X^\delta P(X^2)\) and \(h_k=X^\epsilon Q(X^2)\). The polynomials \(P,Q\) are monic with nonzero constant coefficients. For \(h_m=X^\eta L(X^2)\) one has</p>
+<p><span class="proof-anchor" id="ref-eq-her"></span>\[L(0)=(-1)^{(m-\eta)/2}(m-1+\eta)!!,\qquad
+ \frac{L'(0)}{L(0)}=-\frac{m-\eta}{2(1+2\eta)}.
+\tag{2.1}\]</p>
+<p>Both follow from \(h_m(X)=\sum_j(-1)^j m!X^{m-2j}/(2^j j!(m-2j)!)\). Write \(F=F_{n,k}\) and let \(\tau=1\) if \(\delta\ne\epsilon\) and \(\tau=0\) otherwise. Substituting into the determinant gives</p>
+<p>\[(N-k)F(Y)=
+ \begin{cases}
+ (\delta-\epsilon)P Q+2Y(P'Q-PQ')&amp;\tau=1,\\
+ 2(P'Q-PQ')&amp;\tau=0.
+ \end{cases}\]</p>
+<p>Consequently</p>
+<p><span class="proof-anchor" id="ref-eq-c0"></span>\[F(0)=P(0)Q(0)
+ \begin{cases}
+ (\delta-\epsilon)/(N-k)&amp;\tau=1,\\
+ -1/(1+2\delta)&amp;\tau=0 .
+ \end{cases}
+\tag{2.2}\]</p>
+<p>This proves the asserted multiplicities. The Hermite equation \(h_m''=Xh_m'-mh_m\) gives \(W'_{n,k}=XW_{n,k}-h_N h_k\), so</p>
+<p><span class="proof-anchor" id="ref-eq-wrder"></span>\[2YF'=(Y-e)F-Y^\tau P Q .
+\tag{2.3}\]</p>
+<p><strong class="proof-theorem">Lemma 2.</strong> <span class="proof-anchor" id="ref-l-disc"></span> Assume \(F\) is separable. For an odd prime \(p\nmid 3(N-k)\),</p>
+<p>\[v_p({\operatorname{disc}} F)\equiv v_p\big({\operatorname{disc}}(P){\operatorname{disc}}(Q)P(0)Q(0)\big)
+ \pmod2.\]</p>
+<p>The discriminant of a constant monic polynomial is taken to be one.</p>
+<p><em>Proof.</em> We give the exact formula for use in the group calculations. Let \(L_m\) denote the folded polynomial of \(h_m\), and put</p>
+<p>\[r_m=\lfloor m/2\rfloor,\qquad
+ A_m=|L_m(0)|,\qquad T_m=\prod_{i=1}^{m-1} i^{r_i}.\]</p>
+<p>With \(r=r_N\) and \(s=r_k\), the exact version of the resultant identity is</p>
+<p><span class="proof-anchor" id="ref-eq-fullDisc"></span>\[{\operatorname{disc}} F=(-1)^s
+ \frac{(2+4\delta)^{1-\tau}(A_N A_k)^{2\tau-1}}{(N-k)^{r+s}}\,
+ {\operatorname{disc}}(P){\operatorname{disc}}(Q){\operatorname{Res}}(P,Q)^2.
+\tag{2.4}\]</p>
+<p>Indeed the product of \(F'\) on the roots of \(F\) is \((-1/2)^d[(-1)^dF(0)]^{\tau-1}{\operatorname{Res}}(F,P){\operatorname{Res}}(F,Q)\) by <a href="hermite-wronskian-signed-groups.html#ref-eq-wrder">(2.3)</a>. Evaluation at the roots of \(P,Q\) gives</p>
+<p>\[\begin{aligned}
+ {\operatorname{Res}}(P,F)&amp;=(-1)^{\binom r2} (2/(N-k))^r A_N^\tau
+            {\operatorname{disc}}(P){\operatorname{Res}}(P,Q),\\
+ {\operatorname{Res}}(Q,F)&amp;=(-1)^{\binom s2+s+rs} (2/(N-k))^s A_k^\tau
+            {\operatorname{disc}}(Q){\operatorname{Res}}(P,Q).
+\end{aligned}\]</p>
+<p>Now use <a href="hermite-wronskian-signed-groups.html#ref-eq-c0">(2.2)</a> and \(d=r+s+\tau-1\). In particular the exponent of the resulting sign is congruent to \(\binom{d+r+s}2+d+s\equiv s\bmod2\). Taking valuations proves the lemma, since \(A_N A_k=|P(0)Q(0)|\) and \(2\tau-1\) is odd.</p>
+<p>For \(m\ge1\) we have</p>
+<p>\[|{\operatorname{Res}}(L_m,L_{m-1})|=T_m,\qquad
+ {\operatorname{disc}} L_m=(m/2)^{r_m} T_m A_m^{-(m\bmod 2)} .\]</p>
+<p>The first formula follows by evaluating the Hermite recurrence at the roots of \(L_{m-1}\) and then inducting from \(m=1\). The second follows from \(h_m'=mh_{m-1}\) by taking the product of \(L_m'\) at the roots of \(L_m\) and using that these roots are positive and simple. This last fact follows by interlacing from the Hermite recurrence. In the second-row cases \(k=1,2\) we have \(|{\operatorname{Res}}(P,Q)|=1,|P(1)|\), respectively. In the diagonal case \(k=n\), putting \(a=\lceil n/2\rceil\) gives</p>
+<p><span class="proof-anchor" id="ref-eq-diaDisc"></span>\[{\operatorname{disc}} F_{n,n} =
+ (-1)^{\lfloor n/2\rfloor}
+ \frac{(n+1)^a(2a-1)!!}{2^n}
+ \prod_{j=1}^{n} j^{4\lfloor j/2\rfloor}.
+\tag{2.5}\]</p>
+<p><span class="proof-end" aria-label="End of proof">□</span></p>
+<p>With the same notation, if \(p\) is odd and \(p&lt;m&lt;2p\), one has \(v_p(A_m)=1\) and \(v_p(T_m)=(p-1)/2\). Hence for \(\eta=m\bmod2\),</p>
+<p><span class="proof-anchor" id="ref-eq-hdisc"></span>\[v_p({\operatorname{disc}} L_m)=(p+1-2\eta)/2-1.
+\tag{2.6}\]</p>
+<p>We recall also the congruences \(h_p\equiv X^p\) and \(h_{p+j}\equiv X^p h_j\bmod p\) for \(j\ge0\), immediate from the explicit coefficients and recurrence.</p>
+<h3 id="section-2-2">2.2. Eliminating small sign kernels</h3>
+<p><strong class="proof-theorem">Lemma 3.</strong> <span class="proof-anchor" id="ref-l-sign"></span> Let \(F\) be monic with nonzero constant term and group \(S_d\) on its \(d\ge5\) roots. Suppose a root \(\alpha\) cannot be written</p>
+<p><span class="proof-anchor" id="ref-eq-twist"></span>\[\alpha=u\beta^2,\qquad
+ u\in{\mathbb Q}^\times,\quad \beta\in{\mathbb Q}(\alpha).
+ \tag{*}\]</p>
+<p>Then the group of \(F(X^2)\) contains \(B_d^0\). If \(D={\operatorname{disc}} F\) and \(C=(-1)^d F(0)\), this group is \(B_d^0\rtimes S_d\) when \(C\) is a square, and \(B_d\rtimes S_d\) when \(C,D\) are independent modulo rational squares.</p>
+<p><em>Proof.</em> Let \(G\) be the group on all \(2d\) roots and \(K\) its kernel on the \(d\) blocks. Since \(S_d\) permutes the coordinates of \(K\le B_d\), a vector with two unequal entries gives all pair flips by subtracting its images under transpositions and conjugating. Suppose instead that \(K\) is contained in the diagonal subgroup of order two.</p>
+<p>If \(K\) is nontrivial, write \(z\) for its nonidentity element. It is central and changes every sign. Choose lifts \(s_i\) of the adjacent transpositions. Each \(s_i^2\) belongs to \(K\) and is trivial on a fixed block, so equals \(1\). For \(|i-j|&gt;1\), the commutator of \(s_i,s_j\) is likewise trivial on a common fixed block, since \(d\ge5\). Starting at \(i=1\), replace \(s_{i+1}\) by \(z s_{i+1}\) if necessary so that \((s_i s_{i+1})^3=1\). This preserves all previous relations. The Coxeter presentation gives a complement isomorphic to \(S_d\). Thus \(G=K\times S_d\), also true if \(K\) is trivial. The character giving the sign on \(\sqrt\alpha\) in the block stabilizer \(K\times S_{d-1}\) extends to \(G\), since the sign of \(S_{d-1}\) extends. The quadratic or trivial character so obtained is realized by a \(\sqrt u\) in the splitting field, \(u\in{\mathbb Q}^\times\). Then \(\sqrt\alpha/\sqrt u\) is fixed by the block stabilizer, contradicting the exclusion of <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a>.</p>
+<p>The product of the chosen square roots has square \(C\), and its character is total flip parity. The block sign has square class \(D\). If \(C\) is square, the upper bound is the even sign group and our lower bound gives equality. If \(C,D\) are independent, total flip parity is nontrivial on \(K\) since the only nontrivial character of \(S_d\) is its sign. This gives the full group. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h2 id="section-3">3. The diagonal on squared roots</h2>
+<p>Put \(H_n=F_{n,n}\), so that \(W_{n,n}(X)=H_n(X^2)\). The determinant and <a href="hermite-wronskian-signed-groups.html#ref-eq-c0">(2.2)</a> give</p>
+<p><span class="proof-anchor" id="ref-eq-dia"></span><span class="proof-anchor" id="ref-eq-prod"></span>\[\begin{aligned}
+ H_n(X^2)&amp;=(n+1)h_n^2-n h_{n+1}h_{n-1},\qquad \text{(3.1)}\\
+ H_n(0)&amp;=
+ \begin{cases}
+ (n!!)^2&amp;n\text{ odd},\\
+ (n+1)((n-1)!!)^2&amp;n\text{ even}.
+ \end{cases}\qquad \text{(3.2)}
+\end{aligned}\]</p>
+<p>Set \(H_0=1\).</p>
+<p><strong class="proof-theorem">Lemma 4.</strong> <span class="proof-anchor" id="ref-l-cluster"></span> Suppose \((n+1)/2&lt;q&lt;n\) is an odd prime. Over \({\mathbb Q}_q\), \(H_n\) has an irreducible factor of degree \(q\).</p>
+<p><em>Proof.</em> Write \(n=q+r\) with \(1\le r&lt;q-1\). The Hermite congruence gives \(H_n(Y)\equiv Y^q H_r(Y)\bmod q\), with \(H_r(0)\) a unit. By <a href="hermite-wronskian-signed-groups.html#ref-eq-prod">(3.2)</a>, \(v_q(H_n(0))=2\). Each coefficient of \(Y^j\) for \(2j&lt;q\) is divisible by \(q^2\), since each product in <a href="hermite-wronskian-signed-groups.html#ref-eq-dia">(3.1)</a> has both factors divisible by \(X^q\) modulo \(q\). Thus the segment from \((0,2)\) to \((q,0)\) is an edge of the lower Newton polygon. Its \(q\) roots have valuation \(2/q\). Each local irreducible factor on the edge has degree divisible by \(q\), by the denominator of the valuation. Hence there is just one. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Lemma 5.</strong> <span class="proof-anchor" id="ref-l-2adintro"></span> If \(4\mid n\) and \(n&gt;0\), \(H_n\) has no rational root. If \(n\equiv3\bmod4\), \(H_n\) has a root in \(1+4{\mathbb Z}_2\).</p>
+<p><em>Proof.</em> Put \(Y=1+4t\) and form, as polynomials of \(t\) with \(X^2=Y\),</p>
+<p>\[A_j=\frac{h_{4j}}{2^j},\quad
+ B_j=\frac{h_{4j+1}}{2^j X},\quad
+ C_j=\frac{h_{4j+2}}{2^{j+1}},\quad
+ D_j=\frac{h_{4j+3}}{2^{j+1}X}.\]</p>
+<p>With \(D_{-1}=0\) the recurrence gives</p>
+<p>\[\begin{aligned}
+ B_j&amp;=A_j-4jD_{j-1},&amp;
+ C_j&amp;=2(t-j)A_j-2jY D_{j-1},\\
+ D_j&amp;=C_j-(2j+1)B_j,&amp;
+ A_{j+1}&amp;=Y D_j-(4j+3) C_j .
+\end{aligned}\]</p>
+<p>Starting with \(A_0=1\) we obtain integral polynomials with \(A_j,B_j,D_j\equiv1\bmod2\) and \(C_j\equiv 2t\bmod4\). For \(n=4j+3\),</p>
+<p>\[\frac{H_n(1+4t)}{2^{2j+3}}
+ =\frac{n+1}{2}Y D_j^2-n A_{j+1}\frac{C_j}{2}
+ \equiv t\pmod2.\]</p>
+<p>Hensel's lemma gives the second assertion.</p>
+<p>For the first, a rational root would be an odd integer by monicity and <a href="hermite-wronskian-signed-groups.html#ref-eq-prod">(3.2)</a>. Now specialize \(Y\) to any odd integer, allowing \(t=(Y-1)/4\) to be half-integral. The four values are still integral since \(2t\) is integral. Inductively \(A_j\) is odd, because</p>
+<p>\[A_{j+1}=(Y-4j-3)C_j-(2j+1)Y B_j\equiv A_j\bmod 2.\]</p>
+<p>At \(n=4j&gt;0\), <a href="hermite-wronskian-signed-groups.html#ref-eq-dia">(3.1)</a> gives \(H_n(Y)/2^{2j}=(n+1)A_j^2-nY B_j D_{j-1}\), an odd integer. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Proposition 6.</strong> <span class="proof-anchor" id="ref-p-projection"></span> The polynomial \(H_n\) is irreducible with group \(S_n\) in all degrees. For \(n\ge14\) with \((-1)^n H_n(0)\) nonsquare, its square class is independent of \({\operatorname{disc}} H_n\).</p>
+<p><em>Proof.</em> For \(n\ge14\) take a prime</p>
+<p><span class="proof-anchor" id="ref-eq-q"></span>\[(n+1)/2&lt;q\le n-3.
+\tag{3.3}\]</p>
+<p>At \(n\ge38\), Nagura's theorem [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Theorem 20] at \(2n/3\) gives \(2n/3\le q\le4n/5\). For \(14\le n\le37\) one may use \(11,13,17,19,23\) by taking the first in the required interval.</p>
+<p>For \(2\le n\le13\) the respective reductions of \(H_n\) modulo</p>
+<p>\[5,\ 5,\ 19,\ 11,\ 17,\ 29,\ 19,\ 101,\ 109,\ 13,\ 37,\ 23\]</p>
+<p>are irreducible. These checks are included in the verification file. The case \(n=1\) is immediate. For \(n\ge14\) choose the largest prime \(q&lt;n\) for the irreducibility argument. It still satisfies \((n+1)/2&lt;q\), even if \(q&gt;n-3\). By Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-cluster">4</a>, a factorization of \(H_n\) would leave a rational factor of degree \(1\le b\le n-q\).</p>
+<p>We first give a direct form of the slope estimate underlying [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Lemma 32]. For every odd prime \(p\) and every root \(y\) of \(H_n\) one has</p>
+<p>\[v_p(y)&lt; 2/(p-1),\qquad v_p(p)=1.\]</p>
+<p>Indeed in the identity <a href="hermite-wronskian-signed-groups.html#ref-eq-basic">(4.2)</a> proved in the next section the degree-\(j\) coefficients \(s_j,r_j\) are integers divided by \((2j)!\) and \((2j+1)!\), respectively. For \(v_p(y)&gt;2/(p-1)\) or \(v_p(y)=2/(p-1)\), Legendre's formula gives \(v_p(S(y)-1)&gt;0\) and \(v_p(R(y))\ge0\), since \(v_p((2j)!)&lt;2j/(p-1)\) for \(j&gt;0\) and \(v_p((2j+1)!)\le2j/(p-1)\). Thus <a href="hermite-wronskian-signed-groups.html#ref-eq-basic">(4.2)</a> cannot vanish.</p>
+<p>In particular if \(p&gt;2b\), every root of a degree-\(b\) monic factor over \({\mathbb Q}\) is a \(p\)-adic unit. A positive valuation would have to be at least \(1/b\) since its local degree is at most \(b\). If \(p\mid n-i\) for \(0\le i&lt;b\), the Hermite congruence iterated in the determinant gives \(H_n\equiv Y^{n-i}H_i\bmod p\). There can be at most \(i\) unit roots counting multiplicity, a contradiction. For \(b=1\) use any odd prime divisor of \(n\). If \(n\) is a power of two, Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-2adintro">5</a> excludes a linear factor instead.</p>
+<p>For \(2\le b\le n-q\) it remains to find a prime divisor \(p&gt;2b\) of \((n-b+1)\cdots n\). When \(n\ge151\) we have \(q\ge 2n/3\), so \(n-b+1&gt;100\) and \(n-b+1&gt;2b\). A prime in the string suffices. If all terms are composite, the theorem of Nair and Shorey [<a href="hermite-wronskian-signed-groups.html#source-4">4</a>] as stated in [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Theorem 18] gives a prime divisor greater than \(4.42b\) apart from five explicit strings. At \(b=2\) with first term \(125,224,2400,4374\) take \(5,7,5,5\), respectively. At \(b=3\) with first term \(350\) take \(7\). For \(14\le n\le150\) the required product test has no exceptions. It can be verified by the loop</p>
+<p>\[q=\max\{p&lt;n:p\text{ prime}\},\qquad
+ \max\{p\le n:p\text{ prime},\ n\bmod p&lt;b\}&gt;2b
+ \quad(2\le b\le n-q).\]</p>
+<p>This proves irreducibility for all \(n\).</p>
+<p>Return to the prime \(q\) of <a href="hermite-wronskian-signed-groups.html#ref-eq-q">(3.3)</a>. By Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-cluster">4</a> the transitive group for \(n\ge14\) has order divisible by \(q\) and therefore contains a \(q\)-cycle. Indeed an element of order \(q&gt;n/2\) is a single such cycle. A nontrivial block system would have both block size and number of blocks at most \(n/2\), so its stabilizer has order prime to \(q\). Thus the group is primitive. Jordan's prime-cycle theorem gives \(A_n\) since \(q\le n-3\). By Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-disc">2</a> and <a href="hermite-wronskian-signed-groups.html#ref-eq-hdisc">(2.6)</a>, both Hermites have constant terms of valuation one after folding, and the two discriminant valuations sum to \(q-2\). In particular \(v_q({\operatorname{disc}} H_n)\) is odd. This gives \(S_n\), and \(v_q(H_n(0))=2\) proves the independence assertion. For \(n&lt;14\) the projection is checked in Section <a href="hermite-wronskian-signed-groups.html#ref-sec-finite">6</a>. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h2 id="section-4">4. The diagonal sign kernel</h2>
+<p>Let \(n\ge14\). We will exclude <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a> for a root of \(H_n\). If \(n\) is even and \(N=n+1\) is nonsquare, the norm of \(\alpha\) is nonsquare by <a href="hermite-wronskian-signed-groups.html#ref-eq-prod">(3.2)</a>, whereas that of \(u\beta^2\) is square. For odd \(n\) the same norm argument forces the class of \(u\) to be \(-1\). When \(n\equiv3\bmod4\), the embedding in \({\mathbb Q}_2\) furnished by Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-2adintro">5</a> then makes a unit congruent to \(1\bmod4\) the negative of a square, which is impossible.</p>
+<p>It remains to treat \(n\) even with \(N\) square, and \(n\equiv1\bmod4\). We use the following common formula. Let \(m\) be the odd integer among \(n,N\) and write</p>
+<p>\[R(Y)=\frac{h_m(X)}{h'_m(0)X}=\sum_{j\ge0}r_jY^j,\qquad
+ S(Y)=R(Y)+2YR'(Y)=\sum_{j\ge0}s_jY^j.\]</p>
+<p>Explicitly,</p>
+<p><span class="proof-anchor" id="ref-eq-rs"></span>\[r_j=\frac{\prod_{i=1}^j(2i-1-m)}{(2j+1)!},\qquad
+ s_j=(2j+1)r_j .
+\tag{4.1}\]</p>
+<p>The quotient below satisfies</p>
+<p><span class="proof-anchor" id="ref-eq-basic"></span>\[\frac{H_n(Y)}{H_n(0)}=S^2-Y R S+N Y R^2 .
+\tag{4.2}\]</p>
+<p>Indeed if \(m=N\) then \(h_n/h_n(0)=S\) and \(h_N/h_n(0)=NXR\). If \(m=n\), then \(h_n/h'_n(0)=XR\) and \(h_N/h'_n(0)=YR-S\). Substitution in <a href="hermite-wronskian-signed-groups.html#ref-eq-dia">(3.1)</a>, using \(n h_{n-1}=Xh_n-h_N\), gives the formula in both cases.</p>
+<p><strong class="proof-theorem">Lemma 7.</strong> <span class="proof-anchor" id="ref-l-p5"></span> If \(p\ge5\) is a prime divisor of \(N\), then the first edge of the Newton polygon at the constant term of \(H_n\) has horizontal length \((p+1)/2\) and vertical drop \(1\). Also \(H_n\) has a simple nonzero root over \(\overline{{\mathbb F}}_p\).</p>
+<p><em>Proof.</em> Put \(b=(p+1)/2\) and \(D_j=v_p((2j)!/j!)\). For \(j\ge1\),</p>
+<p><span class="proof-anchor" id="ref-eq-D"></span>\[D_j=\sum_{a\ge1}\left\lfloor\frac{j}{p^a}+\frac12\right\rfloor
+ \le j/b,\qquad
+ \text{with equality only at } j=b.
+\tag{4.3}\]</p>
+<p>Indeed \(D_j\) counts the factors of \(p\) among the odd positive integers through \(2j-1\). With \(l=\lfloor j/p+1/2\rfloor\) one has \(D_j=l+D_l\). If \(l=0\) or \(1\) the claim follows at once. For \(l\ge2\) induction gives \(D_j\le l+l/b\le j/b\), since \(j\ge pl-(p-1)/2\) and \((p-3)l\ge p-1\). Equality in the last inequality requires \(p=5,l=2\), when \(D_l&lt;l/b\).</p>
+<p>In every string of \(j\) successive terms in the numerator of <a href="hermite-wronskian-signed-groups.html#ref-eq-rs">(4.1)</a>, at least \(\lfloor j/p^a\rfloor\) are divisible by \(p^a\). Thus</p>
+<p>\[v_p(s_j)\ge-D_j,\qquad v_p(r_j)\ge-D_{j+1}.\]</p>
+<p>Give a term \(aY^j\) the weight \(v_p(a)+j/b\). In \(S\) and \(YR\) all weights are nonnegative. Only terms of degrees \(0,b\) can have weight zero. The coefficient \(r_{b-1}\) has valuation \(-1\) by <a href="hermite-wronskian-signed-groups.html#ref-eq-rs">(4.1)</a>, since \(m\equiv0\) or \(-1\bmod p\). The terms of weight zero of \(YR\) thus give \(r_{b-1}Y^b\). In \(S\), the degree-\(b\) coefficient is \(s_b=(p-m)r_{b-1}/(p+1)\). It has positive weight if \(m=N\), and equals \(r_{b-1}\) up to a term of positive weight if \(m=n\). Therefore \(S(S-YR)\), up to terms of positive weight, is \(1-r_{b-1}Y^b\) or \(1+r_{b-1}Y^b\), respectively. The weight of every term of \(NYR^2\) is at least \(1-1/b&gt;0\). This proves the edge assertion by <a href="hermite-wronskian-signed-groups.html#ref-eq-basic">(4.2)</a>.</p>
+<p>Finally \(h_N\equiv X^N\) and \(h_{n-1}\equiv X^{N-p}h_{p-2}\bmod p\). As \(-n\equiv1\), the nonzero factor of \(H_n\) modulo \(p\) is the folded polynomial of \(h_{p-2}\) of degree \((p-3)/2&gt;0\). It has simple nonzero roots by the recurrence. This proves the lemma. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Lemma 8.</strong> <span class="proof-anchor" id="ref-l-p3"></span> When \(27\mid N\), the first two edges at \(3\) have respective horizontal lengths \(5,9\) and vertical drops \(3,5\).</p>
+<p><em>Proof.</em> Use \(D_j=v_3((2j)!/j!)\) and write \(j\) in balanced ternary, with digits \(-1,0,1\). If \(j=3l+e'\) where \(|e'|\le1\), then \(D_j=l+D_l\). Consequently \(2D_j-j\) is the negative sum of the balanced digits. For \(j&gt;0\), if \(2D_j-j=a&gt;0\) there must be at least \(a+1\) negative digits below a leading \(1\). In particular \(j\ge(3^{a+1}+1)/2\). For \(a=1,2\) these lower bounds are \(5,14\), and for \(a\ge3\) the bound exceeds \(9a\). Hence</p>
+<p><span class="proof-anchor" id="ref-eq-3bound"></span>\[D_j\le\min(3j/5,(5j+2)/9)\quad(j&gt;0).
+\tag{4.4}\]</p>
+<p>Equality in the first bound occurs only at \(5\) and in the second only at \(5,14\). Moreover \(D_j&lt;5j/9\) unless \(j\in\{5,7,9,14,16,18\}\), by \(j\le9a\) and \(j\equiv a\bmod2\) for a possible exception. At \(9,18\) direct substitution gives \(D_9=4,\ D_{18}=9\).</p>
+<p>We still have \(v_3(s_j),v_3(r_{j-1})\ge-D_j\) for \(j&gt;0\). Consider \(S(S-YR)\) in <a href="hermite-wronskian-signed-groups.html#ref-eq-basic">(4.2)</a>. One factor has all positive-degree coefficients of valuation strictly greater than \(-5j/9\) at degree \(j\), while the other has valuation at least \(-D_j\) and attains \(-D_j\) at both \(5,14\). Here are the checks.</p>
+<ul>
+<li>
+<p>If \(m=N\), use the stronger bound for \(S\). For \(j=5,7,14,16\) the product of \(1,3,\ldots,2j-1\) has valuation strictly greater than \(v_3(j!)\), as is checked by counting multiples of \(3\) and \(9\). Subtracting \(m\) from each odd integer preserves this lower bound since \(27\mid m\). Thus \(v_3(s_j)&gt;-D_j\) there. For \(j=5,14\) the shorter product up to \(2j-3\) has valuation exactly \(v_3((j-1)!)\), unchanged by subtracting \(m\), since \(2j-3&lt;27\). Thus \(v_3(r_{j-1})=-D_j\) there.</p>
+</li>
+<li>
+<p>If \(m=n\), use the stronger bound for \(S-YR\). We have \(s_j-r_{j-1}=-N r_{j-1}/(2j)\), which improves the bound at \(5,7,14,16\). At \(j=5,14\) the numerator of \(s_j\) is \(\prod_{i=1}^j(2i-N)\) of valuation \(v_3(j!)\), since none of \(2,4,\ldots,28\) is divisible by \(27\). Thus \(v_3(s_j)=-D_j\).</p>
+</li>
+</ul>
+<p>The constant terms of both factors are \(1\). By <a href="hermite-wronskian-signed-groups.html#ref-eq-3bound">(4.4)</a>, the coefficients of their product therefore have valuations at least \(\max(-3j/5,-(5j+2)/9)\), with equality at the respective positive abscissae specified above. At these points the minimum comes from a unique product of coefficients. In \(NYR^2\), a term of degree \(j\) has valuation at least \(3-(5(j+1)+4)/9=2-5j/9\), strictly above both lines for \(j\ge1\). This proves the two edges. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong>Conclusion for the diagonal.</strong> If <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a> holds, on every Newton edge of horizontal length \(l\) and vertical drop \(c\) at a prime \(p\) one must have</p>
+<p><span class="proof-anchor" id="ref-eq-normtest"></span>\[c\equiv l v_p(u)\pmod2 .
+\tag{4.5}\]</p>
+<p>Indeed the local factors on this edge have total degree \(l\) and the product of their roots has valuation \(c\). Apply norms to <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a> in the corresponding completions of \({\mathbb Q}(\alpha)\). A simple nonzero root of the reduction also forces \(v_p(u)\) even, by the embedding into an unramified extension given by Hensel lifting. Thus Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-p5">7</a> gives a contradiction at every prime \(p\ge5\) dividing \(N\). Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-p3">8</a> gives a contradiction at \(3\) when \(27\mid N\) and \(n\) is odd, since \(u\) has class \(-1\) and the first drop is odd.</p>
+<p>When \(27\mid N\) and \(n\) is even, consider the product of the fourteen roots on the first two edges together. Write \(a_j\) for the coefficient of \(Y^j\) in \(H_n/H_n(0)\). The preceding proof with \(m=N\) gives</p>
+<p>\[3^8 a_{14}\equiv -3^8 r_{13}
+ \equiv-\frac{3^8}{2^{13}13!\cdot27}\equiv -1\pmod3 .\]</p>
+<p>Indeed the odd factors up to \(25\) in <a href="hermite-wronskian-signed-groups.html#ref-eq-rs">(4.1)</a> have valuation at most \(2\), so their unit parts modulo \(3\) are unchanged by the shift by \(m\). Also \(13!/3^5\equiv-1\bmod3\). The fourteen roots have strictly larger valuation than all other roots. In the coefficient \(a_{14}\) of \(\prod_i(1-Y/\alpha_i)\) the reciprocal of their product is therefore the unique term of lowest valuation. Their product has valuation \(8\) with unit part \(-1\bmod3\). It is nonsquare in \({\mathbb Q}_3\), contradicting the norm of <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a> on this union of even total degree.</p>
+<p>If \(n\ge14\) is even and \(N\) is an odd square with no prime divisor at least five, it is already divisible by \(27\). If \(n\equiv1\bmod4\) and \(N\) has no prime divisor at least five, \(N=2\cdot3^a\). The only \(n\ge14\) left is \(17\), included in the finite checks. This finishes the exclusions. Proposition <a href="hermite-wronskian-signed-groups.html#ref-p-projection">6</a>, <a href="hermite-wronskian-signed-groups.html#ref-eq-prod">(3.2)</a> and Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-sign">3</a> now give exactly the groups of Theorem <a href="hermite-wronskian-signed-groups.html#ref-th-wr">1</a> on the diagonal beyond the small checks. Both groups act transitively on the \(2n\) roots, since one sign can be changed together with a second, proving irreducibility.</p>
+<h2 id="section-5">5. Second row of length one or two</h2>
+<p>Assume \(k\in\{1,2\}\) and \(N=n+1\ge42\). The residual is irreducible by [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Theorems 2 and 3], hence so is \(F=F_{n,k}\). We give the prime choices first. We need a prime \(q\) with</p>
+<p><span class="proof-anchor" id="ref-eq-q1"></span>\[q\ge5,\quad N/3&lt;q&lt;(N-k)/2,\quad d/2&lt;q\le d-3 ,
+\tag{5.1}\]</p>
+<p>and primes in both odd classes modulo \(4\) satisfying</p>
+<p><span class="proof-anchor" id="ref-eq-p1"></span>\[p\ge5,\qquad N/2&lt;p&lt;N-k .
+\tag{5.2}\]</p>
+<p>For \(N\ge75\) use Nagura's theorem at \(N/3\), with \(q\le2N/5\). If the lower endpoint itself is prime, one can instead apply Nagura at \(N/3+\varepsilon\) for arbitrarily small positive \(\varepsilon\) to get a prime strictly above \(N/3\) and at most \(2N/5\). Here \((N-3)/2\le d\le(N+1)/2\). For \(42\le N&lt;75\) the primes \(17,19,23,29\) suffice by testing the inequalities in order. For <a href="hermite-wronskian-signed-groups.html#ref-eq-p1">(5.2)</a> use [<a href="hermite-wronskian-signed-groups.html#source-2">2</a>, Theorem 1] at \(N/2\ge106706\). Below that threshold put \(x=N/2\ge21\). Take the first prime strictly larger than \(x\) from each of the following two lists.</p>
+<p>\[\begin{aligned}
+ &amp;37,61,113,197,389,773,1493,2969,5897,11789,23561,47093,94169,188333,\\
+ &amp;31,59,107,211,419,827,1627,3251,6491,12979,25951,51899,103787,207563 .
+\end{aligned}\]</p>
+<p>Each selected prime is strictly below \(2x-2\).</p>
+<p><strong>A large cycle.</strong> Set \(a=N-2q\). We have \(k&lt;a&lt;q\), and \(h_N\equiv X^{2q}h_a\bmod q\). Since \(q\nmid N-k\) the determinant gives</p>
+<p>\[F_{n,k}(Y)\equiv Y^q F_{a-1,k}(Y)\pmod q.\]</p>
+<p>The powers of \(X\) removed on the two sides are equal since \(a,N\) have the same parity. The second factor has unit constant by <a href="hermite-wronskian-signed-groups.html#ref-eq-c0">(2.2)</a>. In the odd product \(P(0)\) of <a href="hermite-wronskian-signed-groups.html#ref-eq-her">(2.1)</a>, the only odd multiple of \(q\) is \(q\) since \(N&lt;3q\). Thus \(v_q(F(0))=1\). The factor lifting \(Y^q\) is Eisenstein. The projected group contains a \(q\)-cycle and then \(A_d\) by the same primitivity and Jordan argument as for the diagonal.</p>
+<p><strong>Two independent signs.</strong> Take \(p\) from <a href="hermite-wronskian-signed-groups.html#ref-eq-p1">(5.2)</a> and put \(a=N-p\), so that \(k&lt;a&lt;p\). Write \(e'\) for the multiplicity at zero of \(W_{a-1,k}\). Then \(p\nmid N-k\), \(v_p(F(0))=1\) and</p>
+<p>\[F_{n,k}(Y)\equiv Y^l F_{a-1,k}(Y)\pmod p,\qquad
+ l=(p+e'-e)/2 ,\]</p>
+<p>where the last factor again has unit constant. Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-disc">2</a> and <a href="hermite-wronskian-signed-groups.html#ref-eq-hdisc">(2.6)</a> give</p>
+<p>\[v_p({\operatorname{disc}} F)\equiv (p+1-2\delta)/2\equiv l-1\pmod2 .\]</p>
+<p>Indeed \(Q\) has degree at most one and unit constant. For \((k,\delta)=(1,0),(1,1),(2,0),(2,1)\) one has \(e'-e=3,-3,-1,1\), respectively. In particular the two residue classes of \(p\) give both parities of \(l\). Thus the group on the squared roots is \(S_d\), and the discriminant and \((-1)^d F(0)\) are independent square classes.</p>
+<p>If \(d\) is even, the norm excludes <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a>. If \(d\) is odd, the norm forces \(v_p(u)\) odd at the prime with \(l\) even. The unit roots there have odd total degree \(d-l\), contradicting <a href="hermite-wronskian-signed-groups.html#ref-eq-normtest">(4.5)</a> for the horizontal edge. Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-sign">3</a> completes the proof for these degrees.</p>
+<h2 id="section-6">6. Finite certificates</h2>
+<span class="proof-anchor" id="ref-sec-finite"></span>
+<p>The irreducibility used for transitivity in the finite checks is that of [<a href="hermite-wronskian-signed-groups.html#source-1">1</a>, Theorems 2 and 3] for \(k\le2\) and the proof of Proposition <a href="hermite-wronskian-signed-groups.html#ref-p-projection">6</a> for the diagonal. We provide explicit primes in Table <a href="hermite-wronskian-signed-groups.html#ref-tab-c">1</a>. A dash means the corresponding check is unnecessary. The cases of degree zero or one on the squares already follow from the stated irreducibility, or from \(X^2+1\) in the first diagonal degree.</p>
+<p>Reduce \(F\) modulo the indicated odd prime \(p\), first checking that it is squarefree with nonzero constant. The polynomial \(F(X^2)\) is then squarefree as well. The three columns use the following conditions on the degrees of the irreducible factors of \(F\bmod p\).</p>
+<ol>
+<li>
+<p>In column \(T\) there is a single factor of degree two and all other degrees are odd. An odd power of Frobenius is a transposition. For degree two, transitivity suffices.</p>
+</li>
+<li>
+<p>In column \(L\) there is a factor of degree \(d-1\). Transitivity and this cycle give double transitivity. Together with \(T\) this gives \(S_d\). When \(d=3\), transitivity and \(T\) suffice.</p>
+</li>
+<li>
+<p>In column \(K\) let \(M\) be the least common multiple of the factor degrees. For a monic factor \(g\) of degree \(j\), the \(M\)th power of Frobenius flips its \(j\) signs precisely if \(M/j\) is odd and \((-1)^jg(0)\) is nonsquare in \({\mathbb F}_p\). This follows by taking the norm of a root in \({\mathbb F}_{p^j}\). The number of signs flipped in the table is odd and less than \(d\). Subtracting conjugates gives all even changes, as in Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-sign">3</a>, and the odd change then gives \(B_d\).</p>
+</li>
+</ol>
+<p>The only missing \(K\) entry at \(d\ge2\) is the diagonal \(n=8\). Here \(H_8\) has simple roots \(-4,-6\) modulo \(31\), directly from <a href="hermite-wronskian-signed-groups.html#ref-eq-dia">(3.1)</a>. Their ratio is nonsquare modulo \(31\). The two lifts to \({\mathbb Q}_{31}\) therefore exclude <a href="hermite-wronskian-signed-groups.html#ref-eq-twist">(*)</a>. Since \(H_8(0)\) is a square, the exact group is \(B_8^0\rtimes S_8\) by Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-sign">3</a>. This proves the diagonal case of Theorem <a href="hermite-wronskian-signed-groups.html#ref-th-wr">1</a> and the assertions for second rows of length one or two. Sections <a href="hermite-wronskian-rows-three-six.html#ref-sec-thirdrow">9</a>–<a href="hermite-wronskian-rows-three-six.html#ref-sec-fivesix">11</a> treat the remaining four lengths.</p>
+<p>\(\square\)</p>
+<p>For replication the file <code>verify_wronskian.py</code> uses only integer arithmetic. In particular the signs can be counted without any choice of irreducible factorization. Remove from \(F\bmod p\) the factors of degree \(j\) in increasing order of \(j\) by taking the gcd of the remaining polynomial with \(Y^{p^j}-Y\). Call this gcd \(G_j\). When \(M/j\) is odd its contribution to the number of signs is \(\deg\gcd(G_j,Y^{(p^j-1)/2}+1)\).</p>
+<p><strong>Table 1. Frobenius certificates. The first two columns of triples use \(N=n+1\). The last uses \(n\) itself.</strong> <span class="proof-anchor" id="ref-tab-c"></span></p>
+<div class="table-wrap"><table><tr><th></th><th colspan="3">\(k=1\)</th><th colspan="3">\(k=2\)</th><th></th><th colspan="3">\(k=n\)</th></tr>
+<tr><th>\(N\)</th><th>\(T\)</th><th>\(L\)</th><th>\(K\)</th><th>\(T\)</th><th>\(L\)</th><th>\(K\)</th><th>\(n\)</th><th>\(T\)</th><th>\(L\)</th><th>\(K\)</th></tr>
+<tr><td>3</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>7</td><td>2</td><td>–</td><td>–</td><td>7</td></tr>
+<tr><td>4</td><td>–</td><td>–</td><td>7</td><td>–</td><td>–</td><td>17</td><td>3</td><td>13</td><td>–</td><td>59</td></tr>
+<tr><td>5</td><td>–</td><td>–</td><td>–</td><td>7</td><td>–</td><td>43</td><td>4</td><td>7</td><td>11</td><td>13</td></tr>
+<tr><td>6</td><td>7</td><td>–</td><td>149</td><td>7</td><td>–</td><td>47</td><td>5</td><td>17</td><td>7</td><td>59</td></tr>
+<tr><td>7</td><td>–</td><td>–</td><td>11</td><td>11</td><td>5</td><td>19</td><td>6</td><td>23</td><td>13</td><td>11</td></tr>
+<tr><td>8</td><td>13</td><td>7</td><td>7</td><td>13</td><td>23</td><td>29</td><td>7</td><td>11</td><td>43</td><td>31</td></tr>
+<tr><td>9</td><td>23</td><td>–</td><td>79</td><td>7</td><td>19</td><td>37</td><td>8</td><td>83</td><td>23</td><td>–</td></tr>
+<tr><td>10</td><td>17</td><td>19</td><td>23</td><td>23</td><td>13</td><td>29</td><td>9</td><td>11</td><td>29</td><td>83</td></tr>
+<tr><td>11</td><td>17</td><td>13</td><td>13</td><td>37</td><td>23</td><td>23</td><td>10</td><td>67</td><td>17</td><td>17</td></tr>
+<tr><td>12</td><td>17</td><td>23</td><td>23</td><td>19</td><td>17</td><td>43</td><td>11</td><td>53</td><td>29</td><td>67</td></tr>
+<tr><td>13</td><td>19</td><td>41</td><td>53</td><td>23</td><td>83</td><td>43</td><td>12</td><td>59</td><td>47</td><td>47</td></tr>
+<tr><td>14</td><td>43</td><td>23</td><td>79</td><td>71</td><td>37</td><td>47</td><td>13</td><td>149</td><td>17</td><td>71</td></tr>
+<tr><td>15</td><td>19</td><td>17</td><td>17</td><td>19</td><td>13</td><td>79</td><td>17</td><td>131</td><td>83</td><td>47</td></tr>
+<tr><td>16</td><td>23</td><td>17</td><td>79</td><td>19</td><td>43</td><td>43</td></tr>
+<tr><td>17</td><td>19</td><td>43</td><td>97</td><td>19</td><td>109</td><td>73</td></tr>
+<tr><td>18</td><td>47</td><td>37</td><td>73</td><td>109</td><td>23</td><td>31</td></tr>
+<tr><td>19</td><td>53</td><td>41</td><td>79</td><td>29</td><td>89</td><td>79</td></tr>
+<tr><td>20</td><td>19</td><td>41</td><td>59</td><td>29</td><td>41</td><td>41</td></tr>
+<tr><td>21</td><td>53</td><td>31</td><td>23</td><td>37</td><td>157</td><td>67</td></tr>
+<tr><td>22</td><td>37</td><td>151</td><td>241</td><td>41</td><td>23</td><td>97</td></tr>
+<tr><td>23</td><td>29</td><td>31</td><td>89</td><td>173</td><td>71</td><td>71</td></tr>
+<tr><td>24</td><td>101</td><td>23</td><td>37</td><td>29</td><td>53</td><td>41</td></tr>
+<tr><td>25</td><td>109</td><td>53</td><td>239</td><td>109</td><td>107</td><td>113</td></tr>
+<tr><td>26</td><td>37</td><td>67</td><td>41</td><td>31</td><td>113</td><td>41</td></tr>
+<tr><td>27</td><td>59</td><td>31</td><td>31</td><td>197</td><td>101</td><td>101</td></tr>
+<tr><td>28</td><td>61</td><td>71</td><td>41</td><td>29</td><td>31</td><td>79</td></tr>
+<tr><td>29</td><td>61</td><td>109</td><td>67</td><td>73</td><td>41</td><td>43</td></tr>
+<tr><td>30</td><td>37</td><td>101</td><td>71</td><td>37</td><td>31</td><td>41</td></tr>
+<tr><td>31</td><td>43</td><td>59</td><td>103</td><td>59</td><td>103</td><td>109</td></tr>
+<tr><td>32</td><td>43</td><td>31</td><td>41</td><td>83</td><td>103</td><td>109</td></tr>
+<tr><td>33</td><td>47</td><td>113</td><td>241</td><td>103</td><td>149</td><td>43</td></tr>
+<tr><td>34</td><td>41</td><td>113</td><td>97</td><td>71</td><td>83</td><td>137</td></tr>
+<tr><td>35</td><td>41</td><td>139</td><td>37</td><td>83</td><td>113</td><td>101</td></tr>
+<tr><td>36</td><td>37</td><td>83</td><td>83</td><td>79</td><td>37</td><td>37</td></tr>
+<tr><td>37</td><td>59</td><td>103</td><td>41</td><td>71</td><td>97</td><td>47</td></tr>
+<tr><td>38</td><td>53</td><td>103</td><td>229</td><td>103</td><td>79</td><td>67</td></tr>
+<tr><td>39</td><td>47</td><td>263</td><td>41</td><td>47</td><td>41</td><td>139</td></tr>
+<tr><td>40</td><td>47</td><td>97</td><td>103</td><td>53</td><td>313</td><td>67</td></tr>
+<tr><td>41</td><td>43</td><td>97</td><td>67</td><td>43</td><td>113</td><td>211</td></tr></table></div>
+<h2 id="section-7">7. Rational twists and Painlevé IV rectangles</h2>
+<p>The groups already proved determine every rational quadratic twist. Corollary <a href="painleve-two-sided-rectangles.html#ref-cor-rect">10</a> applies this rule to both orientations of the Painlevé IV rectangles with one side of length two. In Sections 7–8 let \(F=F_{n,k}\) with \(k=n\) or \(k\le2\), and \(d=\deg F\). The cases \(3\le k\le6\) are treated in Sections <a href="hermite-wronskian-rows-three-six.html#ref-sec-thirdrow">9</a>–<a href="hermite-wronskian-rows-three-six.html#ref-sec-fivesix">11</a>.</p>
+<p><strong class="proof-theorem">Corollary 9.</strong> <span class="proof-anchor" id="ref-cor-tw"></span> Let \(c\in{\mathbb Q}^\times\) and \(d\ge2\), and put</p>
+<p>\[C=(-1)^d F(0)/c^d,\qquad \Delta={\operatorname{disc}} F .\]</p>
+<p>Then \(F(cX^2)\) is irreducible with the following group, in the natural signed action.</p>
+<p>\[\begin{array}{ll}
+ C\in{\mathbb Q}^{\times2} &amp; B_d^0\rtimes S_d,\\
+ C/\Delta\in{\mathbb Q}^{\times2}
+     &amp;\{(v,\sigma):(-1)^{\sum v_i}=\operatorname{sgn}\sigma\},\\
+ \text{otherwise}&amp; B_d\rtimes S_d.
+\end{array}\]</p>
+<p>For \(d=1\) the answer is \(C_2\) unless \(C\) is square, when both roots are rational.</p>
+<p><em>Proof.</em> If \(d\ge2\) the derived group of the untwisted signed group contains \(B_d^0\). For the full group this follows by commuting one flip with permutations. In the even subgroup it follows by commuting a double flip with a permutation moving just one of its two indices to a third index. This latter case occurs only in degree at least eight. Adjoining \(\sqrt c\) does not change the image of commutators on the original roots, and commutators fix \(\sqrt c\). Thus the twisted group still contains \(B_d^0\). The two characters in the proof of Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-sign">3</a> give the listed groups, each transitive. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h2 id="section-8">8. All power substitutions</h2>
+<p>We give also a uniform group determination for</p>
+<p>\[F(cX^D),\qquad D\ge1,\quad c\in{\mathbb Q}^\times .\]</p>
+<p>The tests below require only rational arithmetic and roots of specified elements in explicit abelian fields. For \(d\ge3\) one rational product accounts for every relation. Write \(\zeta_j\) for \(\exp(2\pi i/j)\).</p>
+<h3 id="section-8-1">8.1. The group rule</h3>
+<p>For \(d=0\) the group is trivial. For \(d=1\) or \((n,k)=(2,2)\) the polynomial is proportional to \(X^b-a\), respectively with \((b,a)=(D,-F(0)/c)\) or \((2D,-3/c^2)\). In these cases fix \(P=a^{1/b}\), and take the least divisor \(h\) of \(b\) with \(P^h\in{\mathbb Q}(\zeta_b)\). The group on \(\zeta_b^jP\) consists of \(j\mapsto uj+v\) with \(u\) any unit modulo \(b\) and \(\zeta_b^{hv}=u(P^h)/P^h\), where \(u\) acts as the cyclotomic automorphism. Indeed the field over \({\mathbb Q}(\zeta_b)\) has cyclic group of order \(h\), by its faithful action on \(P\) by multiplication. Its orbits together with the given cyclotomic lifts determine the factors. The trivial group of units modulo \(1\) is understood.</p>
+<p>For the rest of this section assume \(d\ge2\) and \((n,k)\ne(2,2)\). Let \(a_i=\alpha_i/c\), where the \(\alpha_i\) are the roots of \(F\). Keep \(C=\prod a_i\) and \(\Delta\) as in Corollary <a href="hermite-wronskian-signed-groups.html#ref-cor-tw">9</a>. Set</p>
+<p>\[A={\mathbb Q}(\sqrt\Delta,\zeta_D),\qquad
+ P=C^{1/D},\qquad
+ h=\min\{e:e\mid D,\ P^e\in A\}.\]</p>
+<p>Here and below choose any one value of the indicated root and use it consistently. Since all the \(D\)th roots of unity are in \(A\), the test for a candidate \(e\) is simply existence of a root of \(Z^{D/e}-C\) in \(A\). One may find the root at the least such \(e\) first and then fix \(P\) with that \(e\)th power.</p>
+<p><strong class="proof-theorem">Theorem 11.</strong> <span class="proof-anchor" id="ref-th-all"></span> Label the roots by \((i,j)\leftrightarrow\zeta_D^j\beta_i\), where \(\beta_i^D=a_i\) and \(\prod_i\beta_i=P\). For \(d\ge3\) all permutations in the Galois group are given by</p>
+<p>\[(i,j)\longmapsto (\sigma(i),uj+v_i)\]</p>
+<p>with \(\sigma\in S_d\), \(u\in({\mathbb Z}/D{\mathbb Z})^\times\), \(v_i\in{\mathbb Z}/D{\mathbb Z}\), subject to exactly the following conditions.</p>
+<ol>
+<li>
+<p>The pair \((\sigma,u)\) acts on \(A\) by an automorphism \(\gamma\) sending \(\sqrt\Delta\) to \(\operatorname{sgn}(\sigma)\sqrt\Delta\) and \(\zeta_D\) to \(\zeta_D^u\). Equivalently, if \(\sqrt\Delta\) belongs to \({\mathbb Q}(\zeta_D)\) its cyclotomic character must match the sign.</p>
+</li>
+<li>
+<p>With \(s=\sum v_i\), one has</p>
+<p><span class="proof-anchor" id="ref-eq-productrule"></span>\[\zeta_D^{hs}=\gamma(P^h)/P^h .
+\tag{8.1}\]</p>
+</li>
+</ol>
+<p>In particular the group has order</p>
+<p>\[\frac{d!\,\varphi(D)\,D^{d-1} h}{[{\mathbb Q}(\sqrt\Delta)\cap{\mathbb Q}(\zeta_D):{\mathbb Q}]},\]</p>
+<p>and \(F(cX^D)\) is irreducible.</p>
+<p>For \(d=2\) use the same conditions, with the following single possible extra restriction. If \(D\) is odd there is none. If \(D\) is even consider \(m=0\) and also \(m=h/2\) when \(h\) is even. Keep the values for which \(a_1 P^{2m}\) has a square root in \(A\). There is at most one such value. If present choose a square root \(z\in A\) and the labeling so that \(\beta_1^{D/2}P^m=z\). Impose</p>
+<p><span class="proof-anchor" id="ref-eq-extra"></span>\[\zeta_D^{(D/2)v_1+ms}=
+ \begin{cases}
+ \gamma(z)/z&amp;\sigma=1,\\
+ \gamma(z)z/P^{D/2+2m}&amp;\sigma=(12).
+ \end{cases}
+\tag{8.2}\]</p>
+<p>This divides the stated order by two. For the quadratics subject to this rule the action is always transitive, as shown at the end of Section <a href="hermite-wronskian-rows-three-six.html#ref-sec-thirdrow">9</a>.</p>
+<p>The field tests can, for example, be performed in a cyclotomic field containing \(A\) using the subgroup fixing \(A\), or directly in \(A\) by exact number-field arithmetic. There is no need to construct the splitting field of the degree-\(d\) polynomial when \(d\ge3\). We prove the ratio assertion that makes this possible.</p>
+<h3 id="section-8-2">8.2. Powers of ratios</h3>
+<p>Let \(E\) be the splitting field of \(F\) and \(L=E(\zeta_D)\). We will use that</p>
+<p><span class="proof-anchor" id="ref-eq-not3"></span>\[\Delta\notin-3{\mathbb Q}^{\times2}.
+\tag{8.3}\]</p>
+<p>For large indices this follows from the discriminant valuations at \(q\) or \(p\) already proved, with an odd valuation at a prime at least five. In the finite cases of Table <a href="hermite-wronskian-signed-groups.html#ref-tab-c">1</a>, apart from \((n,k)=(2,2)\), one checks that \(-3\Delta\) is not a square by an integer resultant, as in the verification file.</p>
+<p><strong class="proof-theorem">Lemma 12.</strong> <span class="proof-anchor" id="ref-l-descent"></span> Every element of \(L\) whose positive integral power is nonzero rational belongs to \(A\). For any odd prime \(\ell\mid D\), if \(a_i/a_j\) is an \(\ell\)th power in \(L\), then it is an \(\ell\)th power in \({\mathbb Q}(\alpha_i,\alpha_j)\).</p>
+<p><em>Proof.</em> The group of \(L\) is the fiber product of \(S_d\) with the cyclotomic group over their common quotient. This is precisely the first condition of Theorem <a href="hermite-wronskian-signed-groups.html#ref-th-all">11</a>, as the maximal abelian subfield of \(E\) is \({\mathbb Q}(\sqrt\Delta)\). The derived group is \(A_d\times1\) by projection, so \(A\) is the maximal abelian subfield of \(L\).</p>
+<p>If \(x\in L\) has rational power, \(g(x)/x\) is a root of unity. Restricted to the derived group this gives a character, since all roots of unity in \(L\) are fixed by that group. For \(d\ge5\) the group \(A_d\) is perfect, and for \(d=2\) it is trivial. For \(d=3,4\) a nontrivial character has image of order three. Conjugation by an odd permutation inverts the abelianization of \(A_3\) or \(A_4\), and an even permutation acts trivially. But conjugating the character by a lift acts on its values by the field action on \(\zeta_3\). Thus the sign field would be \({\mathbb Q}(\zeta_3)\), contrary to <a href="hermite-wronskian-signed-groups.html#ref-eq-not3">(8.3)</a>. This proves the first claim.</p>
+<p>For the second, \(E\) does not contain \(\zeta_\ell\), by its abelian quotient and <a href="hermite-wronskian-signed-groups.html#ref-eq-not3">(8.3)</a>. Write \(w^\ell=a_i/a_j\) in \(L\). Since \({\operatorname{Gal}}(L/E)\) is abelian, choose an element acting nontrivially on \(\zeta_\ell\) and adjust \(w\) by a power of \(\zeta_\ell\) to be fixed by this element. This gives a unique fixed choice among all \(\ell\) roots, so it is fixed by \({\operatorname{Gal}}(L/E)\). The root in \(E\) is unique there, so lies in the indicated field of two roots. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Lemma 13.</strong> <span class="proof-anchor" id="ref-l-odd"></span> For distinct indices the ratio \(a_i/a_j\) is never an \(\ell\)th power in \(L\) for odd primes \(\ell\mid D\).</p>
+<p><em>Proof.</em> Suppose it is. By Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-descent">12</a> and double transitivity, each ratio is an \(\ell\)th power in its field of two roots.</p>
+<p>On the diagonal for \(n\ge6\) choose a prime \((n+1)/2&lt;q&lt;n\). For \(6\le n\le13\) the primes \(5,7,11\) suffice, and for \(n\ge14\) use <a href="hermite-wronskian-signed-groups.html#ref-eq-q">(3.3)</a>. A root of valuation \(2/q\) from Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-cluster">4</a> generates a totally ramified extension of degree \(q\). The nonzero reduction \(H_{n-q}\) has simple roots, since the two reduced Hermites have consecutive degrees less than \(q\) and the derivative identity precludes a multiple nonzero root. Choose a unit root in an unramified extension. In the compositum the ratio has normalized valuation \(2\), impossible for odd \(\ell\). For \(n=5\) the polynomial is</p>
+<p>\[H_5=Y^5-15Y^4+90Y^3-150Y^2+225Y+225.\]</p>
+<p>At \(3\) the lower hull has vertices \((0,2),(2,1),(5,0)\). Adjoin one root of valuation \(1/2\) and one of valuation \(1/3\). The compositum has degree and ramification index six by the denominators and the edge lengths. The ratio has valuation one. For \(n=4\) use \(H_4=Y^4-8Y^3+30Y^2+45\) at \(5\), with one unit root and an Eisenstein factor of degree three.</p>
+<p>For \(k\le2\), \(N\ge42\), choose \(N/2&lt;p\le 7N/10\). Nagura at \(N/2\) gives this for \(N\ge50\), and \(23,29\) suffice below \(50\). The factor lifting \(Y^l\) in the reduction of Section 5 is Eisenstein and the remaining factor has degree at least four. It has a simple nonzero root over \(\overline{{\mathbb F}}_p\). Indeed for \(a=N-p&lt;p\) a multiple nonzero root of \(W_{a-1,k}\) must be common to \(h_a,h_k\) by the determinant and derivative identity. Both Hermites have simple roots, so \(W'_{a-1,k}=
+XW_{a-1,k}-h_a h_k\) forces multiplicity exactly three at that root. On the squares the only possible such root is \(1\), when \(k=2\). Thus one can choose a unit root unramified at \(p\) and a root of the Eisenstein factor. Their ratio has normalized valuation one in the compositum.</p>
+<p>For \(k\le2\), \(3\le n\le40\), \(d\ge2\), apart from \((3,1),(4,2),(5,1)\), the same valuation-one argument applies with a prime \(p\le17\). The exact check consists of \(v_p(F(0))=1\) and a simple nonzero root of \(F\bmod p\) over \(\overline{{\mathbb F}}_p\). The file verifies both conditions by testing \(p=3,5,7,11,13,17\) in order until success.</p>
+<p>The remaining polynomials are</p>
+<p>\[\begin{array}{c|l}
+(n,k)&amp;F\\\hline
+(3,3)&amp; Y^3-3Y^2+9Y+9\\
+(4,2)&amp; Y^3-5Y^2+5Y-5\\
+(5,1)&amp; Y^3-9Y^2+9Y+3\\
+(3,1)&amp; Y^2-2Y-1 .
+\end{array}\]</p>
+<p>At each finite place all their roots have the same valuation. Indeed only the primes in their constants matter, and there each Newton polygon consists of one edge. The product of the ratios with fixed numerator \(\alpha_i\) is the unit \(z=\alpha_i^d/((-1)^d F(0))\). If all ratios are \(\ell\)th powers, then \(z=y^\ell\) for a unit \(y\) in \({\mathbb Q}(\alpha_i)\), by uniqueness of the \(\ell\)th root in \(E\). Every conjugate of \(\alpha_i\) has modulus at most \(10\) by the coefficient bound, so every conjugate of \(y\) has modulus at most \(1000^{1/\ell}\). The reciprocal polynomial bound gives \(|\alpha_i^{-1}|\le4\) in each embedding, so \(|z^{-1}|\le 9\cdot4^3&lt;1000\). For \(\ell\ge43\), all conjugate moduli of \(y\) therefore lie between \(5/6\) and \(6/5\). Choose a real embedding, which exists in each case, and let \(\eta\in\{1,-1\}\) be the sign of \(y\) there. At this embedding \(|y-\eta|&lt;1/5\), so</p>
+<p>\[|N_{{\mathbb Q}(\alpha_i)/{\mathbb Q}}(y-\eta)| &lt; (1/5)(11/5)^2&lt;1 .\]</p>
+<p>It is nonzero since the conjugates of \(\alpha_i\) do not all have equal \(d\)th powers. For the cubics this last fact follows already from their nonzero quadratic coefficients, and likewise from the linear coefficient for the quadratic. This is impossible for an algebraic integer of nonzero norm.</p>
+<p>For the remaining primes \(\ell\) the following rows, in the same polynomial order, give primes \(p\equiv1\bmod\ell\) of good reduction where there are two distinct nonzero roots in \({\mathbb F}_p\) whose \((p-1)/\ell\) powers differ. This excludes the proposed root in the two-root field by Hensel lifting. The columns are in order \(\ell=3,5,7,11,13,17,19,23,29,31,37,41\).</p>
+<p>\[\begin{array}{rrrrrrrrrrrr}
+79&amp;241&amp;29&amp;419&amp;79&amp;103&amp;419&amp;1013&amp;59&amp;683&amp;223&amp;821\\
+43&amp;131&amp;43&amp;353&amp;131&amp;1259&amp;571&amp;1289&amp;59&amp;3907&amp;1259&amp;739\\
+43&amp;211&amp;43&amp;1013&amp;937&amp;1871&amp;457&amp;139&amp;1103&amp;1613&amp;149&amp;739\\
+7&amp;31&amp;71&amp;23&amp;79&amp;103&amp;191&amp;47&amp;233&amp;311&amp;223&amp;1231
+\end{array}\]</p>
+<p>This proves the lemma. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Lemma 14.</strong> <span class="proof-anchor" id="ref-l-even"></span> If \(d\ge3\) no ratio of distinct roots is square in \(L\). In degree two no such ratio is a fourth power in \(L\).</p>
+<p><em>Proof.</em> Suppose \(d\ge3\) and a ratio is a square in \(L\). All its conjugates are squares there. The group \({\operatorname{Gal}}(L/E)\) is central in \({\operatorname{Gal}}(L/{\mathbb Q})\) by the fiber product description. Thus it acts on the square roots of every ratio by the same character. Multiplication of the ratios for three distinct indices forces this character to be trivial. Hence the ratios are squares in \(E\), contrary to a pair flip supplied by Theorem <a href="hermite-wronskian-signed-groups.html#ref-th-wr">1</a> that changes the sign of just one of two specified square roots.</p>
+<p>The three quadratic cases left have \((E,\alpha_1\alpha_2)\) equal to \(({\mathbb Q}(\sqrt2),-1)\), \(({\mathbb Q}(\sqrt{-2}),3)\), \(({\mathbb Q}(\sqrt{14}),35)\). Here \(L\) is abelian over \({\mathbb Q}\). If a fourth root \(w\) of the ratio belongs to \(L\), pass to \(L(i)\). An automorphism fixing \(E\) and inverting \(i\) exists since \(i\notin E\). Commuting it with every automorphism fixing \(E(i)\) shows that the latter act on \(w\) only by signs. Explicitly if the two actions are \(w\mapsto i^b w\) and \(w\mapsto i^j w\), commutation gives \(2j\equiv0\bmod4\). Thus the ratio is square in \(E(i)\). Since the ratio equals \(\alpha_1^2/(\alpha_1\alpha_2)\), the last two cases are impossible by the quadratic subfields of \(E(i)\). In the first case take \(\alpha_1=1+\sqrt2\). The ratio is \(-\alpha_1^2\), so adjoining \(\zeta_8\) as well would yield \(\sqrt{\alpha_1}\) in an abelian extension of \({\mathbb Q}\). This real number has a nonreal conjugate, impossible since complex conjugation is central. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h3 id="section-8-3">8.3. Proof of Theorem <a href="hermite-wronskian-signed-groups.html#ref-th-all">11</a></h3>
+<p>Consider the relations \(b\in({\mathbb Z}/D{\mathbb Z})^d\) satisfying \(\prod a_i^{b_i}\in L^{\times D}\). Equivalently \(\prod\beta_i^{b_i}\in L\). If \(b_i-b_j\) has additive order \(t\) modulo \(D\), subtracting the transposed relation shows that \(a_i/a_j\) has a \(t\)th root in \(L\). Indeed the ratio of the \(\beta\)'s to the power \(b_i-b_j\) belongs to \(L\) and so does its \(D\)th power. Bézout gives the power \(\gcd(b_i-b_j,D)=D/t\). Lemmas <a href="hermite-wronskian-signed-groups.html#ref-l-odd">13</a> and <a href="hermite-wronskian-signed-groups.html#ref-l-even">14</a> now show that all relations are constant vectors if \(d\ge3\). In degree two the only additional possibility is a difference \(D/2\) when \(D\) is even.</p>
+<p>A constant vector with entry \(j\) is a relation precisely if \(P^j\in L\), equivalently \(P^j\in A\) by Lemma <a href="hermite-wronskian-signed-groups.html#ref-l-descent">12</a>. Thus \(h\mid j\) by Bézout. In degree two a further relation has the form \((m+D/2,m)\). Doubling gives \(h\mid2m\), which modulo \(h\) gives exactly the candidates in the theorem. Both cannot occur because their difference would be a constant relation of entry \(h/2\). The required square test follows from \((\beta_1^{D/2}P^m)^2=a_1P^{2m}\) and \(L=A\). Adjusting \(\beta_1,\beta_2\) by opposite powers of \(\zeta_D\) leaves the product fixed and permits either choice of sign for \(z\).</p>
+<p>Every automorphism acts affinely as in the theorem. Its action on the products corresponding to the listed generating relations gives <a href="hermite-wronskian-signed-groups.html#ref-eq-productrule">(8.1)</a> and <a href="hermite-wronskian-signed-groups.html#ref-eq-extra">(8.2)</a>. Conversely the pure translations over \(L\) are the full annihilator of the relation subgroup under the pairing \((v,b)\mapsto\zeta_D^{\sum v_i b_i}\). Indeed its orthogonal subgroup consists exactly of the products fixed over \(L\), and finite duality recovers the original subgroup. Every automorphism of \(L\) lifts by normality and each fiber of the displayed conditions is a coset of this same translation subgroup. This proves equality and the order formulas. For \(d\ge3\) the allowed translations include all differences, which suffice for transitivity together with the projected \(S_d\).</p>
+<p>\(\square\)</p>
+<h2 id="references">References</h2>
+<ol>
+<li id="source-1">
+<p>Codruţ Grosu and Corina Grosu, <a href="https://doi.org/10.1016/j.indag.2020.12.004">The irreducibility of some Wronskian Hermite polynomials</a>, <em>Indag. Math.</em> <strong>32</strong> (2021), 456–497. All theorem and lemma numbers refer to <a href="https://arxiv.org/pdf/2007.00065">arXiv:2007.00065</a>, especially §§6–8.</p>
+</li>
+<li id="source-2">
+<p>J. Cullinan and F. Hajir, <a href="https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf">Primes of prescribed congruence class in short intervals</a>, <em>Integers</em> <strong>12</strong> (2012), A56, Theorem 1.</p>
+</li>
+<li id="source-3">
+<p>P. A. Clarkson, <a href="https://www.impan.pl/%7Efasde/presentations/Clarkson.pdf#page=17">Painlevé Equations — Nonlinear Special Functions</a>, lecture slides, 2011, p. 17, Wronskian definition.</p>
+</li>
+<li id="source-4">
+<p>S. G. Nair and T. N. Shorey, <a href="https://doi.org/10.1016/j.jnt.2015.07.014">Lower bounds for the greatest prime factor of product of consecutive positive integers</a>, <em>J. Number Theory</em> <strong>159</strong> (2016), 307–328.</p>
+</li>
+<li id="source-5">
+<p>K.-H. Nguyen-Dang, <a href="diagonal-hermite-wronskian-squareclasses.html">Diagonal two-row Hermite Wronskians in sixteen complete squareclasses</a> and <a href="two-row-hermite-wronskian-powers.html">Two-row Hermite Wronskians under every power</a>, <em>Polynomial Arithmetic Atlas</em>, 11 December 2026.</p>
+</li>
+<li id="source-6">
+<p>K.-H. Nguyen-Dang, <a href="https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html">Polynomial Arithmetic Atlas</a>, entry on two-row Wronskian Hermite polynomials, accessed 12 December 2026.</p>
+</li>
+</ol>

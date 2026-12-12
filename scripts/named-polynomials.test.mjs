@@ -15,6 +15,7 @@ const highlightData=JSON.parse(highlightSource);
 const highlights=Array.isArray(highlightData)?highlightData:highlightData.highlights;
 const dom=new JSDOM(html,{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html?irr=Proved&gal=Open',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,d=w.document;
+test.after(()=>dom.window.close());
 // Snapshot the pristine document before the browser script applies any filters.
 const rows=[...d.querySelectorAll('[data-named-entry]')].map(entry=>({
  id:entry.id.slice(5),irStatus:entry.dataset.irr,gStatus:entry.dataset.gal,
@@ -158,18 +159,25 @@ test('the contributions page uses the same curated scopes and separate mathemati
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
- const manifest=JSON.parse(await readFile(new URL('scripts/classification-chapters.json',base),'utf8'));
- const additions=[];
- for(const chapter of manifest.chapters){
-  const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
-  for(const row of data.entries){
-   if(row.insertBefore)additions.push(row.id);
-   const entry=d.getElementById('item-'+row.id);
-   assert.ok(entry,row.id+' is present');
-   if(row.galoisStatus)assert.equal(entry.dataset.gal,row.galoisStatus,row.id);
-   if(row.irreducibilityStatus)assert.equal(entry.dataset.irr,row.irreducibilityStatus,row.id);
-   for(const section of row.sections)assert.ok(entry.querySelector(`.named-proof-links a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' links its current proof');
+ const latest=new Map(), additions=[];
+ for(const file of ['classification-chapters','galois-action-chapters']){
+  const manifest=JSON.parse(await readFile(new URL(`scripts/${file}.json`,base),'utf8'));
+  for(const chapter of manifest.chapters){
+   const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
+   for(const row of data.entries){
+    if(row.insertBefore)additions.push(row.id);
+    const entry=d.getElementById('item-'+row.id);
+    assert.ok(entry,row.id+' is present');
+    for(const section of row.sections)assert.ok(entry.querySelector(`a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' retains the proof in '+chapter.slug);
+    latest.set(row.id,{chapter,row});
+   }
   }
+ }
+ for(const {row,chapter} of latest.values()){
+  const entry=d.getElementById('item-'+row.id);
+  if(row.galoisStatus)assert.equal(entry.dataset.gal,row.galoisStatus,row.id);
+  if(row.irreducibilityStatus)assert.equal(entry.dataset.irr,row.irreducibilityStatus,row.id);
+  for(const section of row.sections)assert.ok(entry.querySelector(`.named-proof-links a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' links its current proof');
  }
  assert.equal(new Set(additions).size,additions.length);
  assert.equal(rows.length,650+additions.length,'the edition keeps all previous scopes and adds only new records');
@@ -232,7 +240,7 @@ test('uniform families retain scoped groups and unpublished portrait labels',()=
   const entry=d.getElementById('item-'+id);
   assert.ok(entry,id+' exists');
   assert.equal(entry.dataset.irr,'Proved',id);
-  assert.equal(entry.dataset.gal,'Not determined',id+' does not infer a full group');
+  assert.equal(entry.dataset.gal,id==='necklace-prime-power-level-uniform'?'Partial':'Proved',id+' retains the exact group scope');
  }
  const eventual=d.getElementById('item-generalized-laguerre-fixed-parameter');
  assert.equal(eventual.dataset.irr,'Proved','the published eventual theorem retains its stated scope');
@@ -264,7 +272,7 @@ test('native-coordinate completions do not promote broader substitutions or nume
   assert.equal(entry.dataset.gal,'Partial','the larger pullback scope is not completed by its native-coordinate subfamily');
  }
  assert.equal(d.getElementById('item-rectangular-rook-polynomial').dataset.gal,'Partial');
- assert.equal(d.getElementById('item-rook-integral-offset-complete-band').dataset.gal,'Not determined');
+ assert.equal(d.getElementById('item-rook-integral-offset-complete-band').dataset.gal,'Proved');
  for(const id of ['hahn-centered-fixed-shapes-all-powers','hahn-fixed-cutoff-rational-compositions','q-hahn-fixed-cutoff-rational-compositions']){
   assert.equal(d.getElementById('item-'+id).dataset.gal,'Proved',id);
  }
@@ -352,7 +360,6 @@ test('catalogue filters, provenance and deep links work on generated records',as
  w.dispatchEvent(new w.PopStateEvent('popstate'));
  assert.equal(form.elements.namedItem('irr').value,'');
  assert.deepEqual(visible(),rows.filter(r=>r.gStatus==='Claimed').map(r=>r.id).sort());
- dom.window.close();
 });
 
 test('Borisov links distinguish the complete classification from the earlier offset proofs',()=>{
@@ -392,4 +399,63 @@ test('every highlighted scope and conclusion survives browser HTML parsing', asy
    }
   }finally{page.window.close();}
  }
+});
+
+test('power and signed-action theorems leave the unrestricted ranges distinct',()=>{
+ for(const id of ['diagonal-hermite-wronskians-sixteen-squareclasses','wronskian-hermite-second-rows-one-to-six','multiple-hermite-rational-compositions','trinomial-odd-prime-integral-powers','necklace-odd-prime-power-groups','jacobi-endpoint-all-powers','legendre-full-shifted-powers','zernike-orders-zero-through-nine-powers','monomial-symmetric-all-shapes','hall-littlewood-independent-powers','jack-independent-powers','macdonald-independent-powers','quadratic-trace-lucas-factorization','stern-alternating-octal-groups']){
+  const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.irr,'Proved',id);
+  assert.equal(entry.dataset.gal,'Proved',id);
+  assert.ok(entry.querySelector('.named-proof-links a'),id);
+ }
+ for(const id of ['wronskian-hermite-two-row-partitions','generalized-hermite-polynomials-painleve-iv-rectangles','jacobi-integral','zernike-radial-polynomials-at-integral-azimuthal-order','matching-polynomial-of-a-complete-bipartite-graph','rectangular-rook-polynomial','trinomial-odd-degree-level-exponent-criterion','necklace-integral-levels']){
+  assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id);
+ }
+ assert.match(highlights.find(h=>h.id==='odd-degree-trinomial-powers').galois,/composite.*A_n/i);
+ assert.equal(highlights.filter(h=>h.id==='ternary-necklace-smooth-classification').length,0);
+ assert.equal(d.getElementById('result-ternary-necklace-smooth-classification').dataset.movedProof,'#result-necklace-odd-prime-power-groups');
+});
+
+test('family search matches a member and preserves the link to its overview',async()=>{
+ const directory=await readFile(new URL('dist/named-polynomials/proofs.html',base),'utf8');
+ const testDom=new JSDOM(directory,{url:'https://atlas.test/named-polynomials/proofs.html',runScripts:'outside-only'});
+ try{
+  const win=testDom.window,doc=win.document;
+  win.eval(script);
+  const search=doc.querySelector('#family-query');
+  for(const [name,overview] of [['Wronskians','hermite'],['Zernike','jacobi'],['Stern','lucas-stern'],['Hall-Littlewood','symmetric-functions']]){
+   search.value=name;
+   search.dispatchEvent(new win.Event('input',{bubbles:true}));
+   const link=doc.querySelector('a[href="collections/'+overview+'.html"]');
+   assert.equal(link.closest('[data-family-card]').hidden,false,name);
+   for(const jump of doc.querySelectorAll('.family-directory-jumps a'))assert.equal(jump.hidden,doc.querySelector(jump.hash).hidden);
+  }
+ }finally{testDom.window.close()}
+});
+
+test('the catalogue selector and overview headings use the same membership',async()=>{
+ const option=form.elements.namedItem('family');
+ assert.ok(option);
+ const groups=[...d.querySelectorAll('[data-catalogue-group]')];
+ const ids=groups.map(g=>g.dataset.catalogueGroup);
+ assert.deepEqual([...option.options].slice(1).map(o=>o.value),ids);
+ assert.equal(new Set(ids).size,groups.length);
+ for(const group of groups){
+  const members=group.querySelectorAll('[data-named-entry]');
+  assert.ok(members.length);
+  for(const entry of members)assert.equal(entry.dataset.family,group.dataset.catalogueGroup);
+ }
+ form.reset();await tick();
+ set('family','hermite');
+ assert.equal(new URL(w.location.href).searchParams.get('family'),'hermite');
+ assert.ok(visible().includes('diagonal-hermite-wronskians-sixteen-squareclasses'));
+ assert.ok(visible().includes('multiple-hermite-rational-compositions'));
+ assert.ok(!visible().includes('jacobi-endpoint-all-powers'));
+ set('gal','Proved');
+ assert.ok(!visible().includes('wronskian-hermite-two-row-partitions'));
+ assert.equal(groups.filter(g=>!g.hidden).length,1);
+ assert.equal(Number(groups.find(g=>!g.hidden).querySelector('.named-group-count').textContent),visible().length);
+ form.reset();await tick();
+ assert.equal(visible().length,rows.length);
+ assert.ok(groups.every(group=>!group.hidden));
 });

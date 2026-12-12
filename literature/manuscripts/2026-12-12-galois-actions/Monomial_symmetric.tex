@@ -1,0 +1,754 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{pdftitle={Galois groups of monomial symmetric polynomials in one coordinate},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Monomial symmetric polynomials}}
+\fancyhead[R]{\small\color{ink}Galois groups in one coordinate}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bfe}{\mathbf e}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Galois groups of monomial symmetric\\[3pt]
+polynomials in one coordinate\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+We determine the geometric and arithmetic permutation groups of
+monomial symmetric polynomials in at least three variables, viewed as
+polynomials in the last variable over the rational function field
+of all the others. Independent positive powers of all coordinates
+are allowed. After normalizing the exponents, the group on the
+unpowered roots is symmetric. The only loss in the kernel of block rotations
+after a power substitution comes from a staircase partition.
+The proof combines local monodromy on two overlapping intervals
+of consecutive differences with a trinomial calculation.
+\end{abstract}
+
+\section{Statement}
+
+For a weakly decreasing tuple $\lambda$ of nonnegative integers,
+$m_\lambda$ is the sum of the \emph{distinct} monomials obtained
+by permuting the exponents of $\prod_i X_i^{\lambda_i}$.
+Take $r\ge3$ variables. To reduce any input $m_\nu$ with coordinate
+powers $d_i\ge1$, put $b_0=\nu_r$ and divide by
+$\prod_i X_i^{b_0 d_i}$. A rectangle leaves $1$.
+Otherwise let
+\[
+ g=\gcd_i(\nu_i-b_0),\qquad
+ \lambda_i=(\nu_i-b_0)/g,\qquad w_i=g d_i\ (i<r),\qquad D=g d_r .
+\]
+The remaining polynomial, with $x_i=X_i$ for $i<r$ and $Z=X_r$, is
+\[
+ F(Z)=f(Z^D),\qquad
+ f(T)=m_\lambda(y_1,\ldots,y_{r-1},T),\qquad y_i=x_i^{w_i}.
+\]
+Here $x_1,\ldots,x_{r-1}$ are algebraically independent. We work with
+any positive integers $w_i,D$ and any normalized shape
+\[
+ \lambda_1=a>0,\qquad\lambda_r=0,\qquad
+ \gcd(\lambda_1,\ldots,\lambda_r)=1.
+\]
+A removed power of $Z$ can add a fixed root zero. It has no effect
+on the splitting field.
+
+The 12 December edition of the \emph{Polynomial Arithmetic Atlas}
+\cite{atlas} records the absolute irreducibility of the residual
+in these ranks and the full one-coordinate groups for two distinct
+exponents. For arbitrary shapes it gives the upper bounds arising
+from the blocks of $D$th roots. Our aim is to determine these actions.
+We include the irreducibility arguments needed in the proof.
+
+\begin{thm}\label{ms:main}
+Set
+\[
+ h=
+ \begin{cases}
+ \gcd(D,w_1,\ldots,w_{r-1})&
+     \text{if }\lambda=(r-1,r-2,\ldots,1,0),\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+The polynomial $f$ has group $S_a$ over both
+$\C(\mathbf x)$ and $\Q(\mathbf x)$.
+Write $\zeta_l=\exp(2\pi\mathrm i/l)$ and label the roots of $F$
+as $\zeta_D^j\beta_i$ for $1\le i\le a$, $j\in\Z/D\Z$,
+where $\beta_i^D$ run through the roots of $f$.
+\begin{enumerate}
+\item Over $\C(\mathbf x)$ the permutations are exactly
+\[
+ (i,j)\longmapsto(\sigma(i),j+v_i),\quad
+ \sigma\in S_a,\quad v\in(\Z/D\Z)^a,\quad
+ \sum_i v_i\equiv0\pmod h.
+\]
+In particular $F$ is irreducible of degree $aD$.
+\item Let $N=D$ if $a$ is even and $N=\lcm(D,2h)$ if $a$ is odd.
+Over $\Q(\mathbf x)$ the field of constants of the splitting
+field is $\Q(\zeta_N)$. With a compatible choice of the $\beta_i$,
+the permutations are exactly
+\[
+ \begin{gathered}
+ (i,j)\longmapsto(\sigma(i),u j+v_i),\qquad
+ \sigma\in S_a,\quad v\in(\Z/D\Z)^a,\quad u\in(\Z/N\Z)^\times,\\
+ 2\sum_i v_i\equiv a(u-1)\pmod{2h}.
+ \end{gathered}
+\]
+The geometric and arithmetic orders are $a!D^a/h$ and
+$a!D^a\varphi(N)/h$, respectively.
+\end{enumerate}
+\end{thm}
+
+For example, $m_{(5,3,0)}(x^2,y^3,Z^6)$ has geometric group
+$C_6^5\rtimes S_5$. The staircase gives a different answer.
+$m_{(3,2,1,0)}(x^2,y^2,z^2,Z^2)$ has geometric order $24$.
+Its arithmetic order is $48$ and its constant field is $\Q(i)$.
+The sign of the product of the three unpowered roots matters here.
+
+We first prove the geometric statement. Our induction uses
+intervals of the sequence $\lambda_i-\lambda_{i+1}$.
+A single positive difference gives a binomial. With two positive
+differences the essential case is a trinomial with arbitrary
+multiplicity of the middle exponent. With at least three, the
+subgroups supplied by the first and last proper intervals overlap.
+Their actions on a common set of roots will give primitivity and a
+three-cycle. We finish the arithmetic calculation in
+Section~\ref{ms:arith}.
+
+\section{Translations and the root product}\label{ms:prod}
+
+We identify geometric groups with complex monodromy, using the
+parameter torus and deleting the zeros of the leading coefficient,
+constant coefficient and discriminant. We may delete further proper
+algebraic subsets. Indeed the finite \'etale cover of ordered lists of
+all the roots has generic components with function fields isomorphic
+to the splitting field. Each component is smooth and irreducible,
+hence analytically path connected, also after shrinking the base.
+The lists reached by continuation from one ordering are exactly its
+Galois orbit. This is the usual monodromy description, as in
+\cite{Harris}. In particular special paths in the parameter space can
+be used to produce elements of the group.
+
+Write $\Gamma$ for the geometric group on the roots of $F$.
+When $f$ is separable with nonzero constant coefficient, $\Gamma$
+acts on the $a$ blocks of $D$th roots and consists of permutations
+$(i,j)\mapsto(\sigma(i),j+v_i)$. Its projection to $S_a$ is the
+group of $f$. The sum
+\[
+ s(\gamma)=\sum_i v_i\quad\text{in }\Z/D\Z
+\]
+is a homomorphism independent of the chosen representatives,
+since $\gamma(\Theta)=\zeta_D^{s(\gamma)}\Theta$ for
+$\Theta=\prod_i\beta_i$. Put
+\[
+ P=\Theta^D=(-1)^a\frac{C}{A},\qquad
+ C=m_{(\lambda_1,\ldots,\lambda_{r-1})}(\mathbf y),\qquad
+ A=m_{(\lambda_2,\ldots,\lambda_r)}(\mathbf y).
+\]
+Thus $C,A$ are the constant and leading coefficients of $f$.
+
+\begin{lem}\label{ms:sum}
+For $a\ge2$, suppose the projected group is $S_a$ and the
+following hold.
+\begin{enumerate}
+\item The kernel of the projection to $S_a$ contains $\bfe_i-\bfe_j$ for every
+$i\ne j$, with $\bfe_i$ the standard basis vectors modulo $D$.
+\item Some element above an odd permutation has sum zero.
+\item The sum image is $h\Z/D\Z$.
+\end{enumerate}
+Then $\Gamma$ is the geometric group in Theorem~\ref{ms:main}.
+\end{lem}
+\begin{proof}
+The projection of $\ker s$ is a normal subgroup of $S_a$.
+Its quotient is abelian, so it contains $A_a$, and it contains
+an odd permutation by hypothesis. Thus the projection is all of
+$S_a$. Consequently every allowed sum is realized by a pure
+translation. The differences generate the full kernel of summation,
+which proves the claim.
+\end{proof}
+
+When $P$ has order $1$ or $-1$ on a prime divisor of the parameter
+torus, $\Theta$ generates a degree $D$ extension, by Eisenstein at
+that divisor applied to $\Theta$ or $\Theta^{-1}$. Thus every sum
+occurs. In the staircase case
+\[
+ P=(-1)^a\prod_i x_i^{w_i}.
+\]
+Here the possible sums are exactly $h\Z/D\Z$. Indeed
+$\Theta^{D/h}$ belongs to $\C(\mathbf x)$, and the order of
+the sum image must be a multiple of $D/\gcd(D,w_i)$ for each $i$,
+by the valuation at $x_i=0$. Their least common multiple is $D/h$.
+
+To handle larger ranks we record how to check for a simple divisor.
+If the geometric theorem holds for a rank $s\ge3$, then any
+nonrectangular monomial symmetric polynomial in $s$ variables, after
+removing its rectangle, is irreducible over $\C$ as a multivariate
+polynomial. Indeed the theorem implies irreducibility in each
+variable over the field generated by the remaining variables,
+using $w_i=D=g$ for the gcd $g$ of the residual exponents. Therefore the
+sets of variables occurring in its irreducible factors partition
+the variables. The partition is invariant under $S_s$, so it is
+either trivial or consists of singletons. The latter would give
+homogeneous univariate factors and hence a coordinate divisor,
+which is impossible.
+
+In rank $r\ge4$, assuming the theorem in rank $r-1$, the two
+normalized shapes for $C,A$ in the $\mathbf y$ variables are
+\[
+ (\lambda_1-\lambda_{r-1},\ldots,\lambda_{r-1}-\lambda_{r-1}),
+ \qquad(\lambda_2,\ldots,\lambda_r).
+\]
+Unless these coincide, the nonunit Laurent polynomials among $C,A$
+are irreducible and pairwise nonassociate, with at least one nonunit.
+Indeed after removal of their monomials they have no coordinate
+factor and their supports identify their shapes. Their divisors
+remain reduced with no common component after $y_i=x_i^{w_i}$,
+since this is a finite \'etale surjective map of tori. Thus $P$ has
+a simple zero or pole. Equality of the two shapes means that every
+difference $\lambda_i-\lambda_{i+1}$ is $\lambda_{r-1}$, necessarily
+$1$ by normalization.
+
+If there is only one positive difference then $a=1$. For $r=3$
+one of $C,A$ is a monomial and the other is $y_1+y_2$. Thus in
+every rank the sum calculation gives the entire cyclic group for
+this case, subject only to the lower-rank induction just explained.
+
+\section{Two positive differences}\label{ms:two}
+
+We first take
+\[
+ \lambda=(a,\underbrace{b,\ldots,b}_{m},0),\qquad
+ c=a-b,\qquad \gcd(b,c)=1,\qquad m\ge1.
+\]
+We may assume $c\ge b$, since inverting all coordinates and
+multiplying by a monomial exchanges $b,c$ and inverts the roots.
+After dividing $f$ by $\prod_{i=1}^{m+1} y_i^b$, its trinomial is
+\[
+ L T^a+M T^b+R,\qquad
+ L=\sum y_i^{-b},\qquad R=\sum y_i^c,\qquad
+ M=LR-\sum y_i^{c-b}.
+ \tag{1}\label{ms:tri}
+\]
+We first work over $\C(\mathbf y)$.
+
+\subsection{Local permutations}
+
+With $LMR\ne0$ there is a multiple root exactly on
+\[
+ \mathcal D=a^a L^b R^c+(-1)^{a-1} b^b c^c M^a=0 .
+ \tag{2}\label{ms:disc}
+\]
+Indeed a multiple root must satisfy
+$T^c=-bM/(aL)$ and $T^b=-aR/(cM)$. Coprimality gives the condition
+and uniqueness, and that root is exactly double since the nonzero
+critical points are simple. On any parameter disk where
+$\mathcal D$ has a zero of odd order with $LMR\ne0$, a small loop
+induces a transposition. To see this, the product of the critical
+values over the $c$ nonzero critical points equals
+$\mathcal D/(a^aL^b)$, by substitution of $T^c=-bM/(aL)$.
+Only one such value vanishes. Near that critical point the trinomial
+is the critical value plus the square of an analytic local coordinate,
+by factoring the double zero of the difference and taking the
+square root of its analytic unit. Odd order exchanges the two roots.
+
+We exhibit such a disk in every case.
+For $m=1$ put $(y_1,y_2)=(t,1)$ and multiply \eqref{ms:tri} by
+$t^b$. Its three coefficients are now
+\[
+ L_1=1+t^b,\qquad M_1=1+t^a,\qquad R_1=t^b(1+t^c).
+\]
+For even $a$ the expression \eqref{ms:disc} with these coefficients
+has opposite signs at $t=0$ and $t=1$.
+For odd $a$ one has $c>b$. Substitute $t=e^{i\theta}$ and remove
+the common factor $2^a e^{i a^2\theta/2}$. The resulting real expression
+\[
+ a^a\cos(b\theta/2)^b\cos(c\theta/2)^c+
+ b^b c^c\cos(a\theta/2)^a
+\]
+is positive at zero and negative at $\pi/c$, since $c<a<2c$.
+An interior sign change in either calculation gives the required
+zero. Neither $L_1$ nor $R_1$ vanishes in the open interval, and
+\eqref{ms:disc} then precludes $M_1=0$ at that zero.
+
+Suppose $m\ge2$ and $c>b$. Take $y_{m+1}=t^{-1}$ with $t$ small.
+Vary the first $m$ variables holomorphically near nonzero constants
+so that
+$\sum_{i=1}^m y_i^{-b}=z t^b$ for $z$ in a fixed bounded disk.
+This is possible near a zero of that sum by the implicit function
+theorem, or by taking $m-1$ coordinates equal to one and solving
+for the last. Then $L=(z+1)t^b$, $t^cR\to1$,
+$t^{c-b}M\to z$ locally uniformly. Consequently
+\[
+ t^{c^2-b^2}\mathcal D\longrightarrow
+ a^a(z+1)^b+(-1)^{a-1} b^b c^c z^a .
+\]
+This limiting polynomial has a simple zero away from $0,-1$.
+In fact the logarithmic derivative of $(z+1)^b/z^a$ has a unique
+simple zero at $-a/c$, so at most one root is multiple and it is
+at most double. The degree is $a\ge3$. Taking the disk about a
+simple zero and fixing $t\ne0$ sufficiently small gives a simple
+zero of \eqref{ms:disc} with $LMR\ne0$.
+
+In the remaining case $m\ge2$, $b=c=1$, put $j=m+1$ and $u=LR$.
+Then $\mathcal D=4u-(u-j)^2$, with distinct nonzero roots
+$j+2\pm2\sqrt{j+1}$ as a polynomial in $u$. Fixing all but one
+coordinate $y$ generically, we have
+$u=1+vw+v y+w/y$, where $v,w$ are the sums of the reciprocals
+and of the values of the fixed coordinates. The two branch values
+$(1\pm\sqrt{vw})^2$ avoid those two roots since $vw$ is nonconstant
+in the fixed coordinates. This gives a simple zero with $LMR\ne0$.
+
+All these transpositions survive arbitrary powers of the parameter
+coordinates since the local disks are in the torus. They also lift
+through $T=Z^D$ to permutations with sum zero. Indeed every root
+on the small disk stays finite and nonzero, and $P$ has an analytic
+$D$th root there.
+
+\subsection{Transitivity in the trinomial case}
+
+When $b=c=1$ the transposition already suffices. Suppose $c>b$.
+It will be convenient to use $f$ before division in \eqref{ms:tri}.
+Its leading and constant coefficients are
+\[
+ A=\left(\prod_i y_i^b\right)L,\qquad
+ C=\left(\prod_i y_i^b\right)R .
+\]
+At every irreducible component of $A=0$, the local permutation at
+a generic point includes all the divergent roots in a single cycle
+of length at least $c$. Here and below the local calculation can be
+made on a disk transverse to that component.
+
+To check this for $m\ge2$, $\sum y_i^k$ is irreducible for every
+$k>0$. Viewed in the last variable it is Eisenstein at any simple
+irreducible divisor of the sum in the other variables, which is
+squarefree by its partial derivatives. Thus $L$ is irreducible in
+the Laurent ring and $A$ is irreducible in the polynomial ring,
+since $A$ has no coordinate factor. Neither $R$ nor
+$\sum y_i^{c-b}$ is associated to $L$ in the Laurent ring.
+Indeed their supports are positive coordinate simplices, while
+that of $L$ is a negative coordinate simplex, and these cannot be
+translates when the number of variables is at least three. For
+example, the number of terms with maximum exponent in any given
+variable is one for the positive simplex and $m$ for the negative
+one. Hence $M,R$ are units at a generic zero of $L$.
+There are then $c$ divergent roots forming a $c$-cycle, and $b$
+simple finite nonzero roots. This follows by putting $L=s^c$ and
+$T=s^{-1}W$ in \eqref{ms:tri}. At $s=0$ the scaled equation has
+$c$ distinct nonzero solutions $W^c=-M(0)$, permuted cyclically
+when $s$ changes by a primitive $c$th root of unity.
+
+For $m=1$ the roots of $L_1$ are simple. All three coefficients
+cannot vanish there. If $M_1\ne0$, the same calculation gives the
+$c$-cycle at infinity, even when $R_1=0$. If $M_1=0$, then
+$R_1\ne0$ and putting $L_1=s^a$, $T=s^{-1}W$ instead gives one
+$a$-cycle at infinity, since $M_1$ vanishes at least to first order
+in $L_1$. These calculations also show that $f$ is primitive in
+the polynomial ring in the $y_i$.
+
+Suppose $f$ has a proper factorization over $\C(\mathbf y)$.
+The divergent cycle at any one component belongs to a single
+irreducible factor. As $c>a/2$, some other irreducible factor $H$
+has degree $1\le k\le b$ in $T$. We may take $H$ in the ordinary
+polynomial ring by Gauss's lemma. It is homogeneous because $f$ is.
+No root of $H$ can be divergent at any component of $A$, by the
+same cycle count. Its leading coefficient in $T$ is therefore
+constant. Otherwise a prime divisor of that coefficient divides
+$A$, and boundedness of all roots of $H$ forces all its coefficients
+to vanish along that prime divisor, contradicting irreducibility.
+Thus $H$ has total degree $k$ and can be made monic in $T$.
+By symmetry the same argument in each variable shows it has a
+nonzero pure power of degree $k$ in every variable. Here an
+irreducible factor cannot be independent of a variable, since $f$
+is primitive in that variable.
+
+For $m\ge2$ the polynomial $H(\mathbf y,0)$ divides $C$.
+It has degree at most $b<c$, and $R$ is irreducible of degree $c$.
+This forces $H(\mathbf y,0)$ to be a monomial, contrary to the
+presence of the pure powers.
+
+For $m=1$ the constant term of $H$ has a zero at some ratio
+$t=y_1/y_2$ satisfying $t^c=-1$, since it has both pure powers.
+At every such ratio the roots tending to zero form a single cycle
+of length at least $b$. This is the calculation at infinity above
+applied after inversion, or follows directly from $R_1$ having
+a simple zero. Thus $k=b$. There is only one irreducible factor
+of total degree at most $b$, since the factor carrying the
+divergent cycle has $T$-degree at least $c$.
+It follows that $H$ is symmetric and rational after normalization.
+Indeed permutations act by scalars, necessarily one by evaluation at
+$(1,1,1)$, where $f\ne0$. The same uniqueness with a fixed monic
+normalization gives rationality under automorphisms of $\C$ over
+$\Q$.
+
+The polynomial $J(t)=H(t,t,1)$ has degree exactly $b$, since
+$H(1,1,0)\ne0$ by $C(1,1)\ne0$, and $J(0)=1$.
+It divides $1+t^c+t^a$, by evaluating $f$ on the same diagonal.
+We recall the short reciprocal argument for this trinomial
+\cite{Ljunggren,Tverberg}. Write $p=1+t^c+t^a=J K$, and
+$J^*(t)=t^{\deg J}J(1/t)$, with the same convention for the other
+polynomials. Both factors are integral by their constant terms and
+Gauss's lemma. For $B=J^*K$, the identity $BB^*=pp^*$ gives
+sum of squares of the coefficients equal to $3$ by the middle
+coefficient, while $B(1)=3$. Therefore $B=1+t^u+t^a$ with
+$0<u<a$. Comparing the other coefficients gives
+$\{u,a-u\}=\{b,c\}$. Consequently $J$ or $K$ is reciprocal.
+
+Any reciprocal divisor divides $\gcd(p,p^*)$. A common root $\xi$
+satisfies $\xi^{c-b}=1$ and $1+\xi^b+\xi^{2b}=0$. Since
+$\gcd(b,c)=1$, it is a primitive cube root. The common roots
+are simple in the gcd by the difference $p-p^*$.
+If $c=2$ then $b=1$ and there are no such roots. Otherwise
+$\deg K=c>2$, so $J$ is reciprocal and necessarily
+$b=2$, $J=1+t+t^2$. A symmetric monic quadratic in three variables
+has diagonal
+$1+2\eta t+(2+\eta)t^2$ for a constant $\eta$, which cannot
+equal this $J$. This contradiction proves transitivity.
+
+\subsection{Symmetric group and kernel of block rotations}
+
+Assume $c>b$. If $m\ge2$ we have a $c$-cycle. If $m=1$ and
+$b>1$, choose a primitive $2b$th root for $t$. The coefficient
+$L_1$ vanishes but $M_1,R_1$ are nonzero by coprimality,
+again giving a $c$-cycle. The same holds for $m=b=1$ and $c$
+odd at $t=-1$, where $R_1$ also vanishes and the one remaining
+root is fixed. A transitive group containing a $c$-cycle with
+$c>a/2$ and $\gcd(a,c)=1$ is primitive. In a nontrivial block
+system the cycle could not lie within a single block, and any
+block meeting its support would then be moved and consist entirely
+of points of that support. The block size would divide both $a$
+and $c$. Since we also have a transposition, the group is $S_a$.
+Indeed the graph of all conjugate transpositions has connected
+components forming invariant blocks, and the transpositions of a
+connected graph generate the symmetric group.
+
+For $m=b=1$ and $c$ even, the choice $t=-1$ gives an $a$-cycle.
+After scaling the spectral coordinate by $y_2$ the equation
+depends only on $t=y_1/y_2$. At every point of the $t$-sphere
+other than $-1$ the local monodromy is trivial or a transposition.
+This follows from \eqref{ms:disc} where the coefficients are nonzero.
+At a zero of $R_1$ the other two coefficients are nonzero and
+$b=1$, so all roots are simple. The same holds at a zero of
+$M_1$ other than $-1$. The point at infinity is equivalent to
+$t=0$ by symmetry and homogeneity. The product relation for loops
+around the punctures of the sphere now expresses the $a$-cycle as
+a product of the other local permutations. Thus the transitive
+group is generated by transpositions and is $S_a$.
+
+This proves the projected assertion before the powers $w_i$.
+Their introduction only restricts $S_a$ to a normal subgroup
+with abelian quotient, since $\C(\mathbf x)/\C(\mathbf y)$
+is abelian Galois. A transposition survives by the interior disk
+construction, so the projected group remains $S_a$.
+
+Except for $m=b=c=1$, choose a simple zero of $R$ with $L,M\ne0$ in the torus.
+For $m\ge2$ the argument using the two simplices gives such
+a zero, since $R$ does not divide $\sum y_i^{c-b}$ when $c>b$,
+and when $c=b=1$ this last sum is a nonzero constant.
+For $m=1$ and $c>b$ use a primitive $2c$th root for $t$.
+Such a divisor is preserved locally by the parameter powers.
+Around it the $b$ small roots of \eqref{ms:tri} have the form
+$s$ times analytic units in $s$, with $s^b=R$. The other $c$
+roots are finite, nonzero and simple. Going around $b$ times
+therefore gives a pure translation of $+1$ on the $b$ small
+blocks and zero on the others, since the small roots wind around zero once and the other roots have zero winding. Its conjugates give all differences
+by subtraction since $1\le b<a$. Also $P$ has a simple zero there.
+For $m=1$, $b=c=1$, the point $t=-1$ has one root with a simple
+zero and one with a simple pole. A single loop supplies the
+translation $(1,-1)$, and the staircase product was computed in
+Section~\ref{ms:prod}. In all cases Lemma~\ref{ms:sum} proves the
+geometric assertion for the shape of \eqref{ms:tri}.
+
+\section{Intervals of consecutive differences}\label{ms:interval}
+
+Write $k_i=\lambda_i-\lambda_{i+1}$ for $1\le i<r$.
+At positive real parameter points with
+\[
+ y_{i+1}/y_i<\epsilon\qquad(1\le i<r-1)
+ \tag{3}\label{ms:scales}
+\]
+for sufficiently small $\epsilon$, the $a$ roots of $f$ are
+partitioned into sets $R_i$ of size $k_i$, with $R_i$ empty when $k_i=0$.
+Their labels $j\in\Z/k_i\Z$ are given by the approximations
+\[
+ T/y_i=\exp((2j+1)\pi\mathrm i/k_i)+o(1)
+ \quad\text{as }\epsilon\longrightarrow0 .
+ \tag{4}\label{ms:labels}
+\]
+Similarly the roots of $F$ above $R_i$ have labels modulo $Dk_i$
+by replacing $T/y_i$ by $Z/y_i^{1/D}$ and $k_i$ by $Dk_i$
+in \eqref{ms:labels}. The projection is reduction of the labels
+modulo $k_i$.
+
+When $k_i>0$, put $T=y_i W$. The two dominant monomials
+are obtained by assigning the exponents in decreasing order of the
+scales, with the exponents at $y_i,T$ interchangeable. After
+division by the common scale factor their sum is
+$W^{\lambda_{i+1}}(W^{k_i}+1)$. Every other distinct monomial,
+after removing its $W$ power, is smaller by a factor at most
+$\epsilon$. Indeed an inversion across different scales can be
+exchanged to increase its coefficient by at least $1/\epsilon$.
+Thus the convergence to this binomial on compact $W$ sets is
+uniform. Small disjoint disks around its simple nonzero roots give
+\eqref{ms:labels} by Rouch\'e's theorem. The scales separate the
+different sets, and $\sum k_i=a$ exhausts the degree. The powered
+calculation follows by taking $D$th roots. In particular these
+polynomials are generically separable. The parameter region of
+positive $x_i$ satisfying \eqref{ms:scales} is connected, by taking
+logarithms. Within it the labels continue without permutation.
+
+\begin{lem}\label{ms:embedding}
+Take $i<j$ with $k_i,k_j>0$, put
+\[
+ d=\gcd(k_i,\ldots,k_j),\qquad
+ \eta=\big((\lambda_l-\lambda_{j+1})/d\big)_{l=i}^{j+1}.
+\]
+The geometric group of
+\[
+ m_\eta\big(x_i^{d w_i},\ldots,x_j^{d w_j}, Z^{dD}\big)
+ \quad\text{over }\C(x_i,\ldots,x_j)
+ \tag{5}\label{ms:intervalpoly}
+\]
+occurs in $\Gamma$ on the lifts of $\bigcup_{l=i}^j R_l$, fixing
+every other root of $F$. At the level of the $T$ roots, the transported blocks
+of size $d$ corresponding to $T^d$ in the limit are, within each nonempty $R_l$, the classes
+of labels modulo $k_l/d$.
+\end{lem}
+\begin{proof}
+Take a positive, sufficiently separated base point for the interior
+parameters $x_i,\ldots,x_j$. Choose finitely many based loops for
+the group of \eqref{ms:intervalpoly}. They can avoid the zero loci
+of all monomial symmetric polynomials in $y_i,\ldots,y_j$ with
+exponents drawn from $\lambda$. This follows by the monodromy
+description on a smaller open set. At positive points all these sums
+are nonzero.
+
+Along these loops fix all exterior $y_l$ positive, tending to
+infinity at successively separated scales on the left and to zero
+at successively separated scales on the right. For example take
+$y_l=\rho^{l-i}$ for $l<i$ and $y_l=\rho^{l-j}$ for $l>j$ as
+$\rho\to0^+$. For bounded $Z$ the dominant assignments put
+$\lambda_1,\ldots,\lambda_{i-1}$ on the left and
+$\lambda_{j+2},\ldots,\lambda_r$ on the right in order.
+After removing this common exterior factor, the limit is
+\[
+ (y_i\cdots y_j Z^D)^{\lambda_{j+1}}
+ m_\eta(y_i^d,\ldots,y_j^d,Z^{dD}).
+\]
+The convergence is uniform on the loops and on compact $Z$ sets
+by the same inversion argument as for \eqref{ms:labels}.
+Repeated exponents introduce no multiplicity, since each distinct
+assignment occurs just once.
+
+At an exterior scale $y_l$ with $k_l>0$, set $Z=y_l^{1/D}W$.
+The dominant terms again allow both orders on the tie at
+$y_l,Z^D$. They also allow all assignments of the exponents
+belonging to the interior parameters, which form one group of
+comparable scales. After division by the exterior scale factor,
+the limit is
+\[
+ H(y_i,\ldots,y_j)\, W^{D\lambda_{l+1}}(W^{D k_l}+1)
+\]
+for a monomial symmetric polynomial $H$ avoided by the loops.
+In particular its nonzero root locations are constant and simple.
+They continue in disjoint small disks, so each exterior root is
+fixed.
+
+For the interior roots, simplicity and nonvanishing along the
+compact loops give a uniform positive separation from zero and
+between distinct roots. Rouch\'e's theorem in disjoint disks along
+their continuations therefore gives the same permutations for all
+sufficiently small $\rho$. At the initial point the interior
+approximations have precisely the labels in \eqref{ms:labels},
+as is seen by first separating the interior scales and then
+taking $\rho$ small. This proves the subgroup inclusion. Different
+intervals may require different choices of base point. Connecting
+them within \eqref{ms:scales} respects every label, so all these
+inclusions hold with one common labeling.
+
+Finally $T\mapsto\zeta_d T$ is the cyclic action within a
+$T^d$ block in the limit. It shifts the label in $R_l$ by
+$k_l/d$. Equivalently $Z\mapsto\zeta_{dD}Z$ shifts the lifted
+label in $R_l$ by $k_l/d$. This proves the block assertion and
+also identifies the $D$-fold projection in the inclusion.
+\end{proof}
+
+\section{Proof for every rank}\label{ms:induction}
+
+We induct on $r\ge3$. In rank three Section~\ref{ms:prod}
+and Section~\ref{ms:two} give all cases. Assume the geometric
+theorem in lower ranks. Denote the positive differences by
+$k_{i_1},\ldots,k_{i_s}$ in order. For $s=1$ we already proved
+the result. For $s\ge2$ let us describe how a subgroup from
+Lemma~\ref{ms:embedding} acts when its lower-rank group is known.
+
+The roots over the interval are in packets of size $dD$,
+projecting to packets of size $d$ on the $T$ roots.
+There are $(\lambda_i-\lambda_{j+1})/d\ge2$ packets.
+The lower-rank formula permits all packet permutations with
+zero shifts in compatible labels, and every tuple of packet
+rotations whose shifts sum to zero. These assertions hold even
+in the staircase case. They have the following consequences.
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item On the $T$ roots the subgroup is transitive on the union
+of its packets. A rotation on one packet can be compensated
+by the opposite rotation on a second packet.
+\item A swap of two packets with zero shifts induces a product
+of $d$ transpositions on the $T$ roots and fixes the other
+packets pointwise. Its sum $s(\gamma)$ in the global $D$-fold
+action is zero. Indeed in each of the two packets of size $dD$
+choose representatives of its $D$-blocks with indices
+$0,\ldots,d-1$ in the compatible labels. The swap permutes
+these representatives, so fixes their product.
+\item Rotations by $d$ and $-d$ on two packets of size $dD$ give
+a pure translation on the $D$-blocks with vector
+$\mathbf1_{B_1}-\mathbf1_{B_2}$ for the two projected packets.
+This uses the identity $\zeta_{dD}^{d}=\zeta_D$.
+\end{itemize}
+
+First suppose $s=2$. If the two endpoint exponents each occur only once,
+Section~\ref{ms:two} applies. Otherwise take the proper interval
+$[i_1,i_2]$. Its gcd is one and its roots are all the roots.
+The three preceding assertions give the projected $S_a$, an odd
+lift of sum zero, and all differences of pure translations.
+Section~\ref{ms:prod} proves the geometric conclusion.
+
+Suppose $s\ge3$. Use the intervals $[i_1,i_{s-1}]$ and
+$[i_2,i_s]$, of gcds $d$ and $e$. These are proper intervals
+so both groups are available by induction. The integers $d,e$
+are coprime because the gcd of all differences is one. Write
+\[
+ X=R_{i_1},\qquad
+ Y=\bigcup_{\ell=2}^{s-1}R_{i_\ell},\qquad Z_0=R_{i_s}.
+\]
+The two groups on $T$ act transitively on $X\cup Y$ and
+$Y\cup Z_0$, respectively, fixing the complements pointwise.
+In a common cluster $R_l\subseteq Y$, a $d$-packet and an
+$e$-packet have at most one point in common. Indeed, by
+Lemma~\ref{ms:embedding} the difference of labels of any two
+common points is divisible by both $k_l/d$ and $k_l/e$,
+whose least common multiple is $k_l$.
+
+The group generated on $T$ is transitive and primitive. To see
+primitivity, consider an invariant equivalence relation. If a
+class meets two of $X,Y,Z_0$, the transitivity and fixed-point
+statements force it to contain the entire set. For instance if
+it meets $X$ and $Y$, the right subgroup fixes a member in $X$
+and sends the member in $Y$ throughout $Y\cup Z_0$. Now the left
+subgroup fixes a member in $Z_0$. The other cases follow by
+the same two actions. In a proper relation a class in $Y$ lies
+in just one $d$-packet. Otherwise the left subgroup could swap
+one of its packets with a packet in $X$ while fixing another
+member of the class, an impossibility. Likewise the class lies in
+one $e$-packet and is therefore a singleton. Transitivity finishes
+the proof of primitivity.
+
+If $d=1$ or $e=1$ we have a transposition, which together with primitivity suffices as in Section~\ref{ms:two}. Otherwise fix $y\in Y$.
+Rotate its $d$-packet by one step and compensate on a packet in $X$.
+Rotate its $e$-packet by one step and compensate on a packet in $Z_0$.
+The supports of these permutations meet exactly at $y$. Their
+commutator is a three-cycle, since for permutations $\alpha,\beta$
+with that support condition, $\alpha\beta\alpha^{-1}\beta^{-1}$
+cycles $y,\alpha(y),\beta(y)$ and fixes everything else.
+
+A primitive permutation group containing a three-cycle contains
+the alternating group. Here is an elementary argument. The
+supports of all conjugates form a connected hypergraph since the
+components are invariant blocks. Starting with one triple,
+one obtains the alternating group on the growing union. A new
+triple sharing two old points suffices by transitivity of the
+alternating group on unordered pairs and inversion of cycles.
+If a triple shares just one point, conjugate by the old alternating
+group to replace that point with another old point. Multiplying
+one cycle by the inverse of the other gives a triple with two old
+points and one new point, reducing to the previous step.
+This proves the assertion. Since at least one of $d,e$ is odd,
+a packet swap also supplies an odd permutation with sum zero.
+Thus the projected group is $S_a$ in all cases.
+
+Finally take the pure translation
+$\mathbf1_{B_1}-\mathbf1_{B_2}$ from the left interval.
+There is a point outside it, in $Z_0$. Conjugate by a lift of the
+transposition of that point with a point of $B_1$ and subtract.
+This gives a single difference of basis vectors. Conjugation
+by the projected $S_a$ gives all differences.
+Section~\ref{ms:prod} now supplies the sum image and
+Lemma~\ref{ms:sum} gives the claimed group. It is transitive on
+the $aD$ roots since all shifts on a single chosen block can
+be compensated on another when $a\ge2$. This completes the
+geometric induction.
+
+\section{The arithmetic group and constants}\label{ms:arith}
+
+Let $E$ be the splitting field over $\Q(\mathbf x)$.
+Taking ratios of roots in one block shows $\zeta_D\in E$.
+If $h>1$ we are in the staircase case and we can choose
+the $\beta_i$ such that
+\[
+ \Theta^{D/h}=\zeta_{2h}^{\,a}\prod_i x_i^{w_i/h}.
+\]
+Indeed the two sides have equal $h$th powers, and multiplying one
+$\beta_i$ by $\zeta_D$ changes the left side by $\zeta_h$.
+Thus $E$ contains $\Q(\zeta_D,\zeta_{2h}^{\,a})=\Q(\zeta_N)$.
+The same containment for $h=1$ follows from $\zeta_D\in E$.
+
+An arithmetic automorphism restricting to $u$ on $\zeta_N$ sends
+$\beta_i$ to $\zeta_D^{v_i}\beta_{\sigma(i)}$ for some $\sigma$,
+and hence has the affine action in Theorem~\ref{ms:main}.
+For $h>1$ the displayed identity forces
+$\zeta_h^{\sum v_i}=\zeta_{2h}^{a(u-1)}$. This is precisely the
+congruence in the theorem. When $h=1$ the congruence is automatic,
+since $a$ is even or $N$ is even. In general it is well defined
+because $2h$ divides $aN$.
+
+The subgroup fixing $\Q(\zeta_N)$ has at most $a!D^a/h$ elements
+by this bound, and contains the entire geometric group by
+restriction from the complex splitting field. Therefore it equals
+the geometric group, which fixes every algebraic constant in $E$.
+It follows that $E\cap\overline{\Q}=\Q(\zeta_N)$, since the only algebraic constants in $\Q(\zeta_N)(\mathbf x)$ belong to $\Q(\zeta_N)$.
+Restriction onto the cyclotomic group is surjective by normality.
+Each fiber consequently has exactly $a!D^a/h$ permutations,
+which exhausts the allowed choices for its $u$. Distinct automorphisms have distinct actions because the roots generate $E$.
+This proves the arithmetic statement, including the orders.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{atlas}
+K.-H.~Nguyen-Dang, \emph{Polynomial Arithmetic Atlas},
+12 December 2026 edition, family guide
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/monomial-symmetric.html}{Monomial symmetric polynomials},
+especially the chapters on all shapes and on independent coordinate powers.
+\bibitem{Harris}
+J.~Harris, \emph{Galois groups of enumerative problems},
+Duke Math.\ J.\ \textbf{46} (1979), 685--724,
+\href{https://doi.org/10.1215/S0012-7094-79-04635-0}{doi:10.1215/S0012-7094-79-04635-0}.
+\bibitem{Ljunggren}
+W.~Ljunggren, \emph{On the irreducibility of certain trinomials and quadrinomials},
+Math.\ Scand.\ \textbf{8} (1960), 65--70,
+\href{https://doi.org/10.7146/math.scand.a-10593}{doi:10.7146/math.scand.a-10593}.
+\bibitem{Tverberg}
+H.~Tverberg, \emph{On the irreducibility of the trinomials
+$x^n\pm x^m\pm1$}, Math.\ Scand.\ \textbf{8} (1960), 121--126,
+\href{https://doi.org/10.7146/math.scand.a-10599}{doi:10.7146/math.scand.a-10599}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,843 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{173F52}
+\hypersetup{pdftitle={Galois groups of quadratic-trace Lucas polynomials, Stern subsequences and related norms},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Lucas polynomials and Galois groups}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sq}{\times 2}
+\newcommand{\cb}{\times 3}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}
+Galois groups of quadratic-trace Lucas\\[3pt]
+polynomials, Stern subsequences\\[3pt]
+and related norms\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+We give the permutation groups of two Lucas sequences at all indices and all integral shapes $a\ge-1$.
+A formula using relative fields of degree at most six over a real cyclotomic field describes every lift and gives the order. For $a=-1,0$ we determine the nonabelian part uniformly, leaving only ordinary square classes in the real cyclotomic field. This includes the alternating octal Stern polynomials. At powers of two greater than one, the second sequence has the full wreath product for every $a=0$ or $3\nmid a$. We also prove full wreath products at explicit progressions of odd primes for the first sequence. The proof separates cyclotomic signatures using an elementary trigonometric estimate and treats coincidences of cubic resolvents by their action on Klein four groups. We also give the groups for two families of norms from arbitrary totally real coefficient fields and a closed classification for $(X^4+1)^2-mX^6$ at all integers $m$.
+\end{abstract}
+
+\section{Statements and scope}\label{start}
+Put $A_a(X)=X^2+aX+1$, and define the two polynomial sequences by
+\[
+ U_0=0,\quad U_1=1,\qquad V_0=2,\quad V_1=A_a,\qquad
+ W_{k+1}=A_a W_k-X^3 W_{k-1}.
+\]
+For the group statements $a$ is an integer with $a\ge-1$ and $k\ge1$. The constant $V_0=2$ has trivial group and we omit the zero polynomial $U_0$. A superscript $(a)$ indicates the choice of shape where necessary.
+All groups are over $\Q$ unless a base field is specified. We describe permutation groups, including the simultaneous action on different factors. Repeated roots are counted once for the action. Constant nonzero polynomials have trivial group.
+
+For $d\ge3$ write $K_d=\Q(\zeta_d+\zeta_d^{-1})$, $\delta_d=\varphi(d)/2$ and
+\[
+ S_d=\{2+\zeta_d^j+\zeta_d^{-j}:j\in(\Z/d\Z)^\times/\{\pm1\}\}.
+\]
+Symmetric and alternating groups will be denoted by $\mathfrak S_j,\mathfrak A_j$. Define
+\[
+ P_{a,s}(X)=A_a(X)^2-sX^3,\qquad B_{a,d}=\prod_{s\in S_d}P_{a,s}.
+\]
+Then for $k\ge1$
+\begin{align}
+ U_k^{(a)}&=A_a^{[2\mid k]}\prod_{d\mid k,\ d\ge3}B_{a,d},
+&
+ V_k^{(a)}&=A_a^{[2\nmid k]}\prod_{\substack{d\mid 2k,\ d\nmid k\\ d\ge3}}B_{a,d}.
+\label{factor}
+\end{align}
+Indeed for the characteristic roots $\lambda,\mu$, one has
+$\lambda/\mu+\mu/\lambda+2=A_a^2/X^3$. Grouping the roots of unity by order in $(\lambda^k-\mu^k)/(\lambda-\mu)$ gives the first identity, and $U_{2k}=U_kV_k$ gives the second. Equivalently, a pair $\zeta,\zeta^{-1}$ contributes
+$(\lambda-\zeta\mu)(\lambda-\zeta^{-1}\mu)=A_a^2-(2+\zeta+\zeta^{-1})X^3$.
+
+The irreducibility theorem in \cite{LucasAtlas} gives, for $a\ge-1$, exactly one exceptional block,
+\[
+ B_{-1,3}=(X-1)(X^3-2X^2+X-1).
+\]
+All other $B_{a,d}$ are irreducible. The quadratic $A_a$ is irreducible except at $a=2$, when it is $(X+1)^2$. The Atlas records irreducibility separately from the undetermined groups of these sequences. We include a proof of the factor statement in Section~\ref{rel}. We use the coefficient ranges and normalizations of \cite{LucasAtlas,NormAtlas,OctAtlas}, which are also the sources of the factorization results for the related families.
+
+\begin{thm}[All shapes and indices]\label{all}
+Take any $a\ge-1$ and any $U_k^{(a)},V_k^{(a)}$ or $B_{a,d}$ as above. Take the set of distinct quartics in \eqref{factor} or in the indicated block. Let $K$ be the compositum of the corresponding $K_d$, with $K=\Q$ for the empty set. The data for the group are the cubics and radicands
+\begin{equation}\label{data}
+ R_{a,s}(Z)=(Z-a)(Z^2-4)-s,\qquad u_v=v^2-4\quad(R_{a,s}(v)=0),
+\end{equation}
+together with $a^2-4$ if $A_a$ occurs and $a\ne2$.
+The action is exactly the one in Theorem~\ref{action}, on the four labels in \eqref{labels} for each quartic and the usual quadratic labels for $A_a$. Its order is
+\begin{equation}\label{order1}
+ [K:\Q]\, 2^{b+h+\sum_\lambda t_\lambda}\,3^r .
+\end{equation}
+The ranks $b,h,r,t_\lambda$ are given in Sections~\ref{two}--\ref{klein}. They are computed by factoring cubics over $K$, testing square and cube classes in extensions of $K$ of degree at most six and doing linear algebra. The formula holds simultaneously for any finite list of these inputs with the same base field rule, identifying duplicate quartics. In simultaneous actions the root labels may be kept separately for each input. Equal roots must have equal images, as guaranteed by the field construction.
+\end{thm}
+
+The group of $K$ is explicit. For $N$ the least common multiple of the indicated orders $d$ it is the image of $(\Z/N\Z)^\times$ in
+$\prod_d (\Z/d\Z)^\times/\{\pm1\}$. On $s=2+\zeta_d^j+\zeta_d^{-j}$ the exponent is multiplied by the indicated unit. Every $s$ belongs to the target splitting field since $s=A_a(x)^2/x^3$ for any root $x$ of the corresponding quartic. The relative tests in Theorem~\ref{all} do not require the splitting field of a product of large degree. The number of tests may grow exponentially.
+
+\begin{thm}[Two uniform shapes]\label{two-shapes}
+For $a=-1$ or $a=0$, the following more explicit answer works for every index, including reducible members. It also works simultaneously within either shape.
+\begin{enumerate}
+\item Treat $B_{0,6}$ separately as below. On every other block the four-root permutations above a given $\gamma\in\Gal(K/\Q)$ are unrestricted except for the signs in (2) below and one fixed root. Namely, the root $1$ in $B_{-1,3}$ is fixed. Its other three roots have the indicated sign and otherwise arbitrary permutation.
+\item For each of these quartics put
+\begin{equation}\label{signed}
+ \Delta_{-1}(s)=144-140s-27s^2,\qquad
+ \Delta_0(s)=256-27s^2.
+\end{equation}
+The sign of the permutation from the quartic $s$ to the quartic $\gamma s$ is the sign of the lift on $\sqrt{\Delta_a(s)}$ relative to the chosen square root at $\gamma s$. Order the roots using the Vandermonde equal to $s\sqrt{\Delta_a(s)}$. Include also the sign on $\sqrt{a^2-4}$ when $A_a$ occurs. All these square-root signs obey precisely the ordinary square-class rule over $K$ in Section~\ref{rel}.
+\item If $B_{0,6}$ occurs, include $13,-3$ among the radicands. Its three $v$-labels are $-1,(1\pm\sqrt{13})/2$. Use the radicals
+\[
+ w_0=\sqrt{-3},\qquad w_\pm^2=(\pm\sqrt{13}-1)/2,\qquad w_0w_+w_-=3.
+\]
+If $\sqrt{13}\in K$, include $w_\pm^2$ in the ordinary square-class rule as well. Otherwise the sign of the image of $w_+$ over the given image of $\sqrt{13}$ is free, with $w_-$ then fixed by the product. Use \eqref{labels} for the four-root action in this block.
+\end{enumerate}
+Thus if $m$ is the number of quartics other than $B_{-1,3},B_{0,6}$, $e$ indicates the presence of $B_{-1,3}$, $b$ is the rank of the displayed ordinary square classes, and $\epsilon$ indicates that $B_{0,6}$ occurs with $\sqrt{13}\notin K$, the order is
+\[
+ \boxed{[K:\Q]\,12^m\,3^e\,2^{b+\epsilon}.}
+\]
+\end{thm}
+In this theorem each ordinary square-class test is solely in $K$. Sections~\ref{res}--\ref{separate} prove the uniform assertion. Section~\ref{wreath} proves full wreath product criteria and Section~\ref{stern} gives the Stern applications. Section~\ref{norm} treats norms with arbitrary totally real coefficients. Section~\ref{oct} gives an integer test for every member of the octic family, without class computations in number fields. The finite checks of Sections~\ref{res}--\ref{wreath} are reproducible from the printed instructions. A companion script \texttt{Lucas\_check.py} implements them with integer and rational arithmetic.
+
+\section{Quartic labels and cyclotomic blocks}\label{rel}
+Use $K$ for a number field for the moment. Allow $a\in K$ and $s\in K^\times$. Suppose the cubic $R=R_{a,s}$ has distinct roots. Its discriminant is
+\[
+ \Delta=16(a^2-4)^2-4a(a^2-36)s-27s^2.
+\]
+Direct expansion gives $\disc P_{a,s}=s^2\Delta$.
+Choose a square root $t$ of $s$ and put $Q_{a,t}(Y)=Y^4-tY^3+aY^2+1$.
+The roots of $P_{a,s}$ are the squares of the roots of $Q_{a,t}$. The inverse correspondence for a fixed $t$ is $y=A_a(x)/(tx)$, as follows by substitution. No two roots of $Q_{a,t}$ are opposites.
+
+\begin{lem}[Four-root action]\label{lab}
+The splitting field of $P_{a,s}$ over $K$ equals
+\[
+ K\bigl(v,\sqrt{v^2-4}: R(v)=0\bigr).
+\]
+The four distinct roots are indexed by the four sign choices
+\begin{equation}\label{labels}
+ w_v^2=v^2-4,\qquad \prod_v w_v=s,\qquad
+ x=\frac{2}{\sum_v w_v-a}.
+\end{equation}
+The action transports the $v$-labels and their signed square roots.
+\end{lem}
+\begin{proof}
+Write the four $Y$-roots as $y_1,\ldots,y_4$. The three partitions into pairs give $v=y_i y_j+y_k y_l$. Their cubic is $Z^3-aZ^2-4Z+4a-t^2$, by the elementary symmetric functions. Pair products are already in the splitting field of $P_{a,s}$ since $t^2=s$. Orient each partition by putting the pair containing a chosen $y_i$ first and set $w_v=y_i y_j-y_k y_l$. The square is $v^2-4$, and
+\[
+ \prod_{j\ne i}\big(y_i y_j-(y_i y_j)^{-1}\big)
+ =\Big(\sum_j y_j\Big)^2-\Big(\sum_j y_j^{-1}\Big)^2=s .
+\]
+The first equality follows by expanding with $\prod y_j=1$. Moreover
+\[
+ ty_i=x_i+\frac{1}{2}\sum_v(v+w_v)=x_i+a+x_i^{-1}.
+\]
+Since $\sum v=a$, this proves \eqref{labels}. Changing $i$ flips exactly two signs, giving all four choices because $R(\pm2)=-s\ne0$. This proves the field and action assertions.
+\end{proof}
+
+\paragraph{Square-class rule.}
+For a finite list $c_i\in K^\times$ stable under $\Gamma=\Gal(K/\Q)$, choose $z_i=\sqrt{c_i}$. The order over $K$ is $2^b$ for $b=\dim_{\F_2}\langle[c_i]\rangle$ in $K^\times/K^{\sq}$. Above $\gamma\in\Gamma$, assign either image $z'_i$ squaring to $\gamma c_i$. Retain exactly the choices satisfying
+\begin{equation}\label{sqrt}
+ \prod_i(z'_i)^{e_i}=\gamma\Big(\prod_i z_i^{e_i}\Big)
+ \quad\text{whenever }e_i\in\{0,1\},\ \prod_i c_i^{e_i}\in K^{\sq}.
+\end{equation}
+It is enough to use a basis of the relation space. Indeed one may choose arbitrary images on a square-class basis and express the remaining radicals using these and elements of $K$. For independence, adjoin the basis roots successively. In the preceding multiquadratic field, an element whose square lies in $K^\times$ is an eigenvector for every sign change, hence a $K$-multiple of a single square-root monomial. This proves the degree claim and the lift rule. The same argument works for cube roots over any field containing a primitive cube root of unity.
+
+\subsection*{Irreducibility of the primitive Lucas blocks}
+Here we verify the input from \cite{LucasAtlas}. Take $a\in\Z,\ a\ge-1$, and $t=\xi+\xi^{-1}\ne0$ for a root of unity $\xi$ of order $n\ge3$. Every conjugate of $t$ has absolute value less than two. In $L=\Q(t)$ one has either $t$ a unit or $|\Nm_{L/\Q} t|$ a prime, the latter only when $4\mid n$. Indeed $t=\xi^{-1}(1+\xi^2)$, so its absolute norm in $\Q(\xi)$ is
+$|\Phi_{n/(n,2)}(-1)|^{[\Q(\xi):\Q(\xi^2)]}$. This is the square of its absolute norm in $L$. For odd $m>1$, $\Phi_m(-1)=\Phi_{2m}(1)=1$. For $4\mid m$, $\Phi_m$ is even. For $m=2r$ with $r>1$ odd use $\Phi_m(-1)=\Phi_r(1)$. The evaluations at one follow by induction from $\prod_{e\mid m,e>1}\Phi_e(1)=m$.
+
+Suppose $Q_{a,t}$ factors into two monic quadratics over $L$. At every real embedding, any real roots have the same sign, since $y^4+ay^2+1>0$. Thus the two constant coefficients are totally positive units, say $b,b^{-1}$. With linear coefficients $r,-r/b^2$ comparison gives for $v=b+b^{-1}$
+\[
+ v\ge2,\qquad v-a=(r/b)^2,\qquad t^2=(v-a)(v^2-4).
+\]
+If $a\le1$, then $v<3$ in every embedding, as otherwise the right side is at least ten. Thus $0\le v-2<1$ at every embedding. If $a\ge2$, similarly $0\le v-a<1$. The indicated difference is an algebraic integer, hence zero by the norm, forcing $t=0$.
+
+A root $y\in L$ would be a unit, with $ty=y^2+y^{-2}+a\ge1$ in every embedding. For $t$ a unit this forces $ty=1$, $a=-1$ and $y=t=\pm1$. For $t$ a nonunit the involution $\xi\mapsto-\xi$ induces $\tau(t)=-t$. The root $-\tau(y)$ must coincide with $y$, since two distinct roots would give a quadratic factor. Then $ty$ is fixed by $\tau$ and its norm is a square, contradicting the prime norm. At $a=-1,t=1$ one gets $(Y-1)(Y^3-Y-1)$, and $t=-1$ follows by negation.
+
+For $s\in S_d$ one may take $t=\xi+\xi^{-1}$ with $\xi^2$ a primitive $d$th root. Thus $t^2=s$. Irreducibility of $Q_{a,t}$ implies that of $P_{a,s}$ over $\Q(s)$ by the inverse correspondence. Any $P$-root recovers $s$, which proves the asserted irreducibility of $B_{a,d}$ by degrees. At the exception $a=-1,d=3$ use the displayed factorization in Section~\ref{start}, with the rational-root test for the cubic. In particular the quartics and their resolvents are separable for these inputs.
+
+Different orders give disjoint blocks since a root recovers $s$, and a root of $A_a$ would require $s=0$. It follows that $U_k^{(a)}$ is irreducible exactly at prime $k$ outside $(a,k)=(2,2),(-1,3)$. Likewise $V_k^{(a)}$ is irreducible exactly at the powers of two $k$ including $1$, outside $(a,k)=(2,1)$. Indeed for $k=2^r u$ with $u$ odd the orders dividing $2k$ but not $k$ are precisely $2^{r+1}e$ with $e\mid u$.
+\section{Quadratic layers}\label{two}
+For the group calculation let $K/\Q$ be a finite Galois extension with group $\Gamma$. The input may consist of any finite $\Gamma$-stable lists of the following data:
+\begin{itemize}
+\item radicands $c_j\in K^\times$,
+\item separable monic cubics over $K$,
+\item quartics $P_{a_i,s_i}$ as in Lemma~\ref{lab}, with $s_i\ne0$ and $\Delta_i\ne0$.
+\end{itemize}
+Add the cubic $R_i$ of \eqref{data} for each quartic, keeping its association with that quartic. A cubic added this way will be called attached. Other cubics have no $u_v$-radicals. Duplicate data can either be identified or linked by the class tests. We seek the group over $\Q$ of the field generated by $K$, the indicated square roots and all the roots in the lists.
+
+Here and below $\Delta_i$ denotes the discriminant of cubic $i$. The following computations are made over $K$. Factor each cubic into its irreducible factors. Begin the square-class list $\mathcal D$ with
+\begin{itemize}
+\item the supplied radicands $c_j$,
+\item all $\Delta_i$,
+\item all $u_v=v^2-4$ from $K$-rational roots of attached cubics.
+\end{itemize}
+Denote the span of the classes by $D$, the field obtained by adjoining their square roots by $E$, and its group over $K$ by $H=D^\vee=\operatorname{Hom}(D,\F_2)$. Write $d(\sigma)$ for $\sigma([d])\in\F_2$ when $[d]\in D,\ \sigma\in H$.
+
+Split attached cubics are now fully treated. For a cubic with one linear and one irreducible quadratic factor the cubic roots lie in $K(\sqrt{\Delta_i})$. If attached, it can require more square roots. Let $J$ be precisely the indices of such attached cubics. For $i\in J$ write the three roots as $v_{i,0}\in K$ and $v_{i,+},v_{i,-}$ in either order. Put
+\[
+ z_i=v_{i,+}^2-4,\qquad
+ d_i=(v_{i,+}^2-4)(v_{i,-}^2-4)=\frac{s_i^2}{v_{i,0}^2-4}.
+\]
+The extra sign choice is $h_i^2=z_i$. Use $\sqrt{d_i}=s_i/\sqrt{v_{i,0}^2-4}$, so the other sign is $\sqrt{d_i}/h_i$.
+
+\begin{lem}[The central quadratic calculation]\label{central}
+Form the quadratic functions on $H$
+\[
+ q_i(\sigma)=\Delta_i(\sigma)d_i(\sigma),\qquad
+ h=\dim_{\F_2}\langle q_i:i\in J\rangle.
+\]
+For each member $e$ of a basis of the kernel of
+$\F_2^J\to\operatorname{Fun}(H,\F_2)$, $e\mapsto\sum e_i q_i$,
+one can compute $f_e\in E^\times$ such that
+\[
+ b_e=\prod_i z_i^{e_i}/f_e^2\ \in K^\times.
+\]
+Write $D^+$ for the span of $D$ and all $[b_e]$ in $K^\times/K^{\sq}$ and $b=\dim D^+$. Then, with $E^+=K(\sqrt{D^+})$,
+\begin{align}
+ [E(h_i:i\in J):K]&=2^{b+h},\label{degcentral}\\
+ E^+&=\text{the largest elementary abelian $2$-extension of $K$ in }E(h_i:i\in J).
+ \notag
+\end{align}
+All square-class tests for $b$ are in $K$.
+\end{lem}
+\begin{proof}
+For $e\in\F_2^J$ put $z_e=\prod z_i^{e_i}$ and
+\[
+ a_\sigma=\prod_{i\in J}(\sqrt{d_i}/z_i)^{e_i\Delta_i(\sigma)} .
+\]
+Since $\sigma$ either fixes $z_i$ or replaces it by $d_i/z_i$, one has
+\[
+ a_\sigma^2=\sigma(z_e)/z_e,\qquad
+ a_\sigma\sigma(a_\tau)=(-1)^{B_e(\sigma,\tau)}a_{\sigma\tau},
+ \quad B_e(\sigma,\tau)=\sum_i e_i d_i(\sigma)\Delta_i(\tau).
+\]
+In particular in $E(\sqrt{z_e})/K$ every lift of $\sigma$ squares on the new radical to the sign $(-1)^{\sum e_iq_i(\sigma)}$. The same formula holds if the radical already lies in $E$, since changing the sign of a lift on the radical does not affect its square.
+
+If $\sum e_iq_i=0$, the bilinear form $B_e$ is alternating. In a basis $u_j$ of $H$, the function
+\[
+ \ell\Big(\sum_j x_j u_j\Big)=\sum_{j<k} B_e(u_j,u_k)x_jx_k
+\]
+has polar form $B_e$. Hence $c_\sigma=(-1)^{\ell(\sigma)}a_\sigma$ satisfies $c_{\sigma\tau}=c_\sigma\sigma(c_\tau)$. Choose $f_e\ne0$ solving $\sigma(f_e)=c_\sigma f_e$ by $K$-linear equations on the square-root monomials of $E$. Existence follows directly by taking a nonzero sum $\sum_{\tau\in H} c_\tau^{-1}\tau(y)$. Such a $y\in E$ exists by linear independence of distinct field automorphisms, or by the character table of the square-root monomials. This gives the claimed $b_e$.
+
+Thus $E^+$ is inside $E(h_i:i\in J)$. Over $E^+$ the $z_i$ have exactly the relations $\sum e_i q_i=0$. Indeed the reverse inclusion follows because a square root in $E^+$ forces all lifts of $H$ to square trivially in $E(\sqrt{z_e})$. This proves \eqref{degcentral}. If $\sqrt c$ for $c\in K^\times$ lies in $E(h_i:i\in J)$, the ordinary square-class rule over $E^+$ writes it as an $E^+$-multiple of some $\prod h_i^{e_i}$. Then $E^+(\sqrt c)$ contains $\sqrt{z_e}$ and is elementary abelian over $K$, so once more $\sum e_iq_i=0$ and $\sqrt c\in E^+$. This proves maximality.
+\end{proof}
+
+For the action, enlarge the list with the $b_e$ and their $\Gamma$-translates, which have classes in $D^+$ by maximality. The whole field in \eqref{degcentral} is stable under $\Gamma$ since it is generated by the indicated radical sets including both $v_{i,\pm}$ signs. Choose labels satisfying
+\begin{equation}\label{central-reln}
+ \prod_i h_i^{e_i}=f_e\sqrt{b_e}
+\end{equation}
+for the kernel basis. Such choices always exist: after any choices on $E^+$, the errors of arbitrary initial $h_i$ are signs, removable by solving the independent binary equations on the individual $h_i$-signs. Apply \eqref{sqrt} on $E^+$, then assign either square root to each image of $z_i$, retaining the images satisfying \eqref{central-reln} transformed on both sides. The images are among $\pm h_j,\pm\sqrt{d_j}/h_j$. This gives all lifts by the square-class rule. The equations for $f_e$ use the formal basis indexed by $D$ with multiplication in $K$. In particular this part of the calculation uses no square test in $E$ or $E^+$.
+\section{Cubic layers}\label{three}
+Let $I$ be the set of all cubic indices irreducible over $K$, including those without attached radicals. Adjoin $\omega=(-1+\sqrt{-3})/2$ temporarily, putting $E_0=E^+(\omega)$. For $i\in I$ translate the cubic
+\[
+ R_i(Z)=Z^3+B_iZ^2+C_i Z+D_i
+\]
+by $Z=Y-B_i/3$ to $Y^3+p_iY+q_i$. Write
+\[
+ \beta_i=-3\Delta_i,\qquad
+ L_i=K(\sqrt{\beta_i}),\qquad
+ d_i'=-q_i/2+\sqrt{\beta_i}/18.
+\]
+Here choose $\sqrt{\beta_i}=\pm\sqrt{-3}\sqrt{\Delta_i}$ so $d_i'\ne0$, possible as $\Delta_i\ne0$. The two choices of $d_i'$ have product $(-p_i/3)^3$. In particular when $p_i=0$ the nonzero choice lies in $K$, as does $\sqrt{\beta_i}$. With $y_i^3=d_i'$ the three roots are
+\begin{equation}\label{cardano}
+ -B_i/3+\omega^j y_i-\frac{p_i}{3\omega^j y_i},
+ \qquad j=0,1,2.
+\end{equation}
+These formulas follow by cubing the sum. Conversely the radical is recovered from the ordered triple over $E_0$ by a Fourier sum using the multipliers $\omega^{-j}/3$.
+
+Group the indices by the class $\beta=[\beta_i]$ in $K^\times/K^{\sq}$. For each such class write $L_\beta=L_i$ and set
+\begin{equation}\label{r}
+ r_\beta=\dim_{\F_3}\langle[d_i']:[\beta_i]=\beta\rangle
+   \quad\text{in }L_\beta^\times/L_\beta^{\cb},
+ \qquad r=\sum_\beta r_\beta .
+\end{equation}
+The individual classes are nonzero, since a cube would put the roots of an irreducible cubic in the $2$-extension $E_0$.
+
+\begin{lem}\label{cubic}
+The compositum $C$ of $E_0$ and the splitting fields of the cubics in $I$ has degree $3^r$ over $E_0$. The only cubic relations are those in \eqref{r}. Moreover, if $T$ is the compositum of $E^+$ and these splitting fields, then $[T:E^+]=3^r$ and $C=T(\omega)$.
+\end{lem}
+\begin{proof}
+An element of a field that becomes a cube in an extension of degree prime to three is already a cube, by taking norms. Hence the class groups in \eqref{r} inject into $E_0^\times/E_0^{\cb}$. The elements $[d_i']$ there transform by the character corresponding to $\beta_i$, since replacing $\sqrt{\beta_i}$ by its negative inverts the class when $p_i\ne0$. The character spaces are independent by the elementary character projections for the $2$-group $\Gal(E_0/K)$ over $\F_3$. This proves the relation and degree assertions by \eqref{cardano} and the cube-root rule. Over $E^+$ all cubic discriminants are squares. Each splitting field therefore contributes a cyclic extension of degree dividing three, and adjoining $\omega$ cannot reduce their composite degree.
+\end{proof}
+
+To specify the lifts, in each class $\beta$ choose a basis of relations $\prod_i(d_i')^{m_i}\in L_\beta^{\cb}$, $0\le m_i\le2$. Record the actual values
+\begin{equation}\label{cube-reln}
+ \prod_i y_i^{m_i}=c_m\in L_\beta(\omega).
+\end{equation}
+These values can be obtained without the $y_i$-field. Choose a basis of the cubic classes, express every remaining $d_i'$ as a monomial in this basis times a cube in $L_\beta$, and define its $y_i$ by that monomial in the basis radicals times the selected cube root. Compute the resulting $c_m$ by cancellation.
+Above a given action on $E_0$, use any of the three images of $y_i$ cubing to the image of $d_i'$. They are $\omega^j y_{i'}$ or $\omega^j(-p_{i'}/(3y_{i'}))$ according to the transported choice of square root in the formula for $d_i'$. The second expression occurs only when $p_{i'}\ne0$. Retain exactly the assignments that preserve \eqref{cube-reln} under the given action. By the lemma these are all the lifts.
+
+\section{Independent Klein four groups}\label{klein}
+For $i\in I$ with an attached quartic, group the indices by
+\[
+ \lambda=\left([\beta_i],\ \F_3[d_i']\right),
+\]
+where the second coordinate is the line in the space in \eqref{r}. The following separation keeps every final square test in a field of relative degree at most six.
+
+\begin{lem}\label{kleinlem}
+For indices with the same $\lambda$, the cubic splitting field $F_\lambda$ over $K$ is the same. Define
+\[
+ t_\lambda=\dim_{\F_2}
+ \left\langle [v^2-4]: R_i(v)=0,\ i\text{ in }\lambda\right\rangle
+ \quad\text{in } F_\lambda^\times/F_\lambda^{\sq}.
+\]
+Over $C(h_i:i\in J)$ the classes from the different $\lambda$ are independent of one another. The relations within each $\lambda$ are exactly those in $F_\lambda$. The same assertions hold with $T$ in place of $C$.
+\end{lem}
+\begin{proof}
+Let $H_3=\Gal(C/E_0)$, an elementary abelian $3$-group. For any $i$ the cubic splitting field extended to $E_0$ corresponds to the kernel of the character of $H_3$ defined by $[d_i']$. The character pairing is the ratio $\sigma(y_i)/y_i$, and the cube-root rule shows that it is perfect on the span in \eqref{r}. By Lemma~\ref{cubic} different labels $\lambda$ give different kernels. For equal labels the discriminant fields $K(\sqrt{\Delta_i})$ coincide. Over that common field each cubic splitting field is cyclic of degree three. If two such extensions were distinct their compositum would have degree nine there, which could not drop after extending scalars to $E_0$ by a power of two. This proves the first assertion.
+
+On square classes for a fixed $\lambda$, the subgroup $H_3$ acts through a cyclic group of order three transitively permuting the three $v$ of each cubic. The sum of those three classes is zero by
+$\prod_v (v^2-4)=s_i^2$. Thus averaging over the cyclic group annihilates their span. Over $\F_2$ an odd-order group can be averaged simply by summing its elements. In particular the span has no nonzero invariants.
+In $C^\times/C^{\sq}$, averaging over the kernel for a given $\lambda$ is the identity on this span and zero on each span with a different label. This proves independence between labels there.
+
+A product from one label that becomes square in $C$ is square in $E_0F_\lambda$ by taking norms in the remaining odd extension. If an element of $F_\lambda$ becomes square in $E_0F_\lambda$, its class in $F_\lambda$ is represented by a product of elements of $K$, by the multiquadratic rule. Such a class is invariant under the cyclic cubic subgroup over $K(\sqrt{\Delta_i})$. The preceding averaging argument in $F_\lambda$ itself shows that the class is zero. This proves the assertion within each label.
+Finally the $z_i$ of Section~\ref{two} belong to $E_0$, so their classes in $C$ are invariant under $H_3$. Their span has zero intersection with the sum just considered. Adjoining their square roots therefore gives no further relation. The assertion over $T(h_i:i\in J)$ follows by restriction, since all the relations already hold in the $F_\lambda$.
+\end{proof}
+
+The action calculation uses square-root labels $w_{i,v}$ on each attached irreducible cubic. In each $F_\lambda$ fix a basis of relations of the classes defining $t_\lambda$ and record the corresponding products of radicals, as in \eqref{sqrt}. One can choose signs so that \eqref{labels} holds separately for each quartic. Above the cubic action send $w_{i,v}$ to either sign of the target $w_{i',v'}$, retaining precisely the choices respecting these product identities with their right sides transformed by the given map on $F_\lambda$. This map is known on the cubic roots by \eqref{cardano}. Lemma~\ref{kleinlem} proves that there are no further constraints.
+
+\begin{thm}[Exact order and permutations]\label{action}
+For the input of Section~\ref{two}, the field generated by $K$ and all the requested roots and radicals has group of order \eqref{order1}. Its elements are precisely the permutations obtained by the following steps. Include the action on $K$ in the labels if it is not already recovered from the roots and radicals.
+\begin{enumerate}
+\item Choose $\gamma\in\Gamma$. Use \eqref{sqrt} on the enlarged ordinary square-class list for $D^+$, including also $-3$ when using \eqref{cardano}.
+\item Use \eqref{central-reln} for the remaining signs on the cubics having exactly one $K$-root.
+\item Use \eqref{cube-reln} on the irreducible cubics and then the preceding square relations in each $F_\lambda$ on their attached radicals.
+\item Read off the root actions by \eqref{cardano}, \eqref{labels} and the ordinary quadratic formulas. Forget the auxiliary $\omega$ if it was added.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The fields $E(h_i:i\in J)$ and $T$ have relatively prime degrees over $E^+$, so their lifts over this base combine freely. The same holds on adjoining the auxiliary $\omega$ to both. Each relative sign or cube choice is exhaustive by the lemmas. Over $T(h_i:i\in J)$ the final degree is $2^{\sum t_\lambda}$ and Lemma~\ref{central} gives the remaining $2$-part. This proves the order without counting any auxiliary generator. Conversely, every automorphism of the requested normal field lifts after adjoining $\omega$, so the restriction step loses no permutations.
+\end{proof}
+
+This proves Theorem~\ref{all}. Only the relative fields $K$, $L_\beta$ and $F_\lambda$ are needed for the nonlinear class tests. In particular one may test a product by checking for a root of a quadratic or a cubic over the indicated field. These are finite arithmetic criteria. For example, after clearing denominators by a square or cube, the desired root is integral, with explicitly bounded absolute values at all embeddings. Enumerating in an integral basis with the inverse embedding matrix gives a finite test. Likewise the cubic labels and their field isomorphisms can be computed by adjoining one root and solving the residual quadratic, and testing the images of generators in degree at most six. Linear calculations in the formal monomial basis of a multiquadratic algebra are allowed. No test of a class in a large composite of unrelated cubic fields is needed.
+\section{Two irreducible resolvent families}\label{res}
+We now prove the stronger Theorem~\ref{two-shapes}. The variable $d$ is arbitrary, $d\ge3$, and $s\in S_d$. Put
+\[
+ \lambda_-=\frac{-70+26\sqrt{13}}{27},
+ \qquad \lambda_0=\frac{16}{3\sqrt3}.
+\]
+These are the positive roots of the two discriminants in \eqref{signed}. Write
+\[
+ \rho_-=\frac{1}{2\pi}\arccos(1-\lambda_-/2),\qquad
+ \rho_0=\frac{1}{2\pi}\arccos(\lambda_0/2-1).
+\]
+Both lie strictly between $2/13$ and $4/25$. Use $3.14159<\pi<3.14160$ and the alternating cosine series through degree eight with the next term bounding the error. In particular
+\[
+ \cos(4\pi/13)>\cos(88/91)>9/16>
+ \max(1-\lambda_-/2,\lambda_0/2-1).
+\]
+
+\begin{prop}\label{irR}
+For $a=-1$ and $a=0$ the cubic $R_{a,s}$ is irreducible over $K_d$, except at $(a,d)=(0,6)$, where
+\[
+ R_{0,3}=(Z+1)(Z^2-Z-3).
+\]
+\end{prop}
+
+\paragraph{The shape $-1$.}
+Suppose $v\in K_d$ is a root. It is an algebraic integer. At each real embedding, if $s>\lambda_-$ there is exactly one real root, which is $>2$ and satisfies
+$0<v-2=s/((v+1)(v+2))<1/3$.
+Otherwise every real root lies in $(-2,-1)$ or in $(2,7/3)$, so $|v-2|<4$.
+There is no equality $s=\lambda_-$ by separability. Let $b$ count the embeddings with $s<\lambda_-$, and $m=\delta_d$. If $b/m<11/25$, the absolute norm of $v-2$ is less than one, since $4^{11}<3^{14}$.
+
+To count $b$, define
+\begin{equation}\label{dchange}
+ D_-(d)=\begin{cases}
+ 2d & d\ \text{odd},\\
+ d & 4\mid d,\\
+ d/2 & d\equiv2\pmod4.
+ \end{cases}
+\end{equation}
+With $D=D_-(d)$ one has $m=\varphi(D)/2$ and
+\[
+ b=\#\{1\le j<\rho_-D:(j,D)=1\}.
+\]
+Indeed for $0<i<d/2$ and $(i,d)=1$, the inequality
+$2+2\cos(2\pi i/d)<\lambda_-$ means $d/2-i<\rho_-d$.
+Use respectively $j=d-2i$, $d/2-i$, or $(d/2-i)/2$ in the three cases. They give bijections onto the corresponding initial segments of units.
+
+For an integer $n\ge1$ let $\nu(n)$ count its distinct prime divisors. The useful elementary bound
+\begin{equation}\label{phibd}
+ \varphi(n)/2^{\nu(n)}\ \ge\sqrt{n/30}
+\end{equation}
+follows by multiplication, since only the factors at $2,3,5$ can be less than $\sqrt{p^e}$ and their worst combined ratio is $1/\sqrt{30}$. Inclusion-exclusion for an initial interval gives
+$b/m\le 2\rho_-+2^{\nu(D)}/\varphi(D)$, as at most half of the signed rounding errors increase the count. For $D>3000$ this is less than $11/25$. For $D\le3000$ even using $\rho_-=4/25$ as an upper bound, the only $d$ not excluded are $5,8,12,20,30$. This small count can be checked by the following loop, with integer arithmetic.
+\begin{verbatim}
+for d = 3,...,6000:
+    D = D_minus(d)
+    if D > 3000: continue
+    L = [j for 1 <= j < D/2 with gcd(j,D)=1]
+    if 25*count(j in L with 25*j < 4*D) >= 11*size(L): print(d)
+\end{verbatim}
+The first row of the modular check below disposes of the five values.
+
+\paragraph{The shape zero.}
+Here the hypothetical algebraic integer $v\in K_d$ satisfies $v^3-4v=s$. Every conjugate belongs to $(-2,0)\cup(2,12/5)$. We use the auxiliary polynomial
+\begin{align*}
+ G(X)&=(X^2-2X-1)^2(X^3-2X^2-3X+5)\\
+     &\hspace{9mm}\cdot(X^3-X^2-4X+2)^4(X^3-5X-2).
+\end{align*}
+It does not vanish at $v$. The first factor has a conjugate root $1+\sqrt2>12/5$, the next two cubics are irreducible by the rational-root test and have a root in $(0,2)$ by signs, and the last cubic is $(X+2)(X^2-2X-1)$.
+
+For $0\le t<1$ and $v^3-4v=2+2\cos(\pi t)$ with $v$ real in the indicated intervals,
+\begin{equation}\label{envelope}
+ |G(v)|^2\le 2^{H_{\lfloor60t\rfloor}},
+\end{equation}
+where $H_0,\dots,H_{59}$ in order are
+\begin{verbatim}
+-40 -40 -40 -41 -43 -44 -42 -41 -41 -41 -42 -43 -46 -53 -49
+-40 -34 -30 -26  28  27  26  25  24  23  22  21  19  17  16
+ 13  10   9   7   4   5   8  10  11  12  13  14  14  14  15
+ 15  16  16  17  17  17  17  17  17  16  16  15  15  15  15
+\end{verbatim}
+An exact certificate for the inequality follows. Let $M=10^5$, $N=10^7$. Set
+\[
+ L_j=\left\lfloor N\left(2+2\sum_{\ell=0}^{14}
+ \frac{(-1)^\ell}{(2\ell)!}
+ \left(\frac{3141592653589793\,j}{10^{15}\cdot60}\right)^{2\ell}
+ \right)\right\rfloor,\qquad 0\le j\le60.
+\]
+Each $L_j$ differs by less than $2$ from $N(2+2\cos(\pi j/60))$. This follows from the next-term error and $0<\pi-3.141592653589793<10^{-15}$ (also obtainable by the alternating series in Machin's formula). On each interval $[i/M,(i+1)/M]$ the absolute derivatives of the four printed factors before taking powers are bounded respectively by $7,31,28,24$ and that of $X^3-4X$ by $24$. Hence it suffices to check the following integer inequalities. The loop over $j$ may be shortened by binary search in the decreasing list $L$.
+\begin{verbatim}
+for i in [-2*M,-1] or [2*M,12*M/5-1] (integer intervals):
+    S = floor(N*i*(i*i-4*M*M)/M^3)
+    a = abs(i*i-2*i*M-M*M)+7*M
+    b = abs(i^3-2*i*i*M-3*i*M*M+5*M^3)+31*M*M
+    c = abs(i^3-i*i*M-4*i*M*M+2*M^3)+28*M*M
+    f = abs(i^3-5*i*M*M-2*M^3)+24*M*M
+    for j = 0,...,59:
+        if L[j+1] > S+24*N/M+3 or L[j] < S-24*N/M-3: continue
+        h = H[j]
+        assert (a^2*b*c^4*f)^2*2^max(0,-h) <= M^44*2^max(0,h)
+\end{verbatim}
+The exponent is $44=2\deg G$. The allowance of three covers the two units in $L_j$ and one in $S$.
+
+For completeness the finite norm check using \eqref{envelope} can be reproduced without any trigonometry. Write
+\[
+ B(n)=\sum_{0\le j<n/2} H_{\lfloor120j/n\rfloor},
+ \quad E(n)=120B(n)-n\sum H_j
+ \quad(n>0),\qquad E(0)=0.
+\]
+Increasing $n$ by $120$ adds one integer to each bin, so $E$ has period $120$. The table gives $\sum H_j=-128$ and $\max E-\min E=8472$. Define
+\[
+ T(d)=\sum_{\substack{1\le j<d/2\\(j,d)=1}}H_{\lfloor120j/d\rfloor}.
+\]
+For $d>1$, inclusion-exclusion (the $j=0$ terms cancel) gives
+\[
+ 120T(d)\le -128\varphi(d)+8472\cdot 2^{\nu(d)-1}.
+\]
+By \eqref{phibd} this is negative for $d>33000$. The following integer sieve gives precisely the remaining $d\ge3$ with $T(d)\ge0$.
+\begin{verbatim}
+B[0]=0
+for n=1,...,119: B[n]=sum(H[floor(120*j/n)] for 0<=j<n/2)
+for n=1,...,33000: T[n]=B[n mod 120]-128*floor(n/120)
+for m=1,...,33000:
+    for n=2*m,3*m,... up to 33000: T[n]=T[n]-T[m]
+print d >= 3 with T[d] >= 0
+\end{verbatim}
+The output is
+\[
+ 3,4,5,6,11,16,17,23,30,31,37,40,50,56,60,63,130.
+\]
+For every other $d$, multiplying \eqref{envelope} over embeddings gives $\lvert\Nm_{K_d/\Q}G(v)\rvert^2<1$, impossible.
+
+\paragraph{Final modular check.}
+Each triple $(d,p,z)$ in the following list gives a prime $p$ and an element $z$ of exact order $d$ modulo $p$. The cubic
+$(X-a)(X^2-4)-(2+z+z^{-1})$ has no zero modulo $p$.
+\begin{align*}
+ a=-1:\ & (5,41,10), (8,17,15),(12,13,2),(20,41,21),(30,31,17).\\
+ a=0:\ & (3,19,7),(4,41,32),(5,11,4),(11,23,4),(16,17,3),\\
+ & (17,137,88),(23,47,14),(30,31,13),(31,311,260),\\
+ & (37,149,16),(40,41,28),(50,101,22),(56,113,63),\\
+ & (60,61,18),(63,127,81),(130,131,8).
+\end{align*}
+All entries are verified by testing the powers through $d$ and the residues $0,\ldots,p-1$. The evaluation $\zeta_d\mapsto z$ reduces cyclotomic integers modulo a prime with residue field $\F_p$. A $K_d$-root is integral and would reduce to a root there, after applying a conjugation to use the specified $s$. The omitted case $a=0,d=6$ factors as asserted in Proposition~\ref{irR}. This proves that proposition.\hfill$\square$
+\section{Separation of cyclotomic signatures}\label{separate}
+
+The next lemma is the uniform ingredient for comparing different conjugates. Write $|j|_n$ for distance to the nearest multiple of $n$.
+\begin{lem}[Short initial segments of units]\label{seg}
+For $n\ge3$ and $3/20<\rho<4/25$, let
+\[
+ \mathcal I=\{ j\in(\Z/n\Z)^\times: |j|_n<\rho n\}.
+\]
+If $\mathcal I\ne\varnothing$, its multiplicative stabilizer is $\{1,-1\}$.
+\end{lem}
+\begin{proof}
+If the stabilizer contains a nontrivial element modulo sign, write it as $h$ with $1<h<\rho n$, using $1\in\mathcal I$. If $30\nmid n$ let $p$ be the smallest prime not dividing $n$, so $p\le5$ and $h\ge p$. Take the first $p^r$ with $p^r h\ge\rho n$. Then $p^r<\rho n$ and
+$\rho n\le p^r h<5\rho n<(1-\rho)n$, a contradiction.
+
+For $30\mid n$ and $n<400000$, the following uniform integer check supplies a witness for every candidate, even allowing the larger range $h\le n/6$ and restricting witnesses to $j\le3n/20$. It checks $112569463$ coprime candidates. Here all loop endpoints are inclusive.
+\begin{verbatim}
+for n=30,60,...,399990:
+    L=floor(3*n/20)
+    H=floor(n/6)
+    for h=7,9,... up to H:
+        if gcd(h,n)>1: continue
+        j=floor(H/h)+1
+        while j<=L:
+            u=(h*j) mod n
+            if gcd(j,n)==1 and H<u<n-H: break
+            j=j+1
+        assert j<=L
+\end{verbatim}
+The check uses only Euclid's algorithm and arithmetic on integers smaller than $2^{34}$.
+
+Suppose now $n\ge400000$. If $h\le16$ the interval
+$(\rho n/h,(1-\rho)n/h)$ lies in $(0,\rho n)$ since $h\ge7$. Its length is greater than $n/24$, so by \eqref{phibd} and inclusion-exclusion it contains a unit. This again contradicts stability.
+
+Assume $h>16$. Average over $x=j/n$ for all units $j$, writing the mean as $\mathbf E$. Put $c(x)=\cos(2\pi x)$. Put $u=\cos(2\pi\rho)$, so
+$1/2<u<3/5$. By stability
+\begin{equation}\label{trig}
+ c(hx)\ \ge\ u-\frac{1+u}{1-u}(1-c(x)).
+\end{equation}
+On the initial segment $c(hx)>u$, and elsewhere the right side is at most $-1$.
+For the nonnegative polynomial
+\[
+ W(x)=\frac{(2+2c(x))^{16}}{\binom{32}{16}}
+     =\sum_{j=-16}^{16}w_j e^{2\pi ijx}
+\]
+we have $w_0=1$, $w_1=16/17$, $0\le w_j\le1$ and $\sum w_j<7.2$. The exact mean of $e^{2\pi ibx}$ on the units is
+\[
+ \mathcal R(b)=\mu(q)/\varphi(q),\qquad q=n/\gcd(n,b),
+\]
+by inclusion-exclusion or projection onto the units modulo $q$.
+For $1\le |b|\le17$, $q\ge n/17$, and
+\begin{equation}\label{phi2}
+ 1/\varphi(q)\le \max\{35/(8q),1/480\}
+\end{equation}
+by considering at most four distinct prime factors, or at least five. For these small $b$ one has the stronger bound $|\mathcal R(b)|<1/3900$ using
+$1/\varphi(q)\le\max\{6/q,1/92160\}$, by considering at most six distinct prime factors, or at least seven. Therefore the errors in replacing $\mathbf E W$ and $\mathbf E Wc$ by $1$ and $16/17$ are each at most $7.2/3900$. From \eqref{trig} we get
+\[
+ \mathbf E W(x)c(hx)
+ \ \ge\ u-\frac{1+u}{17(1-u)}-\frac{8\cdot7.2}{3900} >0.30,
+\]
+since the function of $u$ is increasing on $[1/2,3/5]$.
+
+On the other hand this mean is $\sum_{j=-16}^{16}w_j\mathcal R(h+j)$. The denominators in lowest terms of the $33$ fractions $(h+j)/n$ are all $\ge7$ since $0<h+j<n/6$, and any two have product at least $n/32\ge12500$ by their spacing.
+Let $m$ be the smallest denominator. For $7\le m\le20$, $20<m\le40$, $40<m\le80$, or $m>80$, respectively, the sum is at most
+\[
+ \frac14+6.2\frac{35}{8\cdot625},\qquad
+ \frac18+6.2\frac{35}{8\cdot312},\qquad
+ \frac1{12}+6.2\frac{35}{8\cdot156},\qquad
+ \frac{35}{8\cdot80}+6.2\frac{35}{8\cdot111}.
+\]
+Indeed separate the term of denominator $m$, use $\varphi(m)\ge4,8,12$ in the first three ranges by inspection, and use \eqref{phi2} for the others, whose denominators are at least $\max(m,12500/m)$. For the weights, use $wA+(7.2-w)B\le A+6.2B$ for $0\le w\le1$ and $A\ge B$ with the corresponding two bounds. Each result is less than $0.30$, a contradiction.
+\end{proof}
+
+\paragraph{Distinguishing discriminants.}
+Fix one shape $a=-1$ or $0$. Ignore $(a,d)=(0,6)$ for now. A signature is the list of signs of $\Delta_a(s)$ over all embeddings of the common real cyclotomic field $K$. For $a=0$ the negative part is an initial segment as in Lemma~\ref{seg}, of modulus $d$ and length parameter $\rho_0$, after multiplying the indices by a unit according to $s$. For $a=-1$ the positive part is such a segment of modulus $D_-(d)$ and parameter $\rho_-$. The changes of index used after \eqref{dchange} respect multiplication by units modulo sign. In detail, for $d$ odd the odd lift to $2d$ of a multiplier satisfies $h(d-2i)\equiv d-2hi\bmod 2d$. For $4\mid d$ use $h(d/2-i)\equiv d/2-hi\bmod d$, and for $d=2D$ with $D$ odd the last change multiplies by $-1/2$ modulo $D$. These identifications preserve the group on the real cyclotomic field. Thus for a nonconstant signature, its stabilizer in $\Gal(K/\Q)$ is precisely $\Gal(K/K_d)$. Here the indicated segment, if nonempty, is proper: for $a=-1$ this follows from the count including the five small exceptions, and for $a=0$ there is always a unit outside the segment, for example $(d-1)/2$ at odd $d$, $d/2-1$ for $4\mid d$ or $d/2-2$ for $d\equiv2\bmod4$, $d\ge6$.
+
+Consequently equal nonconstant signatures require $K_d=K_e$, and within a single order each occurs only once. For nonrational real cyclotomic fields, equality of fields is possible only if $d=e$ or one order is twice the other and the smaller is odd. To see this, remove any factor $2$ occurring to exponent one. The conductor of the remaining $K_d$ is $d$: the subgroup $\{\pm1\}$ of $(\Z/d\Z)^\times$ does not contain the kernel of reduction modulo any proper divisor. Indeed reducing modulo $d/p$ for $p\mid d$ has kernel of size at least two, and $-1$ is not in this kernel since $d/p>2$ unless $d$ is prime. In the prime case the full group has order $>2$. The assertion follows either by this kernel calculation inside a common cyclotomic field or from
+$\Q(\zeta_d)\cap\Q(\zeta_e)=\Q(\zeta_{\gcd(d,e)})$, a consequence of the compositum and the degree formula.
+
+For $a=-1$ and odd $d\ge13$, the positive part for modulus $2d$ contains the indices $1,2$ in the initial-segment coordinates modulo $d$. The positive part for order $d$ is terminal, with $i/d>1/2-\rho_-$. It cannot contain both $h$ and $2h$ modulo sign for any $h$, since $2\rho_-<1/2-\rho_-$. Thus the signatures cannot agree after translation. Here $d=5$ gives a constant signature at order $10$. For $a=0$ the initial segment for odd $d$ contains $1,2$ when $d\ge13$, while the other is terminal, giving the same argument. For $d=11$ the initial and terminal segments have sizes one and two, respectively, for either shape. For $d=7,9$ use the following absolute norms in the common field:
+\[
+\begin{array}{c|rr}
+ d&|\Nm\Delta_{-1}(s_d)|&|\Nm\Delta_{-1}(s_{2d})|\\ \hline
+ 7&29\cdot43\cdot7643&13^2\cdot38557\\
+ 9&1907\cdot15227&3\cdot3139867\\[3pt]\hline
+ d&|\Nm\Delta_0(s_d)|&|\Nm\Delta_0(s_{2d})|\\ \hline
+ 7&13\cdot107183&3057011\\
+ 9&1367\cdot1621&971\cdot7057
+\end{array}
+\]
+Here $s_d\in S_d$. These follow by reducing $\Delta_a(2\pm Z)$ modulo the minimal polynomials of the primitive traces $Z$, respectively $Z^3+Z^2-2Z-1$ and $Z^3-3Z+1$, and taking the determinant of multiplication. The two entries in each row have nonsquare ratio, so even in these coincidences the discriminant classes are distinct over the common field.
+
+The constant signatures are exactly those for $d=3,4,6,10$ at $a=-1$, and $d=3,4,5$ at $a=0$ after omitting $(0,6)$. Within each list the discriminants have pairwise distinct square classes in $\Q(\sqrt5)$. The rational ones have representatives $-23,-61,-519$ in the first list and $229,37$ in the second. The two nonrational conjugate values have norm $72341$ for $d=10$ and $17881$ for $d=5$. In each case the norm is nonsquare in $\Q$ and remains nonsquare in $\Q(\sqrt5)$ since it is not five times a square. Thus neither value is in a rational square class and their ratio is nonsquare in $\Q(\sqrt5)$.
+
+\paragraph{Independence and conclusion.}
+For a fixed signature consider just the cubics giving that signature. In the nonconstant case work first over their common $K_d$. In the constant case take $\Q(\sqrt5)$, or $\Q$ if only rational entries occur. The cubic resolvents each have group $\mathfrak S_3$ over this first field. Indeed they are irreducible by Proposition~\ref{irR}, remain so over a quadratic extension for the rational entries, and have nonsquare discriminants by the signature or the explicit classes just computed. The classes within this signature are pairwise distinct there. By Lemma~\ref{cubic}, the elementary cubic kernel on the resolvents therefore has full independent rank, one for each cubic in this signature.
+
+Passing to the common $K$ preserves that independence. More explicitly, the commutator subgroup of the joint cubic splitting group over the first field contains the full elementary cubic kernel. To see this, on each cyclic cubic coordinate take a lift of an odd permutation in that coordinate. It conjugates the corresponding generator to its inverse, and the generator can be chosen trivial on the other coordinates by independence. Their commutator thus generates this coordinate. Since $K$ is abelian over the first field, the commutator subgroup survives base change. Further quadratic adjunctions preserve the cubic kernel as well. Distinct signatures yield different discriminant classes over $K$ because $K$ is totally real. A second application of the character argument in Lemma~\ref{cubic} now gives full independent rank across the different signatures.
+
+For each quartic except the displayed two exceptions the group over $K_d$ is $\mathfrak S_4$. Indeed the polynomial is irreducible there by Section~\ref{rel} and the action on the three pair partitions is $\mathfrak S_3$. Its order is a multiple of $4$ and $6$, and the unique index-two subgroup $\mathfrak A_4$ has only cyclic image on the partitions. After extension from $K_d$ to $K$, the group still contains $\mathfrak A_4$ by the same commutator argument. Thus each of its Klein groups has rank two in Lemma~\ref{kleinlem}. They remain independent since the cubic characters are independent. The exceptional $B_{-1,3}$ has one fixed root and the remaining three determine its whole splitting field, so its Klein rank is zero.
+
+At $B_{0,6}$, \eqref{data} gives the rational root $-1$ and the other pair in Theorem~\ref{two-shapes}. If $\sqrt{13}\notin K$, the central quadratic function of Lemma~\ref{central} is the product of the characters of $13$ and $-3$. Both are nonzero since $K$ is real and $\sqrt{13}\notin K$. Their product as functions on a binary vector space is nonzero, giving the one free sign. If $\sqrt{13}\in K$ all labels are already in the ordinary square-class calculation. We have obtained the claimed order. The ordinary signs and the fixed root are necessary restrictions on the permutation group, and the number of allowed permutations is exactly this order. This proves Theorem~\ref{two-shapes}.\hfill$\square$
+\section{Explicit wreath products}\label{wreath}
+Write
+\[
+ \mathcal W_d=\mathfrak S_4^{\delta_d}\rtimes\Gal(K_d/\Q),
+\]
+with the regular permutation of coordinates by the second group. This is the imprimitive wreath product in degree $4\delta_d$. We give unconditional progressions where this largest possible action holds. We also give a necessary and sufficient integer test for maximality at every odd prime in the two uniform shapes, including the Stern case.
+
+\begin{lem}\label{oddval}
+Let $N_a(d)=\prod_{s\in S_d}\Delta_a(s)$, with $\Delta_a(S)=16(a^2-4)^2-4a(a^2-36)S-27S^2$. If a prime $\ell\nmid d$ occurs in $N_a(d)$ to odd exponent, the classes $[\Delta_a(s)]$ in $K_d^\times/K_d^{\sq}$ are independent.
+\end{lem}
+\begin{proof}
+At a prime $\mathfrak p$ of $K_d$ above $\ell$ the values $s\in S_d$ are distinct modulo $\mathfrak p$. Indeed the $d$th roots of unity remain distinct after reducing at a prime above it in $\Q(\zeta_d)$, and their sums with their inverses identify just inverse pairs. Also $\ell$ is unramified. The polynomial $\Delta_a(S)$ is nonzero modulo every prime. Only $3$ needs checking by the leading coefficient, and modulo $3$ it is $1$ if $3\mid a$, and $-a S$ otherwise. At most two of the values thus have positive valuation at $\mathfrak p$. The sum of the valuations is odd, so exactly one has odd valuation. Translating $\mathfrak p$ by the group singles out each coordinate in turn, forcing independence.
+\end{proof}
+
+\begin{thm}[Powers of two]\label{powtwo}
+For every $a\ge-1$, $k=2^j$ with $j\ge1$, the irreducible polynomial $V_k^{(a)}=B_{a,2k}$ has group $\mathcal W_{2k}$ if and only if $N_a(2k)$ is not a square in $\Q$. In particular
+\[
+ \boxed{\ \Gal(V_{2^j}^{(a)})=\mathfrak S_4\wr C_{2^{j-1}}
+ \qquad\text{if }\ a=0\ \text{or}\ 3\nmid a.\ }
+\]
+At $j=1$ this group is $\mathfrak S_4$ for every $a$. At $j=0$ the polynomial is simply $A_a$. For a failed maximality test at any shape, Theorem~\ref{all} still gives the full permutation group.
+\end{thm}
+\begin{proof}
+Set $d=2^{j+1}$, $m=2^{j-1}=\delta_d$. The field group is cyclic of order $m$, for instance by using $5$ as generator modulo sign (the valuation of $5^{2^h}-1$ at two is $h+2$ by induction). Each $s$ has norm $2$, by $s=(1+\zeta_d)(1+\zeta_d^{-1})$ and $\Phi_d(-1)=2$. We first show that $R_{a,s}$ is irreducible in $K_d[Z]$ for every shape. A root $v\in K_d$ would be integral. Put
+\[
+ A=\Nm(v-2),\quad B=\Nm(v+2),\quad C=\Nm(v-a)
+\]
+for the norms to $\Q$. Then $ABC=2$ and $A\equiv B\pmod4$. Thus $A=B=\pm1$ and $C=2$. Every real root of the cubic is $>-2$, so $B=1$. But $a+2$ divides $B-C=-1$ by polynomial evaluation, which forces $a=-1$. This last case is excluded by Proposition~\ref{irR}.
+
+The prime at two in $K_d$ is totally ramified, with normalized valuation $v(s)=1$, $v(2)=m$. For $m\ge2$ the three terms of $\Delta_a(s)$ have valuations at least $4m$, at least $2m+1$, and exactly $2$, respectively. Thus $v_2(N_a(d))=2$. If $N_a(d)$ is nonsquare and positive then some odd prime has odd valuation. Odd primes are unramified in $K_d$ for this power of two, so this valuation remains odd in $K_d$. If it is negative, it cannot be a square in the real field $K_d$. In either case the product of the classes is nonzero in $K_d^\times/K_d^{\sq}$. Over $\F_2$ every nonzero invariant subspace of the regular permutation module of a cyclic $2$-group contains the all-ones vector. Indeed a generator minus the identity is nilpotent and the fixed vectors are constant. The space of relations must therefore be zero. As each quartic and cubic is irreducible and every discriminant is nonsquare, the quartic groups over $K_d$ are $\mathfrak S_4$. The independent classes separate all cubic characters and all Klein ranks by Lemmas~\ref{cubic} and~\ref{kleinlem}. This gives $\mathcal W_d$. A square norm forces a relation of signs, proving necessity. For $m=1$ the discriminant equals
+\[
+ \Delta_a(2)=4(4a^4-2a^3-32a^2+72a+37).
+\]
+The expression in parentheses is $5\bmod8$ for $a$ even and $1-2a\bmod8$ for $a$ odd, always nonsquare. This proves the result at $m=1$.
+
+If $3\nmid a$ and $m\ge2$, then $N_a(d)\equiv(-a)^m\Nm(s)\equiv2\pmod3$, which finishes this case. To prove the assertion for $a=0$ put $i=j-1\ge1$. Let $T_n$ be the monic trace polynomial given by $T_n(z+z^{-1})=z^n+z^{-n}$. The polynomial of the trace $s-2$ is $T_{2^i}$ because it has the right degree and vanishes on these conjugates. Consequently
+\[
+ N_0(d)=(-27)^{2^i}T_{2^i}(-2+u)T_{2^i}(-2-u),
+ \qquad u^2=256/27 .
+\]
+The leading factor is a square. Here is a short modular certificate that the other product always has a nonsquare residue. Modulo a prime $q$ in the table write $T_{2^i}(-2+u)=A_i+B_i u$ in the quadratic algebra. The pair starts at $(-2,1)$ and is iterated by
+\[
+ (A,B)\longmapsto (A^2+(256/27)B^2-2,\ 2AB).
+\]
+The table records the start $h$ of periodicity, a period $l$ and indices where $A_i^2-(256/27)B_i^2$ is a nonsquare.
+\[
+\begin{array}{c|rr|l}
+q&h&l&\text{sufficient indices }i\ge1\\\hline
+13&1&3&i\not\equiv1\pmod3\\
+23&1&5&i\not\equiv4\pmod5\\
+43&0&90&i\equiv4\pmod{15}
+\end{array}
+\]
+The three rows cover all $i\ge1$. For reproducibility the entire check is as follows, with arithmetic modulo $q$.
+\begin{verbatim}
+for each (q,h,l) in the table:
+    c = 256 / 27
+    A,B = -2,1
+    for i = 0,...,h+l-1:
+        if i == h: initial = (A,B)
+        if i >= 1 and i satisfies the last column:
+            assert (A*A-c*B*B)^((q-1)/2) == -1
+        A,B = A*A+c*B*B-2, 2*A*B
+    assert (A,B) == initial
+\end{verbatim}
+This completes the proof.
+\end{proof}
+
+\begin{thm}[Odd prime powers]\label{oddpowers}
+Let $p$ be an odd prime, $d=p^e$, $e\ge1$, and $a=-1,0$. Exclude only $(a,d)=(-1,3)$. Then
+\[
+ \Gal(B_{a,d})=\mathcal W_d\quad\Longleftrightarrow\quad
+ N_a(d)\text{ is not a square in }\Q.
+\]
+In particular the group is $\mathcal W_d$ throughout these progressions:
+\[
+ \begin{array}{c|c}
+ a&\text{condition on }p\\\hline
+ -1&p\equiv5,7\pmod8\\
+ 0&p\equiv3\pmod4
+ \end{array}
+\]
+At $e=1$ this determines the unrestricted largest action for the stated progressions of irreducible $U_p^{(a)}$, including the corresponding Stern family for $a=-1$.
+\end{thm}
+\begin{proof}
+Since $\prod s=\Phi_d(-1)=1$, the two norms satisfy $N_a(d)\equiv1\pmod3$ by the explicit discriminants. In particular $|N_a(d)|$ is nonsquare whenever $N_a(d)$ is nonsquare. A square norm forces a sign relation. Conversely if $|N_a(d)|$ has an odd valuation away from $p$, apply Lemma~\ref{oddval} and Theorem~\ref{two-shapes}.
+
+Write $m=\varphi(d)/2$. As $s$ is a unit, reduction modulo eight gives
+\[
+ N_{0}(d)\equiv5^m,\qquad
+ N_{-1}(d)\equiv 5^m+4\Tr_{K_d/\Q}(1/s)\pmod8.
+\]
+Indeed the corresponding discriminants divided by $s^2$ are $5$ and $5+4/s$ modulo eight. The trace is
+\[
+ \Tr_{K_d/\Q}(1/s)=p^{2(e-1)}(p^2-1)/8.
+\]
+To check this, sum $z/(1+z)^2$ over all $n$th roots for odd $n$. The sum is $n^2/4$, by differentiating $\sum_{z^n=1}1/(1+zX)=n/(1+X^n)$ at $X=1$. Subtract the sum for $p^{e-1}$ from that for $p^e$ and divide by two. Thus $N_a(d)\equiv5\pmod8$ in the specified progressions.
+
+It remains to exclude $|N_a(d)|=p$ times a square. At the prime over $p$, all $s\equiv4$. So $p$ must divide $\Delta_{-1}(4)=-16\cdot53$ or $\Delta_0(4)=-16\cdot11$ in the respective cases. At $p=53$, a positive $N_{-1}(d)=53$ times a square contradicts reduction modulo $3$, while a negative $N_{-1}(d)=-53$ times a square contradicts reduction modulo $8$. At $p=11$, a positive $N_0(d)=11$ times a square contradicts reduction modulo $8$. To exclude $N_0(d)=-11$ times a square, for $e=1$ the resultant is $-47937292139$, of valuation one at $23$. For $e\ge2$, compute modulo $23$. The roots of $256-27s^2$ are $s=8,-8$. Their traces $s-2$ are $z+z^{-1}$ for $z=16,19$ respectively, of eleventh powers $1,-1$ modulo $23$. The trace polynomial of order $d$ has value
+\[
+ \Psi_d(z+z^{-1})=z^{-m}\sum_{k=0}^{10}z^{k11^{e-1}}
+\]
+at either trace. The two values are therefore $11,-1$, as $m=5\cdot11^{e-1}$. The resultant gives $N_0(d)\equiv(-27)^m\cdot11\cdot(-1)\equiv11\pmod{23}$. This rules out $-11$ times a square since $-1$ is nonsquare modulo $23$. All cases follow.
+\end{proof}
+\section{Stern subsequences}\label{stern}
+Let $S_0(X)=0,\ S_1(X)=1,\ S_{2n}(X)=XS_n(X)$ and $S_{2n+1}(X)=S_n(X)+S_{n+1}(X)$ in this section, where an argument distinguishes these polynomials from the sets of cyclotomic values. Put $j_k=(8^k-(-1)^k)/9$. The alternating octal sequence is among the generalized Jacobsthal indices considered by Dilcher and Tomkins \cite{ST}. We use the factorizations in \cite{LucasAtlas} and verify them here.
+
+\begin{cor}\label{sternth}
+Theorem~\ref{two-shapes} for $a=-1$ gives the full groups of all
+\[
+ S_{2^h j_k}(X),\qquad S_{2^h b(64^k-1)/63}(X),
+ \quad h\ge0,\ k\ge1,\quad b\in\{7,14,28,35,49,56\}.
+\]
+For the first family use exactly the $\mathfrak S_4$-blocks of $U_k^{(-1)}$ with the cubic exception as prescribed, including the quadratic sign when $k$ is even. For the second use those of $U_{2k}^{(-1)}$, always including the quadratic sign. Negate the roots as indicated below. Any additional rational roots are fixed. The same rule, taking the union of the data, gives simultaneous groups for finite lists.
+\end{cor}
+\begin{proof}
+Three binary steps give $S_{8n\pm1}=(X^2+X+1)S_n+S_{n\pm1}$ for $n\ge1$. Since $j_{k+1}=8j_k+(-1)^k$ and $j_k+(-1)^k=8j_{k-1}$, this proves
+$S_{2^hj_k}(X)=X^h U_k^{(-1)}(-X)$.
+For the second family, write $M_0=\left(\begin{smallmatrix}X&0\\1&1\end{smallmatrix}\right)$, $M_1=\left(\begin{smallmatrix}1&1\\0&X\end{smallmatrix}\right)$. A binary digit $i$ appended on the right multiplies the column $(S_n,S_{n+1})^{\mathsf t}$ by $M_i$. For $b=7$ the six-digit word gives $M_1^3M_0^3$, of determinant $X^6$ and trace
+$T=(X^2+X+1)^2+2X^3$. The other words are cyclic shifts, so have the same trace and determinant. By Cayley--Hamilton, repeating the word $k$ times gives the first entry
+\[
+ S_b\,\frac{U_{2k}^{(-1)}(-X)}{X^2+X+1}.
+\]
+Indeed the ratio on the right has initial values zero and one and satisfies the trace-$T$, determinant-$X^6$ recurrence, by squaring the two characteristic roots of $U^{(-1)}(-X)$. Applying the Stern recurrence gives $S_b/(X^2+X+1)$ in the listed order equal to $1,X,X^2,2X+1,X^2+X+1,X^3$. An additional factor $X^h$ is immaterial for the group. This proves the corollary.
+\end{proof}
+
+Two examples illustrate the ordinary sign condition. For $S_{j_3}=S_{57}$ the group is $\mathfrak S_3$ with one fixed root in the quartic. For $S_{j_5}$ the order is $2\cdot24^2=1152$, the full $\mathfrak S_4\wr C_2$. Indeed the two conjugates of $\Delta_{-1}$ have opposite mixed signatures, independent modulo squares. More generally, at a prime $p>3$ the action on $S_{j_p}$ has order
+\[
+ \frac{p-1}{2}\,12^{(p-1)/2}\,2^{b},
+ \qquad b=\rk_{\F_2}\{[\Delta_{-1}(s)]:s\in S_p\}
+       \text{ in }K_p^\times/K_p^{\sq}.
+\]
+The same group is transitive on the $2(p-1)$ roots. By Theorem~\ref{oddpowers}, at every prime $p\equiv5,7\pmod8$ we obtain the unconditional formula
+\[
+ \boxed{\ \Gal(S_{(8^p+1)/9})=\mathfrak S_4\wr C_{(p-1)/2}.\ }
+\]
+In the other progressions the same maximality is equivalent to a single integer norm being nonsquare, with the full group always given by Theorem~\ref{two-shapes}.
+\section{Totally real norms}\label{norm}
+The two norm regions in \cite{NormAtlas} allow coefficient fields of arbitrary degree. Write $F$ for the field generated by the displayed coefficients, $K$ for its normal closure, and $\Gamma$ for the group of $K/\Q$. The formulas below are relative to the coefficient data. The field $K$ can be arbitrarily complicated: already a totally real generator $a$ can be scaled to be integral and translated to make every conjugate $\ge2$. Thus the starting coefficient group cannot in general be replaced by a fixed named group. Given the algebraic coefficients one may compute $\Gamma$ by the field operations in their normal closure, or enumerate the permutations of the conjugates preserving the multiplication table on a basis of monomials. The latter is a finite test since each generator has known minimal polynomial.
+
+\begin{thm}\label{normth}
+Let $b,c,t$ be totally real algebraic integers satisfying $b\ge1,\ 1\le c\le2b,\ |t|\le2$ in every embedding. For
+\[
+ \Nm_{F/\Q}(X^3-tX^2+bX+c),\qquad F=\Q(b,c,t),
+\]
+take as input the conjugate cubics indexed by the embeddings $F\hookrightarrow K$. The group has order $|\Gamma|\,2^{b_2}\,3^r$, where $b_2$ denotes the rank of the cubic discriminant classes over $K$ and $r$ is given by \eqref{r}. Above $\Gamma$, \eqref{sqrt}, \eqref{cube-reln} and \eqref{cardano} give the full permutations. If $t=c-b-1$ or if $t=-2,\ c=2b$, the cubics reduce to a fixed rational linear factor and irreducible quadratics. Then $r=0$ and the ordinary discriminant signs alone give the lifts.
+
+For totally real algebraic integers $a,t$ satisfying $a\ge2,\ |t|\le2$ in every embedding consider
+\[
+ \Nm_{F/\Q}(Y^4-tY^3+aY^2+1),\qquad F=\Q(a,t).
+\]
+If $t\ne0$, use one quartic $P_{\sigma a,(\sigma t)^2}$ per embedding $\sigma:F\hookrightarrow K$ and no other input. The full action and order are given by Theorem~\ref{action}, replacing the root $x$ of the quartic with
+\[
+ y=\frac{x^2+(\sigma a)x+1}{(\sigma t)x}
+\]
+and transporting $\sigma$ with $\Gamma$. If $t=0$ use only the square-class rule on the nonzero elements among $2-\sigma a,-2-\sigma a$, with roots
+\[
+ y=\frac{\pm\sqrt{2-\sigma a}\ \pm\sqrt{-2-\sigma a}}{2}
+\]
+and order $|\Gamma|$ times two to the rank of these classes.
+\end{thm}
+\begin{proof}
+The splitting field of either norm contains $K$, since each conjugate coefficient is a symmetric function of the roots of the corresponding factor. It suffices to identify the data of Theorem~\ref{action}. For the cubic case its discriminant is negative at each embedding. Indeed the polynomial is positive at $x\ge0$ by comparison with $x(x-1)^2+c$. Negative roots correspond to positive solutions of $u^3+tu^2+bu=c$. If this function has a positive local maximum, it occurs at $u\le 2/3$, and there the value is $-2u^3-tu^2\le2u^2(1-u)\le8/27$. This bound also excludes a multiple crossing at a stationary inflection point. Hence there is exactly one real root, simple.
+A root over a totally real extension is integral and all its conjugates lie in $[-2,0)$, since $u^3+tu^2+bu>2b$ for $u>2$. Adding one and using the integer norm shows that the root must be $-1$ or $-2$. Substitution gives exactly the two cases stated. Division gives respectively $X^2-(t+1)X+c$ and $X^2+b$. Both have negative discriminant as just proved, and their discriminant classes are those of the original cubics. In the other cases all conjugate cubics stay irreducible over $K$. They are distinct because their coefficients generate $F$, so the norm is irreducible by the transitive action on embeddings. The exceptional quadratic norms are likewise irreducible since their coefficients still generate $F$.
+
+For $t\ne0$ the quartic has no real root since at every embedding it is at least $Y^2(|Y|-1)^2+(a-1)Y^2+1$. In a totally real extension, any quadratic factorization would give $v\ge a$ and $t^2=(v-a)(v^2-4)$ by Section~\ref{rel}. At each embedding $0<v-a<1$ since otherwise $t^2\ge5$, contrary to the bound. This contradicts the integer norm. Thus the conjugate factors over $K$ are irreducible and distinct, and the norm is irreducible. The inverse correspondence of Section~\ref{rel} proves the group formula, even when two opposite $t$-values give the same $P$. For $t=0$, use $y+y^{-1}$ and $y-y^{-1}$ to obtain and recover the displayed radicals. This works also at $a=2$, when the norm equals $(Y^2+1)^2$. For $a\ne2$ one can see the orbit sizes directly by putting $b_0=(a+\sqrt{a^2-4})/2$. Its field $\Q(b_0)=F(\sqrt{a^2-4})$ is totally real, and $b_0$ is totally positive, so adjoining $y=\sqrt{-b_0}$ doubles that degree. Thus the norm splits only when $a^2-4$ is square in $F$, with two degree-$2[F:\Q]$ orbits corresponding to $b_0$ and $b_0^{-1}$. They are distinct since a conjugation exchanging them would fix $a$ and hence $F$.
+\end{proof}
+\section{Integral quartics and octics}\label{oct}
+The next two classifications concern the full integer ranges in \cite{OctAtlas}. Write $\mathrm D_4$ for the order-eight group of a square, $C_j$ for a cyclic group of order $j$, and $V_4=C_2^2$. The one-quartic test below specializes the classical resolvent method, for which see also Kappe and Warren \cite{KW}.
+
+\begin{prop}\label{integral}
+Let $a,t\in\Z$. For $Y^4-tY^3+aY^2+1$ with $t=0$, the complete action is given by the two-radical formula in Theorem~\ref{normth} over $\Q$, also when $a<2$. For $t\ne0$ use
+\[
+ R=(Z-a)(Z^2-4)-t^2,\qquad \Delta=\disc R.
+\]
+If $t=\pm(a+2)$, the group fixes the corresponding root $\pm1$ and acts on the other three by $C_3$ for square $\Delta$ and $\mathfrak S_3$ otherwise. In all remaining cases the quartic is irreducible and its group in its degree-four action is as follows.
+\[
+\begin{array}{c|l|c}
+ R&\text{test}&\text{group}\\ \hline
+ \text{irreducible}&\Delta\in\Q^{\sq}&\mathfrak A_4\\
+ \text{irreducible}&\Delta\notin\Q^{\sq}&\mathfrak S_4\\
+ \text{split}& &V_4\\
+ \text{unique rational root }v&(v^2-4)\Delta\in\Q^{\sq}&C_4\\
+ \text{unique rational root }v&(v^2-4)\Delta\notin\Q^{\sq}&\mathrm D_4
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+When $t\ne0$ two monic integral quadratic factors are impossible. Their constant coefficients would be both $1$ or both $-1$, so vanishing of the linear coefficient would force the cubic coefficient to vanish. The rational roots can only be $\pm1$, giving the stated cases. At the indicated root the derivative is $-t$, and both signs cannot occur, so the residual cubic is irreducible. The discriminant of the quartic is $\Delta$ by expansion. For irreducible quartics consider the action on pair partitions, whose kernel in $\mathfrak S_4$ is $V_4$. The orders and discriminant sign give the first three rows. In the one-root case the group is a transitive subgroup of the stabilizer $\mathrm D_4$ of the distinguished partition and contains an odd permutation. It is $C_4$ or $\mathrm D_4$, since a transitive group of order four is regular and its Klein action would be even. The integer $v\ne\pm2$ gives a nonsquare $v^2-4$. If this is in the class of $\Delta$ then over $\Q(\sqrt{\Delta})$ only one further square root is needed by \eqref{labels}, so the group is cyclic of order four. Conversely a cyclic quartic has a unique quadratic subfield, giving the same test. The $t=0$ formula is algebraic and the radicals are recovered from the roots, even in the repeated cases.
+\end{proof}
+
+Unlike the reciprocal octics with identical coefficients of $X^2$ and $X^6$ studied in \cite{CCT}, the following family has vanishing $X^2$ coefficient and varying $X^6$ coefficient.
+\begin{thm}[All integer octics of the given form]\label{octth}
+Let $m\in\Z$ and
+\[
+ H_m(X)=(X^4+1)^2-mX^6 .
+\]
+For $m=0$ the group is $(\Z/8\Z)^\times$ on primitive eighth roots. For $m\ne0$ use the four-point set of roots $x$ of $P_{0,m}$ and label the eight roots by
+\[
+ (x,\epsilon)\ \longleftrightarrow\
+ \epsilon\,\frac{x^2+1}{\sqrt m\,x},
+ \qquad \epsilon\in\{1,-1\}.
+\]
+Define the group $G$ on the four points by the following rules in order.
+\begin{enumerate}
+\item For $m=\pm4$ take $\mathfrak S_3$ fixing $x=\pm1$ with the matching sign.
+\item If $m=r(r^2-4)$ with $r\in\Z$, take $\mathrm D_4$ preserving the partition corresponding to $v=r$ in Lemma~\ref{lab}.
+\item Otherwise take $\mathfrak S_4$.
+\end{enumerate}
+The following list gives every allowed action $(x,\epsilon)\mapsto(gx,\eta\epsilon)$.
+\begin{itemize}
+\item For a square $m$, take every $g\in G$ and $\eta=1$.
+\item In case (2) for $r$ a positive square, take every $g\in G$ and let $\eta$ be the sign on the two parts of the distinguished partition.
+\item In all other cases take $G\times C_2$ with independent signs.
+\end{itemize}
+In particular an irreducible $H_m$ has exactly one of $\mathrm D_4\times C_2$ and $\mathfrak S_4\times C_2$ in these actions. The parameter tests distinguish the two.
+\end{thm}
+\begin{proof}
+For $m\ne0$ a factorization of $P_{0,m}$ into integral monic quadratics again forces the cubic coefficient to vanish. Its only possible rational roots are $\pm1$, giving the simple-root cases $m=\pm4$. There the remaining cubic is irreducible and the discriminant class is $256-27m^2=-176$, giving $\mathfrak S_3$. In all other cases $P_{0,m}$ is irreducible. Its resolvent $R=Z^3-4Z-m$ has discriminant
+\[
+ \Delta=256-27m^2,
+\]
+always nonsquare for $m\ne0$, since the only positive values are $229,148,13$. If $R$ is irreducible the group is $\mathfrak S_4$. Otherwise a rational root $r$ is integral, and the remaining quadratic has discriminant $16-3r^2$. For $r=\pm1$ this is $13$ and $r^2-4=-3$. For $|r|\ge3$ it is negative and $r^2-4>0$ is nonsquare. Thus the two distinct quadratic subfields given by $r^2-4$ and $16-3r^2$ force $\mathrm D_4$.
+
+Let $L$ be the splitting field of $P_{0,m}$. The octic field is exactly $L(\sqrt m)$ by the root formula and $\sqrt m=\pm(X^4+1)/X^3$ at an octic root. It remains to decide whether the square root is in $L$ and to identify its character.
+
+In the symmetric cases $\mathfrak S_3,\mathfrak S_4$ the sole nontrivial quadratic class is $\Delta$. We claim $m\Delta$ is never square. For $m>0$ this follows by checking $m=1,2,3$ and using signs otherwise. For $m=-n<0$ we need only consider $n\ge4$. Since $\gcd(n,27n^2-256)$ divides $256$, a square product would require $n$ and $27n^2-256$ to be both squares or both twice squares. For an odd square $n$, the second factor is $3\bmod8$. For $n=4u^2$, division by $16$ gives $27u^4-16\equiv2\bmod3$. For $n=2u^2$, division by $4$ gives $27u^4-64$, which cannot be twice a square. It is odd for $u$ odd, and for $u=2v$ one divides again by $16$ to obtain $27v^4-4$, odd or $4\bmod 8$. This proves the claim.
+
+In the dihedral case the nontrivial quadratic classes are
+\[
+ D=r^2-4,\quad E=16-3r^2,\quad DE.
+\]
+Indeed $\mathrm D_4$ has exactly three subgroups of index two. The case $r=\pm1$ is immediate from $D=-3,E=13$. For $|r|\ge3$ we have $m=rD$, so $[m]=[D]$ exactly when $r$ is a positive square. We exclude $[E]$ and $[DE]$. By signs only $r=-k$, $k\ge3$, needs consideration. The two unwanted square products would be
+\[
+ k(k^2-4)(3k^2-16),\qquad k(3k^2-16).
+\]
+The three factors are pairwise coprime away from two. In the second product both factors must be squares or both twice squares. For an odd square $k$ use $3k^2-16\equiv3\bmod8$. For $k=4u^2$ use $3u^4-1\equiv2\bmod3$ after division by $16$. For $k=2u^2$ use $3u^4-4$, odd or $4\bmod8$, after division by $4$. In the first product $k^2-4$ cannot be square, so would be twice a square. Then $k=2u$, and $u^2-2v^2=1$ for some integer $v$. In particular $u$ is odd, and $(3k^2-16)/4=3u^2-4\equiv7\bmod8$ cannot have squarefree part one or two.
+
+Finally $D$ corresponds to the sign on the two parts, by the orientation $w_r$ in \eqref{labels}. A point stabilizer in $\mathrm D_4$ preserves both parts of its distinguished partition. Hence the correlated sign case has two four-point orbits, just as the independent-sign case for a transitive $G$ has one eight-point orbit. The square and correlated-sign cases cannot overlap since $D$ is nonsquare. This proves the theorem, including all exceptional actions.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{LucasAtlas}
+\emph{Polynomial Arithmetic Atlas},
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/quadratic-trace-lucas-factorization.html}{Quadratic-trace Lucas sequences and alternating octal Stern indices}, 11 December 2026, Theorems A and B and Sections 5--7.
+\bibitem{NormAtlas}
+\emph{Polynomial Arithmetic Atlas},
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/totally-real-norm-families.html}{Complete cubic and quartic norms over totally real fields}, 11 December 2026, Theorems 1 and 2.
+\bibitem{OctAtlas}
+\emph{Polynomial Arithmetic Atlas},
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/quartic-octic-complete-factorization.html}{Complete integral quartic and octic factorizations}, 11 December 2026.
+\bibitem{ST}
+K.~Dilcher and H.~Tomkins,
+\href{https://math.colgate.edu/~integers/s29/s29.pdf}{Square classes and divisibility properties of Stern polynomials},
+\emph{Integers} \textbf{18} (2018), A29, Lemma 2.5 and Section 3.
+\bibitem{KW}
+L.-C.~Kappe and B.~Warren,
+\href{https://doi.org/10.1080/00029890.1989.11972158}{An elementary test for the Galois group of a quartic polynomial},
+\emph{Amer. Math. Monthly} \textbf{96} (1989), 133--137.
+\bibitem{CCT}
+M.~H.~W.~Chen, A.~Y.~M.~Chin and T.~S.~Tan,
+\href{https://arxiv.org/abs/2210.10257}{Galois groups of certain even octic polynomials},
+arXiv:2210.10257.
+\end{thebibliography}
+\end{document}

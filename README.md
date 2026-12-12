@@ -11,25 +11,31 @@ recorded in the entries.
 
 ## Read by polynomial family
 
-The current edition organizes **658 scoped catalogue records** into **248 family
-guides**, with **50 shared methods** and **763 proof chapters**. Splitting
-**96 mixed sources into 447 family and method notes** preserves each argument
-once. Separate family applications give their own definitions, hypotheses and
-links to the common proof.
+The [family directory](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html)
+organizes **670 scoped records** in **248 guides**. There are **59 overviews**
+for related families and **28 individual headings**. The 51 shared methods and
+790 proof chapters include 447 family and method notes separated from 96 mixed
+sources.
 
-- [Families and proofs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html): searchable family guides, exact scopes, current proofs, and earlier arguments.
-- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results): 123 selected results covering 98 whole families or whole-family questions, two theorems with finitely many exceptions, 18 uniform classifications and five substantial subfamilies.
-- [Family scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html): parameter fields, exceptions, irreducibility, and Galois conclusions in separate columns.
+- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results) contains 128 results. Of these, 100 settle a question for an entire family, two have finitely many exceptions, 20 classify a uniform range and six treat substantial subfamilies.
+- [The scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html) separates parameter fields, exceptions, irreducibility and Galois conclusions.
+- [The editorial guide](docs/family-organization.md) and [preservation review](literature/reviews/2026-12-12-family-organization.md) explain the selection rules and how older proof links are maintained.
 
-Partial ranges, isolated finite certificates, and provisional claims remain in
-their family guides. Complete irreducibility does not imply a complete Galois
-determination. A shared proof is kept once and linked from each exact family
-application. Existing proof URLs retain their section destinations.
+## Galois actions · 12 December 2026
 
-The [organization guide](docs/family-organization.md) describes the data model
-and editorial rules. The [review](literature/reviews/2026-12-12-family-organization.md)
-records the mathematical scope checks and preservation tests. Earlier edition
-summaries below describe their own dated snapshots.
+The [mathematical review](literature/reviews/2026-12-12-galois-actions.md)
+maps eight research manuscripts to 27 proof notes. The changes affect 39
+scopes, including 12 new records. Start with the
+[Hermite overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/collections/hermite.html),
+[trinomial guide](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/prime-power-level-trinomials.html)
+or [symmetric polynomial overview](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/collections/symmetric-functions.html).
+The [verification guide](scripts/galois_actions/README.md) covers the eleven
+original checks, additional arithmetic tests and the trinomial calculator.
+
+Each guide distinguishes the family theorem from its boundary cases. Partial
+ranges, individual certificates and provisional claims remain on the relevant
+guides. A complete irreducibility result alone leaves the group status open.
+The earlier edition summaries below describe their own dated snapshots.
 
 ## Family classifications · 12 December 2026
 

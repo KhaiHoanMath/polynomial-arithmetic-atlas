@@ -1,0 +1,698 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Multiple Hermite polynomials and rational substitutions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Multiple Hermite polynomials}}
+\fancyhead[R]{\small\color{ink}Geometric and arithmetic groups}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Multiple Hermite polynomials\\[3pt] and rational substitutions\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+We determine the geometric group of the multiple Hermite polynomial
+with independent centers for every positive multi-index with at least
+two entries. In the unequal two-center case the missing sign is obtained
+by reduction at a prime larger than half the degree. When reduction
+creates a cluster of size $p$, two elementary moment functionals detect
+a parameter where rescaling the discriminant gives a zero of odd
+order. We also determine the geometric group, arithmetic group and
+constant field after any fixed nonconstant rational substitution.
+\end{abstract}
+
+\section{Results}
+Write $D=d/dX$. Let $r\ge2$, $n_i\ge1$, $N=\sum_{i=1}^r n_i$,
+and let the centers $t_1,\ldots,t_r$ be independent indeterminates.
+Use the monic normalization
+\[
+ \HH_{\bn}(X;\bt)=\exp(-D^2/4)\prod_{i=1}^r(X-t_i)^{n_i}.
+\]
+The exponential is a finite sum on each polynomial. This is the type II
+multiple Hermite family for the weights $e^{-X^2+2t_iX}$, by the
+Rodrigues formula \cite{VC}.
+
+\begin{theorem}\label{th:base}
+Over $\C(\bt)$ and over $\Q(\bt)$ the polynomial $\HH_{\bn}$ is
+irreducible with the same permutation group
+\[
+ B_{\bn}=
+ \begin{cases}
+ C_2^m\rtimes S_m,&r=2,\ n_1=n_2=m,\\
+ S_N,&\text{otherwise}.
+ \end{cases}
+\]
+In the first line the pairs are opposite about $(t_1+t_2)/2$.
+The splitting field over $\Q(\bt)$ is regular over $\Q$.
+\end{theorem}
+
+For a field $k$ of characteristic zero and a nonconstant rational
+function $G=U/V\in k(X)$ in lowest terms put $d=\deg G$.
+For an indeterminate $Y$, let $M$ be the splitting field of
+$U(X)-YV(X)$ over $k(Y)$. Write
+\[
+ k'=M\cap\overline k,\qquad H_{\rm ar}=\Ga(M/k(Y)),\qquad
+ H=\Ga(M/k'(Y)),\qquad \Gamma=\Ga(k'/k).
+\]
+The restriction map $H_{\rm ar}\to\Gamma$ is onto with kernel $H$.
+These are data for the fixed map alone, including when $d=1$.
+
+\begin{theorem}\label{th:comp}
+The degree-$Nd$ polynomial
+\[
+ V(X)^N\HH_{\bn}(G(X);\bt)
+\]
+is irreducible over $\overline k(\bt)$. Its geometric and arithmetic
+groups, in the actions on the $N$ sets of $d$ preimages, are respectively
+\[
+ H^N\rtimes B_{\bn},\qquad
+ \{(g_1,\ldots,g_N)\in H_{\rm ar}^N:
+      g_1|_{k'}=\cdots=g_N|_{k'}\}\rtimes B_{\bn}.
+\]
+The constant field over $k$ is exactly $k'$. In both formulas $B_{\bn}$
+permutes the coordinates.
+\end{theorem}
+
+For instance $G=X^d$ over $\Q$ gives geometric group
+$C_d^N\rtimes B_{\bn}$ and arithmetic group
+$C_d^N\rtimes((\Z/d\Z)^\times\times B_{\bn})$, with one common
+cyclotomic multiplier. Over an algebraically closed field the answer
+for any fixed map is the full permutation wreath product with the
+monodromy of that map inside each block.
+
+\paragraph{Relation to earlier work.}
+The Atlas \cite{Atlas,Pull} proves the base arithmetic classification,
+the balanced geometric theorem, many unequal cases and irreducibility
+after rational substitution. The outstanding geometric calculation for
+unequal pairs is resolved by Theorem~\ref{th:sign} below. Its proof
+uses no bounded search. Section~\ref{sec:old} gives the background
+arguments of the Atlas, with details to specify the inputs.
+Section~\ref{sec:translate} derives the full group after substitution.
+Throughout, group assertions concern the stated function fields.
+
+\section{The two-center discriminant}
+Use the rescaled heat operator $T=\exp(-D^2/2)$ and put
+\[
+ F_{a,b}(X,u)=T[X^b(X-u)^a],\qquad
+ \Delta_{a,b}(u)=\disc_X F_{a,b}(X,u).
+\]
+Here $a$ is the multiplicity at the moving center. This normalization
+makes all coefficients integral. Indeed
+\[
+ T f(X)=\sum_{j\ge0}(-1)^j(2j-1)!!\,\frac{D^{2j}f(X)}{(2j)!},
+ \qquad (-1)!!=1 .
+\]
+Rescaling both $X$ and $u$ by $\sqrt 2$ relates this to the previous
+normalization over $\C$.
+
+\begin{theorem}\label{th:sign}
+For all $a,b\ge1$, $\Delta_{a,b}$ is not a square in $\C(u)$.
+\end{theorem}
+We use the convention $\disc(f)=\prod_{i<j}(\alpha_i-\alpha_j)^2$
+for monic polynomials. For $h_j=TX^j$, the recurrences
+$h'_j=j h_{j-1}$ and $h_j=Xh_{j-1}-(j-1)h_{j-2}$ give
+\[
+ d_j=\disc h_j=\prod_{i=1}^j i^i .
+\]
+Indeed the absolute resultant of consecutive polynomials is obtained
+recursively by multiplying by $(j-1)^{j-1}$, and the sign of the
+discriminant is positive since the roots are real and simple.
+Consequently
+\begin{equation}\label{eq:ends}
+ \Delta_{a,b}(0)=d_{a+b},\qquad
+ \deg\Delta_{a,b}=2ab,\qquad \operatorname{lc}\Delta_{a,b}=d_a d_b.
+\end{equation}
+For the last two equalities, as $u$ tends to infinity the bounded
+roots approach the $b$ roots of $h_b$, while the other roots minus $u$
+approach the $a$ roots of $h_a$. This follows by taking the two
+coefficientwise limits after division by $(-u)^a$ and $u^b$ in the
+respective coordinates, and lifting the simple roots. The $ab$ cross
+differences are asymptotic to $\pm u$.
+
+By exchanging centers suppose $a\le b$ and set $N=a+b$. For $N=2$
+the discriminant is $u^2+4$. For $N\ge3$, Bertrand's postulate gives
+an odd prime
+\[
+ \lceil N/2\rceil<p<2\lceil N/2\rceil,\qquad p\le N .
+\]
+If $p>b$, the valuation of $d_N/(d_ad_b)$ at $p$ is $p$.
+A rational polynomial square up to a complex scalar has rational-square
+ratio of nonzero constant and leading terms, by unique factorization.
+This proves the assertion in this case. Henceforth write
+\begin{equation}\label{eq:range}
+ b=p+c,\qquad 0\le c,\qquad k=a+c\le p-2,\qquad 1\le a\le p-2 .
+\end{equation}
+The last bound follows from $a\le N-p$ and $2p\ge N+2$.
+
+\subsection{The first correction to a cluster of size \texorpdfstring{$p$}{p}}
+Put $F=F_{a,b}$, $R=F_{a,c}$ and $S=(F-X^p R)/p$.
+The coefficients of $S$ are integral. In fact $T$ commutes with
+multiplication by $X^p$ modulo $p$, since the divided derivatives
+of orders less than $p$ do so, and the moment coefficients of even
+orders greater than $p$ vanish modulo $p$.
+
+In the next calculation work over $\overline{\F}_p$ and suppress
+reduction bars. For a variable $z$ define the two linear functionals
+$E,L$ on its powers by
+\[
+ E(z^{2i})=(-1)^i(2i-1)!!,\quad E(z^{2i+1})=0,\qquad
+ L(z^{2i})=0,\quad L(z^{2i+1})=(-1)^i(2i)!! .
+\]
+Use $0!!=1$. Write $g=z^c(z-u)^a$, $m_p=(-1)^{(p-1)/2}(p-2)!!\ne0$.
+Subscripts $0,1$ below mean coefficients of $X^0,X^1$.
+Then
+\begin{equation}\label{eq:moment}
+ R_0=E(g),\quad R_1=-E(zg),\qquad
+ S_0=-m_p L(g),\quad S_1=m_p L(zg).
+\end{equation}
+Indeed the first two follow by applying $T$ to each monomial.
+For a monomial $z^j$ of $g$, the constant coefficient of
+$T X^{p+j}$ is zero for even $j$. For $j=2i+1$ its quotient
+by $p$ is congruent to
+$-m_p(-1)^i(2i)!!$. The linear coefficient is zero for odd $j$.
+For $j=2i$ it is $(p+2i)(-1)^{(p-1)/2+i}(p+2i-2)!!$,
+whose quotient by $p$ is congruent to $m_p(-1)^i(2i)!!$,
+also for $i=0$.
+
+\begin{lemma}\label{lem:moment}
+In the range \eqref{eq:range}, there is a nonzero $u_0$ in
+$\overline{\F}_p$ at which $R_0 S_0\ne0$ and
+\[
+ R_0 S_1-R_1 S_0=0,\qquad (S_0/R_0)'\ne0 .
+\]
+The vanishing determinant has order $e=1$ or $2$ there.
+\end{lemma}
+\begin{proof}
+For $0\le j\le a+1$ put
+\[
+ V_j=\begin{pmatrix}E(z^c(z-u)^j)\\ L(z^c(z-u)^j)\end{pmatrix},\qquad
+ \tau=\det(V_a,V_{a+1}).
+\]
+Equation \eqref{eq:moment} gives $R_0 S_1-R_1 S_0=m_p\tau$.
+We have $V'_j=-j V_{j-1}$. The coefficient of $u^{2a}$ in
+$\tau$ is the determinant of the moment vectors of $z^c,z^{c+1}$,
+by replacing $V_{a+1}$ with $V_{a+1}+uV_a$. It is nonzero.
+At $u=0$ use $z^k,z^{k+1}$ instead. Their determinant is
+also nonzero, since $k\le p-2$. Thus $\tau$ has exactly $2a$ zeros
+with multiplicity, all away from zero.
+
+At any $u\ne0$ the three vectors $V_{a-1},V_a,V_{a+1}$ span
+the plane. Indeed for $1\le j<a$ one has
+\begin{equation}\label{eq:rec}
+ V_{j+2}+2uV_{j+1}+(u^2+c+j+1)V_j+juV_{j-1}=0.
+\end{equation}
+Both functionals take $zf+f'$ to zero for every $f$ divisible
+by $z$, where the derivative here is in $z$. Take
+$f=z^{c+1}(z-u)^j$ to obtain \eqref{eq:rec}.
+Descending would otherwise put $V_0,V_1$ in a line, contrary to
+the leading determinant just computed.
+
+At a root of $\tau$ with $V_a\ne0$, this spanning property gives
+$\det(V_a,V_a')\ne0$. Also $\tau'=\det(V_a',V_{a+1})$,
+so the root is simple unless $V_{a+1}=0$, in which case
+$\tau''=-(a+1)\det(V_a',V_a)\ne0$ there.
+At a root with $V_a=0$ the same spanning property makes
+$\tau'\ne0$.
+
+It remains to find a root with both coordinates of $V_a$ nonzero.
+Suppose none exists. Let $h$ count roots where $V_a=0$ and let
+$i,j$ count simple and double roots where exactly one coordinate
+vanishes. We have $h+i+2j=2a$. The two coordinates of $V_a$ have
+degrees $a,a-1$ in some order, since the two consecutive moment
+vectors are independent and $p>a$. Hence $2h+i+j\le2a-1$.
+At each of the $i$ simple roots the corresponding coordinate of
+$V_{a+1}$ has a double zero at least, by proportionality and the
+derivative identity. At each of the $j$ double roots both coordinates
+of $V_{a+1}$ vanish, one to order at least two. Their degrees
+are $a+1,a$ in some order. Thus $2i+3j\le2a+1$, and indeed
+$2i+3j\le2a$ since $j$ is even by the symmetry $u\mapsto-u$
+of the zero conditions. Combining gives
+\[
+ 4a=2h+2i+4j=(2h+i+j)+(i+3j)\le4a-1 ,
+\]
+a contradiction. The nonzero derivative of the ratio follows
+from $\det(V_a,V_a')\ne0$.
+\end{proof}
+
+\subsection{An odd multiplicity after rescaling}
+First we record the residual regularity needed in the calculation.
+For $a+c=k<p$, every point of $R=R_X=0$ at a nonzero parameter
+has $R_u\ne0$ in characteristic $p$. To see this let
+$P_{i,j}=T[X^i(X-u)^j]$, so $R=P_{c,a}$. We have
+\begin{align*}
+ (P_{i,j})_X&=iP_{i-1,j}+jP_{i,j-1},&
+ (P_{i,j})_u&=-jP_{i,j-1},\\
+ P_{i,j}&=(X-D)P_{i-1,j}=(X-u-D)P_{i,j-1},&
+ P_{i-1,j}-P_{i,j-1}&=-uP_{i-1,j-1}.
+\end{align*}
+Only valid indices are used. At a singular point with $i,j>0$
+we would have $P_{i,j}=P_{i-1,j}=P_{i,j-1}=0$. The last identity
+gives $P_{i-1,j-1}=0$ and the raising identities give
+$(P_{i-1,j})_X=(P_{i,j-1})_X=0$.
+If $i$ or $j$ is one this contradicts separability of $h_j(X-u)$
+or $h_i(X)$. Otherwise the derivative identity gives
+$P_{i-2,j}=P_{i,j-2}=0$, and two uses of the last identity
+give $P_{i-2,j-1}=P_{i-1,j-2}=0$. Descent proves the assertion.
+The case of a zero index is immediate from $p\nmid d_k$.
+
+For any $P=T f$ with $f(X,u)$ homogeneous of degree $l$ one has
+\begin{equation}\label{eq:heat}
+ P_{XX}=X P_X+u P_u-l P
+\end{equation}
+by conjugating the Euler operator by $T$. Thus at the indicated
+critical points $R_{XX}=uR_u\ne0$. In particular the order $h$ of
+$\disc_X R$ at $u_0$ is the number of double roots there, so
+$0\le h\le k/2$. Indeed one lifts the coprime factors at $u_0$
+in $\overline{\F}_p[[u-u_0]]$. Each double root gives a quadratic
+whose constant term in the translated root variable has order one
+by $R_u\ne0$. Its discriminant has order one because $p$ is odd.
+Every other factor and every cross resultant contributes a unit.
+
+Lift $u_0$ to $\tilde u$ in the ring of integers $\mathcal O$ of
+a finite unramified extension of $\Q_p$, and put $s=u-\tilde u$.
+Hensel factorization over $\mathcal O[[s]]$ separates
+\[
+ F=W B,\qquad W=X^p+pA,\quad B\equiv R\pmod p,
+ \qquad \deg_X A<p.
+\]
+Here $W,B$ are monic of degrees $p,k$. In fact $X^p$ and $R$
+are coprime modulo $(p,s)$ by $R_0(u_0)\ne0$, and uniqueness
+modulo $p$ gives the displayed congruences. As $S=(F-X^pR)/p$,
+\[
+ A\equiv S/R\pmod{(p,X^p)}
+\]
+in the power series ring near $X=0$. By Lemma~\ref{lem:moment}
+the reductions of $A_0,A_1$ satisfy
+\[
+ A_0(0)\equiv \alpha\ne0,\qquad
+ A_1(s)\equiv\beta s^e+O(s^{e+1}),\quad \beta\ne0 ,
+\]
+where $A_j=[X^j]A$ and all congruences in this display are modulo $p$.
+
+Crucially $A_2(0)$ is also a unit. In fact \eqref{eq:heat}
+applied to $F,R$ at $X=0$ gives modulo $p$
+\[
+ S_{XX}(0,u)=uS_0'(u)-kS_0(u),\qquad
+ R_{XX}(0,u)=uR_0'(u)-kR_0(u)
+\]
+since $p\ge3$ and $N\equiv k$. At $u_0$ the first $X$-derivative
+of $S/R$ vanishes. Therefore
+\[
+ 2 A_2(0)\equiv u_0(S_0/R_0)'(u_0)=:\gamma\ne0.
+\]
+
+Adjoin $\pi$ with $\pi^{ep}=p$ and substitute
+\[
+ s=\pi Z,\qquad X=\pi^e Y .
+\]
+Reduction modulo $\pi$ of the following scaled polynomials gives
+\begin{equation}\label{eq:pair}
+ \frac{W(\pi^eY,\pi Z)}{p}\longmapsto Y^p+\alpha,
+ \qquad
+ \frac{W_X(\pi^eY,\pi Z)}{p\pi^e}\longmapsto \beta Z^e+\gamma Y .
+\end{equation}
+Indeed the derivative of $X^p$ contributes $\pi^{e(p-2)}Y^{p-1}$
+after division. All terms of degree at least two in $A_X$
+also disappear. The series in $Z$ are integral and restricted
+(their coefficients tend to zero), so reduction gives polynomials.
+Taking the product of the second scaled expression over the roots
+of the first, which is monic, gives
+\[
+ \frac{\disc_X W}{(p\pi^e)^p}
+ \longmapsto \pm(\beta Z^e+\gamma y_0)^p,\qquad y_0^p=-\alpha .
+\]
+This computation of the norm is valid for an inseparable reduction
+as well, by the determinant formula in the monic quotient algebra.
+
+On the other hand $\disc_X B/\pi^h$ reduces to a nonzero multiple
+of $Z^h$ because $h<p\le ep$, and $\Res_X(W,B)$ reduces to a
+nonzero constant. The product formula for the discriminant now gives
+\begin{equation}\label{eq:odd}
+ \frac{\Delta_{a,b}(\tilde u+\pi Z)}{(p\pi^e)^p\pi^h}
+ \longmapsto c_* Z^h(\beta Z^e+\gamma y_0)^p,\qquad c_*\ne0 .
+\end{equation}
+Every nonzero root on the right has multiplicity exactly $p$,
+since $e=1$ or $2$ and $\gamma y_0\ne0$. If $\Delta_{a,b}$
+were a square in $\C(u)$, it would be a rational scalar times the
+square of a rational polynomial. After the substitution and division,
+a nonzero reduction must still be a scalar times a square. This follows
+by dividing the substituted square root by a coefficient of minimal
+valuation and using multiplicativity of the Gauss norm. Equation
+\eqref{eq:odd} is a contradiction, proving Theorem~\ref{th:sign}.
+\hfill$\square$
+
+\section{From discriminants to groups}\label{sec:old}
+We give the needed ingredients of the Atlas argument \cite{Atlas,Herm}.
+For the arithmetic specialization we return to
+$\mathcal T=\exp(-D^2/4)$ and $H_s=\mathcal T X^s$.
+
+\subsection{The ordinary Hermite input}
+Write $W_m=C_2^m\rtimes S_m$. We include the details of the signed
+group calculation from \cite{Herm}, since the distinction between
+the two normalizations matters over $\Q$.
+
+\begin{lemma}\label{lem:ordinary}
+If $s=2m+\delta$ with $m\ge1$ and $\delta\in\{0,1\}$, the group on
+the nonzero roots of $H_s$ over $\Q$ is $W_m$.
+\end{lemma}
+\begin{proof}
+Under $Z=2X$, the residual polynomial becomes, up to scalar, $q(Z^2)$
+with
+\[
+ q(Y)=\sum_{j=0}^m\frac{(-1)^{m-j}s!}{(m-j)!(2j+\delta)!}\,Y^j
+     =(-4)^m m! L_m^{(\delta-1/2)}(Y/4).
+\]
+By Laishram \cite[Theorem 1.1]{Lai} the group on the squared
+coordinates is $S_m$ (trivial for $m=1$). The kernel of the projection
+on these coordinates is an $S_m$-invariant subspace of $\F_2^m$.
+A vector of weight $0<j<m$ generates under permutations at least the
+even-sum subspace, by taking differences of sets differing in one
+element. Odd weight in that range generates the entire space.
+
+For an odd prime $m<\ell\le s$ set $j=(\ell+1-2\delta)/2$.
+In the formula for $q$, the coefficients of degrees less than $j$
+have valuation one, and the others have valuation zero. Its nonzero
+roots modulo $\ell$ are simple, by
+\[
+ 4Yq''+(4\delta+2-Y)q'+m q=0.
+\]
+Indeed a multiplicity between $2$ and $m<\ell$ is impossible
+in the lowest nonzero order of the equation. Hensel lifting
+separates the $2j$ roots of $q(Z^2)$ reducing to zero from the others,
+which are unramified. The first factor is Eisenstein even over the
+maximal unramified extension. Its degree $2j=\ell\pm1$ is prime to
+$\ell$, hence tame inertia induces a $2j$-cycle on the cluster.
+Negation commutes with this cycle and acts without fixed points
+on the cluster, so the $j$th power of the cycle gives a kernel vector
+of weight $j$.
+
+For $m\ge106706$ the prime in \cite[Theorem 1]{CH} for the class
+$1+2\delta\bmod4$ lies in $(m,1.048m]$, giving odd $j<m$.
+Here are the shorter-range witnesses from \cite{Herm}. In each row
+take the first prime larger than $m$, starting at $m=8$ and $4$
+respectively. The check is that for each prime $\ell$,
+$(\ell+1-2\delta)/2$ is odd and smaller than the previous entry
+(or the starting point). Primality can be checked by trial division
+up to $456$.
+\[
+\begin{array}{c|l}
+\delta&\text{successive primes}\\\hline
+0&13,17,29,53,101,197,389,773,1493,2969,5897,11789,\\
+ &23561,47093,94169,188333\\
+1&7,11,19,31,59,107,211,419,827,1627,3251,6491,\\
+ &12979,25951,51899,103787,207563
+\end{array}
+\]
+Use $\ell=5,3$ for $(m,\delta)=(4,0),(2,1)$ respectively.
+For the next cases the table lists the distinct nonzero roots of
+$q$ modulo an auxiliary prime $l$. Direct substitution and Euler's
+criterion show that just the bold entry is nonsquare. Thus Frobenius
+flips just one pair.
+\[
+\begin{array}{cc|r|l}
+m&\delta&l&\text{roots}\\\hline
+1&0&3&\mathbf{2}\\
+2&0&5&\mathbf{3},4\\
+3&0&23&4,12,\mathbf{14}\\
+1&1&7&\mathbf{6}\\
+3&1&241&145,166,\mathbf{213}
+\end{array}
+\]
+For $\delta=0$ and $m=5,6,7$ take $\ell=7,7,11$ respectively
+to get the proper even weights $4,4,6$. The squarefree parts of
+$(s!/m!,\disc q)$ are $(210,35),(1155,770),(30030,110)$,
+respectively, by the displayed coefficients and the discriminant
+formula below. The $S_m$-field of $q$ has only one quadratic subfield,
+so it does not contain $\sqrt{s!/m!}$. This square root is a product
+of one root from each opposite pair. Thus an odd kernel vector exists
+as well. This proves the lemma.
+\end{proof}
+
+For use here and below the discriminant of
+$Q_j(Z)=(-1)^j j! L_j^{(\alpha)}(Z)$ is
+\begin{equation}\label{eq:discL}
+ \disc Q_j=\prod_{i=1}^j i^i(i+\alpha)^{i-1}.
+\end{equation}
+Indeed $ZQ_j'=jQ_j+j(j+\alpha)Q_{j-1}$ and
+$Q_j=(Z-2j+1-\alpha)Q_{j-1}-(j-1)(j-1+\alpha)Q_{j-2}$,
+as is seen from the coefficient formula. The latter identity gives
+$\Res(Q_j,Q_{j-1})=\prod_{i=1}^{j-1}[-i(i+\alpha)]^i$.
+Multiply the derivative formula over the roots and use their product
+$\prod_{i=1}^j(i+\alpha)$ to obtain \eqref{eq:discL}.
+
+\subsection{The arithmetic overgroup and unequal pairs}
+We use the elementary specialization principle that a separable
+specialization of a monic family over a polynomial ring has group
+contained in the generic group, up to relabeling. One proof is to
+invert the discriminant and take the finite étale cover of orderings
+of the roots. A connected component is a torsor under the generic
+group over the normal base. Restricting to the specialization, the
+group is the stabilizer of a connected component there. We also use
+that the geometric group is normal in the arithmetic group, by
+restriction to the algebraic constants.
+
+For two centers the change $x=X$, $y=X-u$ gives the equation
+\[
+ \exp[-(\partial_x+\partial_y)^2/4]x^b y^a=0
+\]
+in $\mathbb P^1\times\mathbb P^1$. Its affine part is smooth by
+the descent in Section 2, valid in characteristic zero after rescaling,
+including at $u=0$ by ordinary Hermite separability.
+It has bidegree $(b,a)$ and avoids $(\infty,\infty)$.
+At $x=\infty$ its local equation begins $H_a(y)+O(1/x)$.
+Thus there are $a$ smooth points with distinct finite $y$, each a
+simple pole of $x$. Similarly $y$ has $b$ simple poles.
+The curve $C$ is irreducible, since disjoint components would have
+intersection number zero, whereas the intersection number of
+bidegrees $(b_i,a_i),(b_j,a_j)$ is $a_i b_j+b_i a_j$ and both
+total degrees are positive. This proves geometric transitivity.
+
+At $u=0$ Lemma~\ref{lem:ordinary} embeds $W_{\lfloor N/2\rfloor}$
+in the arithmetic group. For odd $N$ the stabilizer of zero in
+this subgroup is transitive on the other points. Thus the arithmetic
+group is doubly transitive and contains a transposition, so is $S_N$.
+For $N=2m$, $W_m$ is the full stabilizer of a matching.
+Any larger subgroup contains a transposition joining two different
+pairs by conjugating a pair flip. The $W_m$-conjugates of this
+transposition and the pair flips generate $S_N$.
+
+For unequal $a,b\ge2$ we exclude $W_m$ as follows. A system of
+two-element blocks would give an intermediate field over which the
+root field has degree two. Its nontrivial involution extends after
+base change to $\C$, by absolute irreducibility. Such an involution
+$\sigma$ on $C$ fixes $u=x-y$, whose pole divisor $D_0$ is the sum
+of the two disjoint pole divisors above. Hence
+\[
+ \sigma x=Axy+Bx+\kappa y+E,\qquad
+ \sigma y=Axy+(B-1)x+(\kappa+1)y+E
+\]
+for constants $A,B,\kappa,E$.
+In fact $L(D_0)$ is spanned by $1,x,y,xy$ since restriction of
+$\mathcal O(1,1)$ is onto on sections. This follows from the vanishing
+of $H^1(\mathbb P^1\times\mathbb P^1,\mathcal O(1-b,1-a))$ by
+Künneth. At a pole of $x$ with $y=\eta$ the coefficients
+$A\eta+B,A\eta+B-1$ cannot both be nonzero. A similar condition
+holds at the poles of $y$. Since one set has at least three distinct
+values we get $A=0$, $B\in\{0,1\}$ and $\kappa\in\{0,-1\}$.
+The only choices apart from a constant or an element of $\C(u)$
+for $\sigma x$ are simultaneous translation, which has order two
+only if trivial, or exchange with signs and translation, which would
+give equal pole degrees.
+
+When one multiplicity is one, use the rational map
+$J=H_N/H_{N-1}$, since the equation is $H_N-uH_{N-1}=0$
+after choosing the moving center. The recurrence gives
+$J'=N-2XJ+2J^2$. At a critical point $J\ne0$, $J''=-2J\ne0$
+and $J$ determines $X$ uniquely. All poles are simple, including
+infinity. Hence the connected cover has geometric group generated by
+transpositions and this group is $S_N$.
+
+In all unequal cases the arithmetic group is therefore $S_N$.
+By Theorem~\ref{th:sign} the geometric group contains an odd
+permutation. Every proper normal subgroup of $S_N$ is contained
+in $A_N$, also for $N\le4$, so the geometric group is $S_N$.
+For $r\ge3$, coalesce one center and all the others in two groups
+of unequal total weights, possible by selecting $n_i\ne N/2$.
+This separable specialization already has geometric group $S_N$,
+proving the same for the full family.
+
+\subsection{Equal multiplicities}
+For completeness we give the balanced argument of \cite{Atlas}.
+Translate to the midpoint and let $v$ be half the difference. Write
+\[
+ \mathcal T (X^2-v^2)^m=Q(X^2,v^2),\qquad
+ c(t)=(-1)^m Q(0,t),\qquad \Delta(t)=\disc_Z Q(Z,t).
+\]
+The arithmetic group is $W_m$ by the evident pairing and
+Lemma~\ref{lem:ordinary} at $v=0$. For $m=1$ the group on the two
+roots is geometric by Theorem~\ref{th:sign}. Assume $m\ge2$.
+The two characters of interest on $W_m$ are the parity of the flips
+and the sign of the permutation on the pairs. They correspond to
+$\sqrt{c(v^2)}$ and $\sqrt{\Delta(v^2)}$ respectively, by multiplying
+one root from each pair and by taking the Vandermonde of the squares.
+
+Writing $(b)_j=b(b+1)\cdots(b+j-1)$, with $(b)_0=1$, we obtain
+\[
+ c(t)=\sum_{j=0}^m\binom mj(1/2)_j t^{m-j}
+     =(-1)^m m! L_m^{(-m-1/2)}(t).
+\]
+Its nonzero roots are simple by the Laguerre differential equation,
+and $c(0)\ne0$. Thus $c(v^2)$ is nonsquare.
+Put $M_0=m(m-1)/2$. At zero $Q(Z,0)=(-1)^m m! L_m^{(-1/2)}(Z)$.
+At infinity the squared roots are $v^2+2v\xi_i+O(1)$ for the
+distinct roots $\xi_i$ of $H_m$, by the cluster limit used in
+\eqref{eq:ends}. Thus $\deg_t\Delta=M_0$ with leading coefficient
+$4^{M_0}\disc H_m=2^{M_0}d_m$. By \eqref{eq:discL},
+\[
+ \frac{\Delta(0)}{\operatorname{lc}\Delta}
+ =2^{-2M_0}\prod_{i=1}^m(2i-1)^{i-1},\qquad
+ \frac{c(0)\Delta(0)}{\operatorname{lc}(c\Delta)}
+ =2^{-m^2}\prod_{i=1}^m(2i-1)^i .
+\]
+Their squareclasses are represented by
+$\prod_{j=1}^{\lfloor m/2\rfloor}(4j-1)$ and
+$2^m\prod_{j=1}^{\lceil m/2\rceil}(4j-3)$.
+Products of at least four terms in either progression are nonsquare
+by Saradha and Shorey \cite[Theorem 2]{SS}. The first progression
+starts with products $3,21,231$, the second with $1,5,45$.
+Thus the first class is nontrivial, and the second is nontrivial
+for odd $m$ by valuation at two and for even $m\ge4$ by the progression.
+For $m=2$, $\deg(c\Delta)=3$.
+A polynomial $A(t)\in\Q[t]$ with $A(0)\ne0$ for which $A(v^2)$
+is a square over $\C(v)$ must have even degree and square ratio
+of constant and leading terms. Indeed the polynomial square root
+in $v$ is even by its constant term, and unique factorization over
+$\Q$ applies to $A$. This proves that all three characters remain
+nontrivial on the geometric group.
+
+Any nontrivial quotient of $W_m$ has a quotient of order two.
+After killing the image of the flips one has a quotient of $S_m$,
+and if that quotient is trivial the original quotient is elementary
+abelian of exponent two. The only nontrivial characters to $C_2$
+are the two just considered and their product, since the flips are
+conjugate. Normality therefore proves the geometric equality.
+This finishes Theorem~\ref{th:base}, including regularity by
+equality of arithmetic and geometric orders.
+\hfill$\square$
+
+\section{Arbitrary rational substitutions}\label{sec:translate}
+We prove Theorem~\ref{th:comp}. We use invariance of the geometric
+group under algebraically closed constant extensions. Indeed a
+function field over an algebraically closed field stays integral on
+constant extension, so a finite splitting degree is preserved. Applying
+this first over $\overline\Q$ shows that Theorem~\ref{th:base}
+holds over every characteristic-zero field. Over a general such $k$
+the arithmetic permutation group lies between the geometric and rational
+ones, which coincide.
+
+Set $T_0=t_1$ and $b_i=t_i-t_1$ for $2\le i\le r$.
+Let $L$ be the splitting field over $k(\boldsymbol b)$ of the base
+polynomial with centers $(0,\boldsymbol b)$ and roots
+$\lambda_1,\ldots,\lambda_N$. The original roots are
+$T_0+\lambda_i$ by translation, so the original splitting field is
+$L(T_0)$. The extension $L$ has group $B_{\bn}$ and is regular over
+$k$, since adjoining the independent variable $T_0$ leaves the
+group and constants unchanged.
+
+No difference $\lambda_i-\lambda_j$ for $i\ne j$ belongs to
+$\overline k$. In the symmetric case the geometric group interchanges
+$i,j$, reversing the difference. The same statement holds for $W_m$,
+using a pair flip within a pair or exchanging two pairs with compatible
+orientations. A nonzero constant cannot equal its negative.
+
+Over an algebraic closure $\Omega$ of $L$ the splitting fields of
+\begin{equation}\label{eq:blocks}
+ U(X)-(T_0+\lambda_i)V(X),\qquad 1\le i\le N,
+\end{equation}
+over $\Omega(T_0)$ all have group $H$. The finite branch sets are
+$S-\lambda_i$, where $S\subset\overline k$ is the finite branch set
+of $G$. Passage to the splitting field introduces no new branch
+values, since unramified extensions stay unramified under compositum.
+These finite sets are pairwise disjoint by the difference property.
+Each splitting field intersects the compositum of the preceding
+ones in a field unramified away from infinity. Riemann--Hurwitz in
+characteristic zero shows that such an extension is trivial. In fact
+for degree $l>1$ total ramification at a single place is at most
+$l-1$, which gives $2g-2\le-l-1<-2$. The fields are therefore
+linearly disjoint and their compositum has group $H^N$.
+
+Let $P$ be the splitting field of the composition over $k(\bt)$.
+The factors \eqref{eq:blocks} have degree $d$ and disjoint roots,
+since $T_0$ is independent and $U,V$ coprime. Applying $G$ to these
+roots recovers $L(T_0)$. Each block embeds a copy of $M$ with
+$Y\mapsto T_0+\lambda_i$. The embeddings can be chosen to agree
+on $k'$ since $H_{\rm ar}$ surjects onto $\Gamma$. In these
+labelings every arithmetic automorphism gives a permutation in
+$B_{\bn}$ and, from source block to destination block, an element of
+$H_{\rm ar}$. The elements have equal restriction to $k'$ and
+together with the block permutation determine the automorphism.
+This gives the asserted upper bound on the group.
+
+The subfield $Lk'(T_0)$ has degree $|B_{\bn}|\,|\Gamma|$ over
+$k(\bt)$ by regularity. Over it the degree of $P$ is at least
+$|H|^N$ by the computation after extension to $\Omega$. This attains
+the upper bound. The computation with algebraically closed constants
+gives the geometric order $|B_{\bn}|\,|H|^N$ and the indicated
+subgroup. Its index proves the constant-field assertion. Finally $H$
+is transitive because $\overline k(X)/\overline k(G(X))$ has
+degree $d$, and $B_{\bn}$ is transitive. This proves geometric
+irreducibility and completes the proof.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/multiple-hermite-multiple.html}{Multiple Hermite: generic irreducibility and exact group scopes},
+\emph{Polynomial Arithmetic Atlas}, accessed 12 December 2026.
+\bibitem{Herm}
+K.-H. Nguyen-Dang, The full signed Hermite group, \emph{Polynomial
+Arithmetic Atlas}, \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/publication/named-polynomials/notes/hermite}{source chapter}, accessed 12 December 2026.
+\bibitem{Pull}
+K.-H. Nguyen-Dang, \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/multiple-hermite-multiple-hermite-rational-compositions.html}{Multiple Hermite: complete rational-substitution statement},
+\emph{Polynomial Arithmetic Atlas}, accessed 12 December 2026.
+\bibitem{VC}
+W. Van Assche and E. Coussement, Some classical multiple orthogonal
+polynomials, \emph{J. Comput. Appl. Math.} \textbf{127} (2001), 317--347,
+\S3.4, \href{https://arxiv.org/abs/math/0103131}{arXiv:math/0103131}.
+\bibitem{Lai}
+S. Laishram, \href{https://hrj.episciences.org/1317/pdf}{On the Galois groups of generalized Laguerre polynomials},
+\emph{Hardy--Ramanujan J.} \textbf{37} (2014), 8--12.
+\bibitem{CH}
+J. Cullinan and F. Hajir,
+\href{https://faculty.bard.edu/cullinan/papers/prescribed_submitted.pdf}{Primes of prescribed congruence class in short intervals},
+\emph{Integers} \textbf{12} (2012), A56.
+\bibitem{SS}
+N. Saradha and T. N. Shorey,
+\href{https://doi.org/10.1023/A:1025408727362}{Almost squares in arithmetic progression},
+\emph{Compos. Math.} \textbf{138} (2003), 73--111.
+\end{thebibliography}
+\end{document}

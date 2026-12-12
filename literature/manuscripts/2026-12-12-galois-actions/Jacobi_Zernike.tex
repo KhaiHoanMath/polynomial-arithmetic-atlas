@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{153F52}
+\definecolor{accent}{HTML}{146A68}
+\hypersetup{pdftitle={Galois groups of powered Jacobi and Zernike polynomials}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Jacobi and Zernike polynomials}}
+\fancyhead[R]{\small\color{ink}Galois groups under power substitution}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\boldone}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cyc}{\mathbb Q^{\mathrm{cyc}}}
+\newcommand{\atlas}[2]{\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/#1.html}{#2}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Galois groups of powered Jacobi\\[3pt]
+and Zernike polynomials\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+We determine the permutation groups over $\Q$ for every power substitution in the radial Zernike polynomials of azimuthal order zero through nine. We also treat both endpoint shifts, both signs and the unshifted Jacobi polynomials in these orders. The inputs are the base group theorems in the \emph{Polynomial Arithmetic Atlas} and its Legendre power theorems. For positive orders we obtain all power actions from the unpowered groups. The typical lift is governed by the discriminant and the root product. The exceptional cases include a cyclic quartic field of conductor $240$ and an extra relation of order four at the opposite endpoint. At order zero the group calculation includes the extra binomial present in odd Jacobi degree. For positive orders and $n\ge5$ we also determine all groups for arbitrary integral shifts and nonzero rational scales.
+\end{abstract}
+
+\section{Families and main result}
+Use the Jacobi convention of \cite[\S18.5]{DLMF}. For $0\le a\le9$, $n\ge1$, define
+\[
+ J_{n,a}(Y)=P_n^{(0,a)}(2Y-1),\quad
+ K_{n,a}(Y)=P_n^{(0,a)}(1-2Y),\quad
+ T_{n,a}(Y)=P_n^{(0,a)}(Y).
+\]
+Let $d\ge1$ and $\epsilon\in\{1,-1\}$. Our polynomials are
+\begin{equation}\label{families}
+ J_{n,a}(\epsilon X^d),\qquad K_{n,a}(\epsilon X^d),\qquad
+ T_{n,a}(\epsilon X^d).
+\end{equation}
+This also covers the parameter pair $(a,0)$ by Jacobi reflection. In particular, in the radial normalization of \cite[(1)]{Janssen},
+\begin{equation}\label{zernike}
+ R_{a+2n}^a(X^d)=X^{ad}J_{n,a}(X^{2d}).
+\end{equation}
+The factor $X^{ad}$ adds just a rational zero if $a>0$. At $n=0$ the right side is $X^{ad}$ and the group is trivial.
+
+\begin{thm}\label{main}
+For all $0\le a\le9$, $n,d\ge1$, and both signs, the groups over $\Q$ of the three polynomials in \eqref{families} are the following explicit permutation groups.
+\begin{enumerate}
+\item For $a>0$, $n\ge2$, use the block and multiplier group of Section~\ref{block} and the ordinary rule of Section~\ref{rules}, with exactly the replacements in Section~\ref{exceptionrules}.
+\item For $a>0$, $n=1$, use Section~\ref{linear}. For $a=0$ use Section~\ref{legendre}, including its joint action when $n$ is odd.
+\end{enumerate}
+In particular for $J$ and $a>0$, $n\ge2$, the ordinary rule applies except at $(n,a)=(2,2),(2,6)$. For $T$ the only replacement is $(2,6)$. The group of \eqref{zernike} is given by these formulas for $J$ with exponent $2d$ and sign $+1$.
+\end{thm}
+All groups act on the distinct roots. The formulas specify the action and order using rational arithmetic, square classes and Dirichlet characters. They require no calculation of a splitting field. The irreducibility conclusions appear in Section~\ref{irr}. Corollary~\ref{extension} treats more general affine changes.
+
+\paragraph{Scope of the inputs.}
+The Atlas gives the groups of the original Jacobi polynomials and Zernike residuals in this range. Its scope registry marks the general powered actions as open there \cite{Atlas}. Its power transfer gives irreducibility of $J_{n,a}(X^d)$ at positive order, with one split quadratic seed \cite{Transfer}. We use the original Jacobi groups, including their exceptions, as prior theorems. Our ordinary rule is related to the Atlas criterion for radicals of positive roots \cite{Positive}. We give the arguments needed for general exponents, including mixed signs and the exceptional relations. For order zero, the input on Legendre parity residuals is specified separately in Section~\ref{legendre}. The eventual unequal-parameter theorem of \cite[Theorem 1.3]{Jacobi} alone would leave a finite gap in the seed groups.
+
+\section{Blocks, cyclotomic multipliers and quadratic characters}\label{block}
+First take $1\le a\le9$ and $n\ge2$. Write $r_i$, $1\le i\le n$, for the roots of $J_{n,a}$, which are distinct and in $(0,1)$ by Jacobi orthogonality \cite[\S18.2(vi)]{DLMF}. We write $s_i$ for the roots of the chosen seed and $u_i=\epsilon s_i$. Define
+\[
+ A=\binom{n+a}{n},\qquad B=\binom{2n+a}{n},\qquad
+ C=2^nP_n^{(0,a)}(0).
+\]
+The seed, its roots and the product $N=\prod_i u_i$ are
+\begin{equation}\label{product}
+\begin{array}{c|c|c}
+ & s_i & N\\ \hline
+ J&r_i&\epsilon^n A/B\\
+ K&1-r_i&\epsilon^n/B\\
+ T&2r_i-1&(-\epsilon)^n C/B .
+\end{array}
+\end{equation}
+These follow by evaluating at zero and using leading coefficients. The $u_i$ are all nonzero by base irreducibility, or by inspection in the split case. Put $E=\Q(r_1,\ldots,r_n)$, $F=E(\zeta_d)$, where $\zeta_j=\exp(2\pi i/j)$ for $j\ge1$. Write $G=\Gal(E/\Q)$ and $\Delta=\disc(J_{n,a})$. The Jacobi discriminant formula \cite[(18.16.19)]{DLMF}, after scaling the variable by two, gives
+\[
+ \Delta=\prod_{j=1}^n j^{2j-2n+1}(j+a)^{j-1}(n+j+a)^{n-j}.
+\]
+The seed theorems of \cite{Base} give
+\begin{equation}\label{seed}
+ G=S_n\quad\text{except for}\quad
+ G=C_3\ \text{at }(n,a)=(3,4),\qquad
+ G=1\ \text{at }(2,6).
+\end{equation}
+
+For nonzero rational $b$, write $D(b)$ for the fundamental discriminant of $\Q(\sqrt b)$, with $D(b)=1$ for a square. Put
+\[
+ \chi_b(h)=\left(\frac{D(b)}{h}\right)
+\]
+using the Kronecker symbol, evaluated on a unit $h$ modulo a multiple of $|D(b)|$. We use the standard facts that finite abelian extensions of $\Q$ are cyclotomic subfields, and that their Dirichlet characters determine inclusion, conductors and Frobenius actions \cite[Chs.~1--3]{Washington}. In particular $\sqrt b\in\Q(\zeta_d)$ exactly when $|D(b)|\mid d$, with character $\chi_b$.
+
+\paragraph{The group $H=\Gal(F/\Q)$.}
+Take $(\sigma,h)\in G\times(\Z/d\Z)^\times$, acting on the labels by $\sigma$ and on $\zeta_d$ by the $h$th power. Use the trivial unit group at $d=1$.
+\begin{itemize}
+\item If $G=S_n$ and $|D(\Delta)|\mid d$, require $\sgn\sigma=\chi_\Delta(h)$.
+\item If $G=C_3$ and $63\mid d$, let $\omega=\exp(2\pi i/3)$. Write $h\equiv \pm 2^j\bmod 7$, $h\equiv 2^k\bmod 9$. Choose labels so that $\sigma=(123)^v$ must satisfy $\omega^v=\omega^{j+k}$.
+\end{itemize}
+There are no other restrictions. In particular $|H|=|G|\varphi(d)/I$ with $I=2$ or $3$ if the corresponding restriction applies, and $I=1$ otherwise.
+
+\paragraph{A quadratic test inside $F$.}
+Write $b\in\mathcal D$ to mean $\sqrt b\in F$. For each square class $c$ on the list below write $\lambda_c(\sigma)$ for the indicated character.
+\[
+\begin{array}{c|c|c}
+ G & c &\lambda_c\\\hline
+ S_n & 1,\Delta& 1,\sgn\\
+ C_3\ \text{or}\ 1 & 1 & 1
+\end{array}
+\]
+Then $b\in\mathcal D$ if and only if some listed $c$ satisfies $|D(bc)|\mid d$. For any such choice define
+\begin{equation}\label{quadratic}
+ Q_b(\sigma,h)=\lambda_c(\sigma)\chi_{bc}(h).
+\end{equation}
+This is the action on $\sqrt b$, expressed as a sign. Either choice gives the same answer if there are two.
+
+\paragraph{Justification.}
+The intersection $E\cap\Q(\zeta_d)$ is abelian. For a symmetric group the maximal abelian subfield is the discriminant field, and for the cyclic cubic the conductor and character are verified in Section~\ref{smallfields}. The group of the compositum is the fiber product on that intersection. Its commutator subgroup is $[G,G]\times\{1\}$, since every element of $G$ lifts and the other coordinate is abelian. The maximal abelian subfield of $F$ is therefore $E^{[G,G]}\Q(\zeta_d)$. For $S_n$ its quadratic subfields come from the cyclotomic field with at most the one discriminant twist. A cubic extension of the cyclotomic field adds no quadratic subfield. This proves all the tests.
+
+\section{The ordinary rule and the lift calculation}\label{rules}
+Use the labels
+\begin{equation}\label{labels}
+ (i,j)\longleftrightarrow z_i\zeta_d^j,\qquad
+ z_i=|u_i|^{1/d}\zeta_{2d}^{[u_i<0]},\qquad j\in\Z/d\Z.
+\end{equation}
+Here and below brackets denote the indicator of a condition. Each permutation has the form
+\begin{equation}\label{action}
+ (i,j)\longmapsto(\sigma i,hj+b_i),\qquad
+ (\sigma,h)\in H,\quad b\in(\Z/d\Z)^n.
+\end{equation}
+
+\paragraph{Ordinary rule.}
+If $d$ is even and $N\in\mathcal D$, the only restriction on \eqref{action} is
+\begin{equation}\label{mainrule}
+ (-1)^{\sum b_i}=Q_N(\sigma,h).
+\end{equation}
+Otherwise all choices occur. The order is $|H|d^n/2$ when \eqref{mainrule} applies and $|H|d^n$ otherwise. At the exceptional seeds listed in the next section, use the replacement rules there instead.
+
+\paragraph{Example.}
+For $J_{2,1}=10Y^2-12Y+3$ one has $N=3/10$ and $\Delta=24$. At $d=5$, the order is $2\cdot4\cdot5^2=200$. At $d=20$ the discriminant field is still outside $\Q(\zeta_d)$, but $D(N\Delta)=5$ and the parity is
+$(-1)^{b_1+b_2}=\sgn(\sigma)\chi_5(h)$.
+The order is $2\cdot8\cdot20^2/2=3200$.
+
+\paragraph{Why radical relations suffice.}
+The splitting field $L$ is $F(z_1,\ldots,z_n)$, since the $d$th powers give $E$ and the quotients within a block give $\mu_d$. Define
+\[
+ \mathcal R=\left\{e\in(\Z/d\Z)^n: z^e=\prod_i z_i^{e_i}\in F\right\}.
+\]
+Equivalently, $\prod_i u_i^{e_i}\in F^{\times d}$. This definition is independent of integral representatives. For each generator $e$ of $\mathcal R$, impose
+\begin{equation}\label{lift}
+ \zeta_d^{\sum b_i e_i}
+ =\frac{(\sigma,h)(z^e)}{\prod_i z_{\sigma i}^{e_i}}.
+\end{equation}
+These equations give the entire group, of order $|H|d^n/|\mathcal R|$. Indeed the kernel over $F$ is a subgroup of the translation module. Its annihilator for the perfect dot-product pairing is exactly $\mathcal R$ by the fixed-field theorem. Taking the double annihilator recovers the kernel. Every $(\sigma,h)$ lifts and its lifts form one coset of that kernel. In the ordinary case we will prove that $\mathcal R$ is zero or generated by $(d/2)\boldone$, where $\boldone$ is the all-ones vector. The latter vector gives a square root of $N$ and \eqref{lift} becomes \eqref{mainrule}.
+
+\section{Replacement rules for positive order}\label{exceptionrules}
+In all four cases below, odd $d$ allows every translation $b$, so $|\mathcal R|=1$. For even $d$ retain $H$ and \eqref{action}. Write $p_i=(-1)^{b_i}$. We give $|\mathcal R|$ for the order formula in Section~\ref{rules}.
+
+\subsection*{The split quadratic, all three seeds at $(n,a)=(2,6)$}
+Here
+\[
+  (r_1,r_2)=(2/3,14/15).
+\]
+For each subset $S\subseteq\{1,2\}$ put $c_S=\prod_{i\in S}u_i$. If $c_S\in\mathcal D$, require
+\[
+ \prod_{i\in S} p_i=Q_{c_S}(\sigma,h).
+\]
+The number of such subsets, including the empty one, is $|\mathcal R|$.
+
+\subsection*{The cyclic quartic above $J$ at $(n,a)=(2,2)$}
+Here $r_i=(10\pm\sqrt{10})/15$. If $240\nmid d$, require
+\[
+ p_1p_2=\sgn\sigma,\qquad |\mathcal R|=2.
+\]
+If $240\mid d$, use the following character $\psi$ modulo $240$. Write
+\[
+ h\equiv\pm3^j\bmod16,\qquad h\equiv2^k\bmod5,\qquad
+ \psi(h)=\mathrm i^{j-k}\left(\frac h3\right),\qquad \mathrm i^2=-1.
+\]
+Put $\psi_\epsilon=\psi$ for $\epsilon=1$ and $\psi_\epsilon=\psi\,\chi_{-1}$ for $\epsilon=-1$. Number the two roots so that on their chosen square roots the class $\psi_\epsilon=\mathrm i$ acts by sending the first to the second and the second to the negative of the first. Then require
+\[
+\begin{array}{c|rrrr}
+ \psi_\epsilon(h)&1&\mathrm i&-1&-\mathrm i\\\hline
+ (p_1,p_2)&(+,+)&(+,-)&(-,-)&(-,+).
+\end{array}
+\]
+Here $|\mathcal R|=4$. Exchanging the labels just conjugates the permutation description.
+
+\subsection*{The square pair above $K$ at $(n,a)=(2,5)$}
+Write $s_i=v_i^2$ with $v_1=(\sqrt7+1)/6$, $v_2=(\sqrt7-1)/6$. If $\epsilon\in\mathcal D$, impose
+\[
+ p_1=p_2=\sgn(\sigma)Q_\epsilon(\sigma,h),\qquad t=4.
+\]
+Otherwise impose $p_1p_2=1$ and put $t=2$. If $4\mid d$ and $6\in\mathcal D$, also require
+\begin{equation}\label{quart}
+ \mathrm i^{b_1+b_2}=Q_\epsilon(\sigma,h)Q_6(\sigma,h).
+\end{equation}
+Then $|\mathcal R|=2t$, and in the absence of \eqref{quart} it is $t$.
+
+\subsection*{The three linked signs above $K$ at $(n,a)=(3,3)$}
+Put $\eta_i=\sgn(2s_i-1)$ and $q_i=p_i\eta_i\eta_{\sigma i}$. If $\epsilon\,21\in\mathcal D$ require
+\[
+ q_1=q_2=q_3=Q_{\epsilon\,21}(\sigma,h),\qquad |\mathcal R|=8.
+\]
+Otherwise require $q_1=q_2=q_3$ and take $|\mathcal R|=4$. There is exactly one positive $\eta_i$.
+
+\section{Descent of real radicals and the ordinary rule}\label{descent}
+For a totally real field, a totally positive element is one that is positive at every embedding. We use the following observation to control powers before determining square classes.
+\begin{lem}\label{real}
+If $y\in E^\times$ and $y\in F^{\times d}$, then $|y|^{2/d}$ belongs to $E$ and is totally positive. In particular, for $y\in\Q^\times$ this number is rational.
+\end{lem}
+\begin{proof}
+The positive root $w=|y|^{1/d}$ belongs to $F'=E(\zeta_{2d})$. Complex conjugation is central in $\Gal(F'/\Q)$ by restriction to $E$ and the cyclotomic field, since $E$ is totally real. Thus every conjugate of $w$ is real. An automorphism fixing $E$ sends $w$ to $\pm w$. It follows that $w^2$ is totally positive and belongs to $E$. For rational $y$ all conjugates of $w^2$ are the same positive root of $X^d-y^2$.
+\end{proof}
+
+We call a positive rational number $t$ primitive here if the gcd of its nonzero prime valuations is one. Then $t^{b/d}\in\Q$ implies $d\mid b$. Suppose $|N|$ is primitive and we have shown that every $e\in\mathcal R$ is constant modulo $d$. By Lemma~\ref{real} the common exponent $c$ satisfies $d\mid 2c$. The only possible nonzero relation is therefore the one in \eqref{mainrule}. The following tests will establish the constancy.
+
+\begin{lem}\label{test}
+Suppose that $G=S_n$. Assume that $|u_1/u_2|^{1/\ell}\notin E$ for every odd prime $\ell$, and that $|u_1/u_2|^{1/2}$ is not a totally positive element of $E$. Impose the following additional condition according to $n$.
+\begin{enumerate}
+\item For $n\ge3$, assume $u_1/u_2$ is not a square in $E$.
+\item For $n=2$, assume $|N|$ is primitive and is not a square in $E$.
+\end{enumerate}
+Then every relation in $\mathcal R$ is constant.
+\end{lem}
+\begin{proof}
+By conjugacy the root conditions apply to every ordered pair of distinct indices. For odd roots a possible sign difference is immaterial. A totally positive square root would be carried to a positive square root of the corresponding absolute ratio. If $e$ is a relation, compare it with its image under a transposition $(ij)$. For $b=e_i-e_j$ we obtain
+$(u_i/u_j)^b\in F^{\times d}$.
+Write $x=|u_i/u_j|$ and $2b/d=r/s$ in lowest terms with $s>0$. Lemma~\ref{real} gives $x^{r/s}$ totally positive in $E$. By B\'ezout, $x^{1/s}\in E$, so no odd prime can divide $s$. If $s$ is even then $r$ is odd and total positivity of $x^r$ implies that of $x$. In this case B\'ezout expresses $x^{1/s}$ as a product of powers of totally positive elements, giving a totally positive square root. Hence $s=1$ and $d\mid 2b$. If $e$ is nonconstant there must be a difference $d/2$ modulo $d$. The transposition comparison then puts a square root of $u_i/u_j$ in $F$.
+
+For $n\ge3$ all pair ratios have square roots in $F$ by normality. The group $\Gal(F/E)$ is central in $H$. It therefore acts by the same sign character on all these square roots. The product of the square roots for $(i,j),(j,k),(k,i)$ is $\pm1$ for three distinct indices. The common sign must be trivial, contradicting the nonsquare hypothesis in $E$.
+
+For $n=2$, write $e=(c+d/2,c)$ after relabeling. Lemma~\ref{real} gives
+$|N|^{2c/d}|u_1|\in E$. Since $|u_1|\in E$, also $|N|^{2c/d}\in E$. A positive rational radical in a totally real normal field has square in $\Q$ since all its conjugates differ at most by sign. Primitivity thus leaves only a denominator dividing two for $2c/d$. A denominator two would put $\sqrt{|N|}$ in $E$. Hence $d\mid 2c$ and the presumed relation puts a square root of one of the $u_i$ in $F$. By conjugacy both square roots lie there and centrality again gives a common sign on them under $\Gal(F/E)$. Their product belongs to $E$, so $N$ is a square there, again impossible.
+\end{proof}
+
+We normalize a prime valuation on $E$ to have value group $\Z$. A normalized valuation of value one on some ratio suffices for the prime-root and nonsquare conditions on ratios. For $n=2$ the same valuation is odd on $N$, since the valuation of a product agrees modulo two with that of a ratio.
+
+\section{Prime places for Jacobi polynomials}\label{prime}
+The explicit formulas \cite[(18.5.7)--(18.5.8)]{DLMF} give
+\begin{align}
+ J_{n,a}(Y)&=\sum_{j=0}^n(-1)^{n-j}\binom nj\binom{n+a+j}{n}Y^j,\label{Jpoly}\\
+ C&=[X^n](1-X^2)^n(1-X)^a
+   =\sum_{\substack{0\le j\le\min(a,n)\\j\equiv n\bmod 2}}
+         (-1)^{(n+j)/2}\binom aj\binom n{(n-j)/2}.\label{mid}
+\end{align}
+
+\begin{lem}\label{place}
+Suppose a prime $p$ satisfies $n+a+1<p\le 2n+a$. Put
+\[
+ t=p-n-a-1,\qquad m=2n+a+1-p=n-t .
+\]
+Then $0<t<n$, and the splitting field $E$ has ramification index $m$ over $p$. In a normalized valuation of $E$ over $p$, exactly $m$ roots of $J$ have value $-1$ and the other $t$ have value zero. The same assertion holds for $K$, and also for $T$ if $p\nmid C$. All the corresponding root products have rational valuation $-1$ in these cases. For $T$ when $p\mid C$, exactly one of the $t$ finite roots has positive valuation, and all others have valuation zero.
+\end{lem}
+\begin{proof}
+In \eqref{Jpoly} the coefficients through index $t$ have $p$-adic valuation zero, the later ones valuation one. The degree-$t$ reduction has no zeros at $0,1$, since $J(1)=1$. It is separable by the equation
+\[
+ Y(1-Y)J''+(a+1-(a+2)Y)J'+n(n+a+1)J=0.
+\]
+A root away from $0,1$ of multiplicity $2\le b\le t<p$ would leave the lowest-order term from $J''$ uncancelled. The $t$ finite roots therefore lift over an unramified extension. If $\pi^m=p$, substituting $Y=Z/\pi$ and multiplying by $\pi^t$ gives modulo $\pi$ a polynomial $Z^t(c_0+c_1Z^m)$ with $c_0c_1\ne0$. Its $m$ nonzero roots are simple since $m<p$. They lift by Hensel's lemma over an unramified extension after adjoining $\pi$. Their valuations $-1/m$, with $v_p(p)=1$, force ramification exactly $m$. Replacing $Y$ by $1-Y$ or passing to $2Y-1$ gives the other assertions since the finite reductions are distinct and $2^nJ(1/2)=C$. The rational valuations of the products follow by summing.
+\end{proof}
+
+\begin{lem}\label{exist}
+For $1\le a\le9$, $n\ge2$, a prime as in Lemma~\ref{place} with $p\nmid C$ exists except at the pairs in this table.
+\[
+\begin{array}{c|l}
+ n & a\\\hline
+ 2&2,4,5,6,8\\
+ 3&3,4,9\\
+ 4&2,6,8\\
+ 9&7 .
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+Write $n=2u+\delta$ with $\delta=0,1$. For $n\ge56$ put $b=\lfloor(a-\delta)/2\rfloor\le4$ and
+\[
+ D_0=\prod_{j=1}^{b}(u+\delta+j),\qquad
+ C_0=D_0 C/\binom n u.
+\]
+For the term with $j=2k+\delta$ in \eqref{mid}, the binomial ratio is
+$\binom{n}{u-k}/\binom{n}{u}=\prod_{s=1}^k(u-s+1)/(u+\delta+s)$.
+Thus $C_0$ is integral and
+\[
+ 0< |C_0|\le 2^a(n+a)^4 < (n+a+1)^6.
+\]
+Nonvanishing follows from \eqref{seed} since zero cannot be a root of the irreducible $T$. Every prime $p>n+a+1$ dividing $C$ divides $C_0$.
+
+By Laishram's bound $R_{10}<p_{30}=113$ for Ramanujan primes \cite[Theorem 2]{Laishram}, the interval $((2n+a)/2,2n+a]$ has at least ten primes. The piece up to $n+a+1$ has length at most $5.5$ and has at most three odd integers. Thus at least seven primes meet the interval condition, while at most five of them can divide $C_0$.
+
+For clarity, the entire check for $2\le n<56$ is given here in Python with integer arithmetic. It returns the rows of the displayed table.
+\begin{verbatim}
+from math import comb, isqrt
+for n in range(2,56):
+    bad = []
+    for a in range(1,10):
+        C = sum((-1)**((n+j)//2)*comb(a,j)*comb(n,(n-j)//2)
+                for j in range(n%2,min(n,a)+1,2))
+        if not any(C%p and all(p%i for i in range(2,isqrt(p)+1))
+                   for p in range(n+a+2,2*n+a+1)):
+            bad.append(a)
+    if bad:
+        print(n,bad)
+\end{verbatim}
+\end{proof}
+
+\paragraph{Consequence.}
+Off the displayed table, Lemma~\ref{place} verifies all the hypotheses of Lemma~\ref{test} for each of our six normalizations. Together with the primitivity of $|N|$ this proves the ordinary rule. More generally, the same implication holds with no bound on $a$ whenever the seed group is $S_n$ and one such prime exists. For $J,K$ the test $p\nmid C$ is unnecessary.
+
+The exact checks for the prime intervals and the finite calculations
+below are implemented in \texttt{verify\_jacobi.py}. This verifier
+takes the cited base theorems as inputs.
+
+\section{The short list in Lemma~\ref{exist}}\label{finite}
+The following checks apply to either sign. First take $(n,a)=(4,6)$ or $(9,7)$. Lemma~\ref{place} with $p=13,19$ respectively has $t=2$. This suffices for $J,K$. For $T$ there is one unit root and at least one root of normalized valuation $-1$. The products for $T$ at sign $+1$ are $-3/77,-3/4675$, so their absolute values are primitive. The ordinary rule follows in all six cases.
+
+\paragraph{The other local data.}
+The next table uses $v_p(p)=1$. The column $e_p$ gives the ramification index of $E$. Repeated values are listed with their multiplicities by repetition. The table includes places used later for the replacement rules.
+\[
+\begin{array}{cc|cc|l|l|l}
+n&a&p&e_p& J&K&T\\\hline
+2&2&3&1&1,-1&0,-1&0,-1\\
+2&4&5&1&1,0&0,0&0,0\\
+2&5&3&1&1,-2&0,-2&0,-2\\
+2&8&3&1&2,-1&0,-1&0,-1\\
+3&3&5&2&1/2,1/2,0& &\\
+3&3&2&2& &0,-1,-1&1/2,1/2,0\\
+3&4&5&1&1,0,-1&0,0,-1&0,0,-1\\
+3&9&7&2&0,-1/2,-1/2&0,-1/2,-1/2&0,-1/2,-1/2\\
+4&2&5&3&1/3,1/3,1/3,-1&0,0,0,-1&0,0,0,-1\\
+4&8&7&3&0,-1/3,-1/3,-1/3&0,-1/3,-1/3,-1/3&0,-1/3,-1/3,-1/3
+\end{array}
+\]
+Here are details to reproduce the table. In the first four rows the $J$ polynomials from \eqref{Jpoly} are
+\[
+\begin{gathered}
+15Y^2-20Y+6,\quad 28Y^2-42Y+15,\\
+36Y^2-56Y+21,\quad 66Y^2-110Y+45.
+\end{gathered}
+\]
+The linear terms are units, the constant terms have valuations $1,1,1,2$, and the leading terms have valuations $1,0,2,1$. The second row has its other finite residue $-1$. All these roots lift over $\Q_p$, using the reciprocal for a pole.
+
+At $(3,3)$ the two equations to use are
+\[
+ J=84Y^3-168Y^2+105Y-20,\qquad
+ 21T_0^3-21T_0^2+2=0,\quad T_0=2r_i-1 .
+\]
+At five the reduction of $J$ is $Y^2(2-Y)$. At two the cubic in $T_0$ reduces to $T_0^2(T_0-1)$. In each case one simple unit lifts, and the constant term has valuation one, so the other two roots have valuation $1/2$ and the ramification index is two. The relation $K_0=(1-T_0)/2$ gives two roots of $K$ of valuation $-1$ at two, and the product $1/84$ gives the remaining valuation zero.
+
+At $(3,4)$ use $J=120Y^3-252Y^2+168Y-35$. The reduction at five is $-2Y(Y+1)$ with an additional simple root at infinity. The constant and leading coefficients have valuation one. At $(3,9)$ and $(4,8)$ the reductions of $J$ at seven are respectively $-3Y-3$ and $3Y-2$, and the leading coefficients have valuation one. The finite residue is a unit different from $1$ and $1/2$. The other roots have valuations $-1/2$ and $-1/3$ respectively, with the stated ramification by the simple binomial lifting argument of Lemma~\ref{place}. Finally, at $(4,2)$ use
+\[
+ J=210Y^4-504Y^3+420Y^2-140Y+15.
+\]
+Modulo five this is $Y^3$. There is one simple pole and the three small roots separate after scaling by $5^{1/3}$ since the reduced cubic after division by five is a separable binomial. This proves the table.
+
+\paragraph{Eliminating the remaining prime powers.}
+For the ordinary cases still under consideration, \eqref{product} gives a rational valuation of $|N|$ equal to $\pm1$. This follows directly by substitution in \eqref{product}. For example the three values at $(4,2)$ are $1/14,1/210,1/105$. In the table, multiply the difference of any two valuations by $e_p$ to obtain an integer valuation on a ratio. If a difference gives $\pm1$, Lemma~\ref{test} applies for $S_n$. The other checks are as follows.
+
+At $(2,4)$ the $K$ and $T$ roots have the same ratio up to inversion,
+\[
+ \rho=(5+\sqrt{21})/2 .
+\]
+This is a totally positive unit of norm one in $E=\Q(\sqrt{21})$. Any odd root of $\rho$ in $E$ is totally positive. If a totally positive root $\rho^{1/\ell}$ were in $E$ for some prime $\ell$, its trace would be an integer strictly larger than two and at most $\sqrt\rho+1/\sqrt\rho=\sqrt7$. Also $|N|=1/28$ or $1/7$ is nonsquare in $E$.
+
+At $(2,5)$ for $T$, the ratio has valuation difference two. It is not square in $E=\Q(\sqrt7)$, since its square class is that of $N=2/9$. At $(2,5),(2,8)$ for $J$, the ratio has valuation difference three. The two absolute products $7/12,15/22$ are nonsquare in $E=\Q(\sqrt7),\Q(\sqrt{55})$ respectively. The cube test is given below. At $(4,2)$ only the square test is needed for $J$ and only the cube test for $K,T$, as the normalized differences are four and three.
+
+In the next table the listed residues are all roots of the indicated seed at a completely split prime $q$. The final column consists of their powers $(q-1)/\ell$ in $\F_q$, in the same order.
+\[
+\begin{array}{cc|c|cc|l|l}
+ n&a&\text{seed}&\ell&q&\text{roots}&\text{powers}\\\hline
+ 2&5&J&3&19&13,16&11,7\\
+ 2&8&J&3&13&7,12&9,1\\
+ 4&2&J&2&29&10,11,24,27&-1,-1,1,-1\\
+ 4&2&K&3&709&186,285,289,376&1,1,481,1\\
+ 4&2&T&3&277&64,101,108,171&1,116,1,116
+\end{array}
+\]
+Direct substitution in \eqref{Jpoly}, changing variables for $K,T$, verifies every root, and modular exponentiation gives the last column. The leading coefficient is a unit, so all roots lift in $\Q_q$. The mixed powers exclude an $\ell$th power ratio in $E$ by permutation of the roots. For odd $\ell$, changing the sign does not affect the test. For the square test the $J$ roots are positive. This covers all the ordinary symmetric cases in the list.
+
+\paragraph{The cyclic cubic.}
+For $(n,a)=(3,4)$ choose the prime over five from the local table. For $J$ the valuation vector is a cyclic ordering of $(1,0,-1)$ and for $K,T$ it is a cyclic ordering of $(0,0,-1)$. Apply Lemma~\ref{real} to a relation and its cyclic conjugates. The first pattern gives $d\mid 2(e_i-e_j)$ for every pair, and the second gives $d\mid 2e_i$ for every $i$. In either case a nonconstant vector would give, after subtracting a cyclic translate, a vector with exactly two nonzero entries, both $d/2$. The square roots of all pair ratios would then belong to $F$. Centrality and the triangle argument in Lemma~\ref{test} still apply, since the cyclic group permutes all unordered pairs. This contradicts the existence of a ratio of valuation one. The absolute products $7/24,1/120,1/15$ are primitive, completing this case.
+
+\section{Proof of the replacement rules}
+
+\paragraph{The split seed.}
+The values of $r_i$ in Section~\ref{exceptionrules} follow by factoring $J_{2,6}$. The pairs for $K,T$ are $(1/3,1/15)$ and $(1/3,13/15)$ respectively. For each seed the two valuations at three and five give the matrix
+$\left(\begin{smallmatrix}-1&-1\\0&-1\end{smallmatrix}\right)$.
+It is unimodular. Lemma~\ref{real} therefore gives $d\mid2e_i$ for each coordinate of a relation. The half-vectors correspond exactly to subsets with the indicated square roots in $F$ and \eqref{lift} gives the stated rule.
+
+\paragraph{The cyclic quartic seed.}
+For $(2,2)$ and $J$, the place at three gives $d\mid 2(e_1-e_2)$ by Lemma~\ref{real}. Taking the norm of the totally positive number in that lemma gives $d\mid 2(e_1+e_2)$ since $N=2/5$. Consequently $d\mid4e_i$. If some $e_i$ fails $d\mid2e_i$, both $4e_i/d$ are odd. Then
+\[
+ |u_1^{e_1}u_2^{e_2}|^{2/d}
+\]
+is the product of an integral power of each positive $r_i$ with the positive square root of $2/5$. This is impossible since the latter has a negative conjugate and each $r_i$ is totally positive. Thus every relation is a half-vector. The vector with both entries $d/2$ gives $\epsilon\sqrt{10}/5\in E$ and its character is $\sgn\sigma$. The single entries occur exactly when the cyclic quartic described in Section~\ref{smallfields} lies in $F$. The resulting action on the two square roots gives precisely the parity table.
+
+\paragraph{The square pair.}
+At $(2,5)$ for $K$, direct substitution gives the positive numbers $s_i=v_i^2$ specified in Section~\ref{exceptionrules}. The places over three give valuation vectors $(0,-2),(-2,0)$, hence $d\mid4e_i$ by Lemma~\ref{real}. Put $k_i=4e_i/d$ for integral representatives of a relation. The required total positivity of $v_1^{k_1}v_2^{k_2}$ forces $k_1+k_2$ even since both $v_i$ change sign under conjugation. Thus there are the half-vectors and, only if $4\mid d$, possible translates of $(d/4,d/4)$ by half-vectors.
+
+For even $d$, $z_i^{d/2}=\sqrt\epsilon\,v_i$, with $\sqrt{-1}=\mathrm i$. The product of both square roots is rational, and the individual square roots belong to $F$ just when $\epsilon\in\mathcal D$. Since $\sigma(v_i)=\sgn(\sigma)v_{\sigma i}$, \eqref{lift} gives the prescribed signs. If $4\mid d$, all half-vectors occur and the quarter-vector gives
+\[
+ (z_1z_2)^{d/4}=\sqrt\epsilon/\sqrt6 .
+\]
+This proves the last test and \eqref{quart}.
+
+\paragraph{The three linked signs.}
+At $(3,3)$ the $K$ roots satisfy
+\[
+ 84Y^3-84Y^2+21Y-1=21Y(2Y-1)^2-1=0 .
+\]
+Thus $s_i=v_i^2/21$ for $v_i=1/(2s_i-1)$. One root lies above $1/2$ and two below, since the left side increases strictly from $-1$ to $20$ on $[1/2,1]$ and all three roots belong to $(0,1)$. For $e\in\mathcal R$ apply transpositions and Lemma~\ref{real} to $(u_i/u_j)^{e_i-e_j}$. The difference of normalized valuations on $u_i,u_j$ can be chosen equal to two at a place above two. Hence $k=4(e_i-e_j)/d$ is integral. Moreover $|v_i/v_j|^k$ must be totally positive. As $S_3$ permutes the three labels, the ratio has conjugates of both signs, so $k$ is even.
+
+We now have $e_i=c+(d/2)\delta_i$ with $\delta_i$ integral (zero if $d$ is odd). Applying Lemma~\ref{real} and removing the totally positive product $\prod_i s_i^{\delta_i}$ shows that $(1/84)^{2c/d}$ is totally positive in $E$, hence rational, giving $d\mid2c$. Finally
+\[
+ z_i^{d/2}=\eta_i v_i\,\sqrt{\epsilon\,21}/21
+ \quad(d\text{ even}).
+\]
+If the common square root belongs to $F$, the signs are specified separately. Otherwise all even-cardinality subsets and only those subsets give half-vector relations. Formula \eqref{lift} then specifies the pairwise products of the signs, as claimed.
+
+\section{Two small cyclic fields}\label{smallfields}
+We give the conductor calculations to fix the permutation characters, including the small primes.
+
+\paragraph{The cubic field.}
+For $(n,a)=(3,4)$, the field $E$ is cyclic cubic. The discriminant of $120Y^3-252Y^2+168Y-35$ is $504^2$. Away from $2,3,5,7$ both the leading coefficient and the discriminant are units. Five splits by Section~\ref{finite}. At two, scaling by $Z=2Y$ gives
+$15Z^3-63Z^2+84Z-35$, irreducible and separable modulo two. At three, the valuations of the four coefficients in increasing order of degree are $(0,1,2,1)$, and at seven they are $(1,1,1,0)$. The Newton slopes have denominator three, so both primes ramify.
+
+An order-three character with precisely these finite ramified primes has conductor $9\cdot7$. Two generates the units modulo nine and generates the units modulo seven up to sign. The two nontrivial local cubic characters must have the same value on two, since otherwise the prime two would split. Up to inversion this gives exactly the character of Section~\ref{block}.
+
+\paragraph{The quartic field.}
+For $(2,2)$ let $r_\pm=(10\pm\sqrt{10})/15$ and $\beta_\pm=\sqrt{r_\pm}>0$. Since the valuations at three are $1,-1$, adjoining $\beta_+$ to $E=\Q(\sqrt{10})$ gives a quadratic extension. It contains $\beta_-$ since $\beta_+\beta_-=\sqrt{10}/5$. A lift of the quadratic conjugation sending $\beta_+$ to $\beta_-$ sends $\beta_-$ to $-\beta_+$. Thus $L_+=\Q(\beta_+)$ is cyclic quartic, and its character $\psi$ has square $\chi_{10}$ of conductor $40$.
+
+Outside $2,3,5$ the extension is unramified since the radicands are units and $E$ is unramified there. Three ramifies by the valuations just given. Hence the local conductors at three and five are three and five respectively, with a quadratic character at three and a quartic one at five. The conductor at two is $16$. Indeed a character of order dividing four on $2$-adic units factors through the units modulo $16$, and the square of any character modulo eight is trivial. The local character at two is even since the field is real and the local characters at three and five are both odd.
+
+Choose the quartic character up to inversion by giving its $2$-part value $\mathrm i$ on $3\bmod16$. At thirteen, the two $J$ roots reduce to $2,8$, both nonsquares. Thus $\psi(13)=-1$. Since $13\equiv-3\bmod16$ and $13\equiv1\bmod3$, this forces the character at five to take $3$ to $\mathrm i$ and $2$ to $-\mathrm i$. This gives exactly $\psi$ in Section~\ref{exceptionrules}. Multiplying both radicals by $\mathrm i$ twists the character by $\chi_{-1}$. In either case the conductor is $240$. The field $F$ corresponds to the character group generated by $\chi_{10}$ and characters modulo $d$. Both $\psi_\epsilon$ and $\psi_\epsilon\chi_{10}=\psi_\epsilon^{-1}$ have conductor $240$, so the square roots of the signed seed roots belong to $F$ exactly if $240\mid d$. This proves the asserted cyclic quartic rule.
+
+\section{One block}\label{linear}
+For $n=1$ the values $s_1$ for $J,K,T$ are
+\[
+ \frac{a+1}{a+2},\qquad \frac1{a+2},\qquad \frac a{a+2}.
+\]
+At $a=0$ the last gives only the root zero. For all other entries put $s_1=v^k$ with $v$ positive rational and primitive, so $k$ is the gcd of the nonzero prime valuations. Write $g=\gcd(d,2k)$, $\delta=[\epsilon=-1]$, and
+\[
+ W=\zeta_{2g}^{\delta}v^{k/g}=z_1^{d/g}.
+\]
+Then $W^2\in F=\Q(\zeta_d)$. To test $W\in F$, write it as a rational multiple of $\zeta_{2g}^{\delta}\sqrt{v^b}$ with $b=0$ or $1$ according as $2k/g$ is even or odd. Put $M=\operatorname{lcm}(d,2g,|D(v^b)|)$. For $h'\in(\Z/M\Z)^\times$ the multiplier on $W$ is
+\[
+ \xi(h')=\zeta_{2g}^{\delta(h'-1)}\chi_{v^b}(h').
+\]
+Put $c=1$ if $\xi(h')=1$ for all $h'\equiv1\bmod d$, and $c=2$ otherwise. Then $W^c\in F$, with $c\mid g$ since $W^g\in F$. For each $h\in(\Z/d\Z)^\times$ take all translations in \eqref{action} with
+\[
+ \zeta_g^{c b_1}=\xi(h')^c
+\]
+for any lift $h'$ of $h$ to the units modulo $M$. The order is $\varphi(d)d c/g$.
+
+Indeed by Lemma~\ref{real}, any $e$ with $z_1^e\in F$ satisfies $d\mid2ke$, so $d/g$ divides $e$. Deciding which powers of $W$ belong to $F$ therefore gives the full relation group, and the equality follows from \eqref{lift}.
+
+\section{Order zero and the extra Legendre binomial}\label{legendre}
+The case $a=0$ reduces to Legendre polynomials $P_n$. We include the group of the entire shifted polynomial in odd degree. This requires the joint action on the noncentral roots and on the roots of the forced binomial. Throughout this section put $n=2m+\delta\ge2$, $\delta=0,1$, and let $f$ be the monic polynomial of degree $m$ such that $P_n(X)$ is proportional to $X^\delta f(X^2)$. Write $w_i$ for its roots and put
+\[
+ \lambda=\prod_i w_i,\quad D_0=\disc f,\quad
+ y_{i,\pm}=(1\pm\sqrt{w_i})/2,\qquad
+ \rho=\prod_{i,\pm}y_{i,\pm}=\frac{2^\delta}{\binom{2n}{n}} .
+\]
+These are positive numbers. The formula for $\rho$ follows from evaluation at one and removal of the central label $1/2$ when $\delta=1$.
+
+\paragraph{Unshifted case.}
+For $T$ the known group in \cite{LegPower} can be written as follows. Ignore the rational root zero, of multiplicity $d\delta$. Use $m$ blocks with roots $w_i^{1/(2d)}\zeta_{2d}^j$ for $j$ modulo $2d$. In Sections~\ref{block} and~\ref{rules} use $S_m$, $2d$, $\lambda$ and $D_0$ in place of $G,d,N,\Delta$, omitting the discriminant test at $m=1$. This is precisely the ordinary rule for those blocks and both signs.
+
+\paragraph{Shifted cases.}
+For $J,K$ use the $2m$ labels $y_{i,\pm}$, and if $\delta=1$ include the further label $y_0=1/2$. The signed seed roots are $\epsilon y_j$, writing $j$ for a general label in this paragraph. Use \eqref{labels} and \eqref{action} with $G=C_2\wr S_m$ acting by all interchanges within pairs and all permutations of the pairs, and fixing label zero when present. Define $W(\sigma)$ as the product of the within-pair signs and $S(\sigma)$ as the sign of the permutation of the pairs. In the quadratic tests of Section~\ref{block} use the list
+\[
+ c=\lambda^i D_0^j,\qquad \lambda_c(\sigma)=W(\sigma)^i S(\sigma)^j,\qquad
+ i,j\in\{0,1\},\quad j=0\ \text{if }m=1 .
+\]
+For $H$ impose $\lambda_c(\sigma)=\chi_c(h)$ for every such $c$ with $|D(c)|\mid d$. Its order is $2^m m!\varphi(d)$ divided by the number of listed $c$ meeting that divisibility, including $1$. Define $\mathcal D$ and $Q_b$ by \eqref{quadratic} using this list.
+
+For odd $d$ all translations occur. For even $d$, put $s=\sum_{i,\pm} b_{i,\pm}$ and take $b_0=0$ if $\delta=0$. For every $r,t\in\{0,1\}$ with $t\le\delta$ put $c_{r,t}=\rho^r(\epsilon/2)^t$. Whenever $c_{r,t}\in\mathcal D$, impose
+\begin{equation}\label{leg}
+ (-1)^{rs+tb_0}=Q_{c_{r,t}}(\sigma,h).
+\end{equation}
+The order is $|H|d^n$ divided by the number of applicable $(r,t)$, including $(0,0)$, with divisor one for odd $d$.
+
+\paragraph{Proof.}
+Let $E$ be the splitting field on the $2m$ noncentral labels and $F=E(\zeta_d)$. We use two results of the Atlas \cite{LegPower}. The first is $\Gal(E/\Q)=C_2\wr S_m$. The second is the sum-zero translation kernel in the shifted Legendre power theorem. In particular
+\begin{equation}\label{legprior}
+ \prod_{i,\pm} y_{i,\pm}^{c_{i,\pm}}\in F^{\times d}
+ \quad\Longrightarrow\quad c_{i,\pm}\ \text{all equal modulo }d .
+\end{equation}
+Indeed even after adjoining $\rho^{1/d}$, the translation kernel on the positive radicals contains every difference of two coordinate vectors, so a relation must pair trivially with those differences. The character list above follows because in an abelian quotient all the pair flips are conjugate and hence equal, and the permutations of the pairs contribute at most their sign. The two characters act on $\sqrt\lambda$ and $\sqrt{D_0}$, and are independent for $m\ge2$. The argument of Section~\ref{block} now gives $H$ and $\mathcal D$.
+
+Consider a relation vector $e$ in the full set of labels. Dividing by its conjugate under any $\sigma\in G$ cancels label zero as well as the common sign. By \eqref{legprior}, $\sigma e-e$ is constant modulo $d$ on the noncentral labels. For $m\ge3$ a flip and an interchange of two pairs both have a fixed noncentral label. Since these elements generate $G$, the noncentral entries of $e$ must be equal. For $m=2$ they agree in each pair and the two pair values can differ only by $d/2$. For $m=1$ the two entries can likewise differ only by $d/2$.
+
+We exclude this last difference. It would give, for even $d$, a relation whose product of seed roots is
+\[
+ R\,v^{d/2},\quad R\in\Q^\times,\qquad
+ v=
+ \begin{cases}
+ y_{1,+} &m=1 \ \text{(up to labeling)},\\
+ y_{1,+}y_{1,-} &m=2 \ \text{(up to labeling)} .
+ \end{cases}
+\]
+By Lemma~\ref{real}, $|R|^{2/d}v$ is totally positive in $E$. Dividing by the totally positive $v$ shows $|R|^{2/d}\in\Q$, so $\sqrt v$ belongs to $E\cyc$, where $\cyc$ denotes the union of the cyclotomic fields. Indeed a $d$th root of $R$ is a product of a root of unity with the square root of a rational number, and $R\,v^{d/2}$ is a $d$th power in $F$. In both cases the conjugate $v'$ obtained by changing the selected label or pair has $vv'=\rho$. Since $\Gal(E\cyc/E)$ is central, it acts on the two square roots by a common sign, forcing $\sqrt\rho\in E$. This is impossible. The square classes below, obtained from $f$, show that $\rho$ does not belong to the group generated by $\lambda,D_0$.
+\[
+\begin{array}{c|cccc}
+ n&2&3&4&5\\ \hline
+ \lambda &3&15&105&105\\
+ D_0     &1&1&30&70\\
+ \rho    &6&10&70&14
+\end{array}
+\]
+
+It remains to consider a common exponent $c$ on the noncentral labels and an exponent $b$ on label zero, with $b=0$ if absent. The rational product is $\rho^c(\epsilon/2)^b$. By Bertrand's postulate some odd prime in $(n,2n)$ has valuation $-1$ on $\rho$. Lemma~\ref{real} gives $d\mid 2c$ at that prime and then $d\mid2b$ at two. Thus the half-vectors in \eqref{leg} are all the possible relations, and their square classes give exactly the stated conditions.
+
+\paragraph{A linked action at radial order zero.}
+Consider $R_6^0(X^5)=P_3(2X^{10}-1)$. Here $m=1$, $d=10$, $\epsilon=1$. We have $E=\Q(\sqrt{15})$, $\rho=1/10$ and $|H|=2\varphi(10)=8$. The classes of $\rho$ and $1/2$ fail the quadratic test for $F$, but $\rho/2$ has class $5$ and passes. Thus the only relation on the translations is
+\[
+ (-1)^{b_{1,+}+b_{1,-}+b_0}=\chi_5(h).
+\]
+The action on the two irreducible factors of degrees twenty and ten has order $8\cdot10^3/2=4000$. The constraint couples the two factors.
+
+\section{Irreducibility and the exceptional factorizations}\label{irr}
+The following also verifies the orbit statements without constructing the groups.
+
+For $1\le a\le9$ and $n\ge2$, all polynomials in \eqref{families} are irreducible except in the following two situations.
+\begin{enumerate}
+\item At $(n,a)=(2,6)$ the two binomials $X^d-\epsilon s_i$ are the irreducible factors up to leading constants.
+\item For $K$ at $(n,a)=(2,5)$, with $\epsilon=1$ and $d=2e$, the irreducible factorization is
+\[
+ K_{2,5}(X^{2e})=(6X^{2e}-2X^e-1)(6X^{2e}+2X^e-1).
+\]
+\end{enumerate}
+In all the irreducible seed cases except $K$ at $(2,5)$ we proved that $|N|$ is primitive. For $z^d=u_i$, put $t=[\Q(z):\Q(u_i)]$. Taking the norm to $\Q$ gives
+\[
+ N_{\Q(z)/\Q}(z)^d=N^t.
+\]
+Hence $d\mid t$, proving irreducibility. This works for the individual binomials at the split seed as well, using the primitive absolute values of the two rational numbers.
+
+For $K$ at $(2,5)$ the same argument uses $N=1/36$ for odd $d$. At even $d=2e$ the two factors in the displayed identity are irreducible by the norm calculation for the quadratic factors in $X^e$, whose root products are $-1/6$. For $\epsilon=-1$ the equation $z^{2e}=-v_i^2$ shows that $\Q(z)$ contains $E=\Q(\sqrt7)$ and also $\mathrm i$. Over $E(\mathrm i)$ one has $z^e=\pm\mathrm i v_i$, with valuation $-1$ at a suitable prime over three by the table in Section~\ref{finite} and unramifiedness of $E(\mathrm i)$ at three. Thus the degree over this field is $e$, and $[\Q(z):\Q]=4e=2d$.
+
+For $n=1$, discard $T_{1,0}(\epsilon X^d)=\epsilon X^d$ with its rational zero. The list of $s_1$ in Section~\ref{linear} gives primitive rational numbers except for $K$ at $a=2,6,7$. The primitive cases are all irreducible by the same norm argument. In the three remaining cases the complete list of reducible binomials and their irreducible factors is
+\[
+\begin{array}{c|c|c|l}
+ a &\epsilon& d &\text{factorization of }X^d-\epsilon s_1\\\hline
+ 2,7&+1&2e&(X^e-1/u)(X^e+1/u),\quad u=\sqrt{a+2}\\
+ 2&-1&4e&(X^{2e}-X^e+1/2)(X^{2e}+X^e+1/2)\\
+ 6&\pm1&3e&(X^e-\epsilon/2)(X^{2e}+\epsilon X^e/2+1/4).
+\end{array}
+\]
+The first two rows use primitive absolute root products in the variable $X^e$. For the quadratic in the last row the roots in this variable are $\epsilon\omega/2,\epsilon\omega^2/2$, with $\omega$ a primitive cube root of unity. The valuation at two in $\Q(\omega)$ is $-1$, proving the required irreducibility after substitution. All remaining cases follow by the norm argument when the exponent is coprime to the common divisor of the valuations. For the remaining negative signs at $a=2,7$, write $d=2e$. A root satisfies $z^e=\pm\mathrm i/u$. Its degree over $\Q(\mathrm i)$ is $e$ because the normalized valuation at a prime over $u$ is $-1$ for $u=3$, and is $-2$ for $u=2$ where $e$ is odd.
+
+At $a=0$ and $n\ge2$, the parity residuals are irreducible by \cite{LegPower}. The extra factor in either shifted family when $n$ is odd is $X^d-\epsilon/2$ up to a rational scalar and is irreducible by the valuation at two. The unshifted family then has also a rational zero of multiplicity $d$. These facts and the group calculation of Section~\ref{legendre} include all roots of the order-zero Zernike polynomials.
+
+\clearpage
+\section{Arbitrary integral shifts and rational scales}\label{affine}
+The separation by a prime place has another consequence. It allows the root product to be a high rational power without creating any relation among root ratios.
+
+\begin{cor}\label{extension}
+Let $1\le a\le9$, $n\ge5$, $d\ge1$. Let $c\in\Q^\times$ and $t\in\Q$, with every prime divisor of the denominator of $t$ at most $n+1$. In particular, $t$ may be any integer. Then
+\[
+ J_{n,a}(t+cX^d)
+\]
+is irreducible over $\Q$ and has the exact permutation group below. The result also applies to $K_{n,a}$ and $T_{n,a}$ by the changes $(t,c)\mapsto(1-t,-c)$ and $((t+1)/2,c/2)$ respectively.
+\end{cor}
+
+Use $u_i=(r_i-t)/c$, $N=(-1)^n J_{n,a}(t)/(Bc^n)$, with $B$ from Section~\ref{block}. Retain $G=S_n$, $H$ and \eqref{action}. Choose the radicals $z_i^d=u_i$ so that
+\[
+ \prod_i z_i=\zeta_{2d}^{[N<0]}|N|^{1/d}.
+\]
+This is achieved by multiplying one radical from \eqref{labels} by a suitable power of $\zeta_d$.
+
+Write $|N|=v^k$, with $v$ positive rational and primitive as in Section~\ref{linear}, taking $v=1,k=0$ if $|N|=1$. Use
+\[
+\begin{gathered}
+ g=\gcd(d,2k),\quad \delta=[N<0],\quad
+ b=(2k/g)\bmod 2,\\
+ M=\operatorname{lcm}(d,2g,|D(v^b)|,|D(\Delta)|),\qquad
+ \xi(h')=\zeta_{2g}^{\delta(h'-1)}\chi_{v^b}(h').
+\end{gathered}
+\]
+A lift of $(\sigma,h)\in H$ means a unit $h'$ modulo $M$ with $h'\equiv h\bmod d$ and $\chi_\Delta(h')=\sgn(\sigma)$. Let $j=1$ if $\xi$ is trivial on all lifts of $(1,1)$, and $j=2$ otherwise. Retain exactly the translations in \eqref{action} satisfying
+\[
+ \zeta_g^{j\sum_i b_i}=\xi(h')^j
+\]
+for any lift of $(\sigma,h)$. The order is $|H|d^n j/g$.
+
+\begin{proof}
+A prime $p$ with $n+a+2<p\le2n+a$ exists except possibly at $(n,a)=(5,6)$. Indeed for $n\ge56$ the argument of Lemma~\ref{exist} gives at least seven primes before excluding $p=n+a+2$. For $5\le n<56$ run the same loop from $n=5$ with the condition
+\begin{verbatim}
+        if not any(all(p%i for i in range(2,isqrt(p)+1))
+                   for p in range(n+a+3,2*n+a+1)):
+\end{verbatim}
+which gives only $5,[6]$. At such a prime there are at least two finite roots with distinct residues, and at least one pole of normalized valuation $-1$, by Lemma~\ref{place}. At $(5,6)$ use $p=7$. Formula \eqref{Jpoly} gives reduction $3Y(Y-3)$, and the leading coefficient $4368$ has valuation one. The same lifting argument gives two distinct finite residues and three poles of normalized valuation $-1$.
+
+In each case $p>n+1$, so $t$ is integral at $p$. At least one finite root remains a unit after subtracting $t$, while the poles retain their valuations. The common scale cancels in ratios. Lemma~\ref{test} therefore forces every relation to be constant. In particular, every translation with zero sum is available over $F$. These translations are transitive in each block and $H$ is transitive on blocks, proving irreducibility.
+
+Put $Z=\prod_i z_i$. By Lemma~\ref{real}, $Z^e\in F$ implies $d\mid2ke$, so $e$ is a multiple of $d/g$. Then
+\[
+ W=Z^{d/g}=\zeta_{2g}^{\delta}v^{k/g},\qquad W^2\in\Q(\zeta_d).
+\]
+The field $\Q(\zeta_M)$ contains $W$ and the discriminant field. Its intersection with $E$ is exactly that discriminant field, so the possible actions on $W$ over $(\sigma,h)$ are precisely the multipliers $\xi(h')$ indicated above. Thus $W^j$ is its least positive power in $F$, and $j\mid g$ since $W^g\in F$. The relation group is generated by $(jd/g)\boldone$. Applying \eqref{lift} proves the formula.
+\end{proof}
+
+\paragraph{A cubic relation from rescaling.}
+For $J_{5,1}(77X^3)$ the unscaled root product is $1/77$, so $N=77^{-6}$. The normalized product of radicals is $77^{-2}\in\Q$. Thus the translation sum is zero modulo three. The real seed field meets $\Q(\zeta_3)$ trivially, so the group has order $120\cdot 2\cdot3^4=19440$.
+
+\begin{thebibliography}{99}
+\bibitem{Atlas}
+K.-H.~Nguyen-Dang, \emph{Polynomial Arithmetic Atlas}, edition of 12 December 2026,
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/jacobi.html}{Jacobi guide}
+and
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/zernike.html}{Zernike guide}. See the \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/family-highlights.json}{scope registry at this revision} for the status of the powered actions.
+\bibitem{Positive}
+\emph{Polynomial Arithmetic Atlas}, \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-12-classifications/positive-root-radical-groups.html}{Power substitutions for polynomials with positive roots}, 12 December 2026.
+\bibitem{Base}
+\emph{Polynomial Arithmetic Atlas}, all-degree seed proofs used in \eqref{seed}.
+The corresponding chapters are
+\atlas{gauss-radau-radau-endpoint-complete-groups}{order one},
+\atlas{jacobi-jacobi-two-zero-complete-groups}{two},
+\atlas{jacobi-jacobi-three-zero-complete-groups}{three},
+\atlas{jacobi-jacobi-four-zero-complete-groups}{four},
+\atlas{jacobi-jacobi-five-zero-complete-groups}{five},
+\atlas{jacobi-jacobi-six-eight-complete-groups}{six and eight},
+and \atlas{jacobi-jacobi-seven-nine-complete-groups}{seven and nine}.
+\bibitem{Transfer}
+\emph{Polynomial Arithmetic Atlas}, \atlas{zernike-orthogonal-all-power-transfers}{orthogonal power transfers}, Theorem~6.1 and the applications through order nine.
+\bibitem{LegPower}
+\emph{Polynomial Arithmetic Atlas}, \atlas{legendre-unshifted-power-groups}{unshifted Legendre powers} and
+\atlas{legendre-shifted-power-groups}{shifted Legendre powers}. For \eqref{legprior} see the latter chapter, equation~(7) and the subsection on the full lift and its kernel.
+\bibitem{Jacobi}
+K.-H.~Nguyen-Dang, \emph{Arithmetic of Jacobi polynomials}, \href{https://arxiv.org/abs/2611.35364}{arXiv:2611.35364}.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.2}{\S18.2}, \href{https://dlmf.nist.gov/18.5}{\S18.5}, \href{https://dlmf.nist.gov/18.8}{\S18.8} and \href{https://dlmf.nist.gov/18.16}{\S18.16}.
+\bibitem{Janssen}
+A.~J.~E.~M.~Janssen, \emph{Sharp bound on the radial derivatives of the Zernike circle polynomials (disk polynomials)}, \href{https://arxiv.org/abs/1910.07250}{arXiv:1910.07250}.
+\bibitem{Laishram}
+S.~Laishram, \emph{On a conjecture on Ramanujan primes}, International Journal of Number Theory \textbf{6} (2010), \href{https://doi.org/10.1142/S1793042110003848}{doi:10.1142/S1793042110003848}.
+\bibitem{Washington}
+L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, second edition, Graduate Texts in Mathematics \textbf{83}, Springer, 1997.
+\end{thebibliography}
+\end{document}

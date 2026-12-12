@@ -1,0 +1,1856 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Two-row Hermite Wronskians}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Two-row Hermite Wronskians}}
+\fancyhead[R]{\small\color{ink}Irreducibility and signed groups}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two-row Hermite Wronskians\\[3pt] and their signed Galois groups\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+For every positive integer $n$ the Hermite Wronskian of the
+rectangular partition $(n,n)$ is irreducible over the rationals.
+Its Galois group is the full signed permutation group except when
+$n$ is even and $n+1$ is a square, in which case precisely the even
+sign changes are allowed. For a second row of length at most six every nonconstant
+residual is irreducible. Its group is the full signed group
+except for $(11,5)$, with the alternating group on its eight pairs. The proof starts
+from the degree-exclusion method of Grosu and Grosu. A prime cycle and the exclusion of smaller factors give transitivity
+on the squared roots in the rectangular case. Then
+two different local obstructions rule out a common square class in
+the root field. For every $n\ge3$, the folded polynomial $F_{n,n}(cX^D)$
+is irreducible for every nonzero rational $c$ and positive $D$.
+We determine its group and the actions for both orientations
+of the generalized Hermite rectangles with one side two.
+\end{abstract}
+
+\section{Statements}
+
+Let $h_j$ denote the monic probabilists' Hermite polynomials, defined by
+$h_0=1$, $h_1=X$, $h_{j+1}=Xh_j-jh_{j-1}$. We have $h'_j=jh_{j-1}$.
+For a partition $(n,k)$ with $n\ge k\ge1$ put $N=n+1$ and
+\[
+ W_{n,k}(X)=\frac{h'_N(X)h_k(X)-h_N(X)h'_k(X)}{N-k}
+          =X^e F_{n,k}(X^2).
+\]
+Here $e$ is the multiplicity of zero. With $\delta=N\bmod 2$ and
+$\epsilon=k\bmod 2$ one has
+\[
+ e=\begin{cases}
+ 0&\delta\ne\epsilon,\\
+ 1&\delta=\epsilon=0,\\
+ 3&\delta=\epsilon=1,
+ \end{cases}
+ \qquad d=\deg F_{n,k}=(n+k-e)/2 .
+\]
+These are monic polynomials in $\Z[X]$ and $\Z[Y]$, respectively.
+For integrality, the generating function $\sum h_j(X)t^j/j!
+=\exp(Xt-t^2/2)$ gives
+$h_i h_j=\sum_l l!\binom{i}{l}\binom{j}{l}h_{i+j-2l}$
+by multiplying two generating functions. Applying this to the
+determinant yields
+\[
+ W_{n,k}=\sum_{l=0}^k l!\binom{N}{l}\binom{k}{l} h_{N+k-1-2l}.
+\]
+The formula for $e$ follows below.
+
+Write $B_d=\F_2^d$ and $B_d^0=\{b\in B_d:\sum_i b_i=0\}$.
+In $B_d\rtimes S_d$ the blocks are pairs $\{\pm\sqrt{\alpha_i}\}$
+above the $d$ roots $\alpha_i$ of $F_{n,k}$. An entry $1$ of $b$
+reverses one sign. All fields of definition in this article are
+over $\Q$.
+
+\begin{theorem}\label{th:wr}
+For every $n\ge1$ the degree-$2n$ polynomial $W_{n,n}$ is irreducible.
+Its Galois group is
+\[
+ \begin{cases}
+ B_n^0\rtimes S_n & \text{if $n$ is even and $n+1$ is a square},\\
+ B_n\rtimes S_n & \text{otherwise}.
+ \end{cases}
+\]
+For $1\le k\le6$ and $n\ge k$ every residual $F_{n,k}(X^2)$
+with $d>0$ is irreducible. The group is $B_d\rtimes S_d$
+except for $(11,5)$, where it is $B_8\rtimes A_8$.
+For $(n,k)=(2,1)$ the residual is $1$. Any removed zero is fixed.
+\end{theorem}
+
+For example $W_{1,1}=X^2+1$ and $W_{2,2}=X^4+3$ have groups
+$C_2$ and the dihedral group of order $8$. The first loss of a
+sign occurs at $n=8$, with order $2^7\,8!$.
+
+Grosu and Grosu \cite[Theorems 1--3]{GG} proved irreducibility
+for the diagonal with $n+1$ square, and for the nonconstant
+residuals with $k\le2$. The more recent Atlas notes \cite{AtlasW} extend diagonal
+irreducibility to the sixteen square classes for which the squarefree
+part of $n+1$ divides $210$, prove several scaling and power results,
+and give the all-power factorization when $k\le2$. The first assertion
+of Lemma~\ref{l:2adintro} also follows from the stronger valuation
+statement in the diagonal note. Here we treat all $n$ on the
+diagonal and compute the groups in the catalogue \cite{Atlas}.
+For $k\le2$ we use the base irreducibility theorems of Grosu and Grosu.
+For $3\le k\le6$ the proofs of irreducibility and of the group assertions
+are in Sections~\ref{sec:thirdrow}--\ref{sec:fivesix}, including
+the extension of the power formulas of Sections~7--8 to these rows.
+On the diagonal we adapt their degree-exclusion argument to
+the polynomial on the squared roots, using a direct slope estimate
+and the prime-factor bound of Nair and Shorey. All the finite
+checks beyond the cited results have explicit certificates.
+
+\section{Discriminants and the reduction to a square class}
+
+\subsection{A resultant identity}
+Write $h_N=X^\delta P(X^2)$ and $h_k=X^\epsilon Q(X^2)$.
+The polynomials $P,Q$ are monic with nonzero constant coefficients.
+For $h_m=X^\eta L(X^2)$ one has
+\begin{equation}\label{eq:her}
+ L(0)=(-1)^{(m-\eta)/2}(m-1+\eta)!!,\qquad
+ \frac{L'(0)}{L(0)}=-\frac{m-\eta}{2(1+2\eta)}.
+\end{equation}
+Both follow from
+$h_m(X)=\sum_j(-1)^j m!X^{m-2j}/(2^j j!(m-2j)!)$.
+Write $F=F_{n,k}$ and let $\tau=1$ if $\delta\ne\epsilon$ and
+$\tau=0$ otherwise. Substituting into the determinant gives
+\[
+ (N-k)F(Y)=
+ \begin{cases}
+ (\delta-\epsilon)P Q+2Y(P'Q-PQ')&\tau=1,\\
+ 2(P'Q-PQ')&\tau=0.
+ \end{cases}
+\]
+Consequently
+\begin{equation}\label{eq:c0}
+ F(0)=P(0)Q(0)
+ \begin{cases}
+ (\delta-\epsilon)/(N-k)&\tau=1,\\
+ -1/(1+2\delta)&\tau=0 .
+ \end{cases}
+\end{equation}
+This proves the asserted multiplicities. The Hermite equation
+$h_m''=Xh_m'-mh_m$ gives $W'_{n,k}=XW_{n,k}-h_N h_k$, so
+\begin{equation}\label{eq:wrder}
+ 2YF'=(Y-e)F-Y^\tau P Q .
+\end{equation}
+
+\begin{lemma}\label{l:disc}
+Assume $F$ is separable. For an odd prime $p\nmid 3(N-k)$,
+\[
+ v_p(\disc F)\equiv v_p\big(\disc(P)\disc(Q)P(0)Q(0)\big)
+ \pmod2.
+\]
+The discriminant of a constant monic polynomial is taken to be one.
+\end{lemma}
+\begin{proof}
+We give the exact formula for use in the group calculations.
+Let $L_m$ denote the folded
+polynomial of $h_m$, and put
+\[
+ r_m=\lfloor m/2\rfloor,\qquad
+ A_m=|L_m(0)|,\qquad T_m=\prod_{i=1}^{m-1} i^{r_i}.
+\]
+With $r=r_N$ and $s=r_k$, the exact version of the resultant identity is
+\begin{equation}\label{eq:fullDisc}
+ \disc F=(-1)^s
+ \frac{(2+4\delta)^{1-\tau}(A_N A_k)^{2\tau-1}}{(N-k)^{r+s}}\,
+ \disc(P)\disc(Q)\Res(P,Q)^2.
+\end{equation}
+Indeed the product of $F'$ on the roots of $F$ is
+$(-1/2)^d[(-1)^dF(0)]^{\tau-1}\Res(F,P)\Res(F,Q)$ by
+\eqref{eq:wrder}. Evaluation at the roots of $P,Q$ gives
+\begin{align*}
+ \Res(P,F)&=(-1)^{\binom r2} (2/(N-k))^r A_N^\tau
+            \disc(P)\Res(P,Q),\\
+ \Res(Q,F)&=(-1)^{\binom s2+s+rs} (2/(N-k))^s A_k^\tau
+            \disc(Q)\Res(P,Q).
+\end{align*}
+Now use \eqref{eq:c0} and $d=r+s+\tau-1$.
+In particular the exponent of the resulting sign is congruent to
+$\binom{d+r+s}2+d+s\equiv s\bmod2$. Taking valuations proves
+the lemma, since $A_N A_k=|P(0)Q(0)|$ and $2\tau-1$ is odd.
+
+For $m\ge1$ we have
+\[
+ |\Res(L_m,L_{m-1})|=T_m,\qquad
+ \disc L_m=(m/2)^{r_m} T_m A_m^{-(m\bmod 2)} .
+\]
+The first formula follows by evaluating the Hermite recurrence
+at the roots of $L_{m-1}$ and then inducting from $m=1$.
+The second follows from $h_m'=mh_{m-1}$ by taking the product
+of $L_m'$ at the roots of $L_m$ and using that these roots are
+positive and simple. This last fact follows by interlacing from
+the Hermite recurrence. In the second-row cases $k=1,2$ we have
+$|\Res(P,Q)|=1,|P(1)|$, respectively. In the diagonal case
+$k=n$, putting $a=\lceil n/2\rceil$ gives
+\begin{equation}\label{eq:diaDisc}
+ \disc F_{n,n} =
+ (-1)^{\lfloor n/2\rfloor}
+ \frac{(n+1)^a(2a-1)!!}{2^n}
+ \prod_{j=1}^{n} j^{4\lfloor j/2\rfloor}.
+\end{equation}
+\end{proof}
+
+With the same notation, if $p$ is odd and $p<m<2p$, one has $v_p(A_m)=1$ and
+$v_p(T_m)=(p-1)/2$. Hence for $\eta=m\bmod2$,
+\begin{equation}\label{eq:hdisc}
+ v_p(\disc L_m)=(p+1-2\eta)/2-1.
+\end{equation}
+We recall also the congruences $h_p\equiv X^p$ and
+$h_{p+j}\equiv X^p h_j\bmod p$ for $j\ge0$,
+immediate from the explicit coefficients and recurrence.
+
+\subsection{Eliminating small sign kernels}
+
+\begin{lemma}\label{l:sign}
+Let $F$ be monic with nonzero constant term and group $S_d$ on its
+$d\ge5$ roots. Suppose a root $\alpha$ cannot be written
+\[
+ \alpha=u\beta^2,\qquad
+ u\in\Q^\times,\quad \beta\in\Q(\alpha).
+ \tag{*}\label{eq:twist}
+\]
+Then the group of $F(X^2)$ contains $B_d^0$.
+If $D=\disc F$ and $C=(-1)^d F(0)$, this group is $B_d^0\rtimes S_d$
+when $C$ is a square, and $B_d\rtimes S_d$ when $C,D$ are
+independent modulo rational squares.
+\end{lemma}
+\begin{proof}
+Let $G$ be the group on all $2d$ roots and $K$ its kernel on the
+$d$ blocks. Since $S_d$ permutes the coordinates of $K\le B_d$,
+a vector with two unequal entries gives all pair flips by subtracting
+its images under transpositions and conjugating. Suppose instead that
+$K$ is contained in the diagonal subgroup of order two.
+
+If $K$ is nontrivial, write $z$ for its nonidentity element.
+It is central and changes every sign. Choose lifts $s_i$ of the
+adjacent transpositions. Each $s_i^2$ belongs to $K$ and is trivial
+on a fixed block, so equals $1$. For $|i-j|>1$, the commutator of
+$s_i,s_j$ is likewise trivial on a common fixed block, since
+$d\ge5$. Starting at $i=1$, replace $s_{i+1}$ by $z s_{i+1}$
+if necessary so that $(s_i s_{i+1})^3=1$. This preserves all
+previous relations. The Coxeter presentation gives a complement
+isomorphic to $S_d$. Thus $G=K\times S_d$, also true if $K$ is
+trivial. The character giving the sign on $\sqrt\alpha$ in the
+block stabilizer $K\times S_{d-1}$ extends to $G$, since the sign
+of $S_{d-1}$ extends. The quadratic or trivial character so obtained
+is realized by a $\sqrt u$ in the splitting field, $u\in\Q^\times$.
+Then $\sqrt\alpha/\sqrt u$ is fixed by the block stabilizer,
+contradicting the exclusion of \eqref{eq:twist}.
+
+The product of the chosen square roots has square $C$, and its
+character is total flip parity. The block sign has square class
+$D$. If $C$ is square, the upper bound is the even sign group and
+our lower bound gives equality. If $C,D$ are independent, total flip
+parity is nontrivial on $K$ since the only nontrivial character of
+$S_d$ is its sign. This gives the full group.
+\end{proof}
+
+\section{The diagonal on squared roots}
+
+Put $H_n=F_{n,n}$, so that $W_{n,n}(X)=H_n(X^2)$. The determinant
+and \eqref{eq:c0} give
+\begin{align}
+ H_n(X^2)&=(n+1)h_n^2-n h_{n+1}h_{n-1},\label{eq:dia}\\
+ H_n(0)&=
+ \begin{cases}
+ (n!!)^2&n\text{ odd},\\
+ (n+1)((n-1)!!)^2&n\text{ even}.
+ \end{cases}\label{eq:prod}
+\end{align}
+Set $H_0=1$.
+
+\begin{lemma}\label{l:cluster}
+Suppose $(n+1)/2<q<n$ is an odd prime. Over $\Q_q$, $H_n$
+has an irreducible factor of degree $q$.
+\end{lemma}
+\begin{proof}
+Write $n=q+r$ with $1\le r<q-1$. The Hermite congruence gives
+$H_n(Y)\equiv Y^q H_r(Y)\bmod q$, with $H_r(0)$ a unit. By
+\eqref{eq:prod}, $v_q(H_n(0))=2$. Each coefficient of $Y^j$
+for $2j<q$ is divisible by $q^2$, since each product in
+\eqref{eq:dia} has both factors divisible by $X^q$ modulo $q$.
+Thus the segment from $(0,2)$ to $(q,0)$ is an edge of the lower
+Newton polygon. Its $q$ roots have valuation $2/q$. Each local
+irreducible factor on the edge has degree divisible by $q$, by
+the denominator of the valuation. Hence there is just one.
+\end{proof}
+
+\begin{lemma}\label{l:2adintro}
+If $4\mid n$ and $n>0$, $H_n$ has no rational root.
+If $n\equiv3\bmod4$, $H_n$ has a root in $1+4\Z_2$.
+\end{lemma}
+\begin{proof}
+Put $Y=1+4t$ and form, as polynomials of $t$ with $X^2=Y$,
+\[
+ A_j=\frac{h_{4j}}{2^j},\quad
+ B_j=\frac{h_{4j+1}}{2^j X},\quad
+ C_j=\frac{h_{4j+2}}{2^{j+1}},\quad
+ D_j=\frac{h_{4j+3}}{2^{j+1}X}.
+\]
+With $D_{-1}=0$ the recurrence gives
+\begin{align*}
+ B_j&=A_j-4jD_{j-1},&
+ C_j&=2(t-j)A_j-2jY D_{j-1},\\
+ D_j&=C_j-(2j+1)B_j,&
+ A_{j+1}&=Y D_j-(4j+3) C_j .
+\end{align*}
+Starting with $A_0=1$ we obtain integral polynomials with
+$A_j,B_j,D_j\equiv1\bmod2$ and $C_j\equiv 2t\bmod4$.
+For $n=4j+3$,
+\[
+ \frac{H_n(1+4t)}{2^{2j+3}}
+ =\frac{n+1}{2}Y D_j^2-n A_{j+1}\frac{C_j}{2}
+ \equiv t\pmod2.
+\]
+Hensel's lemma gives the second assertion.
+
+For the first, a rational root would be an odd integer by monicity
+and \eqref{eq:prod}. Now specialize $Y$ to any odd integer, allowing
+$t=(Y-1)/4$ to be half-integral. The four values are still integral
+since $2t$ is integral. Inductively $A_j$ is odd, because
+\[
+ A_{j+1}=(Y-4j-3)C_j-(2j+1)Y B_j\equiv A_j\bmod 2.
+\]
+At $n=4j>0$, \eqref{eq:dia} gives
+$H_n(Y)/2^{2j}=(n+1)A_j^2-nY B_j D_{j-1}$, an odd integer.
+\end{proof}
+
+\begin{proposition}\label{p:projection}
+The polynomial $H_n$ is irreducible with group $S_n$ in all degrees.
+For $n\ge14$ with $(-1)^n H_n(0)$ nonsquare, its square class
+is independent of $\disc H_n$.
+\end{proposition}
+\begin{proof}
+For $n\ge14$ take a prime
+\begin{equation}\label{eq:q}
+ (n+1)/2<q\le n-3.
+\end{equation}
+At $n\ge38$, Nagura's theorem \cite[Theorem 20]{GG} at $2n/3$
+gives $2n/3\le q\le4n/5$. For $14\le n\le37$ one may use
+$11,13,17,19,23$ by taking the first in the required interval.
+
+For $2\le n\le13$ the respective reductions of $H_n$ modulo
+\[
+ 5,\ 5,\ 19,\ 11,\ 17,\ 29,\ 19,\ 101,\ 109,\ 13,\ 37,\ 23
+\]
+are irreducible. These checks are included in the verification file.
+The case $n=1$ is immediate. For $n\ge14$ choose the largest
+prime $q<n$ for the irreducibility argument. It still satisfies
+$(n+1)/2<q$, even if $q>n-3$. By Lemma~\ref{l:cluster}, a
+factorization of $H_n$ would leave a rational factor of degree
+$1\le b\le n-q$.
+
+We first give a direct form of the slope estimate underlying
+\cite[Lemma 32]{GG}. For every odd prime $p$ and every root $y$
+of $H_n$ one has
+\[
+ v_p(y)< 2/(p-1),\qquad v_p(p)=1.
+\]
+Indeed in the identity \eqref{eq:basic} proved in the next section
+the degree-$j$ coefficients $s_j,r_j$ are integers divided by
+$(2j)!$ and $(2j+1)!$, respectively. For $v_p(y)>2/(p-1)$ or
+$v_p(y)=2/(p-1)$, Legendre's formula gives
+$v_p(S(y)-1)>0$ and $v_p(R(y))\ge0$, since
+$v_p((2j)!)<2j/(p-1)$ for $j>0$ and
+$v_p((2j+1)!)\le2j/(p-1)$. Thus \eqref{eq:basic} cannot vanish.
+
+In particular if $p>2b$, every root of a degree-$b$ monic factor
+over $\Q$ is a $p$-adic unit. A positive valuation would have to
+be at least $1/b$ since its local degree is at most $b$.
+If $p\mid n-i$ for $0\le i<b$, the Hermite congruence iterated
+in the determinant gives
+$H_n\equiv Y^{n-i}H_i\bmod p$. There can be at most $i$ unit
+roots counting multiplicity, a contradiction.
+For $b=1$ use any odd prime divisor of $n$. If $n$ is a power
+of two, Lemma~\ref{l:2adintro} excludes a linear factor instead.
+
+For $2\le b\le n-q$ it remains to find a prime divisor $p>2b$
+of $(n-b+1)\cdots n$. When $n\ge151$ we have $q\ge 2n/3$,
+so $n-b+1>100$ and $n-b+1>2b$. A prime in the string suffices.
+If all terms are composite, the theorem of Nair and Shorey \cite{NS} as stated in \cite[Theorem 18]{GG} gives a prime divisor greater than $4.42b$
+apart from five explicit strings. At $b=2$ with first term
+$125,224,2400,4374$ take $5,7,5,5$, respectively. At $b=3$
+with first term $350$ take $7$. For $14\le n\le150$ the required
+product test has no exceptions. It can be verified by the loop
+\[
+ q=\max\{p<n:p\text{ prime}\},\qquad
+ \max\{p\le n:p\text{ prime},\ n\bmod p<b\}>2b
+ \quad(2\le b\le n-q).
+\]
+This proves irreducibility for all $n$.
+
+Return to the prime $q$ of \eqref{eq:q}.
+By Lemma~\ref{l:cluster} the transitive group for $n\ge14$
+has order divisible by $q$ and therefore contains a $q$-cycle.
+Indeed an element of order $q>n/2$ is a single such cycle.
+A nontrivial block system would have both block size and number
+of blocks at most $n/2$, so its stabilizer has order prime to $q$.
+Thus the group is primitive. Jordan's prime-cycle theorem gives $A_n$
+since $q\le n-3$. By Lemma~\ref{l:disc} and \eqref{eq:hdisc}, both
+Hermites have constant terms of valuation one after folding, and
+the two discriminant valuations sum to $q-2$. In particular
+$v_q(\disc H_n)$ is odd. This gives $S_n$, and
+$v_q(H_n(0))=2$ proves the independence assertion.
+For $n<14$ the projection is checked in Section~\ref{sec:finite}.
+\end{proof}
+
+\section{The diagonal sign kernel}
+
+Let $n\ge14$. We will exclude \eqref{eq:twist} for a root of $H_n$.
+If $n$ is even and $N=n+1$ is nonsquare, the norm of $\alpha$ is
+nonsquare by \eqref{eq:prod}, whereas that of $u\beta^2$ is square.
+For odd $n$ the same norm argument forces the class of $u$ to be
+$-1$. When $n\equiv3\bmod4$, the embedding in $\Q_2$ furnished by
+Lemma~\ref{l:2adintro} then makes a unit congruent to $1\bmod4$
+the negative of a square, which is impossible.
+
+It remains to treat $n$ even with $N$ square, and $n\equiv1\bmod4$.
+We use the following common formula. Let $m$ be the odd integer among
+$n,N$ and write
+\[
+ R(Y)=\frac{h_m(X)}{h'_m(0)X}=\sum_{j\ge0}r_jY^j,\qquad
+ S(Y)=R(Y)+2YR'(Y)=\sum_{j\ge0}s_jY^j.
+\]
+Explicitly,
+\begin{equation}\label{eq:rs}
+ r_j=\frac{\prod_{i=1}^j(2i-1-m)}{(2j+1)!},\qquad
+ s_j=(2j+1)r_j .
+\end{equation}
+The quotient below satisfies
+\begin{equation}\label{eq:basic}
+ \frac{H_n(Y)}{H_n(0)}=S^2-Y R S+N Y R^2 .
+\end{equation}
+Indeed if $m=N$ then $h_n/h_n(0)=S$ and $h_N/h_n(0)=NXR$.
+If $m=n$, then $h_n/h'_n(0)=XR$ and
+$h_N/h'_n(0)=YR-S$. Substitution in \eqref{eq:dia}, using
+$n h_{n-1}=Xh_n-h_N$, gives the formula in both cases.
+
+\begin{lemma}\label{l:p5}
+If $p\ge5$ is a prime divisor of $N$, then the first edge of the
+Newton polygon at the constant term of $H_n$ has horizontal length
+$(p+1)/2$ and vertical drop $1$. Also $H_n$ has a simple nonzero
+root over $\overline{\F}_p$.
+\end{lemma}
+\begin{proof}
+Put $b=(p+1)/2$ and $D_j=v_p((2j)!/j!)$. For $j\ge1$,
+\begin{equation}\label{eq:D}
+ D_j=\sum_{a\ge1}\left\lfloor\frac{j}{p^a}+\frac12\right\rfloor
+ \le j/b,\qquad
+ \text{with equality only at } j=b.
+\end{equation}
+Indeed $D_j$ counts the factors of $p$ among the odd positive
+integers through $2j-1$. With $l=\lfloor j/p+1/2\rfloor$ one has
+$D_j=l+D_l$. If $l=0$ or $1$ the claim follows at once. For
+$l\ge2$ induction gives $D_j\le l+l/b\le j/b$, since
+$j\ge pl-(p-1)/2$ and $(p-3)l\ge p-1$. Equality in the last
+inequality requires $p=5,l=2$, when $D_l<l/b$.
+
+In every string of $j$ successive terms in the numerator of
+\eqref{eq:rs}, at least $\lfloor j/p^a\rfloor$ are divisible by
+$p^a$. Thus
+\[
+ v_p(s_j)\ge-D_j,\qquad v_p(r_j)\ge-D_{j+1}.
+\]
+Give a term $aY^j$ the weight $v_p(a)+j/b$.
+In $S$ and $YR$ all weights are nonnegative. Only terms of degrees
+$0,b$ can have weight zero. The coefficient $r_{b-1}$ has
+valuation $-1$ by \eqref{eq:rs}, since $m\equiv0$ or $-1\bmod p$.
+The terms of weight zero of $YR$ thus give $r_{b-1}Y^b$.
+In $S$, the degree-$b$ coefficient is
+$s_b=(p-m)r_{b-1}/(p+1)$. It has positive weight if $m=N$,
+and equals $r_{b-1}$ up to a term of positive weight if $m=n$.
+Therefore $S(S-YR)$, up to terms of positive weight, is
+$1-r_{b-1}Y^b$ or $1+r_{b-1}Y^b$, respectively. The weight
+of every term of $NYR^2$ is at least $1-1/b>0$.
+This proves the edge assertion by \eqref{eq:basic}.
+
+Finally $h_N\equiv X^N$ and
+$h_{n-1}\equiv X^{N-p}h_{p-2}\bmod p$. As $-n\equiv1$, the
+nonzero factor of $H_n$ modulo $p$ is the folded polynomial of
+$h_{p-2}$ of degree $(p-3)/2>0$. It has simple nonzero roots by
+the recurrence. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:p3}
+When $27\mid N$, the first two edges at $3$ have respective
+horizontal lengths $5,9$ and vertical drops $3,5$.
+\end{lemma}
+\begin{proof}
+Use $D_j=v_3((2j)!/j!)$ and write $j$ in balanced ternary, with
+digits $-1,0,1$. If $j=3l+e'$ where $|e'|\le1$, then $D_j=l+D_l$.
+Consequently $2D_j-j$ is the negative sum of the balanced digits.
+For $j>0$, if $2D_j-j=a>0$ there must be at least $a+1$ negative
+digits below a leading $1$. In particular
+$j\ge(3^{a+1}+1)/2$. For $a=1,2$ these lower bounds are $5,14$,
+and for $a\ge3$ the bound exceeds $9a$. Hence
+\begin{equation}\label{eq:3bound}
+ D_j\le\min(3j/5,(5j+2)/9)\quad(j>0).
+\end{equation}
+Equality in the first bound occurs only at $5$ and in the second
+only at $5,14$. Moreover $D_j<5j/9$ unless $j\in\{5,7,9,14,16,18\}$,
+by $j\le9a$ and $j\equiv a\bmod2$ for a possible exception.
+At $9,18$ direct substitution gives $D_9=4,\ D_{18}=9$.
+
+We still have $v_3(s_j),v_3(r_{j-1})\ge-D_j$ for $j>0$.
+Consider $S(S-YR)$ in \eqref{eq:basic}. One factor has all
+positive-degree coefficients of valuation strictly greater than
+$-5j/9$ at degree $j$, while the other has valuation at least $-D_j$
+and attains $-D_j$ at both $5,14$. Here are the checks.
+\begin{itemize}
+\item If $m=N$, use the stronger bound for $S$. For
+$j=5,7,14,16$ the product of $1,3,\ldots,2j-1$ has valuation
+strictly greater than $v_3(j!)$, as is checked by counting
+multiples of $3$ and $9$. Subtracting $m$ from each odd integer
+preserves this lower bound since $27\mid m$. Thus
+$v_3(s_j)>-D_j$ there. For $j=5,14$ the shorter product up to
+$2j-3$ has valuation exactly $v_3((j-1)!)$, unchanged by subtracting
+$m$, since $2j-3<27$. Thus $v_3(r_{j-1})=-D_j$ there.
+\item If $m=n$, use the stronger bound for $S-YR$.
+We have $s_j-r_{j-1}=-N r_{j-1}/(2j)$, which improves the bound
+at $5,7,14,16$. At $j=5,14$ the numerator of $s_j$ is
+$\prod_{i=1}^j(2i-N)$ of valuation $v_3(j!)$, since none
+of $2,4,\ldots,28$ is divisible by $27$. Thus $v_3(s_j)=-D_j$.
+\end{itemize}
+The constant terms of both factors are $1$. By \eqref{eq:3bound},
+the coefficients of their product therefore have valuations at
+least $\max(-3j/5,-(5j+2)/9)$, with equality at the respective
+positive abscissae specified above. At these points the minimum
+comes from a unique product of coefficients. In $NYR^2$, a term
+of degree $j$ has valuation at least
+$3-(5(j+1)+4)/9=2-5j/9$, strictly above both lines for $j\ge1$.
+This proves the two edges.
+\end{proof}
+
+\paragraph{Conclusion for the diagonal.}
+If \eqref{eq:twist} holds, on every Newton edge of horizontal length
+$l$ and vertical drop $c$ at a prime $p$ one must have
+\begin{equation}\label{eq:normtest}
+ c\equiv l v_p(u)\pmod2 .
+\end{equation}
+Indeed the local factors on this edge have total degree $l$ and
+the product of their roots has valuation $c$. Apply norms to
+\eqref{eq:twist} in the corresponding completions of $\Q(\alpha)$.
+A simple nonzero root of the reduction also forces $v_p(u)$ even,
+by the embedding into an unramified extension given by Hensel lifting.
+Thus Lemma~\ref{l:p5} gives a contradiction at every prime
+$p\ge5$ dividing $N$. Lemma~\ref{l:p3} gives a contradiction at
+$3$ when $27\mid N$ and $n$ is odd, since $u$ has class $-1$
+and the first drop is odd.
+
+When $27\mid N$ and $n$ is even, consider the product of the
+fourteen roots on the first two edges together. Write $a_j$ for
+the coefficient of $Y^j$ in $H_n/H_n(0)$. The preceding proof
+with $m=N$ gives
+\[
+ 3^8 a_{14}\equiv -3^8 r_{13}
+ \equiv-\frac{3^8}{2^{13}13!\cdot27}\equiv -1\pmod3 .
+\]
+Indeed the odd factors up to $25$ in \eqref{eq:rs} have valuation
+at most $2$, so their unit parts modulo $3$ are unchanged by the
+shift by $m$. Also $13!/3^5\equiv-1\bmod3$.
+The fourteen roots have strictly larger valuation than all other
+roots. In the coefficient $a_{14}$ of $\prod_i(1-Y/\alpha_i)$
+the reciprocal of their product is therefore the unique term of
+lowest valuation. Their product has valuation $8$ with unit part
+$-1\bmod3$. It is nonsquare in $\Q_3$, contradicting the norm of
+\eqref{eq:twist} on this union of even total degree.
+
+If $n\ge14$ is even and $N$ is an odd square with no prime divisor
+at least five, it is already divisible by $27$. If $n\equiv1\bmod4$
+and $N$ has no prime divisor at least five, $N=2\cdot3^a$.
+The only $n\ge14$ left is $17$, included in the finite checks.
+This finishes the exclusions. Proposition~\ref{p:projection},
+\eqref{eq:prod} and Lemma~\ref{l:sign} now give exactly the groups
+of Theorem~\ref{th:wr} on the diagonal beyond the small checks.
+Both groups act transitively on the $2n$ roots, since one sign
+can be changed together with a second, proving irreducibility.
+
+\section{Second row of length one or two}
+
+Assume $k\in\{1,2\}$ and $N=n+1\ge42$. The residual is irreducible
+by \cite[Theorems 2 and 3]{GG}, hence so is $F=F_{n,k}$.
+We give the prime choices first. We need a prime $q$ with
+\begin{equation}\label{eq:q1}
+ q\ge5,\quad N/3<q<(N-k)/2,\quad d/2<q\le d-3 ,
+\end{equation}
+and primes in both odd classes modulo $4$ satisfying
+\begin{equation}\label{eq:p1}
+ p\ge5,\qquad N/2<p<N-k .
+\end{equation}
+For $N\ge75$ use Nagura's theorem at $N/3$, with $q\le2N/5$.
+If the lower endpoint itself is prime, one can instead apply
+Nagura at $N/3+\varepsilon$ for arbitrarily small positive
+$\varepsilon$ to get a prime strictly above $N/3$ and at most
+$2N/5$. Here $(N-3)/2\le d\le(N+1)/2$.
+For $42\le N<75$ the primes $17,19,23,29$ suffice by testing the
+inequalities in order. For \eqref{eq:p1} use \cite[Theorem 1]{CH}
+at $N/2\ge106706$. Below that threshold put $x=N/2\ge21$.
+Take the first prime strictly larger than $x$ from each of the
+following two lists.
+\begin{align*}
+ &37,61,113,197,389,773,1493,2969,5897,11789,23561,47093,94169,188333,\\
+ &31,59,107,211,419,827,1627,3251,6491,12979,25951,51899,103787,207563 .
+\end{align*}
+Each selected prime is strictly below $2x-2$.
+
+\paragraph{A large cycle.}
+Set $a=N-2q$. We have $k<a<q$, and
+$h_N\equiv X^{2q}h_a\bmod q$. Since $q\nmid N-k$ the determinant
+gives
+\[
+ F_{n,k}(Y)\equiv Y^q F_{a-1,k}(Y)\pmod q.
+\]
+The powers of $X$ removed on the two sides are equal since $a,N$
+have the same parity. The second factor has unit constant by
+\eqref{eq:c0}. In the odd product $P(0)$ of \eqref{eq:her}, the
+only odd multiple of $q$ is $q$ since $N<3q$. Thus $v_q(F(0))=1$.
+The factor lifting $Y^q$ is Eisenstein. The projected group contains
+a $q$-cycle and then $A_d$ by the same primitivity and Jordan
+argument as for the diagonal.
+
+\paragraph{Two independent signs.}
+Take $p$ from \eqref{eq:p1} and put $a=N-p$, so that
+$k<a<p$. Write $e'$ for the multiplicity at zero of $W_{a-1,k}$.
+Then $p\nmid N-k$, $v_p(F(0))=1$ and
+\[
+ F_{n,k}(Y)\equiv Y^l F_{a-1,k}(Y)\pmod p,\qquad
+ l=(p+e'-e)/2 ,
+\]
+where the last factor again has unit constant. Lemma~\ref{l:disc}
+and \eqref{eq:hdisc} give
+\[
+ v_p(\disc F)\equiv (p+1-2\delta)/2\equiv l-1\pmod2 .
+\]
+Indeed $Q$ has degree at most one and unit constant. For
+$(k,\delta)=(1,0),(1,1),(2,0),(2,1)$ one has $e'-e=3,-3,-1,1$,
+respectively. In particular the two residue classes of $p$ give
+both parities of $l$. Thus the group on the squared roots is $S_d$,
+and the discriminant and $(-1)^d F(0)$ are independent square classes.
+
+If $d$ is even, the norm excludes \eqref{eq:twist}. If $d$ is odd,
+the norm forces $v_p(u)$ odd at the prime with $l$ even.
+The unit roots there have odd total degree $d-l$, contradicting
+\eqref{eq:normtest} for the horizontal edge. Lemma~\ref{l:sign}
+completes the proof for these degrees.
+
+\section{Finite certificates}\label{sec:finite}
+
+The irreducibility used for transitivity in the finite checks is
+that of \cite[Theorems 2 and 3]{GG} for $k\le2$ and the proof of
+Proposition~\ref{p:projection} for the diagonal. We provide explicit
+primes in Table~\ref{tab:c}. A dash means the corresponding check
+is unnecessary. The cases of degree zero or one on the squares
+already follow from the stated irreducibility, or from $X^2+1$
+in the first diagonal degree.
+
+Reduce $F$ modulo the indicated odd prime $p$, first checking that
+it is squarefree with nonzero constant. The polynomial $F(X^2)$
+is then squarefree as well. The three columns use the following
+conditions on the degrees of the irreducible factors of $F\bmod p$.
+\begin{enumerate}
+\item In column $T$ there is a single factor of degree two and all
+other degrees are odd. An odd power of Frobenius is a transposition.
+For degree two, transitivity suffices.
+\item In column $L$ there is a factor of degree $d-1$. Transitivity
+and this cycle give double transitivity. Together with $T$ this gives
+$S_d$. When $d=3$, transitivity and $T$ suffice.
+\item In column $K$ let $M$ be the least common multiple of the
+factor degrees. For a monic factor $g$ of degree $j$, the $M$th
+power of Frobenius flips its $j$ signs precisely if $M/j$ is odd
+and $(-1)^jg(0)$ is nonsquare in $\F_p$. This follows by taking
+the norm of a root in $\F_{p^j}$. The number of signs flipped in
+the table is odd and less than $d$. Subtracting conjugates gives
+all even changes, as in Lemma~\ref{l:sign}, and the odd change
+then gives $B_d$.
+\end{enumerate}
+The only missing $K$ entry at $d\ge2$ is the diagonal $n=8$.
+Here $H_8$ has simple roots $-4,-6$ modulo $31$, directly from
+\eqref{eq:dia}. Their ratio is nonsquare modulo $31$. The two
+lifts to $\Q_{31}$ therefore exclude \eqref{eq:twist}.
+Since $H_8(0)$ is a square, the exact group is
+$B_8^0\rtimes S_8$ by Lemma~\ref{l:sign}.
+This completes the proof of Theorem~\ref{th:wr}.
+\hfill$\square$
+
+For replication the file \texttt{verify\_wronskian.py} uses only
+integer arithmetic. In particular the signs can be counted without
+any choice of irreducible factorization. Remove from $F\bmod p$
+the factors of degree $j$ in increasing order of $j$ by taking the
+gcd of the remaining polynomial with $Y^{p^j}-Y$. Call this gcd
+$G_j$. When $M/j$ is odd its contribution to the number of signs is
+$\deg\gcd(G_j,Y^{(p^j-1)/2}+1)$.
+
+\begin{table}[p]
+\centering\small
+\caption{Frobenius certificates. The first two columns of triples
+use $N=n+1$. The last uses $n$ itself.}\label{tab:c}
+\medskip
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{r@{\qquad}rrr@{\qquad}rrr@{\qquad\qquad}r@{\qquad}rrr}
+\hline
+&\multicolumn{3}{c}{$k=1$}&\multicolumn{3}{c}{$k=2$}
+&&\multicolumn{3}{c}{$k=n$}\\
+$N$&$T$&$L$&$K$&$T$&$L$&$K$&$n$&$T$&$L$&$K$\\
+\hline
+3 & -- & -- & -- & -- & -- & 7 & 2 & -- & -- & 7\\
+4 & -- & -- & 7 & -- & -- & 17 & 3 & 13 & -- & 59\\
+5 & -- & -- & -- & 7 & -- & 43 & 4 & 7 & 11 & 13\\
+6 & 7 & -- & 149 & 7 & -- & 47 & 5 & 17 & 7 & 59\\
+7 & -- & -- & 11 & 11 & 5 & 19 & 6 & 23 & 13 & 11\\
+8 & 13 & 7 & 7 & 13 & 23 & 29 & 7 & 11 & 43 & 31\\
+9 & 23 & -- & 79 & 7 & 19 & 37 & 8 & 83 & 23 & --\\
+10 & 17 & 19 & 23 & 23 & 13 & 29 & 9 & 11 & 29 & 83\\
+11 & 17 & 13 & 13 & 37 & 23 & 23 & 10 & 67 & 17 & 17\\
+12 & 17 & 23 & 23 & 19 & 17 & 43 & 11 & 53 & 29 & 67\\
+13 & 19 & 41 & 53 & 23 & 83 & 43 & 12 & 59 & 47 & 47\\
+14 & 43 & 23 & 79 & 71 & 37 & 47 & 13 & 149 & 17 & 71\\
+15 & 19 & 17 & 17 & 19 & 13 & 79 & 17 & 131 & 83 & 47\\
+16 & 23 & 17 & 79 & 19 & 43 & 43\\
+17 & 19 & 43 & 97 & 19 & 109 & 73\\
+18 & 47 & 37 & 73 & 109 & 23 & 31\\
+19 & 53 & 41 & 79 & 29 & 89 & 79\\
+20 & 19 & 41 & 59 & 29 & 41 & 41\\
+21 & 53 & 31 & 23 & 37 & 157 & 67\\
+22 & 37 & 151 & 241 & 41 & 23 & 97\\
+23 & 29 & 31 & 89 & 173 & 71 & 71\\
+24 & 101 & 23 & 37 & 29 & 53 & 41\\
+25 & 109 & 53 & 239 & 109 & 107 & 113\\
+26 & 37 & 67 & 41 & 31 & 113 & 41\\
+27 & 59 & 31 & 31 & 197 & 101 & 101\\
+28 & 61 & 71 & 41 & 29 & 31 & 79\\
+29 & 61 & 109 & 67 & 73 & 41 & 43\\
+30 & 37 & 101 & 71 & 37 & 31 & 41\\
+31 & 43 & 59 & 103 & 59 & 103 & 109\\
+32 & 43 & 31 & 41 & 83 & 103 & 109\\
+33 & 47 & 113 & 241 & 103 & 149 & 43\\
+34 & 41 & 113 & 97 & 71 & 83 & 137\\
+35 & 41 & 139 & 37 & 83 & 113 & 101\\
+36 & 37 & 83 & 83 & 79 & 37 & 37\\
+37 & 59 & 103 & 41 & 71 & 97 & 47\\
+38 & 53 & 103 & 229 & 103 & 79 & 67\\
+39 & 47 & 263 & 41 & 47 & 41 & 139\\
+40 & 47 & 97 & 103 & 53 & 313 & 67\\
+41 & 43 & 97 & 67 & 43 & 113 & 211\\
+\hline
+\end{tabular}
+\end{table}
+\clearpage
+
+\section{Rational twists and Painlevé IV rectangles}
+
+The groups already proved determine every rational quadratic twist.
+We record this first since it gives particularly short answers for
+the classical normalizations. In Sections~7--8 let $F=F_{n,k}$ with
+$k=n$ or $k\le2$, and $d=\deg F$. The cases $3\le k\le6$
+are treated in Sections~\ref{sec:thirdrow}--\ref{sec:fivesix}.
+
+\begin{corollary}\label{cor:tw}
+Let $c\in\Q^\times$ and $d\ge2$, and put
+\[
+ C=(-1)^d F(0)/c^d,\qquad \Delta=\disc F .
+\]
+Then $F(cX^2)$ is irreducible with the following group, in the
+natural signed action.
+\[
+\begin{array}{ll}
+ C\in\Q^{\times2} & B_d^0\rtimes S_d,\\
+ C/\Delta\in\Q^{\times2}
+     &\{(v,\sigma):(-1)^{\sum v_i}=\operatorname{sgn}\sigma\},\\
+ \text{otherwise}& B_d\rtimes S_d.
+\end{array}
+\]
+For $d=1$ the answer is $C_2$ unless $C$ is square, when both
+roots are rational.
+\end{corollary}
+\begin{proof}
+If $d\ge2$ the derived group of the untwisted signed group contains
+$B_d^0$. For the full group this follows by commuting one flip
+with permutations. In the even subgroup it follows by commuting
+a double flip with a permutation moving just one of its two indices
+to a third index. This latter case occurs only in degree at least
+eight. Adjoining $\sqrt c$ does not change the image of commutators
+on the original roots, and commutators fix $\sqrt c$. Thus the
+twisted group still contains $B_d^0$. The two characters in the
+proof of Lemma~\ref{l:sign} give the listed groups, each transitive.
+\end{proof}
+
+For clarity let $\mathcal P_{a,b}$ denote the generalized Hermite
+polynomial of Painlevé IV in the physicists' convention
+\[
+ \mathcal P_{a,b}(X)\ \doteq\
+ \operatorname{Wr}\big(H_a^{\rm phys},\ldots,H_{a+b-1}^{\rm phys}\big)(X),
+ \qquad H_j^{\rm phys}(X)=2^{j/2}h_j(\sqrt2 X),
+\]
+where $\doteq$ suppresses a nonzero scalar. See e.g.\ \cite{Clarkson}.
+
+\begin{corollary}\label{cor:rect}
+For either orientation of a rectangle with one side two and other
+side $n\ge1$, the polynomial $\mathcal P_{n,2}$ or $\mathcal P_{2,n}$
+is irreducible. Its group is $B_n^0\rtimes S_n$ for even $n$
+with $n+1$ a square and $B_n\rtimes S_n$ in every other case.
+\end{corollary}
+\begin{proof}
+The two polynomials are proportional to $H_n(2X^2)$ and
+$H_n(-2X^2)$ respectively, with $H_n=F_{n,n}$ as before.
+Here is a direct verification of the change of orientation.
+Put $u_j=h_j(X)/j!$, $v_j=i^{-j}h_j(iX)/j!$ for $j\ge0$ and
+zero for negative $j$. The upper triangular matrices with entries
+$u_{j-i'}$ and $(-1)^{j-i'} v_{j-i'}$, indexed by $1\le i',j\le a+b$,
+are inverse by the generating functions. The probabilists'
+Wronskian for the $a$ by $b$ rectangle is proportional to the
+minor with the first $b$ rows and the last $b$ columns of the first
+matrix, since $u'_j=u_{j-1}$. The complementary minor identity
+gives the first $a$ rows and last $a$ columns of the second matrix,
+up to sign. Factoring out the powers of $i$ gives the interchanged
+rectangle evaluated at $iX$. Rescaling gives the asserted identities.
+
+For even $n$ the two twists leave the product class unchanged.
+For odd $n$ it becomes $-2$ or $2$. At $n\ge14$ the prime
+\eqref{eq:q} detects an odd valuation of $\disc H_n$ away from $2$.
+For $n=3,5,7,9,11,13$ the respective discriminant classes, computed
+by the resultant of $H_n,H_n'$, are
+$-6,5,-210,21,-2310,2145$. At $n=1$ the two polynomials are
+proportional to $1\pm 2X^2$. Apply Corollary~\ref{cor:tw}.
+\end{proof}
+
+\section{All power substitutions}
+
+We give also a uniform group determination for
+\[
+ F(cX^D),\qquad D\ge1,\quad c\in\Q^\times .
+\]
+The tests below require only rational arithmetic and roots of
+specified elements in explicit abelian fields. For $d\ge3$ one
+rational product accounts for every relation. Write $\zeta_j$
+for $\exp(2\pi i/j)$.
+
+\subsection{The group rule}
+
+For $d=0$ the group is trivial. For $d=1$ or $(n,k)=(2,2)$ the
+polynomial is proportional to $X^b-a$, respectively with
+$(b,a)=(D,-F(0)/c)$ or $(2D,-3/c^2)$. In these cases fix
+$P=a^{1/b}$, and take the least divisor $h$ of $b$ with
+$P^h\in\Q(\zeta_b)$. The group on $\zeta_b^jP$ consists of
+$j\mapsto uj+v$ with $u$ any unit modulo $b$ and
+$\zeta_b^{hv}=u(P^h)/P^h$, where $u$ acts as the cyclotomic
+automorphism. Indeed the field over $\Q(\zeta_b)$ has cyclic group
+of order $h$, by its faithful action on $P$ by multiplication.
+Its orbits together with the given cyclotomic lifts determine
+the factors. The trivial group of units modulo $1$ is understood.
+
+For the rest of this section assume $d\ge2$ and $(n,k)\ne(2,2)$.
+Let $a_i=\alpha_i/c$, where the $\alpha_i$ are the roots of $F$.
+Keep $C=\prod a_i$ and $\Delta$ as in Corollary~\ref{cor:tw}.
+Set
+\[
+ A=\Q(\sqrt\Delta,\zeta_D),\qquad
+ P=C^{1/D},\qquad
+ h=\min\{e:e\mid D,\ P^e\in A\}.
+\]
+Here and below choose any one value of the indicated root and use
+it consistently. Since all the $D$th roots of unity are in $A$,
+the test for a candidate $e$ is simply existence of a root of
+$Z^{D/e}-C$ in $A$. One may find the root at the least such $e$
+first and then fix $P$ with that $e$th power.
+
+\begin{theorem}\label{th:all}
+Label the roots by $(i,j)\leftrightarrow\zeta_D^j\beta_i$, where
+$\beta_i^D=a_i$ and $\prod_i\beta_i=P$.
+For $d\ge3$ all permutations in the Galois group are given by
+\[
+ (i,j)\longmapsto (\sigma(i),uj+v_i)
+\]
+with $\sigma\in S_d$, $u\in(\Z/D\Z)^\times$, $v_i\in\Z/D\Z$,
+subject to exactly the following conditions.
+\begin{enumerate}
+\item The pair $(\sigma,u)$ acts on $A$ by an automorphism $\gamma$
+sending $\sqrt\Delta$ to $\operatorname{sgn}(\sigma)\sqrt\Delta$
+and $\zeta_D$ to $\zeta_D^u$. Equivalently, if $\sqrt\Delta$ belongs
+to $\Q(\zeta_D)$ its cyclotomic character must match the sign.
+\item With $s=\sum v_i$, one has
+\begin{equation}\label{eq:productrule}
+ \zeta_D^{hs}=\gamma(P^h)/P^h .
+\end{equation}
+\end{enumerate}
+In particular the group has order
+\[
+ \frac{d!\,\varphi(D)\,D^{d-1} h}{[\Q(\sqrt\Delta)\cap\Q(\zeta_D):\Q]},
+\]
+and $F(cX^D)$ is irreducible.
+
+For $d=2$ use the same conditions, with the following single
+possible extra restriction. If $D$ is odd there is none. If $D$
+is even consider $m=0$ and also $m=h/2$ when $h$ is even.
+Keep the values for which $a_1 P^{2m}$ has a square root in $A$.
+There is at most one such value. If present choose a square root
+$z\in A$ and the labeling so that $\beta_1^{D/2}P^m=z$.
+Impose
+\begin{equation}\label{eq:extra}
+ \zeta_D^{(D/2)v_1+ms}=
+ \begin{cases}
+ \gamma(z)/z&\sigma=1,\\
+ \gamma(z)z/P^{D/2+2m}&\sigma=(12).
+ \end{cases}
+\end{equation}
+This divides the stated order by two. For the quadratics subject to
+this rule the action is always transitive, as shown at the end
+of Section~\ref{sec:thirdrow}.
+\end{theorem}
+
+The field tests can, for example, be performed in a cyclotomic
+field containing $A$ using the subgroup fixing $A$, or directly
+in $A$ by exact number-field arithmetic. There is no need to
+construct the splitting field of the degree-$d$ polynomial when
+$d\ge3$. We prove the ratio assertion that makes this possible.
+
+\subsection{Powers of ratios}
+Let $E$ be the splitting field of $F$ and $L=E(\zeta_D)$. We will
+use that
+\begin{equation}\label{eq:not3}
+ \Delta\notin-3\Q^{\times2}.
+\end{equation}
+For large indices this follows from the discriminant valuations at
+$q$ or $p$ already proved, with an odd valuation at a prime at least
+five. In the finite cases of Table~\ref{tab:c}, apart from
+$(n,k)=(2,2)$, one checks that $-3\Delta$ is not a square by an
+integer resultant, as in the verification file.
+
+\begin{lemma}\label{l:descent}
+Every element of $L$ whose positive integral power is nonzero
+rational belongs to $A$. For any odd prime $\ell\mid D$, if
+$a_i/a_j$ is an $\ell$th power in $L$, then it is an $\ell$th
+power in $\Q(\alpha_i,\alpha_j)$.
+\end{lemma}
+\begin{proof}
+The group of $L$ is the fiber product of $S_d$ with the cyclotomic
+group over their common quotient. This is precisely the first
+condition of Theorem~\ref{th:all}, as the maximal abelian subfield
+of $E$ is $\Q(\sqrt\Delta)$. The derived group is $A_d\times1$
+by projection, so $A$ is the maximal abelian subfield of $L$.
+
+If $x\in L$ has rational power, $g(x)/x$ is a root of unity.
+Restricted to the derived group this gives a character, since
+all roots of unity in $L$ are fixed by that group. For $d\ge5$
+the group $A_d$ is perfect, and for $d=2$ it is trivial.
+For $d=3,4$ a nontrivial character has image of order three.
+Conjugation by an odd permutation inverts the abelianization
+of $A_3$ or $A_4$, and an even permutation acts trivially.
+But conjugating the character by a lift acts on its values by
+the field action on $\zeta_3$. Thus the sign field would be
+$\Q(\zeta_3)$, contrary to \eqref{eq:not3}. This proves the first
+claim.
+
+For the second, $E$ does not contain $\zeta_\ell$, by its
+abelian quotient and \eqref{eq:not3}. Write $w^\ell=a_i/a_j$
+in $L$. Since $\Ga(L/E)$ is abelian, choose an element acting
+nontrivially on $\zeta_\ell$ and adjust $w$ by a power of
+$\zeta_\ell$ to be fixed by this element. This gives a unique
+fixed choice among all $\ell$ roots, so it is fixed by
+$\Ga(L/E)$. The root in $E$ is unique there, so lies in the
+indicated field of two roots.
+\end{proof}
+
+\begin{lemma}\label{l:odd}
+For distinct indices the ratio $a_i/a_j$ is never an $\ell$th
+power in $L$ for odd primes $\ell\mid D$.
+\end{lemma}
+\begin{proof}
+Suppose it is. By Lemma~\ref{l:descent} and double transitivity,
+each ratio is an $\ell$th power in its field of two roots.
+
+On the diagonal for $n\ge6$ choose a prime $(n+1)/2<q<n$.
+For $6\le n\le13$ the primes $5,7,11$ suffice, and for $n\ge14$
+use \eqref{eq:q}. A root of valuation $2/q$ from
+Lemma~\ref{l:cluster} generates a totally ramified extension of
+degree $q$. The nonzero reduction $H_{n-q}$ has simple roots,
+since the two reduced Hermites have consecutive degrees less than
+$q$ and the derivative identity precludes a multiple nonzero root.
+Choose a unit root in an unramified extension. In the compositum
+the ratio has normalized valuation $2$, impossible for odd $\ell$.
+For $n=5$ the polynomial is
+\[
+ H_5=Y^5-15Y^4+90Y^3-150Y^2+225Y+225.
+\]
+At $3$ the lower hull has vertices $(0,2),(2,1),(5,0)$.
+Adjoin one root of valuation $1/2$ and one of valuation $1/3$.
+The compositum has degree and ramification index six by the
+denominators and the edge lengths. The ratio has valuation one.
+For $n=4$ use $H_4=Y^4-8Y^3+30Y^2+45$ at $5$, with one unit
+root and an Eisenstein factor of degree three.
+
+For $k\le2$, $N\ge42$, choose $N/2<p\le 7N/10$.
+Nagura at $N/2$ gives this for $N\ge50$, and $23,29$ suffice
+below $50$. The factor lifting $Y^l$ in the reduction of
+Section~5 is Eisenstein and the remaining factor has degree at
+least four. It has a simple nonzero root over $\overline{\F}_p$.
+Indeed for $a=N-p<p$ a multiple nonzero root of $W_{a-1,k}$
+must be common to $h_a,h_k$ by the determinant and derivative
+identity. Both Hermites have simple roots, so $W'_{a-1,k}=
+XW_{a-1,k}-h_a h_k$ forces multiplicity exactly three at that
+root. On the squares the only possible such root is $1$, when
+$k=2$. Thus one can choose a unit root unramified at $p$ and a
+root of the Eisenstein factor. Their ratio has normalized valuation
+one in the compositum.
+
+For $k\le2$, $3\le n\le40$, $d\ge2$, apart from $(3,1),(4,2),(5,1)$,
+the same valuation-one argument applies with a prime $p\le17$.
+The exact check consists of $v_p(F(0))=1$ and a simple nonzero
+root of $F\bmod p$ over $\overline{\F}_p$. The file verifies both
+conditions by testing $p=3,5,7,11,13,17$ in order until success.
+
+The remaining polynomials are
+\[
+\begin{array}{c|l}
+(n,k)&F\\\hline
+(3,3)& Y^3-3Y^2+9Y+9\\
+(4,2)& Y^3-5Y^2+5Y-5\\
+(5,1)& Y^3-9Y^2+9Y+3\\
+(3,1)& Y^2-2Y-1 .
+\end{array}
+\]
+At each finite place all their roots have the same valuation.
+Indeed only the primes in their constants matter, and there
+each Newton polygon consists of one edge. The product of the
+ratios with fixed numerator $\alpha_i$ is the unit
+$z=\alpha_i^d/((-1)^d F(0))$. If all ratios are $\ell$th powers,
+then $z=y^\ell$ for a unit $y$ in $\Q(\alpha_i)$, by uniqueness
+of the $\ell$th root in $E$. Every conjugate of $\alpha_i$ has
+modulus at most $10$ by the coefficient bound, so every conjugate
+of $y$ has modulus at most $1000^{1/\ell}$.
+The reciprocal polynomial bound gives $|\alpha_i^{-1}|\le4$ in
+each embedding, so $|z^{-1}|\le 9\cdot4^3<1000$. For $\ell\ge43$,
+all conjugate moduli of $y$ therefore lie between $5/6$ and $6/5$.
+Choose a real embedding, which exists in each case, and let
+$\eta\in\{1,-1\}$ be the sign of $y$ there. At this embedding
+$|y-\eta|<1/5$, so
+\[
+ |N_{\Q(\alpha_i)/\Q}(y-\eta)| < (1/5)(11/5)^2<1 .
+\]
+It is nonzero since the conjugates of $\alpha_i$ do not all have
+equal $d$th powers. For the cubics this last fact follows already
+from their nonzero quadratic coefficients, and likewise from the
+linear coefficient for the quadratic. This is impossible for an
+algebraic integer of nonzero norm.
+
+For the remaining primes $\ell$ the following rows, in the same
+polynomial order, give primes $p\equiv1\bmod\ell$ of good reduction
+where there are two distinct nonzero roots in $\F_p$ whose
+$(p-1)/\ell$ powers differ. This excludes the proposed root in
+the two-root field by Hensel lifting. The columns are in order
+$\ell=3,5,7,11,13,17,19,23,29,31,37,41$.
+\[
+\begin{array}{rrrrrrrrrrrr}
+79&241&29&419&79&103&419&1013&59&683&223&821\\
+43&131&43&353&131&1259&571&1289&59&3907&1259&739\\
+43&211&43&1013&937&1871&457&139&1103&1613&149&739\\
+7&31&71&23&79&103&191&47&233&311&223&1231
+\end{array}
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:even}
+If $d\ge3$ no ratio of distinct roots is square in $L$.
+In degree two no such ratio is a fourth power in $L$.
+\end{lemma}
+\begin{proof}
+Suppose $d\ge3$ and a ratio is a square in $L$. All its conjugates
+are squares there. The group $\Ga(L/E)$ is central in
+$\Ga(L/\Q)$ by the fiber product description. Thus it acts on the
+square roots of every ratio by the same character. Multiplication
+of the ratios for three distinct indices forces this character to
+be trivial. Hence the ratios are squares in $E$, contrary to a pair
+flip supplied by Theorem~\ref{th:wr} that changes the sign of just
+one of two specified square roots.
+
+The three quadratic cases left have $(E,\alpha_1\alpha_2)$ equal to
+$(\Q(\sqrt2),-1)$, $(\Q(\sqrt{-2}),3)$, $(\Q(\sqrt{14}),35)$.
+Here $L$ is abelian over $\Q$. If a fourth root $w$ of the ratio
+belongs to $L$, pass to $L(i)$. An automorphism fixing $E$ and
+inverting $i$ exists since $i\notin E$. Commuting it with every
+automorphism fixing $E(i)$ shows that the latter act on $w$ only
+by signs. Explicitly if the two actions are $w\mapsto i^b w$ and
+$w\mapsto i^j w$, commutation gives $2j\equiv0\bmod4$.
+Thus the ratio is square in $E(i)$. Since the ratio equals
+$\alpha_1^2/(\alpha_1\alpha_2)$, the last two cases are impossible
+by the quadratic subfields of $E(i)$. In the first case take
+$\alpha_1=1+\sqrt2$. The ratio is $-\alpha_1^2$, so adjoining
+$\zeta_8$ as well would yield $\sqrt{\alpha_1}$ in an abelian
+extension of $\Q$. This real number has a nonreal conjugate,
+impossible since complex conjugation is central.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:all}}
+Consider the relations $b\in(\Z/D\Z)^d$ satisfying
+$\prod a_i^{b_i}\in L^{\times D}$. Equivalently
+$\prod\beta_i^{b_i}\in L$. If $b_i-b_j$ has additive order $t$
+modulo $D$, subtracting the transposed relation shows that
+$a_i/a_j$ has a $t$th root in $L$. Indeed the ratio of the
+$\beta$'s to the power $b_i-b_j$ belongs to $L$ and so does its
+$D$th power. Bézout gives the power $\gcd(b_i-b_j,D)=D/t$.
+Lemmas~\ref{l:odd} and \ref{l:even} now show that all relations
+are constant vectors if $d\ge3$. In degree two the only additional
+possibility is a difference $D/2$ when $D$ is even.
+
+A constant vector with entry $j$ is a relation precisely if
+$P^j\in L$, equivalently $P^j\in A$ by Lemma~\ref{l:descent}.
+Thus $h\mid j$ by Bézout. In degree two a further relation has the
+form $(m+D/2,m)$. Doubling gives $h\mid2m$, which modulo $h$ gives
+exactly the candidates in the theorem. Both cannot occur because
+their difference would be a constant relation of entry $h/2$.
+The required square test follows from
+$(\beta_1^{D/2}P^m)^2=a_1P^{2m}$ and $L=A$. Adjusting
+$\beta_1,\beta_2$ by opposite powers of $\zeta_D$ leaves the
+product fixed and permits either choice of sign for $z$.
+
+Every automorphism acts affinely as in the theorem. Its action
+on the products corresponding to the listed generating relations
+gives \eqref{eq:productrule} and \eqref{eq:extra}. Conversely the
+pure translations over $L$ are the full annihilator of the
+relation subgroup under the pairing
+$(v,b)\mapsto\zeta_D^{\sum v_i b_i}$. Indeed its orthogonal
+subgroup consists exactly of the products fixed over $L$, and
+finite duality recovers the original subgroup. Every automorphism
+of $L$ lifts by normality and each fiber of the displayed conditions
+is a coset of this same translation subgroup. This proves equality
+and the order formulas. For $d\ge3$ the allowed translations
+include all differences, which suffice for transitivity together
+with the projected $S_d$.
+\hfill$\square$
+
+\section{Second row of length three}\label{sec:thirdrow}
+
+\begin{theorem}\label{th:thirdrow}
+For every $n\ge3$, put $F=F_{n,3}$ and $d=\deg F$.
+Then $F(X^2)$ is irreducible over $\Q$ with group
+$B_d\rtimes S_d$. Corollary~\ref{cor:tw} and Theorem~\ref{th:all}
+also apply to this family for all $c\in\Q^\times$ and $D\ge1$.
+In particular $F(cX^D)$ is irreducible.
+\end{theorem}
+
+Here the base irreducibility, too, will be proved directly.
+We write $N=n+1$ as before, so $d=(N+2-e)/2$ with $e=0$ for
+even $N$ and $e=3$ for odd $N$.
+
+\subsection{Two bounds on the valuations of roots}
+
+Write $P=h_N(X)/X^\delta$ as a polynomial in $Y=X^2$, where
+$\delta=N\bmod2$, and put
+\[
+ u_j=[Y^j]P/P(0)
+ =\frac{\prod_{i=0}^{j-1}(2i+\delta-N)}{(2j+\delta)!},
+ \qquad A_j=[Y^j]F/F(0).
+\]
+For $j\ge1$ substitution of $h_3=X(Y-3)$ in the determinant gives
+\begin{align}
+ A_j&=\frac{2j-5}{3}u_{j-1}-(2j-1)u_j &&(N\text{ even}),\label{eq:k3e}\\
+ A_j&=\frac{4j(j-1)+3(N-3)}{(2j+3)(N-3)}u_j
+ &&(N\text{ odd}).\label{eq:k3o}
+\end{align}
+Indeed, in the odd case the normalized expression is
+$2((Y-3)P'-P)/((N-3)P(0))$. For $j\ge2$ the factor $N-3$
+in \eqref{eq:k3o} cancels against the numerator of $u_j$.
+For $j=1$ it cancels directly.
+
+If $b\ge1$ and $p>\max(3,2b+e)$ is prime, all roots of any
+degree-$b$ rational factor of $F$ are $p$-adic units. To see this,
+\eqref{eq:k3e}--\eqref{eq:k3o} give
+$v_p(A_j)\ge-v_p((2j+e)!)$. This last factorial is a unit for
+$j\le b$. For $j>b$, its valuation is at most
+$(2j+e-1)/(p-1)<j/b$. Thus for $v_p(y)\ge1/b$ the constant term
+of $F(y)/F(0)$ strictly dominates. This excludes a nonunit root
+of local degree at most $b$.
+
+For linear factors we need a little more. Every rational root
+$y$ is an odd integer because $F(0)$ is odd by \eqref{eq:c0}.
+For $p=3,5$ we have $v_p(A_j)\ge-j$ for all $j\ge1$.
+For even $N$ this follows from \eqref{eq:k3e} and Legendre's formula,
+and for odd $N$ it follows from \eqref{eq:k3o} for $p=5$ since
+$v_5((2j+3)!)\le(j+1)/2$. At $p=3$ with odd $N$, the only way
+$v_3((2j+3)!)$ can exceed $j$ is when $2j+3$ is a power of three,
+in which case the valuation is $j+1$. Then $j\ge3$ is divisible
+by three, and the numerator $4j(j-1)+3(N-3)$ supplies the extra
+factor after the cancellation above.
+Consequently $v_3(y),v_5(y)\le1$ by strict domination again.
+Together the two bounds give
+\begin{equation}\label{eq:k3small}
+ y\in\{\pm1,\pm3,\pm5,\pm15\}.
+\end{equation}
+
+\subsection{Irreducibility on the squares}
+
+Suppose $N\ge151$. For a prime $p>3$ with $N\equiv t\bmod p$,
+$0\le t<p$, $t\ne3$, use the monic folded polynomial $J_t$
+obtained by removing the zero from
+\[
+ \frac{h_t'h_3-h_th_3'}{t-3}.
+\]
+Thus $J_0=Y-1$, $J_1=1$, $J_2=Y^2+3$, and $J_t=F_{t-1,3}$
+for $t\ge4$. The Hermite congruence gives
+\begin{equation}\label{eq:k3cong}
+ F\equiv Y^{d-\deg J_t}J_t\bmod p,\qquad
+ \deg J_t=\begin{cases}
+ (t+2)/2&t\text{ even},\\
+ (t-1)/2&t\text{ odd}.
+ \end{cases}
+\end{equation}
+Indeed $h_N\equiv X^{N-t}h_t$ and differentiation commutes with
+multiplication by $X^{N-t}$ modulo $p$.
+
+Choose a prime $N/3<q\le2N/5$ by Nagura's theorem and put $t=N-2q$.
+Then $3<t<q$, and \eqref{eq:k3cong} gives the factor $Y^q$
+times a polynomial with unit constant. In \eqref{eq:c0},
+$v_q(P(0))=1$ because $2q<N<3q$, while the other factors are
+units. The lift of $Y^q$ is therefore Eisenstein. Reducibility
+would give a rational factor of degree
+\[
+ 1\le b\le d-q<N/6+1.
+\]
+It suffices to find a prime $p>\max(3,2b+e)$ for which $J_t\bmod p$
+has no divisor of degree $b$ with nonzero constant, since all the
+roots of this factor must be units.
+
+For $b\ge2$ consider the consecutive integers $N-t$ with the
+following ranges of $t$.
+\[
+\begin{array}{c|c|c}
+ b & t & \text{number of terms}\\ \hline
+ 2 & 0,1 & 2\\
+ 3,4,5 & 0,1,2 & 3\\
+ b\ge6 & 4,\ldots,2b-3 & 2b-6
+\end{array}
+\]
+Every listed $J_t$ has degree less than $b$. All terms of the
+string exceed both $100$ and $2b+3$. A prime in the string
+suffices. Otherwise the Nair--Shorey bound used in Section~3
+gives a prime divisor $p>2b+3$ except possibly in the first two
+rows at the four values of $N$ in the following table.
+\[
+\begin{array}{c|rrrr}
+ N &225&2401&4375&352\\\hline
+ p &107&13&31&19\\
+ t &11&9&4&10\\
+ \deg J_t &5&4&3&6
+\end{array}
+\]
+At these entries $J_t\bmod p$ is irreducible of the degree shown.
+The first three columns exclude degrees one and two, and the last
+excludes degrees three through five.
+
+For $b=1$ use the first row of the string table again, so that
+outside the three exceptions already covered we have $p>7$ dividing
+$N-1$ or $N$. In the former case $J_1=1$. In the latter case
+$y\equiv1\bmod p$, so \eqref{eq:k3small} forces $y=1$. But
+$h_3'(1)=0$ and $h_3(1)=-2$, so this would require
+$h_{N-1}(1)=0$. If $N-1$ has an odd prime divisor $r$, the
+Hermite congruence gives $h_{N-1}(1)\equiv1\bmod r$. Otherwise
+$4\mid N-1$ and the odd value of $h_{N-1}(1)/2^{(N-1)/4}$ in
+Lemma~\ref{l:2adintro} gives the contradiction.
+This proves irreducibility of $F$.
+
+\subsection{The groups and the powers}
+
+For $N\ge151$ we have $d/2<q\le d-3$ for the prime just used.
+The proof in Section~5 therefore gives $A_d$ in the projection.
+For the two signs we need primes $N/2<p<N-3$ in both odd classes
+modulo four. Apply \cite[Theorem 1]{CH} at $N/2\ge106706$ and,
+for smaller $N/2$, take the first prime exceeding it from each row
+\begin{align*}
+ &137,269,521,1033,2053,4093,8161,16301,32573,65141,130261,\\
+ &139,271,523,1039,2063,4111,8191,16363,32719,65423,130811 .
+\end{align*}
+Starting from $75$, each next term is less than twice its
+predecessor minus three. Now $Q=Y-3$ has unit constant and
+discriminant, and the parities used in Section~5 are exactly those
+for $k=1$. The same two valuation parities give $S_d$ on the
+squares and independence of the product and discriminant classes.
+The same norm argument excludes \eqref{eq:twist}. Thus the
+signed group is full. Also \eqref{eq:not3} holds by the odd
+valuation of the discriminant at one of these primes.
+
+For the odd-power argument of Lemma~\ref{l:odd}, take a prime
+$N/2<p\le3N/5$, so $t=N-p\ge2N/5$. The lift of the power of
+$Y$ in \eqref{eq:k3cong} is Eisenstein. Any repeated nonzero
+root of $J_t$ must come from a common root of $h_t,h_3$ by
+the derivative and determinant identities. As in Lemma~\ref{l:odd}
+such a root has multiplicity three and the only possible square
+is $3$. Since $\deg J_t>3$ there is a simple unit root.
+This proves the required ratio obstruction.
+
+For $3\le n\le149$ the supplementary file
+\texttt{verify\_third\_row.py} gives explicit prime certificates
+for irreducibility modulo a prime and for the three columns $T,L,K$
+of Section~\ref{sec:finite}. The $T$ prime is always $1\bmod3$,
+so $-3$ is square and the discriminant nonsquare there, proving
+\eqref{eq:not3}. For $n\ne3,7$ the file also checks
+$v_p(F(0))=1$ and existence of a simple nonzero root in
+$\overline{\F}_p$ at a specified prime, as in Lemma~\ref{l:odd}.
+The case $n=3$ is diagonal. For $n=7$ we have
+\[
+ F=Y^5-21Y^4+126Y^3-294Y^2+189Y+63 .
+\]
+At $3$ its Newton polygon has vertices $(0,2),(2,1),(5,0)$.
+The same valuation-one argument as for $H_5$ in
+Lemma~\ref{l:odd} applies.
+
+For $d\ge3$ the proof of Lemma~\ref{l:even} now applies unchanged.
+For $n=4$ we have $F=Y^2-6Y+15$. Its splitting field is
+$E=\Q(\sqrt{-6})$, and $15$ is nonsquare in $E(i)$, giving the
+fourth-power obstruction by that lemma's quadratic argument.
+This supplies all the hypotheses of the proofs of
+Corollary~\ref{cor:tw} and Theorem~\ref{th:all}. For $d=2$ we
+verify transitivity next, completing Theorem~\ref{th:thirdrow}.
+\hfill$\square$
+
+
+\paragraph{Irreducibility in the quadratic cases.}
+When $d=2$ and $(n,k)\ne(2,2)$, the group rule in
+Theorem~\ref{th:all} in fact gives a transitive action for every
+$c,D$. We give a direct proof including the case $(4,3)$.
+Write $a=\alpha_1/c$ and $E=\Q(\alpha_1)$. In the four cases
+$(3,1),(3,2),(6,1),(4,3)$ the respective values of
+$c^2 N_{E/\Q}(a)$ are $-1,3,35,15$. Thus neither $a$ nor $-a$
+is a square in $E$. Also $E$ has no roots of unity other than
+$\pm1$, since its four possible values are
+$\Q(\sqrt2),\Q(\sqrt{-2}),\Q(\sqrt{14}),\Q(\sqrt{-6})$.
+
+Take $\beta^D=a$, $m=[E(\beta):E]$ and
+$w=N_{E(\beta)/E}(\beta)$, so $w^D=a^m$. If $m<D$, divide both
+exponents by $g=\gcd(D,m)$ to obtain
+$w^{D/g}=\pm a^{m/g}$. An odd prime $\ell\mid D/g$ would make
+$a$ an $\ell$th power in $E$ by B\'ezout, and hence would make
+$\alpha_1/\alpha_2$ such a power by conjugation. This contradicts
+the odd-power obstruction proved above. Otherwise $D/g>1$ is a
+power of two, forcing one of $a,-a$ to be square, again impossible.
+Thus $m=D$, and since $\Q(\beta)$ contains $E$, the degree over
+$\Q$ is $2D$ as required.
+
+\section{Second row of length four}\label{sec:fourthrow}
+
+\begin{theorem}\label{th:fourthrow}
+For every $n\ge4$ let $F=F_{n,4}$, of degree $d$.
+Then $F(X^2)$ is irreducible with Galois group $B_d\rtimes S_d$.
+For every $c\in\Q^\times$ and every $D\ge1$, $F(cX^D)$ is
+irreducible with precisely the group in Theorem~\ref{th:all}.
+\end{theorem}
+
+The new difficulty is to exclude quadratic factors on the squared
+roots. We will use their constant terms and the signs of the real
+roots. Here $d=(N+3-e)/2$, where $e=1$ for even $N$ and $e=0$
+for odd $N$.
+
+\subsection{Restricted norms in degrees one and two}
+
+For $x>0$ write $h_j(ix)=i^j V_j(x)$. The recurrence
+$V_{j+1}=xV_j+jV_{j-1}$ shows that $V_j(x)>0$.
+The Hermite equation gives
+\[
+ \big(e^{x^2/2}(V_N'V_4-V_NV_4')\big)'=
+ (N-4)e^{x^2/2}V_NV_4>0 .
+\]
+The expression inside the outer derivative is nonnegative at zero,
+since $V_4'(0)=0$. Thus $W_{n,4}$ has no nonzero imaginary root.
+In particular every real root of $F$ is positive.
+
+Retain $P,u_j,A_j$ from Section~\ref{sec:thirdrow}, using this
+section's $F$ in $A_j$. Put $U=P/P(0)$ and
+$V(Y)=1-2Y+Y^2/3=h_4(X)/3$. For each odd prime $p$ and each root
+$y$ of $F$ we claim
+\begin{equation}\label{eq:fourbound}
+ v_p(y)\le\frac{2}{p-1},\quad\text{strictly if $N$ is odd}.
+\end{equation}
+Indeed, for $N$ odd the normalized determinant is
+\[
+ F/F(0)=(U+2YU')V-2YUV'.
+\]
+For $v_p(y)\ge 2/(p-1)$ the value of $U$ is integral and
+$U+2YU'$ is congruent to $1$ in the residue field, by the
+factorial estimates in Section~3. Also $V(y)$ reduces to $1$ and
+$yV'(y)$ to zero, including at $p=3$. This proves strictness.
+
+For $N$ even we have
+\[
+ \begin{aligned}
+ F/F(0)&=\frac{-2}{N-4}(U'V-UV'),\\
+ A_j&=\frac{-2}{N-4}\left((j+1)u_{j+1}-2(j-1)u_j+
+                 \frac{j-3}{3}u_{j-1}\right)\quad(j\ge1).
+ \end{aligned}
+\]
+View the expression in parentheses as a polynomial in $N$ using
+the even formula for $u_j$. It vanishes at $N=4$, where $U=V$.
+After multiplication by $(2j+1)!$ its coefficients are integral
+at every odd prime. Indeed $j+1$ cancels the last factorial factor
+up to a factor of two, and $3(2j-2)!$ divides $(2j+1)!$.
+Division by the monic factor $N-4$ preserves integrality.
+Thus $v_p(A_j)\ge-v_p((2j+1)!)\ge-2j/(p-1)$, as claimed.
+
+We record two refinements for even $N$. If $p=3$ or $5$ divides
+$N$, then for $j\ge2$ each of $u_{j+1},u_j,u_{j-1}$ has $N$
+as a numerator factor before clearing factorials. Since $N-4$
+is a unit, $v_p(A_j)>-2j/(p-1)$ at all these degrees.
+At $5$ there is also strict inequality in degree one.
+Consequently if $5\mid N$ no root has valuation $1/2$ at $5$,
+and if $3\mid N$ at most one root has valuation one at $3$,
+by the length of the possible initial edge.
+
+By \eqref{eq:c0} the constant term is odd. Since the roots are
+integral, \eqref{eq:fourbound} now implies the following.
+A rational root must be $1$ or $3$. A monic rational quadratic
+factor has positive integral constant term $C$ and
+\begin{equation}\label{eq:fourlist}
+ C\in\{1,3,9,5,15,45\}.
+\end{equation}
+Indeed the two roots are either both positive or complex conjugates,
+and $v_p(C)\le4/(p-1)$. Moreover $C=45$ requires equality at both
+$3$ and $5$ for both roots, so $N$ is even and coprime to $15$.
+
+\subsection{Exclusion of factors}
+
+Take $N\ge151$. For $p\ge7$, $N\equiv t\bmod p$, $0\le t<p$,
+$t\ne4$, let $J_t$ be the monic polynomial in the squared roots
+of the nonzero part of $(h_t'h_4-h_th_4')/(t-4)$.
+As in \eqref{eq:k3cong},
+\[
+ F\equiv Y^{d-\deg J_t}J_t\bmod p,\quad
+ \deg J_t=\left\lfloor\frac{t+3}{2}\right\rfloor,\qquad
+ J_0=Y-3,\quad J_1=Y^2-2Y-1 .
+\]
+In particular all roots of any rational factor of degree one or two
+are units at $p$ by \eqref{eq:fourbound}, so the reduction of the
+factor must divide $J_t$.
+
+There is a prime $p\ge7$ dividing $N(N-1)$. This follows from
+Nair and Shorey as in Section~3, since in the exceptional pairs
+starting at $224,2400,4374$ one term is divisible by $7$.
+If $p\mid N-1$, neither $1$ nor $3$ is a root of $J_1\bmod p$.
+If $p\mid N$, the only candidate is $3$. But $h_4'(\sqrt3)=0$
+and $h_4(\sqrt3)\ne0$, so this would require
+$h_{N-1}(\sqrt3)=0$, contrary to Schur's irreducibility of the
+Hermite polynomial after removing its possible zero
+\cite[p.~2]{GG}. In fact only irreducibility in $X^2$ is needed.
+
+Suppose a quadratic factor exists. No prime $p\ge7$ can divide
+$N$, since $\deg J_0=1$. For the prime above we must therefore have
+$p\mid N-1$, with $C\equiv-1\bmod p$. The list \eqref{eq:fourlist}
+forces $p=23$ and $C=45$. It follows that $N$ is a power of two.
+Since the order of $2$ modulo $23$ is $11$, this gives
+$89\mid 2^{11}-1\mid N-1$. Applying the same congruence with
+$p=89$ contradicts $C=45$.
+
+Now take $N/3<q\le2N/5$ as in Section~\ref{sec:thirdrow}.
+Here $t=N-2q$ satisfies $4<t<q$, and $v_q(F(0))=1$.
+The lifted Eisenstein factor of degree $q$ leaves only the
+possibility of a rational factor of degree $3\le b\le d-q<N/6+3/2$.
+Consider the integers $N-t$ in these ranges.
+\[
+\begin{array}{c|c|c}
+ b&t&\text{number of terms}\\ \hline
+ 3&0,1,2&3\\
+ 4,5&0,1,2,3&4\\
+ b\ge6&5\le t\le2b-4&2b-8
+\end{array}
+\]
+All the integers exceed $100$ and $2b+1$, and every displayed
+$J_t$ has degree less than $b$. A prime term or the bound of
+Nair and Shorey gives a prime divisor $p>2b+1$ of their product.
+Indeed $4.42(2b-8)>2b+1$ for $b\ge6$, and for the exceptional
+string $350,351,352$ use $11$. Such a prime satisfies $p>t$
+and \eqref{eq:fourbound} makes all roots of the degree-$b$ factor
+units at $p$. Its reduction would divide $J_t$, which is impossible.
+This proves irreducibility of $F$.
+
+\subsection{The permutation groups}
+
+For $N\ge151$ the prime $q$ just used satisfies $d/2<q\le d-3$.
+The prime lists in Section~\ref{sec:thirdrow} in fact have successive
+terms strictly below twice the preceding term minus four, starting
+from $75$. Together with \cite[Theorem 1]{CH} this gives primes in
+both odd classes modulo four satisfying $N/2<p<N-4$.
+The polynomial $Q=Y^2-6Y+3$ has discriminant $24$ and constant
+$3$, both units there. The multiplicities at zero before and after
+replacing $N$ by $N-p$ are the ones for $k=2$.
+The projection and sign arguments of Section~5 give the full signed
+group and \eqref{eq:not3}. For the ratios take $N/2<p\le3N/5$.
+The remaining $J_{N-p}$ has degree greater than six. Its only
+possible multiple roots are the two roots of $Q$, each with
+multiplicity at most three by the derivative argument in
+Lemma~\ref{l:odd}. There is a simple unit root, yielding the same
+valuation-one obstruction to odd powers.
+
+For $4\le n\le149$ the file \texttt{verify\_fourth\_row.py}
+gives primes certifying the five conditions in the previous section,
+with no exceptions. These are irreducibility modulo a prime, the
+criteria $T,L,K$ with $T$ at a prime congruent to one modulo three,
+and a prime at which the constant has valuation one and there is
+a simple nonzero root of the reduction. Thus the same conclusions
+hold in every degree. Since $d\ge4$, Lemma~\ref{l:even} and the
+argument of Theorem~\ref{th:all} finish the proof.
+\hfill$\square$
+
+
+\section{Second rows of lengths five and six}\label{sec:fivesix}
+
+\begin{theorem}\label{th:fivesix}
+Let $k=5$ or $6$, $n\ge k$, $F=F_{n,k}$, $d=\deg F$. Then
+$F(X^2)$ is irreducible with group $B_d\rtimes S_d$ except for
+$(n,k)=(11,5)$, when it is irreducible with group
+$B_8\rtimes A_8$. For every $c\in\Q^\times$ and every $D\ge1$
+the polynomial $F(cX^D)$ is irreducible with group as in
+Theorem~\ref{th:all}. In the exceptional case use $\sigma\in A_8$
+and replace $d!$ by $8!/2$ in the order.
+\end{theorem}
+
+The chief new ingredient is the use of residues of the constant
+term of a possible factor. At length six we also use the same
+residues modulo prime squares.
+
+\subsection{Bounds for local roots}
+
+Write $U=P/P(0)=\sum u_jY^j$ as in Section~\ref{sec:thirdrow},
+$V=Q/Q(0)$ and $A_j=[Y^j]F/F(0)$. The two possibilities for $V$ are
+\[
+ V_5=1-2Y/3+Y^2/15,\qquad
+ V_6=1-3Y+Y^2-Y^3/15.
+\]
+All constant terms $F(0)$ are odd by \eqref{eq:c0}.
+If $N,k$ have opposite parity, every root $y$ satisfies
+$v_p(y)<2/(p-1)$ at every odd prime $p$. Indeed, when
+$v_p(y)\ge2/(p-1)$, for $k=5$ one has
+\[
+ F/F(0)=U(V+2YV')-2YU'V,
+\]
+where $U$ and $V+2YV'$ reduce to one, $YU'$ to zero and $V$
+is integral. For $k=6$ use
+$F/F(0)=(U+2YU')V-2YUV'$, where $U+2YU'$ and $V$ reduce
+to one, $YV'$ to zero and $U$ is integral. These statements follow
+from the factorial estimates of Section~3 and the displayed $V_k$.
+
+If $N,k$ have the same parity then
+\[
+ F/F(0)=-\frac{2(1+2\delta)}{N-k}(U'V-UV').
+\]
+Writing $V=\sum v_s Y^s$ and $u_i=0$ for $i<0$, we have
+\[
+ (N-k)A_j=-2(1+2\delta)\sum_s (j+1-2s)v_s u_{j+1-s}.
+\]
+This is a polynomial in $N$ vanishing at $N=k$. Thus any lower
+bound for the valuations of its coefficients holds also after
+dividing by $N-k$.
+
+For $k=5$ and $N$ odd this gives
+\[
+ v_p(A_j)\ge -v_p((2j+3)!)\quad(p\ge5),
+ \qquad v_3(A_j)\ge-j\qquad(j\ge1).
+\]
+Indeed $5(2j-1)!$ divides $(2j+3)!$ except possibly when
+$5\mid 2j-1$. In this last case the missing $5$ is supplied by
+$j-3$. At $3$ use the extra factor $6$ for $s=0$ and note that
+the other factorials are at most $(2j+1)!$.
+Consequently
+\[
+ v_3(y)\le1,\quad v_5(y)\le1,\quad v_7(y)\le1/2,\quad
+ v_p(y)<1/2\ \ (p\ge11).
+\]
+At $5$ the bound $v_5((2j+3)!)\le(j+1)/2$ leaves at most
+one root of valuation one. At $7$, the factorial for $j=1$
+is a unit and $(2j+2)/6\le j/2$ for $j\ge2$. For $p>2b+3$,
+all roots of a degree-$b$ rational factor are units by the argument
+of Section~\ref{sec:thirdrow}.
+
+For $k=6$ and $N$ even we have $v_p(A_j)\ge-v_p((2j+1)!)$ for
+all odd primes $p$ and $j\ge1$. For $s=0$ use the factor $j+1$,
+and for $s=3$ use $15(2j-4)!\mid(2j+1)!$ when $j\ge2$.
+As before $v_p(y)\le2/(p-1)$. At $3$ there is at most one root
+of valuation one. Indeed at $j\ge2$ the terms with $s\ge1$
+in $[Y^j](U'V-UV')$ have valuation strictly above $-j$, even after
+the division in the following sense. For $s=0$ equality can hold
+only when $2j+1$ is a power of three, hence $j\ge4$. In this
+case, after multiplying by $3^j$, the $s=0$ term is a $3$-integral
+multiple of $\prod_{i=0}^j(2i-N)$, divisible as a polynomial by
+$N-6$. Its quotient still vanishes modulo three at every integer
+$N$, since removing $i=3$ retains $i=0,1,2$. The sum of the
+remaining terms separately vanishes at $N=6$ as a rational
+polynomial, so it retains its strict bound after division by $N-6$.
+If $2j+1$ is not a power of three all terms have the strict bound
+before division, which suffices.
+
+Finally all real roots of $F$ are positive when $k=6$ or when
+$N,k$ are both odd. The same differential inequality as at the
+start of Section~\ref{sec:fourthrow} works because
+$V_N' V_k-V_NV_k'$ at zero is nonnegative in these cases, with
+$V_m(x)=i^{-m}h_m(ix)$ there.
+
+
+\subsection{Reduction to degrees at most three}
+
+Assume $N\ge204$. For an odd prime $p$ and $0\le t<p$, $p\nmid(t-k)$, let $J_t$ be the
+folded monic residual of $(h_t'h_k-h_th_k')/(t-k)$.
+For $t=N\bmod p$ the congruence
+$F\equiv Y^{d-\deg J_t}J_t\bmod p$ again holds.
+The degrees are $(t+4)/2$ for even $t$ and $(t+1)/2$ for odd $t$
+at $k=5$, and $\lfloor(t+5)/2\rfloor$ at $k=6$.
+Choose $N/3<q\le2N/5$ as before. We have $k<N-2q<q$,
+and the reduction gives an Eisenstein factor of degree $q$.
+Hence reducibility would give a rational factor of degree
+$1\le b\le d-q<N/6+5/2$.
+
+For the following degrees consider the strings of $N-t$ as indicated.
+\[
+\begin{array}{c|c|c|c}
+ k & b & t &\text{length}\\\hline
+5&3&0,1&2\\
+5&4&0,1,2&3\\
+5&5,6&0,\ldots,4&5\\
+5&b\ge7&6,\ldots,2b-5&2b-10\\\hline
+6&4&0,1,2&3\\
+6&5&0,\ldots,4&5\\
+6&6,7&0,\ldots,5&6\\
+6&b\ge8&7,\ldots,2b-6&2b-12
+\end{array}
+\]
+All entries in the strings exceed $100$ and $2b+3$, and
+$\deg J_t<b$. A prime term or Nair and Shorey, subject to the
+exceptions below, gives a prime divisor $p>2b+3$ for $k=5$ or
+$p>2b+1$ for $k=6$. In the first row the bound $4.42\cdot2$
+only gives $p>8.84$, which suffices since $p$ is prime.
+Thus $p>t$, the degree-$b$ factor has unit roots at $p$, and its
+reduction divides $J_t$. This contradiction excludes these degrees.
+At $k=6$ the exceptional string $350,351,352$ is handled with $p=11$.
+
+In this proof call a positive integer smooth if all its prime
+factors are at most seven. If $m-1\ge100$, the two integers $m,m-1$
+cannot both be smooth except at $m=126,225,2401,4375$, again by
+Nair and Shorey and the primality of $101$. To dispense with all exceptions in the strings
+and subsequent uses of this observation, we give pairs $(N,p)$.
+For each, $J_{N\bmod p}\bmod p$ is irreducible of degree at least
+six, checked in the supplementary file, and $p$ is large enough
+to force units in the relevant degrees.
+\begin{align*}
+ k=5:\ & (225,41),(2401,149),(4375,89),(352,157),\\
+       & (226,23),(2402,101),(4376,617),\\
+       & (253,103),(451,29),(4803,19),(8751,23),\\
+ k=6:\ & (225,19),(2401,29),(4375,37),\\
+       & (252,23),(450,13),(4802,337),(8750,23),\\
+       & (254,61),(452,19),(4804,19),(8752,29).
+\end{align*}
+For $k=5$ these exclude degrees through four. For $k=6$ they
+exclude degrees through three. In what follows we may thus assume
+that the pairs used are never both smooth.
+
+\subsection{Length five}
+
+The first four residues are
+\[
+ J_0=Y^2-6Y+3,\quad J_1=Y-5,\quad
+ J_2=Y^3-5Y^2+5Y-5,\quad J_3=Y^2-6Y+15 .
+\]
+A rational root $y$ is either $\pm1$ for even $N$, or one of
+$1,3,5,15$ for odd $N$. At $y=5$ the equality $W_{n,5}(\sqrt5)=0$
+would imply $W_{n,1}(\sqrt5)=0$, because $h_5-Xh_5'=0$ at
+$\sqrt5$ while $h_5$ is nonzero there. This contradicts
+irreducibility already proved. At any other candidate $N-1$ must
+be smooth by $J_1$. The same holds for $N$ by $J_0$ unless $y=15$,
+in which case $N$ is odd and $J_3(15)=150$ forces $N-3$ smooth.
+This gives a forbidden smooth pair with $m=N$ or $(N-1)/2$.
+
+Suppose a monic quadratic factor has constant term $C$.
+Every prime $p>7$ enforces unit roots. Thus $N-1$ is smooth by
+$J_1$. For even $N$ the local bounds give $C=\pm1,\pm3$.
+Then $J_0$ forces $N$ smooth unless $C=3$. In that case a prime
+$p>7$ dividing $N-2$ would force $5/3$ to be a root of $J_2$
+modulo $p$, which is impossible as $J_2(5/3)=-160/27$.
+This contradicts the smooth-pair observation at $m=N-1$.
+For odd $N$ the bounds and positivity give $C\mid315$ and $C>0$.
+Indeed the single possible root of valuation one at five implies
+$v_5(C)\le1$. For each positive divisor $C\ne15$ of $315$, the
+integer $|C-15|$ is smooth, so $J_3$ forces $N-3$ smooth.
+At $C=15$ use $J_0$ to see $N$ smooth. These contradictions
+complete the proof at length five.
+
+
+\subsection{Length six}
+
+We use
+\begin{align*}
+ J_0&=Y^2-10Y+15,& J_1&=Y^3-9Y^2+9Y+3,\\
+ J_2&=Y^3-9Y^2+15Y-15,& J_4&=Y^4-12Y^3+54Y^2-60Y+45.
+\end{align*}
+The only possible rational roots $1,3$ are excluded by evaluating
+$J_0,J_1$ at a prime $p>7$ dividing $N$ or $N-1$.
+
+Let $C$ be the product of the roots of a monic irreducible factor
+of degree $b$ equal to two or three. It is positive by the
+real-root observation. At $3$ the local bound and the fact that
+at most one root attains it give $v_3(C)<b$.
+
+For $b=3$, the local bounds imply $C\mid315$, and $7\nmid C$
+if $N$ is odd. Since $\deg J_0=2$, the integer $N$ is smooth.
+For odd $N$ all possible $C+3$ are smooth, so $J_1$ forces
+$N-1$ smooth, a contradiction. This also applies to even $N$ when
+$C=15$. In the remaining cases $|C-15|$ is smooth, so $J_2$
+forces $N-2$ smooth. This is impossible by taking $m=N/2$.
+
+For $b=2$ we have $C=1,3,5,15$ and in the last two cases $N$
+is even. A prime $p\ge7$ dividing $N-1$ forces $-3/C$ to be a
+root of $J_1$ modulo $p$, and a prime $p\ge7$ dividing $N-2$
+forces $15/C$ to be a root of $J_2$ modulo $p$.
+For $C=3$ this and $J_0$ make $N,N-1$ smooth. For $C=5$
+they make $N,N-2$ smooth. For $C=15$ they make $N-2$ smooth.
+Moreover $N-4$ must then be smooth. Otherwise at a prime $p>7$
+dividing $N-4$ we must have
+\[
+ J_4=(Y^2-aY+15)(Y^2-b'Y+3)\bmod p .
+\]
+Comparing the cubic and linear terms gives $a=10$, $b'=2$,
+inconsistent with the quadratic coefficient $54$.
+These cases contradict the smooth-pair observation at
+$m=N,N/2,(N-2)/2$, respectively.
+
+It remains to treat $C=1$. We may use the congruence at $t=1,2$
+modulo the full power $p^a\mid N-t$ when $p\ge7$. In fact
+$h_{N-t}\equiv X^{N-t}\bmod p^a$, since at the term of index
+$j\ge1$ the coefficient is up to sign
+$\binom{N-t}{2j}(2j-1)!!$. The binomial coefficient has valuation
+at least $a-v_p(2j)$ and if $p^b\mid 2j$, then $p^b\le j$ for odd
+$p$, so the odd product contains $p^b$. The recurrence and
+differentiation give the desired congruence for $F$.
+A monic quadratic factor with constant one remains prime to $Y$
+modulo $p^a$, so divides the corresponding cubic there.
+
+Now $J_1(-3)=-132$ and $J_2(15)=1560$, so among primes
+$p\ge7$ only $11$ may divide $N-1$, and only $13$ may divide $N-2$,
+each to at most the first power. Neither integer is divisible by
+$3$ since both cubics reduce to $Y^3$ there, and the reduction
+$J_2\equiv Y^2(Y+1)\bmod5$ excludes $5\mid N-2$. Thus
+\[
+ 3\mid N,\qquad N-2=2^a13^b,\quad b\le1 .
+\]
+Here $a>0$ by size and $a$ is even by reduction modulo three.
+Hence $N-1=5^u11^v$ with $v\le1$ and $N-1\equiv1\bmod4$,
+forcing $v=0$. Since $5^u\equiv-1\bmod3$, $u$ is odd and
+$a=v_2(5^u-1)=2$. This gives $N\le54$, a contradiction.
+
+\subsection{The groups and the exceptional alternating case}
+
+For $N\ge204$ apply the argument of Section~\ref{sec:fourthrow}.
+We have $d/2<q\le d-3$. For $N/2\ge887$ use
+\cite[Theorem 1, Table 1, modulus four]{CH} to obtain the two
+primes $N/2<p<N-6$. For $102\le N/2<887$ take the first
+prime exceeding $N/2$ from each list
+\[
+ (137,149,269,521,1033),\qquad(139,271,523,1039).
+\]
+Here the multiplicities at zero are those of $k=1$ or $2$
+according to parity, and $\disc Q,Q(0)$ are units at these primes
+by \eqref{eq:her} and the formula for $\disc L_k$. Thus the same
+discriminant and norm tests apply. For the ratio argument use
+$N/2<p\le3N/5$ as before, since $J_{N-p}$ has degree greater than
+nine and at most three repeated roots, of multiplicity three each.
+
+For $k\le n\le202$ other than $(n,k)=(11,5)$ the program
+\texttt{verify\_five\_six.py}
+checks the five criteria of Section~\ref{sec:fourthrow}, using the
+diagonal argument for ratios at $(5,5)$.
+
+\paragraph{The exception in degree sixteen.}
+Here $(n,k)=(11,5)$ and $d=8$. In this case
+\begin{align*}
+ F(Y)&=Y^8-60Y^7+1320Y^6-13860Y^5+74250Y^4\\
+ &\hspace{14mm}{}-196020Y^3+237600Y^2-89100Y-22275,\\
+ \disc F&=(2^{28}3^{14}5^7 11^3)^2 .
+\end{align*}
+One can use \eqref{eq:fullDisc} or the integer resultant for the
+discriminant. The factorizations modulo $7$ and $13$ are
+\begin{align*}
+ F&\equiv(Y^3+2Y^2+Y-3)(Y^5+Y^4+Y^3+3Y-2)\pmod7,\\
+ F&\equiv(Y-4)(Y^7-4Y^6+4Y^5+Y^4-2Y^3-Y^2-5Y-5)\pmod{13}.
+\end{align*}
+To check irreducibility of the displayed factors, for each factor
+$g$ of prime degree $m$ in characteristic $p$ one verifies
+$Y^{p^m}\equiv Y\bmod g$ and $\gcd(g,Y^p-Y)=1$.
+The cycle types $(3,5)$ and $(1,7)$ admit no common size of a
+proper nonempty invariant subset. Thus the group is transitive.
+A fifth-order element is a five-cycle, giving primitivity
+and then $A_8$ by Jordan and the discriminant.
+
+At $7$ the norms of a root of the cubic and of a root of the
+quintic are $3$ and $2$, respectively, a nonsquare and a square.
+Consequently the fifteenth power of Frobenius flips the three
+signs over the cubic and fixes the other five pairs pointwise.
+Subtracting its conjugate by a three-cycle meeting its support in
+one index gives a pair flip. Double transitivity gives all pair
+flips, so the kernel is $B_8$. The prime $11$ gives
+$v_{11}(F(0))=1$ and a simple nonzero reduced root.
+
+Finally in this alternating case the only changes to the radical
+proof concern the permutation group. The perfect group $A_8$
+provides disjointness from the cyclotomic field and the same descent
+and ratio arguments. For a nonconstant relation, subtract its image
+under a three-cycle to get a relation supported on three indices
+with one nonzero coefficient $u$. Subtract the image of this last
+relation under a three-cycle moving that index and two fresh ones.
+This gives $u(e_i-e_j)$, which is impossible by the same ratio
+obstructions. Thus the original product rule is unchanged, with
+the projected group $A_8$ as claimed.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{GG}
+C. Grosu and C. Grosu,
+\href{https://doi.org/10.1016/j.indag.2020.12.004}{The irreducibility of some Wronskian Hermite polynomials},
+\emph{Indag. Math.} \textbf{32} (2021), 456--497.
+All theorem and lemma numbers refer to
+\href{https://arxiv.org/pdf/2007.00065}{arXiv:2007.00065},
+especially \S\S6--8.
+\bibitem{CH}
+J. Cullinan and F. Hajir,
+\href{https://www2.math.ethz.ch/EMIS/journals/INTEGERS/papers/m56/m56.pdf}{Primes of prescribed congruence class in short intervals},
+\emph{Integers} \textbf{12} (2012), A56, Theorem 1.
+\bibitem{Clarkson}
+P. A. Clarkson, \href{https://www.impan.pl/~fasde/presentations/Clarkson.pdf}{Painlevé Equations --- Nonlinear Special Functions}, lecture slides, 2011,
+p. 17, Wronskian definition.
+\bibitem{NS}
+S. G. Nair and T. N. Shorey, \href{https://doi.org/10.1016/j.jnt.2015.07.014}{Lower bounds for the greatest prime factor of product of consecutive positive integers}, \emph{J. Number Theory} \textbf{159} (2016), 307--328.
+\bibitem{AtlasW}
+K.-H. Nguyen-Dang, \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/diagonal-hermite-wronskian-squareclasses.html}{Diagonal two-row Hermite Wronskians in sixteen complete squareclasses}
+and \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/two-row-hermite-wronskian-powers.html}{Two-row Hermite Wronskians under every power},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026.
+\bibitem{Atlas}
+K.-H. Nguyen-Dang,
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html}{Polynomial Arithmetic Atlas},
+entry on two-row Wronskian Hermite polynomials, accessed
+12 December 2026.
+\end{thebibliography}
+\end{document}

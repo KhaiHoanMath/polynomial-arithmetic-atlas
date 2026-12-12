@@ -6,6 +6,9 @@ Report chronology belongs in the source correspondence and review history.
 ## Canonical pages
 
 - `named-polynomials/proofs.html` is the searchable directory of family guides.
+- `named-polynomials/collections/<id>.html` compares related families. Each
+  guide has one home. A row links to the guide that owns its exact statement.
+  A record used by several guides in an overview appears there only once.
 - `named-polynomials/families/<id>.html` collects one family's definitions,
   parameter fields, results, unresolved questions, and proof routes.
 - `named-polynomials/notes/<slug>.html` contains a family proof or a shared
@@ -39,11 +42,40 @@ unbounded in one iteration parameter does not automatically make a small finite
 seed list a substantial subfamily. A record's `Proved` label alone is not a
 selection rule. The list does not establish historical priority.
 
+## Overviews and proof editions
+
+`content/family-collections.json` gives the topic, descriptive heading and
+ordered members of each overview. A guide outside these lists remains directly
+accessible in the directory. The builder rejects unknown or repeated members.
+Search includes the names and record titles of all members. The family page
+returns to its section of the overview.
+
+For the Galois papers, `scripts/galois-action-chapters.json` gives the current
+titles and individual proof inputs. In
+`literature/manuscripts/2026-12-12-galois-actions/`, `references.json` records
+the digests, original labels, bibliographic keys and line boundaries.
+`editorial.json` contains corrections, introductions and expanded applications.
+Each correction has to match exactly once. To update an affected chapter, edit
+the relevant source or correction, then run
+
+```sh
+python -B scripts/render-galois-actions.py --write
+python -B scripts/render-galois-actions.py
+python -B scripts/galois_actions/run_checks.py --jobs 4
+```
+
+The eight supplementary notes are maintained directly as HTML with TeX in
+`content/named-updates/2026-12-12-galois-actions/`. A test checks the exact
+number of rendered formulas and the catalogue destinations in all 27 notes.
+The [mathematical review](../literature/reviews/2026-12-12-galois-actions.md)
+lists dependencies and exceptions.
+
 ## Editorial inputs
 
 `content/family-organization.json`, `family-organization-classical.json`,
-`family-organization-q.json`, `family-organization-groups.json` and
-`family-organization-classifications.json` define family ownership and shared
+`family-organization-q.json`, `family-organization-groups.json`,
+`family-organization-classifications.json` and
+`family-organization-actions.json` define family ownership and shared
 methods.
 Records with the same family ID are merged. Each family may declare:
 

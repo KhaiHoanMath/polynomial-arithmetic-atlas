@@ -219,3 +219,60 @@ test('secondary splits preserve previously shared family URLs and all current ow
   }
   assert.ok(sitemap.includes('/named-polynomials/families/hahn.html</loc>'));
 });
+
+test('every family guide has one directory home and a return link to its overview',async()=>{
+  const directory=await readFile(new URL('named-polynomials/proofs.html',dist),'utf8');
+  const grouped=JSON.parse(await readFile(new URL('content/family-collections.json',root),'utf8'));
+  const members=new Set();
+  for(const c of grouped){
+    assert.ok(directory.includes('href="collections/'+c.id+'.html"'),c.id);
+    const path='named-polynomials/collections/'+c.id+'.html';
+    const overview=await readFile(new URL(path,dist),'utf8');
+    assert.ok(overview.includes('data-collection="'+c.id+'"'));
+    for(const id of c.members){
+      assert.ok(!members.has(id),id+' has only one overview');
+      members.add(id);
+      assert.ok(overview.includes('id="guide-'+id+'"'),id);
+      const guide=await readFile(new URL('named-polynomials/families/'+id+'.html',dist),'utf8');
+      assert.ok(guide.includes('href="../collections/'+c.id+'.html#guide-'+id+'"'),id);
+    }
+    const scopes=[...overview.matchAll(/#scope-([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(scopes).size,scopes.length,c.id+' has no duplicate records');
+  }
+  const guides=[...directory.matchAll(/<li data-family-card\b[\s\S]*?<\/li>/g)]
+    .flatMap(m=>[...m[0].matchAll(/href="families\/([^"]+)\.html"/g)].map(a=>a[1]));
+  assert.equal(new Set(guides).size,guides.length);
+  assert.equal(guides.length,migration.audit.families);
+  assert.equal(migration.audit.directoryItems,grouped.length+guides.length-members.size);
+  assert.equal(migration.audit.collections,grouped.length);
+  for(const id of members)assert.ok(guides.includes(id),id);
+  const sitemap=await readFile(new URL('sitemap.xml',dist),'utf8');
+  for(const c of grouped)assert.ok(sitemap.includes('/named-polynomials/collections/'+c.id+'.html</loc>'));
+});
+
+test('Galois action chapters have precise destinations and one published copy of each argument',async()=>{
+  const manifest=JSON.parse(await readFile(new URL('scripts/galois-action-chapters.json',root),'utf8'));
+  const entries=new Set(),slugs=new Set();
+  for(const chapter of manifest.chapters){
+    assert.ok(!slugs.has(chapter.slug));
+    slugs.add(chapter.slug);
+    const folder='content/named-updates/'+manifest.folder+'/';
+    const data=JSON.parse(await readFile(new URL(folder+chapter.manifest,root),'utf8'));
+    const page=sourcePage(chapter.slug);
+    const body=await readFile(new URL(page,dist),'utf8');
+    const html=proofBody(body).html;
+    const original=await readFile(new URL(folder+data.proofFiles[0],root),'utf8');
+    assert.doesNotMatch(html,/katex-error|⟦\d+⟧|href="[^"]*[\s–][^"]*"/);
+    const count=[...original.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g)].length;
+    assert.ok(count>0,chapter.slug);
+    assert.equal(expressions(html).length,count,chapter.slug+' formula count');
+    assert.equal(new Set(anchors(html)).size,anchors(html).length,chapter.slug);
+    for(const row of data.entries){
+      assert.ok(!entries.has(row.id),row.id);
+      entries.add(row.id);
+      for(const target of row.sections)assert.equal(migration.pageAnchors.get(page)?.get(target.id),1,chapter.slug+'#'+target.id);
+    }
+  }
+  assert.equal(entries.size,39);
+  assert.equal(slugs.size,27);
+});

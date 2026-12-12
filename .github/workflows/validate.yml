@@ -13,6 +13,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  galois-actions:
+    name: Galois actions · proof chapters and exact checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Compare the family proof chapters with the eight manuscripts
+        run: python -B scripts/render-galois-actions.py
+      - name: Replay the finite proofs and the independent arithmetic checks
+        run: python -B scripts/galois_actions/run_checks.py --jobs 4
+
   family-classifications:
     name: Family classifications · source comparisons and finite proofs
     runs-on: ubuntu-latest
