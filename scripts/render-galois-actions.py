@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the eight Galois papers. No external TeX engine required at build time.
+"""Render the Galois articles from both volumes. No external TeX engine required at build time.
 
 The section and equation references were extracted from a two-pass Tectonic
 build. Keep the original source intact, then apply the inspected errata. A
@@ -16,9 +16,7 @@ import re
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = '2026-12-12-galois-actions'
-SRC = ROOT/'literature/manuscripts'/EDITION
-OUT = ROOT/'content/named-updates'/EDITION
+EDITIONS = ('2026-12-12-galois-actions', '2026-12-12-galois-ii')
 THEOREMS = {'thm':'Theorem','theorem':'Theorem','lemma':'Lemma','lem':'Lemma',
             'prop':'Proposition','proposition':'Proposition','cor':'Corollary',
             'corollary':'Corollary'}
@@ -37,7 +35,7 @@ def address(slug,fragment=''):
 def published_link(match):
     """Cite the reader-facing chapter for an earlier editorial input."""
     path=match[1]
-    if '/content/named-updates/' in path:
+    if '/content/named-updates/' in path and path.endswith('.html'):
         slug=path.rsplit('/',1)[1]
         return 'href="'+{
             'laguerre-integral-complete-band.html':'laguerre-laguerre-integral-complete-band.html',
@@ -54,16 +52,25 @@ def published_link(match):
 def anchor(key):
     return f'<span class="proof-anchor" id="ref-{identifier(key)}"></span>'
 
-def load(name):
-    return json.loads((SRC/name).read_text())
+def load(directory,name):
+    return json.loads((directory/name).read_text())
 
 class Paper:
-    def __init__(self,name,config):
+    def __init__(self,name,config,directory):
+        self.directory=directory
         self.name=name
-        raw=(SRC/(name+'.tex')).read_bytes()
+        raw=(directory/(name+'.tex')).read_bytes()
         # The control space on line 631 is terminated by an empty group
         # in Git so that editors cannot drop the space at end of line.
-        archived=raw.replace(b'\\ {}\n',b'\\ \n') if name=='Integral_Laguerre' else raw
+        archived=raw.replace(b'\\ {}\n',b'\\ \n') if name in ('Integral_Laguerre','Power_towers') else raw
+        if name=='Stern_words':
+            lines=raw.splitlines(keepends=True)
+            if lines[290]!=b'\n': raise ValueError('Original line 291 changed')
+            lines[290]=b' \n'
+            archived=b''.join(lines)
+        # Three manuscripts ended with a blank line after the document.
+        if name in ('Adjacent_Chebyshev','Gould_Hopper','Half_integral'):
+            archived+=b'\n'
         if hashlib.sha256(archived).hexdigest()!=config['sha256']:
             raise ValueError('Unexpected source digest for '+name)
         tex=raw.decode('utf-8')
@@ -106,6 +113,7 @@ class Paper:
         # Do not let an optional row gap resemble the start of a math span.
         s=re.sub(r'\\\\\[[\d.]+(?:pt|em|ex)\]',lambda _:r'\\ ',s)
         s=re.sub(r'\\\\(?=[()\[\]])',lambda _:r'\\ ',s)
+        s=re.sub(r'\\fall\{([^{}]+)\}\{([^{}]+)\}',r'{\1}^{\\underline{\2}}',s)
         return s.strip()
 
     def formula(self,m):
@@ -161,6 +169,7 @@ class Paper:
             s=re.sub(r'\\'+name+r'\{([^{}]*)\}',rf'<{tag}>\1</{tag}>',s)
         s=re.sub(r'\\atlas\{([^}]+)\}\{([^}]+)\}',r'<a href="\1.html">\2</a>',s)
         s=re.sub(r'\\href\{([^}]+)\}\{([^}]+)\}',r'<a href="\1">\2</a>',s)
+        s=s.replace('href="half-integral-complete.html"', 'href="taylor-half-integral-classification.html"')
         s=s.replace('https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/','')
         s=s.replace('https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/','../families/')
         s=re.sub(r'\s*\n\s*',' ',s)
@@ -221,6 +230,12 @@ class Paper:
         return self.theorem([None,m[3],m[4]])
 
     def render_chunk(self,s):
+        s=re.sub(r'\\setlength\{\\(?:itemsep|parskip)\}\{\d+pt\}|\\(?:begingroup|endgroup)\b','',s)
+        s=re.sub(r'(?<!\\)\\\((.*?)\\\)',lambda m:'$'+m[1]+'$',s,flags=re.S)
+        if self.name=='Half_integral':
+            s=re.sub(r'^\\newcommand\{\\(?:atlas|chapter)\}.*$', '', s,flags=re.M)
+            s=re.sub(r'\\chapter\{([^}]+)\}',r'\\atlas{taylor-\1}',s)
+            s=re.sub(r'\\atlas\{[^}]+/([^}]+)\}',r'\\atlas{\1}',s)
         s=re.sub(r'\\begin\{verbatim\}(.*?)\\end\{verbatim\}',lambda m:'\n\n'+self.preserve(
             '<pre><code>'+escape(m[1].strip('\n'))+'</code></pre>')+'\n\n',s,flags=re.S)
         s=re.sub(r'(?<!\\)%[^\n]*\n','',s)
@@ -284,7 +299,17 @@ class Paper:
                 # The original article ends Section 9 with Corollary 9.1.
                 # Publish the separate proof without renumbering Section 10.
                 rendered+='\n<h2 id="prime-norm-test">Further norm tests for Stern and Lucas polynomials</h2>\n'
-                rendered+=self.render_chunk((SRC/'lucas-norm-addendum.tex').read_text())
+                rendered+=self.render_chunk((self.directory/'lucas-norm-addendum.tex').read_text())
+            supplements=edition.get('supplements',{}).get(slug)
+            if supplements and ('thebibliography' in source or sum(owner==slug for _,owner in self.parts)==1):
+                before,marker,refs=rendered.partition('<h2 id="references">')
+                parts=[before.rstrip(), '<p class="proof-supplement">Additional results in the web edition</p>']
+                for supplement in supplements:
+                    if 'id' in supplement:
+                        parts.append('<h2 id="'+supplement['id']+'">'+escape(supplement['title'])+'</h2>')
+                    parts.append(self.render_chunk((self.directory/supplement['file']).read_text()))
+                if marker:parts.append(marker+refs)
+                rendered='\n'.join(parts)
             if slug in edition['expanded']:
                 if output[slug]:
                     raise ValueError('Expected one application interval '+slug)
@@ -306,24 +331,30 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true',help='Replace generated chapter inputs')
     args=parser.parse_args()
-    edition=load('editorial.json')
+    for name in EDITIONS:
+        render(name,args.write)
+
+def render(name,write):
+    directory=ROOT/'literature/manuscripts'/name
+    out=ROOT/'content/named-updates'/name
+    edition=load(directory,'editorial.json')
     edition['used']=set()
     counts=[]
     chapters={}
-    for stem,meta in load('references.json').items():
-        paper=Paper(stem,meta)
+    for stem,meta in load(directory,'references.json').items():
+        paper=Paper(stem,meta,directory)
         for slug,body in paper.chapters(edition):
             if slug in chapters:raise ValueError('Repeated chapter '+slug)
             chapters[slug]=body
         counts.append(paper.eqcount)
     if len(edition['used'])!=len(edition['edits']):
         raise ValueError('Unapplied corrections '+str(set(range(len(edition['edits'])))-edition['used']))
-    if (edition['intro'].keys()|edition['expanded'].keys())-chapters.keys():
+    if (edition['intro'].keys()|edition['expanded'].keys()|edition.get('supplements',{}).keys())-chapters.keys():
         raise ValueError('Unknown chapter in editorial material')
-    if args.write:OUT.mkdir(exist_ok=True,parents=True)
+    if write:out.mkdir(exist_ok=True,parents=True)
     for slug,body in chapters.items():
-        path=OUT/(slug+'.html')
-        if args.write:path.write_text(body)
+        path=out/(slug+'.html')
+        if write:path.write_text(body)
         elif body!=path.read_text():raise ValueError('Changed chapter '+slug)
     print(f'Checked {len(counts)} papers, {len(chapters)} proof chapters, {sum(counts)} formulas.')
 

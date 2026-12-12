@@ -1,0 +1,1063 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Al-Salam-Chihara polynomials at every complex base}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Al-Salam--Chihara polynomials}}
+\fancyhead[R]{\small\color{ink}Rational substitutions}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Al-Salam--Chihara polynomials\\[3pt] at every complex base\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\newcommand{\Mon}{\operatorname{Mon}}
+\newcommand{\ab}{\mathrm{ab}}
+\begin{abstract}
+We determine the geometric groups of the Al-Salam--Chihara and
+\(q\)-Meixner--Pollaczek polynomials after every fixed rational
+substitution. At a nonzero base the moving residual has full wreath
+product and its splitting field is disjoint from the repeated
+Chebyshev block. At base zero one abelian condition replaces the
+full product. The main difficulty when the order of the base barely
+exceeds the degree is that several pairs of roots can collide
+simultaneously. We separate a single pair using a complementary
+tridiagonal minor and a bound on its numerical range.
+\end{abstract}
+
+\section{Classification}
+Let \(a,b\) be independent over \(\C\). We use the following monic
+recurrence with \(q\in\C\) fixed, in the variable \(Y=2x\)
+\cite[Sec.\ 3.8]{ks}.
+\begin{equation}\label{rec}
+ Q_{j+1}=(Y-(a+b)q^j)Q_j-(1-q^j)(1-abq^{j-1})Q_{j-1},
+ \qquad j\ge1,
+\end{equation}
+where \(Q_0=1,\ Q_1=Y-a-b\). This also defines the polynomials at
+roots of unity and at zero. The \(q\)-Meixner--Pollaczek family in
+the algebraic angular coordinate is given by replacing
+\((a,b)\) with \((Az,A/z)\), where \(A,z\) are independent.
+Let \(G=U/V\in\C(X)\) be a nonconstant rational function written
+in lowest terms, of degree \(d\). Write \(\Mon(G)\) for the
+permutation group of the fiber \(G(X)=T\) over \(\C(T)\).
+Define
+\[
+ H=\Mon(G),\qquad D_l(u+u^{-1})=u^l+u^{-l},\qquad
+ J_l=\Mon(D_l\circ G).
+\]
+Both map groups depend only on fixed rational maps. In particular
+\(J_l\) can be read from branch permutations of a single cover.
+For \(G=X\) it is dihedral of order \(2l\) for \(l\ge3\), cyclic
+of order two for \(l=2\) and trivial for \(l=1\), by taking rotations
+and inversion on the \(u\)-line.
+
+
+\begin{theorem}\label{main}
+For \(n\ge1\), the following rules give the Galois group of
+\(V^n Q_n(G)\) on the distinct roots over \(\C(a,b)\).
+The same groups hold after any dominant monomial substitution of
+the two parameters, with nonzero constant multipliers. In particular
+they hold for \(q\)-Meixner--Pollaczek.
+\begin{enumerate}
+\item For \(q\ne0\) and \(q^j\ne1\) for \(1\le j\le n\),
+the group is \(H\wr S_n\).
+\item If \(q\) has order \(l\le n\), put \(n=kl+r\), \(0\le r<l\).
+The group is
+\[
+ \boxed{J_l\times (H\wr S_r).}
+\]
+The first orbit has size \(ld\) and multiplicity \(k\).
+The second consists of \(rd\) simple roots and is omitted at \(r=0\).
+\item For \(q=0\), write \(R_{-1}=0\), \(R_0=1\),
+\(R_{j+1}=YR_j-R_{j-1}\) and put
+\[
+ \mathcal B=\{v:R_{n-1}(v)=0\}.
+\]
+For \(v\in\mathbb P^1(\C)\) let \(h_v\in H_{\ab}=H/[H,H]\) be the image
+of positive local inertia at \(v\) for \(G\), with the value zero
+at an unbranched point. Put \(I=\langle h_v:v\notin\mathcal B\rangle\),
+including infinity. The group is
+\[
+ \boxed{\{(g_1,\ldots,g_n)\in H^n:\textstyle\sum_i\bar g_i\in I\}
+                      \rtimes S_n,}
+\]
+where bars are images in \(H_{\ab}\).
+\end{enumerate}
+Every wreath product acts on the fibers of \(G\) over the individual
+spectral roots. In the first and third cases the polynomial is
+irreducible of degree \(nd\).
+\end{theorem}
+
+For instance \(G=X\) gives \(S_n\) also at zero. For \(n=3\),
+\(q=0\) and \(G=X^3-3X\) scaled by \(1/2\), the two finite branch
+values \(1,-1\) are exactly \(\mathcal B\) and \(H=S_3\).
+The product of the three signs must then be \(+1\).
+Thus the exception at zero can occur even for polynomial maps.
+
+The block identity and factorization in the polynomial-map case
+are treated in \cite{atlas}. We include the normalization details
+needed to prove the group statements independently.
+
+\section{The split fiber}
+
+Suppose \(q\ne0\). For now \(n\ge1\) is less than the order of
+\(q\), which may be infinite. Later we apply the results to \(r\)
+in Theorem~\ref{main}. Put \(s=ab,\ s_0=q^{1-n}\), and
+\[
+ y_i(a)=a q^i+(a q^i)^{-1},\qquad 0\le i<n.
+\]
+On \(s=s_0\) we have
+\begin{equation}\label{split}
+ Q_n(Y)=\prod_{0\le i<n}(Y-y_i(a)).
+\end{equation}
+
+
+Here are two useful elementary identities. Write
+\((u;q)_k=\prod_{j=0}^{k-1}(1-uq^j)\). The terminating series
+of \cite[Sec.\ 3.8]{ks} gives
+\begin{equation}\label{newton}
+ a^n Q_n(Y)=\sum_{k=0}^n
+ (-1)^k q^{(1-n)k+\binom{k}{2}}{n\brack k}_q
+ (s q^k;q)_{n-k}\prod_{i=0}^{k-1}(1-aq^iY+a^2q^{2i}).
+\end{equation}
+The Gaussian binomial is evaluated as a polynomial, so this holds
+by specialization also for every finite order. Equation
+\eqref{split} follows since only the last term survives. At
+\(Y=y_0(a)\), only the first term survives, and hence
+\begin{equation}\label{leading}
+ Q_n(y_0(a))=a^{-n}(s;q)_n .
+\end{equation}
+
+The generating series
+\(\mathcal F(t)=\sum_j Q_j(Y)t^j/(q;q)_j\), truncated before the
+first vanishing denominator, satisfies
+\[
+ (1-Yt+t^2)\mathcal F(t)=(1-at)(1-bt)\mathcal F(qt)
+\]
+in all degrees of the truncation, by \eqref{rec}.
+On the split fiber at \(Y=y_i(a)\), write \(z=aq^i\). Then
+\(a=zq^{-i},\ b=z^{-1}q^{-(n-1-i)}\). The terminating product
+\((at;q)_i(bt;q)_{n-1-i}\) satisfies this equation with constant
+term one. Uniqueness through degree \(n-1\) gives
+\begin{equation}\label{last}
+ Q_{n-1}(y_i(a))=
+ (q;q)_{n-1}(-1)^{n-1}a^i b^{n-1-i}
+ q^{\binom i2+\binom{n-1-i}2}\qquad(s=s_0).
+\end{equation}
+At order \(l<\infty\) the endpoint terms of \eqref{newton} in
+degree \(l\) yield \(Q_l=D_l-E\), where \(E=a^l+b^l\). Indeed
+the last scalar equals \(-1\), and setting \(Y=z+z^{-1}\) gives
+the product \((1-a^lz^l)(1-a^lz^{-l})\).
+The recurrence is periodic with zero backward coefficient at
+multiples of \(l\), so
+\begin{equation}\label{period}
+ Q_{kl+r}=(D_l-E)^kQ_r,\qquad 0\le r<l.
+\end{equation}
+
+
+\paragraph{Conventions on monodromy.}
+We work on a complex Zariski open set where the roots are simple,
+removing poles and any further proper algebraic sets as needed.
+Analytic continuation gives the Galois group. Indeed the finite
+\'etale cover of orderings has analytically connected irreducible
+components, and the orbit of an ordering is the fiber of its component.
+Removing further closed subsets does not change the group. Paths
+may therefore be perturbed away from other divisors without changing
+a continuation computed on a larger open set.
+
+\begin{lemma}\label{prim}
+The group of \(Q_n\) is primitive.
+\end{lemma}
+\begin{proof}
+Label the sheets along the split fiber by their indices.
+For every \(1\le u\le n-1\), choose \(a_0^2=q^{-u}\).
+The sheets \(0,u\) collide in a double root, with no third sheet
+there. In fact all collisions at this point are disjoint pairs
+\(i,j\) satisfying \(q^{i+j}=q^u\), since
+\(z\mapsto z+z^{-1}\) has fibers of size at most two. By
+\eqref{leading} the \(s\)-derivative at the double root of \(0,u\)
+is nonzero. Thus a small loop in \(s\) exchanges these two sheets,
+and any other moves are exchanges within the other pairs. The loop
+is taken about \(s_0\) with \(a=a_0\) if this line is generically
+separable, or about a nearby smooth point of this local discriminant
+branch. The latter always exists since the full polynomial is
+generically separable by \eqref{split}. Transport the labeling
+from the split fiber along paths keeping the different clusters
+apart. We obtain a group element \(g_u\) interchanging \(0,u\)
+and moving other indices only in the stated pairs.
+
+In particular the group is transitive. A block containing \(0\)
+and \(j\ge2\) contains \(j-1\) because \(g_{j-1}\) fixes \(j\).
+Its only possible partner would be \(-1\) modulo the order of \(q\),
+outside our list. Any nonsingleton block through \(0\) is therefore
+\(\{0,\ldots,j\}\) for some \(j\ge1\). If \(j<n-1\),
+\(g_{j+1}\) sends \(j\) to \(j\) or \(1\), so stabilizes the block.
+It would then send \(0\) into that block, a contradiction.
+\end{proof}
+
+\section{Isolating one transposition}
+
+\begin{lemma}\label{trans}
+For \(n\ge2\) there is a simple double-root branch with no other
+repeated root generically and no constant spectral root along it.
+At finite order \(l>n\), \(E\) is nonconstant there. In particular
+the spectral group is \(S_n\).
+\end{lemma}
+
+We prove the lemma in steps. A simple branch here means a transverse
+local parameter splits the double root with ramification index two.
+Such a loop gives a transposition. In a primitive group the graph
+of its conjugates is connected since the components are blocks.
+Thus Lemma~\ref{prim} gives the final assertion once we establish
+the branch statement.
+
+
+\subsection{Coprimality at infinity}
+We first note that \(Q_n(v)\) and \(Q_n(w)\), as polynomials in
+\(a,b\), have no common factor for distinct constants \(v,w\).
+The same holds for \(Q_n(v)\) and \(\partial_Y Q_n(v)\).
+Write \(T_j\) for the top homogeneous form of \(Q_j(v)\) in \(a,b\).
+By the generating equation, or \eqref{rec},
+\[
+ T_j=(-1)^j q^{\binom j2} L_j,\qquad
+ L_{j+1}=(a+b)L_j-(1-q^{-j})ab L_{j-1},\quad L_0=1,\quad L_1=a+b .
+\]
+Consecutive forms through \(L_n\) have no common projective zero.
+Off \(ab=0\) this follows by descending the recurrence, and on
+\(ab=0\) it is immediate. The top form in each of the two polynomials
+\[
+ \frac{Q_n(v)-Q_n(w)}{v-w},\qquad \partial_Y Q_n(v)
+\]
+is \((1-q^n)T_{n-1}/(1-q)\). Indeed this is the term linear
+in \(Y\) in total degree \(n\) in \(Y,a,b\), obtained by multiplying
+the generating series at \(a=b=0\) by the two factors independent
+of \(Y\) for the shape parameters. Explicitly those factors are
+\(\sum_{j\ge0}(-a)^j q^{\binom j2} t^j/(q;q)_j\) and its analogue
+for \(b\), as checked in the generating equation through degree \(n\).
+This proves both coprimality statements. In particular a repeated
+root along a discriminant curve cannot be constant.
+
+\subsection{Local branches}
+Take a collision at \(a=a_0,\ s=s_0\), set \(a=a_0 e^h\),
+\(t=s-s_0\), and let \(w=y_i(a_0)=y_j(a_0)\), \(i\ne j\).
+Write \(P=Q_n\). On \(t=0\) these two sheets have expansions
+\(w\pm\lambda h+O(h^2)\) with \(\lambda\ne0\).
+Put \(K=\prod_{k\ne i,j}(w-y_k(a_0))\). If
+\(P_t(w)\ne0\) at the collision, the implicit function theorem
+applied to \(P=P_Y=0\) gives
+\begin{equation}\label{local}
+ t(h)=K\lambda^2 h^2/P_t(w)+O(h^3),\qquad Y=w+O(h^2).
+\end{equation}
+In fact \(P_{YY}(w)=2K\) and the linear term in \(P_Y(w)\) on
+\(t=0\) vanishes. The branch is simple by the same derivatives.
+Along any \(t=O(h^2)\) a root with a simple limit and nonzero
+split derivative moves to first order, so is nonconstant.
+
+
+For infinite order, or \(l\ge2n-1\), take \(i=0,j=1\) and
+\(a_0^2=q^{-1}\). There is no other pair or stationary singleton,
+since no other sum of two indices, allowing equality, is congruent
+to one. Equation \eqref{leading} gives \(P_t(w)\ne0\). At finite
+order the initial \(E\)-value is \(2\) or \(-2\).
+Neither of the irreducible curves \(a^l+b^l=\pm2\) can lie in
+the discriminant. Each has a point on the split fiber with
+\(a^2=1\) or \(q\) and all roots distinct. Indeed for even \(l\)
+the two choices give opposite \(a^l\), and for odd \(l\) take
+\(a=\pm1\). The curves are irreducible by the simple zeros of
+\(\pm2-b^l\). This proves Lemma~\ref{trans} in this range.
+
+\subsection{The complementary minor for short periods}
+
+Assume \(n<l<2n-1\) and write \(m=l-n\), so \(1\le m<n-1\).
+We may assume \(q=e^{2\pi i/l}\) by conjugation over \(\Q\).
+Indeed all statements about discriminant components, simplicity
+and nonconstancy under consideration are algebraic and invariant
+under automorphisms of \(\C\).
+
+For \(0\le j<l\) let the diagonal entries of a tridiagonal matrix be
+\((a+b)q^j\) and the product of opposite off-diagonal entries on the
+edge \(j-1,j\) be \(u_j=(1-q^j)(1-sq^{j-1})\).
+By \eqref{rec} the characteristic polynomial of the first \(n\)
+rows and columns is \(P\). Let \(B\) be that of the last \(m\),
+and \(B_-\) the latter polynomial with the first of those \(m\)
+rows and columns removed. An empty determinant is one. Expansion
+across the edge between the two pieces gives
+\begin{equation}\label{cut}
+ P B=D_l(Y)-E+u_n Q_{n-1}B_- .
+\end{equation}
+On \(s=s_0\) the coupling \(u_n\) is zero and the roots of \(B\)
+are the remaining \(y_n,\ldots,y_{l-1}\). This follows by
+\eqref{split} and \(D_l(Y)-E=\prod_{i=0}^{l-1}(Y-y_i)\) there.
+
+
+Take \(a_0^2=q^{-u}\) and write \(\epsilon=a_0^l=\pm1\).
+For a limiting double value \(w\) of \(P\), or a stationary
+singleton \(w=\pm2\) of \(P\), we have \(B(w)\ne0\) since all
+occurrences of this value in the full grid lie in the first \(n\)
+positions. Set
+\[
+ C_w=u_n' Q_{n-1}(w)B_-(w),\qquad u_n'=-(1-q^n)q^{n-1},
+ \qquad e=l\epsilon/s_0
+\]
+at the initial point. On the split fiber
+\(D_l(w)-E=-\epsilon l^2h^2+O(h^4)\).
+For any local branch \(t=\kappa h^2+O(h^3)\) on which \(w\)
+remains a root, \eqref{cut} therefore gives
+\begin{equation}\label{k}
+              -\epsilon l^2+(C_w-e)\kappa=0 .
+\end{equation}
+The same necessary equation holds for a double-root branch
+limiting to \(w\), since its double root is \(w+O(h^2)\) and
+\(D_l'(w)=0\). The latter estimate follows directly by solving
+\(P_Y=0\) when \(t=O(h^2)\), even if \(P_t(w)=0\).
+Conversely at a double value \(C_w\ne e\) implies \(P_t(w)\ne0\)
+by \eqref{cut}. Moreover \(E\) cannot stay constant on the
+resulting branch if \(C_w\ne0\), by \eqref{k}.
+
+\subsection{A bound for the complementary matrix}
+First let \(m\ge2\). Set \(\theta=\pi/l\) and take the collision
+point
+\[
+ a_0=b_0=e^{i(m+1)\theta},\qquad a_0^2=q^{1-n}.
+\]
+The pairs in the first \(n\) positions have sums \(n-1\).
+The values decrease as
+\(2\cos((m+1+2i)\theta)\) up to the center of the list.
+The smallest \emph{double} value and the largest value are
+\[
+ w_*=-2\cos(\delta\theta),\qquad w^*=2\cos((m+1)\theta),
+ \qquad
+ \delta=\begin{cases}1& n\ \text{even},\\2&n\ \text{odd}.\end{cases}
+\]
+If \(n\) is odd there is also the simple value \(-2\).
+
+
+We claim that every eigenvalue of every principal submatrix
+of the complementary \(m\times m\) matrix has real part strictly
+greater than \((w_*+w^*)/2\). To see this, number the rows of this
+matrix from \(0\) to \(m-1\). Its diagonal entries are
+\(2\exp(i(2j-m+1)\theta)\). Choose equal off-diagonal entries on
+the edge \(j-1,j\), namely
+\[
+ 2\sqrt{\sin(j\theta)\sin((m-j)\theta)}
+                 \exp(i(2j-m)\theta/2).
+\]
+Their square is \(u_{n+j}\), so this realizes the required minors.
+Set \(\sigma=\sin(m\theta/2)\), \(x=(j-(m-1)/2)\theta\).
+At the two adjacent edges the entries of the Hermitian part are
+nonnegative and have the form
+\[
+ 2\cos z\sqrt{\sigma^2-\sin^2 z}
+ \ \le\ 2(\sigma-\sin^2 z),\qquad z=x\pm\theta/2 .
+\]
+Indeed the difference of squares after dropping the factor two
+is \((1-\sigma)^2\sin^2 z\). At the missing boundary edges the
+left side is zero. Thus in each row the diagonal of the Hermitian
+part minus its absolute off-diagonal sum is at least
+\[
+ 2-4\sigma+2\cos(2x)(1-\cos\theta)\ \ge\ 2-4\sigma .
+\]
+This bounds its smallest eigenvalue below, and the same holds for
+every principal submatrix. Since \(m\ge2,\ l\ge2m+2\),
+\[
+ \cos(m\theta)-\cos((m+1)\theta)
+ \ge\cos(2\theta)-\cos(3\theta)\ge1-\cos(2\theta).
+\]
+The last inequality follows from
+\((1-\cos\theta)(4\cos^2\theta-3)\ge0\).
+Consequently
+\[
+ 2-4\sigma>-2\sigma^2=\cos(m\theta)-1
+ \ \ge\ \cos((m+1)\theta)-\cos(\delta\theta).
+\]
+Taking the Hermitian inner product with an eigenvector proves the claim.
+
+
+Each eigenvalue of the \(B_-\) minor is therefore strictly farther
+from \(w_*\) than from any other point of \((w_*,w^*]\).
+It is still farther from \(-2\). It follows that \(|B_-(w_*)|\)
+is nonzero and different from the moduli at all other limiting values.
+By \eqref{last} the modulus of \(Q_{n-1}\) at all these values is
+\(\lvert(q;q)_{n-1}\rvert\). Thus \(C_{w_*}\ne0\) differs from
+all the other \(C_w\).
+
+We still need \(C_{w_*}\ne e\). Reversing the order of the
+complementary matrix conjugates its entries. Let \(B_{--}\)
+denote the characteristic polynomial after deleting both ends.
+The identity for complementary minors of a tridiagonal determinant is
+\[
+ |B_-(w_*)|^2=B(w_*)B_{--}(w_*)+\prod_{j=1}^{m-1}u_{n+j}.
+\]
+It follows by expanding the two opposite corner minors in the
+Desnanot--Jacobi identity. The first product is positive. Both
+polynomials are real by reversal and every eigenvalue has real part
+greater than \(w_*\), so their signs at \(w_*\) are
+\((-1)^m\) and \((-1)^{m-2}\). The last product is
+\(\prod_{j=1}^{m-1}|1-q^j|^2\). Hence
+\[
+ |C_{w_*}|>|1-q^n|\, |(q;q)_{n-1}|
+                  \prod_{j=1}^{m-1}|1-q^j|=l=|e|,
+\]
+using \(\prod_{j=1}^{l-1}(1-q^j)=l\).
+By \eqref{k} the branch through \(w_*\) is simple and separated
+from all other collisions and from any constant root with another
+limiting value. No constant root can remain in the chosen double
+cluster by coprimality at infinity. This proves Lemma~\ref{trans}
+for \(m\ge2\).
+
+\subsection{The last incomplete period}
+
+Take \(m=1\), so \(n=l-1\), and \(a_0^2=q^{-1}\).
+Here \(B_-=1\). The pair \(0,1\) supplies a simple branch
+by \eqref{leading} and \eqref{local}. Its \(C_w\) is nonzero
+by \eqref{last}, so \(E\) is nonconstant. If other pairs have
+the same \(C_w\), the quadratic comparison need not distinguish
+them. We use the cubic term.
+
+
+For every double value \(v=y_i(a_0)=y_j(a_0)\), differentiation of
+\eqref{last} with respect to \(h\) on the split fiber gives
+\[
+ \left.\frac{d}{dh}Q_{n-1}(v)\right|_{0}
+                   =(i+j-n+1)Q_{n-1}(v).
+\]
+Indeed the exponent in \eqref{last} is \(2i-n+1\) along sheet \(i\).
+Averaging the two derivatives cancels the opposite root velocities.
+The formula also holds with \(i=j\) for a stationary singleton.
+
+Suppose that another collision persists on the chosen branch, or
+that a constant with another limiting value \(v\) remains there.
+The only possibilities involve another such pair or a stationary
+singleton, since other singletons move to first order. The two
+values must have equal \(C_v=C_w\) by \eqref{k}, where \(w\)
+is the value for \(0,1\). In \eqref{cut}, for each corresponding
+root the \(D_l\) term is \(2\epsilon+O(h^4)\), since a double
+root varies by \(O(h^2)\) at a critical point and a constant root
+does not vary. The term \(u_n Q_{n-1}\) there is
+\[
+ t\, C_v\big(1+(i+j-n+1)h+O(h^2)\big).
+\]
+Subtracting the two equations forces \(i+j=1\), since
+\(t\) has exact order two. This is impossible for another pair
+or a stationary singleton. This completes Lemma~\ref{trans}.
+
+\section{Two simple roots at a prescribed value}
+
+\begin{lemma}\label{two}
+Assume \(q\ne0\), \(q^j\ne1\) for \(1\le j\le n\), and \(n\ge2\).
+For every finite \(v\) there is a reduced component of \(Q_n(v)=0\)
+along which \(v\) is generically a simple transverse root and at least
+one other root is simple. No other root is constant there.
+\end{lemma}
+\begin{proof}
+Coprimality at infinity already proves the last assertion.
+On the split fiber choose \(z+z^{-1}=v\). If \(z^2\) is not a
+power of \(q\), take \(a=z\). There are no collisions, and the
+root \(y_0\) has nonzero velocity. If \(v=\pm2\), take \(a=\pm1\)
+with matching sign. Then \(y_0\) is simple and transverse by
+\eqref{leading}, and \(y_1\) is simple since its only potential
+partner has index \(-1\) modulo the order.
+
+
+Otherwise write \(z^2=q^h\) with \(h\ge1\), using \(z^{-1}\)
+if necessary. At finite order \(l\) take \(h\le l/2\) by inversion of \(z\) if needed, and replace
+\(h=1\) by \(h=l-1\) using \(z^{-1}\) when \(l=n+1\).
+If the order is infinite, or \(h>n\), choose \(a=z\).
+The indices \(0,1\) have no partners there, since any partner
+of \(i\) is congruent to \(-h-i\) modulo the order.
+For \(h=1\) with \(l\ge n+2\), the same argument applies.
+
+It remains to treat \(2\le h\le n\) at finite order. Take
+\(i=h-1,\ a=zq^{-i}\). The chosen sheet \(y_i=v\) is simple
+since its potential partner is \(-1\). Its velocity in \(a\) is
+nonzero. If \(h=2\), \(y_0\) is a simple second root. Otherwise
+\(0,h-2\) is a double pair with nonzero \(s\)-derivative of the
+polynomial by \eqref{leading}. Move on \(Q_n(v)=0\) using
+\(s-s_0\) as local parameter. The two roots of this pair separate,
+because the \(Y\)-derivative vanishes at their limit and the
+partial \(a\)-derivative along the split fiber vanishes there as
+well, by the product of the two vanishing factors. The nonzero
+\(s\)-derivative gives a simple quadratic ramification in that
+local parameter. Thus generically on the component they give two
+simple roots, as needed. In each case the chosen simple root moves
+transversely by a nonzero derivative, so the component has multiplicity
+one.
+\end{proof}
+
+\section{The wreath product and independence}
+
+Continue to assume \(q\ne0\) with order greater than \(n\).
+We prove first that \(Q_n(G)\), with denominators cleared, has
+group \(\Gamma=H\wr S_n\). The assertion for \(n=1\) is immediate
+because \(Y=a+b\) is a free coordinate. In all degrees the degree
+is \(nd\) since no constant \(Y\) is a generic root. We use paths
+on the sphere in the spectral variable. By identifying each
+regular fiber with one reference fiber by means of connecting
+paths, lifting through \(G\) gives
+\[
+ \Gamma\ \le\ H^n\rtimes S_n .
+\]
+Its projection is onto \(S_n\) by Lemma~\ref{trans}. Put
+\(N=\Gamma\cap H^n\).
+
+
+\paragraph{One-coordinate projections.}
+The stabilizer of one spectral sheet acts on its fiber by all
+of \(H\). In fact on the split fiber the zeroth sheet is
+\(Y=a+a^{-1}\), so it gives at least the subgroup of \(H\) from
+base change by \(\C(Y)(\sqrt{Y^2-4})\). One may avoid the
+finitely many bad \(a\) in these paths. If the subgroup is proper,
+the quadratic field is in the splitting field of \(G(X)=Y\)
+and the subgroup has index two. A transverse loop as in
+Lemma~\ref{two} at \(v=2\) acts on the chosen sheet's fiber by
+a conjugate of the map inertia at \(2\), nontrivial on this
+quadratic field. This gives the missing coset.
+
+For \(n\ge2\) the image of \(N\) on coordinate \(i\) is normal
+in \(H\). The quotient of \(H\) by this image is a quotient of
+the spectral point stabilizer \(S_{n-1}\). If \(n\ge3\),
+Lemma~\ref{trans} gives a transposition fixing \(i\), after
+transporting the labels, with a lift acting trivially there.
+Indeed all spectral roots can be chosen away from the finite
+branch values of \(G\). Every such transposition is conjugate
+to this one inside the point stabilizer. Hence the quotient
+is trivial, also for \(n=2\) when the point stabilizer is trivial.
+Thus \(N\) projects onto \(H\) in every coordinate.
+
+\paragraph{Two-coordinate projections.}
+Choose a finite branch value \(v\) and a general point of the
+component from Lemma~\ref{two}. A transverse loop in parameter
+space gives an element of \(\Gamma\) fixing two spectral sheets,
+acting in one of the two fibers by an inertia generator at \(v\)
+and in the other by the identity. It need not belong to \(N\).
+We explain why it nevertheless forces the projection of \(N\)
+onto those two coordinates to be full.
+
+
+Transport this loop to any ordered pair \(i,j\). Let
+\(\Gamma_{ij}\) denote the pointwise stabilizer of these two
+indices. The images of \(\Gamma_{ij}\) and \(N\) on the two
+fibers coincide. Indeed \(\Gamma_{ij}/N=S_{n-2}\) is generated by
+transpositions, each of which has a lift acting trivially on both
+fibers by Lemma~\ref{trans}. This also covers the trivial quotient.
+Thus the image of \(N\) in the two coordinates contains a conjugate
+of each finite branch generator in one coordinate with identity in
+the other. Single-coordinate surjectivity gives every conjugate.
+Since the finite branch generators normally generate \(H\),
+both coordinates are independent.
+
+\paragraph{Elimination of characters.}
+We recall a group observation. If \(N\le H^n\) projects onto every
+pair, then
+\[
+                    N\supseteq\gamma_{n-1}(H)^n,
+ \qquad \gamma_1(H)=H,\quad \gamma_{j+1}(H)=[\gamma_j(H),H].
+\]
+Indeed to obtain an iterated commutator supported in one coordinate,
+choose \(n-1\) elements with the prescribed entries there, each
+trivial in a different other coordinate. Take their iterated
+commutator. Normality of each supported image in \(H\) follows from
+single-coordinate surjectivity. This proves the inclusion.
+Consequently, if \(N\) is proper its image in the resulting
+nilpotent quotient lies in a maximal subgroup, necessarily normal
+of prime index. There is then a nontrivial character of prime order
+\(p\) of \(H^n\) vanishing on \(N\).
+
+Write such a character as \(\sum_i\chi_i(g_i)\) with
+\(\chi_i:H\to\F_p\). All \(\chi_i\) agree. Indeed conjugation by
+a lift of a transposition permutes the characters, and subtraction
+would otherwise give a nontrivial relation on just two coordinates.
+For their common value \(\chi\), the sum is a homomorphism on the
+whole wreath product. Its restriction to \(\Gamma\) factors through
+\(S_n\). By Lemma~\ref{trans} a transposition lifts by a loop
+exchanging two sheets with the identifications on them inverse to
+one another and trivial action elsewhere. The sum is zero there
+and hence on all of \(\Gamma\).
+
+
+Now on the loop of Lemma~\ref{two} the sum equals \(\chi(b_v)\)
+for the local branch generator \(b_v\). Indeed each other cluster
+lies in a small disc avoiding the branch set, and the product of the
+fiber identifications around each of its cycles is the identity.
+This contradiction for some \(v\) proves \(N=H^n\).
+
+\paragraph{Independence from the large block.}
+Suppose now that \(q\) has finite order \(l\), and replace \(n\)
+in the preceding argument by the positive residual degree \(r<l\).
+The large block in \eqref{period} has group \(J_l\) over
+\(\C(a,b)\) because the generic fiber of \(E=a^l+b^l\) is
+geometrically integral. This follows from the simple zeros of
+\(E-b^l\) over \(\overline{\C(E)}\). Its group is transitive, and
+the two sets of roots are disjoint because the two irreducible
+polynomials have different degrees. For \(r=0\) this calculation
+alone suffices.
+
+Let \(N_0\triangleleft\Gamma\) be the residual image of the kernel
+of the action on the large block. For \(r\ge2\) it contains a lift
+of a transposition by Lemma~\ref{trans}. Indeed choose a point
+where \(E\) avoids the branch values of \(D_l\circ G\), possible
+by the nonconstancy proved in that lemma. Thus \(N_0\) projects onto
+\(S_r\), which also holds for \(r=1\). Let \(L\) denote the common
+quotient \(\Gamma/N_0\). When \(r\ge2\), \(L\) is abelian.
+The coordinate copies of \(H\) generate \(L\), and have equal
+images there since \(N_0\) permutes them transitively. Distinct
+copies commute. For \(r=1\) we will not need abelianity.
+
+Take any finite branch value \(t\) of \(D_l\circ G\). We can
+select a component of \(E=t\) where no spectral root is constant.
+For \(t\ne0\) this curve is irreducible of degree \(l\), while
+\(Q_r(v)\) has degree \(r<l\) for every \(v\). For \(t=0\) choose
+a line on which the top form \(T_r\) does not vanish identically,
+possible since there are \(l\) distinct lines.
+
+
+A loop at a general point of this component induces full map
+inertia at \(t\), as \(E-t\) has order one. On the residual it
+is conjugate in the wreath product to a pure permutation of the
+blocks. Indeed there are no branch values in the little discs
+around the limiting roots, so for each cycle the successive
+fiber identifications have product one. Relabeling fibers
+successively along that cycle makes them all identities.
+For \(r\ge2\) the lift of a transposition already in \(N_0\) has
+the same property by the choice of its center avoiding branch
+values of \(G\). Since \(\Gamma\) is the full wreath product,
+normality gives all pure block permutations in \(N_0\).
+Thus the indicated loop at \(E=t\) has trivial image in \(L\),
+also when \(r=1\). The finite branch generators normally generate
+\(J_l\), so \(L\) is trivial. This proves independence.
+
+\section{Base zero}
+Put \(s=a+b,\ p=ab\) in this section alone. By \eqref{rec}
+\[
+ Q_n=R_n-s R_{n-1}+p R_{n-2}
+     =(Y-s)R_{n-1}+(p-1)R_{n-2}.
+\]
+For \(n=1\) the group is \(H\) over either field and
+\(\mathcal B=\varnothing\). Let \(n\ge2\) and first use the field
+\(\C(s,p)\). The roots of \(R_{n-1}\) are the distinct
+\(2\cos(j\pi/n)\), \(1\le j<n\), by the elementary sine formula.
+Consecutive \(R_i\) are coprime by recurrence.
+
+\paragraph{Spectral group.}
+The equation of a root can be solved for \(s\) in terms of \(Y,p\).
+The hypersurface is irreducible by primitivity of the equation
+in \(s\), and its function field is \(\C(Y,p)\).
+For two distinct ordered roots, the two linear equations in
+\(s,p\) have independent rows generically. In fact dependence
+and consistency force both spectral values to belong to
+\(\mathcal B\), since where \(R_{n-1}\ne0\) the equation in
+\(s,p-1\) has the form
+\[
+                s-(p-1)R_{n-2}(Y)/R_{n-1}(Y)=Y.
+\]
+
+
+Over \(p\ne1\) no spectral root lies in \(\mathcal B\).
+Thus the ordered distinct-pair incidence dominating the parameter
+plane is irreducible, giving double transitivity. To produce a
+transposition, impose \(Q_n(w)=Q_n'(w)=0\) at large real \(w\).
+Solving the linear system gives \(s\sim2w,\ p\sim w^2\), since
+the determinant up to sign has leading term \(w^{2n-4}\).
+After division by \(w^2\) the polynomials converge uniformly on
+compact sets to \(R_{n-2}\), whose \(n-2\) roots are simple.
+Thus the double root is ordinary with no other collisions, and
+varying \(s\) unfolds it transversely. This proves the group
+is \(S_n\).
+
+\paragraph{Two independent coordinates.}
+Use again \(\Gamma\le H\wr S_n,\ N=\Gamma\cap H^n\).
+The sheet stabilizer projects onto \(H\) since the one-root
+field \(\C(Y,p)\) is purely transcendental over \(\C(Y)\).
+The large-\(w\) transposition can be taken away from all prescribed
+branch values. Indeed if a finite \(v\) were a root for all \(w\),
+the leading growth first forces \(R_{n-2}(v)=0\) and then
+\(R_{n-1}(v)=0\), impossible. As before, \(N\) has full single
+projections, and its pair projections agree with those of the
+pointwise pair stabilizers.
+
+For every finite branch value \(v\notin\mathcal B\), its line
+of parameters has a generically simple transverse root \(v\),
+other roots simple and no other constant roots. Indeed take
+\(p=1,s=v\) for simplicity, and use the distinct lines from the
+displayed equation to rule out other constants, including any
+member of \(\mathcal B\) away from \(p=1\).
+For \(v\in\mathcal B\) use \(p=1\), where the roots are precisely
+\(\mathcal B\) and \(s\). At general \(s\) the root \(v\) moves
+transversely since \(R_{n-2}(v)\ne0\), and the root \(s\) avoids
+all branch values. Hence, in either case, there is a loop acting
+on one fiber by the branch generator and trivially on another.
+The pair projections of \(N\) are full as before.
+
+
+\paragraph{The abelian restriction.}
+Consider the homomorphism
+\[
+ H^n\rtimes S_n\longrightarrow H_{\ab},\qquad
+ ((g_i),\sigma)\longmapsto\sum_i\bar g_i .
+\]
+Its value on a parameter loop is
+\(\sum_{v\ \mathrm{finite}} h_v\,\mathrm{wind}(Q_n(v),0)\),
+summing over finite branch values. Indeed the sum of the paths of
+all the spectral roots is a closed one-cycle, and its winding about
+\(v\) is the winding of \(\prod_i(y_i-v)\). The connecting paths
+used for labeling cancel in the sum. For \(v\in\mathcal B\),
+\(Q_n(v)=(p-1)R_{n-2}(v)\), so these windings are identical.
+Since the sum of all \(h_v\), including infinity, is zero, the image
+of \(\Gamma\) lies in \(I\).
+
+Conversely take the image of \(N\) in \(H_{\ab}^n\).
+The loops about the lines above for \(v\notin\mathcal B\) finite
+give \(h_v\) on a single coordinate. The loop about \(p=1\)
+gives a tuple with entries \(h_v\) for \(v\in\mathcal B\) and one
+zero. All its permutations occur. Subtracting with the zero entry
+exchanged gives every pair difference with entries \(h_v,-h_v\).
+The finite inertia images generate \(H_{\ab}\). Therefore we have
+all sum-zero tuples, and the sums obtained generate \(I\), since
+\(h_\infty\) is the negative sum of all finite inertia images.
+
+\paragraph{Lifting from the abelianization.}
+In fact \(N\) contains \([H,H]^n\). We give the details because
+full pair projections alone need not settle a higher relation.
+For \(n=2\) the conclusion follows from the pair projection.
+For \(n\ge3\), put \(L_j=\gamma_j(H)^n\), temporarily reusing
+the letter \(L\). We know that \(L_{n-1}\subseteq N\) by the
+iterated commutator argument.
+
+
+Modulo \(L_3\), lift two sum-zero tuples supported on pairs
+\(i,j\) and \(i,k\), with the three indices distinct. Their
+commutator has only the \(i\)th entry nontrivial modulo \(L_3\),
+and this is an arbitrary simple commutator modulo \(\gamma_3(H)\).
+Thus \(N\cap L_2\) maps onto \(L_2/L_3\).
+Inductively if \(N\cap L_j\) maps onto \(L_j/L_{j+1}\), take a
+lift in \(N\cap L_j\) of a tuple with one nontrivial coordinate
+and commute with an element of \(N\) arbitrary in that coordinate.
+This gives generators of \(L_{j+1}/L_{j+2}\), since corrections
+in \(L_{j+1}\) disappear in the commutator modulo \(L_{j+2}\).
+Descending from \(L_{n-1}\subseteq N\) now gives \(L_2\subseteq N\).
+Consequently \(N\) is exactly the inverse image of the computed
+abelian subgroup. Together with the upper bound on \(\Gamma\)
+and the surjection onto \(S_n\), this proves the asserted group
+over \(\C(s,p)\).
+
+To pass to \(a,b\) note that \(s^2-4p=0\) is generically unramified
+in the composed splitting field. At \(a=b=0\) the spectral
+polynomial \(R_n\) has simple roots. Along \(a=b\) no constant
+can be a spectral root identically, since \(R_{n-1}, R_{n-2}\)
+have no common zero. Therefore generically the spectral roots
+are distinct and avoid all branch values of \(G\), as well as
+\(G(\infty)\) if finite. The quadratic extension ordering \(a,b\)
+ramifies there and is consequently disjoint. This completes
+the zero-base case.
+
+
+\section{Monomial substitutions and arithmetic}
+
+The splitting field is unramified at generic points of the two
+coordinate axes in all cases. For a residual of degree \(j\)
+at nonzero base, with \(q^i\ne1\) for \(1\le i\le j\), put \(a=0\).
+Upon replacing \(Y=bZ\) and dividing by \(b^j\), the limit as
+\(b\) tends to infinity is
+\(\prod_{i=0}^{j-1}(Z-q^i)\) by the recurrence. Thus the roots
+are generically simple and nonconstant on the axis. For the large
+block \(E\) is nonconstant on both axes. At zero base use the
+pencil \(R_n-bR_{n-1}\) with coprime consecutive terms. These
+facts prove unramifiedness after composition, using symmetry
+for the other axis. For a dominant monomial substitution with extra variables,
+unimodular column operations first reduce the exponent matrix
+to two active columns, leaving a purely transcendental extension.
+The resulting substitution is contained over \(\C\) in the extension obtained by adjoining
+\(h\)th roots of \(a,b\), for \(h\) the absolute determinant of
+the exponent matrix. The two axis inertia groups generate this
+abelian extension, so the splitting field is disjoint from it.
+This proves the final base-change assertion of Theorem~\ref{main}.
+
+\subsection{Arithmetic groups at nonzero bases}
+At nonzero \(q\) the answer also determines the
+arithmetic groups over any field \(k\subseteq\C\) containing
+\(q\), the coefficients of \(G\) and any monomial multipliers.
+Write \(H_{\rm ar},J_{l,\rm ar}\) for the two arithmetic map groups
+and \(k_H,k_J\) for their respective exact constant fields.
+When \(J_l\) is present, \(k_H\subseteq k_J\), since the splitting
+field for \(D_l\circ G\) contains that for \(G\) at a root of
+\(D_l(Y)=T\). For a residual of degree \(j\) replace \(H\wr S_j\)
+by
+\[
+ \{(g_i)\in H_{\rm ar}^j:
+        g_1|_{k_H}=\cdots=g_j|_{k_H}\}\rtimes S_j.
+\]
+
+
+If the large block is present use \(J_{l,\rm ar}\), matching its
+action on \(k_H\) with the common action of the residual entries
+when the residual is nonempty. The constant field is \(k_J\)
+when the large block is present, \(k_H\) otherwise.
+Indeed each fiber embeds the splitting field of the fixed map
+at a transcendental argument. Choose these identifications
+compatibly on constants. This gives both the claimed constant
+subfields and the upper bound by compatible permutations.
+The geometric order times the degree of the indicated constants
+already attains the bound.
+
+
+\subsection{Arithmetic rule at zero}
+
+We give a finite descent rule also at \(q=0\). It uses only the
+splitting field \(M\) of the fixed rational map over \(k(Y)\)
+and constant extensions. Take \(H_{\rm ar}, k_H\) as above.
+Let \(\chi_j\) be generators of the character group of
+\(H_{\ab}/I\) giving a direct product of cyclic groups of orders
+\(m_j>1\). Empty lists are allowed and give the usual common-constant
+rule. Choose integers \(e_{jv}\), \(v\in\mathcal B\), satisfying
+\[
+ \exp(2\pi i e_{jv}/m_j)=\chi_j(h_v),\qquad \sum_v e_{jv}=0.
+\]
+This is possible because all inertia outside \(\mathcal B\),
+including infinity, lies in \(I\).
+Over \(\bar k\), the algebraic closure of \(k\) in \(\C\), choose
+\(w_j\in M\bar k\) such that
+\[
+       w_j^{m_j}=\prod_{v\in\mathcal B}(Y-v)^{e_{jv}},
+        \qquad h(w_j)=\chi_j(h)w_j\quad(h\in H).
+\]
+Indeed the Kummer cover on the right has the specified characters
+on a generating set of local loops. Equivalently take a generator
+of the character eigenspace and normalize its power by a rational
+function and a constant using the orders at all points of the line.
+
+Put \(\epsilon_v=(-1)^nR_{n-2}(v)=\pm1\), by the sine formula.
+Choose constants \(c_j\) with
+\[
+                     c_j^{m_j}=\prod_v\epsilon_v^{e_{jv}}.
+\]
+Choose a finite Galois extension \(L/k\) containing \(k_H\), the
+\(v\)'s, the \(c_j\)'s, the \(m_j\)th roots of unity, and large
+enough that all \(w_j\in ML\).
+One may first take \(L_0\) containing the prescribed constants.
+Over \(L_0(Y)\) the \(\chi_j\)-eigenspace in \(ML_0\) exists by
+the normal basis theorem. Dividing its generator by a rational
+function to get the displayed orders for its \(m_j\)th power
+leaves only a scalar to extract. Thus adjoining roots of these
+scalars and taking the Galois closure suffices.
+
+For \(\tau\in\Ga(L/k)\) and \(g\in H_{\rm ar}\) agreeing on \(k_H\),
+let \(\alpha_{g,\tau}\) be their common extension to \(ML\) fixing
+\(Y\), which is unique by regularity over \(k_H\). Determine
+\begin{equation}\label{arith}
+ \alpha_{g,\tau}(w_j)
+    =d_j(g,\tau)\prod_h w_h^{u_{jh}}\prod_v(Y-v)^{f_{jv}},
+        \qquad d_j(g,\tau)\in L^\times.
+\end{equation}
+Here \(u_{jh},f_{jv}\) can be chosen depending only on \(\tau,j\).
+Indeed the character of the left side under \(H\) is
+\(x\mapsto\tau(\chi_j(g^{-1}xg))\). It factors through \(H_{\ab}/I\)
+since the set \(\mathcal B\) is defined over \(k\), and conjugation
+permutes inertia at the other points up to powers. This character
+is independent of the lift \(g\). Write it as the product of
+\(\chi_h^{u_{jh}}\), choosing representatives \(0\le u_{jh}<m_h\).
+After dividing off the corresponding \(w_h\)'s the quotient is in
+\(L(Y)\), with orders
+\[
+ f_{jv}=e_{j,\tau^{-1}v}/m_j-\sum_h u_{jh}e_{hv}/m_h
+\]
+at \(v\in\mathcal B\), and zero elsewhere. In particular these
+are integers summing to zero, proving \eqref{arith}.
+
+The arithmetic group consists of all block permutations with
+entries \(g_i\in H_{\rm ar}\) for which some \(\tau\in\Ga(L/k)\)
+agrees with all \(g_i\) on \(k_H\) and satisfies
+\[
+ \boxed{\tau(c_j)=
+  \prod_{i=1}^n d_j(g_i,\tau)\ \prod_h c_h^{u_{jh}}
+                           \prod_v\epsilon_v^{f_{jv}}\quad\text{for every }j.}
+\]
+To prove this, adjoin \(L\) to the splitting field of the composition.
+Choose \(L\)-embeddings \(\iota_i\) of \(ML\) at the spectral roots
+\(y_i\) in this field, sending \(Y\) to \(y_i\), so that
+\(\prod_i\iota_i(w_j)=c_j\). This normalization is possible since
+\(\prod_i(y_i-v)=\epsilon_v(p-1)\), where \(p=ab\) here, and
+the joint map \(H\to\prod_j\mu_{m_j}\) of the chosen characters
+is onto. Apply an automorphism acting by \(\tau\) on \(L\) to
+the normalized identities. On the \(i\)th embedding its action
+is \(\iota_{\pi(i)}\alpha_{g_i,\tau}\) for a permutation \(\pi\).
+Equation \eqref{arith} and \(\sum_v f_{jv}=0\) give the boxed rule.
+
+For \(\tau=1\) these constraints give exactly the geometric group.
+For arbitrary fixed \(\tau\), changing \(g_i\) to \(g_i x_i\) with
+\(x_i\in H\) multiplies the right side for each \(j\) by
+\(\tau(\prod_i\chi_j(x_i))\). Thus the number of permitted
+permutations is the geometric order for each \(\tau\), because
+there is at least one lift of \(\tau\) by normality.
+The actual permutations attain this bound by composition with the
+geometric group. Restriction from the extension by \(L\) proves
+the rule over \(k\). In particular its exact constant field is
+the fixed field in \(L\) of the \(\tau\)'s allowed with all
+\(g_i=1\), since over \(L\) the geometric order is attained.
+
+
+
+\clearpage
+\section{Continuous big \(q\)-Hermite polynomials}
+
+Specializing \(b=0\) gives continuous big \(q\)-Hermite
+\(P_n(Y;a,q)=Q_n(Y;a,0,q)\), with the convention of \eqref{rec}.
+Specialization alone does not imply the preceding group results
+for this one-parameter family. We record a generic result and
+a finite reduction.
+
+\begin{corollary}\label{big}
+Fix \(n\ge1\) and the rational map \(G\). For all but finitely many
+complex \(q\), the group of \(V^nP_n(G;a,q)\) over \(\C(a)\) is
+\(H\wr S_n\). A finite set containing all exceptions is given
+below. At zero the answer is
+\(\Mon((R_n/R_{n-1})\circ G)\), with \(\Mon(R_n/R_{n-1})=S_n\).
+\end{corollary}
+\begin{proof}
+The case \(n=1\) is immediate. At \(q=0\) we have
+\(P_n=R_n-aR_{n-1}\). The rational function \(f=R_n/R_{n-1}\)
+has only simple poles, including infinity. We have
+\[
+ (4-Y^2) f'=2n f^2-(2n+1)Y f+2(n+1)
+\]
+by \((4-Y^2)R_n'=-n Y R_n+2(n+1)R_{n-1}\), which follows by
+induction. Neither \(2\) nor \(-2\) is critical. Indeed
+\(f=Y-R_{n-2}/R_{n-1}\), and the partial fractions of
+\(R_{n-2}/R_{n-1}\) have positive residues by strict interlacing
+and monicity. Thus \(f'>0\) on the real line off its poles.
+Every critical point has nonzero finite value, determines a simple
+zero of \(f'\) by differentiating the identity, and is uniquely
+determined by its value. Local monodromies are transpositions, so
+transitivity gives \(S_n\). The zero-base formula follows directly.
+
+To see finiteness explicitly let \(\mathcal S\) consist of
+the finite branch values of \(G\) and \(G(\infty)\) if finite.
+Factor over \(\C(q)\) in the variable \(a\)
+\[
+ L=(\disc_Y P_n)\prod_{v\in\mathcal S}P_n(v)
+       =c(q)\prod_i L_i(q,a)^{e_i},
+ \qquad L_*=\prod_i L_i ,
+\]
+with distinct monic irreducible \(L_i\). This is a nonzero polynomial
+by the specialization at zero and coprimality of consecutive \(R_j\).
+It suffices to take the zeros and poles of \(c\), poles of the
+coefficients of the \(L_i\), and zeros and poles of \(\disc_a L_*\).
+Off this finite set the finite punctures in the \(a\)-line move
+without collisions. The groups are constant up to conjugacy on
+this connected open set. Indeed one can continuously move a
+generating system of loops for the punctured line with these
+punctures and label the simple roots over the moving base point.
+The permutations on the loops are locally constant. The spectral
+group there is \(S_n\), since finitely many generating loops for the
+spectral group at \(q=0\) persist under sufficiently small
+perturbations.
+
+For the remaining part take \(t=1/q\) near zero. For \(a\) in a
+compact subset of \(\C^\times\), exactly one spectral root stays
+finite and tends to \(a+a^{-1}\). The others are simple and have
+leading terms \(a t^{-j}\), \(1\le j<n\). For the finite root set
+\(F_j=(-1)^j t^{\binom j2}P_j\). The recurrence becomes
+\[
+ F_{j+1}=(a-t^jY)F_j+t^{j-1}(1-t^j)F_{j-1},
+ \qquad F_n\big|_{t=0}=a^{n-2}(a^2-aY+1).
+\]
+For the other roots substitute \(Y=t^{-j}Z\), \(1\le j<n\),
+in the tridiagonal determinant for \(P_n\).
+
+Multiply by \(t^{\sum_{i=0}^{n-1}\max(i,j)}\).
+The diagonal product tends to \(Z^j(Z-a)(-a)^{n-j-1}\), and
+every off-diagonal edge \(h-1,h\) used in a determinant term gains
+the positive power
+\(\max(h-1,j)+\max(h,j)-h\) of \(t\). Thus all these simple
+branches exist uniformly by the implicit function theorem.
+
+For every finite \(v\) the limiting finite root crosses \(v\)
+transversely at a nonzero \(a\) unless \(v=\pm2\).
+These transverse crossings persist. At \(v=\pm2\) take
+\(a_0=v/2\). Write \(y(a,t)\) for the finite analytic root nearby.
+Equation \eqref{leading} at \(b=0\) shows
+\[
+  y(a,t)-v=(a-a_0)^2/a+t^{\binom n2}\,\eta(a,t),
+       \qquad \eta(a_0,0)\ne0.
+\]
+Indeed \(F_n(a+a^{-1})=(-1)^nt^{\binom n2}a^{-n}\)
+and the \(Y\)-derivative is a unit. On setting
+\(t=u^2,\ a=a_0+u^{\binom n2}x\) and dividing by
+\(u^{2\binom n2}\), the two simple nonzero roots of the limiting
+quadratic lift. Hence at small nonzero \(t\) all prescribed finite
+branch values have transverse crossings at which all other roots
+are simple and avoid the branch set.
+
+Finally the finite sheet stabilizer acts on its fiber by all of
+\(H\). Finitely many paths supplying generators for the image of
+the double pullback \(Y=a+a^{-1}\) persist for small nonzero \(t\),
+by the uniform asymptotics on their compact union. If the image
+has index two the transverse crossing at \(2\) again gives the missing
+coset. Each finite branch value now supplies inertia on a single
+coordinate. Its conjugates and the full spectral group give the
+whole wreath product, proving the corollary.
+\end{proof}
+
+For a \(q\) in the finite test set, take the squarefree part of
+\(P_n\) in \(Y\) over \(\C(a)\), separating constant roots.
+The latter contribute only fixed points. Apply the path rule of
+\cite[Theorem 1]{comp} to the remaining spectral polynomial.
+Explicitly, remove the poles and branch points of its roots and
+all parameters hitting \(\mathcal S\), including infinity among the
+deleted parameters. At a regular base point join a common regular
+map value to each spectral root by a path \(\lambda_i\) avoiding
+branch values. For each generating meridian, if the spectral paths
+are \(\gamma_i\) with endpoint permutation \(\pi\), use the permutation
+\[
+ (i,j)\longmapsto
+ \bigl(\pi(i),\rho_G(\lambda_i\gamma_i\lambda_{\pi(i)}^{-1})j\bigr),
+\]
+where paths are read from left to right and \(\rho_G\) denotes
+continuation through \(G\). These permutations generate the answer
+by path lifting, including cases with more than one moving orbit.
+At order \(l\le n\), \eqref{period} with \(b=0\) allows the spectral
+paths for the large block to be obtained from \(D_l(Y)=a^l\).
+This is a finite permutation rule for the remaining bases. The
+corollary does not assert the same wreath product at those bases.
+
+
+\begin{thebibliography}{9}
+\bibitem{comp} \emph{Rational substitutions in one-parameter families},
+companion article, Theorem 1.
+\bibitem{ks} R. Koekoek and R. F. Swarttouw,
+\href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{The
+Askey-scheme of hypergeometric orthogonal polynomials and its
+\(q\)-analogue}, Delft Report 98-17, 1998, Sections 3.8--3.9.
+\bibitem{atlas} K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-uniform-families/fixed-complex-q-families.html}{Further complete families at fixed bases},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026, Section 7.
+\end{thebibliography}
+\end{document}

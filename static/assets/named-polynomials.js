@@ -10,6 +10,96 @@
   }
   followMovedProof();
   addEventListener('hashchange',followMovedProof);
+  const auditForm=document.querySelector('[data-group-audit]');
+  if(auditForm){
+    const rows=[...document.querySelectorAll('[data-audit-row]')];
+    const terms=value=>value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const text=rows.map(row=>terms(row.dataset.auditRow+' '+row.textContent).join(' '));
+    const {query,assessment,status}=auditForm.elements;
+    function updateAudit(){
+      const words=terms(query.value);
+      let visible=0;
+      rows.forEach((row,i)=>{
+        row.hidden=!!((assessment.value&&assessment.value!==row.dataset.assessment)||
+          (status.value&&status.value!==row.dataset.status)||!words.every(w=>text[i].includes(w)));
+        if(!row.hidden)visible++;
+      });
+      auditForm.querySelector('output').textContent=visible+' of '+rows.length+' records';
+      document.querySelector('[data-audit-empty]').hidden=visible!==0;
+    }
+    auditForm.addEventListener('input',updateAudit);
+    auditForm.addEventListener('change',updateAudit);
+    auditForm.addEventListener('reset',()=>setTimeout(updateAudit,0));
+    auditForm.addEventListener('submit',event=>event.preventDefault());
+    updateAudit();
+  }
+
+  // For both tests X(X+a)H' is congruent to a cubic C modulo H.
+  // If M is the companion matrix for C with leading coefficient c, then
+  // det(c^deg(H) H(M)) = c^(2 deg(H)) Res(C,H). Work entirely over Z.
+  function signDiscriminant(n,stern){
+    const N=BigInt(n);
+    const [c,b,a,d]=stern?[N-1n,3n*N-4n,3n*N-1n,2n*N]:[N-2n,2n*N-4n,2n*N-2n,N-1n];
+    const mul=(x,y)=>x.map((v,i)=>{
+      const row=i-i%3,j=i%3;
+      return x[row]*y[j]+x[row+1]*y[3+j]+x[row+2]*y[6+j];
+    });
+    const I=[1n,0n,0n,0n,1n,0n,0n,0n,1n];
+    const X=[0n,0n,-d,c,0n,-a,0n,c,-b],Y=mul(X,X);
+    let power=I,base=X,k=stern?N:N-1n;
+    for(let j=k;j>0n;j>>=1n){
+      if(j&1n)power=mul(power,base);
+      if(j>1n)base=mul(base,base);
+    }
+    const shift=stern?2n:1n;
+    const top=mul(power,X.map((x,i)=>x+shift*c*I[i]));
+    const scale=c**(k-1n);
+    const A=top.map((x,i)=>x-scale*(Y[i]+c*X[i]+c*c*I[i]));
+    const det=A[0]*(A[4]*A[8]-A[5]*A[7])-A[1]*(A[3]*A[8]-A[5]*A[6])+A[2]*(A[3]*A[7]-A[4]*A[6]);
+    const r=k+1n,sign=r*(r+1n)/2n%2n===0n?1n:-1n;
+    // For Stern, H=(X−1)(X+1)^[2|n] f_n and H(0)H(−2)=3.
+    const divisor=stern?3n*(3n*N-2n)**2n*(N%2n?1n:((N-2n)/2n)**2n):1n;
+    const denominator=c**(2n*r)*divisor;
+    if(!det||det%denominator)throw Error('Expected a nonzero integral discriminant.');
+    return sign*det/denominator;
+  }
+  function isSquare(x){
+    if(x<0n)return false;
+    if(x<2n)return true;
+    let r=1n<<BigInt(Math.ceil(x.toString(2).length/2));
+    for(;;){
+      const s=(r+x/r)/2n;
+      if(s>=r)return r*r===x;
+      r=s;
+    }
+  }
+  for(const form of document.querySelectorAll('[data-sign-test]')){
+    form.hidden=false;
+    const stern=form.dataset.signTest==='stern';
+    const field=form.querySelector('input');
+    const output=form.querySelector('[data-sign-output]');
+    function show(){
+      const index=field.valueAsNumber;
+      if(!field.checkValidity()||!Number.isSafeInteger(index)){
+        output.hidden=true;
+        return;
+      }
+      const n=stern?index-2:index,degree=stern?n-1+n%2:n;
+      const delta=signDiscriminant(n,stern),even=isSquare(delta);
+      output.querySelector('[data-group-degree]').textContent=degree;
+      output.querySelector('[data-sign-name]').textContent=even?'alternating':'symmetric';
+      output.querySelector('[data-sign-class]').textContent=even?'a square':'a nonsquare';
+      output.querySelector('[data-integer]').textContent=String(delta);
+      for(const block of output.querySelectorAll('[data-kernel]')){
+        block.hidden=block.dataset.kernel!==(stern?(n%2?'odd':'even'):(n%2?'even':'full'));
+      }
+      output.hidden=false;
+    }
+    form.addEventListener('input',show);
+    form.addEventListener('submit',event=>{event.preventDefault();show();});
+    show();
+  }
+
   const familyForm=document.querySelector('[data-family-search]');
   if(familyForm){
     const input=familyForm.querySelector('input'),cards=[...document.querySelectorAll('[data-family-card]')];

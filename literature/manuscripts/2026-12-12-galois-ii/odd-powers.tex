@@ -1,0 +1,82 @@
+\paragraph{Excluding odd powers in a quartic or sextic root field.}
+Suppose $n=4$ or $6$, $c$ is a nonzero integer, and $Y^n+\epsilon Y-c$ has group $S_n$ in its natural action. No root $\alpha$ is a $p$th power in its root field for any odd prime $p$.
+
+Indeed, suppose $\alpha=\beta^p$ with $\beta\in\Q(\alpha)$. The algebraic integer $\beta$ has $n$ conjugates $\beta_i$, permuted as the $\alpha_i=\beta_i^p$. Taking norms gives $|c|=A^p$ with $A$ a positive integer. Changing $\alpha,\beta$ simultaneously to $-\alpha,-\beta$ lets us assume $\epsilon=-1$.
+
+If $A=1$, the polynomial of $\alpha$ is nonreciprocal. Then $\beta$ too is nonreciprocal since its inverse being a conjugate would make the inverse of $\alpha$ a conjugate. By \href{https://doi.org/10.1112/blms/3.2.169}{Smyth's nonreciprocal Mahler measure theorem}, $M(\beta)>1.32$. But $M(\beta)^p=M(\alpha)\le\sqrt3$ by Jensen's inequality and Parseval's identity, impossible for $p\ge3$. Thus $A\ge2$.
+
+First let $p=n-1$. If $p\nmid c$, the reduction of $Y^n-Y-c$ at $p$ is separable, since its derivative modulo $p$ is $Y^p-1$. In the unramified splitting field at $p$, arithmetic Frobenius $\tau$ satisfies
+\[
+ \tau(\alpha_i)=\tau(\beta_i)^p\equiv\beta_i^{p^2}=\alpha_i^p\pmod{p^2}.
+\]
+Hence the polynomial of the $\alpha_i^p$ must agree with $Z^n-Z-c$ modulo $p^2$. But it is $Z(Z-1)^p-c^p$, by $\alpha_i(\alpha_i^p-1)=c$, and the coefficient of $Z^p$ is $-p$. If $p\mid c$, then $v_p(c)\ge p$. At a primitive $p$th root of unity $\xi$, the polynomial has value $-c$ and derivative $p$. Hensel's lemma in $\Q_p(\xi)$ supplies a root congruent to $\xi$ modulo $p$, since the valuation of its difference from $\xi$ is at least $v_p(c)-1$. That root would be a $p$th power there. Yet in
+\[
+ \Z_p[\xi]/p=\mathbf F_p[T]/(T^{p-1}),\qquad T=\xi-1,
+\]
+every $p$th power is constant, whereas $\xi$ is not.
+
+Next take $p>n$ and put $s=p(n-1)/n\ge15/4$. All conjugates satisfy
+\[
+ |\alpha_i|\le 1.05 A^{p/n},\qquad
+ \bigl||\beta_i|^n-A\bigr|\le \frac{1.2}{p} A^{1-s},
+ \qquad |\beta_i|^n\le 1.1 A.
+\]
+Indeed the normalized modulus $x=|\alpha_i|/A^{p/n}$ satisfies $|x^n-1|\le x A^{-s}$. Since $A^{-s}<0.075$, one has $x\le1.05$ by monotonicity of $(x^n-1)/x$. Thus $|x^n-1|<0.08$ and the mean value theorem for the $p$th root gives the bound with $1.05/0.92<1.2$.
+
+For $c>0$ form the integer
+\[
+ N=\prod_{i=1}^n(\beta_i^n-A).
+\]
+It is nonzero, since equality in any factor would give $\alpha_i^n=c$. For each prime $q\mid A$, at a place over $q$, the simple zero of the reduction of $Y^n-Y-c$ accounts for just one nonunit $\alpha_i$, of valuation $p\,v_q(A)$ in the normalization $v_q(q)=1$. Hence $A\mid N$. Two roots are real, one on each side of zero, and their corresponding $\beta_i$ are real since they belong to the respective root fields. These two factors have the sharper bound above. Consequently
+\[
+ 1\le\frac{|N|}{A}
+ \le(1.2/p)^2\,2.1^{n-2} A^{n-1-2s}<1.
+\]
+
+For $c<0$ all roots are nonreal. Now form the integer
+\[
+ M=\prod_{i<j}\bigl((\beta_i\beta_j)^{n/2}-A\bigr).
+\]
+No factor vanishes. Otherwise double transitivity forces all pair products of the $\beta_i^{n/2}$ to equal $A$, contradicting distinctness of the $n$ roots $\beta_i$. For every $q\mid A$, the $n-1$ pairs containing the unique nonunit at $q$ show that $A^{n-1}\mid M$. Among the pairs, the $n/2$ conjugate pairs contribute factors $|\beta_i|^n-A$. This gives
+\[
+ 1\le\frac{|M|}{A^{n-1}}
+ \le(1.2/p)^{n/2}\,2.1^{n(n-2)/2}
+           A^{(n-1)(n-2-p)/2}<1.
+\]
+In both strict bounds the right side decreases as $A$ or $p$ grows. Substituting $A=2$ and $(n,p)=(4,5),(6,7)$ gives upper bounds below $1/4$ in all four cases. This proves the exclusion when $p>n$.
+
+It remains to exclude cubes in degree six. Here is a separate argument for all $c$ with $|c|=A^3$, including composite $A$. For $2\le A\le4096$ use the following finite check, reproduced by \texttt{check\_sextic\_cubes.py}. For each $A$, both choices of $c=\pm A^3$, both linear signs and $j=1,3$, factor $X^{6j}\pm X^j-c$ over the integers. All $32760$ outputs consist of one factor of multiplicity one. A cube in the root field would give a factor of degree six at $j=3$.
+
+Take $A>4096$ and write the minimal polynomial of $\beta$ as
+\[
+ B(Z)= Z^6+a Z^5+b Z^4+d_0 Z^3+e Z^2+f Z+g,
+ \qquad g^3=-c,\quad |g|=A .
+\]
+Write $U=T^2+d_0T+g$, $V=bT+f$, $W=aT+e$. Taking the product of $B(Z)$ over the three cube roots of $T$ gives
+\[
+ T^6-T-c=U^3+TV^3+T^2W^3-3TUVW.
+\]
+The coefficient of $T$ shows $f^3\equiv-1\bmod 3g$. In particular $f$ is prime to $3g$.
+
+We prove the exact reciprocal-coefficient identity $ef=Aab$. Let $R=A^{1/6}$, $\delta=A^{-5/2}$ and $r_i=|\beta_i|/R$. Since $\beta_i^{18}=\beta_i^3+c$,
+\[
+ |r_i^{18}-1|\le\delta r_i^3,\qquad
+ r_i\le1.01,\qquad |r_i^{-2}-1|\le\delta.
+\]
+Indeed $r^{15}-r^{-3}$ is increasing and is greater than $\delta$ at $1.01$. For the last inequality apply the mean value theorem to $x^{-1/9}$ on $[1-1.05\delta,1+1.05\delta]$, where the absolute derivative is below $1/2$.
+
+The identities $f=-g\sum_i\beta_i^{-1}$ and $e=g\sum_{j<k}(\beta_j\beta_k)^{-1}$ allow termwise comparison with $a,b$. Replace each inverse by $\overline{\beta_i} R^{-2}r_i^{-2}$. Since $g^2/R^6=A$ and $a,b$ are real, omitting the three factors $r_i^{-2},r_j^{-2},r_k^{-2}$ in the product gives $Aab$. Their product differs from one by at most $4\delta$, even when two indices coincide. Hence
+\[
+ |ef-Aab|\le90 A(1.01R)^3\,4\delta<375/A<1.
+\]
+Both sides of the claimed identity are integers, so they agree. It follows that $A\mid e$ since $\gcd(f,A)=1$. But $|e|\le15(1.01R)^4<A$, giving $e=0$ and $ab=0$. The estimate
+\[
+ |f-ga/R^2|\le 6.06 A\delta/R<1
+\]
+excludes $a=0$, as this would force $f=0$. Thus $b=e=0$.
+
+Now compare the coefficients of $T^5,T^4,T^3$ in the product above. Successively,
+\[
+ d_0=-a^3/3,\qquad af=g+d_0^2,\qquad d_0(3g-2d_0^2)=0 .
+\]
+In particular $3\mid a$ and $d_0\ne0$. Consequently $f=5a^5/27$ is divisible by three, a contradiction. This completes the odd-power exclusion.

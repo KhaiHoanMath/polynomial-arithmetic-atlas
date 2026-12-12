@@ -1,0 +1,139 @@
+<p>Both factorial families use the <a href="#ref-fs-primitive">single-root calculation</a> for sufficiently large seed groups and the <a href="#ref-fs-sparse">finite procedure for sparse data</a>. For the prime tests and explicit actions, see <a href="shifted-factorial-group-actions.html">shifted sections</a> and <a href="natural-factorial-group-actions.html">factorial multisections</a>.</p>
+<p>A single test in the field of one root determines all power lifts of an alternating or symmetric group when the degree is at least seven and the root product has relatively prime valuations. For shifted factorial sections two nonvanishing coefficients force the alternating group or an explicit two-block alternative. The criterion covers a proportion tending to one of the coefficient choices of height two. We determine all sixty exceptional septic actions and the eight exceptional cubic actions. For factorial multisections at any fixed step we obtain large groups by choosing two indices a prime apart. For natural exponential sections at every step from two to twelve we prove a uniform group formula for all residues and powers. For arbitrary sparse data we give a finite determination of the entire tower, with a gcd period for its normalized orders. This last prescription involves computations on the seed.</p>
+<h2 id="section-1">1. Scope of the results</h2>
+<p>Consider the following two polynomials over \({\mathbb Q}\), written up to a constant factor:</p>
+<p><span class="proof-anchor" id="ref-fs-shift"></span><span class="proof-anchor" id="ref-fs-multi"></span>\[\begin{aligned}
+ f(X)&amp;=\sum_{j=0}^n\frac{a_jX^j}{(j+1)!},
+ &amp; a_0=1,\quad a_n=\pm1,\quad a_j\in\{-2,-1,0,1,2\},
+ \qquad \text{(1.1)}\\
+ f(X)&amp;=\sum_{j=0}^n\frac{a_jX^j}{(Dj+r)!},
+ &amp; D\ge2,\quad 0\le r\le D,\quad
+ a_0,a_n=\pm1,\quad a_j\in{\mathbb Z} .
+ \qquad \text{(1.2)}
+\end{aligned}\]</p>
+<p>We take \(n\ge1\) and every positive power substitution \(f(X^d)\). We use the irreducibility theorems of the <em>Polynomial Arithmetic Atlas</em> [<a href="factorial-power-criteria.html#source-1">1</a>, <a href="factorial-power-criteria.html#source-2">2</a>]. In <a href="factorial-power-criteria.html#ref-fs-multi">(1.2)</a> the polynomial is irreducible. In <a href="factorial-power-criteria.html#ref-fs-shift">(1.1)</a> the only exceptions are eight cubics and sixty septics, each with one rational root \(t=2\) or \(-2\) and an irreducible cofactor. Each irreducible factor remains irreducible under every power substitution. The Atlas statements concern factorization, with Galois groups left undetermined in the general coefficient ranges.</p>
+<p>For the group computations use the monic integral normalization of the seed \(f\). The root product \(\lambda\) is then</p>
+<p><span class="proof-anchor" id="ref-fs-prod"></span>\[\lambda=(-1)^n\frac{a_0}{a_n}\cdot
+ \begin{cases}
+ (n+1)!&amp;\text{for shifted sections},\\
+ (Dn+r)!/r!&amp;\text{for multisections} .
+ \end{cases}
+\tag{1.3}\]</p>
+<p>In each case some prime has valuation one, by Bertrand's postulate applied at the upper endpoint (in the second family \(2r\le Dn+r\)). Call a rational number <em>primitive</em> here if the gcd of its finite prime valuations is one.</p>
+<p><strong class="proof-theorem">Theorem 1.</strong> <span class="proof-anchor" id="ref-fs-summary"></span> The following rules give the actions throughout these two families.</p>
+<ol>
+<li>
+<p>For an irreducible <a href="factorial-power-criteria.html#ref-fs-shift">(1.1)</a> of degree \(n\ge7\), assume that for some prime \(p\)</p>
+<p><span class="proof-anchor" id="ref-fs-two"></span>\[(n+1)/3&lt;p\le(n+1)/2,\qquad a_{p-1}a_{2p-1}\ne0 .
+\tag{1.4}\]</p>
+<p>For even \(n\) require also that \(p\le n/2-3\) or that the test of Section <a href="shifted-factorial-group-actions.html#ref-fs-gaps">3.2</a> excludes two blocks. In odd degree the group contains \(A_n\). In even degree either it contains \(A_n\) or it preserves a unique partition into two equal blocks and contains the product of the alternating groups on them. The case is decided by one ordered-pair resolvent. In the first case the action for every \(d\) is given by Theorem <a href="factorial-power-criteria.html#ref-fs-primitive">2</a> with \(k=1\). In the second case the rule in Section <a href="shifted-factorial-group-actions.html#ref-fs-blocks">3</a> starts with a field of degree at most eight over \({\mathbb Q}\). The remaining calculation adjoins roots of unity and radicals of the two products of the roots in the blocks.</p>
+</li>
+<li>
+<p>The eight cubic and sixty septic exceptions have the simultaneous actions of Section <a href="shifted-factorial-group-actions.html#ref-fs-exceptions">4</a>. In each septic the group on the cofactor is \(S_6\).</p>
+</li>
+<li>
+<p>For <a href="factorial-power-criteria.html#ref-fs-multi">(1.2)</a> with \(0\le r&lt;D\) a two-coefficient test in Section <a href="natural-factorial-group-actions.html#ref-fs-step">5</a> gives \(A_n\) or \(S_n\) and Theorem <a href="factorial-power-criteria.html#ref-fs-primitive">2</a> determines every power group. For fixed \(D\) and bounded nonzero coefficients the test holds for all sufficiently large \(n\). Section <a href="natural-factorial-group-actions.html#ref-fs-step">5</a> also gives the corresponding test and the two-block alternative for \(r=D\).</p>
+</li>
+<li>
+<p>Without any support condition, Section <a href="factorial-power-criteria.html#ref-fs-sparse">7</a> gives a finite table prescription from the coefficients for all levels at once. This part is algorithmic and can be expensive as the seed degree grows. There can be no universal alternating-group conclusion, since both families include arbitrary binomial degrees.</p>
+</li>
+</ol>
+<p>For nonzero middle coefficients in <a href="factorial-power-criteria.html#ref-fs-shift">(1.1)</a>, the test <a href="factorial-power-criteria.html#ref-fs-two">(1.4)</a> holds for every \(n\ge7\) except \(8,20\). In fact for \(n+1\ge75\) use Nagura's theorem [<a href="factorial-power-criteria.html#source-7">7</a>] at \((n+1)/3\). For \(8\le n+1\le74\) the intervals \([2p,3p)\) for \(p=3,5,7,11,13,17,19,23,29\) cover all the required integers other than \(9,21\). For the strengthened even-degree hypothesis this covers every even \(n\ge14\) except \(20\), by the tests below. For \(n\ge20\) and independently uniform choices of the middle coefficients in <a href="factorial-power-criteria.html#ref-fs-shift">(1.1)</a>, the probability that no prime in \(((n+1)/3,n/2-3]\) passes <a href="factorial-power-criteria.html#ref-fs-two">(1.4)</a> equals \((9/25)^{\pi(n/2-3)-\pi((n+1)/3)}\) since the pairs of positions for different primes are disjoint. The prime number theorem shows this tends to zero. The same argument works in the ternary subfamily with \(5/9\) in place of \(9/25\).</p>
+<h2 id="section-2">2. Extracting powers in a single root field</h2>
+<h3 id="section-2-1">2.1. The one-block formula</h3>
+<p>Let \(f\) now be any irreducible polynomial over \({\mathbb Q}\) of degree \(n\ge7\) with group containing \(A_n\) and primitive root product \(\lambda\). Write \(\Delta={\operatorname{disc}} f\) for the discriminant in monic normalization. The group \(G\) is \(A_n\) for square \(\Delta\) and \(S_n\) otherwise. Let \(\alpha\) be a root and put</p>
+<p><span class="proof-anchor" id="ref-fs-k"></span>\[k=\max\{j\ge1:\alpha^n/\lambda\in{\mathbb Q}(\alpha)^{\times j}\}.
+\tag{2.1}\]</p>
+<p><strong class="proof-theorem">Theorem 2.</strong> <span class="proof-anchor" id="ref-fs-primitive"></span> The integer \(k\) is finite, computable and coprime to \(n\). For \(d\ge1\) put</p>
+<p>\[B={\mathbb Q}(\sqrt\Delta,\zeta_d),\qquad
+ \kappa=[{\mathbb Q}(\sqrt\Delta)\cap{\mathbb Q}(\zeta_d):{\mathbb Q}],\qquad
+ J=\begin{cases}
+ 2&amp;2\mid d,\ \sqrt\lambda\in B,\\
+ 1&amp;\text{otherwise}.
+ \end{cases}\]</p>
+<p>Take \(\sigma\in G\), \(u\in({\mathbb Z}/d{\mathbb Z})^\times\), such that a common automorphism \(\gamma\) of \(B\) acts on \(\sqrt\Delta\) by the sign of \(\sigma\) and on \(\zeta_d\) by \(u\). The group on the \(nd\) roots of \(f(X^d)\) consists exactly of the following permutations up to labelling:</p>
+<p><span class="proof-anchor" id="ref-fs-action"></span><span class="proof-anchor" id="ref-fs-parity"></span>\[\begin{aligned}
+ (i,j)&amp;\longmapsto(\sigma i,uj+v_i),
+ \qquad i=1,\ldots,n,\quad j\in{\mathbb Z}/d{\mathbb Z},\qquad \text{(2.2)}\\
+ v_i&amp;\equiv v_l\pmod{\gcd(d,k)}\quad\text{for all }i,l,
+ \qquad
+ (-1)^{\sum v_i}=\gamma(\sqrt\lambda)/\sqrt\lambda
+                      \quad\text{if }J=2.\qquad \text{(2.3)}
+\end{aligned}\]</p>
+<p>In particular</p>
+<p><span class="proof-anchor" id="ref-fs-size"></span>\[\boxed{\displaystyle
+ |{\operatorname{Gal}}_{{\mathbb Q}}(f(X^d))|=
+       \frac{|G|\varphi(d)}{\kappa}\cdot\frac dJ
+                  \left(\frac d{\gcd(d,k)}\right)^{n-1}.}
+\tag{2.4}\]</p>
+<p>Apart from <a href="factorial-power-criteria.html#ref-fs-k">(2.1)</a>, the tests use only rational square classes and quadratic characters.</p>
+<p>Indeed, if \(\sqrt\Delta\in{\mathbb Q}(\zeta_d)\) the sign must equal the quadratic character at \(u\) attached to its field discriminant. Otherwise there is no condition. To test \(\sqrt\lambda\in B\), check whether the absolute field discriminant of \({\mathbb Q}(\sqrt\lambda)\) or \({\mathbb Q}(\sqrt{\lambda\Delta})\) divides \(d\), using \(1\) for a square. The formula for the sign on \(\sqrt\lambda\) follows from the same characters. These are the usual quadratic subfields of cyclotomic fields.</p>
+<h3 id="section-2-2">2.2. An extraction lemma for one or two blocks</h3>
+<p>We prove the theorem in a form useful also for the two-block alternative. Write \(L\) for the splitting field of the full seed over \({\mathbb Q}\). Suppose we have one or two blocks of size \(m\ge7\) and the product \(\prod A_m\) acts independently. Fix one block. Let \(K\) be the fixed field of its setwise stabilizer, \({\mathbb Q}\) or quadratic, let \(L_1\) be the splitting field of the block over \(K\), and let \(C\) be its root product. Assume \(C\) has relatively prime valuations at the finite places of \(K\), using integer-normalized valuations. This follows from primitivity of \(\lambda\), since \(N_{K/{\mathbb Q}}(C)=\lambda\). Use \(x_i\) for the members of this block. The group of \(L_1/K\) is \(A_m\) or \(S_m\).</p>
+<p>Put \(y_i=x_i^m/C\). None of the \(y_i\) is torsion. Otherwise all root ratios in the block would be roots of unity and the faithful group on the block would be solvable, by the affine action on the exponents of those roots of unity. Define</p>
+<p>\[k=\max\{j:y_1\in K(x_1)^{\times j}\}.\]</p>
+<p>This test only requires the root field, since \(K\subseteq{\mathbb Q}(x_1)\). It is finite. A nonzero valuation of \(y_1\) bounds \(k\) by its absolute value. If \(y_1\) is a unit, all \(k\) powers from zero through \(k-1\) of a \(k\)th root are distinct algebraic integers with conjugates bounded by \(\max(1,\max_\rho|\rho y_1|)\). This gives a finite upper bound by the trace box of [<a href="factorial-power-criteria.html#source-3">3</a>, §3]. Alternatively one can count all monic integer polynomials of degrees at most \([K(x_1):{\mathbb Q}]\) with coefficients bounded by the corresponding elementary symmetric bounds. A maximum under divisibility exists by combining coprime extractions using Bézout. If a prime \(\ell\mid m\) divided \(k\), then \(C\) would be an \(\ell\)th power in \(K(x_1)\).</p>
+<p>To exclude the last possibility carefully, the block Galois action is primitive, so \(K(x_1)\) has no proper intermediate field over \(K\). An \(\ell\)th root of \(C\) is of degree exactly \(\ell\) over \(K\), by the norm and the hypothesis on the valuations. Thus \(\ell=m\) is necessary. Even in this case the normal closure of the radical field is solvable over \(K\), which is impossible for our block. We have proved \(\gcd(m,k)=1\).</p>
+<p>Choose \(y_1=w_1^k\) with \(w_1\in K(x_1)\), and choose its conjugates \(w_i\) compatibly. Their product is a \(k\)th root of unity in \(K\), so by raising this root of unity to a suitable power and multiplying \(w_1\) by it, we may impose \(\prod_iw_i=1\) since \(\gcd(m,k)=1\). Choose integers \(a,b\) with \(ak+bm=1\), and set</p>
+<p><span class="proof-anchor" id="ref-fs-split"></span>\[z_i=x_i^a w_i^b,\qquad
+ x_i=C^b z_i^k,\qquad
+ \prod_i z_i=C^a,\qquad z_i^m/C^a=w_i .
+\tag{2.5}\]</p>
+<p>For two blocks use the conjugate choices on the second block.</p>
+<p><strong class="proof-theorem">Lemma 3.</strong> <span class="proof-anchor" id="ref-fs-ratio"></span> For every prime \(\ell\) the ratios \(z_i/z_j\) of distinct indices in the block are not \(\ell\)th powers in \(L{\mathbb Q}(\mu_\infty)\).</p>
+<p><em>Proof.</em> Write \(F=L{\mathbb Q}(\mu_\infty)\). If one ratio is such a power, so are all, by double transitivity. We first descend each extraction to \(L_1\). In \({\operatorname{Gal}}(F/{\mathbb Q})\) the copy of \(A_m\) on this block acting trivially on the other block and on roots of unity exists by perfection. Indeed it lies in the commutator of the seed group, so fixes \(L\cap{\mathbb Q}(\mu_\infty)\). It commutes with \({\operatorname{Gal}}(F/L_1(\zeta_\ell))\), as seen by restriction to all blocks and to the roots of unity. For \(\tau\) in this last group the quotient of any \(\ell\)th root of \(z_i/z_j\) under \(\tau\) by itself belongs to \(\mu_\ell\), is independent of the choice of root, and is the same for all ordered pairs of distinct indices by commutation. Multiplying the ratios for a triple shows that the quotient is one. The roots therefore belong to \(L_1(\zeta_\ell)\). Taking norms descends the extraction to \(L_1\), as the degree is prime to \(\ell\).</p>
+<p>If \(\ell\nmid m\), multiplying the ratios with fixed numerator shows that \(w_1\) is an \(\ell\)th power in \(L_1\). Every such root is fixed by \(A_{m-1}\) in the point stabilizer, since this perfect group acts trivially on the roots of unity and has no nontrivial character. The remaining extension has degree at most two over \(K(x_1)\). For odd \(\ell\) take norms to descend. For \(\ell=2\) the only possible quadratic extension here is obtained by adjoining the square root of the block discriminant, so \(w_1=c u^2\) with \(c\in K^\times\) and \(u\in K(x_1)^\times\). Its norm is one and \(m\) odd, making \(c\) a square. In either case \(y_1\) has a \(k\ell\)th root in \(K(x_1)\), a contradiction.</p>
+<p>If \(\ell\mid m\), the ratios \(x_i/x_j\) too have \(\ell\)th roots in \(L_1\). We claim that their roots \(r_{ij}\) can be chosen equivariantly, with \(r_{ij}r_{jk}=r_{ik}\) for distinct indices. For odd \(\ell\) work with \(H=A_m\). The stabilizer \(A_{m-2}\) of an ordered pair is perfect, so it fixes a chosen root. Transport it by \(H\) to all ordered pairs. Since \(H\) fixes the roots of unity and is triply transitive, \(r_{ij}r_{jk}/r_{ik}\in\mu_\ell\) is constant. Divide every \(r_{ij}\) by that constant. This gives the claim. For \(\ell=2\) use instead \(H={\operatorname{Gal}}(L_1/K)\). Only the case \(H=S_m\) needs explanation. The stabilizer \(S_{m-2}\) acts on a square root by a sign. If that action were nontrivial, a transposition would negate the square roots of all ratios among the letters it fixes, by conjugacy. This is impossible for a triple of such letters, by multiplication. Thus the same transport works.</p>
+<p>The triple relation also gives \(r_{ij}r_{ji}=1\). Set \(r_{ii}=1\). The elements \(r_{\sigma 1,1}\) are a multiplicative cocycle on \(H\). By Hilbert's Theorem 90 they have the form \(\sigma(z)/z\) with \(z\in L_1^\times\). Then \(x_1=c z^\ell\), where \(c\in K'=L_1^H\) and \(z\in K'(x_1)\) by the point stabilizer. Taking norms gives \(C=c^m N_{K'(x_1)/K'}(z)^\ell\). This makes \(C\) an \(\ell\)th power in \(K'\), hence also in \(K\) since \([K':K]\) is prime to \(\ell\). This contradicts the valuation hypothesis. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h3 id="section-2-3">2.3. The translation kernel</h3>
+<p><strong class="proof-theorem">Lemma 4.</strong> <span class="proof-anchor" id="ref-fs-kernel"></span> Fix \(d\ge1\) and put \(E=L(\zeta_d)\). Over \(E\), adjoining the \(d\)th roots \(Z_i\) of the \(z_i\) in all blocks gives a translation group containing all vectors of sum zero on each block, independently. The same holds for a block of size \(m\ge5\) whenever the conclusion of Lemma <a href="factorial-power-criteria.html#ref-fs-ratio">3</a> has been proved separately.</p>
+<p><em>Proof.</em> In \(({\mathbb Z}/d{\mathbb Z})^n\) consider the relations \(c\) such that \(\prod_i Z_i^{c_i}\in E\). The relation module is stable under the permutations of the seed group. If \(c\) is nonconstant on a block, subtract its image by a three-cycle through two unequal entries there. The result has a nonzero entry \(u\) and support of size at most three. Subtract its image under a three-cycle through this entry and two fresh positions of the same block. This gives \(u(e_i-e_j)\) for a pair in the block. Hence \((Z_i/Z_j)^{\gcd(d,u)}\in E\) by Bézout, contrary to the ratio obstruction at any prime dividing \(d/\gcd(d,u)\). All relations are therefore constant on each block. The relation module is exactly the annihilator of the translation group under the perfect dot-product pairing. Taking annihilators proves the assertion. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><em>Proof of Theorem <a href="factorial-power-criteria.html#ref-fs-primitive">2</a>.</em> Here \(m=n\) and \(C=\lambda\). Write \(\psi^d=\lambda\) and choose \(\prod_i Z_i=\psi^a\) in <a href="factorial-power-criteria.html#ref-fs-split">(2.5)</a>. Take the roots \(X_i=\psi^b Z_i^k\) of \(X^d-x_i\), so \(\prod_i X_i=\psi\). Let \(E=L(\zeta_d)\). Its group is precisely the compatible pairs \((\sigma,u)\) in the theorem since the maximal abelian subfield of \(L\) is \({\mathbb Q}(\sqrt\Delta)\). The extension \(E/B\) has perfect group \(A_n\), so every radical of \(\lambda\) in \(E\) lies in \(B\) by the solvability of its normal closure. If \(j&gt;2\) and \(\lambda\) had a \(j\)th root in the abelian field \(B\), then \(|\lambda|^{1/j}\) would belong to \(B(\zeta_{2j})\). Its degree is \(j\) by the norm and primitivity, so it has a nonreal conjugate, impossible in an abelian field. The rotations of \(\psi\) over \(E\) therefore have order \(d/J\), by taking the least positive exponent \(h\) with \(\psi^h\in E\). For each compatible pair the possible shifts \(t\) of \(\psi\) are unrestricted modulo \(d\) except for the parity prescribed in <a href="factorial-power-criteria.html#ref-fs-parity">(2.3)</a> when \(J=2\).</p>
+<p>The sum-zero translations of Lemma <a href="factorial-power-criteria.html#ref-fs-kernel">4</a> on the \(Z_i\) remain available on adjoining \(\psi\). Indeed they fix \(\psi^a\) and their commutators with lifts of \(A_n\) fix \(\psi\) itself: the group of \(E(\psi)/B\) is a subgroup of a product of \(A_n\) and a cyclic rotation group, so such commutators fix \(\psi\). More explicitly, lift each sum-zero translation to the compositum over \(E\) and take its commutator with an automorphism lifting an element of \(A_n\) and fixing \(\zeta_d\). Both act on \(\psi\) by rotations, and on the translation module the commutator gives the difference with the permuted vector. Such differences generate all sum-zero vectors, by moving one index of \(e_i-e_j\) while fixing the other.</p>
+<p>Consequently, for a given \(t\) the shifts of the \(X_i\) are exactly \(v_i=b t+k l_i\) with \(\sum l_i=a t\) modulo \(d\). Their sum equals \(t\). These are precisely the vectors with sum \(t\) whose entries agree modulo \(g=\gcd(d,k)\). In fact the common residue must be \(bt\) modulo \(g\) since \(bm\equiv1\bmod g\). After dividing \(v_i-bt\) by \(k\) modulo \(d\), the sum of the solutions is prescribed modulo \(d/g\) and can be adjusted by a multiple of \(d/g\) in one entry. Thus there are \((d/g)^{n-1}\) lifts for each \(t\). Counting gives <a href="factorial-power-criteria.html#ref-fs-size">(2.4)</a>. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h2 id="section-7">7. Arbitrary support and coefficient height</h2>
+<span class="proof-anchor" id="ref-fs-sparse"></span>
+<p>For completeness we specify how to convert all remaining coefficient choices to finite group tables, including the cases where every large-prime test fails. This part of the answer uses Theorem 1 of the companion article [<a href="factorial-power-criteria.html#source-3">3</a>]. In general it can require the splitting field of a lower-degree polynomial. It gives finitely many affine rules covering infinitely many power substitutions.</p>
+<p>Take</p>
+<p>\[g=\gcd\{j&gt;0:a_j\ne0\},\qquad m=n/g,\qquad e=gd.\]</p>
+<p>For either factorial family, put \(D=1,r=1\) in the shifted case and define the monic polynomial</p>
+<p>\[H(Y)=\sum_{j=0}^{m}
+           \frac{a_{gj}}{a_n}\frac{(Dn+r)!}{(Dgj+r)!}Y^j .\]</p>
+<p>Then \(f(X^d)=H(X^e)\) in monic normalization. If \(g&gt;1\) the seed \(H\) is itself of type <a href="factorial-power-criteria.html#ref-fs-multi">(1.2)</a> and irreducible. After removing the already classified exceptions, all seeds in this prescription are irreducible.</p>
+<p>For \(m=1\) put \(C=-H(0)\). The action on the \(e\) roots is \(j\mapsto uj+v\), with \(u\) any unit modulo \(e\). There is exactly one possible restriction. If \(e\) is even and the absolute field discriminant of \({\mathbb Q}(\sqrt C)\) divides \(e\), require \((-1)^v\) to be the quadratic character of \(u\) on \(\sqrt C\). Indeed \(C\) is primitive, so the proof of Theorem <a href="factorial-power-criteria.html#ref-fs-primitive">2</a> concerning the rotations of \(\psi\) applies directly.</p>
+<p>For \(m&gt;1\) calculate \(G\) for \(H\) by the field procedure of [<a href="factorial-power-criteria.html#source-3">3</a>, §3]. If \(m\ge7\) and \(A_m\le G\), use Theorem <a href="factorial-power-criteria.html#ref-fs-primitive">2</a> at exponent \(e\), with root product \((-1)^m H(0)\). If \(G\) has two blocks of equal size at least seven with independent alternating actions, use Section <a href="shifted-factorial-group-actions.html#ref-fs-twoaction">3.4</a> at the same exponent. Both tests can also be made before the field calculation by the prime-cycle conditions above, with the new step \(Dg\). In the remaining cases take the following seed data of [<a href="factorial-power-criteria.html#source-3">3</a>, Theorem 1]:</p>
+<p>\[T=\prod_{p\mid w H(0){\operatorname{disc}} H}p^{1+[p=2]+v_p(wE_0)},\qquad
+ E_0={\operatorname{lcm}}(1,\ldots,m),\qquad w=|\mu(L)|,\]</p>
+<p>where \(L\) now denotes the splitting field of \(H\). Use the finite graph there to generate the relations, saturate in \(L\), and perform the \(w\)th-root tests in \(L(\zeta_T)\). These give integral \(M,b\) and one row \((\sigma,h_\sigma,c_\sigma)\) per automorphism of \(L(\zeta_T)\) as specified there. With \(r_*\) the rank of \(M\), take precisely</p>
+<p>\[(i,j)\longmapsto
+ \left(\sigma i,uj+
+    \frac{u b_i+(M c_\sigma)_i-b_{\sigma i}}T+(Mv)_i\right),
+ \qquad j\in{\mathbb Z}/e{\mathbb Z},\]</p>
+<p>for all units \(u\) modulo \(eT\) with \(u\equiv h_\sigma\bmod T\) and \(v\in({\mathbb Z}/e{\mathbb Z})^{r_*}\). The order is \(\varphi(e)e^{r_*} C_{\gcd(e,T s)}\) with \(s\) the largest invariant factor of \(M\), the constants being found from the displayed rule at the divisors of \(Ts\). The root product makes \(r_*&gt;0\). This rule settles every remaining power using seed data alone, without any assertion that arbitrary sparse coefficient strings have the same base group. This completes the proof of Theorem <a href="factorial-power-criteria.html#ref-fs-summary">1</a>.</p>
+<h2 id="references">References</h2>
+<ol>
+<li id="source-1">
+<p>K.-H. Nguyen-Dang, <a href="shifted-factorial-height-two.html">Shifted factorial sections with coefficients of absolute value at most two</a>, <em>Polynomial Arithmetic Atlas</em>, 11 December 2026, Theorem and exception lists.</p>
+</li>
+<li id="source-2">
+<p>K.-H. Nguyen-Dang, <a href="factorial-all-residues.html">Factorial multisections in every natural residue class</a>, <em>Polynomial Arithmetic Atlas</em>, 11 December 2026, Theorem.</p>
+</li>
+<li id="source-3">
+<p><em>Permutation groups throughout a power tower</em>, companion paper, 12 December 2026.</p>
+</li>
+<li id="source-4">
+<p>G. A. Jones, <a href="https://doi.org/10.1017/S000497271300049X">Primitive permutation groups containing a cycle</a>, <em>Bull. Aust. Math. Soc.</em> <strong>89</strong> (2014), Theorem 1.1.</p>
+</li>
+<li id="source-5">
+<p>O. Ramaré and R. Rumely, <a href="https://ramare-olivier.github.io/Maths/rumely.pdf">Primes in arithmetic progressions</a>, <em>Math. Comp.</em> 65 (1996), 397–425.</p>
+</li>
+<li id="source-6">
+<p>H. L. Montgomery and R. C. Vaughan, The large sieve, <em>Mathematika</em> 20 (1973), 119–134.</p>
+</li>
+<li id="source-7">
+<p>J. Nagura, <a href="https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_article/-char/en">On the interval containing at least one prime number</a>, <em>Proc. Japan Acad.</em> <strong>28</strong> (1952), 177–181.</p>
+</li>
+<li id="source-8">
+<p>F. Hajir, <a href="https://www.numdam.org/item/JTNB_2005__17_2_517_0.pdf">On the Galois group of generalized Laguerre polynomials</a>, <em>J. Théor. Nombres Bordeaux</em> <strong>17</strong> (2005), 517–525, Theorem 2.2.</p>
+</li>
+</ol>

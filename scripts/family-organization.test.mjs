@@ -250,8 +250,11 @@ test('every family guide has one directory home and a return link to its overvie
   for(const c of grouped)assert.ok(sitemap.includes('/named-polynomials/collections/'+c.id+'.html</loc>'));
 });
 
-test('Galois action chapters have precise destinations and one published copy of each argument',async()=>{
-  const manifest=JSON.parse(await readFile(new URL('scripts/galois-action-chapters.json',root),'utf8'));
+for(const [manifestFile,recordCount,chapterCount] of [
+ ['galois-action-chapters',39,27],
+ ['galois-ii-chapters',70,36]
+])test(manifestFile+' has precise destinations and one published copy of each argument',async()=>{
+  const manifest=JSON.parse(await readFile(new URL('scripts/'+manifestFile+'.json',root),'utf8'));
   const entries=new Set(),slugs=new Set();
   for(const chapter of manifest.chapters){
     assert.ok(!slugs.has(chapter.slug));
@@ -273,6 +276,6 @@ test('Galois action chapters have precise destinations and one published copy of
       for(const target of row.sections)assert.equal(migration.pageAnchors.get(page)?.get(target.id),1,chapter.slug+'#'+target.id);
     }
   }
-  assert.equal(entries.size,39);
-  assert.equal(slugs.size,27);
+  assert.equal(entries.size,recordCount);
+  assert.equal(slugs.size,chapterCount);
 });

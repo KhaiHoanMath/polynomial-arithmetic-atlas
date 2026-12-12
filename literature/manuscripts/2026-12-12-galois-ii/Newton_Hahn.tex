@@ -1,0 +1,1395 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Hahn and little q-Jacobi polynomials with fixed shapes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Hahn and little $q$-Jacobi polynomials}}
+\fancyhead[R]{\small\color{ink}Newton expansions and Galois groups}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\Pj}{\mathbb P}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Hahn and little $q$-Jacobi polynomials\\[3pt] with fixed shapes\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+With one upper parameter free, we prove full symmetric monodromy for Hahn,
+continuous Hahn, $q$-Hahn and little $q$-Jacobi polynomials in every degree,
+including the moving factors at singular lower parameters. We give their
+groups after every translated power substitution. The degree-six obstruction
+requires a separate argument. In one case a degree-$84$ eliminant reduces the
+problem to a simple branch point in characteristic $29$.
+For two free parameters we determine the group after every fixed rational
+map, for every nonzero complex base including roots of unity. The proofs
+also yield general results on polynomials expanded in Newton bases.
+\end{abstract}
+
+\section{Main results}
+
+First take constants in $\C$. Over the rational function field in one
+variable $T$, consider
+\begin{equation}\label{newton}
+ P(T,Y)=\sum_{j=0}^n c_j B_j(Y)\prod_{i=0}^{j-1}(T-t_i),
+ \qquad B_0=1,\quad\deg B_j=j,
+\end{equation}
+where $n\ge1$, the $t_i$ are distinct, and all $c_j$ are nonzero.
+Write $(A)_j=\prod_{i=0}^{j-1}(A+i)$ and
+$(A;q)_j=\prod_{i=0}^{j-1}(1-Aq^i)$. The following polynomials are
+of the form \eqref{newton}. In Sections 1--6 the base $q\ne0$ has multiplicative
+order greater than $n$, possibly infinite, and all displayed denominators are nonzero.
+The lower parameters are fixed complex numbers.
+\begin{align}
+ H_n(T,Y)&=\sum_{j=0}^n
+ \frac{(-n)_j(T)_j(-Y)_j}{(A)_j(B)_j j!},\label{H}\\
+ Q_n(T,Y)&=\sum_{j=0}^n
+ \frac{(q^{-n};q)_j(T;q)_j(Y;q)_j q^j}
+ {(A;q)_j(B;q)_j(q;q)_j},\qquad AB\ne0,\label{Q}\\
+ L_n(T,Y)&=\sum_{j=0}^n
+ \frac{(q^{-n};q)_j(T;q)_j q^jY^j}{(A;q)_j(q;q)_j},\label{L}\\
+ D_n(T,Y)&=\sum_{j=0}^n\frac{(-n)_j(T)_j}{(A)_j j!}Y^j,\qquad
+ E_n(T,Y)=\sum_{j=0}^n\frac{(-n)_j(T)_j}{j!}Y^j.\label{DE}
+\end{align}
+The first formula covers both Hahn and continuous Hahn.
+The others cover $q$-Hahn, little $q$-Jacobi, ordinary Jacobi
+and generalized Bessel polynomials. We give the identifications and
+singular cases in Section~\ref{families}. The factorization theorems
+of the \emph{Polynomial Arithmetic Atlas} \cite{Fixed,Complex} motivate
+the group questions considered here. We give the needed
+irreducibility proofs as well.
+
+\begin{theorem}\label{base}
+The group of \eqref{newton} over $\C(T)$ is $S_n$ whenever $n\ne6$.
+It is $S_n$ in \emph{every} degree for each of
+\eqref{H}--\eqref{DE}. The same answers hold over $k(T)$ for any
+characteristic-zero field of definition $k$.
+\end{theorem}
+
+The first assertion uses inertia at three suitably chosen nodes.
+A sextic with a proper group would have to satisfy stringent
+simultaneous conditions at its nodes. Excluding these conditions for
+\eqref{Q} is the longest part of the argument.
+
+Put $K=\C(T)$ and write $E$ for the splitting field of $P$ over
+$K$, with roots $y_i$. Set $W=\prod_i(y_i-z)$ and
+$\Delta=\disc_Y P$. For $n\ge2$ let $z_1$ be the root of
+$P(t_1,Y)$, a linear polynomial.
+
+For $d\ge1$ write $C_d=\Z/d\Z$. We describe the action of
+$C_d\wr S_n=C_d^n\rtimes S_n$ on $nd$ letters by
+\begin{equation}\label{perm}
+ (i,j)\longmapsto(\sigma(i),j+v_i),\qquad
+ 1\le i\le n,\quad j\in C_d .
+\end{equation}
+For a polynomial $G$ of degree $d$, the group of $G(X)-Y$ over
+$\C(Y)$ will be called its map group. A finite branch value is a
+value $G(x)$ with $G'(x)=0$. These conventions refer to the map
+alone and are independent of the polynomials above.
+
+\begin{theorem}\label{shift}
+Let $P$ be any of \eqref{H}--\eqref{DE}. For $z,c\in\C$, $c\ne0$,
+the group of $P(T,z+cX^d)$ over $\C(T)$ is $C_d\wr S_n$ for
+$n\ge3$ unless all three conditions below hold
+\[
+        2\mid n,\qquad 2\mid d,\qquad W/\Delta\in K^{\times 2}.
+\]
+When they all hold the group consists exactly of the permutations
+in \eqref{perm} with $(-1)^{\sum v_i}=\sgn(\sigma)$.
+The test is a rational function square test in the single parameter
+$T$ and can only succeed at $z=z_1$. For example it succeeds for
+$D_n$ at $A=-n$, $z=1$ and $n,d$ even.
+In degree two the exact rule is Theorem~\ref{power} below, including
+two possible exceptional congruences. In degree one the group is $C_d$.
+All these polynomials are irreducible.
+\end{theorem}
+
+The next statement includes the precise low-degree tests.
+
+\begin{theorem}\label{power}
+Suppose \eqref{newton} has group $S_n$.
+For $n\ge3$ the group rule of Theorem~\ref{shift} applies to
+$P(T,z+cX^d)$ if either $z\ne z_1$, or $z=z_1$ and
+$P(t_2,Y)$ is not a scalar multiple of $(Y-z)^2$.
+
+For $n=2$ start with the full group \eqref{perm}. There is no change
+if $z\ne z_1$. At $z=z_1$ put
+\[
+ h=\ord_{T=t_1} P(T,z)\in\{1,2\},\qquad
+ W=(y_1-z)(y_2-z),\qquad \Delta=\disc_Y P .
+\]
+Impose just the applicable condition below, up to relabeling.
+\begin{enumerate}
+\item If $h=1$, $2\mid d$ and $W/\Delta$ is a square in $K$,
+require $(-1)^{v_1+v_2}=\sgn(\sigma)$.
+\item If $h=2$, $3\mid d$ and the smooth projective curve of $E$
+has genus zero, require $v_1=v_2\bmod3$.
+This genus condition is equivalent to $\Delta$ having odd order at exactly
+two points of $\Pj^1_T$, counting infinity.
+\end{enumerate}
+\end{theorem}
+
+For an arbitrary polynomial $G$, the full group need not be an
+unrestricted wreath product. Section~\ref{poly} gives further group
+tests, including a description for every map whose group contains
+$A_d$ with $d\ge5$. It also gives a permutation rule using just
+the roots in degree $n$ and the monodromy of the fixed map.
+For little $q$-Jacobi with two free shapes, the final sections give
+a closed formula for \emph{every} rational map.
+All projections onto blocks refer to the distinct moving roots.
+Any constant-field roots in the one-parameter results are fixed over $\C$.
+
+\section{A large cycle at each node}\label{large}
+
+At $T=t_h$, $0\le h<n$, the specialized polynomial has degree $h$.
+The leading coefficient in degree $n$ vanishes simply. Put
+$s=T-t_h$. In the reciprocal polynomial
+$Z^nP(t_h+s,1/Z)$ the constant term has order one and the reduction
+has multiplicity $n-h$ at zero. Hensel factorization lifts this
+cluster to an Eisenstein factor of degree $n-h$. Over $\C((s))$
+it splits over $\C((s^{1/(n-h)}))$ with its roots permuted in
+one cycle. Indeed the substitution $Z=s^{1/(n-h)}U$ and division
+by $s$ give a binomial reduction with distinct nonzero roots.
+The other $h$ points have finite limits and are permuted among
+themselves. In particular at $t_0$ and $t_1$ we obtain an $n$-cycle
+and, for $n\ge2$, an $(n-1)$-cycle. The group is transitive and for
+$n\ge3$ doubly transitive. One of the two cycles is odd.
+
+For $n\ge8$ there is a prime $n/2<p\le n-3$. For $8\le n\le51$
+use $5,7,11,13,17,19,23,29$ as needed. For $n\ge52$ apply
+Nagura's theorem \cite{Nagura} to $\lfloor n/2\rfloor$.
+At $h=n-p$ the other letters number less than $p$. Raising the
+inertia permutation to the order of its action on them gives a
+$p$-cycle. Jordan's theorem \cite[Theorem 1.1]{Jones} gives $A_n$
+and thus $S_n$. Degrees $1,2,3$ are immediate. In degree four
+the order is divisible by $12$ and there is an odd element.
+In degree five the third node gives a three-cycle after squaring
+if necessary, so the order is divisible by $60$. Again oddness
+settles the question.
+
+Here are the remaining elementary group arguments.
+A subgroup of $S_5$ containing a five-cycle either contains $A_5$
+or lies in its Sylow five-subgroup's normalizer
+$\operatorname{AGL}_1(5)$. Indeed it has one or six Sylow
+five-subgroups. In the latter case it contains all the five-cycles,
+which generate $A_5$ by simplicity. In the former case the normalizer
+consists of the maps $x\mapsto ax+b$ on $\F_5$ with $a\ne0$.
+
+If a subgroup $G\le S_6$ contains both a six-cycle and a five-cycle
+and is proper, its point stabilizers therefore lie in
+$\operatorname{AGL}_1(5)$ on the other letters. Otherwise its order
+would be at least $360$, and it contains an odd element.
+Consequently $|G|=30u$ with $u\mid4$, and no nonidentity element
+fixes three letters.
+
+In degree seven we also have a five-cycle from $h=2$. The point
+stabilizer contains a six-cycle and a five-cycle by transitivity.
+If it is $S_6$ we are done. Otherwise the group has order $210u$,
+$u\mid4$. Order $840$ would give an index-six subgroup of $S_7$,
+impossible by the coset action and simplicity of $A_7$. For order
+$420$ the number of Sylow seven-subgroups would be $60/e$ with
+$e\mid6$, by the normalizer in $S_7$. None of these numbers is
+$1\bmod7$. For order $210$ the point stabilizer of order $30$
+contains an odd permutation, so has a subgroup of order $15$.
+Such a subgroup would be cyclic by the Sylow theorems, which is
+impossible in $S_6$.
+
+\begin{lemma}\label{lem:sextic}
+If \eqref{newton} in degree six has a proper group, the cubic
+$P(t_3,Y)$ has a triple root and the quartic $P(t_4,Y)$ has a
+repeated root. Inertia at $t_2$ cannot permute the two finite
+roots nontrivially.
+\end{lemma}
+\begin{proof}
+The group has no three-cycle by the fixed-point bound above.
+At $t_3$ the other three letters must therefore also form a
+three-cycle, since otherwise squaring supplies a three-cycle.
+Their limits agree. At $t_4$ four simple finite roots would
+give a transposition, also impossible.
+At $t_2$ nontrivial action on the finite pair gives type $(4,2)$.
+This is even of order four, forcing $4\mid15u$ and hence $u=4$.
+The point stabilizer is now all of $\operatorname{AGL}_1(5)$.
+The pointwise stabilizer of the finite pair is cyclic of order four
+acting regularly on the other four letters. The square of the inertia
+element is its unique involution. The two four-cycles on those
+letters with that square are inverses, and both belong to this
+stabilizer. Canceling the four-cycle gives a transposition.
+\end{proof}
+
+\section{Excluding the sextic obstruction}\label{sextic}
+
+We work throughout this section by contradiction, with $n=6$.
+The accompanying file \texttt{verify\_newton.py} uses integer
+polynomial arithmetic, Euclidean division and computations in small
+finite fields. We specify the checks, including the larger elimination,
+to allow reproduction independently of the file.
+
+\subsection{The ordinary families}
+
+In \eqref{H} take the parameters $T=-h$ for $h=3,4$.
+Set $D_j=(A+j)(B+j)$. In the basis
+$Y^{\underline{j}}=Y(Y-1)\cdots(Y-j+1)$
+the ratios of successive coefficients are
+\[
+ -\frac{(6-j)(h-j)}{(j+1)D_j},\qquad 0\le j<h.
+\]
+If the cubic is $(1-Y/w)^3$, then $w\ne0$. Comparing its three
+ratios gives, with $L=3w^2-3w+1$,
+\[
+ D_0=18w^3/L,\qquad D_1=5L/(3(w-1)),\qquad D_2=4(w-1).
+\]
+The denominators cannot vanish because all three coefficients
+and their predecessors are nonzero. The identity
+$D_2-2D_1+D_0=2$ gives
+\[
+                   3w^2-12w+4=0.
+\]
+Indeed the numerator after multiplication by $3(w-1)L$ is
+$2(3w^2-12w+4)$. Now take $D_3=2D_2-D_1+2$ and apply the
+ratio formula with $h=4$, starting at coefficient one. In
+$\F_7[w]/(3w^2-12w+4)$ every denominator is a unit, and
+the discriminant in $Y$ reduces to $w+2$, also a unit.
+Thus over $\Q$ the numerator of the discriminant is coprime to
+the quadratic, excluding a repeated root.
+
+In \eqref{DE} the cubic at $T=-3$ would be $(1-Y/w)^3$.
+The ratios in the ordinary monomial basis force $(6-j)/(A+j)$
+to be independent of $j=0,1,2$ in $D_6$, and would force $6-j$
+to be independent of $j$ in $E_6$. Only $A=-6$ in the first case
+is possible. Then $D_6(T,Y)=\sum_{j=0}^6(T)_jY^j/j!$ and its
+value at $T=-2$ is $(1-Y)^2$. The identity
+$D_6(T,1)=(T+1)_6/6!$ gives a simple zero in $T$ there, so the
+two finite roots are exchanged by inertia. This contradicts
+Lemma~\ref{lem:sextic}.
+
+\subsection{Little \texorpdfstring{$q$}{q}-Jacobi}
+
+In \eqref{L} at $T=q^{-h}$ the ratio of the coefficient of
+$Y^{j+1}$ to that of $Y^j$ is
+\[
+ b_j(h)=\frac{q(1-q^{j-6})(1-q^{j-h})}
+ {(1-q^{j+1})(1-Aq^j)} .
+\]
+For $h=3$ a triple root gives $b_0=3b_1$ and $b_1=3b_2$.
+Canceling nonzero powers of $q$ and cyclotomic factors gives
+\begin{align*}
+ A(q^8+2q^7-q^2+q)-q^7+q^6-2q-1&=0,\\
+ A(q^8+2q^7-q^3+q^2)-q^6+q^5-2q-1&=0.
+\end{align*}
+Subtracting gives $A=q^4$. Substitution and cancellation give
+\begin{equation}\label{mono}
+                 M=q^6+q^5-q^4+q^3-q^2+q+1=0.
+\end{equation}
+At $h=4$ compute the quartic from the same ratios starting at one.
+In $\F_5[q]/(M)$ all denominators are units, and its discriminant
+reduces to $2q^5+q^4-q^2-q+1$, coprime to $M$.
+This again excludes a repeated root.
+
+\subsection{The sextic \texorpdfstring{$q$}{q}-Hahn calculation}
+
+For \eqref{Q} let $D_j=(1-Aq^j)(1-Bq^j)$.
+The calculation uses the following two identities
+\begin{align}
+ D_{j+2}&=q(q+1)D_{j+1}-q^3D_j+(q-1)^2(q+1),\label{Drec}\\
+ \frac{u_{j+1}}{u_j}&=
+ \frac{-q^{j+1}(1-q^{j-6})(1-Tq^j)}
+      {(1-q^{j+1})D_j}.\label{coefrec}
+\end{align}
+Here $u_j$ are the coefficients in the monic basis
+$\prod_{i=0}^{j-1}(Y-q^{-i})$, with $u_0=1$.
+The first identity follows by expanding $D_j$ and the second by
+dividing consecutive terms.
+
+At $T=q^{-3}$ a triple root $w$ would give
+$Q_6(q^{-3},Y)=(w-Y)^3/(w-1)^3$, since the value at $Y=1$ is one.
+The four coefficients, multiplied by $(w-1)^3$, are
+\[
+ (w-1)^3,\qquad -L/q^2,\qquad H/q^2,\qquad -1,
+\]
+where, using auxiliary letters local to this calculation,
+\[
+ \begin{gathered}
+ B_0=q^2+q+1,\qquad E_0=q^4+q^3+q^2+q+1,\\
+ L=q^2(3w^2-3w+1)-3qw+q+1,\qquad H=3q^2w-B_0.
+ \end{gathered}
+\]
+In particular $L,H,w-1$ are nonzero. If $w=0$, \eqref{coefrec}
+gives $D_i=1-q^{i-6}$ for $i=0,1$. Comparing the two expressions
+for $D_i$ gives $AB=0$, excluded in \eqref{Q}.
+
+\paragraph{Two equations in the base and the prospective triple root.}
+The three ratios at $q^{-3}$ give
+\begin{align*}
+ D_0&=-\frac{(q-1)(q+1)(q^2-q+1)B_0^2(w-1)^3}{q^6L},\\
+ D_1&=-\frac{(q-1)E_0 L}{q^5H},
+ &D_2&=-\frac{(q-1)(q+1)(q^2+1)H}{q^4 B_0}.
+\end{align*}
+Using \eqref{Drec} at $j=0$ and clearing $q^4B_0HL$ gives
+$-qw^2(q-1)^3(q+1)R=0$ with
+\[
+ R=3q^2 M w^2-
+ (q^8+5q^7-2q^6+q^5-q^4+q^3+7q^2+5q+1)w+3B_0 ,
+\]
+where $M$ is the polynomial in \eqref{mono}. Thus $R=0$.
+Write
+\[
+ V=-(q+1)^2(q^2+1)H^2+q B_0 E_0 L+q^3 B_0 H(q^2-1).
+\]
+By \eqref{Drec} we have $D_3=(q-1)V/(q^3B_0H)$, so $V\ne0$.
+
+Multiply $Q_6(q^{-4},Y)$ by $q^6(w-1)^3B_0V$.
+By \eqref{coefrec} its coefficients, now in the basis
+$\prod_{i=0}^{j-1}(q^iY-1)$, are
+\[
+\begin{array}{c|l}
+ j&\text{coefficient}\\\hline
+ 0&q^6(w-1)^3B_0 V\\
+ 1&-q^3 V(q+1)(q^2+1)L\\
+ 2&qVB_0(q^2+1)H\\
+ 3&-VB_0(q+1)(q^2+1)\\
+ 4&-B_0^3 H .
+\end{array}
+\]
+Let $D$ be the ordinary $Y$-discriminant of this last quartic.
+By Lemma~\ref{lem:sextic} we need $R=D=0$.
+
+\paragraph{The elimination certificate.}
+Define $U(q)$ by the exact division
+\begin{equation}\label{elim}
+ U=\frac{\Res_w(R,D)}
+ {3^{18}q^{62}(q-1)^{36}B_0^{30}E_0^6}.
+\end{equation}
+The following are computations in $\Z[q,w]$ and in three finite
+prime fields. The verification file supplies all operations.
+The quotient $U$ has integer coefficients, degree $84$, leading
+coefficient $1296$ and constant term $-98415$. The degrees of its
+distinct irreducible factors modulo the indicated primes, each
+occurring once, are
+\[
+ \begin{array}{c|l}
+ 11&5,\ 9,\ 11,\ 24,\ 35\\
+ 13&6,\ 20,\ 27,\ 31\\
+ 17&2,\ 13,\ 22,\ 47 .
+ \end{array}
+\]
+For clarity, the following instructions reproduce these numbers
+without a multivariate resultant routine.
+\begin{enumerate}
+\item Expand the five-term table into $aY^4+bY^3+cY^2+dY+e$.
+Compute $27D=4(12ae-3bd+c^2)^3-
+(72ace+9bcd-27ad^2-27b^2e-2c^3)^2$.
+\item Write $R=a' w^2+b'w+c'$. The $w$-degree of $D$ is $18$.
+Reduce $(a')^{17}D$ modulo $R$ by canceling one leading power
+at a time, multiplying by $a'$ at each step, to get $uw+v$.
+The resultant is
+$(a'v^2-b'uv+c'u^2)/(a')^{17}$, by taking the product at the
+two roots of $R$. Divide as in \eqref{elim}.
+\item In each row for the prime $p$, start with $x=q$ and replace
+$x$ successively by $x^p\bmod U$. At step $j$, the degree of
+$\gcd(x-q,U)$ equals the sum of the entries in that row dividing $j$.
+Check through the largest listed degree. These counts determine
+the numbers of distinct factors by induction on $j$. Their degrees
+sum to $84$, certifying squarefreeness as well.
+\end{enumerate}
+The first two rows have common subset sums only
+$0,20,33,51,64,84$. Of these the last row admits only $0,84$.
+All three reductions preserve degree, so $U$ is irreducible over
+$\Q$. In particular every admissible common zero has $q$ of
+degree $84$, and $3q^2M$ is nonzero.
+
+\paragraph{Simple ramification on the remaining locus.}
+At every such $q$ there is only one possible $w$.
+Indeed the resultant has a simple zero there. If both roots of
+the monic associate of $R$ were common, counting a double root
+only when also double in $D$, the multiplication matrix of $D$
+modulo that monic quadratic would vanish and its determinant would
+have a zero of order at least two. In particular two distinct
+common roots are impossible. The unique common root lies in
+$\Q(q)$ by Galois invariance. Hence all admissible pairs are
+conjugate if any exist.
+
+In characteristic $29$, the point $(q,w)=(9,7)$ satisfies $R=D=0$
+with Jacobian determinant $\partial(R,D)/\partial(q,w)=6$.
+The denominators used above are units and the six $D_j$ are
+\[
+                         11,\ 15,\ 3,\ 9,\ 17,\ 17.
+\]
+The pair lifts by Hensel's lemma to $\Z_{29}$ and the lift has
+$U(q)=0$ by \eqref{elim}. Thus it realizes the same conjugacy
+class of $(q,w)$. To compute the polynomial at the lift one needs
+only the displayed formulas for the $D_j$, with \eqref{Drec} and
+\eqref{coefrec}. At $(T,Y)=(26,17)$ modulo $29$ this gives
+\[
+ Q_6=(Q_6)_Y=0,\qquad (Q_6)_T=17,\qquad (Q_6)_{YY}=18 .
+\]
+The leading coefficient in $Y$ is nonzero there and the monic
+gcd of $Q_6(26,Y)$ and its derivative is $Y-17$.
+Hensel's lemma applied to $(Q_6,(Q_6)_Y)$ now lifts $(26,17)$.
+The leading coefficient remains nonzero and the gcd has degree
+one, by the Sylvester matrix rank modulo $29$.
+The lifted $T$ is algebraic over $\Q(q)$, since it annihilates
+the discriminant, which is not identically zero by irreducibility
+at $t_0$. The lifted $Y$ is then algebraic as well.
+Transferring to $\C$ with any prescribed conjugate of $(q,w)$
+gives a simple double root with nonzero $T$-derivative, and all
+other roots simple. A loop exchanges exactly that pair, contrary
+to the fixed-point bound for the proper sextic group.
+
+This completes the geometric proof of Theorem~\ref{base}. The same
+proof applies over algebraically closed constants of characteristic
+zero by embedding the finitely generated coefficient field in $\C$
+and using invariance of geometric monodromy under algebraically
+closed extension. The arithmetic group contains the geometric
+group and is a permutation group of the same degree.
+\hfill$\square$
+
+\section{Power substitutions in one-parameter families}\label{powers}
+
+\subsection{The local generators}
+
+Assume \eqref{newton} has group $S_n$. By rescaling the variable we
+can take $c=1$. Choose $\beta_i^d=y_i-z$. The group of
+$P(T,z+X^d)$ lies in \eqref{perm}, acting on
+$\zeta_d^j\beta_i$, where $\zeta_d=\exp(2\pi i/d)$.
+The translation kernel over $E$ contains, modulo $d$, the vector
+of valuations of all $y_i-z$ at any place of $E$. Indeed with
+uniformizer $s$ the unit parts have $d$th roots in $\C[[s]]$
+and a local generator sends $s^{1/d}$ to $\zeta_d s^{1/d}$.
+The kernel is stable under $S_n$.
+
+Over $t_0$ we have the vector $(-1,\ldots,-1)$. For $n=1$ this
+settles the group. Above $t_1$ all but one coordinate have
+valuation $-1$. If $z\ne z_1$ the exceptional coordinate is zero.
+The difference from the first vector and its permutations then
+give all the translations. Otherwise put
+$h=\ord_{t_1}P(T,z)$, which is finite since $P(t_0,z)\ne0$.
+The finite root is simple modulo $T-t_1$, and its difference
+from $z$ has order $h$ before adjoining the other roots.
+Consequently the exceptional coordinate is $(n-1)h$.
+
+For $n\ge3$, consider a prime $p\mid d$. If
+$p\nmid1+(n-1)h$ the first two vectors already give every
+translation modulo the full $p$-part of $d$. Otherwise consider
+$t_2$ under the hypothesis of Theorem~\ref{power}. At least one
+finite root differs from $z$ in the reduction. The inertia order
+is the least common multiple of $n-2$ and either one or two,
+by the action on the other two letters. Hence one coordinate is
+zero and one is $-1$ or $-2$. The second possibility requires $n$
+odd and so $1+(n-1)h$ odd. In either case subtracting a transposed
+vector gives a unit times a pair difference modulo the $p$-part.
+The pair differences span the sum-zero module. Combining the
+prime powers by Chinese remaindering shows that this module lies
+in the kernel modulo $d$. It remains to compute the image of the
+sum of the translations.
+
+\paragraph{The product character.}
+Write $W=\prod_i(y_i-z)=(-1)^nP(T,z)/\operatorname{lc}_Y P$.
+It has a simple pole in $K$ at $t_0$. For $p$ odd it cannot be
+a $p$th power in $E$ because $S_n$ has no cyclic quotient of
+order $p$. For $p=2$ we must test the quadratic field of the
+discriminant. In general, the sum of the translations covers
+all of $C_d$ exactly when $W$ is not a $p$th power in $E$
+for any $p\mid d$. This follows by applying the cyclic action
+on $\prod_i\beta_i$ and taking the fixed field.
+
+If $W$ has an $s$th root in $E$ with $s\mid d$, then $s\le2$.
+In fact the simple pole implies $[K(W^{1/s}):K]=s$ and this is
+a cyclic extension. Thus for $n\ge3$ the sum image has index
+two exactly when $d$ is even and $W/\Delta$ is square in $K$.
+When $n$ is odd the first valuation vector excludes this case by
+its sum. For even $n$ and $d$ the index-two case gives exactly
+the stated parity rule because $(\prod\beta_i)^{d/2}$ is then
+a rational function times $\sqrt\Delta$. Every block permutation
+lifts, and the sum-zero kernel gives all choices with the specified
+parity. This proves the first part of Theorem~\ref{power}.
+
+\subsection{Degree two}
+
+Take $z=z_1$. The vectors $(-1,-1)$ and $(-1,h)$ generate a
+subgroup of index $\gcd(d,h+1)$, by taking their determinant.
+For $h=1$ the sum map and $(-1,1)$ give the result just as above.
+
+For $h=2$ and $3\mid d$ the only possible restriction on the
+translations is $v_1-v_2=0\bmod3$. This holds exactly when
+$(y_1-z)/(y_2-z)$ has a cube root in $E$, by applying the
+fixed-field theorem to $(\beta_1/\beta_2)^{d/3}$. The two places
+over $t_1$ are distinct. Call them $P_1,P_2$ with $y_i$ finite
+at $P_i$. Then
+\[
+              \operatorname{div}\frac{y_1-z}{y_2-z}
+                       =3P_1-3P_2 .
+\]
+Indeed the common poles over $t_0$ cancel. The polynomial $P(T,z)$
+is a nonzero constant times $(T-t_1)^2$, and the leading coefficient
+has degree two, so there is no other zero or pole, including above
+infinity where both roots are integral. A cube root would have
+divisor $P_1-P_2$, giving a function of degree one and hence genus
+zero. Conversely on a genus-zero curve over $\C$ every divisor of
+degree zero is principal and constants have cube roots. The
+branch count in the theorem is Riemann--Hurwitz for the double
+cover $K(\sqrt\Delta)/K$. If a cube root exists choose it so that
+the involution sends it to its inverse. Indeed the product with its
+image is a cube root of unity and can be made one by multiplying the
+root by a cube root of unity. Label the $\beta_i$ accordingly. The
+difference rule then holds for the transposition as well, and
+the index bound gives equality. This proves Theorem~\ref{power}.
+\hfill$\square$
+
+\subsection{When the second finite polynomial is a pure square}
+
+We check Theorem~\ref{power} for \eqref{H}--\eqref{DE}.
+Take $n\ge3$ and normalize $B_1,B_2$ to
+$Y-b_0,(Y-b_0)(Y-b_1)$ by adjusting their coefficients.
+In these examples $c_0=1$. Use the coordinate
+$Z=(Y-b_0)/(z_1-b_0)$, which is defined since $z_1\ne b_0$.
+At $t_1,t_2$ the polynomials take the respective forms
+\[
+ 1-Z,\qquad 1-rZ+sZ(Z-e),\qquad
+ r=\frac{t_2-t_0}{t_1-t_0},\quad e=\frac{b_1-b_0}{z_1-b_0}.
+\]
+A double root at $z_1$ requires $s=1$ and $e=2-r$.
+In \eqref{H} this is impossible, because $r=2$ and $b_1\ne b_0$.
+In \eqref{L} we have $e=0$ and $r=1+q^{-1}\ne2$.
+In \eqref{Q}, $b_0=1$, $b_1=q^{-1}$ and $r=1+q^{-1}$, forcing
+$z_1=0$. The second polynomial would then equal $Y^2$.
+Comparing its Newton coefficients at $T=q^{-2}$ gives
+\[
+ (1-Aq^i)(1-Bq^i)=1-q^{i-n}\qquad(i=0,1).
+\]
+For example the monic basis coefficients of $Y^2$ are
+$1,1+q^{-1},1$, giving these two equalities by \eqref{coefrec}
+with $6$ replaced by $n$. They imply $AB=0$, a contradiction.
+
+For \eqref{DE}, take $B_j=Y^j$. Comparing the quadratic
+at $T=-2$ with the square of the linear polynomial at $T=-1$
+requires $n/A=(n-1)/(A+1)$ in $D_n$ and $n=n-1$ in $E_n$.
+Only the case $D_n$ with $A=-n$ remains. Here $z_1=1$.
+
+\subsection{A displaced Taylor section}
+
+It remains to take $z=1$ for
+\[
+             P(T,Y)=\sum_{j=0}^n\frac{(T)_j}{j!}Y^j .
+\]
+Write $x_i=y_i-1$. The identity $P(T,1)=(T+1)_n/n!$ gives
+\[
+             W=(-1)^n(T+n)/T .
+\]
+Its group is $S_n$ by Theorem~\ref{base}. We show for every prime
+$p$ that $x_i/x_j$ is not a $p$th power in $E$ for $i\ne j$.
+At $t_1=-1$ the exceptional order $h$ above is one, so a ratio
+has valuation $n$ and it suffices to treat $p\mid n$.
+
+Suppose a ratio is a $p$th power. By double transitivity they
+all are. Adjoining $p$th roots of the $x_i$ to $E$ gives a Galois
+extension of $K$ with central kernel contained in the diagonal
+$C_p$. We claim that this central extension of $S_n$ splits for
+odd $p$, and also for $p=2$ when $n\ge5$.
+For odd $p$ each adjacent transposition has a unique involutory
+lift. Lifts of commuting transpositions commute by uniqueness, and
+the cube of a product of neighboring lifts is central and inverted
+by conjugation by one of the lifts. It is therefore trivial.
+For $p=2$ every lift of an adjacent transposition squares to one
+because its square is trivial on a fixed block. The commutator of
+lifts of disjoint adjacent transpositions is likewise trivial on
+a common fixed block. Starting at the first generator, adjust the
+next lift by a central element if necessary to make each successive
+cube trivial without changing earlier relations. In both cases
+the Coxeter presentation supplies a complement.
+
+It follows that the character by which the first block stabilizer
+acts on an individual $p$th root of $x_1$ extends to the full group.
+Indeed on the complement the stabilizer is $S_{n-1}$, whose
+characters extend by the sign or the trivial character. By Kummer
+theory this gives
+\[
+                  x_1=u\,b^p,\qquad u\in K^\times,\quad b\in K(y_1).
+\]
+One can divide that $p$th root by a generator of the character
+eigenspace to get $b$. Taking norms makes $W$ a $p$th power in
+$K$, since $p\mid n$, contradicting its simple pole.
+
+The remaining case is $(n,p)=(4,2)$. Over $\Q(T)$ the splitting
+field $E_0$ is regular since its geometric and arithmetic groups
+are both $S_4$. If a ratio were square geometrically it would
+already be square in $E_0\overline{\Q}$, by invariance under
+extension of algebraically closed constants. Thus it would belong
+to $u E_0^{\times2}$ for some $u\in\Q^\times$, since quadratic
+subextensions of the constant extension come from $\Q$.
+At $T=3$, reduction modulo $11$ gives
+\[
+ P(3,Y)\equiv4(Y+5)(Y+6)(Y^2+8Y+10)\pmod{11}.
+\]
+The factors are distinct and the quadratic is irreducible.
+By first lifting at $11$, then in $T-3$, the four roots belong
+to $L[[T-3]]$ for the unramified quadratic extension $L/\Q_{11}$.
+A ratio between a shifted quadratic root and a shifted linear root
+would specialize to $u$ times a square in $L$.
+Both shifted roots are units. Thus $v_{11}(u)$ is even and the
+reduced ratio must be square in $\F_{121}$, since every nonzero
+element of $\F_{11}$ is square there. But the norm of the shifted
+quadratic root is $1+8+10=19$, a nonsquare modulo $11$.
+The square character in a finite extension equals the character
+of the norm. This contradiction completes the ratio argument.
+
+As a result the translation kernel contains the sum-zero module.
+For each prime $p\mid d$ some vector must have two entries unequal
+modulo $p$, since otherwise $(\beta_i/\beta_j)^{d/p}\in E$ for
+all pairs. Subtract its transposed vector and conjugate to get
+every pair difference modulo the full $p$-part of $d$.
+
+Finally
+\[
+ (1-Y)P_Y-TP=-(T)_{n+1}Y^n/n!
+\]
+shows that finite ramification is confined to
+$T=0,-1,\ldots,-n$. Indeed elsewhere the leading coefficient and
+$P(T,1)$ are nonzero, and $P(T,0)=1$.
+At $T=-h$, $1\le h<n$, the finite cluster of size $h$ at one is
+Eisenstein by the simple zero of $P(T,1)$, and the $n-h$ poles
+form one cycle. At $T=-n$ there is a single cluster of size $n$
+at one. For even $n$ inertia is therefore odd exactly at $0,-n$
+among the finite places. The discriminant has the same square
+class as $W$ in $K$, by parity of all its finite valuations.
+The product argument now gives Theorem~\ref{shift}.
+Irreducibility in fact holds for every polynomial substitution
+of positive degree by the argument at $t_0$ applied after
+substitution, with a single cycle of length $n\deg G$.
+\hfill$\square$
+
+\subsection{Arithmetic refinement}
+
+Let $k$ be a field of definition of characteristic zero, including
+$z,c$, with $P$ of geometric group $S_n$. Use one of the geometric
+rules just proved. Over $k(T)$ replace $j+v_i$ by $uj+v_i$ with
+$\tau(\zeta_d)=\zeta_d^u$, for a common automorphism $\tau$ of
+the constant field over $k$. In the full wreath case and the
+modulo-three case the constant field is $k(\zeta_d)$. In the
+parity case write $c^{-n}W/\Delta=r\,s(T)^2$ with
+$r\in k^\times$, $s\in k(T)$. Such an expression follows by factoring
+in $k[T]$ since all geometric multiplicities are even. Use constant
+field $k(\zeta_d,\sqrt r)$ and the rule
+\[
+           (-1)^{\sum v_i}=\sgn(\sigma)\,\tau(\sqrt r)/\sqrt r .
+\]
+The modulo-three rule is unchanged.
+
+Indeed the splitting field contains the unpowered field, regular
+over $k$, and the indicated constants by taking quotients within a
+block and using the root product in the parity case. For the
+modulo-three rule the normalized cube root $\rho$ with
+$\rho^\iota=1/\rho$ under the geometric involution $\iota$ is unique, since
+a constant cube root of unity satisfying the same normalization
+must be one. Hence it descends to the unpowered quadratic field
+over $k(T)$, since the constant automorphisms commute with $\iota$.
+These arguments give the displayed upper bounds on permutations.
+The geometric order times the degree of the indicated constants
+already equals each bound, proving equality and the constant-field
+claims.
+
+\section{Identifications and singular lower parameters}\label{families}
+
+Here are details for applying the formulas. We follow the
+normalizations of \cite{KS,DLMF} and the monic continuations in
+\cite{Fixed}. For these identifications, constant scalar multiples
+in the function field have no effect on the roots.
+\begin{itemize}
+\item For Hahn $Q_n(Y;\alpha,\beta,N)$ use \eqref{H} with
+$A=\alpha+1$, $B=-N$, $T=n+\alpha+\beta+1$, $1\le n\le N$,
+with $\beta$ free.
+\item For continuous Hahn $p_n(X;a,b,c,d)$ take $A=a+c$,
+$B=a+d$, $T=n+a+b+c+d-1$, $Y=-a-iX$, with $b$ free.
+\item For $q$-Hahn use \eqref{Q} with $A=\alpha q$, $B=q^{-N}$,
+$T=\alpha\beta q^{n+1}$, $1\le n\le N$, with $\beta$ free and
+$\alpha\ne0$. The variable $Y$ is the lattice coordinate $q^{-x}$.
+\item For little $q$-Jacobi use \eqref{L} with $A=aq$,
+$T=abq^{n+1}$, $a\ne0$, $b$ free.
+\item For Jacobi $P_n^{(\alpha,\beta)}(1-2Y)$ take \eqref{DE} with
+$A=\alpha+1$, $T=n+\alpha+\beta+1$, $\beta$ free. At $A=-n$
+this gives the binomial Taylor sections
+$\sum_{j=0}^n\binom{-T}{j}(-Y)^j$.
+The generalized Bessel polynomial in the convention
+$\sum_{j=0}^n\binom nj(n+a-1)_j(X/b)^j$ is
+$E_n(n+a-1,-X/b)$ for $a$ free, $b$ fixed nonzero.
+\end{itemize}
+
+At a singular denominator take the monic associate before
+specializing, canceling products term by term. The following
+rules identify the whole moving factor, so the groups above apply
+to its new variable and its new degree. In the stated $\C$-fields
+any remaining constant-field factors contribute fixed points.
+They may be composed with the given polynomial before taking their
+distinct roots.
+
+For \eqref{H} suppose $s$ is the largest $1\le s\le n$ with
+$A=1-s$ or $B=1-s$. Interchange the two lower parameters if
+necessary to have $A=1-s$. The fixed factor is
+$\prod_{i=0}^{s-1}(Y-i)$. The residual, up to a scalar, is
+$H_{n-s}(T+s,Y-s)$ with lower parameters $s+1,B+s$.
+In \eqref{DE} at $A=1-s$ the fixed factor is $Y^s$ and the
+residual is $D_{n-s}(T+s,Y)$ with lower parameter $s+1$.
+These identities follow on writing the original summation index
+as $s+j$. Earlier terms vanish after cancellation, the
+denominator $(A+s)_j$ becomes $j!$, and the old factorial leaves
+$(s+1)_j$ up to a scalar. The other lower parameter is now
+nonsingular because $s$ was maximal.
+
+In \eqref{Q} use instead the largest index with $A=q^{1-s}$
+or $B=q^{1-s}$. Put this parameter first. The fixed factor is
+$\prod_{i=0}^{s-1}(Y-q^{-i})$, and the new data are
+\[
+             n-s,\quad Tq^s,\quad q^sY,\quad
+             q^{s+1},\ Bq^s .
+\]
+In \eqref{L} at $A=q^{1-s}$ take fixed factor $Y^s$ and residual
+$L_{n-s}(Tq^s,Y)$ with lower parameter $q^{s+1}$.
+The same index shift proves both identities, with
+$(Aq^s;q)_j=(q;q)_j$. A residual of degree zero is one.
+
+If $\alpha=0$ in the $q$-Hahn parametrization, or $a=0$ for
+little $q$-Jacobi, $T$ is identically zero. The polynomial is
+constant in the free shape, so its composition has trivial group
+over $\C$. The respective monic products are
+$\prod_{j=0}^{n-1}(Y-q^{j-N})$ and
+$\prod_{j=0}^{n-1}(Y-q^j)$, by the terminating $q$-Chu--Vandermonde
+identity and the finite $q$-binomial identity, respectively.
+
+\section{General polynomial substitutions in one parameter}\label{poly}
+
+We give a structural shortcut for a large class of maps and a rule
+for the full action in general. Assume $P$ in \eqref{newton} has group
+$S_n$, $n\ge2$, and $G\in\C[X]$ has degree $d$. Let $H$ be its map
+group, $M/\C(Y)$ its splitting field, $\Gamma$ the group of
+$P(T,G(X))$, and $N$ the kernel on the $n$ blocks. We use the
+embedding $\Gamma\le H^n\rtimes S_n$ from the $n$ copies of
+$G(X)-Y$ evaluated at $Y=y_i$. For $n=1$ the group is simply $H$
+since $Y=y_1$ is a fractional linear coordinate in $T$.
+
+\begin{proposition}\label{normal}
+Suppose an inertia generator $b$ at infinity normally generates
+$H$. If $z_1$ is not a branch value of $G$, then
+$\Gamma=H\wr S_n$. For $n\ge3$ and $d\ge5$, irrespective of $z_1$,
+we have
+\[
+                      H\supseteq A_d \ \Longrightarrow\
+                      N\supseteq A_d^n .
+\]
+\end{proposition}
+\begin{proof}
+The generator $b$ is a $d$-cycle. Fix a coordinate $i$ and view
+$K_i=\C(T,y_i)$ over $\C(y_i)$. The equation $P(T,y_i)=0$
+divided by $y_i^n$ has leading $T$-coefficient a unit at
+$y_i=\infty$ and reduces to a scalar times
+$\prod(T-t_j)$. Consequently even the normal closure is unramified
+there. Thus the image $H_0$ of the group of the map over $K_i$
+contains the normal closure of $b$ in $H$. Indeed the intersection
+of $M$ with this normal closure of $K_i$ is Galois and unramified
+there. The image $H_i$ over $E$ is normal in $H_0$ since $E/K_i$
+is Galois. It contains a conjugate of $b$ by inertia above $t_0$,
+where $y_i$ has a simple pole. This image is the projection of $N$
+onto the $i$th factor.
+
+Under the first hypothesis $H_0=H_i=H$. Inertia over $t_0$
+supplies an element of $N$ with all entries conjugate to $b$,
+and over $t_1$ one with all but one conjugate to $b$, the other
+entry trivial by the branch hypothesis. The generator can be
+oriented consistently at the simple poles. Conjugating by lifts
+of permutations and then by $N$ proves that $N$ projects onto
+$H\times H$ in any two coordinates. In fact the image on one
+coordinate with the other entry trivial contains every conjugate
+of $b$.
+
+We recall a useful argument for such a subgroup. In a specified
+coordinate prescribe $n-1$ arbitrary entries in turn, with lifts
+trivial in a different one of the other coordinates every time.
+Their iterated commutator is supported on just the specified
+coordinate. Consequently $N$ contains
+$\gamma_{n-1}(H)^n$, where $\gamma_1(H)=H$ and
+$\gamma_{j+1}(H)=[\gamma_j(H),H]$. For $n=2$ this is already the
+conclusion. In general, if $N$ is proper in $H^n$, its image in
+the indicated nilpotent quotient is contained in a maximal
+subgroup. Such a subgroup is normal of prime index in a finite
+nilpotent group. There is a nontrivial prime-order character of
+$H^n$ trivial on $N$. Comparing the elements over $t_0,t_1$ and
+conjugating by block permutations shows that every component of
+the character is trivial on $b$. This is impossible.
+
+For the second assertion let $H\supseteq A_d$. Simplicity and
+the trivial centralizer of $A_d$ in $S_d$ imply that $H_0\supseteq
+A_d$ and then $H_i\supseteq A_d$, by commuting the indicated
+$d$-cycles with $A_d$. The derived group $N'$ is a subdirect
+product of copies of $A_d$. A proper subdirect product of copies
+of a nonabelian simple group identifies two coordinates by an
+automorphism. For a quick proof, project off the last coordinate
+and induct. If the projection is full, the kernel in the last
+coordinate is either everything or trivial. In the latter case
+we have a surjective homomorphism from a product to a simple group.
+Exactly one factor maps onto the target, since their images are
+commuting normal subgroups.
+
+Suppose therefore that entries in positions $i,j$ of $N'$ are
+identified by $\phi\in\operatorname{Aut}(A_d)$. For any element of
+$N$ with entries $g_i,g_j$, conjugation on $N'$ implies
+\[
+              \operatorname{Ad}(g_j)=
+                 \phi\operatorname{Ad}(g_i)\phi^{-1}
+                          \quad\text{on }A_d.
+\]
+Use first the inertia generator over $t_0$, then one over $t_1$
+with the finite coordinate at $j$. Both $i$-entries are
+$d$-cycles. If $d$ is even they are conjugate under $A_d$, since
+a $d$-cycle is odd and centralizes itself. Thus the two $j$-entries
+are also conjugate under $A_d$, by the displayed identity and the
+trivial centralizer. If $d$ is odd, use the classical equality
+$\operatorname{Aut}(A_d)=S_d$ for $d\ge5$, $d\ne6$
+\cite{DM} to get conjugacy under $S_d$ instead. In either case
+the finite coordinate at $t_1$ must be a $d$-cycle. It is a power
+of inertia about a finite value of $G$. A finite fiber of a
+polynomial having a $d$-cycle must have just one point, making
+$G$ a translate and scale of a $d$th power. Its cyclic group
+cannot contain $A_d$.
+\end{proof}
+
+\paragraph{The precise sign rule.}
+For $H=A_d$ in the second assertion the answer is already the full
+wreath product. For $H=S_d$ let
+$D_i=\disc_X(G(X)-y_i)$. Write $e_i$ for the standard basis of
+$\F_2^n$. Use a basis of the relation space
+$\{v:\prod D_i^{v_i}\in E^{\times2}\}$ selected from the
+following tests.
+\begin{itemize}
+\item Test $D_1$ in $E$. If square, take all $e_i$.
+\item Otherwise test $D_1D_2$ in $E$. If square take the
+$e_1+e_i$, $i>1$.
+\item Otherwise test $\prod D_i$ in $E$. If square take only
+the all-ones vector, and if nonsquare take no vectors.
+\end{itemize}
+This exhausts the relations. A nonconstant vector gives all
+pair differences by subtraction and permutation. Those differences
+and any vector of odd weight span everything.
+The three tests take place in $K(y_1)$, $K(y_1,y_2)$ and $K$,
+respectively, by testing the element and its quotient by $\Delta$
+for squareness there. Indeed the remaining group on the other
+roots is symmetric and its only possible quadratic character is
+the sign.
+
+Choose compatible square roots of the $D_i$ to order each set
+of preimages by its Vandermonde, including the usual power of the
+leading coefficient. Put $\rho_v=\prod_i(\sqrt{D_i})^{v_i}\in E$
+for relations. For the pair tests first order one block and choose
+the other square roots to realize the selected pair products.
+Above $\sigma\in S_n$ exactly those $g_i\in S_d$ occur for which
+\[
+         \prod_i\sgn(g_i)^{v_i}=\sigma(\rho_v)/\rho_{\sigma v}
+\]
+on the chosen basis. Compute $\rho_{\sigma v}$ by multiplying
+the chosen products and removing repeated squares. This gives a
+necessary condition by the Vandermonde action. It is sufficient
+because over $E$ the sign kernel is exactly the annihilator of
+the relation space by quadratic Kummer theory, and independent
+even permutations are present by Proposition~\ref{normal}.
+
+\paragraph{All polynomial maps.}
+For every $H$ there is also a finite permutation description using
+the two given covers separately. Write $S$ for the finite branch
+values of $G$. Take the finite parameter set consisting of the
+zeros of
+\[
+     \operatorname{lc}_Y P\ \disc_Y P\ \prod_{s\in S}P(T,s)
+\]
+and add infinity. No factor is identically zero by evaluation at
+$t_0$ for $P(T,s)$ and separability for the discriminant.
+Use simple generators of the fundamental group of its complement,
+one meridian for each finite deleted point. At a common base
+parameter label the $n$ roots $y_i$, and join a fixed regular
+base value of $G$ to each $y_i$ by a path $\lambda_i$ avoiding
+$S$ and infinity. Let $\rho$ be the given branch permutation
+representation of $G$. For each parameter meridian trace only
+the $n$ roots of $P$, getting paths $\ell_i$ from $y_i$ to
+$y_{\sigma(i)}$. The answer is the subgroup generated by the
+following explicit permutations for these meridians
+\[
+ (i,j)\longmapsto
+ \left(\sigma(i),\ \rho(\lambda_i\ell_i\lambda_{\sigma(i)}^{-1})j\right),
+ \qquad 1\le j\le d .
+\]
+Here the path word is read from left to right. Equivalently its
+map permutation can be read by crossing cuts from the branch
+values of $G$. The rule follows by lifting the three consecutive
+paths through $G$. Outside the deleted points both covers are
+unramified, so the generators exhaust the geometric group.
+This is the specialization of the branch permutation theorem
+in \cite[Theorem 1]{Comp}. In particular it applies to small
+map groups without requiring the drawing or solution of a cover
+in degree $nd$.
+
+\section{Two Newton bases and every rational substitution}\label{two}
+
+We now use two independent parameters. The following theorem
+strengthens the two-parameter irreducibility method of
+\cite[Theorem 2.1]{Complex} when all intermediate coefficients
+are nonzero. Let $s_0,\ldots,s_{n-1}$ be distinct constants and
+$t_0,\ldots,t_{n-1}$ another such list. Entries in the two lists
+may agree. For $\lambda_j\in\C^\times$ put
+\[
+ F(S,T,Y)=\sum_{j=0}^n\lambda_j
+             \prod_{i<j}(T-t_i)\prod_{j\le i<n}(S-s_i)Y^j .
+\]
+Here and below an index in a product begins at zero unless specified
+otherwise.
+
+\begin{theorem}\label{double}
+For every nonconstant $G=U/V\in\C(X)$ written in lowest terms,
+let $H$ be the Galois group of $U(X)-YV(X)$ over $\C(Y)$.
+Then $V^n F(S,T,G)$ has degree $n\deg G$, is irreducible over
+$\C(S,T)$, and has group
+\[
+                              H^n\rtimes S_n .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $K=\C(S,T)$ and let $E$ be the splitting field of $F$ in
+$Y$, with roots $y_i$. A fixed value of $Y$ cannot be a root,
+by specializing $T=t_0$. This proves the degree assertion also
+when $G(\infty)$ is finite.
+At $S=s_h$ the reduction of $F$ has a root of multiplicity $h+1$
+at zero. The remaining roots are simple, nonzero and nonconstant
+over $\C$. In fact after division by $Y^{h+1}$ and the common
+parameter factor the residual has the form \eqref{newton} with
+nodes $t_{h+1},\ldots,t_{n-1}$ and basis $Y^j$. Apply the proof at
+the first node in Section~\ref{large}, or take the empty residual
+when $h=n-1$. The constant term of $F$ has a simple zero at $S=s_h$,
+so inertia gives a single $(h+1)$-cycle. Taking $h=n-1,n-2,1$ when
+these indices are applicable gives $S_n$ by double transitivity
+and a transposition. The cases $n=1,2$ are immediate.
+For $n=1$ the spectral root and $T$ are independent coordinates
+generating $K$, and the result for the composition follows directly.
+Assume $n\ge2$ henceforth.
+
+Write $M/\C(Y)$ for the splitting field of the fixed map, and let
+$N\le H^n$ be the kernel on
+blocks, that is, the Galois group of the compositum of the $n$
+copies of $M$ after base change to $E$ by $Y\mapsto y_i$.
+The group on all roots embeds in $H^n\rtimes S_n$.
+We prove $N=H^n$. Inertia at all finite branch values, with their
+conjugates, generates $H$, since a nontrivial cover of the line
+cannot be branched only at infinity by Riemann--Hurwitz.
+
+\paragraph{Every projection of the kernel is full.}
+Fix a coordinate $Y=y_i$. Then $T,Y$ are independent and
+$K_i=K(y_i)$ is generated over $\C(T,Y)$ by a root $S$ of the
+displayed equation. It is of degree $n$ there. Indeed $F$ is
+irreducible in $\C(T)[S,Y]$ by primitivity in $Y$ and the result
+on the spectral group, and its leading $S$-coefficient is the
+nonzero constant $\lambda_0$.
+At every finite constant $Y=c$, the polynomial $F(S,T,c)$
+has simple $S$-roots over $\overline{\C(T)}$, as is seen at
+$T=t_0$. Therefore the normal closure of $K_i/\C(T,Y)$ is
+unramified at every such $c$. Its intersection with $M(T)$
+is trivial over $\C(T,Y)$, by the preceding inertia generation
+applied to the map. In particular the map group over $K_i$ is $H$.
+
+We claim that over each $Y=c$ there is a place of $K_i$ where
+$E/K_i$ is unramified and $Y-c$ has order one. For $c=0$
+take $S=s_0$, using the simple residual already established.
+For $c\ne0$ solve $F(S,T,c)=0$ near $T=t_0$ with $S(t_0)=s_{n-1}$.
+There is a unique such power series $S(T)$ by the simple root
+in $S$. On this series the polynomial
+\[
+                 F(S(T),T,Y)/(T-t_0)
+\]
+reduces at $T=t_0$ to a nonzero scalar times $Y^n-c^n$.
+Indeed all terms of degrees $1$ to $n-1$ contain both
+$T-t_0$ and $S-s_{n-1}$, and the constant is determined by the
+root $c$. Thus the specialization in $Y$ over the corresponding
+algebraic function field is separable of degree $n$. This proves
+the claim. More explicitly the power series selects an algebraic
+root of $F(S,T,c)$ over $\C(T)$. At that root the $S$-derivative
+is nonzero, so it specifies an unramified place over $Y=c$.
+The specialized polynomial in the other spectral roots is separable,
+so adjoining them gives no further ramification.
+
+The intersection of the splitting field of the map over $K_i$
+with $E$ is Galois over $K_i$. At the selected place its inertia
+is trivial, so its defining normal subgroup of $H$ contains the
+map inertia over $c$. This uses that the base change has local
+index one there. Varying $c$ proves the claim about projections
+of $N$.
+
+\paragraph{Isolation of all but at most \texorpdfstring{$n-1$}{n-1}
+finite values.}
+At $T=t_1$ we have
+\begin{equation}\label{node1}
+ F(S,t_1,c)=\lambda_0\prod_{j=1}^{n-1}(S-s_j)
+                     \bigl(S-s_0+\lambda c\bigr),\qquad
+ \lambda=\lambda_1(t_1-t_0)/\lambda_0 .
+\end{equation}
+Let $\mathcal B=\{(s_0-s_j)/\lambda:1\le j<n\}$.
+For a finite branch value $c\notin\mathcal B$, solve $F(S,T,c)=0$
+near $T=t_1$ at the moving root $S=s_0-\lambda c$.
+It is simple, and the spectral reduction there is linear with
+root $c$. The leading coefficient vanishes simply in $T-t_1$.
+Hence the other $n-1$ roots escape to infinity as a single
+Eisenstein cluster at this local parameter. In particular over
+the function field of this curve they are distinct and
+nonconstant. The place of $K_i$ over $Y=c$ selected by this
+curve is unramified in $E$, and all other $y_j$ have finite
+residues distinct from all constant branch values. Their residues
+are taken at the \emph{generic point} of the curve, where the
+leading coefficient is nonzero. The specialization at $T=t_1$
+was used only to detect nonconstancy and separability.
+
+It follows that $N$ contains an inertia generator over $c$ in a
+single coordinate with all other entries trivial. This follows
+also directly by completing at the chosen place of $E$, where the
+parameter $y_i-c$ has order one, and every other copy of the map
+is unramified there. Taking conjugates using the full projections
+and the transitive block group gives $I^n\le N$, where $I$ is the
+normal subgroup of $H$ generated by finite inertia outside
+$\mathcal B$.
+
+\paragraph{Two-coordinate surjectivity.}
+Pass to $\bar H=H/I$. For any remaining finite branch value
+$c\in\mathcal B$ use the place constructed near $T=t_0$ with
+limit polynomial $Y^n-c^n$. The residues of the $n$ roots at
+the generic point are distinct and finite. As $\mathcal B$
+has size $n-1$, at least one of the other residues lies outside
+$\mathcal B$. In the corresponding coordinate the map quotient
+is unramified. Thus the image of $N$ in $\bar H^n$ has an element
+which in a pair of coordinates is a branch generator at $c$ and
+the identity. By double transitivity on the blocks the pair
+can be prescribed, up to conjugating the entries in their map
+groups. Conjugating further by $N$ and varying $c$ proves that
+each two-coordinate projection is full. Since $I^n\le N$, this
+holds in $H^n$ as well.
+
+\paragraph{Elimination of abelian relations.}
+By the commutator argument of Proposition~\ref{normal}, a proper
+$N$ would leave a nontrivial character of prime order $p$ on
+$H^n$ trivial on $N$. Each component character corresponds by
+Kummer theory to an element of
+$\C(Y)^\times/\C(Y)^{\times p}$. It is represented uniquely by
+exponents $e_{i,c}\in\F_p$ at the finite branch values $c$,
+since constants have $p$th roots and $\Pj^1$ has trivial
+degree-zero divisor class group. Use a fixed identification of
+$\mu_p$ with $\F_p$ in all coordinates. Triviality on $N$ says
+\begin{equation}\label{Krel}
+                 \prod_{i,c}(y_i-c)^{e_{i,c}}\in E^{\times p}.
+\end{equation}
+The isolation argument gives $e_{i,c}=0$ outside $\mathcal B$.
+
+The space of such relations is stable under $S_n$. If two rows
+of the matrix $(e_{i,c})$ differ, subtract their transposed
+relation and obtain a relation supported on two rows with opposite
+entries. Pick a nonzero entry at $c$. At the place used to prove
+two-coordinate surjectivity one row may be put at the coordinate
+where $y_i-c$ has order one, the other at the coordinate whose
+residue is outside $\mathcal B$. This contradicts the valuation
+of \eqref{Krel}. Hence the rows are identical, say $e_c$.
+
+Up to a constant the expression in \eqref{Krel} is now
+\[
+ R=\prod_c
+       \left(\frac{F(S,T,c)}{\operatorname{lc}_Y F}\right)^{e_c}
+       \in K^\times .
+\]
+A $p$th root in $E$ would already lie in $K$ except possibly
+for the sign character at $p=2$. At $S=s_1$ inertia exchanges
+a pair of spectral roots. Every factor of $R$ is a unit there
+because $c\ne0$ and the residual has no constant roots.
+The sign field ramifies there, so that exception is impossible.
+Thus $R\in K^{\times p}$.
+
+At $T=t_0$ all the numerators are units, and the denominator
+has a simple zero, whence $\sum_c e_c=0\bmod p$. Removing that
+denominator leaves a $p$th power. Reduce at $T=t_1$ by
+\eqref{node1}. The common factor in $S$ has exponent divisible
+by $p$, and the linear factors $S-s_0+\lambda c$ are distinct.
+Now every $e_c=0$, a contradiction. Thus $N=H^n$, and the block
+action proves the theorem.
+\end{proof}
+
+\section{Little \texorpdfstring{$q$}{q}-Jacobi at all bases}\label{allq}
+
+For this section use the canceled polynomial
+\begin{equation}\label{Jn}
+ J_n(A,C,Y)=\sum_{j=0}^n(-1)^j
+ q^{\binom j2-(n-1)j}{n\brack j}_q
+ (C;q)_j(Aq^j;q)_{n-j}Y^j .
+\end{equation}
+Gaussian binomials are evaluated as polynomials, including at roots
+of unity. For a base $q$ of infinite order this is $(A;q)_n L_n(C,Y)$ with
+the lower parameter $A$. The two independent shapes give
+$A=aq$ and $C=abq^{n+1}$, a birational change of coordinates.
+Let $H$ be the geometric group of the rational map $G=U/V$, and
+let $H_\ell$ be that of the fixed map $G^\ell$, meaning the
+pointwise $\ell$th power. Write $d=\deg G$.
+
+\begin{theorem}\label{all}
+Over $\C(A,C)$ the polynomial $V^nJ_n(A,C,G)$ has group
+$H\wr S_n$ when $q$ has infinite order or order greater than $n$.
+If $q$ has order $\ell\le n$, write $n=m\ell+r$ with $0\le r<\ell$.
+Its group is the direct product
+\[
+                      H_\ell\times(H\wr S_r)
+\]
+on disjoint sets of sizes $\ell d$ and $rd$, with the second factor
+omitted when $r=0$. The first orbit has multiplicity $m$.
+The statements remain true after any dominant monomial substitution
+in the two parameters with nonzero constant multipliers.
+\end{theorem}
+
+\begin{proof}
+When the order exceeds $n$, every Gaussian binomial is nonzero.
+Theorem~\ref{double} applies with the two node lists
+$q^{-i}$, $0\le i<n$.
+
+At order $\ell\le n$ the finite $q$-binomial theorem
+\cite[\S17.2]{DLMF} gives
+\begin{equation}\label{blocks}
+  J_n(A,C,Y)=
+    \bigl(1-A^\ell-(1-C^\ell)Y^\ell\bigr)^m J_r(A,C,Y).
+\end{equation}
+For a direct verification take coefficients in
+$\prod_{i=0}^{n-1}(1-q^i Z)=(1-Z^\ell)^m
+\prod_{i=0}^{r-1}(1-q^i Z)$ after putting $Z=q^{1-n}Y$.
+In \eqref{Jn} the two remaining Pochhammer products split
+correspondingly into full periods and tails. Summing over the
+number of full periods in $j$ gives \eqref{blocks}.
+
+Put $D=(1-A^\ell)/(1-C^\ell)$. Over $\C(D)$ the function field
+$\C(A,C)$ is regular because
+\[
+                       A^\ell=1-D+DC^\ell
+\]
+defines a geometrically integral curve. Indeed the right side
+has a simple zero over $\overline{\C(D)}$ and Eisenstein applies.
+Consequently the first factor in \eqref{blocks} after clearing
+denominators has splitting group $H_\ell$ over $\C(A,C)$
+and a single orbit. For $r>0$ the residual has group $H\wr S_r$.
+We show these splitting fields are disjoint.
+
+Take any finite branch value $t$ of $G^\ell$.
+For $t\ne0$ consider the component of
+$A^\ell=1-t+t C^\ell$ through $(A,C)=(q,1)$.
+The curve is smooth there, and $C-1$ is a local parameter.
+In case $t=1$ this selects the line $A=qC$. If $t=0$
+use $A=q$. At the generic point of each such component,
+$D-t$ has order one, since $1-C^\ell$ is a unit there.
+On that component, as $C$ tends to one the reduction of
+$J_r$ is a nonzero constant, since $q$ is not among the
+$r$ denominator nodes. The leading coefficient has a simple
+zero at $C=1$ and every other positive-degree coefficient
+vanishes there. Thus the $r$ roots all go to infinity in a
+single Eisenstein cluster and are pairwise distinct at the
+generic point. None is constant. Therefore the residual splitting
+field after composition is unramified at the generic point of
+that component because the spectral roots are distinct with
+unit leading coefficient and none is a map branch value.
+In the first splitting field the corresponding inertia is the
+full inertia at $D=t$. The intersection is Galois, so killing
+these inertia groups for all finite $t$ kills the entire quotient.
+The splitting fields are disjoint. The two irreducible factors
+have unequal degrees and hence disjoint root sets.
+
+For the assertion about monomials it suffices to check that the
+whole splitting field is unramified at the generic points of
+$A=0$ and $C=0$. Indeed over algebraically closed constants a
+dominant monomial cover of two tori is abelian and contained in
+the field obtained by adjoining $h$th roots of both coordinates
+for some $h$. The two coordinate inertia groups generate that
+abelian group. For the $G^\ell$ factor, $D$ is nonconstant on both
+axes. For a factor $J_j$ with $0<j<\operatorname{ord}(q)$,
+at $A=0$ use again $C=1$ and the Eisenstein cluster just described.
+At $C=0$ use $A=q^{1-j}$, where $J_j$ is a nonzero scalar times
+$Y^j$ with a simple zero of its constant coefficient as a function
+of $A$. This too supplies distinct nonconstant roots generically.
+Thus neither axis gives ramification, before or after composition,
+which proves the assertion.
+\end{proof}
+
+\paragraph{Arithmetic groups.}
+Over a characteristic-zero field $k$ containing $q$ and the
+coefficients and multipliers, write $H_{\rm ar}$ for the group of
+$G$ over $k(Y)$ and $k'$ for the constant field of its splitting
+field. Use the analogous notation $H_{\ell,\rm ar},k'_\ell$
+for $G^\ell$. In every occurrence of $H\wr S_j$ the arithmetic
+group is
+\[
+ \big\{(g_1,\ldots,g_j)\in H_{\rm ar}^j:
+ g_1|_{k'}=\cdots=g_j|_{k'}\big\}\rtimes S_j .
+\]
+In Theorem~\ref{all} with $m>0$, replace $H_\ell$ by
+$H_{\ell,\rm ar}$ and match the actions of the two factors on
+$k'$ if $r>0$. The full constant field is $k'_\ell$ when $m>0$
+and $k'$ otherwise. In fact the splitting field for $G^\ell$
+contains the splitting field of $G$ over a variable $\ell$th root
+of its argument, so $k'\subseteq k'_\ell$.
+For each block one embeds the splitting field of the map at the
+transcendental spectral root, choosing the embeddings compatibly
+on constants. This gives the indicated constant subfields and
+the upper bound by compatible tuples. The geometric group already
+computed times the degree of the indicated constants attains
+that upper bound. The description covers $q=1$, when $\ell=1$
+and only a repeated copy of the map orbit occurs.
+
+
+\subsection{One free shape at a root of unity}
+
+We record the corresponding one-parameter specialization, where
+disjointness requires a separate argument. Let $q$ have order
+$\ell\le n$ and put $n=m\ell+r$, $0\le r<\ell$.
+Keep $T$ free and $A$ fixed in $J_n(A,T,Y)$. For $q$-Hahn
+use the analogous canceled form
+\[
+ \widehat Q_n=\sum_{j=0}^n(-1)^j q^{\binom j2-(n-1)j}
+ {n\brack j}_q (T;q)_j(Aq^j;q)_{n-j}(Bq^j;q)_{n-j}(Y;q)_j ,
+ \qquad AB\ne0.
+\]
+Here $A,B$ are fixed. For $j<\ell$ these normalizations agree
+up to nonzero scalars with the monic continuations in
+Section~\ref{families}, because the leading coefficient in $Y$
+is independent of the lower parameters. We have
+\begin{align*}
+ J_n(A,T,Y)&=\bigl(1-A^\ell-(1-T^\ell)Y^\ell\bigr)^m
+                  J_r(A,T,Y),\\
+ \widehat Q_n&=\bigl((1-A^\ell)(1-B^\ell)-
+                   (1-T^\ell)(1-Y^\ell)\bigr)^m\widehat Q_r .
+\end{align*}
+The second identity follows by the same period decomposition
+as \eqref{blocks}, since each full period in the last product
+$(Y;q)_j$ gives $1-Y^\ell$.
+
+\begin{corollary}
+Over $\C(T)$, if $1-A^\ell=0$ for $J_n$ or
+$(1-A^\ell)(1-B^\ell)=0$ for $\widehat Q_n$, the first factor
+has only constant roots. The entire group is that of the residual
+by Section~\ref{families}, including after any polynomial
+substitution. This covers the usual $q$-Hahn choice $B=q^{-N}$.
+
+Otherwise the group before substitution is $C_\ell\times S_r$
+with orbit sizes $\ell$ and $r$, omitting the second factor for
+$r=0$. For little $q$-Jacobi after substituting $Y=cX^d$,
+$c\in\C^\times$, $d\ge1$, the group in this latter case is
+\[
+                      C_{\ell d}\times (C_d\wr S_r) .
+\]
+The first orbit has multiplicity $m$ in each of these formulas.
+\end{corollary}
+
+\begin{proof}
+In the nonconstant case the first orbit is defined by
+$Y^\ell=D(T)$ with either
+\[
+ D(T)=\frac{1-A^\ell}{1-T^\ell}
+ \quad\text{or}\quad
+ D(T)=1-\frac{(1-A^\ell)(1-B^\ell)}{1-T^\ell}.
+\]
+It has cyclic group of order $\ell$ by the simple poles at all
+$\ell$th roots of unity. The same applies with degree $\ell d$
+for the little $q$-Jacobi power substitution, by absorbing $c$
+into the variable. If $r>0$ the residual has group $S_r$ by
+Theorem~\ref{base}. For the power substitution its group is
+$C_d\wr S_r$ since zero is never the finite root at the second
+node when $r\ge2$. These statements use $r<\ell$ and
+nonsingularity of the lower parameters.
+
+Any nontrivial intersection of the two splitting fields would
+give a common cyclic extension of prime degree $p$.
+Every character of the residual group to $C_p$ is a sum of
+one coming from the sign of $S_r$ if $r\ge2$, $p=2$, and
+one coming from the sum of the translations if $p\mid d$
+in the power case. Indeed conjugation by block permutations
+makes the coordinate characters equal. The latter character
+corresponds to a $p$th root of the product of the residual
+spectral roots. For little $q$-Jacobi this product is a nonzero
+constant divided by $(T;q)_r$. It is a unit at $T=q^{-r}$,
+where the first cyclic field is totally ramified. Therefore
+the sign must occur. In particular $r\ge2$ and $p=2$.
+
+At $T=1,q^{-1}$ the two sign parities are $r-1,r-2$ modulo two,
+by the first two cycles of Section~\ref{large}. The product
+character, if present, changes both parities equally because
+$(T;q)_r$ has simple zeros at both points. Thus the quadratic
+character ramifies at just one of them. This contradicts total
+ramification at both in the cyclic field and proves disjointness.
+\end{proof}
+
+For other rational substitutions in the nonconstant case there
+is also a direct permutation formula. Use as spectral paths
+the paths of the $r$ residual roots together with those of the
+$\ell$th roots of the displayed $D(T)$, obtained by following
+a continuous argument along the parameter path. In the rule of
+Section~\ref{poly}, use the product of the two distinct factors
+once each, and add the poles and zeros of $D$ to the deleted
+points. For a rational map include all finite branch values and
+$G(\infty)$ when finite among the avoided values, using paths on
+the sphere. This is the same path-lifting proof as there. The
+constant-root case just adds fixed points after taking the
+constant fibers in the chosen affine chart.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Fixed}
+K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-uniform-families/fixed-shape-hahn-little-q-jacobi.html}{Hahn and little $q$-Jacobi with only one free shape parameter},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026, Theorems 1--5.
+\bibitem{Complex}
+K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-uniform-families/fixed-complex-q-families.html}{Further complete families at fixed bases},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026, Theorems 2.1 and 2.2.
+\bibitem{KS}
+R. Koekoek and R. F. Swarttouw,
+\href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{The Askey-scheme of hypergeometric orthogonal polynomials and its $q$-analogue},
+Report 98-17, Delft University of Technology, 1998,
+\S\S1.4--1.5, 3.6 and 3.12.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/17.2}{\S17.2},
+\href{https://dlmf.nist.gov/18.20}{\S18.20} and
+\href{https://dlmf.nist.gov/18.27}{\S18.27}.
+\bibitem{Nagura}
+J. Nagura,
+\href{https://doi.org/10.3792/pja/1195570997}{On the interval containing at least one prime number},
+\emph{Proc. Japan Acad.} \textbf{28} (1952), 177--181.
+\bibitem{Jones}
+G. A. Jones, \href{https://arxiv.org/abs/1209.5169}{Primitive permutation groups containing a cycle},
+\emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 159--165.
+\bibitem{DM}
+J. D. Dixon and B. Mortimer, \emph{Permutation Groups},
+Graduate Texts in Mathematics 163, Springer, 1996, \S8.2.
+\bibitem{Comp}
+\emph{Rational substitutions in one-parameter families}, companion article,
+Theorem 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,357 @@
+<p>Fix the two shapes and let the cutoff vary. Use the <a href="#ref-th-main">orbit matrix</a> for the base group, the <a href="#ref-th-powers">rotation formula</a> for a centered or unshifted power, and the <a href="#ref-th-shift">relation test</a> at an arbitrary affine shift. The split grid determines all labels. The exceptional-set bound applies separately on each shape line.</p>
+<p>We work with the cutoff as an indeterminate. For every degree and fixed admissible second shape the group is symmetric off an effective set of at most \(26n^6\) first shapes. For equal shapes the corresponding group on the noncentral roots is the full signed permutation group off a set of the same size. These results hold for the Iliev–Xu parameters and in the real positive-weight range. An explicit rank criterion recognizes the maximal group on the entire domain. For every specialization, including each failure of maximality, a second matrix gives the exact labelled group and its order. The proof uses two grid degenerations and an interpolation theorem for tuple orbits at a real split fiber. We give the groups under simultaneous spectral and cutoff powers, including all affine input shifts. The latter rule uses logarithmic differentiation and works even for shifts that impose relations among the radicals.</p>
+<h2 id="section-1">1. Results and conventions</h2>
+<p>Write \({u}^{\underline{j}}=u(u-1)\cdots(u-j+1)\), with value \(1\) at \(j=0\). For \(n\ge1\), put \(c=a+b-n+1\) and</p>
+<p><span class="proof-anchor" id="ref-eq-main"></span>\[H(x,N)=\frac{1}{{c}^{\underline{n}}}\sum_{j=0}^n
+ (-1)^{n-j}\binom nj {x}^{\underline{j}}{(N-j)}^{\underline{n-j}}
+ {(a-j)}^{\underline{n-j}}{c}^{\underline{j}}.
+\tag{1.1}\]</p>
+<p>Our shape ranges are</p>
+<p><span class="proof-anchor" id="ref-eq-regions"></span>\[a,b&gt;n-1\qquad\text{or}\qquad a,b&lt;0 .
+\tag{1.2}\]</p>
+<p>The cutoff \(N\) is transcendental. We use \(\alpha=-a-1\), \(\beta=-b-1\), so the second range is \(\alpha,\beta&gt;-1\). Formula <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> is the monic Hahn polynomial in \(x\) with these parameters [<a href="hahn-cutoff-actions.html#source-2">2</a>]. For \(a=\ell_1\), \(b=\ell_2\) positive integers at least \(n\), it is exactly the monic normalization of the polynomial \(\mathcal R_n\) of Iliev and Xu [<a href="hahn-cutoff-actions.html#source-1">1</a>, Conjecture 4.5]. The expressions \({c}^{\underline{n}}\) in <a href="hahn-cutoff-actions.html#ref-eq-regions">(1.2)</a> do not vanish.</p>
+<p>Use the variable \(T=N-n+1\) and put \(K={\mathbb Q}(a,b)\). Our geometric and arithmetic groups are over \({\mathbb C}(T)\) and \(K(T)\) respectively. At unequal shapes use the polynomial \(P(Z,T)=H(Z,N)\) and put \(d=n\), \(\rho=1\). At equal shapes write \(n=2d+\epsilon\), \(\epsilon\in\{0,1\}\) and put \(\rho=2\). Use the polynomial on squared roots given by</p>
+<p><span class="proof-anchor" id="ref-eq-fold"></span>\[H(X+N/2,N)=X^\epsilon P(X^2,T).
+\tag{1.3}\]</p>
+<p>The factor \(X^\epsilon\) is recorded separately. For \(\rho=2\) we also allow \(a=b&gt;n-3/2\) with \(n\ge2\), using cancellation at \(a=b=n-1\). We write \(S_0=1\) and put \(B_d=C_2^d\).</p>
+<p><strong class="proof-theorem">Theorem 1.</strong> <span class="proof-anchor" id="ref-th-main"></span> The two groups of \(P\) are the same subgroup \(G\le S_d\), with the following exact description.</p>
+<ol>
+<li>
+<p>For \(d\ge2\), let \(\mathcal M_k\) be the matrix over \(K\) in <a href="hahn-cutoff-actions.html#ref-eq-orbit">(2.1)</a>, computed at \(T=0\) by ordinary series division and multiplication. Let \(\mathcal W\) be the vector in <a href="hahn-cutoff-actions.html#ref-eq-sign">(2.2)</a>. Then, for \(k=\min(4,d-1)\),</p>
+<p>\[G=S_d\quad\Longleftrightarrow\quad
+ \dim\ker\mathcal M_k=1\quad\text{and}\quad\mathcal W\ne0.\]</p>
+</li>
+<li>
+<p>For all shapes, whether or not this test succeeds, take any basis of \(\ker\mathcal M_{d-1}\) as the rows of a matrix \(U\). The group consists of exactly the \(\sigma\in S_d\) for which</p>
+<p>\[U_{*,(\sigma(1),\ldots,\sigma(d-1))}
+       =U_{*,(1,\ldots,d-1)}.\]</p>
+<p>Its order is \(d!/\dim\ker\mathcal M_{d-1}\). For \(d=0,1\) use the trivial group directly.</p>
+</li>
+<li>
+<p>At unequal shapes the two groups of \(H\) equal \(G\). At equal shapes both act on noncentral roots as \(B_d\rtimes G\), permuting opposite pairs by \(G\) and allowing every sign change. Every central root is fixed.</p>
+</li>
+</ol>
+<p>For fixed \(n\ge2\) and \(b\) as in <a href="hahn-cutoff-actions.html#ref-eq-regions">(1.2)</a>, at most \(26n^6\) admissible \(a\ne b\) give \(G\ne S_n\). On the equal-shape line at most \(26n^6\) shapes give \(G\ne S_d\). In each case all failures are exactly the zeros in the indicated range of an explicit nonzero polynomial of degree at most \(26n^6\) in the varying shape.</p>
+<p>The statement is an effective classification by equations in the shapes. It leaves no group computation over a function field as an input. The bound on the number of exceptions concerns a line at a time. We do not assert that the exceptional polynomials have any zeros in the specified ranges. The last matrix in part 2 can have factorial size. Only the quick maximality test uses the classification of finite simple groups.</p>
+<p><strong class="proof-theorem">Theorem 2.</strong> <span class="proof-anchor" id="ref-th-powers"></span> Let \(n\ge2\), \(u,v\ge1\) be integers, and put \(N=n-1+Y^v\). Use \(H(A X^u,N)\) at unequal shapes and \(P(A^2 X^{2u},Y^v)\) at equal shapes, where \(A\ne0\). Take \(k=u\) or \(2u\) respectively, and \(K_0=K(A)\). The geometric group is \(C_k^d\rtimes G\). The arithmetic group over \(K_0(Y)\) is</p>
+<p>\[C_k^d\rtimes\big(G\times{\operatorname{Gal}}(K_0(\zeta_k)/K_0)\big),\]</p>
+<p>where \(\zeta_k=\exp(2\pi i/k)\). Its constants are \(K_0(\zeta_k)\). The action on a set of \(k\)th roots in each block is by arbitrary translations, the common cyclotomic multiplier and the block permutations in \(G\). An odd central factor at equal shapes adds only the fixed root zero.</p>
+<p>For the input \(A X^u+B\) with arbitrary \(B\), the full rule is Theorem <a href="hahn-cutoff-actions.html#ref-th-shift">8</a> in Section <a href="hahn-cutoff-actions.html#ref-sec-shift">6</a>. It includes the degree-one cases and the central factor. The matrices for the base group and for the individual radical tests have bounds on the required series orders independent of \(u,v\).</p>
+<p><strong>Prior results.</strong> The Polynomial Arithmetic Atlas [<a href="hahn-cutoff-actions.html#source-4">4</a>, <a href="hahn-cutoff-actions.html#source-5">5</a>, <a href="hahn-cutoff-actions.html#source-6">6</a>, <a href="hahn-cutoff-actions.html#source-7">7</a>] proves the bivariate irreducibility theorem of Iliev and Xu in the conjectured integer range, the real positive-weight counterpart, and the radical kernel at zero shift. Its base group calculations cover, in particular, eighteen ordered real endpoint shapes, fifteen centered shapes and the boundary \(a=b=n\). We use the grid arguments of these notes and give the needed proofs, extending the unequal negative-parameter range to real \(a,b&gt;n-1\). Our new ingredients are the orbit matrices, two degenerations proving nonvanishing on every shape line, and the treatment of arbitrary shifts.</p>
+<h2 id="section-2">2. A finite linear formula for every orbit</h2>
+<span class="proof-anchor" id="ref-sec-orbit"></span>
+<p>Here \(P(Z,T)\) may be any monic polynomial of degree \(d\) in \(Z\) over a real field \(K\subset\mathbb R\), polynomial in \(T\). Assign weight \(1\) to \(T\) and a positive integer weight \(\rho\) to \(Z\). Assume \({\operatorname{wt}} P\le\rho d\). Suppose \(P(Z,0)\) has distinct roots \(s_1,\ldots,s_d\in K\). For <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> these are \(0,1,\ldots,n-1\), by inspection of the sum at \(N=n-1\). For <a href="hahn-cutoff-actions.html#ref-eq-fold">(1.3)</a> they are the \(d\) distinct positive squares of the nonzero centered grid points. These facts at the split fiber also hold after the removable cancellation. The weight bound holds by total degree before folding.</p>
+<p>Let \(z_i\in K[[T]]\) lift \(s_i\) with \(P(z_i,T)=0\). The coefficient at order \(j\ge1\) is minus the error coefficient at that order divided by \(P_Z(s_i,0)\), using all preceding coefficients. The splitting field \(L\) lies in \(K((T))\). Its constant field is \(K\), since the formal derivative kills any element algebraic over \(K\) and its kernel is \(K\). Thus the splitting field is regular in characteristic zero and every extension of the constant field preserves the group and the degree. One can also see the equality of degrees directly. A finite family of Laurent series linearly independent over \(K\) has a nonzero minor in its coefficient matrix, so stays linearly independent over every larger field of constants.</p>
+<p>For \(1\le k\le d\), set \(I_k\) equal to the set of ordered \(k\)-tuples of distinct indices, \(R=|I_k|\), \(D=k\rho(d-1)\). The following matrix is over \(K\) and has columns indexed by \(\iota=(i_1,\ldots,i_k)\in I_k\). Its rows are specified by</p>
+<p><span class="proof-anchor" id="ref-eq-orbit"></span>\[\begin{split}
+ (\mathcal M_k)_{(\nu,j),\iota}
+  &amp;=[T^j]\prod_{l=1}^{k}z_{i_l}^{\nu_l},\\
+ 0\le\nu_l&amp;&lt;d,\qquad \rho|\nu|&lt; j\le 3D,\qquad
+ |\nu|=\nu_1+\cdots+\nu_k .
+\end{split}
+\tag{2.1}\]</p>
+<p>For the sign test, take \(h=\rho\binom d2\) and</p>
+<p><span class="proof-anchor" id="ref-eq-sign"></span>\[\mathcal W=\left([T^j]\prod_{i&lt;l}(z_i-z_l)\right)_{h&lt;j\le2h}.
+\tag{2.2}\]</p>
+<p><strong class="proof-theorem">Lemma 3.</strong> <span class="proof-anchor" id="ref-lem-orbit"></span> The kernel of \(\mathcal M_k\) consists precisely of the vectors constant on each orbit of \(G={\operatorname{Gal}}(L/K(T))\) on \(I_k\). Furthermore \(\mathcal W=0\) if and only if \(G\le A_d\).</p>
+<p><em>Proof.</em> Every \(z_i\) is integral at finite points and has pole order at most \(\rho\) at infinity when \(T\) has pole order one. Indeed replacing \(Z\) by \(T^\rho U\) and dividing by \(T^{\rho d}\) gives a monic integral equation in \(U\) at infinity. Thus for an orbit-constant vector \(v\), every moment</p>
+<p>\[\sum_{\iota}v_{\iota}\prod_{l=1}^k z_{i_l}^{\nu_l}\]</p>
+<p>is rational in \(T\), integral at finite points and of degree at most \(\rho|\nu|\). This gives the required equations.</p>
+<p>For the reverse inclusion put</p>
+<p>\[Q_i(W)=\frac{P(W,T)}{W-z_i},\quad
+ A(\mathbf X,T)=\prod_l P_Z(X_l,T),\quad
+ \widetilde B(\mathbf X,T)=
+   \sum_{\iota\in I_k}v_{\iota}\prod_l Q_{i_l}(X_l).\]</p>
+<p>At \(\mathbf X=\mathbf z_{\iota}\) we have \(\widetilde B=v_{\iota} A\). The coefficients of \(Q_i\) are polynomials in \(z_i,T\), of weight at most \(\rho(d-1)\) counting also \(W\) with weight \(\rho\). Indeed subtract \(P(z_i,T)\) before dividing by \(W-z_i\). Thus every coefficient of \(\widetilde B\) is a sum of moments as above, multiplied by polynomials in \(T\) respecting the weight bound \(D\). If \(\mathcal M_k v=0\) we can replace each moment by its truncation through degree \(\rho|\nu|\) with error \(O(T^{3D+1})\). This gives a polynomial \(B\) over \(K\) of weight at most \(D\). For every column,</p>
+<p>\[\frac{B(\mathbf z_{\iota},T)}{A(\mathbf z_{\iota},T)}
+       =v_{\iota}+O(T^{3D+1})\]</p>
+<p>since \(A\) has nonzero constant term there.</p>
+<p>Use the differential operator</p>
+<p>\[\delta=A\partial_T-
+ \sum_{l=1}^k P_T(X_l,T)
+     \prod_{s\ne l}P_Z(X_s,T)\,\partial_{X_l}.\]</p>
+<p>On the tuples it equals \(A\) times ordinary differentiation along the series. It increases weight by at most \(D-1\), hence \(C=A\delta B-B\delta A\) has weight at most \(3D-1\). On every tuple \(C\) is \(A^3\) times the derivative of \(B/A\), and vanishes to order at least \(3D\). Now</p>
+<p>\[\sum_{\iota\in I_k} C(\mathbf z_{\iota},T)^2\]</p>
+<p>is a polynomial in \(T\) of degree at most \(6D-2\) by the same pole bound and invariance as before. Its order is at least \(6D\), so it is identically zero. In a real field a nonzero lowest coefficient in one of the series cannot cancel in this sum of squares. Thus every value of \(C\) vanishes. The quotients \(B/A\) are constant, equal to the original entries of \(v\). Applying \(G\) shows that \(v\) is constant on the orbits.</p>
+<p>Finally the Vandermonde \(V\) of <a href="hahn-cutoff-actions.html#ref-eq-sign">(2.2)</a> is fixed exactly by the even permutations. If fixed by \(G\), it is a polynomial of degree at most \(h\). Conversely the truncation \(V_0\) of degree \(h\) satisfies \(V_0^2\equiv V^2\bmod T^{2h+1}\) when \(\mathcal W=0\). These two squares are polynomials of degree at most \(2h\), hence equal. Their square roots with prescribed nonzero constant term agree, proving the claim. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong>Extracting the group.</strong> Orbit indicators distinguish different orbits, so columns agree in a kernel basis exactly within an orbit. On \(I_{d-1}\) the stabilizer of a tuple is trivial. Thus the orbit of the identity tuple gives precisely the group and every orbit has size \(|G|\). For the smaller test, if \(d\le5\), transitivity on \(I_{d-1}\) alone gives \(S_d\). For \(d\ge6\) a \(4\)-transitive finite permutation group either contains \(A_d\) or is one of the four Mathieu groups \(M_{11},M_{12},M_{23},M_{24}\) in their natural actions [<a href="hahn-cutoff-actions.html#source-3">3</a>, Chapter 7]. All four are nonabelian simple and hence even. Thus \(4\)-transitivity and one odd permutation suffice. This proves the matrix claims of Theorem <a href="hahn-cutoff-actions.html#ref-th-main">1</a>.</p>
+<p><strong>Reproducible examples.</strong> The accompanying script <code>hahn_group.py</code> implements Theorem <a href="hahn-cutoff-actions.html#ref-th-main">1</a> for small rational shapes. Run <code>python3 hahn_group.py –check</code> to reproduce the following certificates. For \((n,a,b)=(5,8,11)\) the rank of \(\mathcal M_4\) modulo \(65537\) is \(119\), and \(\mathcal W\) is nonzero there. For \((9,-1/2,-1/2)\) the same tests give rank \(23\) for \(\mathcal M_3\) and a nonzero \(\mathcal W\). All denominators are units at that prime, so these are lower bounds for rational rank. The group on the Hahn roots in the first example is \(S_5\). In the second it has order \(384\) and is the full signed permutation group on four pairs, fixing the central root. The script also checks the nonmaximal case \((Z^2-1)(Z^2-4)-T\), outside the Hahn families, by rational row reduction. The kernel on ordered triples has dimension three and gives the order-eight group preserving the two opposite pairs.</p>
+<p><strong>The exceptional equation.</strong> For \(d\ge2\) put \(k=\min(4,d-1)\) and let \(C={c}^{\underline{n}}\), with \(c\) from <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a>. On the diagonal divide \(C\) and the numerator of <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> by \(a-n+1\) first, since the factor is common to every term. At order \(j\) clear the entries of <a href="hahn-cutoff-actions.html#ref-eq-orbit">(2.1)</a> and <a href="hahn-cutoff-actions.html#ref-eq-sign">(2.2)</a> by \(C^j\), writing the resulting matrix and vector as \(M,W\). Their entries are polynomials of shape degree at most \(nj\) at that order. In fact \(C P\) has shape degree at most \(n\) with denominator independent of \(T\). At \(T=0\) its coefficients are exactly \(C\) times those of a fixed split polynomial. Thus in the series recursion the terms coming from \(P(Z,0)\) add no denominator, and a coefficient of positive \(T\)-degree consumes at least one unit of series order and at most one new factor of \(C\). This proves the degree assertion inductively.</p>
+<p>The following single polynomial detects failure of \(S_d\) in the real ranges under consideration.</p>
+<p><span class="proof-anchor" id="ref-eq-exception"></span>\[\mathcal E=(W^{\mathsf t}W)\,
+  [u^{R-1}]\det(I_R+u M^{\mathsf t}M).
+\tag{2.3}\]</p>
+<p>Indeed the second factor is the sum of the squares of the minors of order \(R-1\), by Cauchy–Binet. The rank is at most \(R-1\) since the constant vector is in the kernel. The degree of <a href="hahn-cutoff-actions.html#ref-eq-exception">(2.3)</a> is at most</p>
+<p>\[4nh+6nD(R-1)\le26n^6\]</p>
+<p>because \(\rho d\le n\), \(k\le4\), \(R\le n^4\). For \(d\le1\) take \(\mathcal E=1\). It remains to show nonvanishing on the indicated lines. This will follow by making all the required permutations visible at nearby real shapes, even if these auxiliary shapes are outside the stated ranges.</p>
+<h2 id="section-3">3. A moving line through a fixed grid</h2>
+<span class="proof-anchor" id="ref-sec-line"></span>
+<p>Write \(W_n(x,N;a,b)={c}^{\underline{n}}H(x,N)\) before any diagonal cancellation. A useful identity is</p>
+<p><span class="proof-anchor" id="ref-eq-reflection"></span>\[W_n(a-x,a+b-N;a,b)=(-1)^n W_n(x,N;a,b).
+\tag{3.1}\]</p>
+<p>Indeed the polynomial also equals</p>
+<p><span class="proof-anchor" id="ref-eq-sample"></span>\[\sum_{j=0}^n(-1)^{n-j}\binom nj
+ {x}^{\underline{j}}{(N-x)}^{\underline{n-j}}
+ {(a-j)}^{\underline{n-j}}{(b-n+j)}^{\underline{j}}.
+\tag{3.2}\]</p>
+<p>For verification, expand the first two falling factorials by</p>
+<p>\[{x}^{\underline{j}}{(N-x)}^{\underline{n-j}}=
+ \sum_{l=j}^n(-1)^{l-j}\binom{n-j}{l-j}
+   {x}^{\underline{l}}{(N-l)}^{\underline{n-l}}.\]</p>
+<p>This is inclusion-exclusion on ordered samples of \(n\) distinct elements from \(N\), the first \(j\) in a subset of size \(x\), the others outside it. On collecting terms, use the rising-factorial convolution</p>
+<p>\[\sum_{j=0}^l\binom lj(a-l+1)_{l-j}(b-n+1)_j
+   =(a+b-n-l+2)_l={c}^{\underline{l}}.\]</p>
+<p>This gives <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a>. For integer populations of sizes \(a,b\), mark \(x,N-x\) elements respectively and let \(I_u\) be the indicator of a mark. Sum \(\prod_{i=1}^n(I_{u_i}-I_{v_i})\) over ordered lists of distinct \(u_i\) in the first population and distinct \(v_i\) in the second. Expanding gives <a href="hahn-cutoff-actions.html#ref-eq-sample">(3.2)</a>. Complementing the marks proves <a href="hahn-cutoff-actions.html#ref-eq-reflection">(3.1)</a> by polynomial identity. Interchanging populations also gives \(H(N-x,N;b,a)=(-1)^nH(x,N;a,b)\), proving the parity in <a href="hahn-cutoff-actions.html#ref-eq-fold">(1.3)</a>.</p>
+<p><strong class="proof-theorem">Lemma 4.</strong> <span class="proof-anchor" id="ref-lem-cross"></span> Fix \(b&gt;n-1\) or \(b&lt;0\), with \(n\ge2\). In the family</p>
+<p>\[a=n-2+t,\qquad N=n-1+(b-n+t)U\]</p>
+<p>the monic polynomial in \(x\) is analytic at \(t=0\). Its limit is</p>
+<p><span class="proof-anchor" id="ref-eq-grid"></span>\[{x}^{\underline{n-1}}(x-n+1+nU).
+\tag{3.3}\]</p>
+<p>At each of the \(n-1\) nodes \((x,U)=(i,(n-1-i)/n)\), \(0\le i\le n-2\), the partial derivative of the family with respect to \(t\) at \(t=0\) is nonzero.</p>
+<p><em>Proof.</em> Here \(c=b-1+t\). The last coefficient of the falling-factorial expansion is one and the coefficient at \(j=n-1\) is \(n(1-t)U\). In every earlier coefficient a factor \(b-n+t\) cancels from \(N-n+1\) against the last factor in \({c}^{\underline{n}}\). What remains has a factor \(t\) in the numerator. The denominator \({(b-1+t)}^{\underline{n-1}}\) is nonzero at zero. This proves the assertion about the limit even at \(b=n\).</p>
+<p>To analyze the nodes, put \(a_0=n-2\), \(U_i=(n-1-i)/n\), \(N_i=i+b(n-1-i)/n\). Directly from the terms with \(j\le i\) write</p>
+<p>\[\left.\partial_a W_n(i,N;a,b)\right|_{a=a_0}
+   ={(N-i)}^{\underline{n-i}}\,J_i(N,b)\]</p>
+<p>where</p>
+<p>\[\begin{aligned}
+ J_i(N,b)=\sum_{j=0}^i &amp;(-1)^{n-j-1}\binom nj
+  {i}^{\underline{j}}(n-2-j)!\\ [-1mm]
+ &amp;{}\cdot{(N-j)}^{\underline{i-j}}{(b-1)}^{\underline{j}}.
+\end{aligned}\]</p>
+<p>This has total degree at most \(i\). We claim that</p>
+<p><span class="proof-anchor" id="ref-eq-transverse"></span>\[J_i(N_i,b)=\mathrm{const}_i
+        \prod_{r=1}^{i}\big((i+1)b-nr\big),
+ \qquad \mathrm{const}_i\ne0 .
+\tag{3.4}\]</p>
+<p>For \(1\le r\le i\), put \(j_0=n-2-i\), \(M=j_0+r\). The point \((j_0,M)\) belongs to the integer grid of \(W_n\), by <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a>. Reflection <a href="hahn-cutoff-actions.html#ref-eq-reflection">(3.1)</a> gives the identity \(W_n(a-j_0,a+b-M;a,b)=0\) for all \(a,b\). Differentiate in \(a\) at \(a_0\). Since</p>
+<p>\[W_n(x,N;a_0,b)=
+ {(b-1)}^{\underline{n-1}}{x}^{\underline{n-1}}
+ \big((b-n)(x-n+1)+n(N-n+1)\big),\]</p>
+<p>the \(N\) derivative is zero at \(x=i\), and the \(x\) derivative there uses \(\partial_x{x}^{\underline{n-1}}|_{x=i}\ne0\). Thus</p>
+<p>\[{(b-r)}^{\underline{n-i}}\,J_i(b+i-r,b)=
+ -\left.\partial_x{x}^{\underline{n-1}}\right|_{x=i}
+ {(b-1)}^{\underline{n-1}}\big((i+1)b-nr\big).\]</p>
+<p>The left prefactor divides \({(b-1)}^{\underline{n-1}}\) as a polynomial, so we cancel it <em>before</em> setting \(b=nr/(i+1)\). At this value \(b+i-r=N_i\), giving the \(i\) required roots. At \(b=0\) the sum for \(J_i(i,0)\) is</p>
+<p>\[(-1)^{n-1}i!\sum_{j=0}^i\binom nj (n-2-j)!\,j!\ne0.\]</p>
+<p>This proves <a href="hahn-cutoff-actions.html#ref-eq-transverse">(3.4)</a>. Its largest possible zero is \(ni/(i+1)\le n-n/(n-1)&lt;n-1\).</p>
+<p>In the coordinates of the lemma the required derivative at the node equals</p>
+<p><span class="proof-anchor" id="ref-eq-nodederiv"></span>\[\frac{U_i}{{(b-1)}^{\underline{n-1}}}\,
+  \prod_{j=i}^{n-2}(N_i-j)\,J_i(N_i,b).
+\tag{3.5}\]</p>
+<p>This follows by cancellation as above at \(x=i\), where every term with \(j\le i\) has a factor \(t\). If \(b&lt;0\) then \(N_i&lt;i\). If \(b&gt;n-1\) then \(N_i&gt;n-2\), since \(N_i=n-1+(b-n)U_i\) and \(0&lt;U_i&lt;1\). Hence <a href="hahn-cutoff-actions.html#ref-eq-nodederiv">(3.5)</a> is nonzero. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Proposition 5.</strong> <span class="proof-anchor" id="ref-prop-gen"></span> At every fixed \(b\) in Lemma <a href="hahn-cutoff-actions.html#ref-lem-cross">4</a>, the polynomial \(\mathcal E(a,b)\) for the unfolded polynomial is nonzero as a polynomial in \(a\).</p>
+<p><em>Proof.</em> Take disjoint small closed discs in \(U\) about the \(U_i\) of Lemma <a href="hahn-cutoff-actions.html#ref-lem-cross">4</a>, avoiding the split point \(0\). At \(t=0\) there is exactly one double root at the center of each disc, all other roots being simple there. The isolated two-root factor is analytic in \(U,t\) near the center by separation of the roots, or by the implicit function theorem for coprime monic factors. Its discriminant \(D_i\) at \(t=0\) is \(n^2(U-U_i)^2\). At the node \(\partial_tD_i\ne0\) since in the coordinate \(x-i\) the quadratic has both lower coefficients zero and the derivative of its constant term is nonzero by <a href="hahn-cutoff-actions.html#ref-eq-nodederiv">(3.5)</a>. Thus the discriminant curve is \(t=\psi(U)\) with a zero of order two. For every sufficiently small nonzero real \(t\) there are two simple branch points in this disc, each interchanging the same two sheets. Shrinking the discs if needed keeps the remaining roots separate there.</p>
+<p>Connect the split point to the boundary of each disc along a fixed path avoiding the discs' interiors. On these paths all branches at \(t=0\) are distinct. Compactness and continuation therefore identify the colliding sheets at small \(t\) with the constant branch \(i\) and the moving branch \(n-1-nU\), labelled \(n-1\) at zero. The group contains every transposition \((i,n-1)\), so it is symmetric. Each small real \(t\ne0\) can be chosen with \(b-n+t\ne0\) and all denominators nonzero. These auxiliary parameters have the required real split fiber, hence <a href="hahn-cutoff-actions.html#ref-eq-exception">(2.3)</a> does not vanish identically on the line. <span class="proof-end" aria-label="End of proof">□</span></p>
+<h2 id="section-4">4. A different degeneration on the diagonal</h2>
+<p><strong class="proof-theorem">Lemma 6.</strong> <span class="proof-anchor" id="ref-lem-osc"></span> Each of the degree-\(m\) polynomials</p>
+<p>\[g(Z)=\prod_{j=1}^m\big(Z-(j-\eta)^2\big),
+ \qquad\eta=0,\tfrac12 ,\]</p>
+<p>has group \(S_m\) in the pencil \(g(Z)-U\) over \({\mathbb C}(U)\).</p>
+<p><em>Proof.</em> It suffices to consider \(m\ge2\). The \(m-1\) critical points are real, simple and lie one between each successive pair of zeros. Use the increasing order of the roots at \(U=0\) as labels. At each distinct critical value \(w\) there is a group element equal to the product of \((i,i+1)\) over the intervals whose extremum has value \(w\). Indeed, from zero go along the real segment to \(w\), taking small detours around earlier critical values, circle \(w\) and return along the same path. Each of the two real inverse branches in a target interval remains simple up to \(w\), including at earlier critical values of other branches. The detours do not change its continuation. All local ramification at \(w\) is simple and the other sheets there are fixed. The displayed transpositions have disjoint support.</p>
+<p>It remains to show the last interval has a unique critical value. Put \(f(x)=g(x^2)\) for \(x&gt;0\). In the half-integral case</p>
+<p>\[\left|\frac{f(x+1)}{f(x)}\right|
+       =\frac{x+m+1/2}{m-1/2-x}&gt;1,\qquad 0&lt;x&lt;m-1/2 ,\]</p>
+<p>away from zeros. Thus the absolute heights strictly increase. In the integral case the corresponding ratio is</p>
+<p>\[R(x)=\frac{x+m+1}{m-x}\,\frac{x}{x+1},
+ \qquad 0&lt;x&lt;m.\]</p>
+<p>It is strictly increasing. For \(m\ge3\) and \(0&lt;s&lt;1\),</p>
+<p>\[\prod_{j=1}^{m-2}R(j+s)&gt;
+ \prod_{j=1}^{m-2}R(j)
+   =\frac{\binom{2m-1}{m-2}}{(m-1)^2}&gt;1 .\]</p>
+<p>To verify the last inequality, at \(m=3\) the ratio is \(5/4\) and the quotient of successive ratios is \(2(2m+1)(m-1)/(m(m+2))&gt;1\) for \(m\ge3\). The sequence \(|f(j+s)|\), \(1\le j\le m-1\), has increasing ratios, so its maximum is at one of its ends and strictly larger at the last. Taking \(s\) at each earlier maximum proves strict domination by the final interval. The case \(m=2\) is immediate.</p>
+<p>Consequently \((m-1,m)\) belongs to the group. Suppose that the group already contains the symmetric group on \(i+1,\ldots,m\), where \(i\le m-2\). The product for the critical value on interval \(i\) takes \(i+1\) to \(i\) and \(i+2\) to a point in \(i+1,\ldots,m\). Conjugating \((i+1,i+2)\) enlarges the symmetric group by one letter. This proves the lemma even if critical values coincide among the earlier intervals. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p><strong class="proof-theorem">Proposition 7.</strong> <span class="proof-anchor" id="ref-prop-fold"></span> For \(n=2m+\epsilon\ge2\) the polynomial \(\mathcal E\) of <a href="hahn-cutoff-actions.html#ref-eq-exception">(2.3)</a> for the fold is nonzero on the equal-shape line.</p>
+<p><em>Proof.</em> Use the one-parameter degeneration</p>
+<p>\[a=b=(n-1+\epsilon+t)/2,\qquad N=n-1+tU,\qquad c=\epsilon+t.\]</p>
+<p>Here \(a\) tends to a nonintegral half-integer. Each term with \(j&lt;n\) in <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> contains the factor \(tU\) in the numerator, cancelling the simple zero of \({c}^{\underline{n}}\). At \(t=0\) the terms \(j&gt;\epsilon\) below the leading term vanish, by \({c}^{\underline{j}}\). The terms \(0\le j\le\epsilon\) in the limit give a polynomial of degree exactly \(\epsilon\) in \(x\), multiplied by \(U\), because the coefficient from \(j=\epsilon\) is nonzero. Its parity in \(X=x-N/2\) agrees with \(\epsilon\). Consequently the folded limit is</p>
+<p>\[g(Z)+\kappa U,\qquad \kappa\ne0,\qquad
+ \eta=(1-\epsilon)/2,\]</p>
+<p>with \(g\) from Lemma <a href="hahn-cutoff-actions.html#ref-lem-osc">6</a>. Fix finitely many based loops in \(U\) avoiding the branch locus of the limit and generating the monodromy. All roots along those loops stay separate for sufficiently small \(t\), and continuation gives the same permutations since the split labels are unchanged. Thus \(G=S_m\) for all sufficiently small nonzero real \(t\). This proves the claim. <span class="proof-end" aria-label="End of proof">□</span></p>
+<p>Propositions <a href="hahn-cutoff-actions.html#ref-prop-gen">5</a> and <a href="hahn-cutoff-actions.html#ref-prop-fold">7</a> prove both exceptional-set bounds in Theorem <a href="hahn-cutoff-actions.html#ref-th-main">1</a>. In particular for each allowed integer \(\ell_2\) the complete list of possible nonmaximal unequal integer shapes \(\ell_1\) may be obtained by taking the integral roots in range of a single univariate polynomial. The same is true on the equal-shape line.</p>
+<p><strong>A small-degree illustration.</strong> In degree three the center of the cutoff symmetry is \(N=(a+b)/2\), by <a href="hahn-cutoff-actions.html#ref-eq-reflection">(3.1)</a>. Translate \(x\) by its mean root and put \(V=N-(a+b)/2\). The resulting cubic has the form</p>
+<p>\[X^3+(uV^2+w)X+V(sV^2+t).\]</p>
+<p>Its discriminant is even in \(V\) and has degree six because the leading slopes of the Hahn polynomial are distinct, as shown below. At \(V=0\) the cubic has three distinct roots, since the two off-diagonal products there are nonzero of the same sign. Thus this discriminant is not a square. Indeed a polynomial square root would have to be even since the constant is nonzero, whereas its degree would be three. At unequal shapes the transitivity proved below gives \(S_3\). The same parity argument in degree \(n\) applies whenever \(n\equiv2,3\bmod4\) and the middle fiber is separable.</p>
+<h2 id="section-5">5. Transitivity and the simple fibers</h2>
+<span class="proof-anchor" id="ref-sec-trans"></span>
+<p>We include proofs of the inputs from [<a href="hahn-cutoff-actions.html#source-4">4</a>, <a href="hahn-cutoff-actions.html#source-5">5</a>, <a href="hahn-cutoff-actions.html#source-6">6</a>, <a href="hahn-cutoff-actions.html#source-7">7</a>], since they explain the extension in the negative-parameter range and the origin of the independent rotations. A useful criterion from [<a href="hahn-cutoff-actions.html#source-4">4</a>] is as follows. If one connected branch of simple roots of a bivariate polynomial of total degree \(m\) passes, possibly in its closure, through \(m\) distinct points of a line which is not a component, that polynomial is irreducible. The branch belongs to a single irreducible factor by local uniqueness at simple roots. By restriction to the line this factor has degree at least \(m\).</p>
+<h3 id="section-5-1">5.1. The recurrence and the middle fiber</h3>
+<p>Let \(S=\alpha+\beta\), \(D=\alpha-\beta\). The monic tridiagonal recurrence for the Hahn polynomial has diagonal and consecutive off-diagonal products</p>
+<p>\[\begin{aligned}
+ b_0&amp;=\frac{N(\alpha+1)}{S+2},\\
+ b_j&amp;=\frac N2-\frac D4+
+ \frac{DS(2N+S+2)}{4(S+2j)(S+2j+2)}\quad(j\ge1),\\
+ \gamma_1&amp;=\frac{N(\alpha+1)(\beta+1)(N+S+2)}
+ {(S+2)^2(S+3)},\\
+ \gamma_j&amp;=\frac{j(N-j+1)(S+j)(\alpha+j)(\beta+j)(S+N+j+1)}
+ {(S+2j-1)(S+2j)^2(S+2j+1)}
+ \quad(2\le j&lt;n).
+\end{aligned}\]</p>
+<p>Here the determinant of the leading \((j+1)\)-square block in \(xI-J\) is \((x-b_j)H_j-\gamma_j H_{j-1}\), with \(H_0=1\). In [<a href="hahn-cutoff-actions.html#source-2">2</a>, 18.22.2 and 18.22.3], the monic recurrence has \(b_j=A_j+C_j\) and \(\gamma_j=A_{j-1} C_j\). Rational continuation and cancellation at the first indices give the displayed formulas. For the additional diagonal range, use instead \(b_j=N/2\) and</p>
+<p><span class="proof-anchor" id="ref-eq-beta"></span>\[\gamma_j=\frac{j(j+2r)(N-j+1)(N+j+2r+1)}
+ {4(2j+2r-1)(2j+2r+1)},\qquad r=\alpha=\beta,
+\tag{5.1}\]</p>
+<p>with \(\gamma_1=N(N+2r+2)/(4(2r+3))\) at the first index.</p>
+<p>At \(N=(a+b)/2\) all diagonal entries coincide. In <a href="hahn-cutoff-actions.html#ref-eq-regions">(1.2)</a> the products \(\gamma_j\) are strictly positive for \(a,b&gt;n-1\), strictly negative for \(a,b&lt;0\). In the latter case translate by the common diagonal and multiply the spectral variable by \(i=\sqrt{-1}\). In either case the resulting matrix is similar up to scalar to a symmetric tridiagonal matrix with nonzero adjacent entries, so has simple spectrum. Indeed the recurrence determines an eigenvector by its first entry. For the leading slopes, the monic limit of \(H(NZ,N)/N^n\) is a scalar times the Jacobi polynomial \(P_n^{(\alpha,\beta)}(1-2Z)\) by <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> and the terminating Jacobi sum [<a href="hahn-cutoff-actions.html#source-2">2</a>, §18.5]. Neither endpoint vanishes since \({a}^{\underline{n}}{b}^{\underline{n}}\ne0\). Any other multiple zero would give the trivial solution of the Jacobi differential equation by uniqueness [<a href="hahn-cutoff-actions.html#source-2">2</a>, §18.8]. Thus the slopes are distinct and nonzero. In the additional diagonal range the same conclusion for the centered noncentral slopes follows from <a href="hahn-cutoff-actions.html#ref-eq-beta">(5.1)</a>, since the leading coefficients of \(N^2\) have one strict sign.</p>
+<h3 id="section-5-2">5.2. Unequal shapes</h3>
+<p>Suppose \(n\ge2\). By interchanging populations, arrange \(D&lt;0\) for \(a,b&lt;0\) and \(D&gt;0\) for \(a,b&gt;n-1\). For real \(0&lt;N&lt;n-1\) nonintegral the products \(\gamma_j\) are positive for \(j\le q=\lceil N\rceil\) and negative thereafter. In the negative-parameter range \(S&lt;-2n\), so all signs in the last formula are strict. We have \(b_j&gt;b_0\) for \(j&gt;0\). Indeed for \(S\ne0\) the successive differences are</p>
+<p>\[b_{j+1}-b_j=
+ -\frac{DS(2N+S+2)}{(S+2j)(S+2j+2)(S+2j+4)}
+ \quad(0\le j&lt;n-1).\]</p>
+<p>They are positive for \(S&gt;0\) and \(S&lt;-2n\). At \(S=0\) the first difference is positive and the rest zero. When \(-2&lt;S&lt;0\), write \(\delta=-S\), \(\lambda=-D/(S+2)\in(0,1)\), \(E=\lambda(2N+S+2)/4\). Then</p>
+<p><span class="proof-anchor" id="ref-eq-range"></span>\[d_j=b_j-b_0=E\left(1+\frac{\delta(2-\delta)}
+ {(2j-\delta)(2j+2-\delta)}\right),\qquad
+ E\le d_j\le d_1=\frac{4E}{4-\delta}&lt;2E\quad(j\ge1).
+\tag{5.2}\]</p>
+<p>We show that the smallest real eigenvalue is simple. At \(x=b_0-t\) put \(u_j=t+d_j\), \(d_0=0\), and use the backward pivots</p>
+<p>\[p_{n-1}=u_{n-1},\qquad p_j=u_j-\gamma_{j+1}/p_{j+1}.\]</p>
+<p>They are positive for large \(t\). On the common positivity interval \((\tau,\infty)\) issuing from infinity, for \(1\le j\le q\) one has \(p_j&gt;\gamma_j/u_{j-1}\). Hence \(\tau&gt;0\), since otherwise \(p_1\) would be unbounded near zero, whereas \(p_1\le u_1\) if \(q&gt;1\) and \(p_1\) is a regular positive tail pivot if \(q=1\). At \(\tau\) all pivots except \(p_0\) are positive and finite, by these bounds and backward substitution. Thus \(p_0(\tau)=0\). The product of the pivots is \(\det(J-xI)\), so this is the smallest real root.</p>
+<p>For a nondecreasing diagonal put \(W_j=u_j\) and otherwise put \(W_j=t+E\) for every \(j\). On the tail \(j\ge q\),</p>
+<p>\[-p_j&lt;W_jp'_j\le p_j .\]</p>
+<p>Indeed \(W_j\le u_j\) and \(W_j\le W_{j+1}\) there. For \(p_j=u_j+a'/p_{j+1}\) with \(a'&gt;0\), the term arising from differentiating the reciprocal has absolute value at most \(a'/p_{j+1}\) after multiplication by \(W_j\). At the first subtraction, evaluated at \(\tau\), this yields</p>
+<p>\[p'_{q-1}&gt;1-\frac{u_{q-1}-p_{q-1}}{W_q}.\]</p>
+<p>The right side is nonnegative unless <a href="hahn-cutoff-actions.html#ref-eq-range">(5.2)</a> holds, \(q\ge2\) and \(p_{q-1}&lt;d_{q-1}-E\). In that case put \(W=t+E\). Since \(t p_1=\gamma_1\) and \(p_1&lt;u_1&lt;t+2E\), we have</p>
+<p>\[W^2\ge\gamma_1+E^2
+ =\frac{N(N+S+2)(1-\lambda^2)}{4(S+3)}
+    +\frac{\lambda^2(2N+S+2)^2}{16}
+ &gt;N^2/12.\]</p>
+<p>The inequalities \((\alpha+q)(\beta+q)\le(2q-\delta)^2/4\) and \(3q(q-\delta)\le(2q-\delta)^2-1\) give</p>
+<p>\[\gamma_q\le((N+1)^2-q^2)/12&lt;N^2/6&lt;2W^2 .\]</p>
+<p>Thus \(p_q&lt;\gamma_q/W&lt;2W\). If \(q=n-1\) its derivative is one. Otherwise the tail estimate at \(q+1\) gives \(p'_q\ge1-(p_q-u_q)/W&gt;0\). In all cases \(p'_{q-1}&gt;0\), and every earlier subtraction then gives a strictly positive derivative. In particular \(p'_0(\tau)&gt;0\).</p>
+<p>At every integer \(M\) from \(0\) to \(n-1\), the determinant splits as the grid \(0,\ldots,M\) and a tail, since \(\gamma_{M+1}=0\) when the tail is present. The grid factor follows from <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> in degree \(M+1\). In the tail the diagonal is positive and all off-diagonal products are negative. After diagonal similarity its off-diagonal part is skew-symmetric, so every eigenvalue has positive real part by taking the Hermitian part of the eigenvector equation. Thus zero is the simple smallest real root at each grid. The smallest real root varies continuously throughout the interval. Indeed its local simple continuation is an upper bound for the nearby smallest real root, while every limit must be a root at the limiting parameter and hence at least the smallest real root there. The connected branch now meets \(x=0\) at \(n\) distinct points and \(H(0,N)\) is a nonzero multiple of \({N}^{\underline{n}}\). The line criterion proves irreducibility and transitivity.</p>
+<p><strong>An unramified second grid.</strong> Following [<a href="hahn-cutoff-actions.html#source-6">6</a>], put \(L=2n+S\) and arrange \(D/L&lt;0\). At \(N=n-2\) the single tail root is</p>
+<p>\[c_0=(n-2)/2-nD/(2L)=n-1-t,\qquad
+ t=n(n+\alpha)/L\in(0,n/2).\]</p>
+<p>This fiber is squarefree unless \(t\) is integral. In the latter case \(n\ge3\). At \(N=n-3\), substitution of \(\alpha=tL/n-n\), \(\beta=(n-t)L/n-n\) into the recurrence gives</p>
+<p>\[(b_{n-1}-b_{n-2})^2+4\gamma_{n-1}
+   =1-\frac{4t(n-t)(L-n)}{n(L-1)}.\]</p>
+<p>Here \(L&lt;0\) or \(L&gt;2n\), the latter since \(tL=n(n+\alpha)&gt;n(n-1)\) and \(t\le(n-1)/2\). Hence \((L-n)/(L-1)&gt;1/2\) and the discriminant is negative. The two tail roots are distinct and disjoint from the grid. For either orientation we have obtained a simple fiber at \(T\ne0\) with a single zero root of order one by \(H(0,N)\).</p>
+<h3 id="section-5-3">5.3. Equal shapes</h3>
+<p>Put \(X=x-N/2\), \(n=2d+\epsilon\). For \(0&lt;N&lt;n-1\) nonintegral, the signs of the nonzero \(\gamma_j\) in <a href="hahn-cutoff-actions.html#ref-eq-beta">(5.1)</a> change at most once. This uses \(r&gt;-1\) or \(r&lt;1/2-n\). For the latter inequality the coefficient of \(N^2\) is negative and \(N+j+2r+1&lt;0\) for \(j&lt;n\) on this interval.</p>
+<p>For completeness, reorder the zero-diagonal tridiagonal matrix with superdiagonal one and subdiagonal \(\gamma_j\) by parity of positions. With off-diagonal blocks \(U,V\), the squared matrices \(UV,VU\) are tridiagonal with superdiagonal one and respective subdiagonals</p>
+<p>\[\gamma_1\gamma_2,\gamma_3\gamma_4,\ldots
+ \qquad\text{and}\qquad
+ \gamma_2\gamma_3,\gamma_4\gamma_5,\ldots .\]</p>
+<p>At least one list is strictly positive throughout. Its matrix therefore has distinct real eigenvalues. The block determinant identity identifies the two characteristic polynomials as \(P\) and \(Z^\epsilon P\). Thus \(P\) has distinct real roots. At integer \(0\le M\le n-1\) the centered grid \(j-M/2\) for \(0\le j\le M\) separates from a tail whose roots are simple and purely imaginary, by the same tridiagonal argument after rotation. The grid identity follows by rational continuation in \(r\) where necessary. Only zero can be shared, and after folding all roots are simple. Exactly \(\lfloor(M+1)/2\rfloor\) folded roots are positive, with largest \(M^2/4\) when \(M\ge1\).</p>
+<p>The continuous largest folded branch therefore meets \(Z=N^2/4\) at \(M=1,\ldots,n-1\), and also at \(M=0\) if \(n\) is even. The restriction \(P(N^2/4,T)\) is nonzero. Indeed by reflection and <a href="hahn-cutoff-actions.html#ref-eq-main">(1.1)</a> it is proportional to \({N}^{\underline{n}}/N^\epsilon\), with nonzero factor since \({a}^{\underline{n}}/{c}^{\underline{n}}\) stays nonzero under the diagonal cancellation. A proper factor of \(P\) of \(Z\)-degree \(l\) has weight at most \(2l\) by additivity of weight and monicity of both factors. It cannot meet this parabola at \(2d\) distinct points. This proves transitivity of \(G\) on the folded roots.</p>
+<p>We still need one simple zero of a single folded root away from \(T=0\). In even degree \(P(0,T)=(-1)^d\prod_{i=1}^d\gamma_{2i-1}\) by the recurrence, so \(N=0\) works. In odd degree \(P(0,T)\) has opposite signs at \(M=2i\) and \(M=2i+1\) for \(0\le i&lt;d\). Thus there is a zero in every interval \((2i,2i+1)\). Reflection \(N\mapsto-N-2r-2\) in <a href="hahn-cutoff-actions.html#ref-eq-beta">(5.1)</a> gives \(d\) further distinct zeros outside these intervals. Indeed it sends \([0,n-2]\) below zero or above \(n-1\) respectively. As the degree is at most \(2d\) all these zeros are simple. At the first such crossing exactly one folded root is zero and the others are simple.</p>
+<h3 id="section-5-4">5.4. Consequences for powers</h3>
+<p>The splitting field of \(P\) is unramified at \(T=0\) and the base change \(Y^v=T\) is totally ramified there. The geometric group on the original labels is therefore unchanged. Alternatively one can substitute \(T=Y^v\) throughout the Laurent series and use the distinct residues of powers \(1,Y,\ldots,Y^{v-1}\) modulo \(v\) for linear disjointness. At the simple fiber just proved in either case the base change is unramified. After adjoining \(k\)th roots of the base roots divided by \(A\) or \(A^2\), all unit branches have \(k\)th roots locally over complex constants. The single branch of valuation one produces a full \(k\)-cycle in one block by Eisenstein and tame inertia. By transitivity there is a full rotation on each block independently. This gives the geometric group of Theorem <a href="hahn-cutoff-actions.html#ref-th-powers">2</a> and, for \(k=2\) on the fold, the sign kernel in Theorem <a href="hahn-cutoff-actions.html#ref-th-main">1</a>. The arithmetic splitting field contains the \(k\)th roots of unity as ratios. Over \(K_0(\zeta_k)\) its degree is bounded above by \(k^d|G|\) and already reaches this value over complex constants. Regularity over \(K_0(\zeta_k)\) and the stated arithmetic action follow. This proves Theorem <a href="hahn-cutoff-actions.html#ref-th-powers">2</a>.</p>
+<h2 id="section-6">6. Every affine shift and the field of constants</h2>
+<span class="proof-anchor" id="ref-sec-shift"></span>
+<p>The following rule works at every shift, even if several branches meet the chosen value at the same cutoff. We state it so that the size of a series calculation for a single relation does not increase with either power exponent.</p>
+<h3 id="section-6-1">6.1. Unpowered input and labels</h3>
+<p>Let \(f(Z,T)\) be one of the following monic polynomials of degree \(m\).</p>
+<ul>
+<li>
+<p>At unequal shapes take \(H(Z,n-1+T)\).</p>
+</li>
+<li>
+<p>At equal shapes take \(P(Z^2,T)\) or \(Z^\epsilon P(Z^2,T)\). For the uncentered variant one may also take \(H(Z,n-1+T)\) itself, by translating the labels by \(N/2\).</p>
+</li>
+</ul>
+<p>Consider \(f(A X^u+B,Y^v)\), where \(A,B\in{\mathbb C}\), \(A\ne0\) and \(u,v\ge1\). If a root of \(f\) is identically \(B\), remove this linear factor first and decrease \(m\) accordingly. It contributes only the fixed zero of multiplicity \(u\). If \(m=0\) the answer is trivial. All remaining roots are written \(x_i(T)\), \(1\le i\le m\), with labels from the split fiber. Let \(H_0\le S_m\) denote their group, given by Theorem <a href="hahn-cutoff-actions.html#ref-th-main">1</a> with any central root fixed. Its splitting field \(L/K(T)\) is regular. The polynomial \(f\) has total degree at most \(m\) and the branches have pole order at most one at infinity in the scale \(v_\infty(T)=-1\).</p>
+<p>Put \(K_0=K(A,B)\) and \(K'=K_0(\zeta_u)\). Over \(K_0[[T]]\) write</p>
+<p>\[a_i=(x_i-B)/A=c_i T^{\lambda_i} U_i(T),\qquad
+ U_i(0)=1,\quad c_i\ne0,\quad \lambda_i\ge0.\]</p>
+<p>The sum of the \(\lambda_i\) is at most \(m\), by evaluating \(f(B,T)\). Fix \(\xi_i^u=c_i\) and put \(h_i=U_i^{1/u}\) with constant term one. Use the following labels in power series with fractional powers of \(Y\):</p>
+<p><span class="proof-anchor" id="ref-eq-labels"></span>\[(i,j)\longleftrightarrow \zeta_u^j w_i,\qquad
+ w_i=\xi_iY^{v\lambda_i/u} h_i(Y^v),\qquad j\in{\mathbb Z}/u{\mathbb Z} .
+\tag{6.1}\]</p>
+<p>For \(e\in({\mathbb Z}/u{\mathbb Z})^m\) take representatives \(0\le e_i&lt;u\) and put</p>
+<p>\[\lambda_e=\sum_i e_i\lambda_i,\quad
+ \xi_e=\prod_i \xi_i^{e_i},\quad C_e=\xi_e^u,\quad
+ h_e=\prod_i h_i^{e_i}.\]</p>
+<p>Thus \(h_e^u=T^{-\lambda_e}\prod_i a_i^{e_i}/C_e\). Write \((\sigma e)_{\sigma i}=e_i\).</p>
+<h3 id="section-6-2">6.2. The linear test for a relation</h3>
+<p>Form the polynomial \(\mathcal D=\prod_i f_Z(X_i,T)\) of degree at most \(D_0=m(m-1)\) and write \(\mathbf x=(x_1,\ldots,x_m)\). For \(\sigma\in H_0\) set \(q_\sigma=(\lambda_{\sigma e}-\lambda_e)/u\). If any \(q_\sigma\) is nonintegral, declare the system insoluble. Otherwise \(|q_\sigma|\le m\). Seek coefficients \(d_{\sigma,e}\in K_0\) with \(d_{1,e}=1\) and a polynomial \(Q\) over \(K_0\) in \(T,X_1,\ldots,X_m\) of total degree at most \(D_0+2m\) satisfying</p>
+<p><span class="proof-anchor" id="ref-eq-jets"></span>\[Q((x_{\sigma i})_i,T)\equiv
+ d_{\sigma,e}\,\mathcal D(\mathbf x,T)\,T^{m+q_\sigma} h_{\sigma e}(T)
+   \pmod{T^{3m^2+1}}
+ \quad(\sigma\in H_0).
+\tag{6.2}\]</p>
+<p>This is a simultaneous linear system for \(Q\) and the \(d_{\sigma,e}\). Series of the \(x_i\) through order \(3m^2+m\) suffice to implement it, including the divisions by \(T^{\lambda_i}\). Define two sets</p>
+<p><span class="proof-anchor" id="ref-eq-geo"></span><span class="proof-anchor" id="ref-eq-ari"></span>\[\begin{aligned}
+ \mathcal R&amp;=\{e:\ u\mid v\lambda_e
+                    \ \text{and the system is soluble}\},
+                    \qquad \text{(6.3)}\\
+ \mathcal R_0&amp;=\{e\in\mathcal R:\ \xi_e\in K'\}.
+                    \qquad \text{(6.4)}
+\end{aligned}\]</p>
+<p>For \(e\in\mathcal R\) the scalars \(d_{\sigma,e}\) are unique and nonzero, as proved below.</p>
+<p><strong class="proof-theorem">Theorem 8.</strong> <span class="proof-anchor" id="ref-th-shift"></span> The geometric group over \({\mathbb C}(Y)\) consists of exactly the maps</p>
+<p>\[(i,j)\longmapsto(\sigma i,j+t_i),\qquad
+ \sigma\in H_0,\quad t\in({\mathbb Z}/u{\mathbb Z})^m,\]</p>
+<p>such that</p>
+<p><span class="proof-anchor" id="ref-eq-geomaction"></span>\[\zeta_u^{\sum_i e_it_i}
+    =d_{\sigma,e}\,\xi_e/\xi_{\sigma e}
+          \qquad(e\in\mathcal R).
+\tag{6.5}\]</p>
+<p>Its order is \(|H_0|u^m/|\mathcal R|\). The arithmetic group over \(K_0(Y)\) consists of the maps</p>
+<p>\[(i,j)\longmapsto(\sigma i,\chi(\gamma)j+t_i),\qquad
+ \sigma\in H_0,\quad \gamma\in{\operatorname{Gal}}(K'/K_0),\]</p>
+<p>where \(\gamma(\zeta_u)=\zeta_u^{\chi(\gamma)}\) and</p>
+<p><span class="proof-anchor" id="ref-eq-arithaction"></span>\[\zeta_u^{\sum_i e_it_i}
+    =d_{\sigma,e}\,\gamma(\xi_e)/\xi_{\sigma e}
+          \qquad(e\in\mathcal R_0).
+\tag{6.6}\]</p>
+<p>Its order is \(|H_0|[K':K_0]u^m/|\mathcal R_0|\) and its constant field is \(K'(\xi_e:e\in\mathcal R)\).</p>
+<p>The only auxiliary field tests concern constants, namely roots of unity, \(u\)th roots of the explicitly given \(C_e\), and the chosen \(\xi_i\). Over complex constants only <a href="hahn-cutoff-actions.html#ref-eq-jets">(6.2)</a> and integer divisibilities are required to find the relations. The geometric and arithmetic orbits give all factor degrees on the remaining roots. If a constant linear factor was removed, restore its root \(0\) with multiplicity \(u\).</p>
+<h3 id="section-6-3">6.3. Proof of the test</h3>
+<p>We claim <a href="hahn-cutoff-actions.html#ref-eq-jets">(6.2)</a> is equivalent to \(h_e\in L{\mathbb C}\), where \(L{\mathbb C}\) denotes the compositum with complex constants. For necessity, suppose \(h_e\in L{\mathbb C}\). The element \(T^m h_e\) is integral over \({\mathbb C}[T]\), since \(\lambda_e\le(u-1)m\) and the \(a_i\) are integral. Its pole order at infinity is at most \(2m\). Interpolate by</p>
+<p>\[\widehat Q(\mathbf X,T)=
+ \sum_{\sigma\in H_0}\sigma(T^m h_e)
+    \prod_{j=1}^m\frac{f(X_j,T)}{X_j-x_{\sigma j}} .\]</p>
+<p>Each quotient is polynomial in \(X_j\). The result has coefficients fixed by \(H_0\), integral at finite points and of total degree at most \(D_0+2m\) by the pole bound, counting the powers of \(\mathbf X\) as in Lemma <a href="hahn-cutoff-actions.html#ref-lem-orbit">3</a>. On the tuple \((x_{\sigma i})_i\) only the \(\sigma\) term survives. Taking \(u\)th powers gives</p>
+<p>\[\sigma(h_e)^u=(C_{\sigma e}/C_e)
+         T^{\lambda_{\sigma e}-\lambda_e}h_{\sigma e}^u .\]</p>
+<p>The left side is the \(u\)th power of an ordinary Laurent series. Consequently \(q_\sigma\) is integral and \(\sigma(h_e)=d_{\sigma,e} T^{q_\sigma}h_{\sigma e}\) for a constant \(d_{\sigma,e}\ne0\), with \(d_{1,e}=1\). Thus there is a solution over \({\mathbb C}\), and a linear system over \(K_0\) soluble over \({\mathbb C}\) is soluble over \(K_0\).</p>
+<p>For sufficiency let \(\Pi=\prod_i a_i\) as a polynomial in the indeterminates \(X_i\) by putting \(a_i=(X_i-B)/A\). Use</p>
+<p>\[\partial=\mathcal D\partial_T
+ -\sum_i f_T(X_i,T)\prod_{j\ne i} f_Z(X_j,T)\,\partial_{X_i}.\]</p>
+<p>This raises total degree by at most \(D_0-1\) and acts as \(\mathcal D\) times differentiation on the branches. The logarithmic derivative of \(\mathcal D T^m h_e\) gives the polynomial expression</p>
+<p>\[\begin{aligned}
+ C={}&amp;u T\Pi\mathcal D\,\partial Q\\
+ &amp;-Q\left((um-\lambda_e)\Pi\mathcal D\,\partial T
+   +uT\Pi\,\partial\mathcal D
+   +T\mathcal D\sum_i e_i(\Pi/a_i)\partial a_i\right).
+\end{aligned}\]</p>
+<p>Its total degree is at most \(3D_0+3m=3m^2\). Upon evaluation at each tuple \((x_{\sigma i})_i\), substituting the right side of <a href="hahn-cutoff-actions.html#ref-eq-jets">(6.2)</a> for \(Q\) and its corresponding derivative makes \(C\) zero. Indeed \(u(m+q_\sigma)-\lambda_{\sigma e}=um-\lambda_e\). Hence the congruence suffices to give vanishing to order at least \(3m^2+1\), the possible loss from differentiation being offset by \(T\). Take the sum over \(\sigma\in H_0\) of</p>
+<p>\[C((x_{\sigma i})_i,T)\,\overline C((x_{\sigma i})_i,T),\]</p>
+<p>where the bar conjugates coefficients and the \(x_i\) have real series coefficients. As before this is a polynomial, invariant under \(H_0\), of degree at most \(6m^2\) and order at least \(6m^2+2\). Thus the sum is zero. The first nonzero coefficient would be a sum of absolute squares, so every term is zero. On the identity tuple it follows by logarithmic differentiation that \(Q(\mathbf x,T)/(\mathcal D(\mathbf x,T)T^m h_e)\) is constant. The jet condition with \(d_{1,e}=1\) makes the constant one. Consequently \(h_e\in LK_0\subset L{\mathbb C}\). Applying each \(\sigma\) now gives the exact formula</p>
+<p>\[\sigma(h_e)=d_{\sigma,e} T^{q_\sigma}h_{\sigma e},\]</p>
+<p>since the leading coefficient in <a href="hahn-cutoff-actions.html#ref-eq-jets">(6.2)</a> determines the multiple uniquely and \(m+q_\sigma\le2m\le3m^2\). This proves the test, including descent to \(LK_0\) and the assertions about its scalars.</p>
+<h3 id="section-6-4">6.4. Recovering all lifts</h3>
+<p>Let \(M=L{\mathbb C}(Y)\) with \(T=Y^v\), and first work geometrically. In the field of <a href="hahn-cutoff-actions.html#ref-eq-labels">(6.1)</a>,</p>
+<p>\[w^e=\prod_iw_i^{e_i}=\xi_e Y^{v\lambda_e/u}h_e(T).\]</p>
+<p>Thus \(w^e\in M\) forces \(u\mid v\lambda_e\) by the integral order at the split fiber. After division by the prefactor, \(h_e\) is fixed by \(Y\mapsto\zeta_v Y\) over \(L{\mathbb C}\), since its series has only powers of \(T\). This action on \(M\) has order \(v\) by total ramification, so \(h_e\in L{\mathbb C}\). Conversely these conditions suffice. This proves <a href="hahn-cutoff-actions.html#ref-eq-geo">(6.3)</a> is precisely the full group of relations. Over \(M_0=LK'(Y)\) the same expression lies in \(M_0\) exactly when \(e\in\mathcal R\) and \(\xi_e\in K'\), by the leading coefficient at the split fiber and the descent just proved. This gives <a href="hahn-cutoff-actions.html#ref-eq-ari">(6.4)</a>. These sets are subgroups modulo \(u\), because changing a representative only multiplies \(w^e\) by a product of base elements.</p>
+<p>The splitting field contains every \(x_i\), and also \(\mu_u\) by taking ratios in one block. Its group over the appropriate base \(M\) or \(M_0\) acts by translations. The annihilator of those translations under \((e,t)\mapsto\zeta_u^{\sum_i e_it_i}\) is exactly the corresponding relation group by the fixed-field theorem. The pairing is perfect, so taking the double annihilator determines all translations. Restriction to the base gives every \(\sigma\) geometrically and every pair \((\sigma,\gamma)\) arithmetically, by regularity of \(L\) and disjointness from the cutoff extension. Applying any lift to \(w^e\) gives <a href="hahn-cutoff-actions.html#ref-eq-geomaction">(6.5)</a> or <a href="hahn-cutoff-actions.html#ref-eq-arithaction">(6.6)</a>, since \(v q_\sigma=
+v(\lambda_{\sigma e}-\lambda_e)/u\). For fixed restrictions these equations describe a coset of the translation group. Since a lift exists, they describe all lifts and give the two stated orders.</p>
+<p>Finally the arithmetic splitting field contains all \(\xi_e\) for \(e\in\mathcal R\) by dividing \(w^e\) by \(Y^{v\lambda_e/u}h_e(T)\). Over \(K'(\xi_e:e\in\mathcal R)\) its translation group has already fallen to the geometric group over \(M\). The base group on \(x_i\) retains its geometric order. Thus extension to algebraically closed constants gives no further drop. This proves the claimed constant field and finishes Theorem <a href="hahn-cutoff-actions.html#ref-th-shift">8</a>.</p>
+<p><strong>An exceptional shift with extra constants.</strong> At \(\alpha=0,\ \beta=1,\ n=2\) the example in [<a href="hahn-cutoff-actions.html#source-5">5</a>] has</p>
+<p>\[H(x,N)=x^2-\frac{4N+1}{5}x+\frac{N(N-1)}{10},\qquad
+ B=\frac{-6+\sqrt{30}}{12}.\]</p>
+<p>Take \(A=v=1\), \(u=2\). Then \(H(B,N)=(N-(8B+1)/2)^2/10\). The product of the two shifted roots is a square over complex constants. Each single root has a simple pole at infinity in the base splitting field, since the limiting slopes are nonzero and distinct. Thus \(\mathcal R=\{(0,0),(1,1)\}\). The product of the two square roots can be chosen as \((N-(8B+1)/2)/\sqrt{10}\). The geometric group is \(C_2\times C_2\) generated by simultaneous negation and interchange. Since \(\sqrt{10}\notin{\mathbb Q}(\sqrt{30})\), the arithmetic group is the dihedral group of order eight and its constants are \({\mathbb Q}(\sqrt{30},\sqrt{10})\).</p>
+<h2 id="references">References</h2>
+<ol>
+<li id="source-1">
+<p>P. Iliev and Y. Xu, <a href="https://arxiv.org/abs/2012.12168">Hahn polynomials for hypergeometric distribution</a>, <em>European J. Combin.</em> (2022). See Conjecture 4.5 of the preprint.</p>
+</li>
+<li id="source-2">
+<p>NIST, <a href="https://dlmf.nist.gov/18">Digital Library of Mathematical Functions</a>, Chapter 18, §§18.5, 18.8, 18.20 and 18.22.</p>
+</li>
+<li id="source-3">
+<p>J. D. Dixon and B. Mortimer, <em>Permutation Groups</em>, Graduate Texts in Mathematics 163, Springer, 1996, Chapter 7, especially p. 218.</p>
+</li>
+<li id="source-4">
+<p>K.-H. Nguyen-Dang, <a href="iliev-xu-hahn-irreducibility.html">Factorization for every admissible triple</a>, <em>Polynomial Arithmetic Atlas</em>, 12 December 2026.</p>
+</li>
+<li id="source-5">
+<p>K.-H. Nguyen-Dang, <a href="hahn-fixed-shape-irreducibility.html">Hahn factorization for fixed real shapes</a>, <em>Polynomial Arithmetic Atlas</em>, 12 December 2026.</p>
+</li>
+<li id="source-6">
+<p>K.-H. Nguyen-Dang, <a href="hahn-endpoint-cutoff-powers.html">Hahn endpoint shapes and displaced cutoff powers</a>, <em>Polynomial Arithmetic Atlas</em>, 12 December 2026.</p>
+</li>
+<li id="source-7">
+<p>K.-H. Nguyen-Dang, <a href="centered-hahn-full-groups.html">Centered Hahn groups at fifteen shapes</a>, <em>Polynomial Arithmetic Atlas</em>, 12 December 2026.</p>
+</li>
+</ol>

@@ -1,0 +1,774 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Period-three multiplier factors and cyclotomic dependence}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Period-three multiplier factors}}
+\fancyhead[R]{\small\color{ink}Discriminant classes}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Period-three multiplier factors\\[3pt] and cyclotomic dependence\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{abstract}
+We determine the permutation group of every period-three factor
+by square tests in a cyclotomic field and cube tests at most quadratic
+over that field with a cube root of unity adjoined. For all effectively
+sufficiently large orders the cubic translations are unrestricted,
+and only a binary subspace of signs has to be computed. More generally
+every bounded number of distinct discriminants becomes independent
+even over the cyclotomic closure. We also prove full groups along
+infinite families. The indices giving the full group have lower
+natural density at least $\log(3/2)$ by a determinant estimate for
+the rational norms.
+\end{abstract}
+
+\section{The cubics and their signs}
+
+Consider the Morton--Vivaldi factor \(\Delta_{3k,3}(c)\) for the
+map \(X^2+c\). At \(k=1\) the diagonal factor is linear.
+For \(k\ge2\) put
+\[
+ U=(\Z/k\Z)^\times,\quad h_k=|U|,\quad
+ z_i=\zeta_k^i\ (i\in U),\quad K=\Q(\zeta_k).
+\]
+We use the period-three irreducibility theorem and parametrization
+of Koizumi, Murakami, Sano and Takehira \cite[Thm.\ 1.2 and
+Lemmas 2.5, 2.6, 2.9]{kmst}. The parameter roots correspond
+equivariantly via \(4c=-T^2-7\) to the roots of the cubics
+\[
+ f_i(T)=T^3-T^2+7T+1-z_i,\qquad
+ D_i=\disc f_i=D(z_i),\quad D(Z)=-27 Z^2+176 Z-1472 .
+\]
+Each cubic is irreducible over \(K\), since \(T\) determines \(z_i\)
+and has degree \(3h_k\) over \(\Q\). An equivariant bijection of
+finite sets preserves the kernel of the Galois action, hence also
+the splitting field. Call that field \(P\). It contains \(K\).
+
+
+\begin{theorem}\label{main}
+Let \(\mathcal R\) be the kernel of
+\[
+ \F_2^U\longrightarrow K^\times/K^{\times2},\qquad
+ e\longmapsto\prod_i D_i^{e_i},
+ \qquad r=h_k-\dim\mathcal R.
+\]
+If the classes \(D_i\) are pairwise distinct, then
+\[
+              |\Ga(P/\Q)|=h_k\,3^{h_k}2^r .
+\]
+Choose \(\delta_i^2=D_i\) as the oriented Vandermonde products
+on the ordered triples. All permutations are obtained by multiplying
+the block indices by \(u\in U\) and taking arbitrary bijections of
+the triples whose signs \(\epsilon_i\) satisfy
+\begin{equation}\label{signs}
+ \prod_i\epsilon_i^{e_i}=
+ \frac{\sigma_u(\prod_i\delta_i^{e_i})}
+      {\prod_i\delta_{ui}^{e_i}}\qquad(e\in\mathcal R),
+ \qquad\sigma_u(\zeta_k)=\zeta_k^u .
+\end{equation}
+The full \(S_3^{h_k}\rtimes U\) occurs if and only if \(r=h_k\),
+without any preliminary condition. For every \(k\), even with
+repeated square classes, Theorem~\ref{cubes} below gives all
+permutations.
+\end{theorem}
+
+\begin{proof}
+Over \(K\), write \(L_0=K(\delta_i:i\in U)\). The sign image
+is exactly the annihilator of \(\mathcal R\) by quadratic Kummer
+theory. Its kernel \(V\) embeds in \(\F_3^U\) via the three-cycles.
+Every coordinate projection of \(V\) is onto since the full
+projection is transitive and its quotient by this projection of
+\(V\) has order a power of two. Conjugation of \(V\) by the sign
+group acts through its coordinate characters. Two of these characters
+agree exactly when the corresponding square classes agree. If they
+are distinct, averaging with each character over the sign group
+projects \(V\) onto the separate coordinate axes, so \(V=\F_3^U\).
+This proves the order. Formula \eqref{signs} is necessary by the
+Vandermonde determinants. For each \(u\) one lift exists, and
+the count gives sufficiency. The full group forces independent
+signs, and conversely independence implies distinctness.
+\end{proof}
+
+
+\section{An exact formula including every coincidence}
+
+Use \(K'=K(\omega)\), \(\omega=\zeta_3\), \(d_i=\sqrt{-3D_i}\)
+and \(L=K'(d_i:i\in U)\). Put
+\[
+ b_i=-\tfrac12(88/27-z_i)+d_i/18,\qquad
+ p_0=-20/9,\qquad r_i^3=b_i .
+\]
+Changing the sign of \(d_i\) replaces \(b_i\) by \(p_0^3/b_i\).
+Indeed \(T=X+1/3\) gives \(X^3+(20/3)X+88/27-z_i\).
+The labels
+\begin{equation}\label{labels}
+       T_{i,j}=\tfrac13+\omega^j r_i+
+                  \omega^{-j}p_0/r_i,\qquad j\in\F_3
+\end{equation}
+therefore give all roots. They are distinct by the discriminant
+and the distinct multiplier values. The compositum \(P K'\) is
+\(L(r_i:i\in U)\), since the Vandermonde products lie in the splitting
+field, and Fourier inversion of
+\eqref{labels} recovers \(r_i\).
+
+Group the indices by equality of the square classes \(d_i^2\)
+in \(K'\). For each class \(I\) use the single field
+\(L_I=K'(d_i)\), \(i\in I\), of degree at most two over \(K'\).
+Choose a basis from the \(b_i\) modulo cubes in \(L_I\), with
+index set \(J_I\). Write
+\begin{equation}\label{dependence}
+ b_i=\theta_i^3\prod_{h\in J_I} b_h^{m_{ih}},\qquad
+ r_i=\theta_i\prod_{h\in J_I} r_h^{m_{ih}},
+ \quad \theta_i\in L_I,\quad 0\le m_{ih}<3 .
+\end{equation}
+The second equality fixes the choices of the remaining \(r_i\).
+For basis elements take the tautological expressions.
+
+
+\begin{theorem}\label{cubes}
+Use all \(\tau_0\in\Ga(K'/\Q)\), writing \(\tau_0 z_i=z_{ui}\)
+and \(\tau_0\omega=\omega^\nu\), \(\nu=\pm1\).
+Use the sign test \eqref{signs} over \(K'\) with \(d_i\) in place
+of \(\delta_i\), the relation space now for \(d_i^2\), and
+\(\tau_0\) in place of \(\sigma_u\). Thus \(\tau(d_i)=\epsilon_i d_{ui}\)
+defines the allowed extensions to \(L\). For \(v_i\in\F_3\) use
+the proposed images
+\[
+ R_i=\begin{cases}
+ \omega^{v_i}r_{ui}&\epsilon_i=1,\\
+ \omega^{v_i}p_0/r_{ui}&\epsilon_i=-1.
+ \end{cases}
+\]
+Keep precisely the assignments satisfying
+\begin{equation}\label{eqtest}
+              R_i=\tau(\theta_i)\prod_{h\in J_I}R_h^{m_{ih}}
+                    \qquad(i\in I,\ \text{all }I).
+\end{equation}
+Then the group over \(\Q\) is the following set of distinct
+permutations
+\[
+ \boxed{\quad (i,j)\longmapsto
+              (ui,\epsilon_i(\nu j+v_i)) .\quad}
+\]
+In particular neither a splitting-field calculation for a polynomial
+of degree \(3\varphi(k)\) nor a cube test in the compositum of many
+quadratic extensions is needed.
+\end{theorem}
+\begin{proof}
+In \(L^\times/L^{\times3}\), the classes of \(b_i\) are eigenvectors
+for \(\Ga(L/K')\) with characters given by \(d_i\). The simultaneous
+eigenspaces for distinct characters form a direct sum by averaging
+over this elementary two-group. Within a class the map from
+\(L_I^\times/L_I^{\times3}\) is injective by the norm since
+\([L:L_I]\) is prime to three. Thus the union of the chosen bases
+is independent over \(L\).
+
+
+By Kummer theory the basis radicals have only their individual
+cubic equations over \(L\), with independent choices of conjugates.
+The sign test describes the action on \(L\) by quadratic Kummer
+theory. The sole additional constraints on the dependent radicals
+are therefore \eqref{eqtest}. To check them, substitute
+\eqref{dependence} on both sides and reduce exponents modulo three.
+For each \(I\) the two sides use a single target class \(uI\).
+Equality requires equal exponent vectors and then equality of
+the coefficients in \(L_{uI}\). Applying the resulting automorphism
+to \eqref{labels} gives the stated action. Taking the image discards
+precisely the kernel from adjoining \(\omega\).
+\end{proof}
+
+All tests here can use factorization of quadratics
+and cubics over explicitly given number fields. To see finiteness
+even without a factorization routine, clear a denominator to make
+the proposed power an algebraic integer. Every root in the field
+is integral and its absolute values at all embeddings are then
+prescribed, so only finitely many integral-basis vectors need to
+be tested. An order basis and its trace dual also give a lattice
+bound without computing the full ring of integers.
+
+\section{Independence of every bounded number of classes}
+
+We give an effective argument using short sums of roots of unity.
+The length principle is due to Loxton \cite{loxton}. We include
+a crude bound to make effectivity transparent.
+
+\begin{lemma}\label{length}
+Given an integer \(A\ge1\), one can compute a bound \(B(A)\)
+such that every cyclotomic integer \(\xi\) with mean squared
+absolute value \(M(\xi)\le A\) over its embeddings is a sum of at
+most \(B(A)\) roots of unity.
+\end{lemma}
+\begin{proof}
+The mean is unchanged upon computing it in a larger number field.
+For a nonzero integer of a number field it is at least one by
+the norm. Write \(\xi\in\Z[\zeta_N]\).
+If \(p^2\mid N\), expand in \(1,\zeta_{p^v},\ldots,
+\zeta_{p^v}^{p-1}\), \(v=\ord_p(N)\), with integral coefficients
+\(\xi_j\) in the cyclotomic field of level \(N/p\). Averaging
+over the relative embeddings gives \(M(\xi)=\sum_jM(\xi_j)\).
+
+
+If \(p\parallel N\), \(p>4A+2\), write
+\(\xi=\sum_{j=0}^{p-1}\xi_j\zeta_p^j\) over level \(N/p\).
+Averaging over the \(p-1\) primitive powers gives
+\[
+ (p-1)M(\xi)=\sum_{j<l}M(\xi_j-\xi_l).
+\]
+If the most frequent coefficient occurs \(m\) times, at least
+\(p(p-m)/2\) pairs are unequal, so \(p-m\le2A\).
+Subtract that coefficient from all entries, leaving \(r\le2A\)
+nonzero. Pairs with a zero give
+\((p-r)\sum_j M(\xi_j)\le(p-1)M(\xi)\) for these new entries.
+When \(r\ge2\), each surviving entry satisfies
+\[
+ M(\xi_j)\le M(\xi)-(r-1)
+      \left(1-\frac{M(\xi)}{p-r}\right)\le M(\xi)-1/2 .
+\]
+In both expansions a single nonzero term only removes a root
+of unity, and any branching decreases the mean by at least a
+half in each child. Repeating decreases \(N\) at each step.
+There are at most \((2A)^{2A}\) leaves after ignoring zero
+entries. They all lie in the fixed field of level
+\(N_0=\prod_{p\le4A+2}p\), with roots of unity pulled out.
+Their coordinates in the integral power basis are bounded
+effectively by inverting its embedding matrix on vectors of
+Euclidean norm at most \(\sqrt{A\varphi(N_0)}\).
+Taking this bound for the sum of absolute coordinates, rounded up
+and multiplied by the leaf bound, proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{bounded}
+For every positive integer \(h\) one can compute an integer \(C(h)\)
+such that for \(k>C(h)\) every set of at most \(h\) distinct
+classes \(D(z_i)\), indexed by distinct \(i\in U\), is independent
+modulo squares even over \(\Q^{\ab}\).
+\end{theorem}
+
+
+\begin{proof}
+Suppose \(x_1,\ldots,x_j\) are distinct primitive \(k\)-th roots,
+\(1\le j\le h\), and
+\(\xi^2=\prod_{\nu=1}^jD(x_\nu)\) with \(\xi\in\Q^{\ab}\).
+By Kronecker--Weber and integrality \(\xi\) is a cyclotomic
+integer. All its squared absolute values are bounded by
+\(A=1675^h\), so \(\xi=\sum_{\lambda=1}^l w_\lambda\)
+for roots of unity \(w_\lambda\) with \(l\le B(A)\).
+
+For each such \(j,l\) take the Laurent polynomial
+\[
+        \left(\sum_\lambda W_\lambda\right)^2-
+                        \prod_{\nu=1}^j D(X_\nu).
+\]
+At a torsion zero partition the terms into minimal vanishing
+subsums. By Mann's theorem \cite{mann} the monomial quotients
+within a part are roots of unity of order dividing the product
+of primes up to the number of terms. For completeness, divide
+a minimal relation with rational coefficients by its first
+monomial and take the lcm \(N\) of the resulting orders.
+If \(p^2\mid N\), the degree-\(p\) basis used above separates the
+relation by exponents modulo \(p\), so all terms must lie in the
+same residue, contradicting minimality of \(N\). If \(p\parallel N\),
+the only linear relation among the \(p\) powers over level \(N/p\)
+is a multiple of their sum. All \(p\) residue classes must then
+occur, since otherwise minimality would again force just one
+class. This proves the asserted bound.
+
+There are consequently finitely many systems of monomial equations
+to consider. Keep only the choices of quotient constants giving
+zero in each part. Smith normal form expresses the solution sets
+as finite unions of torsion translates of connected subtori,
+on each of which the Laurent polynomial vanishes identically.
+All data are computable. Take \(C(h)\) at least the maximum
+order of every constant \(X_\nu\) on all these translates, using
+one if the list is empty.
+
+
+For \(k>C(h)\) each \(X_\nu\) on the translate in question is a
+nonconstant monomial times a root of unity. They are pairwise
+distinct as functions since their values at the given point are.
+The roots \(\alpha,\beta=(88\pm80\sqrt{-5})/27\) of \(D\) have
+the same modulus greater than one and nontorsion ratio, as
+\(\alpha/\beta+\beta/\alpha\) is rational and nonintegral.
+Every \(D(X_\nu)\) has a nonempty reduced divisor of zeros in the
+torus. Indeed after choosing a primitive exponent as a coordinate
+the function \(X_\nu\) is a constant times a nonzero power of it.
+A common divisor for two such functions \(D(X_\nu),D(X_\mu)\)
+would force the exponent vectors of the monomials to be proportional,
+since a monomial constant on a codimension-one subtorus has exponent
+in its rank-one annihilator. Write the monomials as \(\eta T^a\)
+and \(\theta T^b\) with \(T\) primitive. On the common component
+the absolute values give \(|T|^a=|T|^b=|\alpha|>1\), so \(a=b\).
+The nontorsion ratio then forces \(\eta=\theta\), impossible.
+Thus the product has a simple divisor and cannot be a square on
+the translate. This contradiction proves the theorem.
+\end{proof}
+
+For \(k>C(2)\) only Theorem~\ref{main}'s sign test remains.
+More generally for \(k>C(2l)\),
+\[
+            2^r\ge\sum_{j=0}^l\binom{\varphi(k)}j
+\]
+since products of at most \(l\) distinct classes are pairwise
+different. The bounds here are effective but very large. This
+argument alone does not show \(r=\varphi(k)\).
+
+\section{A rational prime criterion}
+
+\begin{lemma}\label{crit}
+If \(R_k=\prod_{i\in U}D_i\) has odd valuation at a prime
+\(p\nmid k\), then the group is \(S_3^{h_k}\rtimes U\).
+\end{lemma}
+
+
+\begin{proof}
+Fix any place of \(K\) above \(p\). Since \(p\nmid k\) it is
+unramified and the \(z_i\) remain distinct on reduction.
+The polynomial \(D\) is primitive and quadratic, so at most two
+\(D_i\)'s have positive valuation. Their sum of valuations is
+odd, hence precisely one has odd valuation. Conjugating the place
+isolates every index in turn. This proves independence and the
+claim follows by Theorem~\ref{main}.
+\end{proof}
+
+\section{Full independence along arithmetic families}\label{sec:periodnorm}
+
+Put \(R_k=\prod_{i\in U}D(\zeta_k^i)\).
+We use the unramified prime criterion in Lemma~\ref{crit}. In
+particular no condition that \(|U|\) be a power of two is required.
+
+\begin{proposition}\label{prop:normtest}
+All the discriminant classes are independent over \(K\) if \(k=\ell^a\),
+\(a\ge1\), for a prime \(\ell\) satisfying either
+\[
+ \ell\equiv2\pmod3,\qquad\text{or}\qquad
+ \ell\equiv1\pmod3\quad\text{and}\quad
+ \ell\bmod 7\in\{3,5,6\}.
+\]
+Thus both the power and the prime may vary. The allowed primes have
+relative density \(3/4\) among the primes.
+\end{proposition}
+\begin{proof}
+For \(k=2\) use \(R_2=-1675\). For \(k>2\) the norm is positive
+by conjugation. In both ranges \(\ell\nmid D(1)=-3^3 7^2\), so
+\(\ell\nmid R_k\) by reduction of \(\Phi_{\ell^a}\) in characteristic
+\(\ell\). In the first range, \(D(Z)\equiv1-Z\pmod3\) gives
+\(R_k\equiv\Phi_k(1)=\ell\pmod3\), a nonsquare.
+In the second, \(D(Z)\equiv(Z-1)(Z+2)\pmod7\), whence
+\[
+ R_k\equiv\Phi_k(1)\Phi_k(-2)\equiv\ell\pmod7 .
+\]
+Indeed \(-2\) has order six in \(\F_7^\times\), and \(\ell\equiv1\pmod6\),
+so the geometric sum giving \(\Phi_k(-2)\) equals one there.
+Thus some prime away from \(k\) has odd valuation.
+The density follows by counting reduced residue classes modulo 21
+and applying the prime number theorem in arithmetic progressions.
+\end{proof}
+
+There are two other ways to vary the index. The proof uses the
+power series method of Corvaja and Zannier~\cite{periodCZ}.
+\begin{theorem}\label{thm:normtowers}
+In either of the following sets of indices \(k\ge2\) all the classes
+are independent, with at most finitely many exceptions.
+\begin{enumerate}
+\item The primes dividing \(k\) belong to any prescribed finite set.
+\item \(k=m\ell\), where \(m\ge1\) is fixed and \(\ell\) ranges over
+the primes.
+\end{enumerate}
+In fact some prime away from \(k\) occurs to odd order in \(R_k\)
+apart from finitely many exceptions in each assertion. This proof
+does not furnish a bound on the largest exception.
+\end{theorem}
+
+\begin{proof}
+Write \(\alpha,\beta=(88\pm80\sqrt{-5})/27\) for the two roots of
+\(D\), and put \(\rho=|\alpha|=|\beta|=\sqrt{1472/27}>1\).
+Their classes are multiplicatively independent modulo roots of unity.
+Indeed the absolute value first forces opposite exponents. Then
+\(\alpha/\beta\) cannot be torsion since its sum with its inverse is
+\(176^2/(27\cdot1472)-2\), a rational noninteger.
+
+For a fixed integer \(m\ge1\) set \(h=\varphi(m)\),
+\(P(Z)=Z^h\Phi_m(Z^{-1})\), and
+\[
+ A_m(t)=27^{ht}\Phi_m(\alpha^t)\Phi_m(\beta^t)
+       =1472^{ht}P(\alpha^{-t})P(\beta^{-t}),\qquad t\ge1 .
+\]
+This is a positive integer. For example, up to sign it is the
+resultant of \(D(Z)\) and \(\Phi_m(Z^t)\).
+We claim that for any fixed positive integer \(u\),
+\begin{equation}\label{eq:normsquare}
+ A_m(t)=u y^2,\qquad y\in\Z_{>0},
+\end{equation}
+has only finitely many solutions.
+
+Suppose otherwise, and restrict to an infinite sequence with
+\(t=2v+e\), \(e\in\{0,1\}\) fixed. Near the origin expand
+\[
+ \sqrt{P(X)P(Y)}
+  =\sum_{i+j\le L} c_{ij}X^iY^j+
+       O\bigl((|X|+|Y|)^{L+1}\bigr)
+\]
+with constant term one, choosing \(L\) so large that
+\(1472^{h/2}\rho^{-L-1}<1\). At the points in question the positive
+square root agrees with this branch for all large \(v\).
+For \(\lambda_{ij}=1472^h\alpha^{-2i}\beta^{-2j}\) we obtain
+\[
+ \left|y-\sum_{i+j\le L}
+  \frac{1472^{he/2}}{\sqrt{u}}c_{ij}\alpha^{-ei}\beta^{-ej}
+            \lambda_{ij}^{\,v}\right|\ll\exp(-\eta v)
+\]
+for some \(\eta>0\).
+
+
+Use the \(S\)-integer Subspace Theorem of Schlickewei in the form
+of \cite[inequality (2.2)]{periodST}, over \(E=\Q(\sqrt{-5})\)
+with its unique infinite place and the places above \(2,3,23\).
+In the vector \(\mathbf x=(y,(\lambda_{ij}^{\,v})_{i+j\le L})\)
+all entries after the first are \(S\)-units. At every place take
+the coordinate forms, replacing just the first form at infinity by
+the linear form in the last estimate, which has algebraic coefficients.
+The local determinants are one. By the product formula the product
+of the absolute values of all the forms is \(O(\exp(-\eta v))\),
+since \(y\) is integral at every finite place. The multiplicative
+height \(\prod_w\max(1,\|\mathbf x\|_w)\) is at most \(\exp(O(v))\)
+by the fixed bases and \eqref{eq:normsquare}. Thus the theorem
+gives a nontrivial linear relation on an infinite subsequence.
+
+We recall why a nonzero polynomial in \(\alpha^{-2v},\beta^{-2v}\)
+with algebraic coefficients cannot vanish for infinitely many \(v\).
+Its terms are powers of distinct nonzero bases, no two having torsion
+ratio. At a prime of a coefficient field where the bases are units,
+choose a common power \(M\) taking them sufficiently close to one
+for the local exponential and logarithm to be inverse.
+On a residue class modulo \(M\) the resulting sum is analytic in
+the quotient variable on the closed \(p\)-adic integer disc, with
+radius of convergence greater than one. Infinitely many zeros would
+force this power series to vanish identically by compactness and
+the isolated-zero property. The first consecutive integer values
+then give an invertible Vandermonde system on the distinct \(M\)th
+powers. This proves the assertion.
+
+
+The coefficient of \(y\) in the linear relation is therefore nonzero.
+Solving gives \(y=1472^{hv}Q(\alpha^{-2v},\beta^{-2v})\) for a fixed
+polynomial \(Q\). Squaring and using the preceding observation again
+gives the following polynomial identity in two independent variables.
+\[
+ uQ(X,Y)^2=1472^{he}P(\alpha^{-e}X)P(\beta^{-e}Y).
+\]
+The right hand side has a simple vertical divisor since \(P\) is
+nonconstant and squarefree. This proves the claim.
+
+For the first assertion of the theorem, take \(m=\operatorname{rad}(k)\)
+and \(t=k/m\). There are only finitely many possible \(m\).
+Since every prime of \(t\) divides \(m\),
+\(\Phi_k(Z)=\Phi_m(Z^t)\), so for \(k>2\) we have \(R_k=A_m(t)\).
+If no prime away from \(k\) occurs with odd valuation, its positive
+squarefree part is a divisor of \(m\). The claim applies to each of
+these finitely many possible \(u\).
+
+For the second assertion discard primes \(\ell\mid mA_m(1)\)
+and \(k\le2\). Now
+\[
+ \Phi_{m\ell}(Z)=\Phi_m(Z^\ell)/\Phi_m(Z),\qquad
+ R_{m\ell}=A_m(\ell)/A_m(1).
+\]
+Reduction in characteristic \(\ell\) gives
+\(\Phi_{m\ell}\equiv\Phi_m^{\,\ell-1}\), so
+\(\ell\nmid R_{m\ell}\). Failure of the indicated prime test would
+force the squarefree part of \(A_m(\ell)\) to divide \(mA_m(1)\).
+Apply the claim once more and conclude by Lemma~\ref{crit}.
+\end{proof}
+
+\section{A positive lower density of maximal groups}\label{sec:normdensity}
+
+The finiteness theorem for a fixed \(m\) does not by itself give a
+density bound as \(m\) varies. We now prove a uniform estimate by a
+determinant argument. The key is to use many monomial multiples of the
+approximate square root at once. This allows intervals of fixed
+relative width, independently of the cyclotomic degree.
+
+\begin{theorem}\label{thm:normdensity}
+Let \(\mathcal D\) be the set of \(k\ge2\) for which a prime
+\(p\nmid k\) occurs in \(R_k\) to odd order. Then
+\[
+ \liminf_{X\to\infty}
+ \frac{\#\{k\le X:k\in\mathcal D\}}{X}\ \ge\
+ \log\frac32 .
+\]
+Thus the same lower bound holds for the proportion of indices
+giving the full group \(S_3^{\varphi(k)}\rtimes U\).
+\end{theorem}
+
+Retain \(\alpha,\beta,\rho,h,P,A_m\) from the preceding proof.
+
+\begin{lemma}\label{lem:periodzeros}
+A nonzero polynomial \(B(X,Y)\) over \(\Q(\sqrt{-5})\) with
+\(d\) nonzero terms has
+\[
+ B(\alpha^{-t},\beta^{-t})=0
+\]
+for at most \(12d\) nonnegative integers \(t\).
+\end{lemma}
+\begin{proof}
+The resulting sum has bases \(\gamma_i\) with no torsion ratios.
+Embed \(\Q(\sqrt{-5})\) in \(\Q_7\), possible since \(-5\)
+is a nonzero square modulo seven. The bases are units there, so
+\(L_i=\log(\gamma_i^6)\in7\Z_7\) are distinct. On a progression
+\(t=a+6z\) the sum is
+\[
+ f(z)=\sum_{i=1}^d b_i\exp(zL_i)=
+       \sum_{j\ge0} M_j z^j/j!,\qquad M_j=\sum_i b_i L_i^j
+\]
+with \(b_i\ne0\). Set \(\nu=\min_{0\le j<d}v_7(M_j)\), finite
+by the Vandermonde determinant.
+
+The coefficients of \(T^{d-i}\) in \(\prod_i(T-L_i)\)
+are divisible by \(7^i\). The associated recurrence gives
+\(v_7(M_j)\ge\nu+j-d+1\) for \(j\ge d\) by induction.
+For \(j\ge2d\), the bound \(v_7(j!)\le j/6\) shows that
+\(v_7(M_j/j!)>\nu\). By Strassmann's theorem there are fewer than
+\(2d\) zeros in \(\Z_7\) on this progression. Sum over the six
+residue classes.
+\end{proof}
+
+\begin{lemma}\label{lem:periodwindow}
+For \(m,u\ge1\) and \(T\ge100\), the number of odd integers \(t\)
+in \([T,(1+10^{-4})T]\) for which \(A_m(t)=u w_t^2\) with
+\(w_t\) a positive integer is \(O(h^2)\) with an absolute constant.
+\end{lemma}
+\begin{proof}
+Use \(x_t=\alpha^{-t},\ y_t=\beta^{-t}\), \(b=1472\) and
+\(C_t=b^{h(t-1)/2}\). Let \(S(X,Y)\) be the truncation in total
+degree \(4h\) of the square root of \(P(X)P(Y)\) with constant
+term one. We have
+\begin{equation}\label{eq:periodapprox}
+ \left|w_t-C_t\frac{b^{h/2}}{\sqrt u} S(x_t,y_t)\right|
+ \le e^{-3ht}.
+\end{equation}
+Indeed the square root has modulus at most \((3/2)^h\) on the
+closed bidisc of radius \(1/2\), since all roots of \(P\) have
+modulus one. The Cauchy coefficient estimates give a total error
+at most
+\[
+ b^{ht/2}(3/2)^h
+ \sum_{j>4h}(j+1)(2/\rho^t)^j
+ \ \le\ b^{ht/2}(3/2)^h (8h+6)(2/\rho^t)^{4h+1}.
+\]
+This is at most \(e^{-3ht}\) for \(t\ge100\), using
+\(\rho>7\) and \(b<e^{7.3}\).
+
+For each such \(t\) take a row with two sets of coordinates
+\[
+ \left(C_t x_t^i y_t^j\right)_{i+j\le5h},
+ \qquad
+ \left(w_t x_t^i y_t^j\right)_{i+j\le h}.
+\]
+Write \(N_1=\binom{h+2}2\) for the number of columns in the
+second set and \(N=\binom{5h+2}2+N_1\le26N_1\) for the total.
+We show every determinant of \(N\) rows is zero.
+
+Give \(E=\Q(\sqrt{-5})\) the normalized absolute values of the
+product formula, in particular the ordinary complex modulus at
+infinity. For a column let
+\[
+ m_t=b^{\epsilon h(t-1)/2}\alpha^{-it}\beta^{-jt},
+ \quad\text{where }\epsilon=1\text{ in the first set and }0
+ \text{ in the second}.
+\]
+At each finite place \(v\) the entry is bounded in absolute value
+by \(|m_t|_v\), by integrality of \(w_t\). At infinity use the first
+columns to subtract the approximating term of \eqref{eq:periodapprox}
+times \(x_t^iy_t^j\) from each second column. The degree \(5h\)
+ensures availability of all the needed columns. These operations
+preserve the determinant over \(\C\). Thus at infinity the same
+bound \(|m_t|_\infty\) holds with an extra factor \(e^{-3hT}\)
+in each second column.
+
+For fixed column write \(\log|m_t|_v=d_v+a_v t\).
+Then \(\sum_v d_v=\sum_v a_v=0\), and
+\(\sum_v |a_v|\le100 h\). To see the bound, each of
+\(\alpha,\beta\) contributes at most
+\(\log \rho+\tfrac12\log(27\cdot1472)+\log27<11\)
+per exponent, using their common denominator and the norm of the
+integral numerator. The term from \(b\) contributes at most
+\(h\log b\).
+
+Taking column maxima on the interval of width \(10^{-4}T\)
+therefore costs at most \(e^{0.01 hT}\) per column in the product
+over all places. If the determinant were nonzero, its product
+formula and the determinant expansion would give
+\[
+ 1\le N!\exp\{0.01 hTN-3hT N_1\}<1,
+\]
+since \(\log N\le5h\), \(N\le26N_1\), \(T\ge100\).
+
+The rows consequently satisfy a common nontrivial relation
+\[
+ C_t B_0(x_t,y_t)+w_t B_1(x_t,y_t)=0
+\]
+over \(E\), with degrees at most \(5h,h\), respectively.
+All these \(t\) are zeros of the polynomial
+\[
+ u B_0^2-b^h P(X)P(Y) B_1^2
+\]
+evaluated at \((x_t,y_t)\). It is nonzero since \(P(X)P(Y)\)
+has a simple vertical divisor. Its total degree is at most \(10h\),
+so it has at most \(\binom{10h+2}2\) terms.
+Lemma~\ref{lem:periodzeros} proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normdensity}]
+For fixed \(m\) consider primes \(\ell\le X\) with
+\(m\ell\notin\mathcal D\). The primes dividing \(mA_m(1)\)
+number \(O(m)\), since \(A_m(1)\le1472^h(1+\rho^{-1})^{2h}\).
+Outside these primes and \(\ell\le100\), the cyclotomic quotient
+argument in Theorem~\ref{thm:normtowers} implies
+\[
+ A_m(\ell)= d A_m(1) w^2,\qquad d\mid m,\quad d>0 .
+\]
+Indeed the positive integer \(R_{m\ell}\) has squarefree part dividing
+\(m\). Covering \([100,X]\) by \(O(\log X)\) intervals as above
+gives at most \(O(m^2\tau(m)\log X)\) exceptions, where \(\tau\)
+denotes the number of positive divisors.
+
+Put \(M=X^{1/3}/(\log X)^2\). The integers \(k\le X\) divisible
+by a prime \(\ell>X/M\) are counted without repetition by
+\[
+ \sum_{X/M<\ell\le X\atop\ell\ {\rm prime}}\lfloor X/\ell\rfloor
+ = \left(\log(3/2)+o(1)\right)X
+\]
+by Mertens' theorem on the sum of reciprocal primes and
+\(\pi(X)=o(X)\). Here \(m=k/\ell\le M\).
+Among these integers the number of exceptions is
+\(O(M^3\log(2M)\log X)=o(X)\) by summing the preceding bound
+and using \(\sum_{m\le M}\tau(m)\le M(1+\log M)\).
+This concludes the proof.
+\end{proof}
+
+\section{Removing exceptions on a fixed set of primes}\label{sec:normfinite}
+\begin{theorem}\label{thm:normfinite}
+For every \(k\ge2\) with all prime factors at most 23, the
+period-three group is \(S_3^{\varphi(k)}\rtimes U\).
+There is no restriction on the exponents.
+\end{theorem}
+
+\begin{proof}
+Use Proposition~\ref{prop:normtest} at \(k=2\). For \(k>2\)
+write \(k=mt\), \(m=\operatorname{rad}(k)>1\). Retain
+\(R_k=A_m(t)>0\). To apply Lemma~\ref{crit} it suffices to rule out
+\begin{equation}\label{eq:periodfinite}
+ A_m(t)=u w^2,\qquad u\mid m,\quad u,w\in\Z_{>0}.
+\end{equation}
+We give a finite computation based solely on quadratic residues.
+The file \texttt{period\_verify.py} implements the following steps
+using Python integer arithmetic.
+
+Choose a modulus \(L\). For each prime \(p\) such that
+\(3<p\le10^6\), \(p\nmid m\), \(p-1\mid L\) and \(-5\) is a square
+modulo \(p\), including zero, let \(a,b\) be the two roots of
+\(D\) in \(\F_p\), counted with multiplicity. Since \(ht=\varphi(k)\)
+is even, the quadratic character of \(A_m(t)\) equals that of
+\[
+          \Phi_m(a^t)\Phi_m(b^t)\pmod p.
+\]
+This depends only on the residue of \(t\) modulo \(L\), even when
+a root is zero, since the actual exponent is positive. Ignore a
+test if the displayed character vanishes. Writing
+\(u=\prod_{q\mid m} q^{e_q}\) with \(e_q\in\{0,1\}\),
+\eqref{eq:periodfinite} imposes the equation in \(\F_2\)
+\[
+ \sum_{q\mid m} e_q [q]_p
+       = [\Phi_m(a^t)\Phi_m(b^t)]_p,
+\]
+where \([v]_p=0\) for a nonzero square and \(1\) for a nonsquare.
+
+For efficient evaluation at \(z\), take the factors \(z^d-1\) for
+all \(d\mid m\). If exactly one vanishes, \(z\) has order \(m\)
+and \(\Phi_m(z)=0\). Otherwise replace each vanishing factor by \(d\)
+and take the character of the product. Indeed the exponents in
+the cyclotomic product are \(\pm1\), both giving the same character.
+In case of cancellation the vanishing factors have simple zeros
+and their derivatives \(d/z\) give the limiting ratio, with the
+powers of \(z\) canceling.
+
+For every one of the 511 nonempty subsets of the allowed primes,
+let \(m\) be their product. First take \(L_0=360360\).
+Start with \(1\bmod L_0\) and close under multiplication by
+the prime factors of \(m\) to get precisely the possible \(t\bmod L_0\).
+Check consistency of the equations by binary elimination.
+For each surviving residue take all 28 lifts modulo
+\(L_1=29L_0\) that are units modulo 29, since 29 is a
+prime outside the support. Test once more with \(L=L_1\).
+
+The prime lists for the two moduli before excluding divisors of
+\(m\) contain 33 and 54 primes respectively. Here are the total
+numbers of pairs of a radical and a residue at each step.
+\[
+\begin{array}{c|rr}
+ &\text{tested}&\text{consistent}\\ \hline
+  L_0 & 7\,600\,127 & 3\,407\\
+  L_1 & 95\,396 & 0
+\end{array}
+\]
+Thus \eqref{eq:periodfinite} never holds. The calculation may include
+residues corresponding only to \(k=2\). The implication from
+\eqref{eq:periodfinite} to consistency is used solely for \(k>2\), where \(ht\)
+is even.
+\end{proof}
+
+
+
+\begin{thebibliography}{9}
+\bibitem{kmst} J. Koizumi, Y. Murakami, K. Sano and K. Takehira,
+\href{https://arxiv.org/abs/2408.04850}{Irreducibility of polynomials defining parabolic parameters of period 3},
+arXiv:2408.04850v2.
+\bibitem{loxton} J. H. Loxton,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa22/aa2216.pdf}{On the maximum
+modulus of cyclotomic integers}, \emph{Acta Arith.} \textbf{22} (1972).
+\bibitem{mann} H. B. Mann,
+\href{https://doi.org/10.1112/S0025579300005210}{On linear relations between roots of unity},
+\emph{Mathematika} \textbf{12} (1965), 107--117.
+\bibitem{periodCZ} P. Corvaja and U. Zannier,
+\href{https://doi.org/10.1023/A:1015594913393}{Some new applications of the Subspace Theorem},
+\emph{Compositio Math.} \textbf{131} (2002), 319--340.
+\bibitem{periodST} J.-H. Evertse,
+\href{https://arxiv.org/abs/1008.2268}{On the quantitative Subspace Theorem},
+arXiv:1008.2268, Section 2, especially (2.2).
+
+\end{thebibliography}
+\end{document}

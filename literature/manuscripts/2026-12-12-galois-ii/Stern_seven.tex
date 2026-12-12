@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={The Stern sequence at offset seven}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The Stern sequence}}
+\fancyhead[R]{\small\color{ink}Small inertia and triple blocks}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The Stern sequence at offset seven\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{abstract}
+The noncyclotomic factor of each ordinary Stern polynomial at
+\(2^k-7\) has alternating or symmetric Galois group, distinguished
+by its discriminant. Inertia moves at most six letters. A possible
+block system of triples would force its field discriminant to divide
+the norm of a small algebraic integer, contradicting an explicit
+archimedean discriminant bound. We also give the reduction for the
+two-parameter family, where the only possible nontrivial block sizes
+are two and three.
+\end{abstract}
+
+\section{The answer}
+Put \(S_0=0,\ S_1=1,\ S_{2j}=X S_j,\ S_{2j+1}=S_j+S_{j+1}\).
+For \(k\ge4\) we have \(S_{2^k-7}=P_{k-2,2}\), where
+\[
+ P_{n,a}(X)=X^n+(a+1)\sum_{j=2}^{n-1}X^j+aX+1
+           =1+(X+a)(X+\cdots+X^{n-1}).
+\]
+Indeed \(S_{2^h-1}=1+\cdots+X^{h-1}\) and
+\(S_{2^j-3}=S_{2^{j-1}-2}+S_{2^{j-1}-1}\). Apply these
+at \(S_{2^k-7}=S_{2^{k-1}-4}+S_{2^{k-1}-3}\).
+Define for \(n\ge3\)
+\[
+ f_n=P_{n,2}/(X+1)^{[2\mid n]},\quad D=\deg f_n,\quad
+ \Delta_n=(-1)^{D(D-1)/2}\Res(f_n,f'_n).
+\]
+Thus \(D\) is odd. The rational root when present is fixed.
+
+
+\begin{theorem}\label{answer}
+For every \(k\ge5\), with \(n=k-2\), the group over \(\Q\) on
+the \(D\) roots of \(f_n\) is
+\[
+ \boxed{\quad \Gal(f_n)=
+       \begin{cases}A_D&\Delta_n\text{ is a square in }\Z,\\
+                     S_D&\text{otherwise} .
+        \end{cases}\quad}
+\]
+The discriminant test is a single integer test in each degree.
+It can use the displayed resultant without any field computations.
+For \(k=4\) one has \((X+1)^2\) and trivial group. For \(k=3\)
+the index is one.
+\end{theorem}
+
+\paragraph{Root location.}
+For \(a\ge2\) put \(Q=X^2+(a-1)X+1\) and
+\[
+ H=(X-1)P_{n,a}=X^n(X+a)-Q .
+\]
+We recall the argument of \cite{atlas}. On the unit circle \(X=e^{it}\)
+one has
+\[
+      |X+a|^2-|Q|^2=2(1-\cos t)(a+2\cos t).
+\]
+Replacing \(Q\) by \(\rho Q\) for \(0\le\rho<1\) and applying
+Rouch\'e gives precisely one exterior root with multiplicity.
+In the limit at most one remains. The only possible boundary
+roots are \(1\), simple, and \(-1\) when \(a=2\) and \(n\)
+is even, with derivative \(2-n\) there. Outside \(n=a=2\)
+remove those roots. The remaining monic polynomial has nonzero
+degree and constant term of modulus one, so exactly one exterior
+root, necessarily real, and every other root strictly interior.
+This proves irreducibility by the constant terms of monic factors.
+In particular \(f_n\) is irreducible.
+
+
+\section{Inertia at finite primes}
+For any \(a\ge2\) let \(G\) act on the irreducible residual
+just constructed and let its degree be \(D\). At any prime,
+reduce roots of \(H\) at a prime of a splitting field. We have
+\[
+ X(X+a)H'-(n(X+a)+X)H=(n(X+a)+X)Q-X(X+a)Q'=:C(X).
+\]
+The leading two coefficients of \(C\) are
+\(n-1,(2a-1)n-2a\), which are relatively prime.
+Thus in every characteristic \(\deg\gcd(H,H')\le3\).
+If the classes of roots of \(H\) with equal reductions have sizes
+\(m_i\), then \(\sum_i(m_i-1)\le3\) by differentiation, also in
+wild characteristic. Inertia fixes each class setwise. The total
+population in nonsingleton classes is at most six, so even the
+union of the supports of the inertia group has size at most six.
+
+The finite inertia groups generate \(G\). Indeed their normal
+closure has fixed field unramified at every finite prime, hence
+\(\Q\) by Minkowski. If there is a proper system of blocks of
+size \(b>1\), some inertia group moves a block by transitivity.
+This moves at least \(2b\) letters, so \(b=2\) or \(3\).
+For \(a=2\) only triples are possible, since \(D\) is odd.
+
+\section{Triple blocks and the discriminant}
+Let \(a=2\), \(D=3r\) and suppose there is a system of \(r>1\)
+triples. In the splitting field let \(M\) be the field fixed by
+the setwise stabilizer of a triple. This field has degree \(r\).
+For the three roots \(x,y,z\) in that triple consider
+\[
+         v=xyz,\qquad w=xy+xz+yz+xyz-1\quad\in\mathcal O_M .
+\]
+The number \(v\) is a unit. We claim that if \(w\ne0\), then
+\begin{equation}\label{norm}
+               |\disc M|\ \mid\ |N_{M/\Q}(w)|.
+\end{equation}
+
+
+Indeed every rational prime \(p\) ramifying in \(M\) acts by
+nontrivial inertia on the triples. Such inertia must exchange
+two triples, so all six places in them belong to nonsingleton
+classes. Equality in the support bound forces exactly three pairs
+of congruent roots, each meeting both triples. There are no other
+collisions. Thus the inertia group is generated by the product of
+these three exchanges. In this case \(C\) reduces to a cubic whose
+three roots are the three distinct paired residues. In particular
+\(p\) divides neither its leading coefficient nor its constant
+coefficient, since the roots are units. Now
+\[
+ C=(n-1)X^3+(3n-4)X^2+(3n-1)X+2n .
+\]
+Consequently \(p\ne2\), and on either triple
+\[
+             xy+xz+yz+xyz\equiv
+                    \frac{3n-1-2n}{n-1}=1 .
+\]
+A conjugate of \(w\) vanishes modulo the chosen prime. Thus \(p\)
+divides its norm. The exponent of \(p\) in \(\disc M\) is one
+because inertia is tame and acts on the embeddings of \(M\)
+by a single transposition. This follows directly from the tame
+different formula \(\sum_{\mathfrak p\mid p} f_{\mathfrak p}
+(e_{\mathfrak p}-1)\). This proves \eqref{norm}.
+
+Write \(v_j,w_j\) for the values on all triples. The exterior
+root has modulus at most four by Cauchy's bound for \(P_{n,2}\).
+All other roots have modulus below one. Hence
+\[
+ \prod_j|v_j|=1,\qquad
+              |N_{M/\Q}(w)|\le14\cdot5^{r-1}.
+\]
+Only the triple with the exterior root needs the factor 14.
+
+
+If \(w=0\), divide the identities \(w_j=0\) by \(v_j\)
+and sum to obtain
+\[
+        \sum_j v_j^{-1}= r+\sum_{f_n(x)=0} x^{-1}\ge r-2 .
+\]
+Indeed the linear coefficient of \(f_n\) is 2 or 1. Label the
+exterior triple by 1, so \(1<|v_1|\le4\) and the other
+\(|v_j|<1\). The positive numbers \(|v_j|^{-2}\), \(j\ne1\),
+have product at most 16 and are at least one, so their sum is
+at most \(r-2+16\) by \(a+b\le1+ab\) for \(a,b\ge1\).
+Consequently
+\[
+       \sum_j |1-v_j^{-1}|^2\le r+(r+15)-2(r-2)=19.
+\]
+But these terms have product at least one by the nonzero integral
+norm of \(1-v^{-1}\). It follows that \(r\le19\).
+
+\begin{lemma}\label{rd}
+No system of triples exists for \(r\ge57\).
+\end{lemma}
+\begin{proof}
+For a number field \(M\) of degree \(r\), at \(s=3/2\) the
+completed zeta function
+\[
+ s(s-1)|\disc M|^{s/2}\Gamma_{\mathbb R}(s)^{r_1}
+                     \Gamma_{\mathbb C}(s)^{r_2}\zeta_M(s)
+\]
+has nonnegative logarithmic derivative. Here
+\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\),
+\(\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)\).
+Indeed this entire function of order one is even about \(1/2\).
+In its Hadamard product pair the zeros of opposite displacement
+from \(1/2\), with any central zero counted separately.
+The exponential linear term vanishes by symmetry, and the real
+parts of \(1/(s-\rho)\) are positive. This uses only the classical
+functional equation and the critical strip, see \cite{neu}.
+
+
+The Euler product gives \(\zeta'_M/\zeta_M<0\). The real
+gamma term per degree is bounded above by that for a complex
+place by duplication and monotonicity of \(\psi=\Gamma'/\Gamma\).
+Taking logarithmic derivatives therefore gives
+\[
+ \frac{\log|\disc M|}{r}\ge
+ \log(2\pi)-\psi(3/2)-\frac{16}{3r}
+ > \log 5+\frac{\log(14/5)}r\qquad(r\ge57).
+\]
+For example \(\psi(3/2)=2-\gamma-2\log2<0.04\), with Euler's
+constant \(\gamma\). This contradicts \eqref{norm} and the
+norm bound, since the case \(w=0\) is already impossible.
+\end{proof}
+
+\section{Alternating containment}
+\begin{lemma}\label{small}
+A primitive group on \(D>169\) letters with a nonidentity
+permutation moving at most six letters contains \(A_D\).
+\end{lemma}
+\begin{proof}
+For a primitive group which is not doubly transitive, Babai's
+minimal-degree bound \cite{babai} gives at least
+\((\sqrt D-1)/2\) moved letters for every nonidentity element.
+For a doubly transitive group, let \(S\) be the support of the
+given element, of size \(h\), and choose \(g\) uniformly. Then
+\(Z=|S\cap gS|\) has
+\[
+  \mathbb E Z=h^2/D,\qquad
+  \mathbb E Z(Z-1)=h^2(h-1)^2/(D(D-1))<\mathbb E Z .
+\]
+Thus \(Z=1\) occurs. The commutator with the corresponding
+conjugate is a three-cycle, since only the two cycles meeting
+in the single common letter interact. Jordan's prime-cycle theorem
+finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{answer}]
+If \(D>169\), imprimitive action would give triples and
+\(r\ge57\), excluded by Lemma~\ref{rd}. Nontrivial finite
+inertia exists, so Lemma~\ref{small} applies.
+
+
+For \(9\le n\le170\) the following finite test succeeds for each
+\(n\). For primes \(q\le157\) in increasing order, reduce \(f_n\)
+and skip the inseparable reductions. Test for a factor of prime
+degree \(p\) with \(D/2<p\le D-3\). One can do this entirely by
+polynomial gcd, since for prime \(p\) the difference
+\[
+ \deg\gcd(f_n,X^{q^p}-X)-\deg\gcd(f_n,X^q-X)
+\]
+in \(\F_q[X]\) counts exactly the degrees contributed by such
+factors. The supplied \texttt{verify\_stern.py} instead factors
+the reductions directly. The largest first successful \(q\) is
+157. Frobenius has a power which is a single \(p\)-cycle, since
+the remaining letters number less than \(p\). It forces primitivity
+as both the block size and block count would be smaller than \(p\).
+Apply Jordan's theorem.
+
+Finally for \(n=3,4\) use factor degrees \(1,2\) modulo 5.
+For \(n=5,6\) use \(2,3\) modulo \(7,3\), respectively, and for
+\(n=7,8\) use \(2,5\) modulo \(3,7\), respectively. All are
+separable and give a transposition by powering. These actions
+of prime degree are primitive. Thus alternating containment
+holds throughout and the discriminant distinguishes the two
+possibilities.
+\end{proof}
+
+The small calculation in this proof and the all-degree argument
+have different roles. The numerical bound 169 comes from the
+minimal-degree theorem. Nothing is extrapolated from the observed
+factorizations.
+
+
+\section{The two-parameter family}
+For \(a\ge3\) there is an additional reduction valid in every
+degree. For \(n>169\), either the answer is \(A_n\) or \(S_n\)
+by the discriminant, or it is a lift of \(A_r\) or \(S_r\) by
+a subgroup of \(S_b^r\), where \(b\in\{2,3\}\), \(n=br\).
+The following gives a field test separating these cases and
+determines the lift.
+
+Take one root \(x\), factor \(P_{n,a}\) over \(\Q(x)\), and
+enumerate monic divisors \(B\) of degree two or three that have
+root \(x\). Form \(E=\Q(\text{coefficients of }B)\).
+Retain \(B\) precisely when \([\Q(x):E]=\deg B\).
+Indeed the orbit of \(x\) over \(E\) is then the root set of
+\(B\), a block by Galois correspondence. Conversely the setwise
+stabilizer of a block is exactly the stabilizer of the coefficients
+of its root polynomial, so every possible block through \(x\)
+occurs. Without such a block Lemma~\ref{small} applies.
+
+Given a retained \(B\), put \(b=\deg B,\ r=n/b\).
+The induced transitive group on the blocks is generated by
+inertia permutations on at most \(\lfloor6/b\rfloor\) letters.
+It is primitive since a coarser block system would have size
+at least four per block. For \(r\ge6\) an exchange or a three-cycle
+therefore forces alternating containment by Jordan or the
+connected graph of conjugate exchanges. For \(b=3\) an exchange
+is the only possibility for a nontrivial inertia generator.
+The sign is determined by the discriminant of a primitive
+element of \(E\).
+
+
+For an explicit finite lift rule, construct the normal closure
+of \(E\) by adjoining the \(r\) images of a primitive element
+successively, factoring over the field already reached. Its group
+and hence the allowable orderings of the images are now known,
+with the initial labelling fixed. In this field take all \(r\)
+conjugates of \(B\) by the embeddings of \(E\). Adjoin the roots
+of these polynomials in order, factoring only polynomials of degree
+at most three. Record the minimal polynomial at each adjunction.
+For each allowed ordering of the block images keep exactly the
+bijections of the root sets to the target blocks for which, at
+each step, the proposed image is a zero of the recorded polynomial
+with the existing images substituted in the coefficients. This is
+necessary and sufficient by successive simple extension, and the
+resulting field is the whole splitting field. At \(n\le169\)
+one can use the same test directly with the original polynomial
+if needed. Thus, in the extra coefficient family, the nonprimitive
+branch is a reduction to quadratic and cubic computations above
+the block field's normal closure. The all-degree result at
+offset seven has no such branch.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-further-families/stern-offset-seven.html}{A second complete Stern family and a two-parameter irreducibility theorem},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026.
+\bibitem{babai} L. Lov\'asz, L. Pyber, D. J. A. Welsh and G. M. Ziegler,
+\href{https://www.mi.fu-berlin.de/math/groups/discgeom/ziegler/Preprintfiles/016PREPRINT.pdf}{Combinatorics in pure mathematics},
+Theorem 4.1 on Babai's minimal degree bound.
+\bibitem{neu} J. Neukirch, \emph{Algebraic Number Theory},
+Springer, 1999, Chapter VII, Dedekind zeta functions.
+\end{thebibliography}
+\end{document}

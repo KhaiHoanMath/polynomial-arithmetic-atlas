@@ -9,6 +9,7 @@ import {furtherFamilyEditions,applyFurtherFamilyNotices} from './further-family-
 import {uniformFamilyEditions,applyUniformFamilyNotices} from './uniform-family-editions.mjs';
 import {familyGroupEditions,applyFamilyGroupNotices} from './family-group-editions.mjs';
 
+import {signTest,volumeII} from './galois-ii.mjs';
 const actions=JSON.parse(await readFile(new URL('./galois-action-chapters.json',import.meta.url),'utf8'));
 const classifications=JSON.parse(await readFile(new URL('./classification-chapters.json',import.meta.url),'utf8'));
 
@@ -467,7 +468,8 @@ const editions=[
   ...uniformFamilyEditions,
   ...familyGroupEditions,
   ...classifications.chapters,
-  ...actions.chapters
+  ...actions.chapters,
+  ...volumeII.chapters
 ];
 
 export async function applyNamedUpdates(context){
@@ -692,7 +694,8 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   const chapterLinks=edition.numberedSections
     ? '<ul>'+[...bodies.join('\n').matchAll(/<h[23] id="([^"]+)">([\s\S]*?)<\/h[23]>/g)].map(([,id,label])=>`<li><a href="#${id}">${label}</a></li>`).join('')+'</ul>'
     : `<ol>${headings.map(([,id,label],i)=>`<li><a href="#${id}">${label.startsWith(`${i+1}. `)?label.slice(String(i+1).length+2):label}</a></li>`).join('')}</ol>`;
-  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">Proof notes · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">${edition.folder===actions.folder?esc(description):'Complete statements and proofs, with precise parameter ranges and primary-source attribution.'}</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2>${chapterLinks}</nav><div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div>${update.entries.length?`<section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section>`:''}<p><a href="../proofs.html">All proof chapters</a></p></div>`;
+  const provenance=edition.article?`<a href="../review.html#galois-ii">Research draft · ${edition.application?'Application of ':''}${esc(edition.article)}</a>`:'Proof notes';
+  const contents=`<section class="page-banner"><div class="container"><p class="eyebrow">${provenance} · ${esc(edition.dateLabel??'7 December 2026')}</p><h1>${title}</h1><p class="page-summary">${[actions.folder,volumeII.folder].includes(edition.folder)?esc(description):'Complete statements and proofs, with precise parameter ranges and primary-source attribution.'}</p></div></section><div class="container narrow page-content"><nav class="named-note-toc" aria-label="Chapter contents"><h2>Contents</h2>${chapterLinks}</nav>${signTest(edition.slug)}<div class="prose-page named-prose named-proof-body">${bodies.join('\n')}</div>${update.entries.length?`<section class="named-related"><h2>Catalogue entries</h2><ul>${update.entries.map(r=>`<li><a href="../../named-polynomials.html#item-${r.id}">${esc(r.title)}</a></li>`).join('')}</ul></section>`:''}<p><a href="../proofs.html">All proof chapters</a></p></div>`;
   const canonical=esc(new URL(page,siteURL).href);
   const metadata=`<link rel="canonical" href="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Polynomial Arithmetic Atlas"><meta property="og:title" content="${esc(title)} · Polynomial Arithmetic Atlas"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">`;
   // Two older proofs put the left side of a definition just outside its math span.

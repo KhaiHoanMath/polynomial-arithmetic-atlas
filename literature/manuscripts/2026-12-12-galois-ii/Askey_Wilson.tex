@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Splitting fields of Askey-Wilson blocks at every complex base}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Askey--Wilson blocks}}
+\fancyhead[R]{\small\color{ink}Disjoint splitting fields}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Splitting fields of Askey--Wilson blocks\\[3pt] at every complex base\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BM}{\operatorname{Mon}}
+\begin{abstract}
+At a root of unity the monic Askey--Wilson polynomial has a repeated
+Chebyshev factor and a residual factor. We prove that their splitting
+fields are linearly disjoint, even after an arbitrary fixed rational
+substitution. We also give a direct proof of the full group on the
+residual roots. The argument separates simultaneous double collisions by
+varying a third parameter. It treats continuous dual \(q\)-Hahn first.
+The case \(q=0\) follows from a linear series on the projective line.
+\end{abstract}
+
+\section{Statement and normalization}
+Let \(Y=z+z^{-1}\) and \(D_\ell(Y)=z^\ell+z^{-\ell}\).
+For \(q\in\C\) fixed use either the monic Askey--Wilson
+polynomials \(\W_n(Y;a,b,c,d)\) over \(\C(a,b,c,d)\), or continuous
+dual \(q\)-Hahn \(\HH_n=\W_n|_{d=0}\) over \(\C(a,b,c)\). All displayed
+free parameters are independent. We write \(F_n\) for either family.
+The continuous \(q\)-Hahn change
+\((a,b,c,d)\mapsto (au,bu,c/u,d/u)\) with \(u\ne0\) fixed gives
+the same results. Let \(G=U/V\in\C(X)\) be nonconstant in lowest
+terms. For a rational function \(R\), let \(\BM(R)\) denote the
+permutation group of the fiber \(R(X)=T\) over \(\C(T)\). Set
+\[
+ H=\BM(G),\qquad J_\ell=\BM(D_\ell\circ G).
+\]
+Here \(J_\ell\) uses the \emph{single} map \(D_\ell\circ G\).
+In particular for \(G=X\) it is dihedral of order \(2\ell\) if
+\(\ell\ge3\), \(C_2\) if \(\ell=2\), and trivial if \(\ell=1\).
+Indeed one solves \(z^\ell+z^{-\ell}=T\) and takes the
+\(\ell\) values of \(z+z^{-1}\). Rotations and inversion induce
+the stated faithful images. For arbitrary \(G\), branch loops of this
+one map give generators of \(J_\ell\).
+
+\begin{theorem}\label{th}
+Over the indicated field, the Galois group on the distinct roots of
+\(V^n F_n(G)\), \(n\ge1\), is
+\[
+ \boxed{\begin{cases}
+ H\wr S_n,& q^i\ne 1\quad(1\le i\le n),\\
+ J_\ell\times (H\wr S_r),&\operatorname{ord}(q)=\ell\le n,\quad
+ n=m\ell+r,\quad 0\le r<\ell .
+ \end{cases}}
+\]
+The first line includes zero. In the second line \(J_\ell\) acts on a
+single orbit of \(\ell\deg G\) roots of multiplicity \(m\).
+The other group acts on \(r\deg G\) simple roots and is omitted for
+\(r=0\). The wreath product uses the natural imprimitive action.
+\end{theorem}
+
+
+The generic and short-degree wreath products at nonzero bases also
+follow from the two Newton parameter arguments in \cite{atlas}.
+The key additional point here is the independence in the second line,
+where two transitive group computations alone would not suffice.
+
+\paragraph{Recurrence.}
+Put \(g=abcd\) and
+\begin{align*}
+ A_j&=\frac{(1-abq^j)(1-acq^j)(1-adq^j)(1-gq^{j-1})}
+ {a(1-gq^{2j-1})(1-gq^{2j})},\\
+ C_j&=\frac{a(1-q^j)(1-bcq^{j-1})(1-bdq^{j-1})(1-cdq^{j-1})}
+ {(1-gq^{2j-2})(1-gq^{2j-1})}
+ \qquad (j\ge1).
+\end{align*}
+Start with \(A_0=(1-ab)(1-ac)(1-ad)/(a(1-g))\), \(C_0=0\).
+Use \(F_0=1\), \(F_{-1}=0\), and
+\[
+ F_{j+1}=(Y-a-a^{-1}+A_j+C_j)F_j-A_{j-1}C_jF_{j-1}
+\]
+with the last term omitted at zero. This fixes the continuation at
+singular bases. For nonzero \(q\), write
+\((u;q)_k=\prod_{i=0}^{k-1}(1-uq^i)\) and
+\(P_k(Y)=\prod_{i=0}^{k-1}(1-aq^iY+a^2q^{2i})\).
+The terminating series in \cite[Secs.\ 3.1, 3.3]{ks} reads
+\begin{equation}\label{series}
+ a^n F_n(Y)=\sum_{k=0}^n
+ \frac{(q^{-n};q)_k q^k}{(q;q)_k}
+ \frac{P_k(Y)\prod_{x=b,c,d}(axq^k;q)_{n-k}}
+ {(gq^{n-1+k};q)_{n-k}} .
+\end{equation}
+The first quotient including \(q^k\) is interpreted as
+\((-1)^k q^{(1-n)k+\binom{k}{2}}{n\brack k}_q\) by polynomial
+continuation. Identity \eqref{series} thus specializes at every
+\(q\ne0\) by the rational identity principle. The denominator depends
+on the free shapes and never specializes identically to zero.
+
+If \(q\) has order \(\ell\), the terms for \(0<k<\ell=n\)
+vanish and the last scalar is \(-1\). Set
+\[
+ E=\frac{\sum_i x_i^\ell-\sum_{i<j<k}(x_ix_jx_k)^\ell}
+ {1-g^\ell},\qquad (x_1,x_2,x_3,x_4)=(a,b,c,d).
+\]
+The two endpoint terms give \(F_\ell=D_\ell-E\).
+The recurrence repeats at multiples of \(\ell\) with \(C_{m\ell}=0\).
+Consequently
+\begin{equation}\label{block}
+ F_{m\ell+r}=(D_\ell-E)^mF_r .
+\end{equation}
+This is the known block identity, also at \(\ell=1\).
+See \cite{sz,atlas} for the root-of-unity and factorization context.
+
+
+\section{A deformation of the split fiber}
+Work with \(d=0\) and \(q\ne0\) for now. In this section \(r\ge1\)
+is any integer with \(q^j\ne1\) for \(1\le j\le r\). Use the coordinates
+\(a,s=ab,c\) and put
+\[
+ f(Y)=\HH_r(Y),\qquad s_0=q^{1-r},\qquad
+ y_i(a)=aq^i+(aq^i)^{-1}\quad(0\le i<r).
+\]
+At \(s=s_0\) the terms \(k<r\) vanish in \eqref{series}, so
+\(f(Y)=\prod_{i<r}(Y-y_i(a))\).
+For a fixed nonzero \(a_0\) let
+\[
+ L_w(c)=\partial_s f(w)\big|_{a=a_0,s=s_0}.
+\]
+This polynomial has degree \(r\) with nonzero leading coefficient
+independent of \(w\), by the term \(k=0\). If \(r\ge2\), the term
+\(k=1\) shows that its coefficient of \(c^{r-1}\) has nonzero slope
+in \(w\). Indeed the factor in \(s\) has a simple zero and
+\(1-a_0w+a_0^2\) has slope \(-a_0\). In particular, for \(r\ge2\), \(L_v,L_w\)
+are nonproportional for \(v\ne w\), and
+\(\partial_w L_w/L_w\) is nonconstant in \(c\).
+
+We use analytic continuation of simple roots over a complex open set.
+For clarity, ordering the roots gives a finite \'etale cover there.
+Each irreducible component is analytically connected, and the orbit
+of an ordering is its fiber in that component. Thus continuation gives
+exactly the splitting-field group. This also shows that monodromy in
+a subfamily on which generic separability persists gives a subgroup.
+Deleting further proper algebraic sets leaves the group unchanged.
+
+\begin{lemma}\label{collision}
+The group of \(f\) over \(\C(a,b,c)\) is \(S_r\). Each transposition
+can be produced by a simple collision at a point where all spectral
+roots avoid a prescribed finite set. When \(\ell=\operatorname{ord}(q)>r\)
+is finite, the collision can in addition be chosen with \(E\) outside
+any finite set.
+\end{lemma}
+
+\begin{proof}
+Label the sheets on the split fiber by \(i\). For \(i\ne j\)
+choose \(a_0^2=q^{-i-j}\). The corresponding value
+\(w=y_i(a_0)=y_j(a_0)\) is double. All collisions there are disjoint
+pairs, since \(u+u^{-1}\) has fibers of size at most two.
+The two derivatives at each pair are opposite and nonzero.
+Write \(h=a-a_0\), \(t=s-s_0\) and
+\(y_i=w+\lambda h+O(h^2)\), \(y_j=w-\lambda h+O(h^2)\).
+Put \(K=\prod_{k\ne i,j}(w-y_k(a_0))\ne0\).
+
+
+Solving \(f=f_Y=0\) near \(w\) for \(t,Y\) has invertible Jacobian
+since \(f_t=L_w\ne0,\ f_{YY}=2K\ne0\) for generic \(c\).
+The branch is
+\begin{equation}\label{curve}
+ t=\frac{K\lambda^2}{L_w(c)}h^2+O(h^3),\qquad Y=w+O(h^2).
+\end{equation}
+Indeed the linear term of \(f_Y(w)\) on \(t=0\) cancels,
+and \(f(w)|_{t=0}=-K\lambda^2 h^2+O(h^3)\).
+The branches for the other pairs separate since the corresponding
+polynomials \(L_w\) are nonproportional. A small transverse loop
+at a nearby point therefore exchanges precisely \(i,j\).
+One can reach it by moving on the split fiber and then in the
+small \(t\)-disc at a fixed small \(h\ne0\), where clusters at
+distinct limiting values stay separate.
+
+For another limiting root \(v\ne w\), the first nonzero term of
+\(f(v)|_{t=0}\) has order one or two in \(h\). Indeed at an extremum
+\(aq^k=\pm1\) the single factor vanishes to order two.
+Upon substitution of \eqref{curve} the coefficient in order one
+is unchanged and in order two cannot cancel identically when
+the order is two, by nonproportionality of \(L_v,L_w\).
+The double root itself cannot remain at \(w\), since the coefficient
+of \(h^2\) in \(f_Y(w)\) along \eqref{curve} contains the nonconstant
+summand \(K\lambda^2\partial_w L_w/L_w\), with all other contributions
+constant in \(c\). This proves avoidance.
+
+Finally
+\[
+ E=a^\ell+s^\ell a^{-\ell}+(1-s^\ell)c^\ell .
+\]
+At \(s=s_0\), \(E=a^\ell+a^{-\ell}\). The coefficient of \(h^2\)
+in \(E\) along \eqref{curve} differs from its split value by
+\[
+ \ell s_0^{\ell-1}(a_0^{-\ell}-c^\ell)\,
+ K\lambda^2/L_w(c).
+\]
+It cannot vanish identically since \(\ell>r\). Thus the branch
+maps nontrivially to the \(E\)-line. This proves the lemma.
+\end{proof}
+
+
+\begin{lemma}\label{private}
+For every finite \(v\), the locus \(f(v)=0\) has a smooth point where
+the root \(v\) moves transversely, all roots are simple, and all other
+roots avoid an arbitrarily prescribed finite set. If \(\ell>r\)
+is finite, the value of \(E\) can again avoid any finite set.
+\end{lemma}
+
+\begin{proof}
+Take \(a_0+a_0^{-1}=v\) and use the same coordinates. Write
+\(f(v)|_{t=0}=\kappa h^\nu+O(h^{\nu+1})\) with
+\(\kappa\ne0,\ \nu\in\{1,2\}\), by the preceding multiplicity check.
+Now \(f(v)=0\) has the local equation
+\[
+ t=-\kappa h^\nu/L_v(c)+O(h^{\nu+1}).
+\]
+For each limiting root \(w\ne v\), this differs from the branch
+where \(f(w)=0\), and also from its collision branch if double.
+In each comparison equal orders give different leading coefficients
+for general \(c\). If \(v\) itself was double, the same
+\(\partial_v L_v/L_v\) computation as in Lemma~\ref{collision}
+shows that \(f_Y(v)\) is generically nonzero on the displayed curve.
+Transversality follows from \(f_t\ne0\). The coefficient of \(h^\nu\)
+in \(E\) changes by
+\(-\ell s_0^{\ell-1}(a_0^{-\ell}-c^\ell)\kappa/L_v(c)\),
+a nonconstant function. These arguments include \(r=1\),
+where there are no double roots to consider.
+\end{proof}
+
+\section{Generating the product}
+Let \(B\le H\wr S_r\) be the group of the composed residual.
+The containment follows by following each spectral sheet and
+lifting its path through \(G\), using paths from a common point to
+identify the different fibers. The projection is onto \(S_r\)
+by Lemma~\ref{collision}.
+
+The stabilizer of one sheet induces all of \(H\) on its fiber.
+Indeed on \(s=s_0\), the zeroth sheet \(Y=a+a^{-1}\) supplies
+the image of the subgroup for the quadratic pullback
+\(\C(Y)(\sqrt{Y^2-4})\). Deleting the finitely many bad \(a\)'s
+does not diminish this image. It equals \(H\) unless the quadratic
+field lies in the Galois closure of \(G\), in which case it has
+index two. In the latter case a small loop about a private crossing
+at \(v=2\) from Lemma~\ref{private} supplies the missing coset,
+since its inertia acts nontrivially on that quadratic field.
+This argument may use a conjugate sheet transported to the zeroth one.
+
+
+Suppose the large block is present. Its group is \(J_\ell\).
+Indeed \(\C(E)\) is relatively algebraically closed in \(\C(a,b,c)\),
+since over \(\overline{\C(E)}(a,b)\) the equation
+\[
+ c^\ell=(E-a^\ell-b^\ell)/(1-a^\ell b^\ell)
+\]
+is irreducible by a simple zero. The numerator is squarefree and
+coprime to the denominator. This proves geometric integrality of
+the generic fiber. For \(r>0\) the two sets of roots are disjoint
+generically. On \(s=s_0\) there can be coincidences, but
+for a general \(a\), the simple zeroth root moves under \(s\) with
+a derivative polynomial of degree \(r\) in \(c\) by \(L_{y_0}\).
+The derivative of \(E\) in \(s\) has degree \(\ell>r\).
+Hence \(D_\ell(y_0)=E\) does not persist. Transitivity on the
+\(r\) spectral roots excludes any common root.
+
+Let \(N\triangleleft B\) be the residual image of the kernel of the
+action on the large block, or \(B\) if there is no such block.
+Every finite branch value \(v\) of \(G\) gives a loop with inertia
+on a single coordinate only by Lemma~\ref{private}. Use the remaining
+branch values as the finite exclusion set, and avoid the branch set
+of \(D_\ell\circ G\) in the \(E\)-coordinate. The loop belongs to
+\(N\), since the large block is unramified there. Transport these
+elements to one coordinate and conjugate by its full stabilizer image.
+Finite branch inertia normally generates \(H\), since at most
+infinity remains. We obtain \(H^r\subseteq N\).
+
+
+Paths and loops can be taken in the common good locus by small
+perturbations. An accidental equality of a residual and a large
+root at the center of a loop does not affect either continuation.
+By Lemma~\ref{collision} the image of \(N\) contains transpositions
+generating \(S_r\). Therefore \(N=B=H\wr S_r\), proving the product
+assertion. The proof for no large block uses \(r=n\), and \(r=0\)
+uses only the geometric integrality argument.
+
+Finally the upper bound \(J_\ell\times (H\wr S_r)\), or
+\(H\wr S_n\) as appropriate, holds for the four-parameter polynomial
+by \eqref{block} and path lifting. Specializing \(d=0\) realizes
+the whole bound. In this argument we continue the two distinct
+factors once each, ignoring the multiplicity in \eqref{block}.
+
+\section{The zero base}
+Let \(R_0=1,\ R_{-1}=0,\ R_{j+1}=YR_j-R_{j-1}\).
+Write \(e_i\) for the elementary symmetric functions of \(a,b,c\).
+At \(q=d=0\), direct substitution gives
+\(\HH_1=Y-e_1+e_3\) and for \(n\ge2\)
+\begin{equation}\label{q0}
+ \HH_n=R_n-e_1R_{n-1}+e_2R_{n-2}-e_3R_{n-3}.
+\end{equation}
+Indeed the first two diagonal entries are \(e_1-e_3,e_3\),
+the first recurrence product is
+\((1-ab)(1-ac)(1-bc)\), and subsequently the recurrence is that
+of \(R_j\).
+
+
+For \(n=1\), \(e_1-e_3\) is a free coordinate with \(a,b\).
+Assume \(n\ge2\) and first work over \(\C(e_1,e_2,e_3)\).
+The incidence of one root \(Y\) is rational over the \(Y\)-line
+with generic fiber an affine plane, by coprimality of consecutive
+\(R_j\). For two distinct roots the two affine equations have
+rank two whenever consistent. Indeed proportionality of the
+augmented rows would recover the same \(Y\) by
+\(R_{j+1}+R_{j-1}=Y R_j\) for \(j=n-1,n-2\) since one denominator
+is nonzero. The two rows of coefficients are independent for
+generic distinct arguments. The ordered-pair incidence is thus
+an affine-line bundle over a nonempty open subset of the plane
+off the diagonal. This gives double transitivity.
+
+To realize a transposition, set \(e_3=0\) and solve the two linear
+conditions for a double root at a large real \(w\). The determinant
+has leading term \(w^{2n-4}\) up to sign, and
+\(e_1\sim2w,\ e_2\sim w^2\) from the leading terms.
+After division by \(w^2\) the polynomial converges on compact sets
+to \(R_{n-2}\), with \(n-2\) simple zeros
+\(2\cos(j\pi/(n-1)),\ 1\le j\le n-2\). Thus the double root is
+ordinary and isolated. Varying \(e_1\) unfolds it transversely.
+The spectral group is \(S_n\).
+
+For any finite \(v\), the hyperplane of polynomials vanishing at
+\(v\) is distinct from every other such hyperplane as above.
+It contains a squarefree member. In fact the linear space of
+polynomials in the span of
+\(R_n,R_{n-1},R_{n-2},R_{n-3}\) vanishing at \(v\) has no other
+base point, including infinity. It contains a member with a simple
+zero there, by taking \((Y-v)R_j\) with \(j=n-1\) or \(n-2\).
+
+
+After division by \(Y-v\) this is a base-point-free system.
+Two coprime members give a pencil with simple generic fiber by
+separability. The open conditions of degree \(n\), simple roots
+and avoiding other prescribed points can therefore be met together.
+Varying one \(e_i\) gives a transverse crossing. The sheet stabilizer
+acts by \(H\) because the one-root function field is purely
+transcendental over \(\C(Y)\). As before this yields \(H\wr S_n\).
+
+The passage to the ordered parameters \(a,b,c\) adjoins the roots
+of the generic cubic with coefficients \(e_1,e_2,e_3\).
+Its transposition inertia at a general double root normally generates
+\(S_3\). The composed splitting field is unramified there.
+Indeed on \(a=b\) the specialization \(a=b=c=0\) has squarefree
+spectral polynomial \(R_n\). No prescribed finite value is a
+constant root along this divisor since the coefficients of \(a^2\)
+and \(a^2c\) in \eqref{q0} are \(R_{n-2},-R_{n-3}\), without common
+zeros. Thus generically one avoids every branch value of \(G\)
+and \(G(\infty)\) if finite. Inertia therefore kills the common
+quotient, giving disjointness. Specializing \(d=0\) concludes the
+four-parameter case and the proof of Theorem~\ref{th}.
+
+
+\section{Changing all shape coordinates}
+\begin{corollary}
+All groups in Theorem~\ref{th} are unchanged under every dominant
+monomial substitution on the free shapes.
+\end{corollary}
+\begin{proof}
+Each component splitting field is unramified at the generic point
+of every coordinate hyperplane. Indeed by symmetry and setting
+any further shapes to zero one reduces the check to two surviving
+shapes \(a,b\). Symmetry follows from \cite{ks} at a generic base,
+hence by continuation. For \(q\ne0\) the residual at \(ab=q^{1-r}\)
+has distinct roots \(y_i(a)\) avoiding all given finite values for
+general \(a\). Here \(r=n\) if there is no large block. The large
+block alone has nonconstant parameter \(a^\ell+b^\ell\), so also
+has simple preimages generically. For \(q=0\), the two-shape specialization
+for \(n\ge2\) is \(R_n-(a+b)R_{n-1}+abR_{n-2}\), generically
+separable by its value at \(a=b=0\), with no fixed root by
+coprimality. Degree one is immediate. This proves the unramified
+assertion by simple lifting, separately for each component.
+
+By Smith normal form a dominant monomial pullback is contained
+after adding independent variables in the extension by common
+\(N\)-th roots of all original coordinates for some \(N\).
+Indeed integral changes of coordinates on the tori are invertible
+and the diagonal elementary divisors divide such an \(N\).
+The inertia groups of this abelian extension at the coordinate
+places generate its group, since at each one just its own radical
+ramifies, totally. Its intersection with the splitting field is
+therefore trivial.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ks} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials
+and its \(q\)-analogue}, Delft Report 98-17, 1998,
+\href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{Delft text}.
+\bibitem{sz} V. Spiridonov and A. Zhedanov,
+Zeros and orthogonality of the Askey--Wilson polynomials for \(q\)
+a root of unity, \emph{Duke Math. J.} \textbf{89} (1997), 283--305,
+\href{https://arxiv.org/abs/q-alg/9605034}{arXiv:q-alg/9605034}.
+
+\bibitem{atlas} K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas},
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates}{source chapters},
+11--12 December 2026. See the fixed complex base chapter on
+Askey--Wilson and the rational-composition chapters on continuous
+dual \(q\)-Hahn and Askey--Wilson.
+\end{thebibliography}
+\end{document}

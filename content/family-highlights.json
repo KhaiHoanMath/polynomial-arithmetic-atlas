@@ -36,7 +36,7 @@
     ],
     "scope": "Over \\(\\mathbb Q\\) take \\(n,u\\ge1\\), \\(a_0=1\\), \\(a_n=\\pm1\\) and middle coefficients in \\(\\{-2,-1,0,1,2\\}\\). The polynomial is \\[\\sum_{j=0}^n\\frac{a_jX^{uj}}{(j+1)!}.\\]",
     "irreducibility": "Exactly \\(68\\) seed exceptions occur, comprising eight cubics and sixty septics. Each has two explicit irreducible factors under every power. All other members are irreducible. The ternary subfamily has two exceptional seeds.",
-    "galois": "Factorization determines all orbit sizes. The full groups remain undetermined in general.",
+    "galois": "All \\(68\\) exceptions have explicit joint actions under every power. Each septic cofactor has group \\(S_6\\). A two-position test gives an alternating or symmetric action or a two-block alternative for a proportion tending to one. General sparse seeds can require a separate field calculation.",
     "proofs": [
       {
         "slug": "shifted-factorial-height-two",
@@ -47,6 +47,16 @@
         "slug": "shifted-factorial-ternary",
         "anchor": "shifted-factorial-ternary-theorem",
         "label": "Ternary specialization"
+      },
+      {
+        "slug": "shifted-factorial-group-actions",
+        "anchor": "ref-fs-exceptions",
+        "label": "Joint actions of all exceptions"
+      },
+      {
+        "slug": "factorial-power-criteria",
+        "anchor": "ref-fs-summary",
+        "label": "Prime test and scope"
       }
     ],
     "reason": "All degrees and all coefficient choices in the natural height-two family are classified, including every exceptional power composition."
@@ -582,7 +592,7 @@
     ],
     "scope": "Let \\(P_N=\\sum_{s\\mid N}\\mu(s)X^{N/s}\\) with \\(N\\ge2\\). For \\(u\\ge1\\), \\(e\\ge0\\) and \\(q\\) prime, take \\(P_N(X^u)\\pm q^{2^e}\\) over \\(\\mathbb Q\\) whenever \\(N\\) is a prime power, \\(q\\nmid N\\) or \\(q^{2^e}\\ge2^{\\omega(N)}\\).",
     "irreducibility": "Irreducible except at the explicit dyadic cases. For \\(N=2^r\\) the minus sign at level \\(2\\) always splits, and the plus sign at level \\(16\\) splits exactly when \\(2^{r-1}u\\) is even.",
-    "galois": "Exact actions are known for every prime-power index and for additional mixed indices in the linked proofs. The full range of mixed indices remains open.",
+    "galois": "Every prime-power index has an exact action. For each fixed mixed radical \\(m\\) the formula above \\(S_m\\) holds away from an effective finite set of levels, uniformly in the power. The unrestricted mixed-index classification remains open.",
     "proofs": [
       {
         "slug": "necklace-level-compositions",
@@ -596,6 +606,11 @@
       {
         "slug": "necklace-level-three-groups",
         "label": "A mixed-index family"
+      },
+      {
+        "slug": "perron-mignotte-specializations",
+        "anchor": "ref-level",
+        "label": "Integral Morse levels"
       }
     ],
     "reason": "The explicit irreducibility criterion covers arbitrary indices and exponents in the stated region."
@@ -839,41 +854,31 @@
   {
     "id": "askey-wilson-all-complex-bases",
     "family": "askey-wilson",
-    "title": "Askey–Wilson at every complex base",
+    "title": "Askey–Wilson at all complex bases under rational composition",
     "category": "whole-family",
     "entryIds": [
-      "askey-wilson-fixed-complex-base-polynomial-compositions"
-    ],
-    "scope": "Use the canonical monic form in \\(Y=2x\\) over \\(\\mathbb C(a,b,c,d)\\) with four independent shapes, every \\(n\\ge1\\), fixed \\(q\\in\\mathbb C\\) and nonconstant \\(G\\in\\mathbb C[X]\\).",
-    "irreducibility": "Irreducible for all \\(n\\) at \\(q=0\\) or when \\(q\\) has infinite order. At a root of unity of order \\(\\ell\\), the Dickson block factorization gives irreducibility exactly when \\(n\\le\\ell\\).",
-    "galois": "For nonzero \\(q\\) of infinite order the rational-composition theorem gives the full group. The singular bases require separate treatment.",
-    "proofs": [
-      {
-        "slug": "askey-wilson-askey-wilson-complex-bases",
-        "label": "All complex bases and exact root-of-unity factors"
-      }
-    ],
-    "reason": "The singular and root-of-unity bases are classified rather than discarded; the scope here is polynomial composition."
-  },
-  {
-    "id": "askey-wilson-rational-composition-groups",
-    "family": "askey-wilson",
-    "title": "Askey–Wilson under rational composition",
-    "category": "whole-family",
-    "entryIds": [
+      "askey-wilson-fixed-complex-base-polynomial-compositions",
       "askeywilson"
     ],
-    "scope": "Every \\(n\\ge1\\), independent \\(a,b,c,d\\) over a characteristic-zero field \\(k\\), and every fixed nonconstant \\(G\\in k(X)\\) in the Askey–Wilson argument \\(Y=\\cos\\theta\\). Take \\(q\\) independent or fixed and nonzero with \\(q^j\\ne1\\) for \\(1\\le j\\le n\\).",
-    "irreducibility": "For the family polynomial \\(F_n\\) and \\(G=U/V\\) in lowest terms, \\(V^n F_n(G)\\) stays irreducible of degree \\(n\\deg G\\) after extending the constants to \\(\\bar k\\).",
-    "galois": "Write \\(H\\le H_{\\rm ar}\\) for the geometric and arithmetic groups of \\(G\\). The composition has groups \\(H\\wr S_n\\) and \\(J_n\\rtimes S_n\\), respectively. The tuples in \\(J_n\\le H_{\\rm ar}^n\\) are exactly those agreeing on the map’s constant field \\(K\\). The constants remain \\(K\\).",
+    "scope": "\\(F_n=\\mathcal W_n(Y;a,b,c,d;q)\\) in \\(Y=2x\\) with four independent shapes. Let \\(G=U/V\\in\\mathbb C(X)\\) be fixed, nonconstant and reduced. Consider \\(V^nF_n(G)\\) for every \\(n\\ge1\\) and every fixed \\(q\\in\\mathbb C\\). The earlier rational-map proof also treats an independent base.",
+    "irreducibility": "Irreducible of degree \\(n\\deg G\\) unless the order \\(\\ell\\) of \\(q\\) is smaller than \\(n\\). At order \\(\\ell\\le n\\) write \\(n=m\\ell+r\\), \\(0\\le r<\\ell\\). The two blocks have multiplicities \\(m\\) and \\(1\\), with no residual at \\(r=0\\).",
+    "galois": "Write \\(H=\\operatorname{Mon}(G)\\) and \\(J_\\ell=\\operatorname{Mon}(D_\\ell\\circ G)\\), where \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). The geometric group is \\(H\\wr S_n\\) when \\(q^j\\ne1\\) for \\(1\\le j\\le n\\), including \\(q=0\\). At order \\(\\ell\\le n\\) it is \\(J_\\ell\\times(H\\wr S_r)\\), omitting the second factor for \\(r=0\\). Arithmetic lifts agree on the map constants.",
     "proofs": [
+      {
+        "slug": "askey-wilson-all-base-groups",
+        "anchor": "ref-th",
+        "label": "All fixed bases"
+      },
       {
         "slug": "askey-wilson-rational-composition-groups",
         "anchor": "askey-wilson-rational-composition-groups-theorem",
-        "label": "Family theorem and proof"
+        "label": "Independent base and arithmetic lifts"
       }
     ],
-    "reason": "Covers every admissible degree and every fixed nonconstant rational map in the polynomial argument, with independent parameters."
+    "reason": "The formula includes every fixed base, every rational map and every degree. The root-of-unity action accounts for the joint splitting field.",
+    "aliases": [
+      "askey-wilson-rational-composition-groups"
+    ]
   },
   {
     "id": "big-q-jacobi-fixed-third-groups",
@@ -1111,34 +1116,50 @@
     ],
     "scope": "Let \\(n,m\\ge1\\) and take any nonconstant \\(G\\in\\mathbb C(X)\\). Replace the free parameter \\(A\\) by \\(A^m\\) over \\(\\mathbb C(A)\\) and clear spectral denominators.",
     "irreducibility": "For \\(n\\ge4\\) the cleared polynomial is irreducible of degree \\(n\\deg G\\). A cubic parametrization, quadratic square tests and a degree-one divisor-order rule classify all smaller degrees.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "galois": "For \\(G=B+cX^d\\) the affine theorem gives every action. For arbitrary \\(G\\), trace the base action \\(W\\) once. If \\(N\\) is the normal closure of the nonzero finite meridians and \\(g_0\\) acts around zero, the geometric group for parameter power \\(m\\) is \\(N\\langle g_0^m\\rangle\\).",
     "proofs": [
       {
         "slug": "charlier-charlier-laguerre-rational-powers",
         "label": "All rational maps and all low-degree exceptions"
+      },
+      {
+        "slug": "charlier-laguerre-affine-actions",
+        "anchor": "ref-thm-action",
+        "label": "Affine powers"
+      },
+      {
+        "slug": "rational-substitution-actions",
+        "anchor": "ref-main",
+        "label": "General branch rule"
       }
     ],
-    "reason": "The classification includes every rational map and all degree boundaries; finite examples are not its scope."
+    "reason": "The irreducibility classification includes all rational maps in every degree. The group statement distinguishes an explicit affine formula from a general procedure."
   },
   {
     "id": "charlier-native-complete-power-groups",
     "family": "charlier",
-    "title": "Charlier: all native coordinate powers and exact lower-degree factors",
+    "title": "Charlier polynomials under affine shifts and both coordinate powers",
     "category": "whole-family",
     "entryIds": [
+      "charlier-coordinate-powers",
       "charlier-native-coordinate-power-groups"
     ],
-    "scope": "\\(C_n(X^a;Z^b)\\) in the monic falling-factorial normalization, for all \\(n,a,b\\ge1\\) with \\(Z\\) transcendental over \\(\\mathbb Q\\).",
-    "irreducibility": "Irreducible for \\(n\\ge3\\). At \\(n=2\\) irreducibility holds exactly for odd \\(a\\). For \\(a=2e\\) the irreducible factors are \\(X^{2e}\\pm X^e-Z^b\\). Degree one has a complete binomial classification.",
-    "galois": "For \\(n\\ge3\\), the geometric group is \\(G(a,\\gcd(a,bn),n)\\), with arithmetic cyclotomic scalars and constants \\(\\mathbb Q(\\zeta_a)\\). The two quadratic orbits, their common field and every linear case are explicit.",
+    "scope": "\\(C_n(B+cX^d;\\eta t^b)\\), where \\(C_n(Y;s)=\\sum_{j=0}^n\\binom njY^{\\underline j}(-s)^{n-j}\\). Let \\(B\\in k\\), \\(c,\\eta\\in k^\\times\\), \\(d,n\\ge1\\) and \\(b\\in\\mathbb Z\\setminus\\{0\\}\\). Work over \\(k(t)\\) and \\(\\mathbb C(t)\\), where \\(k\\subseteq\\mathbb C\\).",
+    "irreducibility": "Geometrically irreducible for \\(B\\ne0\\) or \\(n\\ge3\\). At \\(B=0\\), degree one has \\(\\gcd(d,b)\\) geometric factors. For \\(B=0\\) in degree two only \\(d=2e\\) gives splitting, into \\(cX^{2e}\\pm\\sqrt c\\,X^e-\\eta t^b\\). The quadratic pair descends separately exactly when \\(c\\) is a square in \\(k\\).",
+    "galois": "For \\(n\\ge3\\) the geometric group is \\(C_d\\wr S_n\\) for \\(B\\ne0\\). At \\(B=0\\) impose \\(\\sum_i v_i\\equiv0\\pmod{\\gcd(d,bn)}\\) on the rotations. The low-degree rules, arithmetic lifts and constants are explicit.",
     "proofs": [
       {
-        "slug": "charlier-native-power-groups",
-        "anchor": "charlier-native-power-groups-theorem",
-        "label": "Complete factors, root action and proof"
+        "slug": "charlier-laguerre-affine-actions",
+        "anchor": "ref-thm-action",
+        "label": "Group and exceptions"
+      },
+      {
+        "slug": "charlier-affine-powers",
+        "anchor": "ref-prop-real-charlier",
+        "label": "Real collisions"
       }
     ],
-    "reason": "The proof covers every index and exponent in the stated parameter field, including all boundary factors; no finite sample or numerical specialization substitutes for the theorem."
+    "reason": "All degrees and affine shifts are included. The action determines the lower-degree factors over the original field and after extending the constants."
   },
   {
     "id": "integer-chebyshev-adjacent-complete",
@@ -1150,15 +1171,20 @@
     ],
     "scope": "All four normalized Chebyshev kinds with every integer adjacent coefficient \\(a\\) and every \\(n\\ge1\\) over \\(\\mathbb Q\\).",
     "irreducibility": "Irreducible for \\(|a|\\ge3\\). The cases \\(|a|=2\\) have explicit linear exceptions, and \\(a=0,\\pm1\\) gives complete cyclotomic products.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "galois": "At \\(a=2\\), \\(S_d\\) on the residual of degree \\(d\\), except for a cyclic cubic and a dihedral quartic. The negative case exchanges the third and fourth kinds. An explicit bound \\(B_n\\) gives \\(A_n\\) or \\(S_n\\) for \\(n\\ge5,\\ |a|>B_n\\). A finite integer test determines the action in the remaining interval at each degree.",
     "proofs": [
       {
         "slug": "integer-adjacent-chebyshev",
         "anchor": "integer-adjacent-chebyshev-theorem",
         "label": "All four kinds and every integer coefficient"
+      },
+      {
+        "slug": "adjacent-chebyshev-actions",
+        "anchor": "ref-th-main",
+        "label": "Trace actions and the finite test"
       }
     ],
-    "reason": "An exact all-coefficient and all-degree classification, not a small set of checked linear combinations."
+    "reason": "The four normalized families have a complete factorization theorem. The group determination distinguishes the explicit coefficient-two and large-coefficient results from the test in the intervening range."
   },
   {
     "id": "classical-q-lommel-complete-power-groups",
@@ -1203,22 +1229,28 @@
   {
     "id": "continuous-dual-q-hahn-rational-composition-groups",
     "family": "continuous-dual-q-hahn",
-    "title": "Continuous dual q-Hahn under rational composition",
+    "title": "Continuous dual q-Hahn at all complex bases under rational composition",
     "category": "whole-family",
     "entryIds": [
+      "continuous-dual-q-hahn-fixed-complex-base-polynomial-compositions",
       "continuous-dual-q-hahn"
     ],
-    "scope": "Every \\(n\\ge1\\), independent \\(a,b,c\\) over a characteristic-zero field \\(k\\), and any fixed nonconstant \\(G\\in k(X)\\) substituted in \\(Y=\\cos\\theta\\). Take \\(q\\) independent or fixed and nonzero with \\(q^j\\ne1\\) for \\(1\\le j\\le n\\).",
-    "irreducibility": "For the family polynomial \\(F_n\\) and \\(G=U/V\\) in lowest terms, \\(V^n F_n(G)\\) stays irreducible of degree \\(n\\deg G\\) after extending the constants to \\(\\bar k\\).",
-    "galois": "Write \\(H\\le H_{\\rm ar}\\) for the geometric and arithmetic groups of \\(G\\). The composition has groups \\(H\\wr S_n\\) and \\(J_n\\rtimes S_n\\), respectively. The tuples in \\(J_n\\le H_{\\rm ar}^n\\) are exactly those agreeing on the map’s constant field \\(K\\). The constants remain \\(K\\).",
+    "scope": "\\(F_n=\\mathcal W_n(Y;a,b,c,0;q)\\) in \\(Y=2x\\) with three independent shapes. Let \\(G=U/V\\in\\mathbb C(X)\\) be fixed, nonconstant and reduced. Consider \\(V^nF_n(G)\\) for every \\(n\\ge1\\) and every fixed \\(q\\in\\mathbb C\\). The earlier rational-map proof also treats an independent base.",
+    "irreducibility": "Irreducible of degree \\(n\\deg G\\) unless the order \\(\\ell\\) of \\(q\\) is smaller than \\(n\\). At order \\(\\ell\\le n\\) write \\(n=m\\ell+r\\), \\(0\\le r<\\ell\\). The two blocks have multiplicities \\(m\\) and \\(1\\), with no residual at \\(r=0\\).",
+    "galois": "Write \\(H=\\operatorname{Mon}(G)\\) and \\(J_\\ell=\\operatorname{Mon}(D_\\ell\\circ G)\\), where \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). The geometric group is \\(H\\wr S_n\\) when \\(q^j\\ne1\\) for \\(1\\le j\\le n\\), including \\(q=0\\). At order \\(\\ell\\le n\\) it is \\(J_\\ell\\times(H\\wr S_r)\\), omitting the second factor for \\(r=0\\). Arithmetic lifts agree on the map constants.",
     "proofs": [
+      {
+        "slug": "askey-wilson-all-base-groups",
+        "anchor": "ref-th",
+        "label": "All fixed bases"
+      },
       {
         "slug": "continuous-dual-q-hahn-rational-composition-groups",
         "anchor": "continuous-dual-q-hahn-rational-composition-groups-theorem",
-        "label": "Family theorem and proof"
+        "label": "Independent base and arithmetic lifts"
       }
     ],
-    "reason": "Covers every admissible degree and every fixed nonconstant rational map in the polynomial argument, with independent parameters."
+    "reason": "The formula includes every fixed base, every rational map and every degree. The root-of-unity action accounts for the joint splitting field."
   },
   {
     "id": "continuous-hahn-rational-composition-groups",
@@ -1243,22 +1275,28 @@
   {
     "id": "continuous-q-hahn-rational-composition-groups",
     "family": "continuous-q-hahn",
-    "title": "Continuous q-Hahn under rational composition",
+    "title": "Continuous q-Hahn at all complex bases under rational composition",
     "category": "whole-family",
     "entryIds": [
+      "continuous-q-hahn-fixed-complex-base-polynomial-compositions",
       "continuous-q-hahn"
     ],
-    "scope": "All \\(n\\ge1\\), independent \\(a,b,c,d\\), multiplier \\(z\\) fixed nonzero or independent, and every fixed nonconstant \\(G\\in k(X)\\) in \\(Y=\\cos(\\theta+\\phi)\\), over a characteristic-zero field \\(k\\). Take \\(q\\) independent or fixed and nonzero with \\(q^j\\ne1\\) for \\(1\\le j\\le n\\).",
-    "irreducibility": "For the family polynomial \\(F_n\\) and \\(G=U/V\\) in lowest terms, \\(V^n F_n(G)\\) stays irreducible of degree \\(n\\deg G\\) after extending the constants to \\(\\bar k\\).",
-    "galois": "Write \\(H\\le H_{\\rm ar}\\) for the geometric and arithmetic groups of \\(G\\). The composition has groups \\(H\\wr S_n\\) and \\(J_n\\rtimes S_n\\), respectively. The tuples in \\(J_n\\le H_{\\rm ar}^n\\) are exactly those agreeing on the map’s constant field \\(K\\). The constants remain \\(K\\).",
+    "scope": "\\(F_n=\\mathcal W_n(Y;az,bz,c/z,d/z;q)\\) in \\(Y=2x\\) with four independent shapes and fixed \\(z\\in\\mathbb C^\\times\\). Let \\(G=U/V\\in\\mathbb C(X)\\) be fixed, nonconstant and reduced. Consider \\(V^nF_n(G)\\) for every \\(n\\ge1\\) and every fixed \\(q\\in\\mathbb C\\). The earlier rational-map proof also treats an independent base.",
+    "irreducibility": "Irreducible of degree \\(n\\deg G\\) unless the order \\(\\ell\\) of \\(q\\) is smaller than \\(n\\). At order \\(\\ell\\le n\\) write \\(n=m\\ell+r\\), \\(0\\le r<\\ell\\). The two blocks have multiplicities \\(m\\) and \\(1\\), with no residual at \\(r=0\\).",
+    "galois": "Write \\(H=\\operatorname{Mon}(G)\\) and \\(J_\\ell=\\operatorname{Mon}(D_\\ell\\circ G)\\), where \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). The geometric group is \\(H\\wr S_n\\) when \\(q^j\\ne1\\) for \\(1\\le j\\le n\\), including \\(q=0\\). At order \\(\\ell\\le n\\) it is \\(J_\\ell\\times(H\\wr S_r)\\), omitting the second factor for \\(r=0\\). Arithmetic lifts agree on the map constants.",
     "proofs": [
+      {
+        "slug": "askey-wilson-all-base-groups",
+        "anchor": "ref-th",
+        "label": "All fixed bases"
+      },
       {
         "slug": "continuous-q-hahn-rational-composition-groups",
         "anchor": "continuous-q-hahn-rational-composition-groups-theorem",
-        "label": "Family theorem and proof"
+        "label": "Independent base and arithmetic lifts"
       }
     ],
-    "reason": "Covers every admissible degree and every fixed nonconstant rational map in the polynomial argument, with independent parameters."
+    "reason": "The formula includes every fixed base, every rational map and every degree. The root-of-unity action accounts for the joint splitting field."
   },
   {
     "id": "dual-hahn-rational-composition-groups",
@@ -1330,15 +1368,25 @@
     ],
     "scope": "Over \\(\\mathbb Q\\) let \\(d\\ge2\\), \\(0\\le r\\le d\\) and \\(m,u\\ge1\\). For integers \\(b_j\\) with \\(|b_0|=|b_m|=1\\), take \\[\\sum_{j=0}^m\\frac{b_jX^{uj}}{(dj+r)!}.\\]",
     "irreducibility": "Every such polynomial is irreducible of degree \\(mu\\).",
-    "galois": "The action is transitive. The exact group for arbitrary middle coefficients remains open here.",
+    "galois": "Natural coefficients at steps \\(2\\) through \\(12\\) have exact groups for all powers. At any fixed step the same rule holds eventually for nonzero multipliers with prime factors at most \\(m/3\\). For general support one can require the splitting field of the reduced seed.",
     "proofs": [
       {
         "slug": "factorial-all-residues",
         "anchor": "factorial-all-residues-theorem",
         "label": "All steps, residues, coefficients and powers"
+      },
+      {
+        "slug": "natural-factorial-group-actions",
+        "anchor": "ref-fs-step",
+        "label": "Prime-cycle test"
+      },
+      {
+        "slug": "factorial-power-criteria",
+        "anchor": "ref-fs-sparse",
+        "label": "Sparse data"
       }
     ],
-    "reason": "A large unrestricted coefficient theorem; it is not confined to cosine, sine, or a few cubic sections."
+    "reason": "The irreducibility theorem covers arbitrary middle coefficients and all steps. The general group calculation still depends on a seed."
   },
   {
     "id": "finite-fano-problems-complete",
@@ -1469,16 +1517,27 @@
   {
     "id": "gould-hopper-unrestricted-irreducibility",
     "family": "gould-hopper",
-    "title": "Gould–Hopper residuals in every order and degree",
+    "title": "Gould–Hopper groups in all orders and degrees",
     "category": "whole-family",
     "entryIds": [
+      "gouldhopper-higher-hermite-polynomials",
       "gould-hopper-fixed-sign-residuals",
-      "gouldhopper-higher-hermite-polynomials"
+      "gould-hopper-scaled-core-powers"
     ],
-    "scope": "Every order \\(d\\ge2\\), folded degree \\(m\\ge1\\) and residue \\(0\\le r<d\\). This includes both fixed signs over \\(\\mathbb Q\\) and the generic pencil in the proof.",
-    "irreducibility": "Every nonconstant residual at either sign is irreducible. Both signed folded cores remain irreducible under every positive power substitution.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "scope": "Let \\(d\\ge2\\), \\(n=dm+r\\), \\(0\\le r<d\\) and \\(m\\ge1\\). Remove \\(X^r\\) from \\(H_n^{(d)}(X,y)\\) to get \\(y^m g(X^d/y)\\).",
+    "irreducibility": "The pencil and both fixed signs are irreducible for every \\(m\\). If \\(m\\ge2\\), every \\(c^m g(X^D/c)\\) with \\(c\\in\\mathbb Q^\\times\\) and \\(D\\ge1\\) is irreducible as well.",
+    "galois": "The folded group is \\(A_m\\) or \\(S_m\\) by the discriminant. The precise lift uses cyclotomic compatibility and the product of the roots. An extra sign constraint at a fixed scale requires \\((m,d,r)=(2,3,0)\\) and \\(80\\mid D\\). The geometric group of the original pencil is \\(C_d\\).",
     "proofs": [
+      {
+        "slug": "gould-hopper-scaled-powers",
+        "anchor": "ref-th-main",
+        "label": "Scaled cores and powers"
+      },
+      {
+        "slug": "gould-hopper-scaled-powers",
+        "anchor": "ref-cor-signs",
+        "label": "Fixed signs and pencil"
+      },
       {
         "slug": "gould-hopper-fixed-sign-irreducibility",
         "anchor": "ghc-ghfixall-main",
@@ -1488,13 +1547,9 @@
         "slug": "gould-hopper-fixed-sign-irreducibility",
         "anchor": "ghc-ghfixall-strong",
         "label": "Every core power"
-      },
-      {
-        "slug": "gould-hopper-complete-arithmetic",
-        "label": "Exact existing group ranges"
       }
     ],
-    "reason": "Replaces many overlapping bounded group bands with the genuine whole-family irreducibility result."
+    "reason": "The group rule covers every order and folded degree, with the variable scale and the fixed signs treated separately."
   },
   {
     "id": "graph-schrodinger-rational-compositions",
@@ -1550,7 +1605,7 @@
   {
     "id": "hahn-fixed-real-shapes",
     "family": "hahn",
-    "title": "Hahn factorization for all real shapes in the orthogonality range",
+    "title": "Hahn polynomials for all real shapes in the orthogonality range",
     "category": "whole-family",
     "entryIds": [
       "hahn-fixed-unequal-real-shapes",
@@ -1558,7 +1613,7 @@
     ],
     "scope": "Every fixed pair \\(\\alpha,\\beta\\gt-1\\), every \\(n\\ge1\\), with \\(N\\) transcendental.",
     "irreducibility": "An odd index at equal shapes gives one central factor and a residual that is absolutely irreducible for \\(n\\ge3\\) and a unit for \\(n=1\\). All other members are absolutely irreducible. For \\(n\\ge2\\) the residual remains irreducible under \\(X\\mapsto AX^a+B\\) and \\(N\\mapsto n-1+Y^b\\), with \\(A\\ne0\\), \\(a,b\\ge1\\). At equal shapes the input is centered first.",
-    "galois": "The radical kernel is determined for \\(B=0\\). At unequal shapes it is also determined outside an explicit finite set of shifts per degree. The base group is known at eighteen ordered endpoint shapes and fifteen centered shapes. The general base group remains unclassified.",
+    "galois": "The split-grid matrix determines \\(G\\le S_d\\) for every pair. Here \\(d=n\\) at unequal shapes and \\(d=\\lfloor n/2\\rfloor\\) on the diagonal, where the action on noncentral roots is \\(C_2^d\\rtimes G\\). For fixed \\(n\\) at most \\(26n^6\\) shapes fail \\(G=S_d\\) on each line with one shape fixed off the diagonal, and on the diagonal itself. A second test gives every shifted action.",
     "proofs": [
       {
         "slug": "hahn-fixed-shape-irreducibility",
@@ -1574,6 +1629,16 @@
         "slug": "hahn-fixed-shape-irreducibility",
         "anchor": "unequal-shifts",
         "label": "Exceptional shifts"
+      },
+      {
+        "slug": "hahn-cutoff-actions",
+        "anchor": "ref-th-main",
+        "label": "Group on the grid labels"
+      },
+      {
+        "slug": "hahn-cutoff-actions",
+        "anchor": "ref-th-shift",
+        "label": "Every affine shift"
       }
     ],
     "reason": "The full positive-weight Hahn range is covered, including the negative shape sums."
@@ -1629,7 +1694,7 @@
     ],
     "scope": "All positive integers \\(\\ell_1,\\ell_2\\) and \\(1\\le n\\le\\min(\\ell_1,\\ell_2)\\), with \\(x,N\\) independent.",
     "irreducibility": "For equal shapes in odd degree, removing \\(N-2x\\) from \\(\\mathcal R_n(x;\\ell_1,\\ell_2,N)\\) leaves an absolutely irreducible residual or a unit at \\(n=1\\). Every other member is absolutely irreducible.",
-    "galois": "For \\(\\ell_1=\\ell_2=n\\ge2\\) both groups on noncentral roots are \\(C_2\\wr S_{\\lfloor n/2\\rfloor}\\). The proof also determines the diagonal groups under both centered input and displaced cutoff powers. The general group remains undetermined.",
+    "galois": "An exact orbit test determines \\(G\\) on the roots at unequal shapes or on the squared centered residual roots at equal shapes. The arithmetic and geometric groups coincide. They are \\(G\\) in the unequal case and \\(C_2^d\\rtimes G\\) on the noncentral roots at equal shapes, with \\(d=\\lfloor n/2\\rfloor\\). At \\(\\ell_1=\\ell_2=n\\) one has \\(G=S_d\\).",
     "proofs": [
       {
         "slug": "iliev-xu-hahn-irreducibility",
@@ -1645,6 +1710,11 @@
         "slug": "iliev-xu-hahn-irreducibility",
         "anchor": "diagonal-powers",
         "label": "Diagonal powers"
+      },
+      {
+        "slug": "hahn-cutoff-actions",
+        "anchor": "ref-th-main",
+        "label": "Group on the grid labels"
       }
     ],
     "reason": "The bivariate factorization question is settled for every admissible triple, including the unit boundary."
@@ -1904,22 +1974,28 @@
   {
     "id": "laguerre-generic-complete-power-groups",
     "family": "laguerre",
-    "title": "Laguerre polynomials with powers of both shape and argument",
+    "title": "Generalized Laguerre polynomials under affine shifts and both coordinate powers",
     "category": "whole-family",
     "entryIds": [
+      "laguerre-affine-coordinate-powers",
       "generic-generalized-laguerre-polynomial-with-squared-argument"
     ],
-    "scope": "\\(L_n^{(\\eta T^b)}(X^d)\\) for \\(n,d\\ge1\\), \\(\\eta\\in k^\\times\\) and \\(b\\in\\mathbb Z\\setminus\\{0\\}\\).",
-    "irreducibility": "Irreducible of degree \\(nd\\), including \\(n=1\\). The index-zero polynomial is \\(1\\).",
-    "galois": "The geometric group is \\(C_d\\wr S_n\\). The arithmetic group is \\(C_d^n\\rtimes(S_n\\times\\operatorname{Gal}(k(\\zeta_d)/k))\\), with exact constants \\(k(\\zeta_d)\\).",
+    "scope": "\\(L_n^{(\\eta t^b)}(B+cX^d)\\). Let \\(B\\in k\\), \\(c,\\eta\\in k^\\times\\), \\(d,n\\ge1\\) and \\(b\\in\\mathbb Z\\setminus\\{0\\}\\). Work over \\(k(t)\\) and \\(\\mathbb C(t)\\), where \\(k\\subseteq\\mathbb C\\).",
+    "irreducibility": "Geometrically irreducible except for the following splittings. At \\(n=1,\\ B=1\\) there are \\(\\gcd(d,b)\\) geometric factors. At \\(n=2,\\ B=-1/4,\\ d=2e\\), the two factors up to scalars are \\(cX^{2e}\\pm\\sqrt c\\,X^e-\\eta t^b-7/4\\). They descend separately exactly when \\(c\\) is a square in \\(k\\).",
+    "galois": "The geometric group is \\(C_d\\wr S_n\\) for every shift when \\(n\\ge3\\). Arithmetic adds the common cyclotomic action. The two exceptional shifts in low degrees have separate exact formulas.",
     "proofs": [
       {
-        "slug": "laguerre-native-power-groups",
-        "anchor": "laguerre-native-power-groups-theorem",
-        "label": "Parameter maps and full group"
+        "slug": "charlier-laguerre-affine-actions",
+        "anchor": "ref-thm-action",
+        "label": "Group and exceptions"
+      },
+      {
+        "slug": "laguerre-affine-powers",
+        "anchor": "ref-lem-modular",
+        "label": "Laguerre valuation argument"
       }
     ],
-    "reason": "All positive indices and input powers in this family are treated with the precise parameter field and every forced factor."
+    "reason": "All degrees and affine shifts are included. The action determines the lower-degree factors over the original field and after extending the constants."
   },
   {
     "id": "laguerre-free-shape-rational-compositions",
@@ -1931,14 +2007,24 @@
     ],
     "scope": "Let \\(n,m\\ge1\\) and take any nonconstant \\(G\\in\\mathbb C(X)\\). Replace the free parameter \\(T\\) by \\(T^m\\) over \\(\\mathbb C(T)\\) and clear spectral denominators. The resulting polynomial comes from \\(L_n^{(T^m)}(G)\\).",
     "irreducibility": "For \\(n\\ge4\\) the cleared polynomial is irreducible of degree \\(n\\deg G\\). A cubic parametrization, quadratic square tests and a degree-one divisor-order rule classify all smaller degrees.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "galois": "For \\(G=B+cX^d\\) the affine theorem gives every action. For arbitrary \\(G\\), trace the base action \\(W\\) once. If \\(N\\) is the normal closure of the nonzero finite meridians and \\(g_0\\) acts around zero, the geometric group for parameter power \\(m\\) is \\(N\\langle g_0^m\\rangle\\).",
     "proofs": [
       {
         "slug": "laguerre-charlier-laguerre-rational-powers",
         "label": "All rational maps and all degree boundaries"
+      },
+      {
+        "slug": "charlier-laguerre-affine-actions",
+        "anchor": "ref-thm-action",
+        "label": "Affine powers"
+      },
+      {
+        "slug": "rational-substitution-actions",
+        "anchor": "ref-main",
+        "label": "General branch rule"
       }
     ],
-    "reason": "The result handles every rational map and every degree, including the complete low-degree exceptions; the shape remains independent."
+    "reason": "The irreducibility classification includes all rational maps in every degree. The group statement distinguishes an explicit affine formula from a general procedure."
   },
   {
     "id": "legendre-all-degrees-and-powers",
@@ -1988,11 +2074,12 @@
     "category": "whole-family",
     "entryIds": [
       "little-q-jacobi-fixed-complex-base-rational-compositions",
-      "little-q-jacobi-fixed-first-shape-polynomial-compositions"
+      "little-q-jacobi-fixed-first-shape-polynomial-compositions",
+      "little-q-jacobi-translated-powers"
     ],
     "scope": "Use the canceled normalization over \\(\\mathbb C(a,b)\\) for independent shapes, every \\(n\\ge1\\), fixed \\(q\\in\\mathbb C^\\times\\) and nonconstant \\(G\\in\\mathbb C(X)\\), clearing denominators. When \\(q\\) has infinite order, the monic form over \\(\\mathbb C(b)\\) also allows every fixed \\(a\\in\\mathbb C\\) and nonconstant polynomial \\(G\\).",
     "irreducibility": "With two free shapes all indices are irreducible away from roots of unity. At order \\(\\ell\\), the block factorization gives irreducibility exactly when \\(n\\le\\ell\\). The one-free-shape theorem covers every singular fixed shape.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "galois": "For two free shapes let \\(H,H_\\ell\\) be the geometric groups of \\(G,G^\\ell\\) respectively, using pointwise powers. The group is \\(H\\wr S_n\\) away from periods \\(\\ell\\le n\\). At those periods put \\(r=n\\bmod\\ell\\). The group is \\(H_\\ell\\times(H\\wr S_r)\\), omitting the second factor for \\(r=0\\). The one-free-shape group formula covers every translated power for infinite-order \\(q\\).",
     "proofs": [
       {
         "slug": "fixed-complex-q-families",
@@ -2003,6 +2090,16 @@
         "slug": "fixed-shape-hahn-little-q-jacobi",
         "anchor": "fixed-shape-hahn-little-q-jacobi-little-q-jacobi-every-fixed-lower-shape",
         "label": "Every fixed lower shape"
+      },
+      {
+        "slug": "little-q-jacobi-all-base-actions",
+        "anchor": "ref-all",
+        "label": "Two independent shapes"
+      },
+      {
+        "slug": "little-q-jacobi-translated-powers",
+        "anchor": "translated-powers",
+        "label": "One free shape and all translated powers"
       }
     ],
     "reason": "All base cases and fixed-shape singularities are treated; the two distinct parameter regimes remain explicit."
@@ -2227,22 +2324,33 @@
   {
     "id": "necklace-derivatives-all-powers",
     "family": "necklace",
-    "title": "Necklace derivatives: complete factors and strong irreducibility",
+    "title": "Necklace derivatives and critical values",
     "category": "whole-family",
     "entryIds": [
-      "necklace-derivative-residual"
+      "necklace-derivative-residual",
+      "necklace-level-discriminants"
     ],
     "scope": "Every squarefree \\(m>1\\) and every \\(u\\ge1\\) over \\(\\mathbb Q\\). For a general index \\(n>1\\), take \\(m=\\operatorname{rad}(n)\\) and \\(u=n/m\\).",
     "irreducibility": "\\(P_m^\\prime(X^u)\\) is irreducible for all such \\(m,u\\). Thus \\(P_n^\\prime=uX^{u-1}P_m^\\prime(X^u)\\) gives the complete factorization up to a scalar.",
-    "galois": "The action on the residual roots is transitive. The full residual group remains undetermined in general.",
+    "galois": "After removing the common exponent, a primitive folded action of degree \\(D>1\\) contains \\(A_D\\). This covers at most four prime factors, \\(m\\le10^8\\), and density one. An exact block test and smaller-degree calculations handle any imprimitive case. At power \\(1\\) the same action applies to the critical values.",
     "proofs": [
       {
         "slug": "necklace-derivative-strong-irreducibility",
         "anchor": "necklace-derivative-strong-irreducibility-theorem",
         "label": "Complete derivative classification"
+      },
+      {
+        "slug": "necklace-derivative-actions",
+        "anchor": "ref-main",
+        "label": "Derivative action"
+      },
+      {
+        "slug": "necklace-critical-values-discriminants",
+        "anchor": "necklace-critical-values-discriminants-theorem",
+        "label": "Critical values"
       }
     ],
-    "reason": "Complete irreducibility is a whole-family result even though the independent group problem remains unresolved."
+    "reason": "All derivative powers have a complete factorization. The group test covers both branches and makes no assumption that the folded action is always primitive."
   },
   {
     "id": "necklace-generic-all-indices",
@@ -2335,12 +2443,17 @@
     ],
     "scope": "For odd \\(n\\ge3\\), \\(\\varepsilon=\\pm1\\), \\(0\\ne c\\in\\mathbb Z\\) and \\(d\\ge1\\), put \\(P(X)=X^n+\\varepsilon X-c\\) and consider \\[P(X^d)=X^{nd}+\\varepsilon X^d-c.\\]",
     "irreducibility": "Irreducible over \\(\\mathbb Q\\) exactly when \\(P\\) is. At \\(|c|=q^b\\) for any prime \\(q\\) and \\(b\\ge1\\), only \\(\\varepsilon=1\\), \\(|c|=2\\) gives reducibility.",
-    "galois": "In prime degree the discriminant is never a square, and every irreducible \\(P\\) has group \\(S_n\\). The sign and rotation-sum conditions determine the group for every power. In composite degree this group formula assumes \\(\\operatorname{Gal}(P)\\supseteq A_n\\).",
+    "galois": "In prime degree the discriminant is never a square, and every irreducible \\(P\\) has group \\(S_n\\). The sign and rotation-sum conditions determine the group for every power. In composite degree this group formula assumes \\(\\operatorname{Gal}(P)\\supseteq A_n\\). For each fixed odd \\(n\\ge5\\), an effective finite set of levels suffices to ensure \\(S_n\\) on the blocks of every irreducible composition outside that set.",
     "proofs": [
       {
         "slug": "odd-trinomial-power-groups",
         "label": "Power criterion and exact action",
         "anchor": "ref-thm-odd"
+      },
+      {
+        "slug": "perron-mignotte-specializations",
+        "anchor": "ref-level",
+        "label": "Integral levels in fixed degree"
       }
     ],
     "reason": "The power criterion holds in every odd degree, with a full group theorem for all irreducible seeds of odd prime degree."
@@ -2728,15 +2841,25 @@
     ],
     "scope": "\\(X^{N-1}(X-t)\\pm(1-tX)\\) over \\(\\mathbb Q\\) for all \\(N\\ge2\\) and \\(t\\in\\mathbb Z\\).",
     "irreducibility": "The factorization is cyclotomic at \\(t=0,\\pm1\\). Otherwise the theorem gives explicit cyclotomic factors and one irreducible residual outside the listed degeneracies.",
-    "galois": "The full group remains undetermined across this range. The family guide records the known cases.",
+    "galois": "For \\(|t|\\ge2\\) and trace index \\(n\\ge2\\), write \\(R\\) for the degree-\\(d\\) trace residual. Let \\(L\\) be its splitting field and \\(C=R(2)R(-2)\\). All signs occur unless \\(d\\) is odd and \\(\\sqrt C\\in L\\). Then their product is the character of \\(\\sqrt C\\). The extra cyclotomic pair is independent. Trace groups use a finite test in general, and the low degrees have separate elementary rules.",
     "proofs": [
       {
         "slug": "integer-salem-boyd",
         "anchor": "integer-salem-boyd-theorem",
         "label": "All indices, signs and integer seeds"
+      },
+      {
+        "slug": "salem-boyd-reciprocal-actions",
+        "anchor": "ref-th-salem",
+        "label": "Reciprocal pairs and the sign condition"
+      },
+      {
+        "slug": "adjacent-chebyshev-actions",
+        "anchor": "ref-sec-test",
+        "label": "The trace and character tests"
       }
     ],
-    "reason": "All seed coefficients and degrees are covered, rather than a finite list of Salem examples."
+    "reason": "The factorization covers both signs and every integer linear seed. The signed lift specifies every permutation once the trace action and a quadratic character are known."
   },
   {
     "id": "shareshian-wachs-all-indices",
@@ -2864,5 +2987,297 @@
       }
     ],
     "reason": "Covers every admissible degree and every fixed nonconstant rational map in the polynomial argument, with independent parameters."
+  },
+  {
+    "id": "half-integral-binomial-uniform-actions",
+    "family": "binomial-taylor",
+    "title": "Half-integral Taylor sections with a moving prime bound",
+    "category": "uniform-classification",
+    "entryIds": [
+      "half-integral-binomial-uniform-actions"
+    ],
+    "scope": "For \\(n,d\\ge1\\), put \\[B_{a/2,n}(X^d)=\\sum_{j=0}^n\\frac{(a/2)_j}{j!}X^{dj}.\\] Take negative odd \\(-39\\le a<0\\), \\(a=1\\), or an odd prime \\(a\\) with \\(a\\le10n\\) or \\(n\\le2\\).",
+    "irreducibility": "Irreducible except at \\(a=-n<-1\\). On that diagonal \\(X^d-2\\) and \\(R_{(n-1)/2}(X^d)\\) are irreducible, where \\(R_m(Y)=B_{-m-1/2,2m+1}(Y)/(Y-2)\\).",
+    "galois": "Off the diagonal the folded action is \\(A_n\\) or \\(S_n\\) by the discriminant. The root product and its quadratic characters determine the total shift. At \\(n=4\\), \\(a=1,-9\\) there is a cubic matching condition when \\(63\\mid d\\). The diagonal has a joint action on both factors.",
+    "proofs": [
+      {
+        "slug": "half-integral-binomial-power-actions",
+        "anchor": "ref-main",
+        "label": "Uniform group rule"
+      },
+      {
+        "slug": "half-integral-binomial-power-actions",
+        "anchor": "ref-en",
+        "label": "One exceptional polynomial for all powers"
+      },
+      {
+        "slug": "taylor-moving-diagonal-groups",
+        "anchor": "taylor-moving-diagonal-groups-theorem",
+        "label": "Diagonal group"
+      }
+    ],
+    "reason": "Twenty complete negative sequences, a growing positive-prime range and all substitution exponents."
+  },
+  {
+    "id": "factorial-multisections-natural-power-actions",
+    "family": "factorial-multisections",
+    "title": "Natural exponential sections at eleven consecutive steps",
+    "category": "uniform-classification",
+    "entryIds": [
+      "factorial-multisections-natural-power-actions"
+    ],
+    "scope": "Let \\(2\\le D\\le12\\), \\(0\\le r\\le D\\), \\(n,d\\ge1\\) and \\(\\varepsilon=\\pm1\\). Take \\[\\sum_{j=0}^n\\frac{(\\varepsilon X^d)^j}{(Dj+r)!}.\\]",
+    "irreducibility": "Every member is irreducible over \\(\\mathbb Q\\), of degree \\(nd\\).",
+    "galois": "For \\(n\\ge3\\), write \\(\\Delta\\) for the folded discriminant and \\(\\lambda\\) for the folded root product. The folded group is \\(A_n\\) or \\(S_n\\). Match its sign and the cyclotomic multiplier on the common quadratic field. If \\(d\\) is even and \\(\\sqrt\\lambda\\in\\mathbb Q(\\sqrt\\Delta,\\zeta_d)\\), the total rotation sign equals the action on \\(\\sqrt\\lambda\\). These are the only restrictions. Degrees one and two use the abelian tests.",
+    "proofs": [
+      {
+        "slug": "natural-factorial-group-actions",
+        "anchor": "ref-fs-natural-thm",
+        "label": "Natural coefficients"
+      },
+      {
+        "slug": "factorial-power-criteria",
+        "anchor": "ref-fs-primitive",
+        "label": "Root-field formula"
+      },
+      {
+        "slug": "natural-factorial-group-actions",
+        "anchor": "ref-fs-smooth",
+        "label": "Variable coefficients"
+      }
+    ],
+    "reason": "The degree and exponent are arbitrary throughout the eleven steps, including the endpoint residue."
+  },
+  {
+    "id": "al-salam-chihara-all-base-actions",
+    "family": "al-salam-chihara",
+    "title": "Al-Salam–Chihara at all complex bases under rational composition",
+    "category": "whole-family",
+    "entryIds": [
+      "al-salam-chihara-fixed-complex-base-polynomial-compositions"
+    ],
+    "scope": "\\(F_n=Q_n(Y;a,b;q)\\) with \\(a,b\\) independent and \\(Y=2x\\). Let \\(G=U/V\\in\\mathbb C(X)\\) be fixed, nonconstant and reduced. Consider \\(V^nF_n(G)\\) for every \\(n\\ge1\\) and every fixed \\(q\\in\\mathbb C\\).",
+    "irreducibility": "Irreducible unless \\(q\\) has order \\(\\ell<n\\). At order \\(\\ell\\le n\\) write \\(n=m\\ell+r\\) with \\(0\\le r<\\ell\\). The Chebyshev block has multiplicity \\(m\\) and the residual is simple.",
+    "galois": "Write \\(H=\\operatorname{Mon}(G)\\) and \\(J_\\ell=\\operatorname{Mon}(D_\\ell\\circ G)\\), where \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). For \\(q\\ne0\\) the geometric group is \\(H\\wr S_n\\) except at order \\(\\ell\\le n\\), when it is \\(J_\\ell\\times(H\\wr S_r)\\) with no second factor if \\(r=0\\). At \\(q=0\\) take the subgroup of \\(H\\wr S_n\\) in which the sum of the coordinates in \\(H_{\\rm ab}\\) belongs to \\(I\\). The proof computes \\(I\\) from the branch values of \\(G\\).",
+    "proofs": [
+      {
+        "slug": "al-salam-chihara-all-base-groups",
+        "anchor": "ref-main",
+        "label": "The group in every base"
+      },
+      {
+        "slug": "al-salam-chihara-all-base-groups",
+        "anchor": "section-6",
+        "label": "Zero base and the inertia condition"
+      }
+    ],
+    "reason": "All fixed complex bases and all fixed nonconstant rational maps are included, with independent shapes and the precise exception at zero."
+  },
+  {
+    "id": "q-meixner-pollaczek-all-base-actions",
+    "family": "q-meixner-pollaczek",
+    "title": "q-Meixner–Pollaczek at all complex bases under rational composition",
+    "category": "whole-family",
+    "entryIds": [
+      "q-meixner-pollaczek-fixed-complex-base-polynomial-compositions"
+    ],
+    "scope": "\\(F_n=Q_n(Y;Az,A/z;q)\\) with \\(A,z\\) independent and \\(Y=2x\\). Let \\(G=U/V\\in\\mathbb C(X)\\) be fixed, nonconstant and reduced. Consider \\(V^nF_n(G)\\) for every \\(n\\ge1\\) and every fixed \\(q\\in\\mathbb C\\).",
+    "irreducibility": "Irreducible unless \\(q\\) has order \\(\\ell<n\\). At order \\(\\ell\\le n\\) write \\(n=m\\ell+r\\) with \\(0\\le r<\\ell\\). The Chebyshev block has multiplicity \\(m\\) and the residual is simple.",
+    "galois": "Write \\(H=\\operatorname{Mon}(G)\\) and \\(J_\\ell=\\operatorname{Mon}(D_\\ell\\circ G)\\), where \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). For \\(q\\ne0\\) the geometric group is \\(H\\wr S_n\\) except at order \\(\\ell\\le n\\), when it is \\(J_\\ell\\times(H\\wr S_r)\\) with no second factor if \\(r=0\\). At \\(q=0\\) take the subgroup of \\(H\\wr S_n\\) in which the sum of the coordinates in \\(H_{\\rm ab}\\) belongs to \\(I\\). The proof computes \\(I\\) from the branch values of \\(G\\).",
+    "proofs": [
+      {
+        "slug": "al-salam-chihara-all-base-groups",
+        "anchor": "ref-main",
+        "label": "The group in every base"
+      },
+      {
+        "slug": "al-salam-chihara-all-base-groups",
+        "anchor": "section-6",
+        "label": "Zero base and the inertia condition"
+      }
+    ],
+    "reason": "All fixed complex bases and all fixed nonconstant rational maps are included, with independent shapes and the precise exception at zero."
+  },
+  {
+    "id": "jacobi-one-free-shape-powers-uniform",
+    "family": "jacobi",
+    "title": "Jacobi polynomials with one free shape under translated powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "jacobi-one-free-shape-powers"
+    ],
+    "scope": "Standard \\(P_n^{(\\alpha,\\beta)}(G)\\), with fixed \\(\\alpha\\in\\mathbb C\\), independent \\(\\beta\\) and \\(n\\ge1\\). Take \\(G=z+cX^d\\) with \\(z\\in\\mathbb C\\), \\(c\\in\\mathbb C^\\times\\), \\(d\\ge1\\). Work over \\(\\mathbb C(\\beta)\\).",
+    "irreducibility": "If \\(\\alpha=-s\\) with \\(1\\le s\\le n\\), remove \\((G-1)^s\\) and set \\(m=n-s\\), \\(\\alpha^\\prime=s\\). Otherwise set \\(m=n\\), \\(\\alpha^\\prime=\\alpha\\). Up to a scalar the remainder is \\(P_m^{(\\alpha^\\prime,\\beta)}(G)\\), irreducible for \\(m>0\\) and a unit for \\(m=0\\).",
+    "galois": "The moving group is \\(C_d\\wr S_m\\) with two exceptions. For even \\(m,d\\), \\(\\alpha^\\prime=-m-1\\) and \\(z=-1\\), require \\((-1)^{\\sum v_i}=\\operatorname{sgn}\\sigma\\). For \\(m=2\\), \\(3\\mid d\\), \\(\\alpha^\\prime=-7/3\\) and \\(z=-1/3\\), require \\(v_1\\equiv v_2\\pmod3\\) after labeling. At \\(m=0\\) the action is trivial. Here \\(v_i\\) rotates block \\(i\\) and \\(\\sigma\\) permutes the blocks.",
+    "proofs": [
+      {
+        "slug": "jacobi-one-free-shape-powers",
+        "anchor": "statement",
+        "label": "Complete group and proof"
+      },
+      {
+        "slug": "newton-fixed-shape-actions",
+        "anchor": "ref-shift",
+        "label": "Newton theorem for all exponents"
+      },
+      {
+        "slug": "binomial-free-upper-powers",
+        "anchor": "statement",
+        "label": "Truncated binomial specialization"
+      }
+    ],
+    "reason": "All degrees, shifts, scales and exponents are covered, including every singular shape."
+  },
+  {
+    "id": "bessel-free-shape-powers-uniform",
+    "family": "bessel",
+    "title": "Generalized Bessel polynomials under translated powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "bessel-free-shape-powers"
+    ],
+    "scope": "\\(y_n(G;a,b)=\\sum_{j=0}^n\\binom nj(n+a-1)_j(G/b)^j\\), with \\(n\\ge1\\), fixed \\(b\\in\\mathbb C^\\times\\) and independent \\(a\\). Take \\(G=z+cX^d\\) with \\(z\\in\\mathbb C\\), \\(c\\in\\mathbb C^\\times\\), \\(d\\ge1\\). Work over \\(\\mathbb C(a)\\).",
+    "irreducibility": "Irreducible of degree \\(nd\\) for every such scale and map.",
+    "galois": "The group is \\(C_d\\wr S_n\\) on all \\(nd\\) roots for every \\(b,c,z,n,d\\) in the stated range.",
+    "proofs": [
+      {
+        "slug": "bessel-free-shape-powers",
+        "anchor": "statement",
+        "label": "Complete group and proof"
+      },
+      {
+        "slug": "newton-fixed-shape-actions",
+        "anchor": "ref-shift",
+        "label": "Newton theorem for all exponents"
+      }
+    ],
+    "reason": "The action is uniform in degree, nonzero scale, shift and exponent."
+  },
+  {
+    "id": "morton-vivaldi-period-three-all-orders",
+    "family": "morton-vivaldi",
+    "title": "Period-three multiplier factors at every order",
+    "category": "whole-family",
+    "entryIds": [
+      "mortonvivaldi-period-three-delta-factors"
+    ],
+    "scope": "For \\(X^2+c\\), take \\(\\Delta_{3k,3}(c)\\) at all multiplier orders \\(k\\ge1\\). Set \\(K=\\mathbb Q(\\zeta_k)\\) and \\(U=(\\mathbb Z/k\\mathbb Z)^\\times\\).",
+    "irreducibility": "Koizumi, Murakami, Sano and Takehira proved irreducibility. The factor is linear at \\(k=1\\) and has degree \\(3\\varphi(k)\\) for \\(k\\ge2\\).",
+    "galois": "For \\(k\\ge2\\), square and cube classes give the precise permutations. The group is \\(S_3^{\\varphi(k)}\\rtimes U\\) exactly when the classes of \\(-27\\zeta_k^{2i}+176\\zeta_k^i-1472\\), \\(i\\in U\\), are independent modulo squares over \\(K\\). This holds if all primes dividing \\(k\\) are at most \\(23\\).",
+    "proofs": [
+      {
+        "slug": "period-three-multiplier-actions",
+        "anchor": "ref-main",
+        "label": "Maximality criterion"
+      },
+      {
+        "slug": "period-three-multiplier-actions",
+        "anchor": "ref-cubes",
+        "label": "Exact group"
+      },
+      {
+        "slug": "period-three-multiplier-actions",
+        "anchor": "ref-thm-normfinite",
+        "label": "Unbounded exponents"
+      }
+    ],
+    "reason": "The classification gives the entire permutation group at every order, including dependent square classes. Universal maximality is a separate question."
+  },
+  {
+    "id": "elliptic-images-prime-power-traces",
+    "family": "elliptic-division",
+    "title": "Elliptic division and modular polynomials from one trace table",
+    "category": "uniform-classification",
+    "entryIds": [
+      "primitive-elliptic-division-polynomials-at-prime-powers",
+      "classical-modular-polynomials-at-rational-non-cm-j-invariants"
+    ],
+    "scope": "For every non-CM \\(E/\\mathbb Q\\), every prime \\(\\ell>37\\) and every \\(k\\ge1\\), take primitive \\(\\ell^k\\)-torsion abscissas and \\(\\Phi_{\\ell^k}(j(E),Y)\\). Put \\(R=\\mathbb Z/\\ell^k\\mathbb Z\\).",
+    "irreducibility": "Both polynomials are irreducible, of degrees \\(\\ell^{2k-2}(\\ell^2-1)/2\\) and \\(\\ell^{k-1}(\\ell+1)\\), respectively.",
+    "galois": "One finite table of Frobenius traces gives \\(s=\\min(k,v_\\ell(g(E)))\\). Take \\(H=\\operatorname{GL}_2(R)\\) when \\(s=0\\), otherwise the inverse image of the nonsplit Cartan normalizer modulo \\(\\ell^s\\). The two groups are \\(H/\\{\\pm I\\}\\) and \\(H/(R^\\times I)\\).",
+    "proofs": [
+      {
+        "slug": "elliptic-trace-actions",
+        "anchor": "ref-ec-th",
+        "label": "Exact depth"
+      },
+      {
+        "slug": "elliptic-trace-actions",
+        "anchor": "ref-ec-poly",
+        "label": "Both actions"
+      },
+      {
+        "slug": "elliptic-trace-actions",
+        "anchor": "section-5",
+        "label": "Mixed-level extension"
+      },
+      {
+        "slug": "elliptic-trace-actions",
+        "anchor": "section-6",
+        "label": "General orbit test"
+      }
+    ],
+    "reason": "A finite trace table for one curve determines the group at every prime above 37 and every exponent. The stronger assertion that all those images are full for every curve remains open."
+  },
+  {
+    "id": "quartic-sextic-integral-levels",
+    "family": "prime-power-level-trinomials",
+    "title": "Integral quartic and sextic trinomials under every power",
+    "category": "uniform-classification",
+    "entryIds": [
+      "trinomial-quartic-sextic-integral-powers",
+      "trinomial-quartic-exceptional-level"
+    ],
+    "scope": "\\[F(Y)=Y^n+\\varepsilon Y-c,\\qquad H(X)=F(X^d).\\] Take \\(n\\in\\{4,6\\}\\), \\(\\varepsilon=\\pm1\\), \\(c\\in\\mathbb Z\\) and \\(d\\ge1\\).",
+    "irreducibility": "At zero the factors are monomial and cyclotomic. At \\(c=t^n+\\varepsilon t\\ne0\\) with \\(t\\in\\mathbb Z\\), remove \\(X^d-t\\). The complement is irreducible. In all other cases \\(H\\) is irreducible except when \\(n=4,\\ c=-144,\\ \\varepsilon=-1\\) and \\(d\\) is even, which gives two irreducible factors.",
+    "galois": "On the irreducible base the group is \\(S_n\\). Use the sign and product conditions with \\(C=-c\\) and the separate rule at the exceptional quartic level. At a rational root the remaining blocks carry \\(S_{n-1}\\), and at most \\(4d\\) tests in \\(\\mathbb Q(\\zeta_d,\\sqrt{\\operatorname{disc}F})\\) determine the joint action. At zero use the cyclotomic action.",
+    "proofs": [
+      {
+        "slug": "integral-morse-power-actions",
+        "anchor": "integral-base-levels",
+        "label": "All integral base levels"
+      },
+      {
+        "slug": "integral-morse-power-actions",
+        "anchor": "odd-powers",
+        "label": "Excluding odd powers in the root field"
+      },
+      {
+        "slug": "integral-morse-power-actions",
+        "anchor": "all-integral-powers",
+        "label": "Every power, including the reducible levels"
+      },
+      {
+        "slug": "integral-morse-power-actions",
+        "anchor": "quartic-144",
+        "label": "Additional quartic level"
+      }
+    ],
+    "reason": "Both degrees admit a single classification for every integral level and every positive substitution exponent. This includes the joint action at reducible levels."
+  },
+  {
+    "id": "jones-winding-five",
+    "family": "jones",
+    "title": "Jones polynomials at winding five and the folded family",
+    "category": "major-subfamily",
+    "entryIds": [
+      "jones-winding-five"
+    ],
+    "scope": "For \\(n\\ge3\\), set \\[Q_n(Y)=Y^n+Y^{n-1}-Y^2-Y-1.\\] Then \\(J_{5,b}(X)=Q_n(X^2)\\) for \\(b=2n-3\\) prime to five.",
+    "irreducibility": "Both \\(Q_n\\) and \\(Q_n(X^2)\\) are irreducible for every \\(n\\ge3\\), including indices outside the knot interpretation.",
+    "galois": "Put \\(\\Gamma_n=A_n\\) when \\(\\operatorname{disc}Q_n\\) is a square, and \\(S_n\\) otherwise. The folded group is \\(\\Gamma_n\\). The group on the \\(2n\\) roots is \\(V_n\\rtimes\\Gamma_n\\), with \\(V_n=\\mathbb F_2^n\\) in even degree and the even-sign subspace in odd degree. The projection is \\(S_n\\) whenever \\(n\\not\\equiv2,10,18,21\\pmod{24}\\).",
+    "proofs": [
+      {
+        "slug": "jones-winding-five",
+        "anchor": "section-1",
+        "label": "The two permutation groups"
+      },
+      {
+        "slug": "jones-winding-five",
+        "anchor": "section-6",
+        "label": "Congruences for the discriminant"
+      }
+    ],
+    "reason": "The folded family covers every degree from three on. It contains all torus knots of winding five with odd second winding and gives the full action, including the signs."
   }
 ]

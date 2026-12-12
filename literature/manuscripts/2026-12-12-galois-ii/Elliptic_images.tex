@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={A trace test for elliptic division fields}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Elliptic division fields}}
+\fancyhead[R]{\small\color{ink}Cartan normalizers}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A trace test for elliptic division fields\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\begin{abstract}
+For a non-CM elliptic curve over the rationals we construct a single
+positive integer from finitely many point counts. At every prime
+$\ell>37$ its valuation is exactly the depth of the nonsplit Cartan
+normalizer in the $\ell$-adic image, with zero denoting the full image.
+This determines the action on the roots of all the primitive division
+polynomials and classical modular polynomials at these prime powers.
+We use the image theorems of Furio and Lombardo and of Bisatt, Furio
+and Lombardo. Deciding whether the integer ever has a prime factor
+above 37 as the curve varies is a separate uniformity problem.
+\end{abstract}
+
+\section{One finite table for all primes}
+Let $E/\Q$ be a non-CM elliptic curve of conductor $N$.
+Set
+\[
+ m=8^{[2\mid N]}\prod_{\substack{q\mid N\\q\ {\rm odd\ prime}}}q,
+ \qquad M=\operatorname{lcm}(N,m^2),\qquad
+ B=\left\lfloor\frac{M}{6}\prod_{q\mid M,\ q\ {\rm prime}}
+                   \left(1+\frac1q\right)\right\rfloor .
+\]
+Write $V=(\Z/m)^\times/((\Z/m)^\times)^2$ as an $\F_2$-space.
+For every good prime $q\le B$ take
+\[
+            v_q=[q]\in V,\qquad
+            a_q=q+1-\#E(\F_q).
+\]
+For each nontrivial quadratic character $\chi$ of $V$ put
+\begin{equation}\label{ec:g}
+ g_\chi=\gcd_{\substack{q\le B,\ q\nmid N\\q\ {\rm prime},
+                           \ \chi(v_q)=-1}}|a_q|,
+ \qquad g(E)=\prod_{\chi\ne1}g_\chi .
+\end{equation}
+Use $\gcd\varnothing=0$ and the empty product one.
+All quadratic characters unramified at finite primes away from $N$
+occur on this list, by the description of quadratic field discriminants.
+Here and below a character on $V$ is viewed also as a Galois character.
+
+For a prime $\ell>37$ put $R_k=\Z/\ell^k\Z$. Let $C_k$ be the
+multiplication action of the units of the unramified quadratic
+algebra $R_k[\sqrt u]$, with $u$ a nonsquare unit modulo $\ell$.
+Let $W_k=C_k\rtimes\langle c\rangle$, where $c$ is conjugation,
+represented by $\operatorname{diag}(1,-1)$.
+
+\begin{theorem}\label{ec:th}
+All $g_\chi$ are positive. For every prime $\ell>37$, at most
+one $g_\chi$ is divisible by $\ell$. Put
+\[
+               t=v_\ell(g(E)),\qquad s=\min(t,k).
+\]
+Up to choice of basis, the Galois image on $E[\ell^k]$ is
+\begin{equation}\label{ec:image}
+ H_k=\begin{cases}
+    \operatorname{GL}_2(R_k),& s=0,\\
+    \{A\in\operatorname{GL}_2(R_k): A\bmod\ell^s\in W_s\},&s>0.
+ \end{cases}
+\end{equation}
+If $t>0$ the character singled out by $\ell$ is exactly the
+normalizer quotient character.
+\end{theorem}
+Thus the same good-prime list works at every $\ell$ and every level.
+No computation of a torsion field is needed.
+
+\begin{corollary}\label{ec:poly}
+Over $\Q$, the primitive $\ell^k$-division polynomial on
+$x$-coordinates has group $H_k/\{\pm I\}$ acting on primitive
+vectors of $R_k^2$ modulo sign. The classical modular polynomial
+$\Phi_{\ell^k}(j(E),Y)$ has group $H_k/R_k^\times I$ on primitive
+lines. Both actions are transitive, of respective degrees
+\[
+       \ell^{2k-2}(\ell^2-1)/2,\qquad \ell^{k-1}(\ell+1).
+\]
+The group orders are $h_k/2$ and $h_k/(\ell^{k-1}(\ell-1))$, where
+\[
+ h_k=\begin{cases}
+ \ell^{4(k-1)}(\ell^2-1)(\ell^2-\ell),&s=0,\\
+ 2(\ell^2-1)\ell^{2(s-1)+4(k-s)},&s>0 .
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Both candidates contain $C_k$, regular on primitive vectors
+since these are the units of the quadratic algebra. The kernel
+on vectors modulo sign is exactly $\{\pm I\}$, by considering
+the two coordinate vectors and their sum. The same test gives
+precisely the scalars for lines. All scalars occur. The order
+formulas follow by counting units and lifts of matrices.
+Cyclic kernels are the primitive lines. Distinct kernels give
+nonisomorphic target curves, since the geometric homomorphism
+group from $E$ to any isogenous elliptic curve has rank one.
+Two degree-$\ell^k$ maps to a common target must therefore
+differ by sign. For the division polynomial equality of
+$x$-coordinates identifies exactly the two signs. These
+identifications are Galois equivariant.
+\end{proof}
+
+\section{The finite congruence test}
+We show that the bound in \eqref{ec:g} is exact in the sense
+that replacing it by infinity leaves every gcd unchanged.
+Let $f=\sum_{j\ge1}a_j e^{2\pi i j z}$ be the normalized modular
+form attached to $E$, of weight two, level $N$ and trivial
+character \cite{BCDT}. For any $\chi$, use
+\[
+      F_\chi(z)=\sum_{\substack{j\ge1,\ (j,m)=1\\\chi(j)=-1}}
+                       a_j e^{2\pi i j z}.
+\]
+
+\begin{lemma}
+$F_\chi$ is a cusp form of weight two on $\Gamma_0(M)$, with
+trivial character. For any positive integer $h$ the following
+are equivalent.
+\begin{enumerate}
+\item $h$ divides $g_\chi$.
+\item $h$ divides all coefficients of $F_\chi$.
+\item $h$ divides $a_q$ at all good primes $q$ with $\chi(q)=-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For modularity, Fourier-expand the indicator function of the
+selected residues on $\Z/m$. The form is a linear combination of
+$f|_2 T_j$ with $T_j=\left(\begin{smallmatrix}1&j/m\\0&1\end{smallmatrix}\right)$.
+The coefficients of this linear combination are invariant under
+multiplying $j$ by any unit square, since the indicator is.
+For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\Gamma_0(M)$ choose $j'\equiv d^2j\bmod m$.
+Then $T_j\gamma T_{j'}^{-1}$ belongs to $\Gamma_0(N)$.
+In fact the lower left entry is $c$, and the upper right is
+$b+(jd-aj')/m-cjj'/m^2$, which is integral. The diagonal
+entries are integral as well. This proves invariance. Each
+translate vanishes at rational cusps by the slash operator
+for rational matrices, so their combination is cuspidal.
+
+If $\chi(j)=-1$ and $(j,m)=1$, some prime $q$ with
+$\chi(q)=-1$ divides $j$ to an odd power $2e+1$. By the good
+prime recurrence $a_{q^i}=a_q a_{q^{i-1}}-q a_{q^{i-2}}$
+we have $a_q\mid a_{q^{2e+1}}$, including vanishing. Coprime
+multiplicativity gives the same divisibility for $a_j$.
+Thus (1) implies the congruence for all coefficients up to $B$.
+Sturm's theorem \cite{Sturm} implies (2). For prime powers this
+follows successively by dividing the integral expansion by the
+prime after each application. The other implications follow by
+restriction.
+\end{proof}
+
+\section{Exact depth of the normalizer}
+We specify the external inputs. By Furio and Lombardo
+\cite[Theorem 1.5]{FL}, for $\ell>37$ the residual image is
+$\operatorname{GL}_2(\F_\ell)$ or $W_1$. In the former case the
+$\ell$-adic image is full by the standard lifting lemma of Serre
+\cite[IV, \S3.4, Lemma 3]{Serre} applied to the closure of the commutator and by
+surjectivity of the cyclotomic determinant. In the latter case the
+theorem of Bisatt, Furio and Lombardo \cite[Theorem 1.1]{BFL}
+gives the full inverse image of $W_b$ for some finite $b\ge1$.
+The normalizer character $\varepsilon$ is unramified at every
+good prime. Moreover
+\begin{equation}\label{ec:zw}
+       \ell^b\mid a_q
+       \qquad(q\nmid N,\ \varepsilon(q)=-1)
+\end{equation}
+by Zywina \cite[\S3, Lemma 3.1 and preceding discussion]{Z}.
+Away from $\ell$ this is the zero trace of $C_b c$. The input
+at a good prime $q=\ell$ is important for obtaining one table
+independent of $\ell$. In the exceptional case $a_\ell=0$ at
+good reduction, as explained in the same lemma.
+
+\begin{proof}[Proof of Theorem~\ref{ec:th}]
+Fix $\ell>37$. Suppose $\ell\mid g_\chi$, allowing initially
+the possibility $g_\chi=0$. By the congruence lemma and Chebotarev
+applied to the joint image of $\chi$ and the mod-$\ell$
+representation $\bar\rho$, every Galois element $\sigma$ with
+$\chi(\sigma)=-1$ satisfies
+\[
+                   \operatorname{tr}(\bar\rho(\sigma))=0 .
+\]
+Indeed failure is a union of conjugacy classes and would occur
+at a good prime away from $\ell$. Since the identity matrix
+has trace two, the character factors through the residual image.
+
+In the full group any quadratic character factors through the
+determinant, since the elementary unipotents of odd order generate
+$\operatorname{SL}_2$. But $\operatorname{diag}(a,1)$ has
+nonzero trace for any nonsquare $a\ne-1$. This rules out the
+full group. In $W_1$, if the restriction to $C_1$ were nontrivial,
+half of its $\ell^2-1$ elements would have trace zero.
+Only $\ell-1$ nonzero field elements have zero trace.
+Hence $\chi$ is the unique nontrivial character trivial on $C_1$.
+It is $\varepsilon$.
+
+Conversely, for the full inverse image of $W_b$, the character
+$\varepsilon$ occurs among our characters and \eqref{ec:zw}
+gives $\ell^b\mid g_\varepsilon$. The matrix
+\[
+           \begin{pmatrix}1+\ell^b&0\\0&-1\end{pmatrix}
+\]
+belongs to the image. Its normalizer character is negative and
+its trace is exactly $\ell^b$. Chebotarev at level $b+1$ supplies
+a good prime with that trace modulo $\ell^{b+1}$ and negative
+character. By the lemma $\ell^{b+1}\nmid g_\varepsilon$.
+This proves the asserted valuation and rules out zero gcds.
+\end{proof}
+
+\section{A calculation with binary matrices}
+Zywina \cite[Proposition 3.3 and its proof]{Z} already selects
+a basis of prime evaluations and uses a product of nonzero
+traces as a multiple of the exceptional prime powers. Here we
+use the gcd over bases up to an explicit Sturm cutoff to recover
+their exact valuations. Enumeration of the characters in
+\eqref{ec:g} can be avoided. Order the columns
+$v_q$ with $a_q\ne0$ by increasing $v_\ell(a_q)$ and take the
+first linearly independent columns until they span $V$. If
+$V=0$ use an empty basis. For $\ell>37$ the sum of the
+valuations of the selected columns is exactly $t$, and at most
+one summand is positive. Equivalently,
+\[
+ v_\ell(g(E))=
+ v_\ell\left(\gcd_{\substack{J\ {\rm a\ column\ basis}}}
+             \prod_{q\in J}|a_q|\right).
+\]
+Indeed positivity of the gcds shows that these columns span.
+The annihilator of the valuation-zero columns has dimension zero
+or one by Theorem~\ref{ec:th}. In the second case its sole
+nontrivial character is $\varepsilon$. Any basis has to include
+a column outside that hyperplane, and the least possible cost of
+such a column is $t$. This proves both formulas.
+In particular, a single basis supplies a finite list of possible
+exceptional primes by factoring the product of its traces.
+Testing just those primes by the ordered-column rule suffices.
+Moreover, as soon as the valuation-zero columns span, no further
+columns are needed at that prime. By Hasse's bound a positive
+depth always satisfies $\ell^t\le 2\sqrt B$.
+
+If one uses characters directly, only odd characters can
+contribute above 37. Complex conjugation has distinct eigenvalues
+$1,-1$ on $E[\ell]$, so it cannot belong to the nonsplit Cartan.
+Its image in the normalizer quotient is therefore negative.
+
+\paragraph{Example.}
+For $y^2+y=x^3-x^2-10x-20$ the discriminant is $-11^5$ and
+$c_4=496$. The curve has multiplicative reduction at 11 and
+good reduction elsewhere, so $N=11$. Its nonintegral $j$ excludes
+CM. Here $m=11$, $M=121$ and $B=22$.
+The class of 2 spans $V$ and $a_2=-2$ by direct counting.
+Thus every prime above 37 has depth zero, with the full groups
+of Corollary~\ref{ec:poly} in every exponent.
+
+\paragraph{Scope.}
+This test computes exact images for an input curve using the
+cited structure theorems. The assertion that no prime above 37
+ever divides $g(E)$, for all non-CM curves over $\Q$, remains
+precisely the corresponding uniformity assertion. A finite test
+for each curve does not settle that quantifier.
+
+\begin{thebibliography}{9}
+\bibitem{BCDT}
+C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+On the modularity of elliptic curves over $\Q$,
+\emph{J. Amer. Math. Soc.} 14 (2001), 843--939.
+\bibitem{BFL}
+M. Bisatt, L. Furio and D. Lombardo,
+\href{https://arxiv.org/abs/2603.04021}{Explicit $p$-adic Hodge
+theory for elliptic curves and non-split Cartan images},
+arXiv:2603.04021 (2026).
+\bibitem{FL}
+L. Furio and D. Lombardo,
+\href{https://arxiv.org/abs/2305.17780}{Serre's uniformity question
+and proper subgroups of $C_{ns}^+(p)$}, arXiv:2305.17780.
+\bibitem{Serre}
+J.-P. Serre, \emph{Abelian $\ell$-adic representations and elliptic
+curves}, W. A. Benjamin, 1968.
+\bibitem{Sturm}
+J. Sturm, On the congruence of modular forms,
+\emph{Number Theory, New York 1984--1985},
+Lecture Notes in Math. 1240, Springer, 1987, 275--280.
+\bibitem{Z}
+D. Zywina,
+\href{https://pi.math.cornell.edu/~zywina/papers/Serre-Bound.pdf}{Bounds
+for Serre's open image theorem}, arXiv:1102.4656.
+\end{thebibliography}
+\end{document}

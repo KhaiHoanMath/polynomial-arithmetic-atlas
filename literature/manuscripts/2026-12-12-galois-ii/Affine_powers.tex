@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Affine powers of Charlier and Laguerre polynomials}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Shifted Charlier and Laguerre}}
+\fancyhead[R]{\small\color{ink}All coordinate powers}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Affine powers of Charlier\\[3pt] and Laguerre polynomials\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\begin{abstract}
+We determine both Galois groups and the field of constants after
+an arbitrary affine shift, a nonzero scale and two independent powers.
+In every degree at least three the geometric group is the full
+wreath product for every Laguerre shift and every nonzero Charlier
+shift. A real collision argument proves the Charlier base group,
+and a reduction to two different polynomials in characteristic
+$\ell$ precludes perfect powers at every complex parameter.
+\end{abstract}
+
+\section{The two families}
+Let $k\subset\C$ be a field, $B,c\in k$, $c\ne0$, $n,b,d\ge1$.
+Write $Y^{\underline j}=Y(Y-1)\cdots(Y-j+1)$ and put
+\[
+ C_n(Y;s)=\sum_{j=0}^n\binom nj Y^{\underline j}(-s)^{n-j},\qquad
+ L_n(Y;s)=(-1)^n n!L_n^{(s)}(Y)=(-1)^n C_n(s+n;Y).
+\]
+These monic polynomials normalize Charlier and Laguerre as in
+\cite{DLMF,Ch}. For either choice $F$ determine the groups of
+\[
+                        F(B+cX^d;t^b)
+\]
+over $\C(t)$ and $k(t)$. The Atlas treats the unshifted groups
+\cite{Ch,Lag} and irreducibility for more general substitutions.
+We include independent proofs of the Charlier and Laguerre inputs.
+
+Let $y_i$ be the roots before changing $Y$, with $s=t^b$. Put
+\[
+ a_i=(y_i-B)/c,\qquad U=\prod_i a_i=(-1)^n c^{-n}F(B;t^b),
+ \qquad \Delta=\disc_Y F(Y;t^b).
+\]
+Write $f_*$ for the monic associate of a nonzero polynomial and
+$\operatorname{lc}(f)$ for its leading coefficient. Put
+$\Delta=\delta P^2 D$ with $\delta=\operatorname{lc}(\Delta)$,
+$P,D$ monic, $D$ squarefree. In degree one take $\Delta=1$.
+
+\begin{theorem}\label{thm:action}
+Except for $F=L_2,\ B=-1/4$ and $F=C_2,\ B=0$, use the following rule.
+Choose the largest $J\mid d$ for which there are $\epsilon=0$ or $1$
+and monic $R\in k[t]$ satisfying
+\begin{equation}\label{eq:j}
+ U_* =
+ \begin{cases}
+ R^J &\epsilon=0,\\
+ R^J D^{J/2} &\epsilon=1,\quad 2\mid J,\quad n\ge2 .
+ \end{cases}
+\end{equation}
+Choose $\lambda$ with $\lambda^J=\operatorname{lc}(U)/\delta^{\epsilon J/2}$
+and put $K=k(\zeta_d,\lambda)$ for a primitive $d$th root of unity.
+Label the roots $\zeta_d^j\beta_i$, $\beta_i^d=a_i$, with suitable
+choices of the $\beta_i$. All the arithmetic permutations are
+\begin{equation}\label{eq:action}
+ (i,j)\longmapsto(\sigma i,uj+v_i),\qquad
+ \zeta_J^{\sum_i v_i}=
+       \operatorname{sgn}(\sigma)^\epsilon\,\tau(\lambda)/\lambda .
+\end{equation}
+Here $\sigma\in S_n$, $v_i\in\Z/d\Z$,
+$\tau\in\Ga(K/k)$, $\tau(\zeta_d)=\zeta_d^u$ and
+$\zeta_J=\zeta_d^{d/J}$. The geometric group is the case $\tau=1$,
+of order $n!d^n/J$. The exact constant field is $K$.
+\end{theorem}
+
+In fact the second line of \eqref{eq:j} never occurs in this theorem.
+For $n\ge2$ outside the two stated exceptions the answer simplifies to
+\[
+ \boxed{J=\begin{cases}
+ \gcd(d,bn)& F=C_n,\ B=0,\\
+ 1&\text{otherwise}.
+ \end{cases}}
+\]
+Thus for $J=1$ the geometric group is $C_d\wr S_n$ and the arithmetic
+group adds exactly the common cyclotomic action.
+For $n=1$ apply the first line to $(t^b-B)/c$ or $(1+t^b-B)/c$.
+For $n\ge2$ in the theorem the geometric action is transitive,
+since all translations of sum zero occur. In degree one there are
+$J$ geometric orbits.
+
+
+\paragraph{Base groups.}
+For Charlier the geometric group over $\C(s)$ is $S_n$ by
+Corollary~\ref{cor:charlier-base} below. Proposition~\ref{prop:charlier-origin}
+proves the required ratio assertion at $B=0$. Since the $s=0$ fiber has roots $0,1,\ldots,n-1$, the splitting
+field is unramified at zero and disjoint from $\C(t)$ over $\C(s)$.
+For Laguerre use
+\[
+ L_n(Y;s)=\sum_{i=0}^n(-1)^{n-i}\binom ni
+                  \prod_{j=i+1}^n(s+j)\,Y^i .
+\]
+At $s=-j$, $1\le j\le n$, zero has multiplicity $j$
+and the other roots are simple and positive, by
+$L_n(Y;-j)=Y^j L_{n-j}(Y;j)$ and orthogonality.
+The constant term has order one. Thus the zero cluster gives a
+$j$-cycle by Eisenstein and tameness. These cycles persist over
+$t$ because the substitution is unramified there. The $n$-cycle,
+$(n-1)$-cycle and transposition give $S_n$ for $n\ge3$ by double
+transitivity, and the quadratic case is immediate. The only finite
+multiple-root fibers are those just described with $j\ge2$, by
+Schur's discriminant
+\[
+ \disc_Y L_n=\prod_{j=2}^n j^j(s+j)^{j-1}.
+\]
+See also \cite{Lag}. In particular every finite point of this
+plane curve is smooth, by the constant-term assertion at its only
+possible singularities.
+
+\section{Descent for ratios}
+Let $E$ be the splitting field of $F$ over $\C(s)$.
+For $n\ge3$, being a $p$th power for all ratios $a_i/a_j$ in
+$E(t)$ implies the same in $E$. Indeed $\Ga(E(t)/E)$ is central in
+$\Ga(E(t)/\C(s))$ by the embedding into $S_n\times C_b$.
+On any $p$th root of a ratio it acts by a character. By double
+transitivity these characters all coincide. Multiplying ratios
+through an intermediate index shows that the common character is
+its own square, hence trivial.
+
+\begin{lemma}\label{lem:lift}
+Suppose $n\ge5$ and all ratios are $p$th powers in $E$.
+For $a=(y_1-B)/c$ one then has
+\[
+       a=h(s)w^p,\qquad h\in\C(s)^\times,\quad
+       w\in\C(s,y_1).
+\]
+\end{lemma}
+\begin{proof}
+Adjoin all $p$th roots $z_i$ of the $a_i$. The kernel above $E$
+acts by a common scalar and is central. It is trivial or $\mu_p$.
+The extension of $S_n$ splits. Choose lifts of adjacent
+transpositions. For odd $p$ adjust by central scalars to make them
+involutions. For $p=2$ their squares are already trivial since
+each lift acts by a sign on a fixed block. For disjoint transpositions
+a common fixed block exists and the commutator acts trivially there,
+hence is trivial. The cube of the product of consecutive lifts is
+central and inverted by either lift. This proves the braid relation
+for odd $p$. If $p=2$ adjust the lifts successively, multiplying
+the next lift by the central involution when necessary. The Coxeter
+relations give a complement.
+
+The character describing the action on $z_1$ in the inverse image
+of the point stabilizer extends to the whole group, because every
+character of $S_{n-1}$ into $\mu_p$ extends to $S_n$. An eigenvector
+for the extended character exists by the normal basis theorem.
+Its $p$th power lies in $\C(s)$, and dividing $z_1$ by this
+eigenvector gives an element of $\C(s,y_1)$.
+\end{proof}
+
+If there is a nonzero $s_0$ where $F(B;s)$ vanishes simply and
+$F(Y;s_0)$ is separable, a valuation over $s_0$ has one $a_i$ of order
+one and all the others of order zero. This excludes simultaneous
+$p$th powers of ratios directly, even after $s=t^b$.
+
+
+\section{Charlier and a ramification count}
+
+Take $B\ne0$, $n\ge2$. We have $C_n(B;s)=n! L_n^{(B-n)}(s)$.
+All nonzero roots in $s$ are simple by the Laguerre differential
+equation. For $B>0$ at least one is positive. Indeed Rodrigues'
+formula gives
+\[
+ \int_0^\infty e^{-s}s^{B-1} L_n^{(B-n)}(s)\,ds
+ =\frac{1}{n!}\int_0^\infty s^{n-1}
+          \frac{d^n}{ds^n}(e^{-s}s^B)\,ds=0.
+\]
+All boundary terms at zero vanish since they are $O(s^B)$.
+The Charlier polynomial in $Y$ at positive $s$ has distinct roots,
+also immediate from its recurrence with positive off-diagonal
+products $js$. This proves the full-wreath assertion there by
+the simple valuation just described and the group calculation below.
+
+In the remaining case $B\notin\{0,\ldots,n-1\}$ there are $n$
+distinct nonzero values $s_0$. In degrees two to four at least one
+is outside the base discriminant. Here are exact reproducible
+instructions for that calculation. In $\Q[B,s]$ form
+\[
+ R=\operatorname{rem}_s(\disc_Y C_n(Y;s),C_n(B;s)).
+\]
+For $n=2,3,4$ the monic gcd in $\Q[B]$ of its coefficients in $s$
+is $1,1,1$ respectively. The respective discriminants are
+\begin{align*}
+ &4s+1,\qquad108s^3+81s^2+36s+4,\\
+ &16(1728s^6+2592s^5+2628s^4+1800s^3+628s^2+132s+9).
+\end{align*}
+The calculation needs only long division and the Euclidean
+algorithm, as in the supplied verifier.
+
+Let $n\ge5$ and suppose that Lemma~\ref{lem:lift} applies.
+For each of the $n$ values $s_0$, the point with $Y=B$ is smooth
+and $Y-B$ has order one since $\partial_s C_n(B;s_0)\ne0$.
+Thus $h$ has order prime to $p$ there on the base. Every other
+point above $s_0$ on the normalized curve has ramification index
+divisible by $p$, since $Y-B$ is a unit there. If the distinguished
+point has index $e$, the total ramification defect over $s_0$
+is at least
+\[
+       n-1-(n-e)/p\ \ge\ (n-1)/2.
+\]
+The order of the discriminant is at least this defect by the
+index-discriminant formula and tameness.
+
+The discriminant has degree exactly $n(n-1)/2$. In fact
+$C_{j+1}=(Y-s-j)C_j-js C_{j-1}$, so
+$s^{-n/2} C_n(s+\sqrt{s}\,Z;s)$ tends coefficientwise to the monic
+probabilists' Hermite polynomial, whose roots are distinct.
+Consequently all the preceding bounds are equalities. We have
+$p=2$, $e=1$, $n=2m+1$ and all other indices are two. Hence
+$(Y-B)C_n(Y;s_0)$ is a polynomial square at all $n$ values.
+In the monic square root expanded at $Y=\infty$, the coefficient
+of $Y^{-1}$ is a polynomial in $s$ of degree at most $m+2$.
+Its leading coefficient in that degree is
+$(-1)^{m+2}\binom{n/2}{m+2}$, from the highest homogeneous part
+$Y(Y-s)^n$. It is nonzero and $m+2<n$. This contradicts the
+$n$ required zeros.
+
+
+\section{Real collisions of Charlier roots}\label{sec:real-charlier}
+
+We work here with the original parameter $s$, before the power
+substitution. The key is to count the real roots in each interval
+between successive integers, then to compare the parameters where
+the pairs disappear.
+
+\begin{proposition}\label{prop:real-charlier}
+For $n\ge2$, the polynomial $\disc_Y C_n(Y;s)$ changes sign
+at exactly $\lfloor n/2\rfloor$ distinct negative real values of $s$.
+In particular each of these is a zero of odd order.
+\end{proposition}
+
+\begin{proof}
+Write $s=-r$ with $r>0$ and put $P_r(y)=C_n(y;-r)/n!$.
+For $0<y<n-1$ nonintegral we have
+\begin{equation}\label{eq:charlier-split}
+ P_r(y)=H_r(y)+\frac{(-1)^{n+1}\sin(\pi y)}{\pi}\,I_r(y),
+\end{equation}
+where both terms below are strictly positive,
+\begin{align*}
+ I_r(y)&=\int_1^\infty (u-1)^y u^{-n-1}e^{-ru}\,du,\\
+ H_r(y)&=e^{-r}r^{n-y}
+ \sum_{j\ge0}\frac{(n+1)^{\overline j}\,r^j}
+                         {j!\,\Gamma(n-y+1+j)}.
+\end{align*}
+Here $a^{\overline j}=a(a+1)\cdots(a+j-1)$.
+
+We derive \eqref{eq:charlier-split} directly. With $y$ fixed, all
+three functions of $r$ solve
+\[
+ r f''+(1+y-n+r)f'-nf=0.
+\]
+For $P_r$ this follows from its finite sum. For $I_r$ the integrand
+after applying the operator is the negative $u$-derivative of
+$(u-1)^{y+1}u^{-n} e^{-ru}$. For $H_r$, substituting
+$f=e^{-r}r^{n-y}h$ gives
+$r h''+(n-y+1-r)h'-(n+1)h=0$, verified termwise.
+Substituting instead $f=r^{n-y}h$ gives
+$r h''+(n-y+1+r)h'-yh=0$, so the series recurrence yields
+\[
+ H_r(y)=r^{n-y}\sum_{j\ge0}
+        \frac{\binom yj r^j}{\Gamma(n-y+1+j)}.
+\]
+All these series for $h$ converge everywhere by the ratio test.
+Differentiating $n+1$ times in $r$ now gives
+\[
+ \partial_r^{n+1}H_r(y)=\frac{e^{-r}r^{-y-1}}{\Gamma(-y)},
+ \qquad
+ \partial_r^{n+1}I_r(y)=(-1)^{n+1}\Gamma(y+1)e^{-r}r^{-y-1}.
+\]
+Indeed $\binom yj/\Gamma(j-y)=(-1)^j/(j!\Gamma(-y))$.
+By reflection the right side of \eqref{eq:charlier-split} is a
+polynomial of degree at most $n$. At $r=0$ its limiting value is
+$\binom yn$, since $I_0(y)=\Gamma(y+1)\Gamma(n-y)/n!$ by the beta
+integral. This determines the polynomial solution of the equation
+uniquely, as $y$ is nonintegral.
+
+We next prove that on every interval $(k,k+1)\subset(0,n-1)$,
+\[
+          y\longmapsto
+  \log\frac{|\sin(\pi y)| I_r(y)}{\pi H_r(y)}
+\]
+is strictly concave. Put $\psi_1(u)=(\log\Gamma)''(u)$, so
+$\psi_1(u)=\sum_{j\ge0}(u+j)^{-2}\le\pi^2/6$ for $u\ge1$
+by Euler's product. Each positive summand defining $H_r$, with
+its common factor included, has logarithmic second derivative
+$-\psi_1(n-y+1+j)\ge-\pi^2/6$. The same lower bound holds for
+the sum, since its logarithmic second derivative is the weighted
+mean of these derivatives plus the variance of the logarithmic
+first derivatives. Termwise differentiation is valid by locally
+uniform convergence, also for the derivatives by the gamma
+recurrence or local holomorphic convergence.
+
+For $I_r$ the logarithmic second derivative in $y$ is the variance
+of $x=\log(u-1)$ under the probability density
+\[
+     p_r(x)\ \propto\ e^{(y+1)x}(1+e^x)^{-n-1}\exp(-r e^x).
+\]
+The exponential tails justify both derivatives even at $r=0$.
+We claim this variance is at most the variance for $p_0$.
+Let $c_0$ be the mean for $p_0$ minus the mean for $p_r$,
+which is positive since the tilting factor $\exp(-r e^x)$
+is strictly decreasing in $x$. Thus $p_r(x-c_0)$ and $p_0(x)$
+have equal means. The logarithmic derivative of their ratio is
+\[
+ e^{x-c_0}\left(\frac{(n+1)(e^{c_0}-1)}
+             {(1+e^x)(1+e^{x-c_0})}-r\right).
+\]
+The expression in parentheses is strictly decreasing.
+Hence the ratio crosses $1$ at most twice, and its superlevel set
+above $1$ is an interval. Equal mass requires a sign change of the
+difference. Equal means rule out just one change, by integrating
+the difference against $x$ minus that crossing point. Thus the
+difference has signs $-,+,-$ at two crossings $a_0<b_0$.
+Multiplication by $(x-a_0)(x-b_0)$ and integration prove the
+variance claim. In particular the beta integral gives
+\[
+ \partial_y^2\log I_r(y)
+ \le\psi_1(y+1)+\psi_1(n-y)\le\pi^2/3.
+\]
+Since $\partial_y^2\log|\sin(\pi y)|\le-\pi^2$, the desired strict
+concavity follows.
+
+For $k=0,\ldots,n-2$ the sign in \eqref{eq:charlier-split} permits
+a zero in $(k,k+1)$ only if $k\equiv n\pmod2$. On any such interval
+consider the positive ratio
+\[
+             M_r(y)=\frac{|\sin(\pi y)|I_r(y)}{\pi H_r(y)} .
+\]
+It extends by zero at the endpoints. At each interior $y$ the ratio
+decreases strictly from infinity to zero as $r$ increases from
+zero to infinity. Indeed $e^r I_r(y)$ decreases and $e^r H_r(y)$
+increases by the positive formulas above. This convergence to zero
+is uniform on the closed interval, since $e^r I_r(y)\le I_0(y)$
+and $e^r H_r(y)\ge r^{n-y}/\Gamma(n-y+1)$.
+The maximum is continuous and strictly decreasing in $r>0$,
+so there is a unique $r_k$ with maximum one. Strict log concavity
+shows that the equation $M_r(y)=1$ has two simple roots for
+$r<r_k$, a single double root for $r=r_k$ and no roots for $r>r_k$.
+At equality the strictly negative second derivative of the logarithm
+gives multiplicity exactly two.
+
+To order these thresholds take $k\le n-4$ of the indicated parity
+and choose $y\in(k,k+1)$ with $P_r(y+2)=0$ at $r=r_{k+2}$.
+The finite sum for Charlier gives the difference equation
+\[
+ -rP_r(y+2)+(y+1)P_r(y)=(y+1-n-r)P_r(y+1).
+\]
+Since $P_r(y+1)>0$ by \eqref{eq:charlier-split}, this gives
+$P_r(y)<0$ and hence $r_{k+2}<r_k$.
+
+There are no zeros at nonnegative integers or at $y\ge n-1$ by
+the defining sum. For $y=-u<0$ the gamma distribution with
+density $x^{u-1}e^{-x}/\Gamma(u)$ on $x>0$ gives
+\begin{equation}\label{eq:charlier-moment}
+       (-1)^n C_n(-u;s)=\mathbb E[(X+s)^n].
+\end{equation}
+For $s=-r$ this is strictly positive if $n$ is even. If $n$ is odd
+it increases strictly with positive derivative in $u$, since that
+derivative is $\operatorname{Cov}((X-r)^n,\log X)>0$. The covariance
+is positive by taking half the expectation of the product of the
+two differences for independent copies. The moment tends to $(-r)^n$
+as $u\downarrow0$ and to infinity as $u\to\infty$ by its polynomial
+expansion. Thus there is exactly one simple negative root in odd
+degree.
+
+The real root count therefore drops by two at each of the
+$\lfloor n/2\rfloor$ distinct thresholds and stays constant between
+them. At separable real fibers the discriminant has sign $(-1)^q$
+for $q$ conjugate pairs of nonreal roots. The discriminant is nonzero
+at $s=0$, so only finitely many fibers need to be omitted when
+taking one-sided signs. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{cor:charlier-base}
+The Galois group of $C_n(Y;s)$ over $\mathbb C(s)$ is $S_n$.
+\end{corollary}
+\begin{proof}
+For $n\ge2$, view $C_n$ as a polynomial in $s$ over $\mathbb C[Y]$.
+It is Eisenstein at $Y$, since the constant coefficient
+$Y^{\underline n}$ has a simple zero there. Gauss's lemma in both
+orders gives transitivity. Label the roots $y_i(s)$ near zero by
+$y_i(0)=i$, $0\le i<n$. At the first threshold $r_{n-2}$ only
+the two largest roots collide. Indeed all the other pairs and the
+possible negative root are still simple, and the two roots in
+$(n-2,n-1)$ start at its endpoints by continuity. The collision
+has multiplicity two, and $\partial_r P_r(y)\ne0$ there because
+$\partial_r M_r(y)<0$ by the positive formulas. Thus the local
+map to the parameter line has ramification index two, and
+continuation to this point along $s=-r$ gives the transposition
+of labels $n-2,n-1$ in the geometric group.
+
+Suppose there is an invariant partition into $h>1$ blocks, each
+of size greater than one. The top two labels lie in the same block,
+as their transposition fixes every other label. Hence some block
+$T$ avoids the $h$ highest labels $n-h,\ldots,n-1$.
+Write $w_A=\sum_{i\in A}y_i(s)$ for each block $A$.
+The defining sum gives $C_n(i;s)=O(s^{n-i})$, so
+$y_i(s)=i+O(s^{n-i})$ by simplicity at zero. Consequently
+$w_T-w_T(0)=O(s^{h+1})$. Now
+\[
+                        \prod_A(w_A-w_T(0))
+\]
+is invariant and integral over $\mathbb C[s]$, hence a polynomial
+in $s$. It has degree exactly $h$, since each root is
+$s+O(\sqrt s)$ at infinity by the Hermite limit. Its order at zero
+is at least $h+1$, a contradiction. Thus the action is primitive.
+The graph of conjugates of the transposition has invariant
+connected components and therefore is connected. Its edge
+transpositions generate $S_n$. The case $n=1$ is immediate.
+\end{proof}
+
+\begin{corollary}\label{cor:charlier-full}
+For $n\ge4$ and $B\notin\{0,\ldots,n-1\}$ the second line
+of \eqref{eq:j} is impossible for Charlier.
+\end{corollary}
+\begin{proof}
+Let $D_0$ be the monic squarefree part modulo squares of
+$\disc_Y C_n(Y;s)$. It has no zero at zero, so $D=D_0(t^b)$.
+All roots of $C_n(B;s)$ are simple and nonzero as shown above.
+Consequently $U_*$ is squarefree, and the second line of
+\eqref{eq:j} forces $J=2$ and $U_*=D$. Thus
+$(-1)^n C_n(B;s)=D_0(s)$. The coefficient of $s^{n-1}$ is $-nB$,
+so $B$ is real. Positive shifts have already been excluded by a
+simple valuation. For $B<0$, \eqref{eq:charlier-moment} shows
+that $C_n(B;s)$ has at most one real root in $s$, since the even moment
+is strictly positive and the odd moment is strictly increasing.
+This contradicts Proposition~\ref{prop:real-charlier}.
+\end{proof}
+
+\section{A prime in the upper half of the degree range}
+
+\begin{lemma}\label{lem:modular}
+For every complex $B$ and $n\ge3$, $C_n(Y;B)$ is not a $p$th power
+in $\C[Y]$ for any prime $p$. If $n\ne6$ it has a simple root.
+\end{lemma}
+\begin{proof}
+A transcendental $B$ gives a separable polynomial, since the
+discriminant is nonzero at zero. The discriminants displayed
+above settle $n=3,4$ even at algebraic $B$. They are squarefree,
+so any repeated root has multiplicity two and all remaining roots
+are simple. Indeed, specialization with total root defect $h$
+forces discriminant order at least $h$, for instance by the corank
+of the Sylvester matrix.
+
+Assume $B$ algebraic, $n\ge5$, $n\ne6$. Choose a prime
+$n/2<\ell\le n-2$. For $5,7,8,9,10$ take $3,5,5,5,7$.
+For $n\ge11$ the second Ramanujan prime is $11$ \cite{ram},
+so there are at least two primes in $(n/2,n]$, and at most one
+of the two consecutive integers $n-1,n$ is prime.
+Fix a valuation above $\ell$ and put $h=n-\ell$, so $2\le h<\ell$.
+
+If $B$ is integral there, reduction of the defining sum gives
+\[
+ \overline{C_n(Y;B)}=(Y^\ell-Y-\bar B^\ell)C_h(Y;\bar B)
+\]
+by $\binom{\ell+h}{j}\bmod\ell$ and
+$Y^{\underline{\ell}}=Y^\ell-Y$ in characteristic $\ell$.
+The first factor has $\ell$ distinct roots, and the second cannot
+cover them all. Hence the reduction has a simple root.
+
+Otherwise write $u^2=B$ and $Q_j(Z)=u^{-j}C_j(B+uZ;B)$.
+The recurrence gives
+\[
+ Q_{j+1}=(Z-j/u)Q_j-jQ_{j-1}.
+\]
+This is integral with reduction the probabilists' Hermite recurrence.
+Here $\mathrm{He}_\ell=Z^\ell$ in characteristic $\ell$, since
+the coefficient of $Z^{\ell-2i}$ for $i\ge1$ is
+$(-1)^i\ell!/(2^ii!(\ell-2i)!)$. Restarting at $\ell$ shows
+$\overline{Q_n}=Z^\ell \mathrm{He}_h(Z)$.
+The derivative identity $\mathrm{He}'_h=h\mathrm{He}_{h-1}$
+and the recurrence imply simplicity of $\mathrm{He}_h$, which
+has at least one nonzero root. Again we obtain a simple root.
+Both reductions lift by Hensel's lemma after a finite residue
+extension. Multiplicities are unchanged on extending algebraically
+closed fields of characteristic zero over the coefficient field.
+
+For $n=6$, compare the top coefficients of $C_6(B+Z;B)$ with a
+monic square or cube. In the square case the forced cubic is
+\[
+ Z^3-\tfrac{15}2 Z^2+
+       (\tfrac{115}8-\tfrac{15}2 B)Z+\tfrac{35}4 B-\tfrac{75}{16}.
+\]
+The next two coefficients require $80B^2+200B+21=0$
+and $240B^2-584B-105=0$, incompatible.
+In the cube case the quadratic is $Z^2-5Z+10/3-5B$,
+and the next coefficients require $20B=0$ and
+$45B^2-150B+14=0$. This exhausts the primes dividing six.
+\end{proof}
+
+\subsection*{Laguerre}
+For $n\ge3$ and $B\notin\mathbb R_{\ge0}$, none of
+$s=0,-2,\ldots,-n$ is a root of
+$L_n(B;s)=(-1)^n C_n(s+n;B)$, by the Laguerre specializations
+and positive orthogonality. For each prime $p$, Lemma~\ref{lem:modular}
+therefore gives a zero $s_0$ away from these places with multiplicity
+prime to $p$. The spectral roots there are simple, so just one $a_i$
+has positive valuation and its order is that multiplicity, also after
+$s=t^b$. This excludes simultaneous $p$th powers of ratios and
+any $p$th root of $U$ in the spectral splitting field. The same proof
+works for $n=2$ except at $B=-1/4$ by the quadratic discriminant.
+
+At $B=0$ take $s=-1$. For $B>0$ all $n$ roots of $C_n(s+n;B)$
+are distinct and have $s+n>0$, by Charlier orthogonality.
+Only $n-1$ of their possible positions, $0,-2,\ldots,-(n-1)$,
+are forbidden. Thus we again have a simple valuation.
+
+
+\section{Charlier ratios at the origin}
+
+\begin{proposition}\label{prop:charlier-origin}
+For $n\ge3$, let $y_1,\ldots,y_n$ be the roots of $C_n(Y;s)$
+in its splitting field $E$ over $\C(s)$. No ratio of distinct
+roots is a $p$th power in $E$ for any prime $p$.
+\end{proposition}
+\begin{proof}
+Suppose one ratio is a $p$th power. By
+Corollary~\ref{cor:charlier-base} all ratios are.
+Choose $z_i^p=y_i$. The kernel of
+$\Ga(E(z_1,\ldots,z_n)/\C(s))\to S_n$ acts by a common scalar,
+since $z_i/z_j\in E$.
+
+At the first real collision in Corollary~\ref{cor:charlier-base},
+a small loop exchanges two roots while fixing the others.
+All limiting roots are nonzero, since $C_n(0;s)=(-s)^n$.
+On disjoint small discs about the limiting roots one can choose
+analytic $p$th roots. Thus the loop lifts to an involution fixing
+the radicals outside the exchanged pair. By conjugation every
+adjacent transposition has such a lift. Rescale the $z_i$ successively
+by $p$th roots of unity, beginning with $z_1$ fixed, so that the
+chosen lift of $(i,i+1)$ sends $z_i$ to $z_{i+1}$. The reverse
+exchange then holds by involutivity. These pure permutations and
+the scalar kernel generate the whole group.
+
+Choose $0\le k<n$ such that $u=\sum_i y_i^k z_i\ne0$, possible
+by the Vandermonde determinant. Then $h=u^p\in\C(s)^\times$,
+and $w=z_1/u$ is invariant under the inverse image of the stabilizer
+of $1$. Hence, writing $y=y_1$, we have
+\[
+                  y=h(s)w^p,\qquad w\in\C(s,y).
+\]
+The affine curve $C_n(Y;s)=0$ is smooth. At zero in the $s$-line
+its fiber is simple. Elsewhere $\partial_s C_n=-n C_{n-1}$ cannot
+vanish at a root by the three-term recurrence.
+For each finite $s_0\ne0$, Lemma~\ref{lem:modular} gives a root
+of $C_n(Y;s_0)$ of multiplicity prime to $p$. This multiplicity
+equals the ramification index at the corresponding smooth point,
+where $y$ is a unit. At $s_0=0$ take the simple root $Y=1$.
+Taking orders in the displayed identity gives
+$p\mid\operatorname{ord}_{s_0}h$ at every finite $s_0$.
+Thus $h$ is a $p$th power and $y=g^p$ in $\C(s,y)$.
+
+By smoothness the affine coordinate ring is integrally closed.
+Since $g$ is integral over it, write
+$g=\sum_{i=0}^{n-1} a_i(s)(y-s)^i$, with $a_i\in\C[s]$.
+Put $M=\max_{a_i\ne0}(2\deg a_i+i)$. At $s=v^{-2}$ the Hermite
+limit gives $n$ branches $y=s+\lambda/v+O(1)$ with distinct
+$\lambda$, by simple-root lifting. The coefficient of $v^{-M}$
+in $g$ is a nonzero polynomial of degree at most $n-1$ in $\lambda$,
+so some branch attains pole order $M$. On that branch $pM=2$.
+Consequently $p=2$ and $g$ is linear in $y-s$ with constant
+coefficients. The equation $g^2=y$ contradicts
+$[\C(s,y):\C(s)]=n\ge3$.
+\end{proof}
+
+\section{The action}
+\begin{proof}[Proof of Theorem~\ref{thm:action}]
+Work first over $\C(t)$. The splitting field contains $\zeta_d$
+by ratios within a block. Identify the kernel $V$ over
+$E(t)$ with a subgroup of $(\Z/d\Z)^n$ acting by translations on
+the $n$ blocks. For $n\ge2$ and every prime $p\mid d$ some vector
+has two entries different modulo $p$. Otherwise all
+$(\beta_i/\beta_j)^{d/p}$ would belong to $E(t)$, which has been
+excluded. Subtracting the image under a transposition and using all
+conjugates gives the full submodule of sum zero modulo each $p$-part
+and hence modulo $d$. This containment holds trivially for $n=1$.
+
+Let $w=\prod_i\beta_i$, so $w^d=U$. A $j$th root of $U$ for $j\mid d$
+in $E(t)$ generates a cyclic extension of $\C(t)$, so lies in
+$\C(t,\sqrt\Delta)$ by abelianization. It is either rational or,
+for even $j$, a $\C(t)$-multiple of $\sqrt\Delta$ by the involution.
+For $n=1$ only the rational case applies.
+In the latter case valuation at each root of $D$ shows that the
+multiplicity in $U$ is at least $j/2$ and congruent to $j/2$ modulo
+$j$. This proves exactly \eqref{eq:j} in both directions.
+The monic polynomial $R$ is defined over $k$ by uniqueness.
+The largest successful divisor is $J=d/h$, where $h$ is the order
+of the image of $V$ on $w$, since $w^i$ is fixed exactly for $h\mid i$.
+Thus $|V|=d^{n-1}h$. For $n\ge2$ every shift giving a simple valuation above a
+separable nonzero fiber forces $J=1$. The same conclusion follows
+in the Laguerre case from the valuation prime to $p$ for each $p$.
+For the remaining nonzero Charlier shifts, the simple roots of $U$
+exclude the first line for $J>1$, and Corollary~\ref{cor:charlier-full}
+excludes the second. At $B=0$ for Charlier, $U=c^{-n} t^{nb}$ and
+$D$ is nonconstant with no zero at zero for $n\ge2$, giving
+$J=\gcd(d,nb)$.
+
+Over $k(t)$ choose the Vandermonde $V_y$ on the $y_i$, with
+$V_y^2=\Delta$. Normalize $w$ by changing one radical so that
+\[
+ w^{d/J}=\lambda R(t)(V_y/P)^\epsilon .
+\]
+This is possible since both sides have the same $J$th power.
+Thus $K$ is contained in the splitting field. Applying any
+automorphism gives \eqref{eq:action}. For each $\tau$ the number
+of permutations allowed is $n! d^n/J$. Since $K/k$ is Galois,
+restriction onto it is surjective. The geometric group already
+has the stated size over the identity. This proves equality
+everywhere, including the assertion on constants.
+\end{proof}
+
+
+\section{The two quadratic exceptions}
+
+Write $z^2=1+4t^b$ for $C_2$ and $z^2=t^b+2$ for $L_2$.
+In the two exceptional cases the shifted, scaled roots $a_i$
+are $r_i^2$, where
+\[
+ (r_1,r_2)=
+ \begin{cases}
+ ((z+1)/(2\sqrt c),(z-1)/(2\sqrt c)) & C_2,\\
+ ((z+1/2)/\sqrt c,(z-1/2)/\sqrt c) & L_2 .
+ \end{cases}
+\]
+Let $a=\gcd(d,2)$, $e=d/a$. Use $g=\gcd(e,b)$ for Charlier and $g=1$
+for Laguerre. Use $\beta_i^d=a_i$ and labels as before.
+If $a=2$ impose $\beta_i^e=r_i$, and include $\sqrt c$ in $K$.
+In all cases include $\zeta_d$. For Charlier also include a root
+$\lambda$ of $\lambda^g=c^{-2/a}$, normalizing
+$(\beta_1\beta_2)^{e/g}=\lambda t^{2b/(ag)}$.
+No other generators of $K/k$ are required.
+
+For $\tau\in\Ga(K/k)$ and $\sigma\in S_2$ the permutations are as
+in \eqref{eq:action} with its constraint replaced by the following
+conditions, each imposed only in the indicated case.
+\begin{align*}
+  (-1)^{v_i}&=\operatorname{sgn}(\sigma)\,\tau(\sqrt c)/\sqrt c
+       \quad (a=2,\ i=1,2),\\
+  \zeta_{ag}^{v_1+v_2}&=\tau(\lambda)/\lambda\quad(C_2).
+\end{align*}
+The geometric order is $2e^2/g$, and the geometric group takes
+$\tau=1$.
+
+Indeed $\sqrt c$ when required is recovered from the difference
+of the two chosen $e$th powers, and $\lambda$ from their product
+formula. The equations follow upon applying an automorphism.
+To check sufficiency, first treat Laguerre over $\C(t,z)$.
+The zeros $z=\pm1/2$ give separate simple valuations of the two
+$r_i$. Thus the $e$th root extractions of $r_i^{2/a}$ are independent
+since $2/a$ is prime to $e$. For Charlier first work over $\C(z)$.
+The two classes of $r_i$ are independent modulo $e$th powers by
+their distinct simple zeros. Adjoining $t$ takes a $b$th root of a
+constant times their product. A monomial $r_1^u r_2^v$ has an
+$e$th root in $\C(z,t)$ exactly when $(u,v)$ modulo $e$ is
+a multiple of $(e/g,e/g)$. Indeed such a root is an eigenvector
+of $t\mapsto\zeta_b t$ and so equals a rational function of $z$
+times $t^j$. This forces $b\mid ej$ and
+$u\equiv v\equiv ej/b\bmod e$, and these conditions suffice.
+Kummer duality gives the stated degree. The parity and sum constraints
+are compatible since for $a=2$ one has $\lambda^g=1/c$.
+For fixed $\sigma,\tau$ they allow precisely $e^2/g$ translations.
+The preceding count again proves the action and exact constant field.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{ram} J. Sondow, Ramanujan primes and Bertrand's postulate,
+\emph{Amer. Math. Monthly} \textbf{116} (2009), 630--635,
+\href{https://arxiv.org/abs/0907.5232}{arXiv:0907.5232}.
+\bibitem{DLMF} NIST, \href{https://dlmf.nist.gov/18.5}{DLMF, \S18.5}
+and \href{https://dlmf.nist.gov/18.22}{\S18.22}.
+\bibitem{Ch} K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-12-family-groups/charlier-native-power-groups.html}{Charlier native power groups},
+\emph{Polynomial Arithmetic Atlas}, 12 December 2026.
+\bibitem{Lag} K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-12-classifications/laguerre-native-power-groups.html}{Laguerre native power groups},
+\emph{Polynomial Arithmetic Atlas}, 12 December 2026.
+\end{thebibliography}
+\end{document}

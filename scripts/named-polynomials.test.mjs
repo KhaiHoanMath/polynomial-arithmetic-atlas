@@ -122,7 +122,7 @@ test('highlight eligibility is independent of a complete Galois determination',(
  const selected=new Map(highlights.map(h=>[h.id,h]));
  for(const [highlight,entry] of [
   ['factorial-multisections-all-coefficients','factorial-multisections-all-residues'],
-  ['necklace-derivatives-all-powers','necklace-derivative-residual']
+  ['ihara-whole-polynomial-classification','ihara-zeta-reciprocal-and-hashimoto-polynomial']
  ]){
   assert.equal(selected.get(highlight)?.category,'whole-family',highlight+' is a complete irreducibility theorem');
   assert.equal(d.getElementById('item-'+entry).dataset.irr,'Proved');
@@ -160,7 +160,7 @@ test('the contributions page uses the same curated scopes and separate mathemati
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
  const latest=new Map(), additions=[];
- for(const file of ['classification-chapters','galois-action-chapters']){
+ for(const file of ['classification-chapters','galois-action-chapters','galois-ii-chapters']){
   const manifest=JSON.parse(await readFile(new URL(`scripts/${file}.json`,base),'utf8'));
   for(const chapter of manifest.chapters){
    const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
@@ -226,7 +226,7 @@ test('further composition records keep expanded root actions separate from base 
   assert.equal(entry.dataset.gal,'Proved',id+' retains its established base group');
   assert.match(entry.querySelector('.named-note').textContent,/original|earlier/i);
  }
- for(const id of ['charlier-polynomial-compositions','krawtchouk-fixed-cutoff-polynomial-compositions']){
+ for(const id of ['krawtchouk-fixed-cutoff-polynomial-compositions']){
   const entry=d.getElementById('item-'+id);
   assert.equal(entry.dataset.irr,'Proved');
   assert.equal(entry.dataset.gal,'Not determined');
@@ -259,14 +259,14 @@ test('uniform families retain scoped groups and unpublished portrait labels',()=
 });
 
 test('native-coordinate completions do not promote broader substitutions or numerical specializations',()=>{
- for(const id of ['carlitz-native-coordinate-power-groups','charlier-native-coordinate-power-groups','rook-independent-activity-power-groups']){
+ for(const id of ['carlitz-native-coordinate-power-groups','charlier-native-coordinate-power-groups','rook-independent-activity-power-groups','charlier-coordinate-powers','laguerre-affine-coordinate-powers']){
   const entry=d.getElementById('item-'+id);
   assert.ok(entry,id+' has a distinct scoped record');
   assert.equal(entry.dataset.irr,'Proved');
   assert.equal(entry.dataset.gal,'Proved');
   assert.equal(entry.dataset.review,'Proof audited');
  }
- for(const id of ['carlitz-simultaneous-coordinate-powers','charlier-coordinate-powers']){
+ for(const id of ['carlitz-simultaneous-coordinate-powers','charlier-polynomial-compositions','laguerre-polynomial-compositions','charlier-rational-compositions-and-parameter-powers','laguerre-rational-compositions-and-parameter-powers']){
   const entry=d.getElementById('item-'+id);
   assert.equal(entry.dataset.irr,'Proved');
   assert.equal(entry.dataset.gal,'Partial','the larger pullback scope is not completed by its native-coordinate subfamily');
@@ -279,7 +279,7 @@ test('native-coordinate completions do not promote broader substitutions or nume
  for(const id of ['iliev-xu-hahn-all-parameters','hahn-fixed-unequal-real-shapes']){
   const item=d.getElementById('item-'+id);
   assert.equal(item.dataset.irr,'Proved',id);
-  assert.equal(item.dataset.gal,'Partial',id+' is broader than the solved permutation actions');
+  assert.equal(item.dataset.gal,'Proved',id+' has a family-specific group test at all parameters');
  }
  assert.match(d.getElementById('item-rook-independent-activity-power-groups').querySelector('.named-note').textContent,/unsigned norm|sign/);
 });
@@ -458,4 +458,80 @@ test('the catalogue selector and overview headings use the same membership',asyn
  form.reset();await tick();
  assert.equal(visible().length,rows.length);
  assert.ok(groups.every(group=>!group.hidden));
+});
+
+async function secondVolumePage(path) {
+ const text=await readFile(new URL('dist/named-polynomials/'+path+'.html',base),'utf8');
+ const page=new JSDOM(text,{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/'+path+'.html',runScripts:'outside-only'});
+ page.window.eval(script);
+ return page.window;
+}
+
+test('the historical inventory stays distinct from present group determinations',async t=>{
+ const win=await secondVolumePage('group-audit');
+ t.after(()=>win.close());
+ const doc=win.document,form=doc.querySelector('[data-group-audit]');
+ const cases=[...doc.querySelectorAll('[data-audit-row]')];
+ const visible=()=>cases.filter(row=>!row.hidden);
+ const update=()=>form.dispatchEvent(new win.Event('input',{bubbles:true}));
+ assert.equal(visible().length,110);
+ assert.equal(new Set(cases.map(r=>r.dataset.auditRow)).size,110);
+ const snapshot=JSON.parse(await readFile(new URL('content/galois-ii-audit.json',base),'utf8'));
+ for(const [i,row] of cases.entries()){
+  const {id,original,outcome}=snapshot.records[i];
+  assert.equal(row.dataset.auditRow,id);
+  assert.equal(row.dataset.assessment,outcome);
+  assert.equal(row.cells[2].textContent,original);
+  assert.equal(row.dataset.status,d.getElementById('item-'+id).dataset.gal,id);
+ }
+ for(const [kind,count] of Object.entries({'General procedure':48,'Group formula':11,'Exact tests':10,'Selected ranges':18,'Earlier volume':10,'Open here':6,'Factorization entry':7})){
+  form.elements.assessment.value=kind;
+  update();
+  assert.equal(visible().length,count);
+ }
+ form.elements.assessment.value='';
+ form.elements.status.value='Proved';
+ update();
+ assert.equal(visible().length,cases.filter(r=>r.dataset.status==='Proved').length);
+ form.elements.query.value='gould hopper';
+ update();
+ assert.ok(visible().length>0);
+ form.elements.query.value='impossiblequery';
+ update();
+ assert.equal(visible().length,0);
+ assert.equal(doc.querySelector('[data-audit-empty]').hidden,false);
+ form.reset();
+ await new Promise(resolve=>win.setTimeout(resolve,10));
+ assert.equal(visible().length,110);
+});
+
+test('the two discriminant tests agree with integer resultants, including even-index residuals',async()=>{
+ for(const [page,tests] of [
+  ['jones-winding-five',[[3,3,'-23','even'],[4,4,'-331','full'],[10,10,'10677494857','full'],[21,21,'5483572803450411918206804641','even']]],
+  ['stern-offset-seven-actions',[[5,3,'-23','odd'],[6,3,'-23','even'],[8,5,'4757','even'],[22,19,'-792083992277930893487034247','even']]]
+ ]){
+  const win=await secondVolumePage('notes/'+page);
+  try{
+   const form=win.document.querySelector('[data-sign-test]');
+   assert.ok(form&&!form.hidden);
+   const enter=index=>{
+    form.querySelector('input').value=String(index);
+    form.dispatchEvent(new win.Event('input',{bubbles:true}));
+   };
+   for(const [index,degree,delta,kernel] of tests){
+    enter(index);
+    assert.equal(form.querySelector('[data-integer]').textContent,delta);
+    assert.equal(form.querySelector('[data-group-degree]').textContent,String(degree));
+    assert.equal(form.querySelector('[data-sign-name]').textContent,'symmetric');
+    assert.deepEqual([...form.querySelectorAll('[data-kernel]:not([hidden])')].map(el=>el.dataset.kernel),[kernel]);
+   }
+   for(const bad of ['',2,7.5,5001]){
+    enter(bad);
+    assert.ok(form.querySelector('[data-sign-output]').hidden);
+   }
+  }finally{win.close();}
+ }
+ assert.equal(d.getElementById('item-necklace-derivative-residual').dataset.gal,'Proved');
+ for(const id of ['jones-polynomials-of-torus-knots','perron-s-dominant-coefficient-trinomials','mignotte-root-separation-polynomials-at-integral-parameters','elliptic-division-polynomials-at-a-prime'])
+  assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id);
 });

@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Rational substitutions in one-parameter families}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Rational substitutions}}
+\fancyhead[R]{\small\color{ink}Branch cycles and powers}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol t}
+\newcommand{\bn}{\boldsymbol n}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rational substitutions in one-parameter\\[3pt] families\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+
+\newcommand{\Mon}{\operatorname{Mon}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\begin{abstract}
+We obtain a finite tuple of permutations for every positive parameter
+power of a rational substitution in a spectral polynomial.
+The groups vary periodically through a single cyclic quotient.
+We give exact criteria for a full wreath product and prove it for
+general changes of target coordinates. For exceptional input data
+the answer is a generator formula.
+\end{abstract}
+
+\section{The uniform group formula}
+Let \(F(Y,s)\in\C(s)[Y]\) be separable of degree \(n\), with no
+constant roots. Write \(G=U/V\in\C(X)\) in lowest terms with
+degree \(m\ge1\), and set
+\[
+ P_b(X,t)=V^n F(G(X),t^b),\qquad b\ge1 .
+\]
+Clear parameter denominators as needed. Let \(B\le S_n\) be the
+spectral group over \(\C(s)\), \(B_b\) that after \(s=t^b\).
+Write \(H\le S_m\) for the geometric group of \(U(X)-YV(X)\)
+over \(\C(Y)\). Products of permutations below act on the left.
+
+
+\paragraph{Data of the map.}
+Mark the branch values of \(G\) on the \(Y\)-sphere. Cut the sphere
+along an embedded tree joining the marks, for instance a star
+with auxiliary center. On the complementary disc label the \(m\)
+inverse branches. Record the permutation on passing each oriented
+cut, with inverse on reversing. These constant permutations can be
+computed by lifting loops, one branch value at a time. A star
+makes each edge permutation the inertia around its leaf, with a
+consistent orientation. They generate \(H\). For \(m=1\) take no cuts.
+
+\paragraph{Data of the spectral polynomial.}
+Remove \(0,\infty\) from the \(s\)-sphere and every point where
+a coefficient has a pole, the leading coefficient vanishes, the
+discriminant vanishes or a root is a marked value or \(G(\infty)\).
+This is finite by the no-constant-root condition. Choose a base
+point \(s_*\) and a labelling \(y_1,\ldots,y_n\) there, arranging
+the cuts away from these values. Choose based positive meridians
+\(\gamma_u\) for the finite punctures \(u\), with nonintersecting
+stems as usual. In particular they form a free generating system.
+Follow just the \(n\) roots of \(F\) around each \(\gamma_u\).
+Record the endpoint permutation \(\sigma_u\) and the chronological
+product \(h_{ui}\) of the signed edge permutations along the
+path of sheet \(i\), the last crossing acting last. Use transverse
+crossings away from vertices. Put
+\[
+ g_u(i,j)=(\sigma_u(i),h_{ui}(j)),\qquad
+ W=\langle g_u\rangle,\quad
+ N=\langle g_u:u\ne0\rangle^{W},\quad L=[W:N],
+\]
+where the superscript means normal closure.
+
+
+\begin{theorem}\label{main}
+For every positive \(b\), the group of \(P_b\) over \(\C(t)\)
+in its action on the \(nm\) roots is
+\[
+ \boxed{W_b=N\langle g_0^b\rangle\ \le H^n\rtimes B_b,\qquad
+ [W:W_b]=\gcd(L,b).}
+\]
+The block action \(B_b\) is obtained by using just \(\sigma_u\)
+in the construction. The algorithm for \(W_b\) requires root
+continuation only in degrees \(n\) and \(m\), and only at \(b=1\).
+The orbits and their induced actions give the factors and their
+groups, including all splitting cases.
+\end{theorem}
+
+\begin{proof}
+Finite \'etale covers of the punctured line obtained by ordering
+the roots have analytically connected irreducible components.
+The orbit of an ordering under continuation is its fiber in such
+a component, hence realizes the splitting-field group.
+Path lifting first to \(Y\), then to \(X\), gives exactly the
+permutation \(g_u\). For the power pullback take the subgroup
+of loops with winding around zero divisible by \(b\).
+The kernel of integral winding is the normal closure of the
+nonzero finite meridians, since killing these leaves the infinite
+cyclic group. Its image is \(N\), and \(W/N\) is cyclic of order
+\(L\) generated by \(g_0N\). This proves all assertions. In field
+terms the splitting field for \(b=1\) meets
+\(\C(s^{1/b})\) in \(\C(s^{1/\gcd(L,b)})\), by uniqueness of
+subfields of fixed degree in a cyclic extension.
+\end{proof}
+
+\paragraph{Exact execution.}
+With algebraic input all steps may use real algebraic arithmetic.
+For arbitrary complex constants this means arithmetic and order
+tests in the real closed field generated, up to real algebraic
+extension, by the real and imaginary components. There is no
+assumed equality test for unspecified numerical approximations.
+Use polygonal stems, loops and cuts in suitable charts, avoiding
+the finitely many marked values. The lifted path over each closed
+segment is the real algebraic root equation over a real interval,
+with endpoints included. Its connected components are the graphs
+of the simple branches.
+
+
+A semialgebraic cell decomposition with the cuts and endpoints
+marked separates these components and orders their intersections
+along the interval. Equivalently one can subdivide into overlapping
+closed pieces with disjoint isolating discs for the roots, testing
+separation by real quantifier elimination. Compactness gives finite
+termination, with a further subdivision at each crossing. General
+cuts with polygonal edges avoid vertices on the paths and meet their
+nonconstant semialgebraic arcs transversely, after subdivision at
+singular points. This follows also by avoiding tangent lines to the
+finitely many smooth arcs and their finitely many special points.
+These observations justify exact execution, without numerical
+decisions about roots almost colliding. See \cite{bpr} for the
+semialgebraic algorithms.
+
+\paragraph{Two extensions.}
+For additional free parameters one may work directly over an open
+set of affine parameter space, with all bad loci and \(s=0\)
+removed. Triangulate the complex complement as a semialgebraic
+set to get finitely many based loops. More precisely, take a
+compactification, triangulate with the boundary and deleted sets
+as subcomplexes, then retract the complement onto the induced
+complex of the retained vertices of the barycentric subdivision.
+The retraction deletes and renormalizes barycentric coordinates of
+the discarded vertices. A spanning tree gives edge-loop generators.
+One can perturb these loops within the open set and use the same
+cut rule. Include an additional loop with winding one about \(s=0\)
+at a general point, and correct the other generators by powers of
+this loop to have winding zero. Their normal closure gives \(N\)
+as before, since the quotient is infinite cyclic by winding.
+For several simultaneous coordinate powers one obtains an abelian
+quotient by also killing the commutators of the chosen unit-winding
+loops. Its subgroup generated by the respective powers gives the
+same preimage rule.
+
+For repeated roots, apply the construction to the union of the
+distinct moving factors. Fixed spectral roots contribute only
+constant preimages, with multiplicities multiplied by the local
+degrees of \(G\), omitting infinity. Over \(\C\) they are fixed.
+Taking the group on a union before projecting to the factors
+retains all common quotients.
+
+
+\begin{proposition}[Arithmetic descent]\label{arith}
+Suppose \(F,G\) are defined over \(k\subset\C\).
+For each \(b\) choose a good base point \(t_*\in k^\times\), so that
+\(s_*=t_*^b\), and use its ordering in Theorem~\ref{main}.
+Let \(D_*\) be the permutation group over \(k\) of the specialized
+preimages of the spectral roots at \(s_*\). Then the group over
+\(k(t)\) is \(W_b D_*\).
+\end{proposition}
+\begin{proof}
+In a local coordinate at \(t_*\) every simple root has a unique
+power series with coefficients in the specialized splitting field.
+The action on coefficients therefore realizes \(D_*\) inside the
+arithmetic group. Every element of the constant field in the
+function-field splitting field has a constant expansion, by
+separability in characteristic zero. The specialized field contains
+that constant field, so \(D_*\) maps onto its group. The kernel
+on constants is the geometric group, since a regular extension
+is linearly disjoint from an extension of constants. This proves
+the assertion. A path changing the geometric base point transports
+the labels if necessary.
+\end{proof}
+This step can still require arithmetic of a number field for
+rational input. The identical proof works at a good rational
+point for several independent parameters.
+
+\section{Criteria for the full kernel}
+Here and below a private crossing of a branch value \(v\) means
+a point with \(s\ne0,\infty\) where the spectral roots are distinct
+and locally analytic as sphere-valued functions, precisely one
+root takes a branch value, that value is \(v\), and it is attained
+with multiplicity one. Pole charts are allowed. A small loop gives
+an element supported on one coordinate, conjugate there to inertia
+at \(v\), even after every parameter power.
+
+\begin{theorem}\label{generic}
+Suppose \(F\) is irreducible. Let \(C\) be the normalized projective
+curve of \(F(Y,s)=0\). Assume that, with at most one exception, the
+branch values of \(G\) are unramified values of \(C\to\PP^1_Y\)
+and each has a private crossing. Then, for every \(b\),
+\[
+                          W_b=H^n\rtimes B_b .
+\]
+
+
+For any fixed \(F,G\) as above this conclusion holds upon replacing
+\(G\) by \(M\circ G\) for \(M\) in a nonempty Zariski open subset
+of \(\mathrm{PGL}_2\). For polynomial \(G\), affine \(M\) suffice.
+\end{theorem}
+\begin{proof}
+Before parameter powers, the image of the stabilizer of the first
+sheet on its fiber is the group of \(G\) over \(\C(C)\).
+The Galois closure field for \(G\) meets \(\C(C)\) in a field
+unramified over \(\PP^1_Y\) except possibly at one point, hence
+trivial by Riemann--Hurwitz. The stabilizer image is therefore
+all of \(H\). Private inertia elements lie in \(N\). Conjugate
+them in \(W\), which is transitive on blocks, to one coordinate
+and use the entire stabilizer image there. The normal closures of
+inertia at all but one branch value generate \(H\), again by
+Riemann--Hurwitz. It follows that \(N\supseteq H^n\). Projecting
+gives the assertion even if \(B_b\) is intransitive.
+
+For the assertion about moving branch values, the bad \(s\)-values
+for the spectral cover, including \(0,\infty\) and poles, exclude
+only finitely many \(Y\)-values above them. Also exclude the
+finitely many branch values of the reverse projection.
+For distinct \(v,w\) the condition of lying above the same \(s\)
+is contained in a proper closed subset of the pair space, by
+projecting \(C\times_{\PP^1_s}C\). A general \(M\) avoids all the
+exclusions for all pairs of distinct marks by double transitivity.
+All moving marks now have the required crossings. With polynomials
+one can leave infinity fixed, since finite marks can also avoid
+the finitely many \(Y\)'s above any \(s\) with a pole. The affine
+group is doubly transitive on finite points.
+\end{proof}
+
+
+\begin{theorem}\label{goursat}
+For arbitrary \(F,G\), let \(V_b\) be the kernel of the projection
+of \(W_b\) to \(B_b\). Equality \(V_b=H^n\) holds if and only if
+all three tests below succeed.
+\begin{enumerate}
+\item Each single projection of \(V_b\) is \(H\).
+\item Its image in \((H^{\rm ab})^n\) is onto.
+\item There are no two distinct coordinates \(i,j\), nonabelian
+simple group \(S\) and surjections \(\phi,\psi:H\to S\) such that
+\(\phi(v_i)=\psi(v_j)\) for all \(v\in V_b\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Necessity is immediate. Induct on \(n\), projecting first to
+\(H^{n-1}\), where all tests persist. A proper subdirect product of
+\(H^{n-1}\) and \(H\) gives a nontrivial common quotient on which
+the two components agree, by factoring out the two intersections
+with the direct factors. Take a simple quotient of this quotient.
+An abelian one contradicts test 2. In a nonabelian simple one only
+one factor of \(H^{n-1}\) can have nontrivial image, since the
+images are commuting normal subgroups. This contradicts test 3.
+\end{proof}
+To use the tests, choose a lift \(d_\sigma\) for each block
+permutation in \(B_b\) by traversing its Cayley graph, starting at
+\(d_1=1\). For every generator \(w\) of \(W_b\) and every \(\sigma\)
+use \(d_{\bar w\sigma}^{-1}w d_\sigma\), where the bar denotes
+projection. These elements generate \(V_b\) by telescoping. The
+same procedure with the quotient \(W/N\) obtains generators of \(N\).
+
+\begin{corollary}\label{large}
+Suppose \(F\) is irreducible,
+\(e=[\C(s,y_1):\C(y_1)]\), \(m>\max(n,e)\), \(m\ge5\) and
+\(H=A_m\) or \(S_m\). Each projection of \(V_b\) contains \(A_m\).
+
+
+The commutator \(V_b'\) is a product of diagonally embedded copies
+of \(A_m\), with possible automorphisms on their coordinates.
+It is \(A_m^n\) if \(G\) has even one private branch crossing.
+In that case the remaining test for \(H=S_m\) is simply the rank
+of the sign vectors over \(\F_2\). In general the diagonal classes
+are detected by checking pairs of coordinates of \(V_b'\).
+\end{corollary}
+\begin{proof}
+Base change from \(\C(y_i)\) to \(\C(s,y_i)\) restricts \(H\)
+to a subgroup of index at most \(e\), hence containing \(A_m\)
+by the coset action and simplicity, since \(e!<|A_m|\).
+The spectral splitting field over \(\C(s,y_i)\) is Galois of
+degree at most \((n-1)!\). After adjoining it the resulting normal
+subgroup still contains \(A_m\), by the same order inequality.
+The further extension by \(t\) is cyclic, so it cannot remove the
+perfect subgroup \(A_m\). The restriction at this last stage is
+just the single-coordinate image in question. Thus \(V_b'\)
+surjects onto each \(A_m\). Declare two coordinates equivalent
+when the pair image is a graph of an automorphism. A proper pair
+image must be such a graph by simplicity. Representatives give the
+full product by Theorem~\ref{goursat}'s argument, proving the
+description, including the possibility of outer automorphisms.
+
+A private crossing supplies nonidentity inertia in a single
+coordinate in \(N\cap H^n\). Conjugating by \(W\) gives one at
+every coordinate. Commutators with \(V_b\) are nontrivial for
+some elements, since the centralizer of \(A_m\) in \(S_m\)
+is trivial. The resulting nontrivial normal subgroup in that
+coordinate of \(A_m\) is all of it. Hence \(V_b'=A_m^n\).
+\end{proof}
+
+For example, if \(B\) is doubly transitive then the equivalence
+relation in the proof has only the discrete and universal possibilities.
+Indeed \(W_b\) is normal in \(W\), as is \(V_b'\), and conjugation
+permutes the coordinates with separate changes of labels.
+
+
+\section{Newton data and special functions}
+
+Let \(c_0,\ldots,c_{n-1}\) be distinct, \(N_j(Y)=\prod_{i<j}(Y-c_i)\),
+and
+\begin{equation}\label{newt}
+ F(Y,s)=\sum_{j=0}^n\gamma_j N_j(Y)s^{n-j},
+ \qquad\gamma_0\gamma_n\ne0 .
+\end{equation}
+Every such polynomial is irreducible by Eisenstein in \(s\) at
+\(Y-c_0\), followed by Gauss's lemma. There is a split simple
+fiber at zero. Thus \(B_b=B\) for every \(b\), since the spectral
+splitting field is unramified at zero and every nontrivial subextension
+of the cyclic parameter cover ramifies there.
+
+\begin{corollary}\label{newtgen}
+For every fixed Newton datum \eqref{newt} and every rational map
+\(G\), Theorem~\ref{main} computes the groups for all \(b\) with
+block group independent of \(b\). For general data the block
+group is \(S_n\), even with the nodes fixed arbitrarily. For
+each datum and general changes of target coordinate as in
+Theorem~\ref{generic}, the group is \(H\wr B\) simultaneously
+for all \(b\).
+\end{corollary}
+\begin{proof}
+Only the assertion with fixed nodes and general coefficients
+requires proof. Let \(n\ge2,\ \gamma_n=1\). In coefficient space
+\(u=(u_0,\ldots,u_{n-1})\), the discriminant \(D\) of
+\(N_n+\sum_{j<n}u_j N_j\) defines a reduced irreducible hypersurface.
+Indeed polynomials with a specified double root, as that root varies,
+parametrize it irreducibly, and separating one double factor as
+\((Y-z)^2-\epsilon\) shows multiplicity one. In addition \(D(0)\ne0\).
+Consequently \(D\) does not divide
+\[
+                    \sum_{j<n}(n-j)u_j\partial_{u_j}D .
+\]
+For the latter polynomial is nonzero, has degree at most \(\deg D\)
+and has zero constant term. Their intersection has codimension at
+least two.
+
+
+Pull back along \(u_j=\gamma_j s^{n-j}\) for \(s\ne0\).
+This is just a coordinate change with \(s\) retained, so the bad
+locus projects into a proper closed subset after taking closure in
+the \(\gamma\)-space. Elsewhere the finite zeros of
+\(D(\gamma_j s^{n-j})\) are simple. All finite inertia generators
+are transpositions, and they generate a transitive group. Their
+graph is connected, giving \(S_n\).
+\end{proof}
+
+Here is a useful specialization principle. For an algebraic family
+of one-parameter equations generically separable of fixed degree,
+if one well-defined specialization has group \(S_n\), then the
+group is \(S_n\) on a nonempty Zariski open set of the irreducible
+data space. Indeed on a dense smooth open set the distinct punctures
+(including poles, discriminant and infinity) form an \'etale
+configuration. This follows by squarefree reduction of their
+defining polynomial over the function field and deleting its bad
+specializations. The permutation tuple varies locally by transport
+of the loops, so the group is constant up to conjugacy there by
+connectedness. A finite list of loops witnessing the full group
+at the given specialization works throughout a sufficiently small
+analytic neighborhood by compactness and simple-root continuation.
+That neighborhood meets the dense open set. This reasoning works also
+after changes of coordinates and normalization with regular limiting
+coefficients. For a one-dimensional base, the exceptional locus
+is thus contained in an explicitly computable finite set, tested
+by Theorem~\ref{main} with \(G=X\).
+
+\begin{corollary}\label{qgen}
+For each fixed degree the spectral group is symmetric for all
+but finitely many admissible values of the following free constant
+in each line.
+\begin{enumerate}
+\item Meixner with fixed shape \(a\), as \(a\) varies.
+\item Al-Salam--Carlitz I, II, \(q\)-Charlier and \(q\)-Laguerre,
+as the numerical base \(q\) varies.
+\item \(q\)-Meixner with any fixed \(B\ne1\), as \(q\) varies.
+\end{enumerate}
+Here the parameter is independent, and any positive power of it
+is allowed in the coordinates below. In particular the generic
+target change of any prescribed rational map has group \(H\wr S_n\)
+for these data outside the indicated exceptions.
+\end{corollary}
+
+
+\begin{proof}
+Use the following normalizations (see \cite{ks,at}). With
+\((u)_j=u(u+1)\cdots(u+j-1)\) and falling factorial
+\(Y^{\underline j}\), the Meixner pencil is
+\[
+ \sum_{j=0}^n\binom nj Y^{\underline j}(a+j)_{n-j}p^{n-j},
+ \qquad p=c/(c-1),\qquad (a)_n\ne0 .
+\]
+Take \(p=-T/a\) and let \(a\to\infty\). The limit is
+\(C_n(Z;T)=\sum_j\binom nj Z^{\underline j}(-T)^{n-j}\),
+with \(Z=Y\). It has group \(S_n\) by the real collision proof in
+the companion article on affine Charlier and Laguerre powers.
+The fiber at \(p=0\) is split simple. Thus the group is
+unchanged by powering either \(p\) or \(c\).
+
+Write \((u;q)_j=\prod_{i<j}(1-uq^i)\) with \(i\) starting at
+zero and \({n\brack j}_q\) for the Gaussian binomial. Use
+\begin{align*}
+ U_n(Y,A)&=\sum_j {n\brack j}_q
+       \prod_{i<j}(Y-q^i)(-A)^{n-j} q^{\binom{n-j}2},\\
+ M_{n,B}(Y,A)&=\sum_j {n\brack j}_q
+       \frac{q^{j(j+1)/2}(Y;q)_j}{(Bq;q)_j} A^{n-j}.
+\end{align*}
+These are Al-Salam--Carlitz I and normalized \(q\)-Meixner.
+Replace \(q\) by \(q^{-1}\) for type II. At \(B=0\) the second
+formula is normalized \(q\)-Charlier, with
+\((Y,A)\mapsto(-Y,-A)\) giving the normalized \(q\)-Laguerre in
+the parameter \(q^{-\alpha}\).
+
+
+Put \(\delta=q-1\). Directly from the displayed products,
+\begin{align*}
+ \delta^{-n}U_n(1+\delta Z,\delta T)&\longrightarrow C_n(Z;T),\\
+ \left(\frac{1-B}{\delta}\right)^n
+ M_{n,B}\left(1-\delta Z,-\frac{\delta T}{1-B}\right)
+   &\longrightarrow C_n(Z;T).
+\end{align*}
+The second limit uses \(B\ne1\). At nonzero \(q\) with
+\(q^j\ne1\) for \(1\le j\le n\) and nonvanishing denominators
+the pencils are of form \eqref{newt} with split fiber \(A=0\).
+This proves the assertions.
+\end{proof}
+
+\paragraph{Other fixed shapes and cutoffs.}
+For these pencils the branches for Theorem~\ref{main} can be obtained
+directly from the sums above. The classical Krawtchouk
+cutoff \(N\ge n\) takes \(a=-N\) and \(p\) the success coordinate.
+Meixner--Pollaczek uses \(a=2\lambda\),
+\(Y=-\lambda-iX\) in the Meixner polynomial with \(c=e^{2i\phi}\).
+These follow by comparing the terminating \({}_2F_1\) series.
+In \(M_{n,B}\) take \(B=q^{-N-1},\ A=-p^{-1}\) for quantum
+\(q\)-Krawtchouk. Replacing the quantum arguments by
+\((q^NY,p^{-1},q^{-1})\) gives the affine version up to a
+parameter unit. For big \(q\)-Laguerre with fixed nonzero second
+shape \(b_0\) replace
+\((Y,B,A,q)\) by \((Y/(b_0 q),b_0^{-1},-a,q^{-1})\).
+The identities with these conventions and the finite-series
+normalizations are recorded in \cite{at}. The zero second shape
+is the split pencil \(\prod_{j=1}^n(Y-q^j a)\). For any native
+parameter power use the native parameter in the loop rule.
+Inverting or scaling it can also be accounted for by changing
+the winding coordinate.
+
+
+\begin{corollary}[Zero second shape]\label{big}
+Suppose \(q\) has infinite order. Let \(\Sigma\subset\C^\times\)
+consist of the nonzero finite branch values of \(G\). If the sets
+\(q^{-j}\Sigma,\ 1\le j\le n\), are pairwise disjoint, put
+\(H_0\triangleleft H\) equal to the normal closure of inertia at
+\(\Sigma\), and let \(\rho\) be the image of inertia at zero in
+\(H/H_0\), taking a positive generator. For \(a=t^b\) the group
+of the composed split pencil is
+\[
+       \{(h_1,\ldots,h_n)\in H^n:
+       h_1H_0=\cdots=h_nH_0\in \langle\rho^b\rangle\}.
+\]
+\end{corollary}
+\begin{proof}
+At \(b=1\) each projection is \(H\). Every nonzero finite
+branch point has its own coordinate, so \(N=H_0^n\) by
+conjugation. The quotient \(H/H_0\) is cyclic generated by
+\(\rho\), which is unchanged under scaling of the target.
+Theorem~\ref{main} gives the formula.
+\end{proof}
+For \(G=X^m\) this gives just the diagonal cyclic action, whereas
+for \(G=X+X^{-1}\) it gives \(C_2^n\) for every power.
+The difference illustrates why the individual transitive groups
+do not determine the group on the union.
+
+\section{One moving entry and changes of the parameter}
+Let \(A\in M_N(\C)\). Vary its \(v\)-th diagonal entry by adding
+\(s\). Write \(p=\det(YI-A)\), \(q_0=\det(YI-A_{\widehat v})\)
+and \(g=\gcd(p,q_0)\). The moving equation is exactly
+\(p/g-sq_0/g=0\) by cofactor expansion. The splitting group on
+the moving roots after \(Y=G(X)\) is therefore
+\(\Mon((p/q_0)\circ G)\) at \(b=1\), with Theorem~\ref{main}
+giving its tower by lifting paths first through \(p/q_0\).
+All preimages of roots of \(g\) are fixed.
+
+
+Already \(G=X\) realizes every rational map group. Indeed move an
+unramified point and its value to infinity by projective coordinates
+and rescale. We obtain coprime monic \(p,q_0\) of degrees \(N,N-1\).
+Write \(p=(Y-a)q_0-r\) with \(\deg r<N-1\).
+For a companion matrix \(C\) of \(q_0\) and cyclic vector \(v_0\)
+choose \(w\) with
+\(w\operatorname{adj}(YI-C)v_0=r\). This is possible because the
+map from rows to polynomials of degree below \(N-1\) is injective
+by the expansion at infinity and cyclicity, hence bijective.
+The bordered matrix with first row \((a,w)\) and lower block
+\((v_0,C)\) has precisely the required polynomials. Degree one
+is immediate.
+
+\paragraph{Other rational base changes.}
+For \(s=R(t)\) of any positive degree add the branch values of
+\(R\) to the punctures. Use the same meridians in the two actions
+\(g_u\) and \(\rho_u\), where \(\rho_u\) denotes continuation
+through \(R\). The answer is exactly
+\[
+ \operatorname{pr}_1
+ \left(\operatorname{Stab}_{\langle(g_u,\rho_u)\rangle}(t_*)\right)
+\]
+for a chosen point \(t_*\) over \(s_*\), the stabilizer taken
+in the second action. Indeed a based loop lifts to a loop at
+\(t_*\) precisely under that condition.
+For example take the residual of the higher-order Eulerian
+polynomial in the order parameter and \(G=X^d\). Given any fixed
+\(R\), the formula computes the geometric group even when its
+simple zero guarantees irreducibility but the original wreath
+product drops. The marked action is essential.
+
+
+There is a particularly short rule for small-degree base changes of a
+known \(C_d\wr S_a\) pencil. Suppose \(a\ge5,\ \deg R<a\).
+The pulled-back group contains
+\[
+      \{x\in(\Z/d\Z)^a:\textstyle\sum x_i=0\}\rtimes A_a .
+\]
+Indeed the subgroup has index at most \(\deg R\), and its coset
+action kills the embedded \(A_a\) by order and simplicity. It
+therefore kills the normal closure, which contains all the
+translation differences by commutators. The exact remaining image
+in \(C_d\times C_2\) is given by the same paired generators with
+the first entries replaced by translation sum and block sign.
+It can equally be read off from the compositum of the \(d\)-th
+root of the product of the spectral roots and the square root of
+their discriminant when \(G=X^d\).
+
+\begin{thebibliography}{9}
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, second ed.,
+Springer, 2006.
+\bibitem{ks} R. Koekoek and R. F. Swarttouw,
+\href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{The Askey-scheme
+of hypergeometric orthogonal polynomials and its \(q\)-analogue},
+Delft Report 98-17, 1998.
+\bibitem{at} K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas},
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-uniform-families}{uniform families chapters},
+11 December 2026, especially the rational parameter changes for
+Meixner, \(q\)-Meixner, \(q\)-Charlier and \(q\)-Laguerre.
+\end{thebibliography}
+\end{document}

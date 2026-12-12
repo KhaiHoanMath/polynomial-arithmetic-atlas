@@ -1,0 +1,945 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Gould--Hopper groups}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Gould--Hopper polynomials}}
+\fancyhead[R]{\small\color{ink}Arithmetic Galois groups}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Ab}{\Q^{\rm ab}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\U}{\mathcal U}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\newcommand{\R}{\mathbb R}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Galois groups of Gould--Hopper polynomials\\[4pt]
+in all orders and degrees\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+We extend the two-character classification in the Polynomial Arithmetic Atlas to the previously outstanding simultaneous range of order and degree. The argument uses a translated Newton edge, a count of divisors of small group orders, and a quantitative exclusion of primes confined to short arcs. The same argument gives the permutation groups of arbitrary power substitutions with nonzero rational scaling. For folded degree at least three every such specialization is irreducible.
+\end{abstract}
+
+\section{Statements and prior inputs}
+Write $x=dm+r$ with $d\ge2$, $m\ge1$, $0\le r<d$. The generating series
+$\exp(Xt+yt^d)=\sum H_x^{(d)}(X,y)t^x/x!$ gives
+\[
+ H_x^{(d)}(X,y)=X^r y^m g(X^d/y),\qquad
+ g(Z)=\sum_{i=0}^m\frac{x!}{(m-i)!(di+r)!}Z^i .
+\]
+Let $\Delta=\disc g$, $N=(-1)^m x!/(m!r!)$,
+$K$ the splitting field of $g$ over $\Q$, and $\alpha_i$ its roots.
+The fixed root zero adds no permutation. Degrees $x<d$ give monomials.
+
+We use the following previous results of the Atlas \cite{Atlas}.
+The core $g$ is irreducible for all parameters (Appendix A).
+Its group contains $A_m$ for $m\ge3$ whenever
+\[
+ m\le B_0=78\,193\,976\qquad\text{or}\qquad x\le T_0=4\cdot10^{18}
+\]
+(Chapters 5--14, in particular Theorem 14.1 for $m\ge65$).
+In folded degrees three and four the group is symmetric.
+These are inputs, including the finite verifications in that work.
+The two-character description below for $D=d$ and $c=\pm1$ is already
+given there in a large region. We prove its extension to the entire
+parameter space. The treatment of the radical relations will also
+allow independent $D$ and $c$.
+
+\begin{theorem}\label{th:main}
+Suppose $m\ge3$. Put $\Gamma=A_m$ for $\Delta$ square in $\Q$
+and $\Gamma=S_m$ otherwise. Then $\Gal(K/\Q)=\Gamma$.
+Let $D\ge1$, $c\in\Q^\times$, and let $t=1$ over $\Q$ or
+$t=y$ over $\Q(y)$ with $y$ transcendental. The polynomial
+\[
+                       (ct)^m g(X^D/(ct))
+\]
+is irreducible over the indicated base. To specify its group set
+$\zeta=\exp(2\pi i/D)$, $F=\Q(\sqrt\Delta,\zeta)$ and $C=c^mN$.
+Let $J$ be the largest divisor of $D$ for which $\lambda^J=C$
+has a solution in $F$, imposing also $J\mid m$ when $t=y$.
+Fix such a $\lambda$. With a suitable labelling the group is exactly
+\[
+ (i,j)\longmapsto(\sigma i,uj+v_i),\qquad
+ \sigma\in\Gamma,\quad u\in U_D=(\Z/D)^\times,\quad v\in(\Z/D)^m ,
+\]
+subject to the following two conditions.
+\begin{enumerate}
+\item There is an automorphism $\eta$ of $F$ with
+$\eta(\sqrt\Delta)=\sign(\sigma)\sqrt\Delta$ and $\eta(\zeta)=\zeta^u$.
+\item $(\zeta^{D/J})^{\sum v_i}=\eta(\lambda)/\lambda$.
+\end{enumerate}
+In particular the order is
+\[
+ \frac{|\Gamma|\varphi(D)D^m}
+ {J[\Q(\sqrt\Delta)\cap\Q(\zeta):\Q]} .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:signs}
+For $m\ge3$, $c=\pm1$, $D=d$, say $a\in\Q^\times$ is cyclotomic
+if the absolute fundamental discriminant of $\Q(\sqrt a)$ divides $d$,
+including squares by convention. Denote the corresponding quadratic
+character by $\chi_a$. Impose precisely the following restrictions.
+\begin{itemize}
+\item If $\Delta$ is cyclotomic then $\sign(\sigma)=\chi_\Delta(u)$.
+\item If $d$ is even and $C\Delta$ is cyclotomic then
+$(-1)^{\sum v_i}=\sign(\sigma)\chi_{C\Delta}(u)$.
+For $t=y$ impose this restriction only if $m$ is also even.
+\end{itemize}
+\end{corollary}
+
+We give rules for $m=1,2$ at the end. All tests in Theorem~\ref{th:main}
+are abelian field calculations.
+
+\section{Two Newton edges}
+
+Use the reversed coefficient indexing
+$a_j=x!/(j!(x-dj)!)$, so $g=\sum_{j=0}^m a_j Z^{m-j}$.
+By the Newton polygon theorem the slopes in the lower hull of
+$(j,v_p(a_j))$ are the root valuations, with horizontal multiplicity.
+Here $v_p(p)=1$.
+
+\begin{lemma}\label{lem:edges}
+For $m\ge3$, a prime $x/2<q\le x$ gives exactly $k=\lfloor(x-q)/d\rfloor$
+unit roots and $h=m-k$ roots of valuation $1/h$. The group contains
+a permutation with a cycle of length $h$.
+
+Suppose $m/2<p\le m$ is prime, $p>d$, $p^2>x$. Write $a=\lfloor x/p\rfloor$,
+$w=x-ap$, $k'=m-p$. There is an edge of width $p$ and rise $d-1$
+if either
+\[
+ k'\ge p/d+d\qquad\text{or}\qquad p>2d^2\qquad\text{or}\qquad(a-d)p>2d^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $q$ the valuations of $a_j$ vanish through $j=k$ and are one
+thereafter. The $h$ roots form one local orbit since the denominator
+of their valuation is $h$. Inertia is transitive on them for the
+same reason over the maximal unramified extension. It is cyclic since
+$q>m$ precludes wild inertia.
+
+For the second assertion, the height above a line of slope
+$(d-1)/p$, multiplied by $p$, is
+\[
+ p v_p(a_j)-(d-1)j
+   = j-p{\bf1}_{j\ge p}+((w-dj)\bmod p)-w ,
+\]
+using least nonnegative residues. On the first period $0\le j<p$
+the heights are distinct modulo $p$. The minimum occurs at an index
+at most $\lfloor w/d\rfloor+d-1$, by testing $\lfloor w/d\rfloor$.
+Thus the first condition suffices to repeat this unique minimum
+at distance $p$. Under either remaining condition, if $a>d$ then
+$w=dk'+r-(a-d)p$ and the bound is again at most $k'$.
+If $a=d$, then $w=dk'+r$. At $j=k'$ the sum of $j$ and the residue
+is $k'+r$. At $j=k'+s$ with $1\le s<r$ the residue is $p+r-ds$,
+so the sum is larger. For $s\ge r$ it is at least $k'+r$.
+This proves the edge assertion.
+\end{proof}
+
+\section{Core groups in the simultaneous range}\label{sec:core}
+
+Assume $x>T_0$ and $m>B_0$. For $d\le m/5$ take a prime
+$.501m<p<.602m$ by Nagura's theorem \cite{Nag}. We have $p^2>x$ and
+$p/d+d<.303m$ by convexity on $[2,m/5]$.
+Lemma~\ref{lem:edges} forces $p\mid|\Gal(K/\Q)|$ via the valuation
+denominator. Cauchy's theorem gives a $p$-cycle. Transitivity then
+implies primitivity, since neither block size nor block count could
+reach $p$ in a proper block system. Jordan's prime-cycle theorem
+gives alternating containment since $p\le m-3$.
+
+For $d>m/5$ we need two counting arguments. Write $\mathcal H$ for
+the set of lengths $h$ given by Lemma~\ref{lem:edges} over all $q$.
+Each cell of length $d$ contains at most $2d/\log d$ primes by
+Brun--Titchmarsh \cite{MV}. By Ramar\'e--Rumely \cite{RR},
+$\theta(x)-\theta(x/2)>.499x$ and
+$\theta(x)-\theta(.99x+d)>.0095x$. Since $x<6d^2$ and
+$\log d/\log x>.47$, we have
+\begin{equation}\label{eq:lengths}
+ |\mathcal H|>.117m,\qquad
+ |\{h\in\mathcal H:h>.99m\}|>.00223m .
+\end{equation}
+
+\begin{lemma}\label{lem:small}
+For $m\ge 2^{26}$ an integer $1\le M\le m^{1+\lfloor\log_2 m\rfloor}$
+has fewer than $.1m$ divisors up to $m$.
+\end{lemma}
+\begin{proof}
+Write $L=\log_2 m$, $k=\lfloor L\rfloor$. Replacing the distinct
+prime factors by successive primes starting at two can only increase
+the count. Drop the upper bounds on exponents after this replacement.
+For $k<625$ the following finite comparisons are included in
+\texttt{verify.py}. Take the longest initial prime segment $P$ with
+$\sum_{p\in P} w_p\le256(k+1)^2$, $w_p=\lfloor256\log_2p\rfloor$.
+It includes all possible replacement primes.
+For $26\le k<52$ and $0\le j<8$, the number $b$ of exponent vectors
+of weight at most $256k+32(j+1)$ satisfies $(10b)^8<2^{8k+j}$.
+The count starts with one at every budget and for each $p$ adds
+the count at budget $i-w_p$ to that at $i$ in increasing order.
+This proves the assertion on $k+j/8\le L<k+(j+1)/8$.
+For $52\le k<625$ one verifies
+$10\prod_{p\in P}(1-p^{-3/4})^{-1}<2^{k/4}$.
+Multiplying the product by $m^{3/4}$ bounds the count by summing
+$(m/n)^{3/4}$ over all integers supported on $P$.
+
+For $k\ge625$ use the same product with the first $\lfloor L(L+1)\rfloor$
+primes, which suffice even by counting factors of size at least two.
+Replacing them by consecutive integers starting at two bounds the
+logarithm of the product by
+\[
+ 4(\sqrt{L+1}-1)+\frac{1}{1-2^{-3/4}}
+ <L(\log 2)/4-\log10 .
+\]
+Indeed the linear terms in $-\log(1-u)$ are bounded by integrating
+$s^{-3/4}$ up to $(L+1)^2$, and the rest by summing
+$u^2/(2(1-u))$ using $\sum_{n\ge2} n^{-3/2}\le2$.
+The last inequality holds at $625$ and persists by differentiation.
+\end{proof}
+
+\begin{lemma}\label{lem:prod}
+There is no factorization $m=AB$, $2\le A\le B$, for which every
+$h\in\mathcal H$ above $m/2$ can be written $ij$ with
+$1\le i\le A$, $1\le j\le B$.
+\end{lemma}
+\begin{proof}
+If $A\ge5$ the number of pairs for $h>.99m$ is at most
+\[
+ (.01 A+1)(.01 B+1)\le .0021m+.01\sqrt m+1<.00223m,
+\]
+contradicting \eqref{eq:lengths}. For $A=2,3,4$ any
+$h>(1-1/A)m$ would have $i=A$, hence $A\mid h$.
+But $q>(1-1/A)x+d$ gives such an $h=\lceil(q-r)/d\rceil$.
+If $A\mid h$ all these primes give $q/(Ad)$ modulo one in
+the closed arc from $(r-d)/(Ad)$ to $r/(Ad)$. This contradicts
+Proposition~\ref{prop:angles} below.
+\end{proof}
+
+The group is primitive by Lemma~\ref{lem:prod}, since a cycle in
+a block system traverses a cycle of blocks, visiting each the same
+number of times. Its order exceeds $m^{1+\lfloor\log_2 m\rfloor}$
+by Lemma~\ref{lem:small}, since each $h$ divides that order.
+By Mar\'oti's theorem \cite[Theorem 1.1]{Mar}, the only remaining
+possibility is a subgroup of $S_a\wr S_l$ containing $(A_a)^l$ in
+the product action on $l$-tuples of $s$-subsets, $1\le s\le a/2$,
+$m=b^l$, $b=\binom as$. The Mathieu exceptions have smaller degree.
+If $a\le3$ the order bound $6^l l!$ already fits the excluded
+small-order range, since $l\le\log_2 m$ and
+$\log_2(6l)<\lfloor\log_2m\rfloor$. Thus $a\ge4$.
+
+For a cycle of $u$ coordinates the period of its subtuple divides
+$u$ times the least common multiple of the periods of its $u$
+entries under a \emph{single} permutation in $S_a$, after a change
+of labels. Indeed after $u$ steps cyclic shifts of the same product
+act in these coordinates and are conjugate. Periods from separate
+coordinate cycles combine by taking their least common multiple.
+
+Suppose first $s\ge2$. A single subset meets $v\le s$ cycles of
+a permutation, giving period at most $(a/v)^v$ by the inequality
+of arithmetic and geometric means. For $v\ge2$,
+$\binom as\ge\binom av\ge (3/2)(a/v)^v$.
+To see this, the ratio $\binom av/(a/v)^v$ increases with $a$,
+and $\binom{2v}v/2^v$ increases with $v$ starting at $3/2$
+for $v=2$. For $v=1$ use $\binom as\ge a(a-1)/2$.
+Thus the period on a coordinate cycle is at most
+$u(2b/3)^u\le(8/9)b^u$, impossible by \eqref{eq:lengths}.
+
+So $s=1$. For a coordinate cycle of size $u\ge2$ the $u$ entries
+together meet $v\le u$ cycles of the single permutation.
+The joint period including the coordinate movement is at most
+$u(a/v)^v\le a^u/2$. Indeed $v^v a^{u-v}\ge2u$ by $a\ge4$,
+checking $v=1$ separately and using $2^u\ge2u$ for $v\ge2$.
+Thus every length $h>m/2$ comes from a trivial coordinate permutation.
+It is the least common multiple of $l$ integers each at most $a$,
+which must equal their product since a proper divisor is at most half.
+If $l\ge2$ this violates Lemma~\ref{lem:prod} with $A=a$, $B=a^{l-1}$.
+For $l=1$ the group contains $A_m$, as required. The discriminant
+criterion completes the core assertion of Theorem~\ref{th:main}.
+
+\section{Primes on short arcs}\label{sec:angles}
+
+Write $e(t)=\exp(2\pi i t)$. Throughout this section suppose
+\[
+ x=dm+r>4\cdot10^{18},\quad m>78\,193\,976,\quad
+ 0\le r<d,\quad d\ge 10^7 .
+\]
+We need only a nonconcentration result, with the modulus allowed
+to be large compared with the square root of $x$.
+
+\begin{proposition}\label{prop:angles}
+For $b=2,3$ there is, outside any prescribed closed arc of length
+$1/b$ on $\R/\Z$, a point
+\[
+                p/(bd)\bmod1,\qquad x/2<p\le x,\quad p\text{ prime}.
+\]
+If $d\ge m/5$ the same holds for $b=2,3,4$ with the stronger
+lower endpoint
+$p>(1-1/b)x+d$.
+\end{proposition}
+
+\subsection{The logarithmic triangle}
+
+First let $x\le 10^{24}$. In the following table put $z=1-L$,
+$T=\log(1/L)$, $\alpha=j/(bd)$.
+\[
+\begin{array}{c|c|c|c|c|c}
+ b & L&j& I_b&J_b&E_b\\\hline
+ 2&.708&1,2&.00503&.01812&.0232\\
+ 3&.817&1&.00295&.01203&.0150\\
+ 4&.867&1&.00208&.00966&.0118
+\end{array}
+\]
+Consider the multiplicative convolution
+\[
+ W(t)=\int_0^\infty {\bf1}_{(L,1]}(v)
+             {\bf1}_{(L,1]}(t/v)\,\frac{dv}v
+      =\max(0,T-|\log(t/L)|).
+\]
+Its integral with respect to $dt$ is $z^2$, and it is supported
+on $[L^2,1]$. We show that
+\begin{equation}\label{eq:smooth}
+ \left|\sum_{p\ {\rm prime}}W(p/x)(\log p)e(\alpha p)\right|<E_b x .
+\end{equation}
+The sum with $\alpha=0$ is at least
+$(z^2-.000426T)x$ by the estimate of Ramar\'e and Rumely
+\cite[Theorem 1, $k=1$]{RR} and partial summation. We will
+also use their estimates for $\psi$, the summatory function
+of the von Mangoldt function $\Lambda$, and $\theta$, the sum
+of $\log p$ over primes. The errors relative to the main term $y$
+are at most $.000213$ for both functions at $y\ge10^{10}$.
+At $y\le10^{10}$ the absolute errors are at most $2.072\sqrt y$
+by \cite[Theorem 5.2.1]{RR}.
+
+These bounds and \eqref{eq:smooth} imply the proposition in this
+range. Indeed, $L^2 x>(1-1/b)x+d$ in each row. If all the points
+lie on the prescribed arc, center it at zero. For $b=3,4$ the
+weighted real part of the first harmonic is then at least
+$\cos(\pi/b)(z^2-.000426T)x>E_b x$. For $b=2$, on this semicircle
+$\cos t\ge\cos^2t=(1+\cos(2t))/2$. Hence
+$3E_2\ge z^2-.000426T$, again impossible.
+
+\subsection{A paired divisor estimate}
+
+For our choice $U=\sqrt{x}/400$ write
+\[
+ B(n)=\sum_{\substack{v\mid n\\v\le U}}\mu(v).
+\]
+The following bound keeps a short upper cutoff after interchanging
+a divisor with its complement in the radical.
+
+\begin{lemma}\label{lem:paired}
+For $U\le Y\le x/U$ one has
+\[
+ \sum_{LY<n\le Y}|B(n)|^2
+ \le Y\left\{3.5 z(1+\log(Y/U))+.06\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n>1$ let $h=n/\operatorname{rad}(n)$. Complementation among
+the divisors of $\operatorname{rad}(n)$ gives
+\[
+ |B(n)|=\left|\sum_{\substack{a\mid n\\a<n/(hU)}}\mu(a)\right|.
+\]
+For fixed $h$ enlarge the sum of these squares to all $n$ in the
+interval divisible by $H=h\operatorname{rad}(h)$. On expanding,
+the term for $a,c$ counts multiples of $[H,a,c]$ above
+$\max(LY,hUa,hUc)$ and at most $Y$, with $[\,\cdot\,]$ denoting
+the least common multiple. Replacing each count by its interval
+length divided by the modulus costs at most
+\[
+ \sum_{h\ge1}(Y/(hU))^2\le 1.645 Y^2/U^2<.06Y
+\]
+since $Y/U^2\le400^3/\sqrt{x}\le.032$.
+
+The remaining expression is an integral over $LY<t\le Y$ of a sum
+over $h$, whose $h$th summand has cutoff $R=t/(hU)$. For $R\le1$
+it vanishes. Otherwise split a squarefree $a$ uniquely as $a=fv$ with
+$f\mid\operatorname{rad}(h)$ and $(v,h)=1$, and do the same for
+$c$. Since $\gcd(v,w)=\sum_{g\mid v,w}\varphi(g)$, the summand is
+\[
+ \frac1H\sum_{\substack{g<R\\(g,h)=1}}
+ \frac{\varphi(g)\mu(g)^2}{g^2}
+ \left(\sum_{f\mid\operatorname{rad}(h)}\mu(f)
+          M_{gh}(R/(gf))\right)^2,\qquad
+ M_k(s)=\sum_{\substack{v<s\\(v,k)=1}}\frac{\mu(v)}v .
+\]
+We have $|M_k(s)|\le1$. In fact with $l$ the largest integer
+strictly below $s$, for $l\ge1$ the sum with $1/v$ replaced by
+$\lfloor l/v\rfloor$ counts the integers through $l$ supported on
+the primes of $k$. Replacing these floors by $l/v$ costs at most
+the count of integers $v>1$ through $l$ coprime to $k$. These two
+sets are disjoint. If $2\mid h$, pair $f$ and $2f$ for $f$ odd.
+Then $|M_k(s)-M_k(s/2)|\le1$ by summing reciprocals on $[s/2,s)$.
+For odd $h$ divisible by three, the same pairing at three gives
+the bound $3/2$ on $[s/3,s)$. Indeed $H_{3l+2}-H_l$
+decreases from $3/2$ as $l$ runs through the nonnegative integers,
+where $H_l$ is the harmonic sum. The halving bound follows in the
+same way from $H_{2l+1}-H_l$.
+
+Thus the expression in parentheses has absolute value at most
+$2^{\omega(h)}$, improved by a factor $1/2$ for even $h$, and
+by a factor $3/4$ for odd $h$ divisible by three. As
+$\sum_{g<R}1/g\le1+\log(Y/U)$, summation over $h$ introduces
+a factor at most
+\[
+ \left(1+\frac{9}{4\cdot6}+\frac12(1+4/6)\right)
+      \prod_{p\ge5}\left(1+\frac4{p(p-1)}\right)<3.5.
+\]
+One may multiply through $97$ and bound the tail by $\exp(4/100)$.
+Integration over the interval of length $zY$ proves the assertion.
+\end{proof}
+
+\subsection{The exponential sum calculation}
+
+Replacing primes by $\Lambda$ in \eqref{eq:smooth} costs less
+than $10^{-6}x$, even by counting at most $\sqrt{x}\log_2 x$
+higher prime powers with weight at most $T\log x$ each.
+Let $Q$ be the reduced denominator of $\alpha$, so
+$Q\ge10^7$ and $Q/x\le b/(78\cdot10^6)$. For a function $f$ on
+the positive integers use subscripts $\le U,>U$ for restrictions.
+By Dirichlet convolution, with $\delta$ the unit mass at one,
+\[
+ \Lambda=\mu_{\le U}*\log-B*\Lambda_{\le U}
+           +\Lambda_{\le U}-(B-\delta)*\Lambda_{>U}.
+\]
+Here $B=\mu_{\le U}*1$ and $B-\delta$ is supported above $U$.
+The third term vanishes in our sum.
+
+For the first term the triangle weight or its product with
+$\log v$ in the inner variable $v$ is nonnegative and unimodal.
+Indeed on the descending part the derivative with respect to
+$\log v$ of the latter product is $W-\log v<0$ on its support
+since the other variable is at most $U$. By summation by parts
+or integration over the superlevel intervals, for the outer index
+$u\le U$ each such sum is bounded by
+\[
+ T\log x\min\{x/u,1/(2\|\alpha u\|)\},
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer.
+For the second term collect the factors $\mu_{\le U}*\Lambda_{\le U}$
+at each $u\le U^2$. The absolute coefficient is at most $\log u$
+by $\sum_{v\mid u}\Lambda(v)=\log u$, giving the same bound.
+For any $D\le x$, summing the minima to $D$ gives at most
+\[
+ (D+Q)(1+\log Q)+(x/Q)(1+\log D)
+\]
+by grouping frequencies in full periods of length $Q$,
+handling the multiples of $Q$ separately. Consequently the first
+two terms together contribute less than $I_b x$ by the table,
+using the numerical upper bound
+\[
+ T\cdot55.3\left[
+ \left(\frac1{160000}+\frac8{78\cdot10^6}+10^{-11}\right)39.6
+       +\frac{2\cdot56.3}{10^7}\right].
+\]
+
+For the last term use
+\[
+ W(an/x)=\int_0^\infty {\bf1}_{LA<a\le A}
+             {\bf1}_{LY<n\le Y}\,\frac{dA}A,\qquad Y=x/A .
+\]
+The integrand contributes only for $U\le A\le x/U$.
+The matrix $e(\alpha an)$ between these intervals has operator norm
+at most
+\[
+ \left(\frac{(zA+Q)(zY+Q)}Q\right)^{1/2}.
+\]
+Indeed, collapsing each index to its residue class costs at most
+the square root of its maximal multiplicity, and the unnormalized
+Fourier matrix has norm $\sqrt Q$. By the bounds of Ramar\'e
+and Rumely stated above,
+$\sum_{LA<a\le A}\Lambda(a)^2\le(z+.003)A\log A$
+since $A\ge5\cdot10^6$. For the other variable use
+Lemma~\ref{lem:paired}. These estimates give a contribution less
+than $J_b x$.
+
+For clarity, the exact numerical comparison giving the last assertion
+is as follows. Put $s=\log(Y/U)$, so $0\le s\le\log160000<12$,
+$\log A<33.63-s$. Bound each factor separately on intervals of
+length $1/10$. After division by $x$ the upper bound is
+\[
+ \frac1{10}\sum_{i=0}^{119}\left[
+ \begin{aligned}
+ &(z+.003)(33.63-t_i)\big(3.5z(1.1+t_i)+.06\big)\\[-2pt]
+ &{}\times\left(\frac{z^2}{10^7}+\frac{b}{78\cdot10^6}
+       +\frac z{5\cdot10^6}
+           \left(e^{-t_i}+\frac{e^{t_i+.1}}{160000}\right)\right)
+ \end{aligned}\right]^{1/2},
+ \qquad t_i=i/10 .
+\]
+The three values are below $.01811,.01202,.00965$ respectively,
+as can be checked with rational bounds in the accompanying program.
+This proves \eqref{eq:smooth}.
+
+\subsection{The range above \texorpdfstring{$10^{24}$}{ten to the twenty-fourth}}
+
+Now $x\ge10^{24}$. If $d\ge m/5$ use the same $L$ as in the
+table and let $v=1/b$. Otherwise take $L=.708$ and $v=1/2$ for
+both $b=2,3$. Put
+\[
+ X=2Lx,\qquad \eta(t)=4\max(\log2-|\log(2t)|,0),\qquad
+ S(\alpha)=\sum_{n\ge1}\Lambda(n)\eta(n/X)e(n\alpha).
+\]
+Here $\int_0^\infty\eta(t)\,dt=1$. For $1\le j\le32$ we claim
+\begin{equation}\label{eq:hel}
+ |S(j/(bd))|/X\le
+ \begin{cases}
+ .013 & d\ge m/5,\\
+ .038 & d<m/5 .
+ \end{cases}
+\end{equation}
+We give details to make explicit the scale and the denominator in
+Helfgott's estimate.
+
+Use the Main Theorem of \cite{Hel} with
+$2\alpha=a/q+\delta/X$, $(a,q)=1$, $1\le q\le Q_0=3X^{2/3}/4$
+and $|\delta|\le X/(qQ_0)$, available by Dirichlet approximation.
+If $q>X^{1/3}/6$, the bound divided by $X$ is
+\[
+ .2727X^{-1/6}(\log X)^{3/2}+1218X^{-1/3}\log X
+   < .012
+\]
+already at $10^{24}$ and decreasing thereafter. Otherwise put
+$\delta_0=\max(2,|\delta|/4)$, $t=\delta_0 q\le X^{1/3}/3$.
+If $a=0$, then $q=1$ and $t\ge X/(2bd)>9.75\cdot10^6$.
+If $a\ne0$, then $t\ge(1-1/Q_0)bd/j>624000$.
+In this latter case $t>9.75\cdot10^6$ also when $d\ge m/5$,
+because $x<d(5d+1)$.
+
+Let
+\[
+ f(t)=1.782\log\log t+2.51/\log\log t,\qquad
+ R(t)=.415+.27125\log(1+\log(4t)/5).
+\]
+By Rosser and Schoenfeld \cite[Theorem 15]{RS} we have
+$q/\varphi(q)\le f(t)$ (check $q<30$ separately, then use monotonicity).
+In \cite[(1.3)]{Hel} one has $R_{X,t}\le R(t)$ since
+$2\log(9X^{1/3}/(2.004t))>5$. Using the first option inside
+the minimum there yields $L_{X,\delta_0,q}\le13\log t+9f(t)+23$.
+Thus \cite[(1.2)]{Hel} gives the upper bound
+\[
+ (R(t)\log t+.5)\sqrt{f(t)/t}
+ +\frac{2.5}{\sqrt t}
+ +\frac{2(13\log t+9f(t)+23)}t+.00032 .
+\]
+This decreases for $t\ge624000$, as follows by logarithmic
+differentiation (each of $R,f,\log t$ has logarithmic derivative
+with respect to $\log t$ less than $.08$). It is below $.0373$
+at $624000$ and below $.0119$ at $9.75\cdot10^6$, proving
+\eqref{eq:hel}.
+
+By partial summation and \cite[Theorem 1]{RR}, $S(0)\le1.001X$.
+The weighted mass of primes in $(L^2 x,x]$, divided by $X$,
+is at least
+\[
+ \int_{L/2}^{1/(2L)}\eta(t)\,dt-.001
+ =
+ 4\left[y(1-\log y)-w(\log(4w)-1)-1\right]-.001,
+ \; w=L/2,\; y=1/(2L).
+\]
+Indeed we may use relative error $.000015$ above $10^{13}$.
+The lower bounds exceed $.72,.47,.35$ in order of increasing $L$.
+
+Suppose all these primes give points in the prescribed arc, enlarged
+if necessary to width $v$. The Selberg trigonometric majorant of
+degree $32$ for this interval \cite{Vaa} has constant coefficient at most
+$v+1/33$ and absolute coefficients at nonzero $j$ at most
+$1/(\pi|j|)+1/33$. One can take the sum $A+B$ in \cite[Theorem 5.8]{Mul}, translated to this arc. Continuity includes the endpoints. It is nonnegative everywhere, so we may sum over
+all prime powers with our weight. The resulting upper bound divided
+by $X$ is
+\[
+ (v+1/33)\,1.001+
+  2\left(\frac1\pi\sum_{j=1}^{32}\frac1j+\frac{32}{33}\right)
+  \max_{1\le j\le32}\frac{|S(j/(bd))|}{X}.
+\]
+With $.038$ and $v=.5$ this is less than $.704$.
+With $.013$ and $v=1/b$ it is less than $1/b+.091$.
+Both contradict the lower bounds. This completes the proof of
+Proposition~\ref{prop:angles}.\hfill$\square$
+\section{Radicals of pairs of roots}
+\label{sec:ratio}
+Put $E=K(\zeta)$. All the roots of $g$ are real and negative.
+Indeed, up to a positive scalar its coefficients are those of
+$(1+Z/d^d)^m$ multiplied, at degree $j$, by
+\[
+ \prod_{\substack{1\le i\le d\\i\ne d-r}}
+       \frac{1}{((r+i)/d)_j},
+ \qquad (a)_j=a(a+1)\cdots(a+j-1).
+\]
+This follows by grouping the factors of $(dj+r)!/r!$ by residue
+class. Each multiplier $1/(a)_j$ with $a>0$ is the limit of
+$L^{-j}\prod_{h=0}^{L-1}(1+j/(a+h))$ by cancellation.
+The finite operations preserve negative real zeros by Rolle's theorem
+applied to $z^{a+h}f(-z)$ on the positive half-line including the
+zero endpoint, with multiplicities counted. Positive rescaling also
+preserves them. In the limit the leading and constant coefficients
+stay nonzero, proving the claim.
+
+\begin{proposition}\label{prop:pairs}
+For $m\ge3$, each prime $\ell\mid D$ and each $i\ne j$,
+$\alpha_i/\alpha_j$ is not an $\ell$th power in $E$.
+\end{proposition}
+
+\subsection{Descent and local obstructions}
+Assume the contrary. By double transitivity it holds that all ratios
+have such roots. Take their positive real roots $\rho_{ij}$ in $E$,
+possible since $\mu_\ell\subset E$. Complex conjugation is central
+on $E$ as it fixes $K$ and the cyclotomic factor is abelian.
+Hence all conjugates of $\rho_{ij}$ in $E$ are real. For odd $\ell$
+it follows that the $\rho_{ij}$ are equivariant under the Galois
+action, that is, $\tau\rho_{ij}=\rho_{\tau i,\tau j}$.
+
+For $\ell=2$, each element of $\Gal(E/K)$ is central, and therefore
+acts by the same sign on all $\rho_{ij}$ by transitivity on pairs.
+The identity $\rho_{ij}\rho_{jk}=\rho_{ik}$ forces that sign to be
+positive. Thus $\rho_{ij}\in K$. If $m=4$ this implies $\sqrt N\in K$
+by multiplying the ratios with fixed denominator. This is impossible.
+For $q$ with $k=1$ in Lemma~\ref{lem:edges}, $v_q(N)=1$ and
+$v_q(\Delta)=2$ since the three roots of valuation $1/3$ form a
+tame Eisenstein cubic and the fourth is a unit. More explicitly
+the derivative of this cubic at each root has valuation $2/3$.
+For $m=4$ such a $q$ exists by the interval and finite checks below
+except for $x=13,d=3$. There
+$g=Z^4+1716Z^3+617760Z^2+43243200Z+259459200$,
+$v_7(N)=1$, $v_3(N)=4$, $v_3(\Delta)=23$.
+In either case $N$ and $N/\Delta$ are nonsquares, whereas the
+only quadratic field in $K$ is $\Q(\sqrt\Delta)$.
+
+For the remaining $m$ the ordered-pair stabilizer fixes $\rho_{ij}$.
+For $m=3$ this is immediate. For $m\ge5$ its alternating subgroup
+has no quotient of order two. In $S_m$ a transposition disjoint
+from $i,j$ fixes a third index as well. It acts by the same sign on
+all three pair roots from those indices by conjugating with permutations
+of the triple. Their product relation forces the sign to be positive.
+Thus for $\ell=2$ one can choose equivariant square roots, possibly
+with altered signs, by transporting one root to all ordered pairs.
+
+Let $I$ be any set of $h$ indices invariant under a local decomposition
+group at a prime $p$ and put $u=\sum_{i\in I} v_p(\alpha_i)$.
+Multiplying the equivariant roots over $i\in I,j\notin I$ gives an
+element of $\Q_p$. Hence
+\begin{equation}\label{eq:ob}
+                 \ell\mid mu-hv_p(N).
+\end{equation}
+In particular this holds at each vertex $(h,u)$ of the Newton
+polygon, and by subtraction for the width and rise of each edge.
+Also two distinct simple nonzero roots modulo $p$ must have ratio an
+$\ell$th power in $\F_p$ by Hensel lifting and equivariance.
+In the first case of Lemma~\ref{lem:edges}, \eqref{eq:ob} implies
+$\ell\mid k$. In the second it gives
+\begin{equation}\label{eq:shift}
+      \ell\mid m(d-1)-p(a-1),
+\end{equation}
+since $v_p(N)=a-1$.
+
+\subsection{Intervals for large orders}
+Take $d\ge1476$. For $m=3$ a prime $x/2<q<.6x$ exists by
+Nagura and gives $k=1$. For $m\ge4$ and either $x\le T_0$ or
+$m<M_0=39\,097\,000$, there is a prime $q$ in $(x-2d,x-d]$,
+again with $k=1$. As in \cite[Chapter 14]{Atlas}, here and below we
+use the following interval inputs. Below $T_0$ each interval $(s,b]$
+with $s\ge2$ and length at least $1476$ contains a prime by
+\cite[Table 8]{OeS} and the primality of $T_0-113$
+(certified in \cite{Atlas}). For $b\ge T_0$ a prime lies in
+$(b(1-1/M_0),b]$ by \cite[Theorem 1 and Table 2, corrected version]{CHL}.
+In the latter case $b=x-d<dM_0$ in our application.
+
+Suppose $x>T_0$, $M_0\le m\le B_0$, so $d>5\cdot10^{10}$.
+We adapt the large-prime-factor argument in \cite[Chapter 14]{Atlas},
+allowing $\ell$ to be any prime. Retain the $s$ integers in
+$(x-2d,x-d]$ not divisible by $\ell$. One has
+$s\ge d-\lfloor d/\ell\rfloor-1$. If all prime factors are at most
+$2d$, delete one retained integer of maximal valuation for each
+such prime taking a union of deletions. The surviving product divides
+\[
+             \frac{d!}{\ell^{\lfloor d/\ell\rfloor}\lfloor d/\ell\rfloor!}
+             \le d^{s+1}.
+\]
+Indeed for $p\ne\ell$ there are originally at most $v=\lceil d/p^j\rceil$
+consecutive multiples of $p^j$, of which at most
+$v-\lfloor v/\ell\rfloor$ are retained. Deletion reduces each
+positive count by at least one, leaving at most
+$\lfloor d/p^j\rfloor-\lfloor d/(\ell p^j)\rfloor$. The upper bound
+removes the multiples of $\ell$ from $d!$.
+But the product is at least $((m-2)d)^{s-\pi(2d)}>d^{s+1}$,
+since $\pi(2d)<2.511d/\log(2d)$ by \cite{RS},
+$s\ge d/2-1$ and $\log(m-2)>17$.
+Thus some retained integer $A p$ has a prime factor $p>2d$.
+Then $p>m$, $p^2>x$, $v_p(N)=A$ and $\ell\nmid A$.
+Exactly one root is a unit, because $d\le x-Ap<2d$ gives
+$v_p(a_1)=0$ and $v_p(a_j)>0$ for $j\ge2$. This contradicts
+\eqref{eq:ob} for the unit root.
+
+\subsection{The two unbounded ranges}
+Consider either
+\[
+ (x>T_0,\ m>B_0)\qquad\text{or}\qquad (x\ge2\cdot10^{10},\ d<1476).
+\]
+In both ranges $m>10^7$. First take $\ell\ge5$.
+By \cite[Theorem 1]{RR} there are more than $.499x/\log x$
+primes $q\in(x/2,x]$. If $\ell\mid k$ always, they lie in
+at most $x/(2d\ell)+2$ cells of length $d$.
+If $d\ge x^{.44}$ then by Brun--Titchmarsh their number is at most
+$(x/\ell+4d)/\log d<.499x/\log x$.
+For $d<x^{.44}$ and $\ell\ge2\log x$ simply count integers, getting
+$x/(2\ell)+2d<.499x/\log x$.
+Otherwise use the fact that the cells occupy $d$ consecutive classes
+modulo $d\ell$, of which at most $\varphi(d)$ are reduced.
+Since $d\ell<x/2$, the progression version of Brun--Titchmarsh
+bounds the number of primes by
+\[
+ \frac{x}{(\ell-1)\log(x/(2d\ell))}.
+\]
+This again falls short. For $\ell=5$ the logarithm exceeds
+$.506\log x$, and for $\ell\ge7$ it exceeds $.43\log x$.
+For $x>T_0$ substitute $d<x^{.44}$ and $\ell<2\log x$ in the latter
+bound, using $\ell=5$ in the former. For the other range use
+$d<1476$ instead.
+
+For $\ell=2,3$ and $d\ge10^7$, Proposition~\ref{prop:angles}
+contradicts confinement to the arc from $(x-d)/(d\ell)$ to
+$x/(d\ell)$ modulo one. For $d<10^7$ use \eqref{eq:shift}.
+If $d\ge5$ choose the three values $a=2d-3,2d-2,2d-1$.
+For $d=3,4$ choose $a=d,d+1$.
+In each case a prime $p$ exists in $(x/(a+1),x/a]$.
+Indeed the interval length is at least $x/(4d^2)>1476$,
+and its relative length $1/(a+1)$ exceeds $1/M_0$.
+These primes satisfy $m/2<p\le m$, $p^2>x$ and $p>1000d$,
+so the last or second condition of Lemma~\ref{lem:edges} applies.
+One value has $a\equiv1\bmod\ell$ and another does not,
+contradicting \eqref{eq:shift}. For $d=2$ the two values $a=2,3$
+work in the same way for $\ell=2$. For $\ell=3$ take primes in
+both reduced classes modulo three with $a=2$. They exist by
+\cite[Theorem 1, with upper endpoint $x/2$ and error $.004560$]{RR},
+and \eqref{eq:shift} cannot hold for both.
+
+\subsection{Finite ranges and verification}
+It remains to handle $d<1476$, $x<2\cdot10^{10}$.
+We give reproducible details of the integer checks in \texttt{check.cpp}
+and \texttt{verify.py}. The former uses Eratosthenes and trial
+division only.
+
+For $m\ge100$ cover $x$ by intervals $[M,3M/2]$ starting at $M=100d$
+and replacing $M$ by $\lfloor3M/2\rfloor$ each time.
+For each of the $47\,324$ intervals take at most the largest 150
+primes in $(3M/4,M]$. They are all eligible as $q$. A chain with
+successive gaps at most $d$ spanning at least $d$ gives two
+consecutive $k$ values. When this shortcut does not apply, for each
+$r$ compute the gcd of differences of $\lceil(q-r)/d\rceil=m-k$.
+The gcd is one, except possibly two for $d=3,r=1$.
+For that case a prime in $(x/5,x/4]$ exists by Nagura,
+and gives $a=4$ with $p>2d^2$, $m/2<p\le m$, $p^2>x$,
+so \eqref{eq:shift} excludes $\ell=2$.
+
+For $3\le m<100$ the $105\,589\,253$ triples are tested first
+for $k=1$, then for gcd one among all $k$. There are 55 exceptions
+to the gcd test. In degree four only $x=13,d=3$ fails the first
+test. Taking the gcd in \eqref{eq:ob} over the vertices at all primes
+$p\le x$ reduces the exceptions to
+\[
+\begin{array}{c|c|c|l}
+x&d&\text{gcd}&(\ell,p)\ \text{for the simple-root test}\\\hline
+6&2&0&(2,23),(3,31),(5,31),(7,71),(11,23),(13,521)\\
+13&3&2&(2,41)\\
+19&3&2&(2,37)\\
+37&3&2&(2,61)
+\end{array}
+\]
+Each listed $p$ gives two simple nonzero roots whose
+$(p-1)/\ell$ powers differ. In the first row $g=Z^3+30Z^2+180Z+120$.
+All ratios are units by the single slope at every prime dividing
+$120$, and each ratio has absolute value at most
+$30\cdot180/120=45$ at every embedding by negativity of the roots.
+If $\ell\ge17$ the real conjugates of an $\ell$th root $\rho$
+therefore satisfy $0<|\rho|^2\le45^{2/17}<2$.
+The nonzero algebraic integer $\rho^2-1$ would have absolute norm
+less than one. This finishes Proposition~\ref{prop:pairs}.\hfill$\square$
+
+\section{The relation group and the action}
+
+Since $\Gamma$ contains $A_m$ and is $S_m$ for $m=3,4$, its
+commutator subgroup is $A_m$. Thus
+$K\cap\Q(\zeta)=\Q(\sqrt\Delta)\cap\Q(\zeta)$.
+The group on $E$ consists of precisely the compatible $(\sigma,u)$
+of Theorem~\ref{th:main}, by the compositum theorem. Its commutator
+subgroup is $A_m\times1$, with fixed field $F$. If $w\in E^\times$
+has a rational power, then this subgroup acts on $w$ by a character
+into the roots of unity of $E$. Indeed it fixes every root of unity
+in $E$ because cyclotomic extensions are abelian. For $m\ge5$ the
+character is trivial by perfectness. For $m=3,4$ its image has
+order dividing three. Complex conjugation is central and inverts
+the character values, while $\overline w/w$ is a root of unity,
+so the character equals its inverse. Thus $w\in F$ in every case.
+
+Consider the subgroup of relations
+\[
+ \mathcal R=\left\{a\in(\Z/D)^m:
+              \prod_i(ct\alpha_i)^{a_i}\in E(t)^{\times D}\right\}.
+\]
+It is $\Gamma$-invariant. A nonconstant vector would give a nonzero
+multiple of a pair difference $e_i-e_j$. For $S_m$ subtract the
+transposed vector. For $A_m$ with $m\ge5$ first subtract a translate
+under a three-cycle that changes the vector. The result has support
+of size at most three. Subtract a further translate under a three-cycle
+moving a nonzero coordinate and two coordinates outside the support.
+If $b(e_i-e_j)$ is such a relation with $b\not\equiv0\bmod D$,
+then $\alpha_i/\alpha_j$ is a $D/\gcd(D,b)$ power in $E$.
+Indeed a rational function with constant nonzero power is constant,
+and in a field containing $\mu_D$ the implication
+$z^b\in E^{\times D}\Rightarrow z\in E^{\times(D/\gcd(D,b))}$
+follows by B\'ezout and absorbing a $\gcd(D,b)$th root of unity.
+This contradicts Proposition~\ref{prop:pairs}.
+
+For the constant vector with entry $b$ we have the single test
+$(Ct^m)^b\in E(t)^{\times D}$. By the same argument this is equivalent
+to $C$ having a $D/\gcd(D,b)$ root in $F$, with $D/\gcd(D,b)\mid m$
+if $t=y$ by the valuation at zero. The cyclic group of constant
+relations therefore has order exactly $J$ with generator of entry
+$D/J$. Choose $\beta_i^D=ct\alpha_i$ so that
+\[
+       \prod_i\beta_i^{D/J}=
+       \begin{cases}\lambda&t=1,\\ \lambda y^{m/J}&t=y.\end{cases}
+\]
+This normalization is possible by changing one root by a power
+of $\zeta$. Label the roots $\beta_i\zeta^j$. The splitting field
+contains $E(t)$ by taking ratios within each fiber and $D$th powers.
+Over $E(t)$ its group is the annihilator of $\mathcal R$ in
+$(\Z/D)^m$ by the Kummer pairing. This is exactly the translation
+group with $\sum v_i=0\bmod J$. Every compatible $(\sigma,u)$
+lifts and the displayed normalization gives the second condition of
+Theorem~\ref{th:main}. All solutions occur since their differences
+belong to this translation group. This proves the order formula
+and transitivity, since translations of sum zero are transitive on
+each fiber.
+
+For $D=d$, $c=\pm1$, choose a prime $q\in(x/2,x]$ by Bertrand.
+Then $v_q(C)=1$ and $q>d$. If $J>2$ the positive real $J$th
+root of $|C|$ belongs to the abelian field $F(\zeta_{2J})$.
+This is impossible since the binomial is Eisenstein at $q$ and has
+nonreal roots, so the real root generates a nonnormal extension.
+Also $\sqrt C\notin\Q(\zeta_d)$ by ramification at $q$. Thus
+$\sqrt C\in F$ precisely when $\sqrt{C\Delta}\in\Q(\zeta_d)$,
+by the quadratic compositum rule. The cyclotomic conductor theorem
+and the action on $\sqrt C=\sqrt{C\Delta}/\sqrt\Delta$ now give
+Corollary~\ref{cor:signs}.
+
+\subsection{The two low degrees}
+For completeness the following abelian rule works for all $D,c$
+in folded degrees one and two, including reducible cases. It only
+uses arithmetic in $F$, which now equals $E$. Take $\Gamma=S_m$
+and write the roots of $g$ by the linear or quadratic formula.
+For each $a\in\{0,\ldots,D-1\}^m$ put
+\[
+            C_a=\prod_i(c\alpha_i)^{a_i},\qquad s_a=\sum_i a_i .
+\]
+Retain $a$ when $C_a$ has a $D$th root in $F$ and,
+for $t=y$, also $D\mid s_a$. For retained vectors choose
+$w_a\in F$ with $w_a^D=C_a$ satisfying simultaneously
+\[
+ w_a w_b=w_{a+b\bmod D}
+               \prod_i(c\alpha_i)^{\lfloor(a_i+b_i)/D\rfloor}.
+\]
+Keep condition one of Theorem~\ref{th:main}. Replace condition two by
+\[
+ \zeta^{\sum a_i v_i} w_{\sigma a}=\eta(w_a)
+             \qquad\text{for every retained }a,
+\]
+where $(\sigma a)_{\sigma i}=a_i$. This finite list gives the
+whole permutation group.
+
+Indeed the retained vectors form exactly $\mathcal R$.
+One consistent choice arises by taking $\prod\beta_i^{a_i}$ and
+removing $y^{s_a/D}$ in the generic case. Any other choice differs
+by a character of $\mathcal R$ into $\mu_D$, which extends to
+$(\Z/D)^m$ by the perfect finite pairing, so is realized by relabelling.
+The asserted equations then follow by applying automorphisms.
+They are sufficient by the same annihilator argument as above.
+The tests are finite even without a number field factorization routine.
+For example clear denominators with an integer $H>0$ so that
+$H^D C_a$ is integral. Each candidate $Hw_a$ is integral and
+its archimedean absolute values are fixed by those of $H^D C_a$.
+Pairing it by trace against a fixed integral $\Q$-basis of $F$
+gives bounded integers. Enumerate them and invert the trace matrix
+to test candidates. The compatible choices can then be found by
+finite search.
+
+\subsection{Geometric and constant fields}
+For all $m\ge1$ and $t=y$, the algebraic constant field is
+\[
+           L=K(\zeta,\sqrt[D]{\alpha_i/\alpha_m}:1\le i<m).
+\]
+Indeed it lies in the splitting field by taking ratios. The latter
+is $L(\beta_m)$, a rational function field in one variable because
+$y=\beta_m^D/(c\alpha_m)$. Its geometric group is the diagonal
+cyclic group of order $D$, since over $\C(y)$ the binomial for
+$\beta_m$ is Eisenstein at $y$.
+
+\begin{thebibliography}{99}
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas}, 12 December
+2026 edition, \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-10-completed-families/gould-hopper-complete-arithmetic.html}{Gould--Hopper polynomials, chapter index and prior classification},
+especially \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-10-completed-families/gould-hopper-core-and-order-proofs.html}{Appendix A}
+and \href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-10-completed-families/gould-hopper-complete-generic-regions.html}{Chapter 14}.
+\bibitem{CHL}
+M. Cully-Hugill and E. S. Lee, \emph{Explicit interval estimates
+for prime numbers}, Math. Comp. 91 (2022), 1955--1970,
+\href{https://arxiv.org/abs/2103.05986v3}{corrected version 3}.
+\bibitem{Hel}
+H. A. Helfgott, \href{https://arxiv.org/abs/1205.5252}{\emph{Minor arcs for Goldbach's problem}}, Main Theorem.
+\bibitem{Mar}
+A. Mar\'oti, \href{https://www.renyi.hu/~maroti/primitive.pdf}{\emph{On the orders of primitive groups}}, J. Algebra 258 (2002).
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+Mathematika 20 (1973), 119--134.
+\bibitem{Mul}
+C. M\"ullner, \emph{The Rudin--Shapiro sequence and similar sequences
+are normal along squares}, Canad. J. Math. 70 (2018), 1096--1129.
+\bibitem{Nag}
+J. Nagura, \emph{On the interval containing at least one prime number},
+Proc. Japan Acad. 28 (1952), 177--181.
+\bibitem{OeS}
+T. Oliveira e Silva, S. Herzog and S. Pardi, \emph{Empirical verification
+of the even Goldbach conjecture and computation of prime gaps up to
+$4\cdot10^{18}$}, Math. Comp. 83 (2014), 2033--2060.
+\bibitem{RR}
+O. Ramar\'e and R. Rumely, \href{https://ramare-olivier.github.io/Maths/rumely.pdf}{\emph{Primes in arithmetic progressions}}, Math. Comp. 65 (1996), 397--425.
+\bibitem{RS}
+J. B. Rosser and L. Schoenfeld, \emph{Approximate formulas for some
+functions of prime numbers}, Illinois J. Math. 6 (1962), 64--94.
+\bibitem{Vaa}
+J. D. Vaaler, \emph{Some extremal functions in Fourier analysis},
+Bull. Amer. Math. Soc. 12 (1985), 183--216.
+\end{thebibliography}
+\end{document}

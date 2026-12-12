@@ -12,16 +12,42 @@ recorded in the entries.
 ## Read by polynomial family
 
 The [family directory](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html)
-organizes **670 scoped records** in **248 guides**. There are **59 overviews**
+organizes **689 scoped records** in **248 guides**. There are **59 overviews**
 for related families and **28 individual headings**. The 51 shared methods and
-790 proof chapters include 447 family and method notes separated from 96 mixed
+826 proof chapters include 447 family and method notes separated from 96 mixed
 sources.
 
-- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results) contains 128 results. Of these, 100 settle a question for an entire family, two have finitely many exceptions, 20 classify a uniform range and six treat substantial subfamilies.
+- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results) contains 137 results. Of these, 102 settle a question for an entire family, two have finitely many exceptions, 26 classify a uniform range and seven treat substantial subfamilies.
 - [The scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html) separates parameter fields, exceptions, irreducibility and Galois conclusions.
 - [The editorial guide](docs/family-organization.md) and [preservation review](literature/reviews/2026-12-12-family-organization.md) explain the selection rules and how older proof links are maintained.
 
-## Galois actions · 12 December 2026
+## Galois groups by family · Volume II
+
+The [second-volume review](literature/reviews/2026-12-12-galois-ii.md)
+maps 18 articles to 29 proof chapters and seven further applications.
+The [Galois review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/group-audit.html)
+compares each of the 110 original questions with the live catalogue.
+A general method can require the monodromy of a map or the splitting
+field of a seed polynomial. Those requirements remain visible in the records.
+
+- The [Gould–Hopper](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/gould-hopper.html)
+  and [Askey–Wilson](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/askey-wilson.html)
+  guides distinguish the parameter fields and exceptional actions.
+- The [quartic and sextic classification](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/integral-morse-power-actions.html#all-integral-powers)
+  includes all integral levels and all powers, with a joint action when a base has a rational root.
+- The [elliptic trace test](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/elliptic-trace-actions.html)
+  treats one non-CM elliptic curve over the rationals at every prime above 37.
+  The mixed-level extension specifies when additional finite data are needed.
+- For [Jones](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/jones-winding-five.html#discriminant-test)
+  and [Stern](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/stern-offset-seven-actions.html#discriminant-test)
+  the proof pages include exact integer discriminant calculators.
+
+The [reproduction guide](scripts/galois_ii/README.md) explains the
+finite proofs and the additional checks. The web supplements and original
+articles are research drafts. A successful replay is evidence for the
+specified computations and carries no implication of independent peer review.
+
+## Galois actions · Volume I
 
 The [mathematical review](literature/reviews/2026-12-12-galois-actions.md)
 maps eight research manuscripts to 27 proof notes. The changes affect 39

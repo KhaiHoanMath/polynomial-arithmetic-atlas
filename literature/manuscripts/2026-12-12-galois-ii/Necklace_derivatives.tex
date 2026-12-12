@@ -1,0 +1,1049 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{pdftitle={Permutation groups of necklace derivatives},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Necklace derivatives}}
+\fancyhead[R]{\small\color{ink}Inertia and power substitutions}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PG}{\operatorname{P\Gamma L}}
+\newcommand{\AG}{\operatorname{A\Gamma L}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Permutation groups of necklace derivatives\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+For the integral necklace polynomial $P_m=\sum_{d\mid m}\mu(m/d)X^d$
+we determine the Galois groups of $P'_m(X^u)$ for every squarefree $m>1$
+and every $u\ge1$. The description is a closed arithmetic formula
+for up to four prime factors, for $m\le10^8$, and whenever the polynomial
+obtained by removing the common exponent has primitive action.
+This holds for a set of indices of natural density one. The other
+branch is an explicit computation in smaller degrees, uniform in $u$.
+We do not know whether that branch occurs. Primitivity forces the
+alternating group by combining the cycle at the largest prime with
+its conjugation by Frobenius. A multiplicity estimate in the residue
+field both excludes product actions and gives a valuation of a ratio
+that determines the radical kernel.
+\end{abstract}
+
+\section{The classification}
+All groups are over $\Q$ acting on the distinct roots. Put
+\[
+ m=\operatorname{rad}(n),\qquad u=n/m,\qquad
+ P_n(X)=\sum_{e\mid n}\mu(n/e) X^e .
+\]
+For $n>1$ one has $P_n'(X)=uX^{u-1}P_m'(X^u)$.
+A zero root, if present, is fixed. In what follows $m>1$ is squarefree
+and $u$ can be any positive integer. Write
+\[
+ \lambda=\gcd_{p\mid m,\ p\ \mathrm{prime}}(p-1),\qquad
+ D=(m-1)/\lambda,\qquad w=\lambda u,\qquad
+ f(Y)=\sum_{d\mid m}\mu(d)d\,Y^{(m-d)/\lambda}.
+\]
+The monic $f$ has constant term $\mu(m)m$ and
+\[
+ P_m'(X^u)=\mu(m)X^{Dw} f(X^{-w}).
+\]
+Thus inversion identifies the desired action with that of $f(X^w)$.
+The irreducibility theorem of the \emph{Polynomial Arithmetic Atlas}
+\cite[Theorem 1]{Atlas} ensures transitivity. We include a short
+version of that argument below. The Atlas leaves the general
+permutation group open. For the distinction between primitive
+and imprimitive actions in this paper the base degree is $D$.
+It is essential to remove the entire common exponent first.
+
+Write $G=\Gal(f)$, $\Delta=\disc f$, $C=(-1)^D\mu(m)m$ and
+\[
+ A=\Q(\sqrt\Delta,\zeta_w),\qquad
+ \kappa=[\Q(\sqrt\Delta)\cap\Q(\zeta_w):\Q],\qquad
+ J=\begin{cases}
+ 2&2\mid w,\ \sqrt C\in A,\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+Here $\zeta_j=\exp(2\pi i/j)$ and $\disc f=1$ for a linear polynomial.
+All character tests are rational quadratic tests. In particular,
+$\sqrt C\in A$ if and only if at least one of $\Q(\sqrt C)$ and
+$\Q(\sqrt{C\Delta})$ has conductor dividing $w$. This follows by
+squaring $x+y\sqrt\Delta$ over $\Q(\zeta_w)$, or directly when
+$\sqrt\Delta$ already belongs to that field. For a rational square
+take conductor one. For the other classes use the absolute quadratic
+field discriminant.
+
+\begin{theorem}\label{main}
+The following rules give the group for every $m,u$.
+\begin{enumerate}
+\item For $m$ prime $D=1$ and $G=1$. For composite $m$, $D\ge5$.
+If $m$ has at most four prime divisors or $m\le10^8$ then $G$ is primitive.
+In all other cases the test in Section~\ref{smaller} decides
+primitivity in the field of one root of $f$.
+\item In every primitive case
+\[
+ G=\begin{cases}A_D & \Delta\in\Q^{\times2},\\
+ S_D & \Delta\notin\Q^{\times2}.\end{cases}
+\]
+Here and in the linear case the answer for $P_m'(X^u)$ consists,
+up to relabeling, of all permutations
+\begin{equation}\label{action}
+ (i,j)\longmapsto (\sigma(i),vj+b_i),\quad
+ \sigma\in G,\quad v\in(\Z/w\Z)^\times,\quad b_i\in\Z/w\Z
+\end{equation}
+for which an automorphism $\gamma$ of $A$ satisfies
+\[
+ \gamma(\zeta_w)=\zeta_w^v,\qquad
+ \gamma(\sqrt\Delta)=\sgn(\sigma)\sqrt\Delta,\qquad
+ (-1)^{\sum b_i}=\gamma(\sqrt C)/\sqrt C\quad\text{if }J=2.
+\]
+In particular the order is $|G|\varphi(w)w^D/(\kappa J)$.
+\item If there is a nontrivial block system with $B$ blocks of
+size $k$, write $r$ for the largest prime and $s$ for the second
+smallest prime of $m$. Necessarily
+\[
+ s<k,\qquad r<B,\qquad kB=D.
+\]
+Section~\ref{smaller} gives the full action in this case by two
+successive calculations of degrees $B$ and $k$, followed by
+the radical rule there. All powers can also be handled by one
+finite table independent of $u$.
+\end{enumerate}
+\end{theorem}
+
+For example if $m=6$, then $\lambda=1$ and
+$f=Y^5-2Y^4-3Y^3+6$. The inertia at three gives a four-cycle,
+so the base group is $S_5$. The order for $w=1$ is $120$.
+The proof for an arbitrary number of primes uses the
+classification of primitive groups with large element order
+\cite{GMPS}. The theorem makes no assertion that an imprimitive
+$f$ actually exists.
+
+\section{Valuations and irreducibility}\label{val}
+For each $p\mid m$ put
+\[
+ M=m/p,\qquad h_p=M(p-1)/\lambda,\qquad
+ E_p=(M-1)/\lambda,\qquad D=h_p+E_p.
+\]
+Then $h_p>D(1-1/p)$ and $p\nmid h_p$. Modulo $p$ one has
+\begin{equation}\label{red}
+ f(Y)\equiv Y^{h_p}f_M(Y),\qquad
+ f_M(Y)=\sum_{d\mid M}\mu(d)d\,Y^{(M-d)/\lambda}.
+\end{equation}
+We keep the $\lambda$ of $m$ even when passing to divisors.
+The factor $f_M$ has unit constant term. The lift of $Y^{h_p}$
+is Eisenstein since $v_p(f(0))=1$. Thus exactly $h_p$ roots have
+valuation $1/h_p$, and the remainder are units.
+
+\paragraph{The irreducibility input.}
+We give the argument of \cite{Atlas} in this specialization.
+The same local argument for $f(X^w)$ gives one Eisenstein
+factor of degree $w h_p>wD/2$ for every $p\mid m$. All these
+local factors belong to the same global irreducible factor,
+since at most one can have degree exceeding $wD/2$.
+Any other global irreducible factor has constant coefficient
+$\pm1$, by $f(0)=\mu(m)m$, and degree $b\le w E_r$.
+
+No root can be a root of unity. Indeed put
+$U_M(Z)=\sum_{d\mid M}\mu(d)d Z^d$. If $U_m(\xi)=0$ at a root
+of unity, then $U_M(\xi)=pU_M(\xi^p)$. When $p$ is prime to
+the order of $\xi$, conjugation and iteration imply
+$U_M(\xi^p)=0$. When $p^2$ divides that order, summing over the
+$p$ conjugates of $\xi$ above $\xi^p$ gives the same conclusion
+because $p\nmid d$ for $d\mid M$. In the remaining case write
+$\xi=\eta\zeta$ with $\eta$ of order prime to $p$ and $\zeta$
+of order $p$. Trace over the $p-1$ choices of $\zeta$ gives
+$-U_M(\eta)=p(p-1)U_M(\eta^p)$. Iterating conjugation gives
+$U_M(\eta^p)=0$. Induction contradicts $U_1(Z)=Z$.
+This proves the assertion since $U_m(Z)=\mu(m)ZP'_m(Z)$.
+
+The inverses of roots of the putative factor of degree $b$ are
+algebraic integers. By Dimitrov's theorem \cite[Theorem 1]{Dim}
+one has a conjugate of absolute value $R\ge2^{1/(4b)}$.
+In degree one this is immediate. By the equation $P'_m(X^u)=0$,
+comparing the leading term with the sum of the others gives
+\[
+ R^{um/2}\le\prod_{p\mid m}(1+1/p)-1 <2^{r/8}.
+\]
+For the strict inequality use the product over all primes up
+to $r$. At $r=2,3,5,7$ the resulting differences from one are
+$1/2,1,7/5,61/35$ respectively. From $r=11$ onward the ratio
+to the preceding difference is at most $1+2/r<2^{1/4}$, and
+successive odd primes differ by at least two. Since
+$b\le u(m/r-1)<um/r$ we have a contradiction.
+
+\paragraph{The local permutations.}
+Inertia acts on the $h_p$ nonunits through a transitive cyclic
+quotient of order $h_p$. Indeed the Eisenstein extension is tame
+and totally ramified. Equivalently wild inertia, a normal
+$p$-subgroup, has equal orbit sizes there, necessarily one.
+Choose $g_p$ in inertia of order prime to $p$ projecting to a
+generator of the tame quotient in the splitting field. Then
+$g_p$ has an $h_p$-cycle and each of its other cycles has length
+at most the multiplicity of one nonzero root of $f_M\bmod p$.
+Moreover
+\begin{equation}\label{Frob}
+ g_p\ \text{ is conjugate in }G\text{ to }\ g_p^p .
+\end{equation}
+Indeed the tame quotient is cyclic, and a lift of Frobenius
+acts there by $p$th powers \cite[Chap.~IV]{Serre}. The cyclic
+subgroups generated by its conjugate of $g_p$ and by $g_p^p$
+are complements of wild inertia. By the conjugacy part of
+Schur--Zassenhaus they are conjugate by wild inertia, and the
+generators then agree since they project to the same element.
+
+At $p=r$ there is at least one simple unit root over the residue
+closure. To see this, inversion and the separable substitution
+$Y=X^\lambda$ reduce the question to nonzero roots of $U_M$
+in characteristic $r$. The polynomial
+$XU'_M-MU_M$ has degree at most $M/2$, is divisible by $X$,
+and is nonzero for $M>1$ since the next largest exponent is
+$M/\min_{p\mid M}p$. The sum of the excess multiplicities away
+from zero is at most $\lfloor M/2\rfloor-1$. Thus the number
+of simple nonzero roots is positive. This argument is used
+only for composite $m$.
+
+
+\section{Permutation blocks and four prime factors}\label{four}
+Suppose $m$ is composite, and take a system of $B>1$ blocks
+of size $k>1$. The $h_p$-cycle meets a single orbit of $t_p$
+blocks. Counting its points in each block gives
+\begin{equation}\label{tcond}
+ t_p\mid h_p,\qquad
+ B(1-1/p)< h_p/k\le t_p\le B.
+\end{equation}
+Any further point of these blocks is on a cycle of length
+a multiple of $t_p$. In particular if no such unit cycle is
+possible then $k\mid h_p$. For $p=r$ there is a fixed point
+outside the long cycle, hence $t_r<B$ since $t_r>1$.
+This proves $B>r$. Also if $p>k$, then $t_p\ge h_p/k>E_p$,
+so $k\mid h_p$. Since $(k,m)=1$ this means
+$k\mid(p-1)/\lambda$. If $k\le s$ for $s$ the second smallest
+prime, at most one prime factor of $m$ can be smaller than $k$
+and none equals $k$. As $m\equiv1\bmod k\lambda$, even that
+possible remaining prime must be $1\bmod k\lambda$. This
+contradicts the definition of $\lambda$. Thus $k>s$.
+
+We give the multiplicity tool used below. It can also be used as
+a purely integer test for any $m$.
+\begin{lemma}\label{digits}
+For a polynomial over a field of characteristic $p$ with
+nonzero terms of exponents in $S$, choose $z\in S$. For $j\ge0$
+let $b_j$ be the number of residues modulo $p^{j+1}$ among
+the exponents congruent to $z$ modulo $p^j$. Every nonzero
+root has multiplicity at most
+\[
+ \sum_{j\ge0}(b_j-1)p^j
+ \ \le\ \sum_{v\in S\setminus\{z\}}p^{v_p(v-z)} .
+\]
+\end{lemma}
+\begin{proof}
+Write the given polynomial in the form $\sum_{i} X^i F_i(X^p)$ using residues
+$0\le i<p$. Act with the product of the $b_0-1$ operators
+$X\,d/dX-i$ for the occurring residues $i\ne z\bmod p$.
+The result is a nonzero
+constant times $X^{z\bmod p} F_{z\bmod p}(X^p)$.
+Its multiplicity at the root is at least the starting multiplicity
+minus $b_0-1$. Repeat on the selected $F_i$ until a monomial
+remains. For the second inequality each new residue other than
+the chosen one uses an exponent first distinguished at that step.
+\end{proof}
+
+We use the lemma on $U_M$, whose nonzero multiplicities are
+the same as those in \eqref{red}. The following observation
+organizes the descent. Suppose $k\mid (z-1)/\lambda$ for all
+prime divisors $z$ of $m$ larger than $p$. Then $t_p$ is divisible
+by the product of these larger primes, since $h_p/t_p\le k<z$.
+Consequently if the maximum multiplicity is less than this product
+we also have $k\mid(p-1)/\lambda$.
+
+\begin{prop}\label{primitive4}
+For two, three or four distinct prime divisors of $m$ there is
+no nontrivial block system.
+\end{prop}
+\begin{proof}
+At the largest prime $r$, \eqref{tcond} and $B>r$ imply $t_r\ge r$.
+With two primes the unit reduction is a separable binomial.
+With three, the four exponents of $U_M$ are $1,x,y,xy$ for
+distinct primes $x,y<r$. The residue of $x$ is unique.
+With four primes the eight exponents are the divisors of $xyz$
+for distinct primes $x,y,z<r$. Again there is a singleton residue.
+Indeed if the residue $1$ is repeated, either $xyz\equiv1$ or,
+after permuting, $xy\equiv1\bmod r$. In the first case the
+residue $x$ occurs only once, since $x\ne x^{-1}$ modulo $r$.
+In the second case the multiset is the union of
+$\{1,1,x,x^{-1}\}$ and its multiple by $z$. For both $x$ and
+$x^{-1}$ to be repeated we need $z=x^2=x^{-2}$ in the residue
+field, impossible since $z\ne\pm1$. Thus Lemma~\ref{digits}
+bounds multiplicity by $r-2$ in the last two cases.
+In all cases $k\mid(r-1)/\lambda$.
+
+For two primes this already gives a contradiction by
+$m\equiv1\bmod k\lambda$. In the three-prime case write
+$m=xqr$ with $x<q<r$. At $q$ use the exponents $1,x,r,xr$.
+If there is a singleton the multiplicity is at most three.
+If $r\equiv1\bmod q$, choose the branch of $1,r$ in
+Lemma~\ref{digits}. The bound is $1+q^{v_q(r-1)}\le1+(r-1)/2<r$.
+Otherwise no singleton requires the two-element set $\{1,x\}$
+to be stable under multiplication by $r$ modulo $q$.
+Thus $x\equiv r\equiv-1$, forcing $x=2$, $q=3$. The branch
+$r,x$ gives the bound $1+q^{v_q(r-x)}\le r-1$.
+Now $k\mid(q-1)/\lambda$ by descent. This again forces
+$k\mid(x-1)/\lambda$, a contradiction.
+
+\paragraph{The second largest prime for four factors.}
+Let $m=xyqr$, $x<y<q<r$. We bound the multiplicity at $q$
+by a number strictly less than $r$. If there is a singleton,
+use $b_0-1\le q-2$. For $r\equiv1\bmod q$ the branch $x,xr$
+gives the bound $3+(r-1)/2<r$, since $r\ge 2q+1$.
+Assume neither condition holds. Consider the residues
+$T=\{1,x,y,xy\}$ modulo $q$ counted with multiplicity.
+If all are distinct then $T=rT$, so the order of $r$ is two
+or four. Thus $T=-T$, which requires $xy=-1$ and $y=-x$.
+This would give $x^2=1$, impossible.
+
+Hence $xy=1$ modulo $q$. Since both $x$ and $y$ recur, we have
+\[
+ r\in\{1,x,x^2\}\cap\{1,y,y^2\}\quad\bmod q .
+\]
+If $r=x^2=y^2$ then $r\equiv-1\bmod q$.
+The branch $1,xy$ gives the bound $3+q<r$ since
+$xy<q^2$ and $r\ge2q-1$. The remaining possibility, interchanging
+$x,y$ if needed, is $r\equiv x$ where $x$ has order three and
+$y\equiv x^2$. Here $x\ne2$ since otherwise $q=7$ and $y=4$.
+So $r\ge2q+x>2q+2$. The three residue classes are represented by
+\[
+ \{1,xy,ry\},\qquad \{x,r,rxy\},\qquad \{y,rx\}.
+\]
+If $r\not\equiv x\bmod q^2$, the choice $z=r$ gives the bound
+$2+2q$, because $xy\not\equiv1\bmod q^2$. If instead
+$r\equiv x\bmod q^2$, the last class gives the bound $2+q$,
+since $x^2,y$ are unequal positive integers below $q^2$.
+This proves the required bound and gives $k\mid(q-1)/\lambda$.
+
+\paragraph{The second smallest prime.}
+Now $k<q$ and $k>y$. For $q=5$ one has $x=2$, $y=3$, $\lambda=1$
+and $D$ odd, so $k\mid4$ is impossible. Let $q\ge7$.
+At the prime $y$, take the branch $z=r$ for the divisors
+of $xqr$. By the last bound of Lemma~\ref{digits} the multiplicity
+is at most the sum of the $y$-parts $y^{v_y(a)}$ of the seven integers
+\[
+ r-1,\quad r-x,\quad r-q,\quad |r-xq|,\quad x-1,\quad q-1,\quad xq-1.
+\]
+This sum is less than $qr$, as follows.
+\begin{itemize}
+\item If $r\le y^2$, only the fourth and seventh entries can
+have $y$-part larger than $y$, and that part is at most $y^2$
+since $xq<y^3$. They cannot both be divisible by $y^2$
+as then $y^2\mid r-1$. The fifth part is one, giving at most
+$y^2+5y+1<(y+2)(y+4)\le qr$.
+\item If $q\le y^2<r$, the fourth and seventh entries have
+$y$-part less than $r$, since either the entry is smaller than $r$
+or it is below $y^3$ with $y$-part at most $y^2$. Thus the sum
+is at most $6r+1<qr$.
+\item If $q>y^2$, bounding the entries directly gives less than
+$(5+2x)r\le(3+2y)r<qr$, since $y\ge3$ and $q>y^2$.
+\end{itemize}
+The descent now gives $k\mid(y-1)/\lambda$ contrary to $k>y$.
+\end{proof}
+
+
+\section{A supply of fixed points at the largest prime}\label{fixed}
+Write $h=h_r$, $E=E_r$, $M=m/r$ and $g=g_r$.
+In particular $h+D/r>D$ and $g$ is conjugate to $g^r$.
+In the case of three or more primes, $E\ge5$ since
+$\lambda$ divides one less than the smallest prime.
+We need a quantitative version of the simple-root argument
+to exclude product actions. This step is unnecessary when the
+unit reduction is separable, since then Jones's cycle theorem
+\cite{Jones} applies directly.
+
+\begin{lemma}\label{many}
+For $M>1$ other than $6$ and $30$, at least $E/21$ points are
+fixed by $g$.
+\end{lemma}
+\begin{proof}
+A simple nonzero root in the reduction gives a fixed point.
+The proof of Section~\ref{val} gives at least
+$(M+1-2M/l)/\lambda$ such roots for the least prime $l\mid M$.
+This suffices for odd $M$. For $M=2$ it also suffices.
+Thus take $M=2N$ with $N>1$ odd and $\lambda=1$.
+In characteristic $r$ write
+\[
+ U_M=a(X^N-2X^{2N})+B,\qquad a=\mu(N)N.
+\]
+If $l$ is now the least prime of $N$, then $\deg B=2N/l$.
+The letter $B$ in this proof denotes only this polynomial.
+Eliminating the leading term gives
+\[
+ (X\,d/dX-2N)U_M=-aN(X^N-P),\qquad
+ P=\frac{XB'-2NB}{aN}.
+\]
+The sum of excess multiplicities away from zero is at most the
+degree of $\gcd(U_M,X^N-P)$ minus one. This gcd divides the
+remainder of
+\[
+ Q=B+aP-2aP^2\quad\text{modulo }X^N-P .
+\]
+For $l\ge5$, $P$ has degree $2N/l$ since $r>l$. Hence the
+remainder has degree $4N/l\le4N/5$ and is nonzero.
+
+Let $3\mid N$ and $N\ne3,15$. The exponents of $P$ are divisors
+of $2N$ at most $2N/3$, among which the only possibilities at
+least $N/3$ are $2N/3,2N/5,N/3$. Thus in $Q$ the only possible
+degrees at least $N$ are $4N/3,16N/15,N$.
+After replacing $X^N$ by $P$, only the degree $N$ may still
+need reduction, coming from $N/3+2N/3$. Every other resulting
+degree is at most $20N/21$. Indeed the largest sum strictly
+below $N$ of two allowed exponents is at most
+$2N/3+2N/7$, and the new shift $N/15$ also respects this bound.
+
+We check that this remainder is nonzero. Its polynomial expression
+is $Q+(c+T)(P-X^N)$, where $c$ is a scalar and $T$ is supported
+in degrees $N/3$ and possibly $N/15$ when $5\mid N$.
+Both allowed degrees are greater than four, since $N$ is odd
+squarefree and $N=3,15$ were excluded. Put $z=1-2N$. In degrees
+$1,2,3,4$ the coefficients of $B$ are $1,-2,-3,0$, and the
+coefficient of $P$ in degree $i$ is that of $B$ times
+$(i-2N)/(aN)$. Successive vanishing of the four coefficients
+of the remainder gives
+\[
+ (a+c)z=-aN,\qquad aN^2=z^3,\qquad
+ 7z+4=0,\qquad z^2+2z-2=0.
+\]
+Here $z\ne0$ by the first equality. The last two force $r=23$
+since $r>3$ and $49(z^2+2z-2)=-138$ at $z=-4/7$.
+But then $z/N=-8/11$ is impossible by $a=\pm N$ and
+$23\nmid8^3\pm11^3$. This proves nonvanishing.
+
+The excess multiplicities thus sum to at most $20N/21-1$.
+There are at least $2N-1-2(20N/21-1)>E/21$ simple nonzero
+roots, as asserted.
+\end{proof}
+
+\section{Why primitivity suffices}\label{prim}
+In this section assume $G$ primitive. We prove $A_D\le G$ for
+every composite $m$. The discriminant then gives $G$.
+
+\subsection{Two prime factors}
+Let $m=pq$, $p<q$, $a=(q-1)/\lambda$, $b=(p-1)/\lambda$.
+Then $D=pa+b=qb+a$ and $G$ contains a $pa$-cycle fixing
+the other $b$ letters, since the unit reduction at $q$
+is separable. It also has order divisible by $q$ from $h_p=qb$.
+For $b\ge3$ we are done by Jones \cite[Theorem 1.2]{Jones}.
+If $b=1$, then $q>D/2$, so we have a $q$-cycle and are done
+again unless $a=2$. At $a=2$, Jones's two-fixed-point case
+requires $D-1=2p$ to be a power of two, and $G$ to contain
+$\PGL_2(2p)$ in its natural action. This forces $p=2$ and hence
+already $A_5$.
+
+For $b=2$ the same two-fixed-point case requires $s=D-1=pa+1$
+a power of two with $G\le\PG_2(s)$. This is impossible since
+$q$ divides none of $s-1=pa$, $s$, $s+1=D$, or $\log_2 s$.
+Indeed $a<q$ and $s=2q+a-1<3q<2^q$ since $q\ge5$.
+
+\subsection{Three or more prime factors}
+We use the classification of Guest, Morris, Praeger and Spiga
+\cite[Theorem 1.3 and Tables 2 and 6]{GMPS}, applicable since
+\[
+ |g|\ge h>(1-1/r)D\ge4D/5.
+\]
+Here $D\ge29$. For clarity, if $D\le130$, the possible degrees
+for at least three primes are
+\[
+ 29,41,52,65,69,77,82,97,101,109,113,115,127,129 .
+\]
+One obtains the list by taking $p<q<r$, $qr<130$ and evaluating
+$(pqr-1)/\gcd(p-1,q-1,r-1)$, since $D>m/p$ and a product
+of at least three primes larger than $p$ is at least $105$.
+For four primes the least possible degree is $209$, since
+an even product has $\lambda=1$ and an odd one gives
+$D>5\cdot7\cdot11$. The only exceptional nonproduct action
+in the cited tables at the listed degrees has degree $52$
+and socle $\operatorname{PSL}_3(3)$. It would correspond to
+$m=3\cdot5\cdot7$ and $h=45$, whereas even the automorphism
+group of that simple group has order $2\cdot5616$, prime to five.
+The exceptional diagonal degree $60$ does not occur either.
+We examine the families in the classification.
+
+\paragraph{Product actions.}
+Suppose the group acts on $b\ge2$ coordinates with alphabet
+size $z\ge5$, so it embeds in $S_z\wr S_b$ in product action.
+The element $g$ cannot permute the coordinates nontrivially.
+Indeed on a cycle of $a\ge2$ coordinates it acts after relabeling
+as cyclic shift with one alphabet permutation on passage through
+the last coordinate. A projected orbit has size at most
+$a(z/j)^j$ if the letters meet $j\le a$ distinct cycles of that
+permutation, by bounding their lcm by their product. This is at most
+$z^a/2$, by using $a/z^{a-1}\le2/5$ for $j=1$ and, for $j\ge2$,
+$a/(j^j z^{a-j})\le j^{1-j}\le1/2$.
+Such an orbit cannot project from an orbit of size $h>4D/5$.
+
+Thus $g$ acts separately in each coordinate. Let $x_i$ be the
+fraction of the alphabet covered by the cycle in coordinate $i$
+projected from the long orbit. Then $\prod x_i\ge h/D$ and the
+fixed fraction of $g$ is at most
+\[
+ \prod (1-x_i)\le(1-\sqrt{h/D})^2
+   =\frac{(E/D)^2}{(1+\sqrt{h/D})^2},
+\]
+using just the first two coordinates. For $r\ge7$ this is less
+than $E/(21D)$, contrary to Lemma~\ref{many} when it applies.
+For $M=6,30$ (including $r=5$ if possible), there is at least
+one fixed point, so $h/D\le(1-1/z)^2$. As $h/D>1-1/r$ this
+forces $z\ge2r$, whence $D\ge4r^2$. Only $M=30,r=7$ can remain,
+and $209=11\cdot19$ is not a proper power.
+
+\paragraph{Actions on subsets.}
+Consider $\operatorname{Alt}(z)$ on the $a$-subsets of a $z$-set
+with $2\le a\le z/2$. Since $D\ge29$, $z\ge7$, and we can take
+the ambient group to be $S_z$ acting on the subsets. Indeed
+automorphisms of $\operatorname{Alt}(z)$ for $z\ge7$ come from
+$S_z$. For $2a=z$ the complementary pairs are characterized by
+having the same stabilizer in the socle and would be an invariant
+partition. For $2a<z$ the only subset fixed by the stabilizer in
+the socle is the given one, so the centralizer in $S_D$ is trivial.
+If a subset meets $j$ cycles of the underlying
+permutation, its orbit has length at most $(z/j)^j$. For $j=1$
+this is at most $2D/(z-1)$. Otherwise
+\[
+ \frac{(z/j)^j}{\binom za}
+ \le \frac{(z/j)^j}{\binom zj}
+ \le \frac{2^j}{\binom{2j}j}\le\frac23.
+\]
+The second ratio decreases with $z\ge2j$ by the product formula.
+This excludes all the subset actions except single letters.
+
+\paragraph{Affine actions.}
+Suppose $D=\ell^d$ and the action lies in $\AGL_d(\ell)$,
+with $\ell$ prime. Take a fixed point of $g$ as origin, and
+regard $g$ as a linear transformation. A vector on the long
+orbit is cyclic, since a proper invariant subspace has size at
+most $D/2$. Thus the module is $\F_\ell[T]/(H)$ with $g$ acting
+by multiplication by $T$. Every generator has the same orbit
+length $h$ so all generators lie on the long orbit.
+For each irreducible divisor of $H$ of degree $a$, the quotient
+$\F_{\ell^a}$ sees every nonzero element, since reduction is
+surjective on units. Its zero fiber misses the orbit, hence
+$\ell^a>r$. The eigenvalue in this quotient has order $\ell^a-1$.
+Two distinct irreducible divisors of the same degree are impossible
+since the orbit could not be transitive on the product of their nonzero
+sets. By \eqref{Frob} the linear parts of $g$ and $g^r$ are similar.
+The order of $g$ is prime to $r$, so taking $r$th powers preserves
+the degree of each eigenvalue. Consequently
+\[
+ r\equiv\ell^i\bmod(\ell^a-1)\qquad(0\le i<a).
+\]
+But $\ell^a-1>r$ since $r\nmid |g|$, and $\ell\ne r$ since
+$r\nmid D$. This is impossible.
+
+
+\paragraph{Projective actions.}
+It remains to exclude a projective point or hyperplane action
+with socle $\operatorname{PSL}_d(s)$ and $D=(s^d-1)/(s-1)$,
+$s=\ell^a$. In the dual coordinates if needed the ambient group
+is $\PG_d(s)$ by the usual projective action and its normalizer.
+For $d\ge3$ this also follows by recovering the lines as the
+span of two points, the smaller nontrivial orbit together with
+the two fixed points of their pointwise stabilizer in the socle,
+and applying the fundamental theorem of projective geometry.
+For $d=2$ use the standard automorphism group of
+$\operatorname{PSL}_2(s)$ \cite{Jones,GMPS}.
+Notice that $\ell\ne r$ since otherwise $D\equiv1\bmod r$
+and $\lambda D=m-1$ forces $\lambda\equiv-1\bmod r$, impossible
+as $\lambda<r-1$.
+
+First $g$ itself must be projectively linear. If its field
+automorphism has order $e>1$, put $s=t^e$. A matrix representing
+$g^e$ is the product of the $e$ successive field conjugates of
+a matrix representing $g$. The field automorphism shifts these
+cyclically, hence gives a similar matrix. Its invariant factors
+are therefore over $\F_t$ and rational canonical form gives
+$|g|\le e(t^d-1)/(t-1)$ by \cite[Corollary 2.7]{GMPS}.
+This is less than $4D/5$. To check the bound, for $d\ge3$ and
+$e=2$ the ratio to $D$ is $2(t+1)/(t^d+1)\le2/3$.
+For $d\ge3$, $e\ge3$ it is at most $2e/2^{(e-1)(d-1)}$.
+For $d=2$ use $e(t+1)/(t^e+1)$ and $t^e\ge28$.
+
+Take a linear representative of $g$. As in the affine case it
+gives a cyclic module $\F_s[T]/(H)$, since a proper projective
+subspace cannot contain the long orbit. The generators, modulo
+scalars, again form exactly one orbit. In particular $T$
+generates the unit group modulo scalars. For any irreducible
+factor of degree $j$ the projective points represented by vectors
+zero in the corresponding quotient are outside that orbit, giving
+\[
+ \frac{s^{d-j}-1}{s^d-1}\le E/D<1/r .
+\]
+A fixed point supplies a linear factor. For $j=1$ the last
+inequality gives $r<s+(s-1)/(s^{d-1}-1)\le s+1$, so $s>r$.
+
+The polynomial $H$ has at most two distinct irreducible factors.
+With three, the units modulo scalars already have a quotient
+isomorphic to two copies of $\F_s^\times$, obtained by dividing
+by the value at a linear factor and taking norms on the other two.
+This contradicts cyclicity. If there is an irreducible factor
+of degree $j>1$, choose its eigenvalue $\alpha$ and let $\beta$
+be the unique eigenvalue in $\F_s$. The ratio $\alpha/\beta$
+has order $s^j-1$ by projection of the units modulo scalars.
+Conjugacy \eqref{Frob} now forces
+$r\equiv\ell^i\bmod(s^j-1)$ for some $0\le i<aj$.
+Indeed a semilinear conjugator acts on the spectrum by a power
+of the $\ell$-Frobenius up to a common scalar, the linear
+eigenvalue must correspond to itself under these operations,
+and the remaining eigenvalues are the $s$-Frobenius conjugates
+of $\alpha$. The congruence is impossible as $s>r$,
+$j\ge2$ and $\ell\ne r$.
+
+All factors are therefore linear. If $H$ has just one distinct
+factor then the complement of the generator orbit is a
+hyperplane. The units modulo scalars have order $s^{d-1}$ but
+exponent at most $\ell^{\lceil\log_\ell d\rceil}$, by taking
+powers of one plus a nilpotent. Equality of the two, since the
+group is cyclic, would force $d=2$ and $s=\ell$ for $s>5$.
+Indeed for $\ell=2$ one has $a\ge3$, and for odd $\ell$ and
+$d\ge3$ one has $\ell^{d-2}\ge d$. The case $d=2$ has $E=1$.
+
+Finally, if there are two linear factors with eigenvalues
+$\alpha,\beta$, the ratio $\alpha/\beta$ has order $s-1$.
+If the multiplicities agree and are both at least two, the
+two independent classes of first-order nilpotents already give
+a noncyclic quotient $\F_s^+\times\F_s^+$, by taking the
+linear coefficient divided by the constant coefficient in each
+local coordinate. Multiplicities both one give $E=2$.
+Otherwise the multiplicities distinguish the eigenvalues and
+\eqref{Frob} forces $r\equiv \ell^i\bmod(s-1)$ for $0\le i<a$.
+Since $s>r$ and $r\nmid |g|$, this too is impossible.
+Thus the only family left is the natural alternating action,
+proving the assertion.
+
+\section{Independence of the relative rotations}\label{rad}
+Suppose $D\ge5$ and $A_D\le G$. Put $L$ equal to the splitting
+field of $f$ and $T=L(\zeta_w)$. Let the roots be $y_1,\ldots,y_D$.
+The maximal abelian subfield of $L$ is $\Q(\sqrt\Delta)$ and
+$\Gal(T/A)=A_D$, by perfection of $A_D$. Hence
+$\Gal(T/\Q)$ consists of the pairs $(\sigma,v)$ compatible on
+$\sqrt\Delta,\zeta_w$, of order $|G|\varphi(w)/\kappa$.
+
+\begin{lemma}\label{ratio}
+For any prime $l\mid w$, no ratio $y_i/y_j$ with $i\ne j$
+is an $l$th power in $T$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Double transitivity gives all such ratios.
+We descend first to $L$. The group $\Gal(T/L)$ is central in
+$\Gal(T/\Q)$, since restriction embeds the latter into the product
+of $G$ with an abelian group. If $\zeta_l\notin L$, choose an
+element of $\Gal(T/L)$ acting nontrivially on $\mu_l$. It fixes
+a unique $l$th root of each ratio because its affine action
+on the $l$ choices has multiplier different from one. The fixed
+choice is invariant under all of $\Gal(T/L)$.
+If $\zeta_l\in L$, the quotient of an $l$th root by its transform
+under $\Gal(T/L)$ is a character independent of the choice.
+It is the same character for every ordered pair, by conjugating
+with $A_D=\Gal(T/A)$ which fixes $\zeta_l$. The identity
+$(y_i/y_j)(y_j/y_k)=y_i/y_k$ forces the character to be trivial.
+
+Thus all the ratios are $l$th powers in $L$. They descend further
+to the corresponding fields $K_{ij}=\Q(y_i,y_j)$. Indeed the
+subgroup $A_{D-2}$ in the ordered pair stabilizer fixes a chosen
+radical if $\zeta_l$ is in $L$ and $A_{D-2}$ has no character
+to $\mu_l$. We give the details, including the smallest degree.
+For $l=2$, a nontrivial sign character of the ordered pair
+stabilizer is possible only for $G=S_D$ and must be its sign.
+If it occurs for one pair it occurs for all pairs, and restricting
+to a stabilizer of three letters contradicts the same triple
+identity as above. For odd $l$, if $\zeta_l\notin L$ the choice
+in $L$ is unique, so fixed by the pair stabilizer. Otherwise
+$l=3$ and $G=S_D$, with $\zeta_3$ generating the sign field.
+For $D\ge7$, perfection of $A_{D-2}$ makes every such radical
+fixed by $A_{D-2}$. A norm down an extension of degree at most
+two now gives the cube in $K_{ij}$. The only smaller possible
+degree here is $D=5$ at $m=6$. Indeed for $m=pq$ with $p<q$ we have
+$D\ge q+(q-1)/\lambda>q$, and $q=5$ gives at least seven.
+At $m=6$ direct evaluation gives
+$\Delta=-2^4\cdot3^3\cdot37087$, which has square class
+different from $-3$ since $192^2<37087<193^2$.
+
+Finally work locally at $r$. The long Eisenstein factor generates,
+by any one of its roots, a totally ramified extension of degree
+$h_r$. The reduction has a simple nonzero root by Section~\ref{val},
+so another root lies in an unramified extension. The compositum
+has ramification index $h_r$. The corresponding ratio has
+normalized valuation one there, impossible for an $l$th power
+even in this compositum.
+\end{proof}
+
+
+\begin{proof}[Proof of the action formula]
+For each $i$ let $x_i$ be a fixed $w$th root of $y_i$.
+The splitting field $M=T(x_1,\ldots,x_D)$ contains all roots of unity
+of order $w$ by division in any block. Its group acts on
+$\zeta_w^j x_i$ by \eqref{action}. Over $T$ its translations
+are a submodule $V$ of $(\Z/w\Z)^D$, invariant under $G$ by
+conjugation, since scalar units also preserve $V$.
+
+For $D\ge5$, $V$ contains the entire module of vectors of sum
+zero. For each $l^a\parallel w$, a vector of $V$ has two entries
+unequal modulo $l$, by Lemma~\ref{ratio}, since otherwise
+$(x_i/x_j)^{w/l}$ would be fixed over $T$ for every pair.
+Subtracting its translate by a three-cycle on these positions
+and a third gives a vector supported on at most three positions
+with a unit coordinate modulo $l$. Subtract its translate by
+another three-cycle using that position and two outside the
+support. This produces a unit multiple of a pair difference
+modulo $l^a$. Double transitivity and the Chinese remainder
+theorem give the claim. For $D=1$ this claim is empty and
+the notation $L=\Q$, $T=A=\Q(\zeta_w)$ still applies.
+
+Set $z=\prod_i x_i$, so $z^w=C$. The action on $z$ records the
+sum of translations. If $j\mid w$ and $z^{w/j}\in T$, this
+element belongs to $A$ since its quotient under $\Gal(T/A)$ gives
+a character to $\mu_j$ of a perfect group. Thus its field is
+abelian over $\Q$. Since $|C|=m$ is squarefree, $X^j-C$ is
+Eisenstein at each prime dividing $m$. For $j>2$ it cannot
+give an abelian radical here. Indeed after adjoining
+$\zeta_{2j}$ we would obtain the real $j$th root of $m$ in
+an abelian extension, though this real number has a nonreal
+conjugate. Consequently the largest possible $j$ is precisely
+$J$. The subgroup acting on $z$ over $T$ is cyclic of order
+$w/J$, since its order is the least positive $b$ with $z^b\in T$.
+It follows that $|V|=w^D/J$.
+
+For $J=2$ the expression $z^{w/2}=\pm\sqrt C$ gives exactly
+the sign constraint in Theorem~\ref{main}. Every compatible pair
+lifts, and the number of vectors allowed by that constraint is
+$w^D/J$. We have therefore obtained the entire group.
+\end{proof}
+
+\section{An exact test and the remaining block calculation}\label{smaller}
+
+This section gives a finite rule for arbitrary prime support.
+It also separates the question of computing each group from
+the stronger question whether all the base actions are primitive.
+
+\subsection{Testing in a single root field}
+Let $K=\Q(\alpha)$ for a root of $f$. One can first sieve
+the divisors $k$ of $D$ by the inequalities of Theorem~\ref{main}
+and the following entirely rational test. For each $p\mid m$
+let $L_p$ be the minimum of the left bound of Lemma~\ref{digits}
+on the exponents $d\mid m/p$, using every branch $z$.
+There must be $t_p$ satisfying \eqref{tcond}, with $t_r<B$,
+and, for every $p\mid m$,
+\[
+ h_p=kt_p\quad\text{or}\quad t_p\le L_p.
+\]
+There is a second useful inequality. For each positive power
+$P=p^a\le t_p$, partition $S=\{d:d\mid m/p\}$ into its nonempty
+residue classes $S_i$ modulo $P$. Then
+\begin{equation}\label{width}
+ \lambda(kt_p-h_p)
+ \ \le\ L_p\min_i\frac{\max S_i-\min S_i}{P}.
+\end{equation}
+Indeed, the $kt_p-h_p$ unit roots in the blocks met by the long
+orbit all have residue multiplicity at least $t_p$. Each such
+residue gives $\lambda$ distinct nonzero roots of $U_M$ with
+the same multiplicity, via the substitution $Y=X^{-\lambda}$.
+If $\xi$ is any one of the latter roots, then $U_M$ vanishes
+modulo $(X-\xi)^P=X^P-\xi^P$ in characteristic $p$. Consequently
+each sum $\sum_{d\in S_i}\mu(d)dX^d$ vanishes at $\xi$ separately.
+After removing a monomial it is a nonzero polynomial in $X^P$
+of degree $(\max S_i-\min S_i)/P$ in that variable. The map
+$\xi\mapsto\xi^P$ is injective, and multiplicity is at most $L_p$,
+which proves \eqref{width}. If the sieve leaves nothing, use
+the primitive formula.
+
+\begin{cor}\label{finite}
+For every composite squarefree $m\le10^8$ the base group contains
+$A_D$. In particular the closed formula covers all positive $u$
+simultaneously for every such $m$.
+\end{cor}
+\begin{proof}
+By Proposition~\ref{primitive4} it remains to check supports of
+size at least five. A reproducible integer verification is given
+in \texttt{verify\_necklace.py}. The counts by support size are
+\[
+\begin{array}{c|rrrr}
+ \#\{p:p\mid m\}&5&6&7&8\\ \hline
+ \text{tested}&3\,884\,936&605\,939&38\,186&516\\
+ \text{surviving}&0&0&0&0
+\end{array}
+\]
+To reproduce the enumeration, append increasing primes recursively
+while the product can still be at most $10^8$, bounding each
+remaining prime below by the candidate prime. The largest prime
+is at most $10^8/210$ since the four smallest primes have product
+$210$. The function \texttt{digits} minimizes the first bound of
+Lemma~\ref{digits} recursively by partitioning modulo $p$ and
+dividing out that digit. When $L_r<r$ the program starts with
+$k\mid(r-1)/\lambda$ and successively applies the descent preceding
+Proposition~\ref{primitive4} until the strict inequality there
+fails. Otherwise it enumerates all admissible divisors of $D$.
+In either case, for each remaining $k$ and $p$ with $k\nmid h_p$,
+it tests every integer $t_p$ allowed by \eqref{tcond}, $t_r<B$,
+$t_p\le L_p$ and \eqref{width}. Thus every possible block size
+would have survived. The result follows from Section~\ref{prim}.
+\end{proof}
+
+When the sieve is inconclusive, factor $f$ into monic irreducibles over $K$.
+For each product $Q$ of these factors containing $Y-\alpha$
+and of a surviving degree $k$, let $K_0$ be the field generated
+over $\Q$ by its coefficients. Retain $Q$ exactly when
+$[K:K_0]=k$. For this degree test, use rational linear algebra
+starting with $1$ and enlarging the span by multiplication by the
+coefficients until it stops growing. The test is necessary and
+sufficient for the roots of $Q$ to be a block. Indeed, if they
+form a block containing $\alpha$, the point stabilizer preserves
+the block, so its polynomial has coefficients in $K$.
+The subgroup fixing those coefficients is the setwise block
+stabilizer, giving the claimed index. Conversely the degree
+condition says that $Q$ is the minimal polynomial of $\alpha$
+over $K_0$, so its root set is one fiber of restriction of
+embeddings. Hence if no $Q$ survives, use the primitive formula.
+
+\subsection{A two-stage group calculation}
+For any surviving $Q$ put $B=D/k$. The following prescription
+gives the permutation group by joint field operations and rational
+tests, including any intersections of the conjugate fields.
+Each equation used to adjoin conjugates has degree at most
+\[
+ \max(B,k)\le D/(s+1)
+\]
+for the second smallest prime $s$ of $m$. The initial test in
+the single field $K$ has already been completed.
+\begin{enumerate}
+\item Express $K_0=\Q(\theta)$ by a primitive element, for
+example by enumerating integral combinations of the coefficients
+of $Q$ and testing for degree $B$. Adjoin all the roots $\theta_i$
+of its minimal polynomial and form the conjugate degree-$k$
+polynomials $Q_i$ by substituting $\theta_i$ in the coefficient
+expressions. Adjoin all their roots $\alpha_{ij}$, $1\le j\le k$.
+The field so constructed is $L$, since $\theta_i$ are functions
+of the sets of roots of $Q_i$ and $\prod_i Q_i=f$.
+Each step can adjoin one root by factoring over the current field.
+\item Let $a$ be the ordered list of the $\theta_i$ and
+$\alpha_{ij}$. Starting with $1$, choose a basis $M_1(a)=1,
+M_2(a),\ldots,M_H(a)$ of monomials by adjoining independent
+products of previously chosen monomials with individual entries
+of $a$. Record the rational structure constants
+\[
+ a_t M_i(a)=\sum_j c_{tij} M_j(a).
+\]
+For each $\sigma\in S_B$ and $\pi_1,\ldots,\pi_B\in S_k$
+form $a'$ by the replacements
+$\theta_i\mapsto\theta_{\sigma i}$,
+$\alpha_{ij}\mapsto\alpha_{\sigma i,\pi_i(j)}$.
+Take exactly the tuples for which
+\[
+ a'_t M_i(a')=\sum_j c_{tij}M_j(a')\qquad\text{for every }t,i .
+\]
+This gives $G$, of order $H$. Indeed the linear map
+$M_i(a)\mapsto M_i(a')$ is then unital and intertwines
+multiplication by all generators, so it is a field homomorphism
+and therefore an automorphism. Conversely all automorphisms
+give such tuples because they permute the blocks. Enumeration
+may be large, but does not require guessing any transitive group.
+\end{enumerate}
+
+\subsection{Recovering all rotations}
+For a direct test at a specified $w$, put $T=L(\zeta_w)$.
+The same structure-constant test on the generators of $L$
+together with $\zeta_w$ gives all compatible pairs $(\sigma,v)$
+in $\Gal(T/\Q)$. List the roots of $f$ as $y_i$, now indexing
+the preceding pairs of labels by single indices.
+Use the subgroup of $(\Z/w\Z)^D$ given by
+\[
+ R=\left\{e:\prod_i y_i^{e_i}\in T^{\times w}\right\}.
+\]
+Each test is extraction of one radical in the known field $T$.
+Use representatives $0\le e_i<w$ and compatible $w$th roots
+$x_i$ of $y_i$, and write $r_e=\prod_i x_i^{e_i}\in T$ for
+$e\in R$. These values may be identified by factoring
+$Z^w-\prod_i y_i^{e_i}$ in $T$ and isolating its distinct roots
+under a complex embedding, with fixed choices of the arguments
+of the $x_i$. Refining isolating intervals suffices since only
+finitely many distinct values have to be separated.
+For $\gamma=(\sigma,v)\in\Gal(T/\Q)$ use exactly the lifts
+\eqref{action} satisfying
+\begin{equation}\label{lifts}
+ \zeta_w^{\sum e_i b_i}=\gamma(r_e)/r_{\sigma e}
+ \qquad(e\in R),\qquad (\sigma e)_{\sigma i}=e_i.
+\end{equation}
+The order is $[T:\Q]w^D/|R|$. Indeed the translations have
+annihilator $R$ under the perfect dot-product pairing, since
+a product of the $x_i$ lies in $T$ precisely when fixed by the
+translations. Taking annihilators again determines the translations.
+Every $\gamma$ has a lift and applying it to each $r_e$ proves
+\eqref{lifts}, whose solutions are exactly the corresponding coset.
+
+There is also a uniform version independent of the power.
+Apply Theorem~1 of the companion article \cite{Power} to this
+$f,L,G$. Its finite table gives the affine congruences for every
+$w=\lambda u$ with the same data, and constants $C_d$ indexed
+by divisors of a fixed integer $D_0$ such that the order is
+$\varphi(w)w^\rho C_{\gcd(w,D_0)}$, where $\rho$ is the
+multiplicative rank of the $y_i$ modulo torsion. The direct
+rule \eqref{lifts} is independent of that result.
+This completes the proof of Theorem~\ref{main}.
+
+\section{A density-one result}
+\begin{theorem}
+For all but $o(X)$ positive integers $n\le X$, the base group at
+$m=\operatorname{rad}(n)$ contains $A_D$, so the closed formula
+in Theorem~\ref{main} applies simultaneously to all $u$.
+\end{theorem}
+\begin{proof}
+Choose $n$ uniformly up to $X$, with $X$ an integer. Put
+$y=(\log X)^8$, $L=\log\log X$, and consider primes $p>y$
+dividing $n$. With probability tending to one, for every such
+$p$ the exponent $1$ is alone in its residue class modulo $p$
+among the divisors of $m/p$. Indeed an exception requires
+$pd\mid n$ for some $d>1$ with $p\mid d-1$. Its probability is at most
+\[
+ \sum_{1<d\le X}\frac1d\sum_{\substack{p\mid d-1\\p>y}}\frac1p
+ \ll \frac{(\log X)^2}{y},
+\]
+by counting the distinct prime factors of $d-1$. On this event,
+Lemma~\ref{digits} gives $L_p\le p-2$, whereas any block system
+would have $t_p>B(1-1/p)\ge(p+1)(1-1/p)>p-1$.
+Consequently $k\lambda\mid p-1$ for every such $p$.
+
+We show that, with probability tending to one, these $p-1$ have
+gcd exactly two. Restrict to the primes in $I=(y,X^{1/3}]$.
+Their number dividing $n$ is at least $L/2$ with probability
+tending to one. In fact for any subset of these primes with
+reciprocal sum $S$, the count has expectation $S+O(X^{-2/3})$
+and second moment at most $S+S^2$, using divisibility by pairs.
+For the entire interval $S\sim L$ by Mertens' theorem, proving
+the assertion by Chebyshev's inequality. For any fixed odd prime
+$q$ or $q=4$, the primes in $I$ outside $1\bmod q$ have reciprocal
+sum asymptotic to $(1-1/\varphi(q))L$ by the prime number theorem
+in fixed progressions and partial summation. Thus the chance
+that all the dividing primes in $I$ are $1\bmod q$ tends to zero.
+
+To pass to varying $q$, let $S_q$ denote the reciprocal sum in
+$I$ for the class $1\bmod q$. The probability that at least
+$L/2$ such primes divide $n$ is $O(S_q^2/L^2)$, by counting
+ordered pairs of distinct divisors. For odd primes $q\le\sqrt y$,
+Brun--Titchmarsh \cite{MV} gives
+$\pi(t;q,1)\ll t/(q\log t)$ for $t\ge y$, since
+$\log(t/q)\ge(\log t)/2$. Partial summation gives $S_q\ll L/q$.
+For $q>\sqrt y$ summing over all integers $1+jq$ with $j\ge1$
+up to $X$ gives $S_q\ll(\log X)/q$. Thus for fixed $H>4$
+the combined probability over primes $q>H$ is at most
+\[
+ O\left(\frac1H+\frac{(\log X)^2}{L^2\sqrt y}\right).
+\]
+First letting $X$ and then $H$ tend to infinity proves the gcd
+claim, since any larger gcd would have an odd prime divisor or
+be divisible by four. This is incompatible with $k>s\ge3$.
+Section~\ref{prim} completes the proof.
+\end{proof}
+
+\section{Specializations}
+\paragraph{Semiprime indices.}
+For $m=pq$, $p<q$, put $a=(q-1)/\lambda$ and
+$b=(p-1)/\lambda$ as before. Several cases require no
+discriminant calculation. We have $G=S_D$ whenever any of
+the following conditions holds.
+\[
+ p=2,\qquad 2\mid a,\qquad
+ (2\mid b\ \text{and}\ p\nmid a),\qquad 4\mid D .
+\]
+Indeed in the first two cases the $pa$-cycle at $q$ is odd.
+In the third case the unit reduction at $p$ is the separable
+binomial $Y^a-q$, so the $qb$-cycle at $p$ is odd. In the
+last case we may take $p$ odd, whence $a,b$ are both odd by
+coprimality. The polynomial
+\[
+ f(Y)=Y^D-pY^{pa}-qY^{qb}+pq
+\]
+is positive on the negative axis and at zero, whereas
+$f(p^{1/b})=pq-qp^q<0$. Descartes' rule gives exactly two
+positive roots. Thus complex conjugation acts by $D/2-1$
+transpositions, an odd number. In particular $G=S_D$ for all
+$m=2q$ and for $m=3q$ with $q\not\equiv7\bmod8$.
+
+\paragraph{Two independent quadratic conditions.}
+For $m=6$ and arbitrary $u=w$ one has $G=S_5$, $C=-6$
+and $\Delta=-2^4\cdot3^3\cdot37087$. The integer $37087$
+is prime by trial division through $192$. The conductors of
+the three quadratic fields belonging to $\Delta,C,C\Delta$
+are $12\cdot37087$, $24$, $8\cdot37087$, respectively. Thus
+\[
+ \kappa=2\ \Longleftrightarrow\ 12\cdot37087\mid w,
+ \qquad
+ J=2\ \Longleftrightarrow\ 24\mid w\ \text{or}\ 8\cdot37087\mid w .
+\]
+All four pairs of values of $\kappa,J$ occur, as seen by taking
+$w$ equal to $1$, $24$, $12\cdot37087$, $24\cdot37087$.
+For derivatives of necklace polynomials themselves at indices
+$n=2^a3^b$ with $a,b\ge1$, one has $w=n/6$, hence $\kappa=1$.
+The group order on the nonzero roots is then
+$120\,\varphi(w) w^5$ divided by two exactly when $144\mid n$.
+In that case the action on $\sqrt{-6}\in\Q(\zeta_w)$ determines
+the parity of the sum of the five translations.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{Atlas}
+K.-H.~Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-whole-families/necklace-derivative-strong-irreducibility.html}{Every necklace derivative residual is strongly irreducible},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026, Theorem~1.
+\bibitem{Dim}
+V.~Dimitrov, \emph{A proof
+of the Schinzel--Zassenhaus conjecture on polynomials},
+\href{https://arxiv.org/abs/1912.12545}{arXiv:1912.12545}, Theorem~1.
+\bibitem{GMPS}
+S.~Guest, J.~Morris, C.~E.~Praeger and P.~Spiga,
+\href{https://arxiv.org/abs/1301.5166}{On the maximum orders
+of elements of finite almost simple groups and primitive permutation
+groups}, \emph{Trans. Amer. Math. Soc.} \textbf{367} (2015),
+7665--7694. Numbering refers to arXiv:1301.5166v1.
+\bibitem{Jones}
+G.~A.~Jones, \href{https://arxiv.org/abs/1209.5169}{Primitive
+permutation groups containing a cycle}, \emph{Bull. Aust. Math. Soc.}
+\textbf{89} (2014), 159--165.
+\bibitem{Serre}
+J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics
+\textbf{67}, Springer, 1979.
+\bibitem{Power}
+\emph{Permutation groups throughout a power tower}, companion
+article in this collection, Theorem~1.
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan, \emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\end{thebibliography}
+\endgroup
+\end{document}
