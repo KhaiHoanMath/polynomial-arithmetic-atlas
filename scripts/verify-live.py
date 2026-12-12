@@ -92,11 +92,15 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
                if source.is_file() and "__pycache__" not in source.parts)
 REMOVED.append("scripts/continuation-editions.mjs")
 for directory in ("scripts/completed_families", "scripts/whole_families", "scripts/further_families", "scripts/uniform_families",
-                  "literature/manuscripts"):
+                  "scripts/family_groups", "scripts/family_classifications", "literature/manuscripts"):
     REMOVED.extend(source.relative_to(ROOT).as_posix()
                    for source in sorted((ROOT / directory).rglob("*"))
-                   if source.is_file() and "__pycache__" not in source.parts)
-REMOVED.extend(("scripts/completed-family-editions.mjs",
+                   if source.is_file() and "__pycache__" not in source.parts and "runs" not in source.parts)
+REMOVED.extend(("content/family-highlights.json", "content/family-organization-classifications.json",
+                "scripts/classification-chapters.json", "scripts/family-typography.mjs",
+                "content/family-typography.json", "scripts/check_taylor_extensions.py",
+                "scripts/check_legendre_extensions.py",
+                "scripts/completed-family-editions.mjs",
                 "scripts/whole-family-editions.mjs",
                 "scripts/whole-family-chapters.json",
                 "scripts/render-whole-family-manuscripts.py",

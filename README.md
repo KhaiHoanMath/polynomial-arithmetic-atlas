@@ -11,15 +11,14 @@ recorded in the entries.
 
 ## Read by polynomial family
 
-The current edition organizes **647 scoped catalogue records** into **247 family
-guides**, with **40 shared-method guides** and **637 proof notes**. The editorial
-split separates **92 mixed sources into 430 family and method notes**, with
-additional precise application notes where several families use one common
-argument. The record count and the independent mathematical status columns are
-unchanged; the larger note count reflects the new organization.
+The current edition organizes **658 scoped catalogue records** into **248 family
+guides**, with **50 shared methods** and **763 proof chapters**. Splitting
+**96 mixed sources into 447 family and method notes** preserves each argument
+once. Separate family applications give their own definitions, hypotheses and
+links to the common proof.
 
 - [Families and proofs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html): searchable family guides, exact scopes, current proofs, and earlier arguments.
-- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results): 73 selected results, covering whole families, finitely exceptional families, uniform classifications, and substantial subfamilies.
+- [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results): 123 selected results covering 98 whole families or whole-family questions, two theorems with finitely many exceptions, 18 uniform classifications and five substantial subfamilies.
 - [Family scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html): parameter fields, exceptions, irreducibility, and Galois conclusions in separate columns.
 
 Partial ranges, isolated finite certificates, and provisional claims remain in
@@ -31,6 +30,21 @@ The [organization guide](docs/family-organization.md) describes the data model
 and editorial rules. The [review](literature/reviews/2026-12-12-family-organization.md)
 records the mathematical scope checks and preservation tests. Earlier edition
 summaries below describe their own dated snapshots.
+
+## Family classifications · 12 December 2026
+
+The [comparison and proof review](literature/reviews/2026-12-12-classifications.md)
+maps both source lists to the published records. Their 22 and 16 entries
+overlap twice. Of the 36 distinct records, 23 already had a proved group in
+the earlier scope. The review distinguishes extensions from new determinations
+and records the changes in coefficient fields, parameters and actions.
+
+The [Hahn guide](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/hahn.html)
+separates the full bivariate irreducibility theorem from fixed-cutoff,
+centered and endpoint group calculations. The generic rational-composition
+chapters share a proof about Newton pencils. Each family checks the hypotheses
+in its own coordinates. The [finite calculations](scripts/family_classifications/README.md)
+include the arithmetic exceptions, witnesses and replay instructions.
 
 ## Further composition theorems and exact arithmetic exceptions
 
@@ -416,7 +430,7 @@ Four come from atlas proofs: Apéry's uniform dyadic transfer, Pasternack's sign
 folded moments, Bateman's divided-power Wronskian estimate and the constrained
 multiple-Hermite deformation.
 
-The [public review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/review.html#review-of-method-contributions)
+The [public review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/review-history.html#review-of-method-contributions)
 covers all 39 highlighted families. The detailed
 [editorial record](literature/reviews/2026-12-09-methods.md) gives the decisive
 literature comparisons and verification scope. A method highlight requires both
@@ -439,7 +453,7 @@ npm run check
 
 The public [named-polynomial section](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) contains the complete scoped catalogue, a contribution register and the authored proof notes of Khai-Hoan Nguyen-Dang. The contribution register distinguishes theorems, proposed results, independent proofs, corollaries and finite certificates, with source attribution.
 
-The current edition has 505 scoped family records and 130 proof chapters.
+The earlier snapshot contained 505 scoped family records and 130 proof chapters.
 
 Seven linked chapters treat [binomial truncations and derivatives](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/binomial-truncations-through-fifteen.html),
 geometric-sum pencils, both Shareshian–Wachs families, windmill independence

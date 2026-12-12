@@ -27,6 +27,56 @@ const visible=()=>[...d.querySelectorAll('[data-named-entry]')].filter(e=>!e.hid
 const set=(name,value)=>{form.elements.namedItem(name).value=value;form.dispatchEvent(new w.Event('change',{bubbles:true}));};
 const tick=()=>new Promise(resolve=>w.setTimeout(resolve,5));
 
+// textContent contains both the accessibility tree and painted glyphs. Read
+// each original TeX annotation once, reconstruct its exact delimiters, and
+// require every remaining character (especially < and >) to survive parsing.
+function sourceText(cell){
+ const copy=cell.cloneNode(true);
+ for(const span of copy.querySelectorAll('.katex')){
+  assert.equal(span.querySelectorAll('math annotation[encoding="application/x-tex"]').length,1);
+  assert.ok(span.querySelector('.katex-html[aria-hidden="true"]'));
+  assert.equal(span.querySelector('.katex'),null,'formulas are never rendered twice');
+  const tex=span.querySelector('annotation').textContent;
+  const display=span.parentElement.classList.contains('katex-display');
+  (display?span.parentElement:span).replaceWith(display?`\\[${tex}\\]`:`\\(${tex}\\)`);
+ }
+ assert.equal(copy.querySelector('*'),null,'no text outside mathematics was parsed as a tag');
+ return copy.textContent;
+}
+
+test('both result indexes filter by family and retain independent catalogue filters',async()=>{
+ const page=new JSDOM(await readFile(new URL('dist/named-polynomials/contributions.html',base),'utf8'),{runScripts:'outside-only'});
+ try{
+  page.window.eval(script);
+  for(const doc of [page.window.document,d]){
+   const index=doc.getElementById('new-results');
+   const input=index.querySelector('[data-highlight-search] input');
+   const find=value=>{input.value=value;input.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));};
+   const ids=()=>[...index.querySelectorAll('[data-highlight-id]:not([hidden])')].map(a=>a.dataset.highlightId);
+   find('Iliev Xu');
+   assert.ok(ids().includes('iliev-xu-hahn-all-triples'));
+   assert.ok(ids().length<highlights.length);
+   find('empty lookup 12345');
+   assert.equal(ids().length,0);
+   assert.equal(index.querySelectorAll('.named-result-group:not([hidden])').length,0);
+   assert.equal(index.querySelectorAll('.named-group-nav a:not([hidden])').length,0);
+   assert.match(index.querySelector('[data-result-count]').textContent,/No matching results/);
+   find('');
+   assert.equal(ids().length,highlights.length);
+  }
+  assert.equal(form.elements.namedItem('gal').value,'Open');
+ }finally{page.window.close();}
+});
+
+test('Borisov quotient is a display fraction and the indices are mathematical subscripts',()=>{
+ const scope=d.querySelector('[data-highlight-id="borisov-complete"] .family-highlight-scope');
+ const display=scope.querySelector('.katex-display annotation');
+ assert.ok(display);
+ assert.match(display.textContent,/B_\{b,c\}\(X\)=\\frac\{bX\^a-aX\^b\+c\}\{\(X-1\)\^2\}/);
+ assert.ok(display.closest('math').querySelector('mfrac'));
+ assert.ok(display.closest('math').querySelector('msub'));
+});
+
 test('new results render the curated whole-family and uniform-scope registry',()=>{
  const index=d.getElementById('new-results');
  assert.ok(index);
@@ -54,10 +104,14 @@ test('new results render the curated whole-family and uniform-scope registry',()
    assert.equal(card.dataset.familyId,h.family);
    assert.equal(card.querySelector('h3').textContent,h.title);
    assert.ok(new URL(card.querySelector('h3 a').href).pathname.endsWith(`/named-polynomials/families/${h.family}.html`));
-   assert.equal(card.querySelector('.family-highlight-scope').textContent,h.scope,h.id+' preserves the complete scope text');
+   assert.equal(sourceText(card.querySelector('.family-highlight-scope')),h.scope,h.id+' preserves the complete scope text');
    assert.equal(card.querySelectorAll('.family-highlight-links a').length,h.proofs.length,h.id+' exposes every selected proof');
    for(const field of ['reason','scope','irreducibility','galois'])assert.ok(h[field]?.trim(),h.id+' states '+field);
-   for(const id of h.entryIds)assert.ok(d.getElementById('item-'+id)?.matches('[data-named-entry]'),h.id+' links a real scoped record: '+id);
+   for(const id of h.entryIds){
+    const entry=d.getElementById('item-'+id);
+    assert.ok(entry?.matches('[data-named-entry]'),h.id+' links a real scoped record: '+id);
+    assert.equal(entry.dataset.irr,'Proved',h.id+' has a proved factorization or irreducibility result for '+id);
+   }
   }
  }
  assert.equal(rendered.size,highlights.length);
@@ -104,7 +158,22 @@ test('the contributions page uses the same curated scopes and separate mathemati
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
- assert.equal(rows.length,650,'the edition keeps existing IDs and adds only the two native-coordinate scopes and independent-cell rook scope');
+ const manifest=JSON.parse(await readFile(new URL('scripts/classification-chapters.json',base),'utf8'));
+ const additions=[];
+ for(const chapter of manifest.chapters){
+  const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
+  for(const row of data.entries){
+   if(row.insertBefore)additions.push(row.id);
+   const entry=d.getElementById('item-'+row.id);
+   assert.ok(entry,row.id+' is present');
+   if(row.galoisStatus)assert.equal(entry.dataset.gal,row.galoisStatus,row.id);
+   if(row.irreducibilityStatus)assert.equal(entry.dataset.irr,row.irreducibilityStatus,row.id);
+   for(const section of row.sections)assert.ok(entry.querySelector(`.named-proof-links a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' links its current proof');
+  }
+ }
+ assert.equal(new Set(additions).size,additions.length);
+ assert.equal(rows.length,650+additions.length,'the edition keeps all previous scopes and adds only new records');
+ assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
  for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
@@ -149,7 +218,7 @@ test('further composition records keep expanded root actions separate from base 
   assert.equal(entry.dataset.gal,'Proved',id+' retains its established base group');
   assert.match(entry.querySelector('.named-note').textContent,/original|earlier/i);
  }
- for(const id of ['charlier-polynomial-compositions','hahn-fixed-cutoff-rational-compositions','krawtchouk-fixed-cutoff-polynomial-compositions']){
+ for(const id of ['charlier-polynomial-compositions','krawtchouk-fixed-cutoff-polynomial-compositions']){
   const entry=d.getElementById('item-'+id);
   assert.equal(entry.dataset.irr,'Proved');
   assert.equal(entry.dataset.gal,'Not determined');
@@ -196,8 +265,23 @@ test('native-coordinate completions do not promote broader substitutions or nume
  }
  assert.equal(d.getElementById('item-rectangular-rook-polynomial').dataset.gal,'Partial');
  assert.equal(d.getElementById('item-rook-integral-offset-complete-band').dataset.gal,'Not determined');
- assert.equal(d.getElementById('item-hahn-centered-fixed-shapes-all-powers').dataset.gal,'Partial','the existing special-shape group result does not complete all centered shapes');
+ for(const id of ['hahn-centered-fixed-shapes-all-powers','hahn-fixed-cutoff-rational-compositions','q-hahn-fixed-cutoff-rational-compositions']){
+  assert.equal(d.getElementById('item-'+id).dataset.gal,'Proved',id);
+ }
+ for(const id of ['iliev-xu-hahn-all-parameters','hahn-fixed-unequal-real-shapes']){
+  const item=d.getElementById('item-'+id);
+  assert.equal(item.dataset.irr,'Proved',id);
+  assert.equal(item.dataset.gal,'Partial',id+' is broader than the solved permutation actions');
+ }
  assert.match(d.getElementById('item-rook-independent-activity-power-groups').querySelector('.named-note').textContent,/unsigned norm|sign/);
+});
+
+test('Gegenbauer and Laguerre parameter ranges keep their own group determinations',()=>{
+ const unrestricted=d.getElementById('item-gegenbauer-symmetric');
+ assert.equal(unrestricted.dataset.irr,'Partial');
+ assert.equal(unrestricted.dataset.gal,'Partial');
+ assert.equal(d.getElementById('item-gegenbauer-positive-band-all-coordinates').dataset.gal,'Proved');
+ assert.equal(d.getElementById('item-laguerre-rational-compositions-and-parameter-powers').dataset.gal,'Partial');
 });
 
 test('complete power records retain the unit boundaries and full group scopes',()=>{
@@ -273,6 +357,7 @@ test('catalogue filters, provenance and deep links work on generated records',as
 
 test('Borisov links distinguish the complete classification from the earlier offset proofs',()=>{
  const entry=d.getElementById('item-borisov-abc-polynomials');
+ assert.ok(entry.querySelector('.named-definition .katex-display math mfrac'));
  assert.equal(entry.dataset.irr,'Proved');
  assert.equal(entry.dataset.gal,'Proved');
  assert.doesNotMatch(entry.dataset.search,/unresolved|remain open/i);
@@ -302,8 +387,7 @@ test('every highlighted scope and conclusion survives browser HTML parsing', asy
     const cells=card.tagName==='TR'?[card.querySelector('th p'),...card.querySelectorAll('td')]:[card.querySelector('p'),...card.querySelectorAll('dd')];
     assert.equal(cells.length,3,`${path}: ${h.id} has separate scope and conclusion fields`);
     for(const [i,field] of ['scope','irreducibility','galois'].entries()){
-     assert.equal(cells[i]?.textContent,h[field],`${path}: ${h.id} preserves all ${field} text, including inequalities`);
-     assert.equal(cells[i]?.querySelectorAll('*').length,0,`${path}: ${h.id} plain ${field} text must not become HTML tags`);
+     assert.equal(sourceText(cells[i]),h[field],`${path}: ${h.id} preserves all ${field} text, including inequalities`);
     }
    }
   }finally{page.window.close();}

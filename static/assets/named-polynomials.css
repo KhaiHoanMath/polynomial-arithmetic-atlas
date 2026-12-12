@@ -207,3 +207,54 @@
 @media(max-width:900px){.family-directory-list,.named-at-glance .family-result-list{grid-template-columns:repeat(2,minmax(0,1fr))}.family-result-list{grid-template-columns:1fr}.family-scope-record summary{display:block}.family-scope-badges{max-width:none;margin-top:.5rem}}
 @media(max-width:620px){.family-directory-list,.named-at-glance .family-result-list,.family-result-status{grid-template-columns:1fr}.family-method-list{columns:1}.family-directory-group h2{font-size:1.75rem}.family-highlight h3{font-size:1.5rem}.family-current{padding:.2rem 1rem 1rem}.family-scope-index th,.family-scope-index td{padding:.65rem}.family-scope-index table{min-width:650px}}
 @media(max-width:400px){.family-page p,.family-highlight p,.family-highlight dd,.family-note-setup p{max-width:100%;overflow-x:auto}}
+
+/* The same theorem is read in a compact index, a guide and a comparison table. */
+#new-results [hidden]{display:none}
+#new-results>.named-result-group{display:block;padding-top:1rem;margin-top:2rem}
+#new-results>.named-result-group>h2{font-size:clamp(1.8rem,3.5vw,2.35rem)}
+#new-results .result-scope-guide{max-width:75ch;line-height:1.6;margin: .6rem 0 .9rem;color:#465e50}
+#new-results .named-group-nav{row-gap:.7rem}
+#new-results .family-highlight-scope,.family-highlight-links{line-height:1.75}
+#new-results .family-highlight-links,.family-current .family-highlight-links{font-size:.86rem;margin-top:1rem}
+.family-highlight-links a,.family-breadcrumb a{text-underline-offset:.19em}
+.result-search{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:1.1rem 0 1.3rem}
+.result-search label{grid-column:1/-1;font-size:.9rem}
+.result-search input{min-width:0;min-height:2.7rem;padding:.6rem .9rem}
+.result-search [data-result-count]{max-width:14rem;padding-inline:.6rem;font-variant-numeric:tabular-nums}
+.family-current article+article{margin-top:1.4rem;padding-top:.6rem;border-top:1px solid #cbdac4}
+.family-current article:target,.family-highlight:target{outline:2px solid #789671;outline-offset:5px;scroll-margin-top:1.5rem}
+.family-scope-record summary>span,.family-result-status>div,.family-proof-section,.family-result-list,.family-highlight,.family-scope-index th,.family-scope-index td{min-width:0;overflow-wrap:anywhere}
+.family-scope-record summary>span:first-child::before{content:'+';display:inline-block;min-width:1.4em;color:#456446}
+.family-scope-record[open] summary>span:first-child::before{content:'−'}
+.family-scope-index table{table-layout:fixed}
+.family-scope-index th .family-highlight-links{font-weight:400}
+main .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.28rem .06rem;overscroll-behavior-inline:contain}
+main .katex-display>.katex{min-width:max-content}
+main .katex{overflow-wrap:normal;word-break:normal;letter-spacing:normal;text-transform:none}
+main :is(.family-current,.family-intro,.family-highlight,.family-scope-record,.family-scope-index) .katex{font-size:1.08em}
+main :is(.family-page,.family-highlight,.family-scope-index,.named-prose,.named-entry,.named-source-directory,.family-note-setup) :is(p,dd,li,td,th,h2,h3,h4){max-width:100%;overflow-x:auto}
+main .named-prose table{max-width:100%;display:block;overflow-x:auto}
+main .named-prose table td,main .named-prose table th{overflow:visible}
+.family-archive{margin:2rem 0;padding:1rem 0;border-block:1px solid #cddac8}
+.family-archive>summary{cursor:pointer;font-weight:600}
+@media(max-width:780px){
+  .family-scope-index table{min-width:0;display:block}
+  .family-scope-index thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .family-scope-index :is(tbody,tr,th,td){display:block;width:100%}
+  .family-scope-index tr{border-top:2px solid #769071;margin:1.5rem 0}
+  .family-scope-index th:first-child,.family-scope-index td{width:100%;padding:.8rem .1rem;font-size:.95rem}
+  .family-scope-index th>a{font-size:1.07rem}
+  .family-scope-index td::before{display:block;font-weight:600;font-size:.78rem;letter-spacing:.03em;color:#415745;text-transform:uppercase;margin-bottom:.45rem}
+  .family-scope-index td:nth-child(2)::before{content:'Irreducibility / factorization'}
+  .family-scope-index td:nth-child(3)::before{content:'Galois group'}
+}
+@media(max-width:550px){
+  .result-search{display:block}
+  .result-search input{margin:.4rem 0}
+  .result-search [data-result-count]{padding:0;max-width:none}
+}
+@media print{
+  .result-search{display:none}
+  .family-highlight,.family-current article{break-inside:avoid}
+  main .katex-display{overflow:visible}
+}

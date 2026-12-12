@@ -4,6 +4,7 @@
 The independent check-family-group-fidelity.py verifies the committed build
 inputs without trusting this renderer or requiring Pandoc in the build.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'literature/manuscripts/2026-12-12-family-groups/source-manifest.json'
 
 def main():
-    data = json.loads(MANIFEST.read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest', type=Path, default=MANIFEST)
+    path = ROOT / parser.parse_args().manifest
+    data = json.loads(path.read_text())
     for chapter in data['chapters']:
         source = ROOT / chapter['markdown']
         rendered = subprocess.check_output([
@@ -27,7 +31,7 @@ def main():
         (ROOT / chapter['html']).write_text(rendered)
         chapter['markdownSha256'] = hashlib.sha256(source.read_bytes()).hexdigest()
         chapter['htmlSha256'] = hashlib.sha256(rendered.encode()).hexdigest()
-    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'renderedChapters': len(data['chapters'])}))
 
 if __name__ == '__main__':

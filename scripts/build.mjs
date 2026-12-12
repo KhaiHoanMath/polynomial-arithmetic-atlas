@@ -284,6 +284,7 @@ async function writePage(file, html) {
 for(const[file,fn]of Object.entries(pages))await writePage(file,fn());
 for(const s of subjects)await writePage(`subjects/${s.id}.html`,subjectPage(s));
 for(const e of entries)await writePage(route(e.id),articlePage(e));
-const pagePaths=[...Object.keys(pages),...subjects.map(s=>`subjects/${s.id}.html`),...entries.map(e=>route(e.id))];
+const archivePages=new Set(named.organization.archives);
+const pagePaths=[...Object.keys(pages).filter(page=>!archivePages.has(page)),...subjects.map(s=>`subjects/${s.id}.html`),...entries.map(e=>route(e.id))];
 await writeFile(path('dist/sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pagePaths.map(p=>`<url><loc>${esc(new URL(p==='index.html'?'./':p,siteURL).href)}</loc></url>`).join('')}</urlset>\n`);
 console.log(`Built ${entries.length} articles, ${subjects.length} subject hubs, ${refs.length} references, ${questions.length} questions, ${diagrams.length} diagrams, ${named.counts.entries} named-family records and ${named.counts.chapters} proof chapters in ${resolve(output.pathname)}`);

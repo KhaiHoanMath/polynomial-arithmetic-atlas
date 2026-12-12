@@ -22,6 +22,44 @@
     }
     familyForm.addEventListener('submit',event=>event.preventDefault());input.addEventListener('input',filterFamilies);filterFamilies();
   }
+  const resultForm=document.querySelector('[data-highlight-search]');
+  if(resultForm){
+    const area=resultForm.closest('#new-results'),input=resultForm.querySelector('input');
+    const normalize=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−-]/g,' ');
+    const cards=[...area.querySelectorAll('[data-highlight-id]')].map(card=>({
+      card,terms:normalize([card.dataset.familyId,card.dataset.highlightCategory,card.querySelector('h3').textContent,
+        card.querySelector('.family-highlight-scope').textContent].join(' '))
+    }));
+    const groups=[...area.querySelectorAll('.named-result-group')].map(section=>({
+      section,link:area.querySelector(`.named-group-nav a[href="#${section.id}"]`)
+    }));
+    function filterHighlights(){
+      const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      let shown=0;
+      for(const item of cards){
+        item.card.hidden=!terms.every(term=>item.terms.includes(term));
+        if(!item.card.hidden)shown++;
+      }
+      for(const {section,link} of groups){
+        const count=section.querySelectorAll('[data-highlight-id]:not([hidden])').length;
+        link.hidden=section.hidden=count===0;
+        link.querySelector('span').textContent=section.querySelector('.named-group-count').textContent=count;
+      }
+      resultForm.querySelector('[data-result-count]').textContent=shown
+        ? `${shown} of ${cards.length} results` : 'No matching results. Try a family name or clear the search.';
+    }
+    resultForm.hidden=false;
+    resultForm.addEventListener('submit',event=>event.preventDefault());
+    input.addEventListener('input',filterHighlights);
+    addEventListener('hashchange',()=>{
+      const target=document.getElementById(location.hash.slice(1));
+      if(target&&area.contains(target)&&target.hidden){
+        input.value='';filterHighlights();target.scrollIntoView({block:'start'});
+      }
+    });
+    filterHighlights();
+  }
+
   function openScope(){
     let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
     const target=document.getElementById(id);if(!target)return;

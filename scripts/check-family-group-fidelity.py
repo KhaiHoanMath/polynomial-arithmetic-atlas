@@ -331,11 +331,11 @@ def repository_path(root, value):
     return path
 
 
-def build_inventory_errors(root: Path, records):
+def build_inventory_errors(root: Path, records, config_path):
     """Bind the proof review to the chapters and files actually read by build."""
     errors = []
     try:
-        config = json.loads((root / 'scripts/family-group-chapters.json').read_text(encoding='utf-8'))
+        config = json.loads(repository_path(root, config_path).read_text(encoding='utf-8'))
         configured = config['chapters']
         expected = {item['slug']: item for item in configured}
         actual = {item['slug']: item for item in records}
@@ -363,10 +363,10 @@ def build_inventory_errors(root: Path, records):
     return errors
 
 
-def verify(root: Path, manifest_path: Path):
+def verify(root: Path, manifest_path: Path, config_path="scripts/family-group-chapters.json"):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     records = manifest.get("chapters", [])
-    errors = build_inventory_errors(root, records)
+    errors = build_inventory_errors(root, records, config_path)
     chapters = {}
     hashes = 0
     for key in ("slug", "markdown", "html"):
@@ -505,6 +505,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--manifest", type=Path, default=Path(DEFAULT_MANIFEST))
+    parser.add_argument("--config", default="scripts/family-group-chapters.json", help="edition inventory used by the site build")
     parser.add_argument("--json-output", type=Path)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--details", action="store_true", help="include per-note inventories in stdout")
@@ -514,7 +515,7 @@ def main():
         return 0
     manifest_path = args.manifest if args.manifest.is_absolute() else args.root / args.manifest
     try:
-        report = verify(args.root, manifest_path)
+        report = verify(args.root, manifest_path, args.config)
     except (OSError, ValueError) as error:
         report = {"status": "FAIL", "errors": [str(error)]}
     if args.json_output:

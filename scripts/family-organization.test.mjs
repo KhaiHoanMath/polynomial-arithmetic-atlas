@@ -177,7 +177,7 @@ test('every moved anchor has one destination and one working legacy alias', () =
   }
   const splitSources = new Set(migration.audit.sources.map(source => sourcePage(source.source)));
   const splitAliases = [...migration.aliases.keys()].filter(key => splitSources.has(key.split('#')[0]));
-  assert.equal(splitAliases.length, routes.size, 'An untracked legacy alias was emitted for a split proof source');
+  assert.equal(splitAliases.length + migration.audit.formerRoutes.length, routes.size, 'An untracked legacy alias was emitted for a split proof source');
 });
 
 test('generated internal links go directly to moved proof sections', () => {
@@ -202,4 +202,20 @@ test('proof extraction keeps nested elements and excludes adjacent content', () 
   const nested = elementRange(body, body.indexOf('<div>'));
   assert.equal(body.slice(nested.start, nested.end), '<div><div>Nested</div><p>Tail</p></div>');
   assert.throws(() => elementRange('<div>Unclosed', 0), /Unclosed div/);
+});
+
+test('secondary splits preserve previously shared family URLs and all current ownership',async()=>{
+  const {audit}=migration;
+  assert.deepEqual(audit.unassignedNotes,[]);
+  assert.deepEqual(audit.unassignedRecords,[]);
+  assert.equal(audit.mappedRecords,audit.scopedRecords);
+  assert.equal(new Set(audit.formerRoutes).size,audit.formerRoutes.length);
+  for(const source of audit.formerRoutes)assert.equal(migration.aliases.get(source)?.length,1,source);
+  const sitemap=await readFile(new URL('sitemap.xml',dist),'utf8');
+  for(const archive of audit.archives){
+    const html=await readFile(new URL(archive,dist),'utf8');
+    assert.ok(html.includes('content="noindex,follow"'),archive);
+    assert.ok(!sitemap.includes('/'+archive+'</loc>'),archive);
+  }
+  assert.ok(sitemap.includes('/named-polynomials/families/hahn.html</loc>'));
 });

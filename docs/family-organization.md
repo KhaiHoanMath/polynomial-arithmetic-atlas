@@ -41,8 +41,10 @@ selection rule. The list does not establish historical priority.
 
 ## Editorial inputs
 
-`content/family-organization.json`, `family-organization-classical.json`, and
-`family-organization-q.json` define family ownership and shared methods.
+`content/family-organization.json`, `family-organization-classical.json`,
+`family-organization-q.json`, `family-organization-groups.json` and
+`family-organization-classifications.json` define family ownership and shared
+methods.
 Records with the same family ID are merged. Each family may declare:
 
 - `entryIds` for exact catalogue ownership, and `entryPattern` for a controlled
@@ -55,9 +57,17 @@ Records with the same family ID are merged. Each family may declare:
 - `introHtml` and section-level `introHtml` for local definitions, base fields,
   normalizations, and links to required lemmas.
 - `shared` for method-guide IDs used by the family.
+- `currentProofs` for current chapters that should be presented before
+  historical arguments even if the scope is too narrow for a highlight.
 - `applicationNotes`, each with `slug`, `title`, and `bodyHtml`, when a common
   theorem needs separate exact family statements and deductions. The generator
   owns these new notes automatically; their slugs do not belong in `primary`.
+
+The `formerSections` map preserves section URLs when a previously combined
+chapter is divided again. Directory searches cover definitions, identifiers
+and earlier family names. Historical reports stay reachable from direct links
+and the review history. They are excluded from the sitemap when the current
+guide replaces them.
 
 The `shared` top-level array defines methods. A common proof is preserved once;
 do not duplicate its intervals into several family notes. The `superseded`
@@ -68,9 +78,16 @@ coordinate changes that do not preserve a parameter-power assertion.
 entry has a family, category, selection reason, exact scope, separate
 irreducibility and Galois conclusions, catalogue IDs, and proof links. Do not
 construct this list by mechanically selecting all records with `Proved` in a
-status column. The `scope`, `irreducibility`, and `galois` fields are plain
-text; the renderer escapes HTML metacharacters so inequalities such as `n<m`
-remain visible in every summary view.
+status column. The `scope`, `irreducibility` and `galois` fields accept text
+with inline `\(...\)` and display `\[...\]` mathematics. Escape the backslashes
+in JSON. Use a display for a polynomial quotient with a substantial numerator.
+The renderer escapes prose, typesets formulas with KaTeX and keeps a TeX
+annotation alongside MathML. Tests recover the statement from the browser DOM
+and compare it with the registry across all summary views.
+
+`content/family-typography.json` records reviewed literal spellings from older
+editions. The typesetter works on visible text outside existing math, code
+and metadata. Write new formulas with explicit delimiters.
 
 ## Mathematical boundaries
 
@@ -110,7 +127,7 @@ After every relevant change run:
 ```sh
 npm run build
 npm run check
-node --test scripts/*.test.mjs
+node --max-old-space-size=5120 --test scripts/*.test.mjs
 ```
 
 The build creates `.build/family-organization-audit.json`. The migration tests
