@@ -280,6 +280,11 @@ class Paper:
             # Always advance the original article counters, even when using
             # an expanded, self-contained proof of a particular application.
             rendered=self.render_chunk(source)
+            if slug=='stern-lucas-wreath-groups':
+                # The original article ends Section 9 with Corollary 9.1.
+                # Publish the separate proof without renumbering Section 10.
+                rendered+='\n<h2 id="prime-norm-test">Further norm tests for Stern and Lucas polynomials</h2>\n'
+                rendered+=self.render_chunk((SRC/'lucas-norm-addendum.tex').read_text())
             if slug in edition['expanded']:
                 if output[slug]:
                     raise ValueError('Expected one application interval '+slug)

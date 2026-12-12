@@ -34,7 +34,8 @@ def stage(destination):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source)
-    (destination / "check_examples.py").write_bytes((ROOT / "check_examples.py").read_bytes())
+    for name in ("check_examples.py", "check_lucas_norms.py"):
+        (destination / name).write_bytes((ROOT / name).read_bytes())
 
 
 def compare_transcript(text):
@@ -66,6 +67,7 @@ def main():
         print("Verified all 14 supplied program digests.", flush=True)
         for script, opts in [("examples/test_trinomial.py", []),
                              ("check_examples.py", []),
+                             ("check_lucas_norms.py", []),
                              ("verify.py", ["--jobs", str(args.jobs)])]:
             result = subprocess.run(
                 [sys.executable, "-B", "-s", script, *opts], cwd=tmp, env=env,

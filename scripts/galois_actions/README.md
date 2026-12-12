@@ -100,6 +100,16 @@ enumerating cyclotomic automorphisms and checking whether the action on each
 candidate radical descends to the prescribed field. These checks test the
 implementation under the hypotheses of the article.
 
+The [Lucas norm check](check_lucas_norms.py) accompanies the web edition's
+[Corollary 9.2](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/stern-lucas-wreath-groups.html#prime-norm-test).
+It verifies the periods of the geometric sums modulo 17 and 29, the
+quadratic calculation modulo 5 and the list of 47 reduced residue classes
+modulo 112. It also compares 2,000 integer resultants with the modular
+calculations. The recurrence reduces $27^rD_r(t)$ to $u+vt$ at a root of
+$27T^2+bT+c$ and then takes its quadratic norm. This avoids finite-field
+root choices in the integer computation. Both supplementary programs run
+automatically in the replay.
+
 ## Source correspondence
 
 [SHA256SUMS](SHA256SUMS) contains the original digests of the eleven

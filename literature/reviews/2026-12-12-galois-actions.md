@@ -184,6 +184,31 @@ deduction treats all words of period at most four using the earlier
 factorizations and the new joint action. Neither result is a classification
 at arbitrary composite indices.
 
+### Additional corollary for Stern polynomials
+
+[Corollary 9.2](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/stern-lucas-wreath-groups.html#prime-norm-test)
+is an addition to the web edition. The [TeX fragment](../manuscripts/2026-12-12-galois-actions/lucas-norm-addendum.tex)
+is separate from Article 6. For every prime $p>3$ outside $p\equiv1\pmod{112}$,
+
+$$
+\operatorname{Gal}_{\mathbb Q} S_{(8^p+1)/9}
+=\operatorname{Gal}_{\mathbb Q} U_p^{(-1)}
+=S_4\wr C_{(p-1)/2}.
+$$
+
+The reduction modulo eight in Theorem 8.3 leaves four classes modulo 16.
+A centered geometric sum evaluated in $\mathbb F_{17}$ eliminates three
+of these. In the remaining class $p\equiv1\pmod{16}$, reduction modulo
+29 forces $p\equiv1\pmod7$ if the norm is square. This gives the stated
+modulus. The excluded class still has the exact norm test. At $p=3$ a
+rational root prevents the full action. For higher prime powers the new tests
+concern individual primitive blocks, with the joint action given by Theorem 1.2.
+
+The [arithmetic check](../../scripts/galois_actions/check_lucas_norms.py)
+verifies both tables, the second shape modulo five and the applicable power
+classes. It also computes the integer resultants for both shapes through
+odd index 1999.
+
 ## Symmetric polynomials with independent powers
 
 Work in one coordinate over the rational function field in the others.
