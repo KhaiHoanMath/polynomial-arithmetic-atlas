@@ -135,6 +135,22 @@ numerator has its maximal separable field and exact automorphism group stated
 separately. Ordinary and monomial character corollaries retain characteristic
 zero.
 
+## Independent recheck of the attached families
+
+The [attached-family recheck](literature/reviews/2026-12-13-attached-families-recheck.md)
+reviews the 23 classical and algebraic scopes already integrated above. It
+corrects the associative determinant substitution, expands the shared-constant
+argument, and adds explicit characteristic-dependent immanant examples.
+The [algebra review](literature/reviews/2026-12-13-algebra-norms-independent-review.md)
+and [immanant review](literature/reviews/2026-12-13-immanant-independent-review.md)
+record the detailed proof readings and primary-source comparisons.
+
+Rational-pullback methods state their separability hypothesis and supplied
+inner monodromy. The native classifications retain their stated scopes;
+small examples and input-dependent transfers remain in the family notes.
+The catalogue also repairs desktop family styling and singular/plural counts
+through filtering and reset, while preserving the subject and family hierarchy.
+
 ## Repository organization
 
 | Location | Purpose |

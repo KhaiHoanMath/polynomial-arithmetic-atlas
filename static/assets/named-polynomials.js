@@ -1,5 +1,12 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 (() => {
+  const countNoun=(value,singular,plural=singular+'s')=>value===1?singular:plural;
+  function updateCount(counter,value){
+    if(!counter)return;
+    counter.textContent=value;
+    const label=counter.nextElementSibling;
+    if(label?.hasAttribute('data-count-label'))label.textContent=countNoun(value,label.dataset.countLabel,label.dataset.countPlural);
+  }
   function hashTarget(){
     try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return null;}
   }
@@ -36,7 +43,7 @@
           (status.value&&status.value!==row.dataset.status)||!words.every(w=>text[i].includes(w)));
         if(!row.hidden)visible++;
       });
-      auditForm.querySelector('output').textContent=visible+' of '+rows.length+' records';
+      auditForm.querySelector('output').textContent=`${visible} of ${rows.length} ${countNoun(rows.length,'record')}`;
       document.querySelector('[data-audit-empty]').hidden=visible!==0;
     }
     auditForm.addEventListener('input',updateAudit);
@@ -126,13 +133,13 @@
       for(const group of groups){
         const matches=[...group.querySelectorAll('[data-family-card]')].filter(card=>!card.hidden).length;
         group.hidden=!matches;
-        group.querySelector('[data-directory-group-count]').textContent=matches;
+        updateCount(group.querySelector('[data-directory-group-count]'),matches);
         if(terms.length&&matches)group.open=true;
         else if(!terms.length&&beforeSearch)group.open=beforeSearch.get(group);
       }
       if(!terms.length)beforeSearch=null;
       for(const jump of document.querySelectorAll('.family-directory-jumps a'))jump.hidden=document.querySelector(jump.hash).hidden;
-      familyForm.querySelector('[data-family-count]').textContent=shown?`${shown} of ${cards.length} family headings`:'No matching families. Try another name or clear the search.';
+      familyForm.querySelector('[data-family-count]').textContent=shown?`${shown} of ${cards.length} ${countNoun(cards.length,'family heading')}`:'No matching families. Try another name or clear the search.';
     }
     const controls=document.querySelector('[data-directory-controls]');
     controls.hidden=false;
@@ -178,20 +185,21 @@
       for(const item of familyRows){
         item.visible=item.cards.reduce((count,{card})=>count+Number(!card.hidden),0);
         item.family.hidden=item.visible===0;
-        item.counter.textContent=item.visible;
+        updateCount(item.counter,item.visible);
         const titles=item.cards.filter(({card})=>!card.hidden).map(({title})=>title);
         item.preview.textContent=titles.slice(0,2).join(' · ')+(titles.length>2?' · '+(titles.length-2)+' more':'');
       }
       for(const {section,families:members,counter} of collections){
         const visible=members.filter(item=>item.visible>0).length;
         section.hidden=visible===0;
-        if(counter){counter.textContent=visible;counter.nextSibling.textContent=visible===1?' family':' families';}
+        updateCount(counter,visible);
       }
       for(const {section,link,families:members,counter,familyCounter} of groups){
         const count=members.reduce((total,family)=>total+family.visible,0);
         link.hidden=section.hidden=count===0;
-        link.querySelector('span').textContent=counter.textContent=count;
-        familyCounter.textContent=members.filter(family=>family.visible>0).length;
+        link.querySelector('span').textContent=count;
+        updateCount(counter,count);
+        updateCount(familyCounter,members.filter(family=>family.visible>0).length);
       }
       for(const panel of disclosures){
         if(active&&!panel.hidden)panel.open=true;
@@ -199,7 +207,7 @@
       }
       if(!active)beforeSearch=null;
       resultForm.querySelector('[data-result-count]').textContent=shown
-        ? `${shown} of ${cards.length} results` : 'No matching results. Try a family name or clear the search.';
+        ? `${shown} of ${cards.length} ${countNoun(cards.length,'result')}` : 'No matching results. Try a family name or clear the search.';
     }
     resultForm.hidden=false;
     resultForm.addEventListener('submit',event=>event.preventDefault());
@@ -275,22 +283,22 @@
     }
     for(const {member,counter,entries:memberEntries} of memberRows){
       const visible=memberEntries.filter(entry=>!entry.hidden).length;
-      member.hidden=visible===0;counter.textContent=visible;
+      member.hidden=visible===0;updateCount(counter,visible);
     }
     for(const item of catalogueGroups){
       const visible=item.entries.reduce((n,e)=>n+Number(!e.hidden),0);
       item.visible=visible;
       item.group.hidden=visible===0;
-      item.counter.textContent=visible;
+      updateCount(item.counter,visible);
       const memberTotal=item.group.querySelector('[data-catalogue-member-total]');
-      if(memberTotal)memberTotal.textContent=item.group.querySelectorAll('[data-catalogue-member]:not([hidden])').length||Number(visible>0);
+      updateCount(memberTotal,item.group.querySelectorAll('[data-catalogue-member]:not([hidden])').length||Number(visible>0));
     }
     for(const {topic,groups,counter,familyCounter,jump} of topicRows){
       const visibleGroups=groups.filter(item=>item.visible>0);
       const visibleEntries=groups.reduce((total,item)=>total+item.visible,0);
       topic.hidden=visibleGroups.length===0;
-      familyCounter.textContent=visibleGroups.length;
-      counter.textContent=visibleEntries;
+      updateCount(familyCounter,visibleGroups.length);
+      updateCount(counter,visibleEntries);
       jump.hidden=topic.hidden;
       jump.querySelector('span').textContent=visibleGroups.length;
     }
@@ -299,7 +307,7 @@
       else if(!active&&beforeFilter)panel.open=beforeFilter.get(panel);
     }
     if(!active)beforeFilter=null;
-    count.textContent=`${shown} of ${entries.length} scoped entries`;
+    count.textContent=`${shown} of ${entries.length} ${countNoun(entries.length,'scoped entry','scoped entries')}`;
     empty.hidden=shown!==0;
     if(writeURL){
       const url=new URL(location.href);

@@ -543,7 +543,14 @@ test('the catalogue selector and overview headings use the same membership',asyn
  assert.ok(groups.every(group=>!group.hidden));
 });
 
-test('all catalogue records have compact native subject, family and scope disclosures',()=>{
+test('all catalogue records have compact native subject, family and scope disclosures',async()=>{
+ const css=await readFile(new URL('dist/assets/named-polynomials.css',base),'utf8');
+ const stylesheet=new JSDOM('<style>'+css+'</style>');
+ try{
+  const rules=[...stylesheet.window.document.styleSheets[0].cssRules];
+  assert.ok(rules.some(rule=>rule.selectorText==='.catalogue-member'),'individual-family styling applies outside mobile media queries');
+  assert.ok(rules.some(rule=>rule.conditionText?.replaceAll(' ','')==='(max-width:550px)'&&[...rule.cssRules].some(child=>child.selectorText==='.catalogue-members')),'small-screen member styles have their own media query');
+ }finally{stylesheet.window.close();}
  const topics=[...d.querySelectorAll('[data-catalogue-topic]')];
  assert.ok(topics.length>=8&&topics.length<=12,'the initial catalogue is a short subject outline');
  assert.doesNotMatch(html,/<details\b[^>]*\bopen(?:\s|>)[^>]*data-catalogue-(?:topic|group|record)/);
@@ -579,6 +586,7 @@ test('catalogue expansion, filtered counts and deep links work through every dis
  assert.equal(matchingGroups[0].closest('[data-catalogue-topic]').open,true);
  for(const topic of topics){
   assert.equal(Number(topic.querySelector('[data-catalogue-topic-count]').textContent),topic.querySelectorAll('[data-named-entry]:not([hidden])').length);
+  assert.doesNotMatch(topic.querySelector(':scope > summary .browse-counts').textContent,/\b1 (?:family headings|records)\b/,'subject totals use singular labels after filtering');
  }
  set('q','no-such-family-a9f01');
  assert.ok(topics.every(panel=>panel.hidden));
@@ -644,6 +652,7 @@ test('collections expose each actual family before its exact scope records',asyn
   const visibleRecords=[...member.querySelectorAll('[data-named-entry]')].filter(entry=>!entry.hidden);
   assert.equal(member.hidden,visibleRecords.length===0);
   assert.equal(Number(member.querySelector('[data-catalogue-member-count]').textContent),visibleRecords.length);
+  assert.equal(member.querySelector(':scope > summary .browse-counts').textContent,`${visibleRecords.length} ${visibleRecords.length===1?'record':'records'}`);
   if(visibleRecords.length)assert.equal(member.open,true,'search opens a matching family within its collection');
  }
  assert.ok(visible().length>0);
@@ -664,6 +673,10 @@ test('new results keep related families together and reset their search cleanly'
  }
  const input=search.querySelector('input'),category=search.elements.namedItem('category');
  input.value='Daubechies';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ const selected=area.querySelector('[data-result-family="daubechies"]');
+ assert.equal(selected.querySelector(':scope > summary .browse-counts').textContent,'1 result');
+ assert.equal(selected.closest('[data-result-collection]').querySelector('.result-collection-heading .browse-counts').textContent,'1 family');
+ assert.equal(selected.closest('[data-result-topic]').querySelector(':scope > summary .browse-counts').textContent,'1 family · 1 result');
  for(const collection of collections){
   const visibleFamilies=[...collection.querySelectorAll('[data-result-family]')].filter(panel=>!panel.hidden);
   assert.equal(collection.hidden,visibleFamilies.length===0);
@@ -674,6 +687,7 @@ test('new results keep related families together and reset their search cleanly'
  assert.equal(input.value,'');assert.equal(category.value,'');
  assert.equal(area.querySelectorAll('[data-highlight-id]:not([hidden])').length,highlights.length);
  assert.ok(collections.every(collection=>!collection.hidden));
+ for(const counts of area.querySelectorAll('.browse-counts'))assert.doesNotMatch(counts.textContent,/\b1 (?:families|results)\b/,'reset restores grammatically correct full counts');
 });
 
 test('withdrawn highlights keep their old links without returning to the selected results',async()=>{
