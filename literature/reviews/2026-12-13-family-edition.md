@@ -103,6 +103,10 @@ never occurs.
   local-cluster and private-valuation statements.
 - A nested inline delimiter in a displayed Meixner formula is rendered as
   equivalent separate text and mathematics. The original TeX is preserved.
+- A final source comparison caught Pandoc treating the leading bracketed
+  field degree in the quintic Kummer calculation as an optional argument.
+  The complete expression is restored. A source-to-display guard checks all
+  six leading-bracket degree expressions in the new edition.
 - The odd-prime factor-constant identity has the required sign
   `((−1)^r b)^ell=a^r`. The Carlitz III cycle typo and Carlitz IV primitive
   coordinate notation are corrected.

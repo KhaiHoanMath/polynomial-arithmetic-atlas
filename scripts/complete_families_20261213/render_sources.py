@@ -165,6 +165,64 @@ for n in notes:
     while pos<len(n['tex']) and depth:
      depth+=(n['tex'][pos]=='{')-(n['tex'][pos]=='}');pos+=1
     labels[key]['title']=n['tex'][start:pos-1]
+
+DISPLAY_MATH=re.compile(
+ r'\\begin\{(?P<env>equation\*?|align\*?|gather\*?|multline\*?|alignat\*?|flalign\*?|displaymath)\}'
+ r'(?P<envbody>[\s\S]*?)\\end\{(?P=env)\}'
+ r'|\\\[(?P<bracket>[\s\S]*?)\\\]|\$\$(?P<dollar>[\s\S]*?)\$\$')
+
+def protect_leading_math_brackets(tex):
+ # Pandoc accepts optional arguments after these environment openers and
+ # silently consumes a mathematical [K:F] there. An empty math group stops
+ # that parser ambiguity without changing the displayed expression.
+ return re.sub(
+  r'(\\begin\{(?:equation\*?|align\*?|gather\*?|multline\*?|alignat\*?|flalign\*?|displaymath)\}'
+  r'(?:\s|%[^\n]*(?:\n|$))*)(?=\[)',lambda m:m[1]+'{}',tex)
+
+def compact_math(tex):
+ tex=html.unescape(tex)
+ tex=re.sub(r'(?<!\\)%[^\n]*','',tex)
+ tex=re.sub(r'\\label\{[^}]+\}','',tex)
+ tex=re.sub(r'\s+','',tex)
+ if tex.startswith(r'\[') and tex.endswith(r'\]'):tex=tex[2:-2]
+ tex=re.sub(r'^\\begin\{(?:aligned|gathered|split|alignedat)\}(?:\[[tbc]\])?(?:\{\d+\})?','',tex)
+ while tex.startswith('{}'):tex=tex[2:]
+ return tex
+
+def guard_leading_math_brackets(source,rendered,slug):
+ # Compare corresponding display blocks, not an unconstrained substring
+ # elsewhere in the page: another mention of [K:F] must not hide its loss.
+ displays=list(DISPLAY_MATH.finditer(source));targets=[]
+ for index,m in enumerate(displays):
+  raw=next(m[k] for k in ('envbody','bracket','dollar') if m[k] is not None)
+  math=compact_math(raw)
+  if not math.startswith('['):continue
+  depth=0
+  for pos,char in enumerate(math):
+   if char=='[':depth+=1
+   elif char==']':
+    depth-=1
+    if depth==0:
+     targets.append((index,math[:pos+1]));break
+  else:raise ValueError('Unclosed leading math bracket in '+slug)
+ if targets:
+  # Before editorial cleanup Pandoc wraps displays in spans; retained HTML
+  # has the same ordered displays with only the outer TeX delimiters.
+  if '<span class="math display">' in rendered:
+   output=re.findall(r'<span class="math display">([\s\S]*?)</span>',rendered)
+  else:
+   output=[next(m[k] for k in ('envbody','bracket','dollar') if m[k] is not None)
+           for m in DISPLAY_MATH.finditer(rendered)]
+  if len(output)!=len(displays):raise ValueError('Display count differs while guarding field degrees in '+slug)
+  for index,prefix in targets:
+   if not compact_math(output[index]).startswith(prefix):
+    raise ValueError('Leading bracket expression lost in '+slug+' display '+str(index+1)+': '+prefix)
+ return len(targets)
+
+def check_rendered_math():
+ # Importable by the source-fidelity verifier: no Pandoc invocation needed.
+ return sum(guard_leading_math_brackets(n['tex'],(BASE/(n['slug']+'.html')).read_text(),n['slug']) for n in notes)
+
 def make_html(n):
  tex=n['tex']
  if n['slug']!='positive-q-local-monodromy':
@@ -180,7 +238,8 @@ def make_html(n):
   text=info['title'] if info['kind'] in ('sec','subsec') else ('('+str(info['number'])+')' if m[1]=='eqref' else str(info['number']))
   return r'\href{'+info['slug']+'.html#'+info['id']+'}{'+text+'}'
  tex=re.sub(r'\\(eqref|ref)\{([^}]+)\}',reflink,tex)
- p=subprocess.run(['pandoc','-f','latex','-t','html5','--mathjax','--wrap=none'],input=tex,text=True,capture_output=True,check=True)
+ p=subprocess.run(['pandoc','-f','latex','-t','html5','--mathjax','--wrap=none'],input=protect_leading_math_brackets(tex),text=True,capture_output=True,check=True)
+ n['leadingBracketDisplays']=guard_leading_math_brackets(tex,p.stdout,n['slug'])
  body=re.sub(r'<(/?)h([1-6])\b',lambda m:'<'+m[1]+'h'+str(min(6,int(m[2])+1)),p.stdout)
  # A TeX paragraph may follow a subsection without a subsubsection. Keep
  # sibling relationships while closing those gaps in the HTML outline.
@@ -224,11 +283,14 @@ def make_html(n):
  if 'data-reference=' in body:raise ValueError('Unresolved cross-reference in '+n['slug'])
  write_output(BASE/(n['slug']+'.html'),body)
  return body
-for n in notes:make_html(n)
-config={'folder':'2026-12-13-complete-families','chapters':[]}
-for n in notes:
- config['chapters'].append({k:n[k] for k in ['slug','title','description']}|{'folder':config['folder'],'manifest':n['slug']+'.json','dateLabel':'13 December 2026','numberedSections':True})
-write_output(BASE/'chapters.json',json.dumps(config,indent=2,ensure_ascii=False)+'\n')
-write_output(BASE/'proof-source-map.json',json.dumps([{'slug':n['slug'],'family':n['family'],'sources':n['sources']} for n in notes],indent=2)+'\n')
-print('Rendered',len(notes),'family/method notes')
+def main():
+ for n in notes:make_html(n)
+ config={'folder':'2026-12-13-complete-families','chapters':[]}
+ for n in notes:
+  config['chapters'].append({k:n[k] for k in ['slug','title','description']}|{'folder':config['folder'],'manifest':n['slug']+'.json','dateLabel':'13 December 2026','numberedSections':True})
+ write_output(BASE/'chapters.json',json.dumps(config,indent=2,ensure_ascii=False)+'\n')
+ write_output(BASE/'proof-source-map.json',json.dumps([{'slug':n['slug'],'family':n['family'],'sources':n['sources']} for n in notes],indent=2)+'\n')
+ print('Rendered',len(notes),'family/method notes; guarded',sum(n['leadingBracketDisplays'] for n in notes),'leading-bracket displays')
+
+if __name__=='__main__':main()
 

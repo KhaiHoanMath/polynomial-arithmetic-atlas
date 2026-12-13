@@ -43,6 +43,8 @@ The elementary Hahn replay uses exact integer convolution with a modulus and deg
 
 [`retained-originals.json`](../../content/named-updates/2026-12-13-complete-families/retained-originals.json) records the archive name, member name and SHA-256 of every retained original asset. The verifier checks all 70 original source/certificate assets, every proof hash listed in the supplied round2 scope manifest, and complete coverage by `scope-map.json`. The original uploads need not be downloaded again to run these checks.
 
+The same `--check-sources` command also compares every leading-bracket field-degree expression with its corresponding display in the retained HTML, without invoking Pandoc. This guards six displays across the 22 notes. It rejects a missing left-hand side even when the remaining equation is valid TeX. During conversion, an in-memory empty math group protects a literal leading bracket from being consumed as an optional environment argument; the retained TeX bytes are unchanged.
+
 The following commands reproduce the edited HTML, scoped catalogue manifests and source mapping. HTML reproduction uses **Pandoc 3.1.11.1**; this is an editorial conversion dependency, not a dependency of the certificate replay.
 
 ```sh

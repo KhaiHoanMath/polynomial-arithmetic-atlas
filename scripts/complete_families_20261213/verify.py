@@ -83,6 +83,9 @@ def main() -> int:
         return 0
     count = source_fidelity()
     print(f'PASS source fidelity: {count} original assets and all 22 round2 result scopes', flush=True)
+    from render_sources import check_rendered_math
+    bracket_count = check_rendered_math()
+    print(f'PASS rendered source fidelity: {bracket_count} leading-bracket displays across 22 notes', flush=True)
     if args.check_sources:
         return 0
     versions = {p: importlib.metadata.version(p) for p in ['sympy', 'python-flint', 'numpy', 'mpmath']}
