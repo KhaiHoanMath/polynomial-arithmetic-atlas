@@ -1,0 +1,53 @@
+<h2 id="moore-definition">Moore determinant levels</h2>
+<p>Let \(p\) be prime, \(q=p^e\), and let \(k\) be any field of characteristic \(p\). For \(n\ge1\), define
+\[
+ M_n(Z_1,\ldots,Z_n)=\det\bigl(Z_j^{q^{i-1}}\bigr)_{1\le i,j\le n}.
+\]
+The determinant is defined over the prime field, even when \(k\) does not contain \(\mathbb F_q\). It occurs in finite-field linear algebra, linearized polynomials and Drinfeld level structures. The zero level and every nonzero level have different factorization behavior.</p>
+<div class="theorem math-block" id="moore-level-theorem">
+<p><strong>Theorem.</strong> Assume \(n\ge2\), write \(r=n-1\), let \(x_1,\ldots,x_r\) be independent variables, and put
+\[
+ K=k(x_1,\ldots,x_r),\quad k'=k\mathbb F_q,\quad
+ H=\operatorname{Gal}(k'/k),\quad
+ W=\operatorname{span}_{\mathbb F_q}\{x_1,\ldots,x_r\}.
+\]
+For every \(c\in k^\times\), the polynomial
+\[
+ M_n(x_1,\ldots,x_r,X)-c
+\]
+is absolutely irreducible in \(k[x_1,\ldots,x_r,X]\), and is separable of degree \(q^r\) in \(X\) over \(K\). Its geometric and arithmetic groups are
+\[
+ G_{\rm geom}=W_{\rm add}\simeq(C_p)^{er},\qquad
+ G_{\rm arith}=W_{\rm add}\rtimes H.
+\]
+The geometric action is regular translation on \(W\), and \(H\) acts on the \(\mathbb F_q\)-coefficients. The exact constant field is \(k'\). If \(c=0\), set \(D=M_r(x_1,\ldots,x_r)\); then
+\[
+ M_n(x_1,\ldots,x_r,X)=D\prod_{w\in W}(X-w).
+\]
+Over \(K\), the irreducible factors are exactly the products over individual \(H\)-orbits in \(W\), and the splitting group is \(H\). For \(n=1\), every level is the linear polynomial \(X-c\).</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The last-column determinant is \(\mathbb F_q\)-linear in \(X\), has degree \(N=q^r\), and has leading coefficient \(D\). Its derivative is
+\[
+ \frac{\partial M_n}{\partial X}=(-1)^{n+1}D^q\ne0.
+\]
+All \(N\) elements of \(W\) are roots: their columns are \(\mathbb F_q\)-linear combinations of the first \(r\) columns. Comparing degrees and leading coefficients proves the zero-level product.</p>
+<p>For a nonzero level, use the \(x_1\)-adic valuation on \(k(x_2,\ldots,x_r)(x_1)\). Every coefficient of \(M_n\), viewed as a polynomial in \(X\), is divisible by \(x_1\). The leading coefficient \(D\) has valuation exactly one. Indeed, expanding its first column, the coefficient of the term linear in \(x_1\) is the nonzero determinant
+\[
+ \det\bigl(x_j^{q^i}\bigr)_{1\le i\le r-1,\,2\le j\le r};
+\]
+for \(r=1\), this is the empty determinant, equal to one. Every other first-column term has exponent at least \(q\).</p>
+<p>The reciprocal polynomial
+\[
+ X^N\bigl(M_n(x_1,\ldots,x_r,X^{-1})-c\bigr)
+\]
+has leading coefficient \(-c\), a valuation unit; all its other coefficients are divisible by \(x_1\); and its constant coefficient is \(D\), of valuation exactly one. Eisenstein's criterion proves irreducibility over \(K\). This argument works unchanged after any extension of the constant field. The original polynomial is primitive in \(k[x_1,\ldots,x_r][X]\), since its constant coefficient is the nonzero scalar \(-c\). Gauss's lemma therefore proves absolute irreducibility as a multivariate polynomial.</p>
+<p>Over \(K'=k'(x_1,\ldots,x_r)\), if \(\theta\) is one root, all roots are exactly \(\theta+w\), \(w\in W\). They lie in \(K'(\theta)\). Irreducibility gives degree \(N\), so the splitting extension over \(K'\) has its full translation group \(W\). Over \(K\), the splitting field contains every difference \(ax_1\) for \(a\in\mathbb F_q\); division by \(x_1\) shows that it contains \(k'\). Thus the splitting field is precisely \(k'(x_1,\ldots,x_r,\theta)\).</p>
+<p>Each \(\sigma\in H\) extends to this field by fixing the \(x_i\) and \(\theta\). The defining equation has coefficients in \(k\), and its irreducibility over \(K'\) makes these assignments well-defined automorphisms. These lifts form a subgroup isomorphic to \(H\); conjugation on translations acts coefficientwise on \(W\). This proves the semidirect product. The absolute irreducibility shows that the function field is regular over \(k'\), so it has no further algebraic constants. At level zero, every root lies in \(K'\); the roots recover \(\mathbb F_q\) by the same ratios, and the irreducible factors are exactly the Galois orbit products. \(\square\)</p>
+</div>
+<h3 id="moore-examples">Examples and field dependence</h3>
+<p>For \(n=2\), \(M_2(x,X)=xX^q-x^qX\). Every \(xX^q-x^qX-c\), \(c\ne0\), is absolutely irreducible. Over \(\mathbb F_q(x)\) its group is the additive group of \(\mathbb F_q\); over \(\mathbb F_p(x)\) it is \(\mathbb F_q\rtimes\operatorname{Gal}(\mathbb F_q/\mathbb F_p)\). For \(q=4\), the latter group has order eight and is the dihedral group \(D_4\) in its action on four points: Frobenius interchanges the two nontrivial basis directions of the additive Klein-four group. At \(c=0\), the roots are \(ax\), \(a\in\mathbb F_q\), and the group is the constant-field group.</p>
+<h3 id="moore-irreducibility-preservation">Irreducibility preservation under an outer polynomial</h3>
+<p><strong>Corollary.</strong> If \(h(Y)\in k[Y]\) is irreducible and \(h(0)\ne0\), then \(h(M_n(x_1,\ldots,x_r,X))\) is irreducible over \(K\), including when \(h\) is inseparable.</p>
+<p><em>Proof.</em> Let \(\alpha\) be a root of \(h\). Pure transcendence preserves \([k(\alpha):k]=\deg h\). Reciprocal Eisenstein applies to \(M_n-\alpha\) over \(k(\alpha)(x_1,\ldots,x_r)\). If \(M_n(\theta)=\alpha\), the tower law gives \([K(\theta):K]=q^r\deg h\), exactly the degree of \(h(M_n)\). A joint Galois group for this additional composition requires further information and is not part of the level theorem. \(\square\)</p>
+<p><strong>Sources and attribution.</strong> J. Fresnel and M. Matignon, <a href="https://doi.org/10.4171/RSMUP/142"><em>On the Moore determinant</em></a>, <em>Rendiconti del Seminario Matematico della Università di Padova</em> 153 (2025), 1–33, Propositions 2.1–2.2, gives the Moore product and associated subspace polynomials. J. Weinstein, <a href="https://ems.press/content/serial-article-files/26100?nt=1"><em>Good reduction of affinoids on the Lubin–Tate tower</em></a>, <em>Documenta Mathematica</em> 15 (2010), 981–1007, §3.1, explains their role in Drinfeld level structures. The reciprocal Eisenstein proof, base-field action and constant-field calculation are supplied here; no historical priority claim is made.</p>

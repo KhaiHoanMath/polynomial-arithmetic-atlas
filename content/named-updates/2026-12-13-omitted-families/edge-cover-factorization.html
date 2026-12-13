@@ -1,0 +1,23 @@
+<h2 id="edge-cover-definition">Multivariate edge-cover polynomials</h2>
+<p>For a finite simple graph \(G=(V,E)\), define \(C_G(\mathbf y)=\sum_{A\subseteq E,\ A\text{ covers }V}\prod_{e\in A}y_e\). An isolated vertex makes this zero; the empty graph contributes one. Assume henceforth that \(G\) has no isolated vertex.</p>
+<p>Let \(L\) be the edges incident to degree-one vertices, let \(V_0\) be the vertices not incident to any edge of \(L\), and put \(E'=E\setminus L\). On \(E'\), form a hypergraph \(\mathcal H\) with constraints \(E(v)\) for \(v\in V_0\), retaining inclusion-minimal constraints. Each has size at least two. Include isolated edge-vertices in its component partition. Put
+\[
+ Q_C(\mathbf y_C)=\sum_{\substack{A\subseteq C\\A\cap h\ne\varnothing\ \forall h\in\mathcal H[C]}}\prod_{e\in A}y_e.
+\]</p>
+<div class="theorem math-block" id="edge-cover-factorization-theorem">
+<p><strong>Theorem.</strong> Over every field, the complete irreducible factorization is
+\[
+ C_G(\mathbf y)=\left(\prod_{e\in L}y_e\right)\prod_{C\in\pi(\mathcal H)}Q_C(\mathbf y_C).
+\]
+Forced variables occur once. An unconstrained singleton component gives \(1+y_e\).</p>
+</div>
+<p><em>Proof.</em> Every cover contains \(L\); precisely the vertices in \(V_0\) still require a selected incident edge. Their constraints separate by components, giving the product. Complementing subsets gives
+\[
+ Q_C(\mathbf y_C)=\left(\prod_{e\in C}y_e\right)I_{\mathcal H[C]}((y_e^{-1})_{e\in C}).
+\]
+The <a href="simplicial-face-factorization.html#simplicial-face-factorization-theorem">minimal-nonface factorization theorem</a> makes \(I_{\mathcal H[C]}\) irreducible, hence \(Q_C\) irreducible in the Laurent ring. For every \(e\in C\), the subset \(C\setminus\{e\}\) meets every constraint, since constraints have size at least two. Thus no coordinate divides \(Q_C\), so Laurent irreducibility implies ordinary polynomial irreducibility. \(\square\)</p>
+<h3 id="edge-cover-generic-lines">Complete groups for generic affine lines</h3>
+<p>In characteristic zero, let all \(a_e,b_e\) be independent. Replacing \(y_e\) by \(a_e+b_eT\) preserves the complete factorization above. Forced factors are linear; the \(Q_C\)-factor has degree \(|C|\) and arithmetic and geometric group \(S_{|C|}\). The exact joint group is \(\prod_C S_{|C|}\), and the constant field is \(k\).</p>
+<p><em>Proof.</em> All factors are absolutely irreducible by the every-field proof. The full monomial \(\prod_{e\in C}y_e\) occurs, so \(Q_C\) has total degree \(|C|\). Apply <a href="generic-hypersurface-line-groups.html#generic-hypersurface-line-groups">the generic hypersurface line theorem</a>. The component fields are regular and use disjoint parameter sets. The product-of-covers argument in the face-polynomial theorem proves linear disjointness and the joint group. Forced linear factors introduce no splitting extension. \(\square\)</p>
+<p>The ordinary specialization \(y_e=T\) can merge factors or introduce further factors. Its unrestricted classification is outside this generic affine-line theorem.</p>
+<p><strong>Source.</strong> Saieed Akbari and Mohammad Reza Oboudi, <a href="https://doi.org/10.1016/j.ejc.2012.05.005"><em>On the edge cover polynomial of a graph</em></a>, <em>European Journal of Combinatorics</em> 34 (2013), 297–321; <a href="https://janos.cs.technion.ac.il/COURSES/236603-11/oboudi.pdf">author manuscript, introduction</a>. This defines the ordinary polynomial \(C_G(T,\ldots,T)\); the independent edge-variable refinement and its complete factorization and generic-line groups are proved here. No historical-priority claim is made.</p>

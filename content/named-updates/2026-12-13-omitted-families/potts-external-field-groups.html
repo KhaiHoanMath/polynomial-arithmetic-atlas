@@ -1,0 +1,63 @@
+<h2 id="partition-potts">Potts polynomials with external fields</h2>
+<p>Fix \(q\in k\), with \(\operatorname{char}k=0\). For independent \(z_v,v_e\), define
+\[
+ P_{G,q}(T)=\sum_{A\subseteq E}v_A
+        \prod_{C\in\pi(V,A)}(q-1+z_CT^{|C|}).
+\]
+Here \(\pi(V,A)\) is the component partition of the spanning graph \((V,A)\). For integer \(q\ge2\), expand the Potts spin weight \(\prod_e(1+v_e\delta_{\sigma_i,\sigma_j})\). Each selected-edge component chooses the preferred spin of weight \(z_CT^{|C|}\), or one of the other \(q-1\) spins. This proves the state-sum identity and also defines its polynomial continuation to every \(q\in k\).</p>
+<p><strong>Theorem 3.</strong> If \(q\ne1\), the complete irreducible factors are the graph-component polynomials, each of degree \(|C|\) with arithmetic and geometric \(S_{|C|}\). Their total group is the product. At \(q=1\), exactly
+\[
+ P_{G,1}(T)=z_VT^{|V|}\prod_e(1+v_e).
+\]
+Its sole root is zero with multiplicity \(|V|\); the splitting field is unchanged. The empty graph gives one.</p>
+<p><em>Proof.</em> Put \(c=q-1\ne0\). At \(v_e=0\) for all edges, the roots of \(\prod_v(c+z_vT)\) have labels \(-c/z_v\). Activate only \(v_{ij}=s\). Its quadratic factor and the two discriminants are
+\[
+ \begin{aligned}
+ Q_s(T)&=(1+s)z_iz_jT^2+c(z_i+z_j)T+c(c+s),\\
+ D(s)&=c^2(z_i+z_j)^2-4cz_iz_j(1+s)(c+s),\\
+ \operatorname{Disc}_sD&=16c^2z_iz_j(cz_i+z_j)(z_i+cz_j).
+ \end{aligned}
+\]
+The last expression is nonzero generically for every fixed \(c\ne0\). Moreover \(D(-1)=c^2(z_i+z_j)^2\ne0\), so each generic double-root fiber retains degree two. Generic activities avoid outside-root collisions. Branch loops give the coherent edge transpositions and hence the full componentwise symmetric groups. Transitivity proves irreducibility. At \(q=1\), the component product is \(z_VT^{|V|}\) independently of \(A\), giving the formula.</p>
+<p>At \(q=0\), the second discriminant is \(-16z_iz_j(z_i-z_j)^2\), still nonzero generically. Thus there is no exception there. Numerical fixed edge couplings are not covered by this Potts statement.</p>
+
+<p>The exact arithmetic groups of powers and the independent-interaction rational substitutions are proved in <a href="partition-rational-and-power-groups.html">the shared partition-polynomial theorem</a>.</p>
+
+<h2 id="potts-all-characteristics">Preferred-color Potts polynomials over every field</h2>
+<p><strong>Theorem.</strong> Let \(k\) be any field, let \(G=(V,E)\) be a finite simple graph, fix \(q\in k\), and take independent vertex activities \(z_v\) and edge variables \(v_e\). Put
+\[
+ P_{G,q}(T)=\sum_{A\subseteq E}v_A\prod_{C\in\pi(V,A)}(q-1+z_CT^{|C|}).
+\]
+If \(q\ne1\), its complete irreducible factors over \(k(\mathbf z,\mathbf v)\) are the graph-component polynomials. A component on \(n\ge1\) vertices has arithmetic and geometric Galois group \(S_n\), with constant field \(k\). This includes characteristic two and \(q=0\).</p>
+<p><em>Irreducibility.</em> Put \(c=q-1\ne0\). The polynomial \(P_{G,q}(1)\) is multiaffine in the vertex activities over \(k(\mathbf v)\). Its constant coefficient \(C_0\) is nonzero, since it specializes to \(c^n\) when all edge variables vanish. After division by \(C_0\), a nontrivial factorization partitions the vertex variables. A pair \(i,j\) in different factors must satisfy \(C_0C_{ij}-C_iC_j=0\). For an edge \(ij\), set all other edge variables to zero and retain \(v=v_{ij}\). The resulting polynomial is
+\[
+ [c(c+v)+c(z_i+z_j)+(1+v)z_iz_j]\prod_{u\ne i,j}(c+z_u).
+\]
+Thus
+\[
+ C_0C_{ij}-C_iC_j=c^{2n-3}v(c+1+v)\ne0
+\]
+in every characteristic. No edge can cross a factor partition. Conversely, the state sum factors by graph components. The Laurent automorphism \(z_v\mapsto z_vT\) gives spectral irreducibility; the nonzero constant term \(P_{G,q}(0)=C_0\) excludes a lost \(T\)-factor.</p>
+<h3 id="potts-all-characteristic-induction">Separable specialization and the exact group</h3>
+<p>At all \(v_e=0\), the polynomial is \(\prod_v(c+z_vT)\), with distinct roots, so it is generically separable in every characteristic. Degrees one and two start induction. For connected \(G\) on \(n\ge3\) vertices, choose a vertex \(w\) whose deletion leaves it connected. Set \(z_w=0\) and all edge couplings incident to \(w\) to zero. Then \(P_{G,q}\) specializes to \(cP_{G-w,q}\), and the normalized monic reciprocal
+\[
+ G(X)=X^nP_{G,q}(1/X)/P_{G,q}(0)
+\]
+specializes to \(X\) times the normalized reciprocal of \(P_{G-w,q}\). The denominator is nonzero there. The reduction is separable of degree \(n\), with group \(S_{n-1}\) fixing zero.</p>
+<p>Explicitly, let \(K_0\) be the field of the parameters that were not specialized and let \(E/K_0\) be the residual splitting field. Each simple residual root lifts uniquely in \(E[[\mathbf s]]\), where \(\mathbf s\) are the specialized parameters. The group \(\operatorname{Gal}(E/K_0)\) acts coefficientwise and permutes these lifts faithfully, giving a subgroup of the generic splitting-field group. Thus \(S_{n-1}\) fixes one generic root. Transitivity and orbit-stabilizer force \(S_n\). Repeat over \(k\) and its algebraic closure to obtain the claimed arithmetic and geometric groups and constant field. Distinct components have disjoint parameter sets and regular splitting fields, so their unpowered groups form a direct product.</p>
+<h3 id="potts-tame-powers">Spectral powers and the exceptional value</h3>
+<p>For every \(d\ge1\) invertible in \(k\), a nonempty connected component polynomial \(P_{G,q}(X^d)\) is irreducible with geometric group \(C_d\wr S_n\), constants \(k(\mu_d)\), and exact arithmetic permutations
+\[
+ (i,j)\mapsto(\sigma(i),aj+b_i),\quad
+ \sigma\in S_n,\ b_i\in\mathbb Z/d\mathbb Z,\quad
+ a\in\operatorname{Gal}(k(\mu_d)/k).
+\]
+Disconnected components retain one common multiplier \(a\).</p>
+<p><em>Proof.</em> At the single valuation \(z_w=0\), with the edge couplings still generic, the reciprocal constant coefficient has valuation exactly one: the top spectral coefficient is \(z_V\prod_e(1+v_e)\), whereas \(P_{G,q}(0)\) is a unit. The reciprocal reduction is \(X\) times a degree-\(n-1\) factor with distinct roots and nonzero constant term. These assertions are certified by its further specialization setting the incident edge couplings to zero, where that factor becomes the separable normalized reciprocal of \(P_{G-w,q}\). Exactly one spectral root has valuation \(-1\), and the others are units. Tame inertia supplies a full \(d\)-cycle in one block; the quotient \(S_n\) supplies all blocks. The full wreath product, irreducibility and cyclotomic arithmetic action follow as in the fixed-pair proof. For degree one use \(c+z_wX^d\) directly.</p>
+<p>At \(q=1\), the exact formula in every characteristic is
+\[
+ P_{G,1}(T)=z_VT^{|V|}\prod_e(1+v_e).
+\]
+For nonempty \(V\), the only root is zero, with multiplicity \(|V|\), and the splitting field is unchanged. The empty graph gives one. This theorem does not classify arbitrary numerical edge couplings or powers divisible by the positive characteristic.</p>
+<p><em>Literature comparison.</em> <a href="https://arxiv.org/abs/1006.3869">Bohn, Cameron and M&uuml;ller, Theorem 1</a>, prove an all-field symmetric-group theorem for the multivariate Tutte polynomial of a connected matroid, as a polynomial of degree equal to the matroid rank in the variable \(q\). Their Proposition 4 and Lemma 6 provide the classical separable-specialization and symmetric-group induction principles used here. In the displayed external-field family, \(q\) is fixed, vertex activities are independent, and \(T\) is the spectral variable. The proof establishes that scope directly, without a historical-priority claim.</p>
+

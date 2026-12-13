@@ -1,0 +1,152 @@
+<h2 id="daubechies-polynomials">Daubechies spectral polynomials</h2>
+<p>For \(N\ge1\), define
+\[
+ P_N(X)=\sum_{j=0}^{N-1}\binom{N-1+j}{j}X^j.
+\]
+These polynomials enter the spectral factorization that constructs compactly supported orthonormal Daubechies wavelets. Their normalization is characterized by
+\[
+ (1-X)^N P_N(X)+X^N P_N(1-X)=1.
+\]
+Thus \(X^NP_N(1-X)=B_{N,N}(X)\), connecting the wavelet polynomial with the symmetric incomplete-beta polynomial. The associated reciprocal filter polynomial is
+\[
+ A_N^*(Z)=Z^{N-1}P_N\!\left(\frac{2-Z-Z^{-1}}4\right).
+\]
+The arithmetic of \(P_N\), of \(A_N^*\), and of a chosen spectral factor are distinct questions.</p>
+<div class="theorem math-block" id="daubechies-irred">
+<p><strong>Theorem.</strong> The polynomial \(P_N\) is irreducible over \(\mathbb Q\) for every \(N\ge2\). The case \(N=1\) is the constant polynomial 1. Put \(n=N-1\) and \(C=\binom{2n}{n}\). Then
+\[
+ \operatorname{Disc}(P_N)
+ =(-1)^{n(n-1)/2}(n+1)(2n+1)^{n-1}C^{n-2}.
+\]
+For \(n\ge2\), this is a square exactly when
+\[
+ n=u^2-1,\qquad v^2-2u^2=-1,
+\]
+for positive integers \(u,v\) with \(u&gt;1\). Equivalently the square-discriminant indices \(N\) are \(25,841,28561,970225,\ldots\), the squares of the nontrivial positive second coordinates of the negative Pell equation. In degree one the discriminant is 1.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let
+\[
+ T_{2n+1,n}(Z)=\sum_{j=0}^n\binom{2n+1}{j}Z^j.
+\]
+The exact fractional-linear identity
+\[
+ P_{n+1}(X)=(1-X)^nT_{2n+1,n}\!\left(\frac X{1-X}\right)
+\]
+follows by comparing coefficients through degree \(n\): replacing the truncated sum on the right by the full binomial expansion yields \((1-X)^{-n-1}\), whose Taylor coefficients through that degree are \(\binom{n+j}{j}\). Terms omitted from the binomial sum are divisible by \(X^{n+1}\) in its formal power-series expansion. Moreover
+\[
+ T_{2n+1,n}(-1)=(-1)^n\binom{2n}{n}\ne0,
+ \qquad P_{n+1}(1)=\binom{2n+1}{n}\ne0.
+\]
+Hence the inverse transformations \(Z=X/(1-X)\) and \(X=Z/(1+Z)\) give a bijection of roots and preserve splitting fields and root actions. Khanduja, Khassa and Laishram, Theorem 1.1, proves that a binomial truncation of degree \(n\) and upper index \(m\) is irreducible when \(2n\le m&lt;(n+1)^3\). For every \(n\ge2\), the index \(m=2n+1\) satisfies these inequalities and the theorem’s degree hypothesis. The remaining case is the linear polynomial \(P_2=1+2X\). This proves the all-index irreducibility as a direct corollary of the published theorem.</p>
+<p>Coefficient comparison gives
+\[
+ (1-X)P_{n+1}'(X)-(n+1)P_{n+1}(X)
+ =-(2n+1)CX^n.
+\]
+If \(\alpha_1,\ldots,\alpha_n\) are the roots, then
+\[
+ \prod_i\alpha_i=\frac{(-1)^n}{C},\qquad
+ \prod_i(1-\alpha_i)=\frac{2n+1}{n+1},
+ \qquad
+ \prod_iP_{n+1}'(\alpha_i)=(n+1)(2n+1)^{n-1}.
+\]
+Multiplying by \((-1)^{n(n-1)/2}C^{n-2}\) gives the stated discriminant.</p>
+<p>When \(n\equiv2,3\pmod4\), the discriminant is negative. When \(n\equiv1\pmod4\), its squareclass is the Catalan number \(C/(n+1)\). If \(n&gt;1\) is odd, Bertrand's postulate supplies a prime \(n&lt;p&lt;2n\); it cannot equal \(n+1\), which is even. The valuation of \(C/(n+1)\) at \(p\) is therefore exactly one. Thus it is nonsquare. When \(n\equiv0\pmod4\), the squareclass is \((n+1)(2n+1)\). Since these two factors are coprime, their product is square exactly when \(n+1=u^2\) and \(2n+1=v^2\), giving \(v^2-2u^2=-1\). Conversely every positive solution has \(u\) odd, hence \(n=u^2-1\equiv0\pmod4\), so it gives a square discriminant. The standard parametrization
+\[
+ v+u\sqrt2=(1+\sqrt2)^{2j+1}\quad(j\ge0)
+\]
+gives the displayed sequence after omitting \(u=1\). \(\square\)</p>
+</div>
+<h3 id="daubechies-group-scope">Exact group information and its limit</h3>
+<p>Klappenecker, Theorem 3 of his 1997 ISIT contribution, states that for \(2\le N&lt;100\) the reciprocal filter polynomial \(A_N^*\) has group \(C_2\wr S_{N-1}\), except at \(N=25\), where it has group \(C_2\wr A_{24}\). Passing to the reciprocal-pair quotient gives
+\[
+ \operatorname{Gal}(P_N/\mathbb Q)=
+ \begin{cases}A_{24},&N=25,\\S_{N-1},&2\le N&lt;100,\ N\ne25.
+ \end{cases}
+\]
+This is a finite published group range, not a proof for all \(N\). The short source states the theorem but does not include all of the finite computation certificates.</p>
+<p>The quotient deduction can be checked without assuming that an abstract group isomorphism preserves its displayed wreath coordinates. In this normalization,
+\[
+ A_N^*(Z)=Z^{N-1}P_N\!\left(\frac{2-Z-Z^{-1}}4\right).
+\]
+Since \(P_N(0)=1\) and \(P_N(1)=\binom{2N-1}{N-1}\ne0\), no root is fixed by \(Z\mapsto Z^{-1}\). The kernel on the \(N-1\) reciprocal pairs has order at most \(2^{N-1}\). Away from \(N=25\), the published group order forces the pair quotient to have order \((N-1)!\). At \(N=25\), the square discriminant proved above puts the pair quotient inside \(A_{24}\), while the published order \(2^{24}|A_{24}|\) forces equality. This proves exactly the stated quotient groups.</p>
+<p>The same polynomial is \(Q_n(-X)\) in Dilcher and Ulas, with \(n=N-1\). Their Theorem 5.1 and Corollary 5.4 give its discriminant and square criterion. Their Conjecture 9.1 asks for equality with \(A_n\) in the square case and \(S_n\) otherwise. The present note proves irreducibility in every degree and the square criterion, but does not establish the missing containment \(A_n\subseteq\operatorname{Gal}(P_{n+1})\) for all \(n\). The group column must therefore remain <strong>Partial</strong> in an all-index entry. The conjecture is cited as a question from the 2022 source; the search performed here did not locate a later all-index proof.</p>
+<p><strong>Relation to existing Atlas entries.</strong> The identity also gives
+\[
+ P_{n+1}(X)=\frac1{n!}\left(1+X+\cdots+X^{2n}\right)^{(n)}.
+\]
+Consequently the family is already arithmetically covered by the Atlas's middle-derivative irreducibility theorem at \(k=d=n\). Its wavelet name and role were absent from the named-family catalogue. The separate central-binomial Taylor family \(\sum_j\binom{2j}{j}X^j\) has different coefficients and does not supply an all-index Galois theorem for this family.</p>
+<p><strong>Sources.</strong> S. K. Khanduja, R. Khassa and S. Laishram, <a href="https://doi.org/10.1016/j.jnt.2010.08.004"><em>Some irreducibility results for truncated binomial expansions</em></a>, <em>Journal of Number Theory</em> 131 (2011), 300–308, Theorem 1.1; <a href="https://arxiv.org/abs/1306.0758v1">author preprint</a>. A. Klappenecker, <a href="https://people.engr.tamu.edu/andreas-klappenecker/papers/ulm.pdf"><em>On algebraic properties of selfreciprocal polynomials and of Daubechies filters of low order</em></a>, ISIT 1997, Theorem 3. K. Dilcher and M. Ulas, <a href="https://doi.org/10.1007/s10998-020-00376-5"><em>Arithmetic properties of polynomial solutions of the Diophantine equation P(x)x^{n+1}+Q(x)(x+1)^{n+1}=1</em></a>, <em>Periodica Mathematica Hungarica</em> 84 (2022), 89–118, Proposition 2.3, Theorem 5.1, Corollary 5.4 and Conjecture 9.1. The Möbius-transfer proof is an application of the cited binomial theorem, not a new irreducibility theorem claimed here.</p>
+
+<h3 id="daubechies-all-prime-degrees">Exact symmetric groups in every prime degree</h3>
+<div class="theorem math-block">
+<p><strong>Theorem.</strong> For every prime \(n\), the Daubechies polynomial \(P_{n+1}\), of degree \(n\), has Galois group \(S_n\) over \(\mathbb Q\).</p>
+</div>
+<div class="proof">
+<p><em>Local cycle calculation.</em> Put \(f(X)=T_{2n+1,n}(X)\), which has the same splitting field and root action as \(P_{n+1}\). The shifted coefficients are
+\[
+ f(X-1)=\sum_{i=0}^n c_iX^i,\qquad
+ c_i=(-1)^{n-i}\binom{2n+1}{i}\binom{2n-i}{n-i}
+ =\frac{(-1)^{n-i}(2n+1)!}{i!(n-i)!n!(2n+1-i)}.
+\tag{D1}
+\]
+Indeed, expand \((X-1)^j\), use \(\binom{2n+1}{j}\binom ji=\binom{2n+1}{i}\binom{2n+1-i}{j-i}\), and apply the alternating partial-binomial identity. This shifted formula is also recorded by Filaseta–Moy, Section 1.</p>
+<p>For a prime \(n+1&lt;p&lt;2n+1\), set
+\[
+ r=2n+1-p,\qquad \ell=p-n-1,\qquad r+\ell=n.
+\]
+Every factorial in the denominator of (D1) is prime to \(p\), and the numerator contains \(p\) exactly once. The remaining denominator \(2n+1-i\) equals \(p\) precisely when \(i=r\). Thus
+\[
+ v_p(c_r)=0,\qquad v_p(c_i)=1\quad(i\ne r).
+\]
+The Newton polygon has exactly the two edges
+\[
+ (0,1)\longrightarrow(r,0)\longrightarrow(n,1).
+\tag{D2}
+\]
+Their vertical heights are one, so the corresponding local factors are irreducible of degrees \(r\) and \(\ell\). Each root field is totally ramified: its root has valuation \(1/r\), respectively \(-1/\ell\), forcing the full denominator into the ramification index. Both degrees are smaller than \(p\), so their normal closures are tame. A generator of tame inertia consequently acts as the product of one \(r\)-cycle and one disjoint \(\ell\)-cycle.</p>
+<p>This is a <em>two-cycle</em> calculation; it does not in general give an isolated \(\ell\)-cycle. When \(n\) is prime, however, the positive lengths sum to \(n\), and hence
+\[
+ \gcd(r,\ell)=\gcd(n,\ell)=1.
+\]
+Suitable powers of the inertia permutation therefore isolate each cycle.</p>
+<p><em>Prime degrees at least seven.</em> Irreducibility has already been proved in every degree, so its root action is transitive. A transitive permutation group of prime degree is primitive, because a block size divides the degree. Choose \(p\) so that \(r,\ell\ge3\). Then an isolated cycle fixes at least three points, and Jones's Corollary 1.3 gives \(A_n\subseteq G\). Since \(n\) is odd, the original two-cycle permutation has sign \((-1)^{n-2}=-1\). Thus \(G=S_n\).</p>
+<p>For every prime \(n\ge23\), Nagura's theorem supplies a prime
+\[
+ n+3&lt;p&lt;\frac65(n+3)&lt;2n-2.
+\]
+The inequalities give \(r,\ell\ge3\). The smaller primes \(7,11,13,17,19\) use respectively \(p=11,17,17,23,23\), with cycle lengths
+\[
+ (r,\ell)=(4,3),(6,5),(10,3),(12,5),(16,3).
+\]</p>
+<p><em>Degrees two, three and five.</em> Degree two follows from irreducibility. For degree three, \(p=5\) in (D2) gives a transposition; a transitive cubic group containing a transposition is \(S_3\). For degree five, \(p=7\) gives a four-cycle. Moreover
+\[
+ P_6(X)=1+6X+21X^2+56X^3+126X^4+252X^5
+\]
+has the squarefree reduction
+\[
+ P_6(X)\equiv -7(X^2-5)(X^3-18X^2-3X+18)\pmod{37}.
+\tag{D3}
+\]
+The quadratic is irreducible because 5 is a nonsquare modulo 37; for example, \(5^{18}\equiv-1\pmod{37}\). For the cubic \(R\), exact polynomial reduction gives
+\[
+ X^{37}-X\equiv-12X-2\pmod{R,37},
+\]
+and
+\[
+ -3R+(9X^2+3X-9)(-12X-2)\equiv1\pmod{37}.
+\]
+Thus \(R\) has no root modulo 37 and is irreducible. The two irreducible factors in (D3) have different degrees, and are separable, so the reduction is squarefree. Dedekind's theorem supplies a permutation of type \((2)(3)\), whose square is a three-cycle. Transitivity and the cycles of lengths four and three force the group order to be divisible by \(5\cdot4\cdot3=60\). An order-60 subgroup of \(S_5\) would be its unique index-two subgroup \(A_5\), which contains no four-cycle. Therefore the group has order 120 and equals \(S_5\). This proves the theorem in every prime degree. \(\square\)</p>
+</div>
+<h4 id="daubechies-coprime-cycle-criterion">The precise scope of the same cycle argument</h4>
+<p>The proof also yields the following sufficient criterion, without assuming \(n\) prime:
+\[
+ \left[\exists\text{ prime }p:\quad n+4\le p\le2n-2,
+ \quad \gcd(n,p-1)=1\right]
+ \quad\Longrightarrow\quad \operatorname{Gal}(P_{n+1}/\mathbb Q)=S_n.
+\tag{D4}
+\]
+Indeed \(r,\ell\) are coprime, so both cycles isolate. Let \(c=\max(r,\ell)&gt;n/2\). Then \(\gcd(c,n)=1\), which forces primitivity: in a nontrivial block system of block size \(b\le n/2&lt;c\), a block containing a fixed point of the cycle is invariant and cannot contain any moved point. The cycle's support is therefore a union of full blocks, giving \(b\mid c\); since \(b\mid n\), this is impossible. Jones's theorem then gives \(A_n\), while (D4) forces \(n\) odd and the two-cycle permutation is odd.</p>
+<p>For even \(n\), the two lengths in (D2) are both even. Such cycle types are compatible with systems of two-element blocks; they do not prove primitivity. The theorem above settles every prime degree but does not settle the all-index alternating-or-symmetric conjecture. The all-index group status remains <strong>Partial</strong>.</p>
+<p><strong>Sources and attribution.</strong> M. Filaseta and R. Moy, <a href="https://webpages.leeu.edu/rmoy/files/2018/08/truncatedbinomialgaloisgroup.pdf"><em>On the Galois group over Q of a truncated binomial expansion</em></a>, <em>Colloquium Mathematicum</em> 154(2) (2018), 295–308, Section 1, records the shifted coefficient identity and root-action transfers. G. A. Jones, <a href="https://doi.org/10.1017/S000497271300049X"><em>Primitive permutation groups containing a cycle</em></a>, <em>Bulletin of the Australian Mathematical Society</em> 89 (2014), 159–165, Corollary 1.3, supplies the primitive-group theorem. J. Nagura, <a href="https://doi.org/10.3792/pja/1195570997"><em>On the interval containing at least one prime number</em></a>, <em>Proceedings of the Japan Academy</em> 28 (1952), 177–181, Theorem on p. 180, supplies the prime-interval estimate. These are explicit applications of classical tools, without a historical-priority claim.</p>

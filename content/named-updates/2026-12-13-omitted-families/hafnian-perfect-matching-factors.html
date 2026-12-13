@@ -1,0 +1,35 @@
+<h2 id="perfect-matching-definition">Perfect-matching partition polynomials and hafnians</h2>
+<p>Let \(\mathcal H=(V,\mathcal E)\) be a finite hypergraph with nonempty, distinct hyperedges. A perfect matching is a set of pairwise disjoint hyperedges whose union is \(V\). With one independent variable for each hyperedge, put
+\[
+ Z_{\mathcal H}(\mathbf x)=\sum_{M\text{ perfect matching}}\prod_{e\in M}x_e.
+\]
+For ordinary graphs this is the dimer partition polynomial. For the complete graph on \(2m\) vertices it is the hafnian of the generic symmetric \(2m\times2m\) matrix. The diagonal entries do not occur. Hafnians are also the matrix polynomials appearing in Gaussian boson sampling.</p>
+<p>Call a hyperedge <em>allowed</em> if it belongs to at least one perfect matching. Delete all other hyperedges, and let \(\mathcal C\) be the incidence components of the remaining hypergraph, on the original vertex set.</p>
+<div class="theorem math-block" id="perfect-matching-factorization">
+<p><strong>Theorem.</strong> If no perfect matching exists, \(Z_{\mathcal H}=0\). Otherwise, over every coefficient field, its complete irreducible factorization is
+\[
+ Z_{\mathcal H}(\mathbf x)=\prod_{C\in\mathcal C}Z_{\mathcal H[C]}(\mathbf x_C).
+\]
+Every displayed factor is absolutely irreducible. A component consisting of one allowed hyperedge contributes its single coordinate variable. The empty vertex set gives the unit polynomial one.</p>
+</div>
+<p><em>Proof.</em> Every perfect matching uses only allowed edges. Such a matching restricts to a perfect matching in each component. Conversely, any choice of component perfect matchings combines into a perfect matching of the whole hypergraph. This proves the displayed product, and it also shows that every allowed edge remains allowed inside its component.</p>
+<p>Fix a component and write its polynomial as \(P\). Since \(P\) is multiaffine, any factorization \(P=QR\) partitions the occurring variables between \(Q\) and \(R\): the degree in each variable is the sum of its degrees in the factors. Suppose an allowed edge \(e\) occurs in \(Q\) and an allowed edge \(f\) occurs in \(R\). Choose a nonzero monomial of \(Q\) containing \(x_e\) and one of \(R\) containing \(x_f\). Their product occurs with nonzero coefficient in \(P\), since the two variable sets are disjoint and there is exactly one way to obtain that product monomial. Thus \(e\) and \(f\) must be disjoint. In particular, intersecting allowed edges must belong to the same factor. Incidence connectivity connects every two allowed edges by a chain of intersecting edges; all variables therefore belong to one factor and the other factor is a scalar. This proves irreducibility. The argument is unchanged over every extension field, giving absolute irreducibility. \(\square\)</p>
+<h3 id="hafnian-all-orders">Hafnians and higher uniform matching sums</h3>
+<p>For \(k\mid N\), let
+\[
+ H_{N,k}=\sum_{\pi}\prod_{B\in\pi}x_B,
+\]
+where \(\pi\) ranges over partitions of \([N]\) into blocks of size \(k\). This explicitly defines the uniform hypermatching polynomial, sometimes called a hyperhafnian. For every \(k\ge2\) and \(N\ge k\) divisible by \(k\), it is absolutely irreducible of degree \(m=N/k\). Indeed every \(k\)-subset extends to a partition, and the complete \(k\)-uniform hypergraph is incidence-connected. The case \(N=k\) is a single variable. When \(k=1\), the complete factorization is \(\prod_{i=1}^N x_{\{i\}}\). If \(k\nmid N\), the partition sum is zero. For \(N=0\), it is one.</p>
+<p>In particular, the ordinary generic hafnian of every positive even matrix size is absolutely irreducible. For size four it is
+\[
+ x_{12}x_{34}+x_{13}x_{24}+x_{14}x_{23}.
+\]
+The square matrix whose determinant is the square of a Pfaffian is a different polynomial construction; no such squaring occurs here.</p>
+<h3 id="perfect-matching-line-groups">Exact groups on generic affine lines</h3>
+<p>Assume characteristic zero and replace each occurring edge variable by \(a_e+b_eT\), with all parameters independent. For each allowed component let \(D_C\) be the maximum number of edges in one of its perfect matchings. The resulting complete factorization has one factor of degree \(D_C\) for each component, with arithmetic and geometric group \(S_{D_C}\). Its joint group is
+\[
+ \prod_{C\in\mathcal C}S_{D_C},
+\]
+and its constant field is \(k\). Thus a generic \(2m\times2m\) hafnian pencil has group \(S_m\), and a generic \(H_{N,k}\) pencil has group \(S_{N/k}\).</p>
+<p><em>Proof.</em> Each component polynomial is absolutely irreducible and has total degree \(D_C\). Apply the <a href="generic-hypersurface-line-groups.html#generic-hypersurface-line-groups">generic hypersurface line theorem</a>. The splitting fields are regular and use disjoint sets of coefficient parameters. Their product covers are geometrically integral, proving linear disjointness and the exact product group. All substitutions \(T\mapsto T^r\) have the full cyclic wreath groups from the <a href="generic-hypersurface-line-groups.html#generic-line-powers-theorem">power theorem</a>, with a single common cyclotomic action across the components. These conclusions concern generic pencils; specified numerical matrix pencils may specialize differently. \(\square\)</p>
+<p><strong>Sources and attribution.</strong> C. S. Hamilton, R. Kruse, L. Sansoni, S. Barkhofen, C. Silberhorn and I. Jex, <a href="https://doi.org/10.1103/PhysRevLett.119.170501"><em>Gaussian Boson Sampling</em></a>, <em>Physical Review Letters</em> 119 (2017), 170501, <a href="https://arxiv.org/pdf/1612.01199">equations (5)–(7)</a>, gives the hafnian matching formula and its quantum-optical application. The <a href="https://hafnian.readthedocs.io/en/stable/hafnian.html">Walrus mathematical documentation</a> gives the same normalization. The complete allowed-edge factorization and generic-line consequences are proved above, without a historical-priority claim.</p>

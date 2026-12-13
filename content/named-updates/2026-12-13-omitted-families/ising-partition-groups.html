@@ -1,0 +1,47 @@
+<h2 id="partition-ising">Ising cut polynomials</h2>
+<p>For prescribed nonzero couplings \(b_e\in k\), put
+\[
+ I_G(T)=\sum_{S\subseteq V}z_ST^{|S|}\prod_{e\in\delta(S)}b_e.
+\]
+Set \(z'_v=z_v\prod_{e\ni v}b_e\) and \(w_e=b_e^{-2}\). This turns \(I_G\) into the <a href="lattice-gas-partition-groups.html#partition-fixed-couplings">lattice-gas polynomial with fixed pair interactions</a> by rescaling independent activities. Its complete factors therefore correspond exactly to the components of the graph with edges \(b_e^2\ne1\). Each component has \(S_n\) in characteristic zero and every spectral power has geometric \(C_d\wr S_n\). Couplings \(b_e=\pm1\) are included; zero couplings are excluded from this fixed-coupling statement.</p>
+
+<h3 id="partition-ising-zero-couplings">Zero Ising couplings</h3>
+<p>If some fixed \(b_e=0\), let \(\mathcal B\) be the components of the spanning subgraph of zero edges. A surviving spin subset must be a union of these blocks. Put \(Z_B=\prod_{v\in B}z_v\), \(s_B=|B|\), and \(\bar b_{BC}=\prod_{e\text{ between }B,C}b_e\) for distinct blocks. Exactly
+\[
+ I_G(T)=\sum_{\mathcal S\subseteq\mathcal B}
+ \left(\prod_{B\in\mathcal S}Z_B\right)T^{\sum_{B\in\mathcal S}s_B}
+ \prod_{BC\in\delta(\mathcal S)}\bar b_{BC}.
+\]
+Indeed, cutting a zero edge gives weight zero; every other subset has exactly the displayed weight. Nonzero edges internal to blocks contribute no cut weight. The block activities remain algebraically independent, but their spectral exponents are block sizes. Thus zero couplings reduce to a weighted-exponent Ising problem. The unweighted symmetric-group assertion is not applied to that problem: a single zero edge already gives \(1+z_1z_2T^2\). The nonzero-coupling theorem is complete in its stated scope.</p>
+
+<p>The exact arithmetic groups of powers and the independent-interaction rational substitutions are proved in <a href="partition-rational-and-power-groups.html">the shared partition-polynomial theorem</a>.</p>
+<h2 id="ising-all-characteristics">Every characteristic and all tame powers</h2>
+<p>The nonzero-coupling factorization and exact symmetric groups hold over every field, including characteristic two. The rescaling \(z'_v=z_v\prod_{e\ni v}b_e\), \(w_e=b_e^{-2}\) identifies the model with the <a href="lattice-gas-partition-groups.html#fixed-pair-all-characteristics">all-characteristic fixed-pair theorem</a>, whose proof gives separability and a root-fixing \(S_{n-1}\) subgroup by Hensel lifting. For every exponent \(d\) invertible in \(k\), the <a href="lattice-gas-partition-groups.html#fixed-pair-tame-powers">same proof gives exact cyclic wreath groups</a>, constants \(k(\mu_d)\), and one common cyclotomic multiplier across components. Exponents divisible by the characteristic are outside this separable-power statement.</p>
+<h3 id="zero-ising-tetrahedral-example">An exact tetrahedral example with zero Ising couplings</h3>
+<p>Work over a characteristic-zero field \(k\). Take the path on consecutive vertices \(1,2,3,4\), with cut couplings \(b_{12}=2\) and \(b_{23}=b_{34}=0\), and independent vertex activities. A surviving spin subset cannot separate \(2,3,4\). Exactly
+\[
+ I(T)=1+2z_1T+2z_2z_3z_4T^3+z_1z_2z_3z_4T^4.
+\]
+Set \(x=2z_1\), \(y=2z_2z_3z_4\). Since \(k(\mathbf z)=k(x,y)(z_2,z_3)\), the original field is purely transcendental over the two-parameter problem
+\[
+ F(T)=1+xT+yT^3+(xy/4)T^4.
+\]
+Its irreducibility, group and constant field are unchanged by that extension.</p>
+<p><strong>Theorem.</strong> The polynomial \(F\) is irreducible over \(k(x,y)\). Its geometric group is \(A_4\). Its arithmetic group is \(A_4\) if \(\sqrt{-3}\in k\), and \(S_4\) otherwise; its exact constant field is \(k(\sqrt{-3})\).</p>
+<p><em>Irreducibility.</em> The polynomial \(1+x+y+xy/4\) is irreducible in \(k[x,y]\). A nontrivial multiaffine factorization would separate \(x\) and \(y\), forcing \(1/4\) to equal the product of the two linear coefficients, namely one. The Laurent automorphism \(x\mapsto xT\), \(y\mapsto yT^3\), fixing \(T\), preserves irreducibility. The resulting \(F\) has constant term one, excluding a lost \(T\)-factor; Gauss's lemma gives the assertion over \(k(x,y)\).</p>
+<p><em>Geometric group.</em> Set \(X=xT\) and \(t=y/x^3\). Since \(k(x,y)=k(x,t)\), the root equation is the degree-four rational cover
+\[
+ t=R(X)=-4(X+1)/(X^3(X+4)).
+\]
+The points \(X=\infty\) and \(X=0\) have ramification index three over \(t=0\) and \(t=\infty\), respectively. Furthermore
+\[
+ R'(X)=12(X+2)^2/[X^4(X+4)^2],\qquad R(-2)=-1/4.
+\]
+Thus \(X=-2\) has index three over \(-1/4\). These contributions exhaust Riemann&ndash;Hurwitz: \(2+2+2=2\cdot4-2\). Branch cycles generate the geometric monodromy and are all 3-cycles. The group is transitive and contained in \(A_4\), and contains an element of order three. Its order is divisible by four and by three, hence is twelve. Therefore it is \(A_4\).</p>
+<p><em>Arithmetic group and constants.</em> Direct calculation gives
+\[
+ \operatorname{Disc}_T(F)=-\frac{27}{16}y^2(x^3+4y)^2
+ =-3\left[\frac34y(x^3+4y)\right]^2.
+\]
+The arithmetic group lies between \(A_4\) and \(S_4\), and lies in \(A_4\) exactly when this discriminant is a square. A constant is a square in \(k(x,y)\) exactly when it is a square in \(k\), proving the group assertion. The square root of the discriminant recovers \(\sqrt{-3}\); the arithmetic-to-geometric quotient has order at most two, proving that the entire constant field is \(k(\sqrt{-3})\).</p>
+<p>Zero-coupling contraction must retain the block sizes as spectral exponents: here they are one and three, and the geometric group is \(A_4\). The ramification type is the classical tetrahedral Belyi type \((4;3,3,3)\); this computation is independent of generic Belyi theorems that exclude that type. This is a complete calculation for the displayed specialization, not a classification of every zero-coupling model. No historical-priority claim is made.</p>

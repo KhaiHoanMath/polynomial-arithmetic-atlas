@@ -54,6 +54,22 @@ irreducibility alone does not promote an undetermined Galois group. A finite
 calculation, partial bound or small seed list is not selected merely because
 it has a `Proved` label. The list makes no claim of historical priority.
 
+## Omitted-family review · 13 December 2026
+
+The [omitted-family review](literature/reviews/2026-12-13-omitted-families.md)
+adds scoped classifications for Moore determinant levels, elliptic summation
+polynomials, beta iterates, knot A-polynomials, elimination invariants, tensor
+pairs, statistical-mechanical partition polynomials, cluster F-polynomials,
+chromatic symmetric polynomials, hafnians and hyperpfaffians. Shared proofs
+cover generic lines and every rational substitution, with exact arithmetic
+constant fields. The existing Thue–Morse entry is extended separately.
+
+The [proof inputs](content/named-updates/2026-12-13-omitted-families/),
+[scope manifest](content/named-updates/2026-12-13-omitted-families/scope-manifest.json)
+and [seven exact certificate suites](scripts/omitted_families/) retain the full
+arguments and finite checks. The all-degree Daubechies Galois question remains
+explicitly partial; generic coefficient-field results keep their stated scope.
+
 ## Repository organization
 
 | Location | Purpose |

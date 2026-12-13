@@ -1,0 +1,43 @@
+<h2 id="chromatic-symmetric-definition">Chromatic symmetric polynomials</h2>
+<p>For a finite simple graph \(G=(V,E)\), define
+\[
+X_{G,N}(x_1,\ldots,x_N)=\sum_{\kappa:V\to\{1,\ldots,N\}\text{ proper}}\prod_{v\in V}x_{\kappa(v)}.
+\]
+It is homogeneous of degree \(n=|V|\). The coefficient field has characteristic zero throughout this section.</p>
+<div class="theorem math-block" id="chromatic-symmetric-absolute-theorem">
+<p><strong>Theorem.</strong> For every nonempty connected \(n\)-vertex graph and every \(N\ge n+1\), the polynomial \(X_{G,N}\) is absolutely irreducible. With all \(a_i,b_i\) algebraically independent, its generic affine-line polynomial \(X_{G,N}(\mathbf a+T\mathbf b)\) is irreducible of degree \(n\), with arithmetic and geometric group \(S_n\). For every \(r\ge1\), the polynomial \(X_{G,N}(\mathbf a+T^r\mathbf b)\) is irreducible of degree \(rn\), with geometric group \(C_r\wr S_n\) and the arithmetic group and cyclotomic constants in the generic-line power theorem.</p>
+</div>
+<h3 id="symmetric-factor-descent">A factor descent lemma</h3>
+<p><strong>Lemma.</strong> Suppose \(N\ge5\), \(k\) is algebraically closed of characteristic zero, and \(f\in k[x_1,\ldots,x_N]^{S_N}\) has total degree \(d<N\). If \(f\) is irreducible in the symmetric-polynomial ring, it is irreducible in the full polynomial ring.</p>
+<p><em>Proof.</em> The group \(A_N\) permutes the distinct irreducible factors of \(f\), whose number \(s\) is at most \(d<N\). Since \(A_N\) is simple, a nontrivial homomorphism \(A_N\to S_s\) would be injective. But \(N!/2>(N-1)!\ge s!\), so the action is trivial. Every factor \(g\) is preserved up to scalars, which define a character of the perfect group \(A_N\), hence are all one.</p>
+<p>Choose a transposition \(\tau\). The polynomial \(g-\tau g\) is alternating, so it is divisible by \(\Delta=\prod_{i<j}(x_i-x_j)\). Its degree is at most \(d<N<N(N-1)/2=\deg\Delta\), forcing \(g=\tau g\). Thus \(g\) is symmetric. A nontrivial factorization would consequently occur already in the symmetric-polynomial ring, a contradiction. \(\square\)</p>
+<h3 id="chromatic-symmetric-proof">Proof in at least five colors</h3>
+<p>Write \(p_j=\sum_{i=1}^N x_i^j\). Inclusion-exclusion over edges gives
+\[
+X_{G,N}=\sum_{A\subseteq E}(-1)^{|A|}\prod_{C\in\pi(V,A)}p_{|C|},
+\]
+where \(\pi(V,A)\) is the component partition of \((V,A)\). Requiring equal colors across every edge in \(A\) gives one color choice per component. Thus
+\[
+X_{G,N}=c_Gp_n+R(p_1,\ldots,p_{n-1}),\qquad
+c_G=\sum_{\substack{A\subseteq E\\(V,A)\text{ connected}}}(-1)^{|A|}.
+\]</p>
+<p>The integer \(c_G\) is the linear coefficient of the ordinary chromatic polynomial \(\chi_G(t)=\sum_A(-1)^{|A|}t^{|\pi(V,A)|}\), and is nonzero. For a tree it equals \((-1)^{n-1}\). Otherwise take a cycle edge \(e\). Both \(G\setminus e\) and the simplification of \(G/e\) are connected. Deletion-contraction gives \(c_G=c_{G\setminus e}-c_{G/e}\). Induction on the vertex number and then edge number gives signs \((-1)^{n-1}\) and \((-1)^{n-2}\) for these two terms, so their difference is nonzero with sign \((-1)^{n-1}\). The one-vertex case has \(c_G=1\).</p>
+<p>In characteristic zero, \(p_1,\ldots,p_N\) are algebraically independent generators of the symmetric-polynomial ring. Because \(n<N\), the expression \(c_Gp_n+R\) is linear in the generator \(p_n\), with nonzero constant coefficient. It is irreducible over \(\overline k\) in that ring. The factor descent lemma proves absolute irreducibility in the full ring when \(N\ge5\).</p>
+<h3 id="chromatic-symmetric-small-cases">The smaller cases</h3>
+<p>It remains to consider \(n\le3\). The one-vertex polynomial is linear. For an edge at \(N=3\), the polynomial is \(2(xy+xz+yz)\); as a polynomial in \(x\), its coefficients \(y+z\) and \(yz\) are coprime. It is therefore irreducible over an algebraically closed coefficient field.</p>
+<p>The connected three-vertex graphs are the triangle and the path. For the triangle at \(N=4\), the polynomial is \(6e_3(x_1,x_2,x_3,x_4)\), linear in \(x_4\) with coprime coefficients \(e_2(x_1,x_2,x_3)\) and \(x_1x_2x_3\). For the path, already at \(N=3\) one has
+\[
+(y+z)x^2+(y^2+6yz+z^2)x+yz(y+z).
+\]
+Its coefficients are coprime and its discriminant equals
+\[
+y^4+8y^3z+30y^2z^2+8yz^3+z^4.
+\]
+This is not a square in \(\overline k(y,z)\). Unique factorization would make a rational-function square into a polynomial square, up to a constant. Comparing coefficients in \((Ay^2+Byz+Cz^2)^2\) would give \(A^2=C^2=1\), \(AB=BC=4\), hence \(AC=1\) and \(B^2+2AC=18\), contradicting coefficient \(30\). The quadratic is irreducible.</p>
+<p>Absolute irreducibility persists when colors are added: setting the last variable to zero recovers the preceding polynomial with the same homogeneous degree. A nontrivial factorization of the larger homogeneous polynomial has homogeneous positive-degree factors. Their specializations are nonzero, retain their degrees, and would factor the smaller polynomial. This completes all cases \(N\ge n+1\).</p>
+<p>The generic-line conclusions follow from <a href="generic-hypersurface-line-groups.html#generic-hypersurface-line-groups">the generic hypersurface line theorem</a> and <a href="generic-hypersurface-line-groups.html#generic-line-powers-theorem">its power extension</a>. \(\square\)</p>
+<h3 id="chromatic-symmetric-components">Components and boundaries</h3>
+<p>For components \(G_1,\ldots,G_s\), one always has \(X_{G,N}=\prod_jX_{G_j,N}\). If \(N\ge1+\max_j|V(G_j)|\), this is the complete irreducible factorization, with repetitions retained. The empty graph contributes one. The theorem determines each generic-line factor group; independence of splitting fields sharing line parameters is not asserted.</p>
+<p>The bound is sharp uniformly: for \(n\ge2\), \(X_{K_n,n}=n!x_1\cdots x_n\) is reducible. For \(N<\chi(G)\), the polynomial is zero. Individual graphs can be irreducible with fewer colors.</p>
+<p><strong>Literature comparison and direct predecessor.</strong> Loehr–Warrington prove irreducibility over \(\mathbb Q\) once \(N\ge\chi(G)+p\), where the prime \(p\) divides neither \(\chi_G(\chi(G))\) nor \(c_G\); this gives \(N\ge5\) for trees. See <a href="https://arxiv.org/pdf/2206.05392v3">Theorem 7 and proof, pp. 6–8 in arXiv v3</a>. Their paper is published as <em>A rooted variant of Stanley’s chromatic symmetric function</em>, <em>Discrete Mathematics</em> 347(3) (2024), 113805, <a href="https://doi.org/10.1016/j.disc.2023.113805">DOI</a>.</p>
+<p>The exact range \(N\ge n+1\) above also follows directly from A. Schinzel, <a href="https://www.impan.pl/shop/publication/transaction/download/product/85626"><em>Reducibility of Symmetric Polynomials</em></a>, <em>Bull. Polish Acad. Sci. Math.</em> 53 (2005), 251–258, Theorem 2. Indeed, write \(X_{G,N}=F(e_1,\ldots,e_N)\). The power-sum argument above proves that \(F\) is irreducible in the symmetric polynomial ring, over every characteristic-zero constant extension. For a connected graph with \(n\ge2\), evaluation on a single nonzero color is zero, so the coefficient of \(e_1^n\) is zero. Weighted homogeneity then gives \(\deg F\le n-1\). Hence \(N&gt;\deg F+1\), exactly Schinzel’s hypothesis. His exceptional isobaric forms have weight \(N\); they cannot occur because this polynomial has weight \(n&lt;N\). Applying the theorem over an algebraic closure proves absolute irreducibility. The one-vertex case is linear. Thus this is an explicit consequence of a published theorem, with the independent elementary argument retained above; no historical-priority claim is made.</p>

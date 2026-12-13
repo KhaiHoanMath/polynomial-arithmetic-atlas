@@ -1,0 +1,143 @@
+<h2 id="beta-levels">Incomplete-beta and binomial-tail level polynomials</h2>
+<p>For positive integers \(a,b\), put \(d=a+b-1\) and
+\[
+ B_{a,b}(X)=\frac{d!}{(a-1)!(b-1)!}\int_0^X u^{a-1}(1-u)^{b-1}\,du
+ =\sum_{j=a}^{d}\binom djX^j(1-X)^{d-j}.
+\]
+This is the regularized incomplete beta function at positive integral parameters, and the probability of at least \(a\) successes in \(d\) independent Bernoulli trials with success probability \(X\). It is also the reliability polynomial of an \(a\)-out-of-\(d\) system. The displayed binomial identity is DLMF 8.17.5. The results below concern the indeterminate level \(T\), not every rational specialization of that level.</p>
+<div class="theorem math-block" id="beta-first-level-theorem">
+<p><strong>Theorem.</strong> For every \(a,b\ge1\), the polynomial \(B_{a,b}(X)-T\) is irreducible over \(\overline{\mathbb Q}(T)\). If \(a,b\ge2\), its degree is \(d\), and its geometric and arithmetic Galois groups in their action on the \(d\) roots are
+\[
+ G_{\rm geom}=\begin{cases}A_d,&a,b\text{ odd},\\S_d,&\text{otherwise},\end{cases}
+\qquad
+ G_{\rm arith}=\begin{cases}A_d,&a,b\text{ odd and }d\text{ a square},\\S_d,&\text{otherwise}.\end{cases}
+\]
+When \(a,b\) are odd, the constant field in the splitting field over \(\mathbb Q(T)\) is \(\mathbb Q(\sqrt\eta)\), where
+\[
+ \eta=(-1)^{(d-1)/2}d.
+\]
+In every other case with \(a,b\ge2\), the constant field is \(\mathbb Q\). If \(a=1\) or \(b=1\), the geometric group is \(C_d\) and the arithmetic group is \(C_d\rtimes(\mathbb Z/d\mathbb Z)^\times\), with its usual affine action; the constant field is \(\mathbb Q(\zeta_d)\). Groups in degree one are trivial.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(f=B_{a,b}\). Its leading coefficient and derivative are
+\[
+ c=(-1)^{b-1}\binom{d-1}{a-1},\qquad
+ f'(X)=dcX^{a-1}(X-1)^{b-1},\qquad f(0)=0,\ f(1)=1.
+\]
+For every field \(K\) of characteristic zero, \(f(X)-T\) is irreducible in \(K(T)[X]\). Indeed, in a factorization in \(K[X,T]\), its degree one in \(T\) forces one factor to lie in \(K[X]\); comparison of the coefficient \(-1\) of \(T\) makes that factor a unit. Gauss's lemma gives the claim over \(K(T)\).</p>
+<p>Suppose \(a,b\ge2\). The only branch values of \(f:\mathbb P^1\to\mathbb P^1\) are \(0,1,\infty\). The permutations around these values have cycle lengths \(a,b,d\), respectively, with fixed points outside each indicated cycle. Let \(\sigma,\tau\) be the first two permutations. They generate the transitive geometric monodromy group. Their supports therefore cover the \(d\) letters, and, since \(a+b=d+1\), meet in exactly one letter.</p>
+<p>Here is an elementary calculation of this group. Write
+\[
+ \sigma=(o,a_1,\ldots,a_{a-1}),\qquad
+ \tau=(o,b_1,\ldots,b_{b-1}).
+\]
+If \(a=2\), conjugating the transposition \(\sigma\) by powers of \(\tau\) gives every transposition \((a_1,w)\) with \(w\in\{o,b_1,\ldots,b_{b-1}\}\); these generate \(S_d\). The same argument applies if \(b=2\). Otherwise put \(A=\{o,a_1,\ldots,a_{a-1}\}\). For each \(u\in A\), the group contains \(\tau_u=(u,b_1,\ldots,b_{b-1})\), by conjugation by a power of \(\sigma\). For distinct \(u,v\in A\),
+\[
+ \tau_u\tau_v^{-1}=(u,b_1,v).
+\]
+These cycles generate the alternating group on \(A\cup\{b_1\}\). In particular, the group contains \((a_1,b_1,a_2)\). Conjugating this cycle by powers of \(\tau\), which fixes \(a_1,a_2\), supplies \((a_1,w,a_2)\) for every \(w\) in the second support. Together with the preceding alternating group, these are the standard three-cycle generators of \(A_d\). Thus the geometric group contains \(A_d\). Both original cycles are even exactly when \(a,b\) are odd. This proves the geometric assertion without a low-degree exception.</p>
+<p>The resultant with the displayed derivative gives the exact discriminant
+\[
+ D(T):=\operatorname{Disc}_X(f(X)-T)
+ =(-1)^{(d-1)(d-2)/2}d^d c^{d-1}T^{a-1}(T-1)^{b-1}.
+\]
+For example, this follows from
+\[
+ \operatorname{Res}(f-T,f')=(dc)^d(-T)^{a-1}(1-T)^{b-1}
+\]
+and \(\operatorname{Disc}(f-T)=(-1)^{d(d-1)/2}c^{-1}\operatorname{Res}(f-T,f')\). If the geometric group is \(S_d\), the arithmetic group is already \(S_d\), and its quotient by the geometric group is trivial. If \(a,b\) are odd, then \(d\) is odd and
+\[
+ D(T)=\eta\left((dc)^{(d-1)/2}T^{(a-1)/2}(T-1)^{(b-1)/2}\right)^2.
+\]
+An arithmetic group containing \(A_d\) equals \(A_d\) precisely when this discriminant is a square. Since \(d>0\) is odd, \(\eta\) is a rational square precisely when \(d\) is an integer square. The discriminant quadratic extension identifies the stated constant field.</p>
+<p>Finally \(B_{a,1}(X)=X^a\) and \(B_{1,b}(X)=1-(1-X)^b\). Both are linearly conjugate to the power map of degree \(d\). The splitting field of \(X^d-T\) is \(\mathbb Q(\zeta_d,T^{1/d})\); its roots, constants and affine Galois action prove all boundary cases. \(\square\)</p>
+</div>
+<h3 id="beta-source-correction">A discriminant correction</h3>
+<p>The first-level geometric conclusion also follows from Bouw, Ejder and Karemaker, Lemma 1.1.5; the polynomial type is \((d;a,b,d)\), so their exceptional nonpolynomial type does not occur. Their Remark 2.4.1 gives a discriminant formula and then states that odd-degree polynomial cases never have square discriminant. That last sentence is false. For instance,
+\[
+ B_{5,5}(X)=70X^9-315X^8+540X^7-420X^6+126X^5,
+\qquad
+ \operatorname{Disc}(B_{5,5}-T)
+ =\bigl(3^9 70^4 T^2(T-1)^2\bigr)^2.
+\]
+The theorem above supplies the exact replacement: for the odd-odd polynomial type, the square criterion is that \(d\) is a square. This correction concerns the stated sentence, not the geometric iterated-monodromy theorem used below.</p>
+<h2 id="beta-iterates">All generic iterates and their constant fields</h2>
+<p>Continue with \(a,b\ge2\), \(f=B_{a,b}\), and let \(T_n\) be the regular rooted tree of degree \(d\) and height \(n\). Its vertices at depth \(j\) are the roots of \(f^{\circ j}(X)-T\). For an automorphism \(g\) and an internal vertex \(v\), let \(g_v\in S_d\) be its local permutation of the children, with respect to a labeling. Put
+\[
+ \epsilon_v(g)=\operatorname{sgn}(g_v),\qquad
+ \kappa_v(g)=\epsilon_v(g)\prod_{w\text{ child of }v}\epsilon_w(g)
+\]
+for \(v\) at depth at most \(n-2\). Define
+\[
+ \begin{aligned}
+ W_n(A_d)&=\{g:\epsilon_v(g)=1\text{ at every internal }v\},\\
+ O_n&=\{g:\epsilon_v(g)\text{ has one common value for all internal }v\},\\
+ E_n&=\{g:\kappa_v(g)=1\text{ for every }v\text{ of depth at most }n-2\},\\
+ J_n&=\{g:\kappa_v(g)\text{ has one common value for every such }v\}.
+ \end{aligned}
+\]
+Here \(E_1=S_d\), and \(J_n\) is needed only when \(n\ge2\). The group \(W_n(A_d)\) is the iterated wreath product of \(A_d\). These descriptions specify permutation actions, not only abstract group names.</p>
+<div class="theorem math-block" id="beta-all-iterates-theorem">
+<p><strong>Theorem.</strong> For every \(n\ge1\), \(f^{\circ n}(X)-T\) is geometrically irreducible of degree \(d^n\). The following table gives its splitting groups and constant field over \(\mathbb Q(T)\), up to labeling the tree.</p>
+<table><thead><tr><th>Parameters</th><th>Geometric group</th><th>Arithmetic group</th><th>Constant field</th></tr></thead><tbody>
+<tr><td>\(a,b\) odd, \(d\) a square</td><td>\(W_n(A_d)\)</td><td>\(W_n(A_d)\)</td><td>\(\mathbb Q\)</td></tr>
+<tr><td>\(a,b\) odd, \(d\) not a square</td><td>\(W_n(A_d)\)</td><td>\(O_n=W_n(A_d)\rtimes C_2\)</td><td>\(\mathbb Q(\sqrt{(-1)^{(d-1)/2}d})\)</td></tr>
+<tr><td>At least one of \(a,b\) even, and \(d\) odd or \(4\mid d\)</td><td>\(E_n\)</td><td>\(E_n\)</td><td>\(\mathbb Q\)</td></tr>
+<tr><td>\(d\equiv2\pmod4\), \(n=1\)</td><td>\(S_d\)</td><td>\(S_d\)</td><td>\(\mathbb Q\)</td></tr>
+<tr><td>\(d\equiv2\pmod4\), \(n\ge2\)</td><td>\(E_n\)</td><td>\(J_n=E_n\rtimes C_2\)</td><td>\(\mathbb Q(i)\)</td></tr>
+</tbody></table>
+<p>In both semidirect products the displayed involution is the automorphism applying a fixed transposition at every internal vertex. If \(a=1\) or \(b=1\), replace \(d\) by \(d^n\) in the power-map conclusion of the first theorem.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Irreducibility follows from the same degree-one-in-\(T\) argument. The geometric groups are precisely Bouw, Ejder and Karemaker, Theorem 2.3.1, applied to the normalized critically fixed Belyi map of type \((d;a,b,d)\). Neither excluded type \((4;3,3,3)\) or \((6;4,4,5)\) is polynomial. We now prove the complete arithmetic descent explicitly.</p>
+<p>For an internal vertex \(v\) of value \(\alpha_v\), order its children \(\beta_1,\ldots,\beta_d\) and write
+\[
+ V_v=c^{d-1}\prod_{i&lt;j}(\beta_i-\beta_j).
+\]
+Then \(V_v^2=D(\alpha_v)\), and
+\[
+ g(V_v)=\epsilon_v(g)V_{g(v)}.
+\]
+If \(a,b\) are odd, we have already proved \(D(Z)=\eta h(Z)^2\) with \(h\in\mathbb Q[Z]\). Since \(\alpha_v\) is transcendental over \(\mathbb Q\), the denominator \(h(\alpha_v)\) does not vanish. Reordering each fiber independently allows the choices
+\[
+ V_v/h(\alpha_v)=\sqrt\eta
+\]
+at every internal vertex. It follows that \(\epsilon_v(g)=\chi_\eta(g)\) for every \(v\), where \(\chi_\eta\) is the action on \(\sqrt\eta\). Consequently the arithmetic group is contained in \(W_n(A_d)\) if \(\eta\) is a square, and in \(O_n\) otherwise. It contains the full geometric subgroup \(W_n(A_d)\); in the nonsquare case it also acts nontrivially on \(\sqrt\eta\), already present at the first level. Equality follows in both cases. The quotient by the geometric group proves the assertion about constants.</p>
+<p>Now suppose the first-level geometric group is \(S_d\). Put
+\[
+ A=(-1)^{d(d-1)/2+a-1}d^dc^{d-1},
+ \qquad D(Z)=AZ^{a-1}(1-Z)^{b-1}.
+\]
+If \(f(\alpha_j)=Z\), then
+\[
+ \prod_j\alpha_j=\frac{(-1)^{d+1}Z}{c},\qquad
+ \prod_j(1-\alpha_j)=\frac{1-Z}{c}.
+\]
+Therefore
+\[
+ D(Z)\prod_jD(\alpha_j)
+ =u\bigl(Z^{a-1}(1-Z)^{b-1}\bigr)^2,
+ \qquad
+ u=\frac{(-1)^{(d+1)(a-1)}A^{d+1}}{c^{d-1}}.
+\]
+Its constant squareclass is
+\[
+ [u]=\begin{cases}[1],&d\text{ odd},\\{}[(-1)^{d/2}],&d\text{ even},\end{cases}
+ \quad\text{in }\mathbb Q^\times/\mathbb Q^{\times2}.
+\]
+For every vertex \(v\) above the last two levels, define
+\[
+ U_v=\frac{V_v\prod_{w\text{ child of }v}V_w}
+ {\alpha_v^{a-1}(1-\alpha_v)^{b-1}}.
+\]
+Then \(U_v^2=u\). The fiber orderings can be chosen so that all \(U_v=\sqrt u\): choose the root ordering first, then choose the signs of the child orderings to obtain the required equation at the root; repeat downwards. Each step has at least one freely choosable child sign, and later choices do not change an earlier equation.</p>
+<p>The transformation formula for the \(V_v\)'s now gives
+\[
+ \kappa_v(g)=\chi_u(g)
+\]
+for every relevant vertex. Hence the arithmetic group is contained in \(E_n\) if \(u\) is a square, and in \(J_n\) otherwise. It contains a geometric subgroup of order \(|E_n|\). The sign equations defining \(E_n\) are independent: the same successive choice of child signs solves any prescribed list of right sides. Thus \(J_n/E_n\) has order two. If \(u\) is nonsquare and \(n\ge2\), then \(\sqrt u=U_{\rm root}\) belongs to the splitting field, so the arithmetic group has a nontrivial image in this quotient. This proves equality with \(J_n\). If \(u\) is a square, equality with \(E_n\) follows directly from the geometric order. The constant field is the field corresponding to the arithmetic quotient by the geometric group, hence it is \(\mathbb Q\) or \(\mathbb Q(i)\) as stated.</p>
+<p>Finally the uniform transposition has order two. Its local signs are all \(-1\), and its \(\kappa_v\)'s equal \((-1)^{d+1}\). It lies outside \(W_n(A_d)\) in the odd-odd case and outside \(E_n\) in the even-degree case, proving both splitting assertions. The boundary maps are linearly conjugate to \(X^d\), so their iterates are conjugate to \(X^{d^n}\). \(\square\)</p>
+</div>
+<p><strong>Source scope.</strong> NIST <a href="https://dlmf.nist.gov/8.17">DLMF §8.17</a> supplies the incomplete-beta normalization and binomial identity. I. I. Bouw, Ö. Ejder and V. Karemaker, <a href="https://doi.org/10.1007/s00229-020-01204-3"><em>Dynamical Belyi maps and arboreal Galois groups</em></a>, <em>manuscripta mathematica</em> 165 (2021), 1–34, Theorem 2.3.1, supplies the geometric iterated-monodromy input. The first-level cycle argument, exact discriminant calculation, uniform-sign arithmetic descent and explicit constant fields are proved here. These deductions carry no historical priority claim.</p>
+
+<p><strong>Later arithmetic predecessor.</strong> Ö. Ejder, <a href="https://arxiv.org/pdf/2201.09005"><em>Arithmetic Monodromy Groups of Dynamical Belyi Maps</em></a>, <em>Contemporary Mathematics</em> 779 (2022), 91–102, <a href="https://doi.org/10.1090/conm/779/15677">Theorem 6.1</a>, proves that the arithmetic/geometric quotient has order at most two for the same nonexceptional single-cycle types. The bound is therefore a published result. The explicit beta classification above is consistent with it and supplies both the exact constant field and its full root action. In the alternating first-level case, the first discriminant must be retained separately; a square product discriminant alone does not remove that first-level constant field.</p>
