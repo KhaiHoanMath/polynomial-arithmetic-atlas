@@ -13,6 +13,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  galois-completion-20261213:
+    name: Galois completion · exact identities and group actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/galois_completion_20261213/requirements.txt
+      - name: Replay diagnostics for all six complete proofs
+        run: python -B scripts/galois_completion_20261213/run_checks.py
+
   complete-families-20261213:
     name: Complete families · 13 December proofs and certificates
     runs-on: ubuntu-latest

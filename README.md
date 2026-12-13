@@ -25,6 +25,14 @@ and unresolved questions.
 
 ## Reviewed edition · 13 December 2026
 
+Six further complete scopes are recorded in the
+[Galois completion review](literature/reviews/2026-12-13-galois-completion.md):
+Perron trinomials with coefficient valuation three; normalized cyclic Laguerre
+parameter covers; zero-base big q-Hermite shifts and powers; and central
+potentials on even and odd paths. The proofs give the exact groups in every
+stated degree, including the quaternionic Laguerre octics and all exceptional
+arithmetic constant fields. Broader unresolved entries retain their scope.
+
 The three supplied reports have been compared with the existing Atlas and
 separated into family proof notes. The [edition review](literature/reviews/2026-12-13-family-edition.md)
 records the changes, corrections and verification evidence. Detailed audits

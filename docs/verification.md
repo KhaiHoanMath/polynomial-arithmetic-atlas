@@ -30,6 +30,7 @@ root unless a guide says otherwise.
 
 | Edition | Reproduction guide |
 | --- | --- |
+| Six further Galois classifications, 13 December | [Full proofs and exact diagnostic checks](../scripts/galois_completion_20261213/README.md) |
 | Complete families, 13 December | [Arguments, certificates and source fidelity](../scripts/complete_families_20261213/README.md) |
 | Galois Volume III | [Exact actions and classifiers](../scripts/galois_iii/README.md) |
 | Galois Volume II | [Source correspondence and exact checks](../scripts/galois_ii/README.md) |
