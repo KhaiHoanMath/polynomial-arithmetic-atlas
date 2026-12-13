@@ -17,6 +17,8 @@ const completeFamilies20261213=JSON.parse(await readFile(new URL('../content/nam
 const galoisCompletion20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-completion/chapters.json',import.meta.url),'utf8'));
 const omittedFamilies20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-omitted-families/chapters.json',import.meta.url),'utf8'));
 
+const galoisContinuation20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-continuation/chapters.json',import.meta.url),'utf8'));
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
 // A getter must capture only its finished page. Capturing applyEdition's whole
@@ -477,7 +479,8 @@ const editions=[
   ...volumeIII.chapters,
   ...completeFamilies20261213.chapters,
   ...galoisCompletion20261213.chapters,
-  ...omittedFamilies20261213.chapters
+  ...omittedFamilies20261213.chapters,
+  ...galoisContinuation20261213.chapters
 ];
 
 export async function applyNamedUpdates(context){

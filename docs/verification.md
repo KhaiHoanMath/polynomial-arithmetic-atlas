@@ -70,3 +70,7 @@ After deployment, `scripts/verify-live.py` checks the live publication and
 prohibited download paths. The release manifest records expected files and
 digests. Representative desktop and narrow-screen interaction checks supplement
 the automatic checks.
+
+## Further complete Galois groups
+
+The [continuation review](../literature/reviews/2026-12-13-galois-continuation.md) records ten complete proof chapters for new arithmetic and parameter-cover scopes. The exact diagnostic runner is `scripts/galois_continuation_20261213/run_checks.py`; its scope and classical inputs are documented alongside the proofs.

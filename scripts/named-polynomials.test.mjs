@@ -175,7 +175,7 @@ test('catalogue and review status tables agree with every final scoped entry',as
  const originalCatalogue=await readFile(new URL('publication/named-polynomials/012.html',base),'utf8');
  const originalIds=new Set([...originalCatalogue.matchAll(/id="item-([^"]+)"/g)].map(match=>match[1]));
  const latest=new Map(), additions=[];
- for(const path of ['scripts/classification-chapters.json','scripts/galois-action-chapters.json','scripts/galois-ii-chapters.json','scripts/galois_iii/chapters.json','content/named-updates/2026-12-13-complete-families/chapters.json','content/named-updates/2026-12-13-galois-completion/chapters.json','content/named-updates/2026-12-13-omitted-families/chapters.json']){
+ for(const path of ['scripts/classification-chapters.json','scripts/galois-action-chapters.json','scripts/galois-ii-chapters.json','scripts/galois_iii/chapters.json','content/named-updates/2026-12-13-complete-families/chapters.json','content/named-updates/2026-12-13-galois-completion/chapters.json','content/named-updates/2026-12-13-omitted-families/chapters.json','content/named-updates/2026-12-13-galois-continuation/chapters.json']){
   const manifest=JSON.parse(await readFile(new URL(path,base),'utf8'));
   for(const chapter of manifest.chapters){
    const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
