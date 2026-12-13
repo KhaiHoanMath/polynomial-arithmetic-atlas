@@ -1,0 +1,154 @@
+\section{Completion of the two remaining fractional continuous dual Hahn lines}
+
+\subsection{All shapes and all degrees}
+
+Fix rational $a,c$ with
+\[
+a+c\in\left\{\frac13,\frac53\right\},
+\]
+without any restriction on $a-c$, and let $b$ be an indeterminate. Then
+\[
+\operatorname{Gal}\bigl(S_n(Y;a,b,c)/\mathbb C(b)\bigr)
+=\operatorname{Gal}\bigl(S_n(Y;a,b,c)/\mathbb Q(b)\bigr)=S_n
+\]
+for every $n\ge1$. If $u=\max(a,c)>0$, then for every $m\ge1$,
+\[
+\operatorname{Gal}\bigl(S_n(X^m-u^2;a,b,c)/\mathbb C(b)\bigr)
+=C_m^n\rtimes S_n.
+\]
+The arithmetic group is
+$C_m^n\rtimes(S_n\times(\mathbb Z/m\mathbb Z)^\times)$, and its algebraic constant field is $\mathbb Q(\zeta_m)$. These polynomials are irreducible of degree $mn$.
+
+Together with the earlier fifty-four-line theorem, this completes fifty-six entire rational sum lines, with only the previously classified split quadratic on the $5/4$ line. The argument below is a finite exact certificate for a universal statement in the shape parameter, not a test of finitely many shapes.
+
+\subsection{Reduction to three discriminants}
+
+Put $\sigma=a+c$ and $q=(a-c)^2$. The split fiber at $b=-u-n+1$ has distinct rational roots $-(u+i)^2$, $0\le i<n$, so the seed splitting field is regular over $\mathbb Q$. At $b=\infty$, after scaling $Y=bZ$, the slope polynomial is $(-1)^n n!L_n^{(\sigma-1)}(Z)$. Consequently its arithmetic group embeds in the generic geometric group.
+
+The Laguerre input of Laishram (2014), Theorem~1.1 and Lemma~2.3, gives $S_n$ except at
+\[
+(\sigma,n)=\left(\frac13,3\right),\quad
+\left(\frac53,7\right),\quad
+\left(\frac13,11\right),
+\]
+where it gives $A_n$. The pair $(-2/3,3)$ is omitted from the
+printed statement of Theorem~1.1, but is present in the discriminant
+calculation of Lemma~2.3. Here is a direct verification:
+\[
+\ell_3(Z)=Z^3-7Z^2+\frac{28}{3}Z-\frac{28}{27},
+\qquad \operatorname{disc}(\ell_3)=784=28^2.
+\]
+The integral polynomial
+\[
+27\ell_3(X/3)=X^3-21X^2+84X-28
+\]
+has values $2,1,4,2,1$ modulo $5$ at $X=0,1,2,3,4$, respectively.
+It is therefore irreducible modulo $5$, hence irreducible over
+$\mathbb Q$, and its group is $A_3$. Thus precisely the three
+displayed cases require a further argument, and in each case
+it suffices to prove that the generic discriminant is not a square.
+
+\subsection{A universal square-obstruction calculation}
+
+Translation by $ac=(\sigma^2-q)/4$ does not change the discriminant. The translated monic polynomial is computed by the following recurrence in $\mathbb Q[q,b,Y]$:
+\[
+F_0=1,\qquad F_1=Y-\sigma b,
+\]
+\[
+F_{j+1}=\left(Y-(2j+\sigma)b-2j^2-(2\sigma-1)j\right)F_j
+-j(j+\sigma-1)
+\left((b+j-1)^2+\sigma(b+j-1)+\frac{\sigma^2-q}{4}\right)F_{j-1}.
+\tag{FS1}
+\]
+Define
+\[
+D(b,q)=\operatorname{disc}_Y(F_n)
+=(-1)^{n(n-1)/2}\det\operatorname{Syl}_Y(F_n,\partial_YF_n).
+\tag{FS2}
+\]
+This gives an explicit finite determinant formula independently of any particular computer algebra system.
+
+Let $N=n(n-1)$ and $h=N/2$. The coefficient $C=[b^N]D$ is independent of $q$ and nonzero, since it is the discriminant of the separable Laguerre slope polynomial. Write
+\[
+C^{-1}D=b^{2h}+d_1(q)b^{2h-1}+\cdots+d_{2h}(q).
+\]
+Construct the unique possible monic polynomial square root from its leading coefficients:
+\[
+a_0=1,\qquad
+a_k=\frac12\left(d_k-\sum_{i=1}^{k-1}a_i a_{k-i}\right)
+\quad(1\le k\le h).
+\tag{FS3}
+\]
+For $k=h+1,h+2$, put
+\[
+R_{k-h-1}(q)=d_k(q)
+-\sum_{\max(0,k-h)\le i\le\min(h,k)}a_i(q)a_{k-i}(q).
+\tag{FS4}
+\]
+If $D(b,q_0)$ is a square in $\mathbb C(b)$, then it is the square of a polynomial. Normalization by $C$ permits a monic square root, whose coefficients must be the specialized values from (FS3). Therefore
+\[
+D(b,q_0)\in\mathbb C(b)^{\times2}
+\quad\Longrightarrow\quad R_0(q_0)=R_1(q_0)=0.
+\tag{FS5}
+\]
+There are no exceptional specializations hidden in this construction: $C$ is a nonzero constant and the only divisions in (FS3) are by $2$.
+
+Assign weights $1,1,2$ to $Y,b,q$, respectively. Recurrence (FS1) gives weighted degree at most $j$ for $F_j$, hence weighted degree at most $N$ for $D$. Thus
+\[
+\deg_q d_k\le\lfloor k/2\rfloor,
+\qquad \deg_q a_k\le\lfloor k/2\rfloor,
+\qquad \deg_q R_i\le\left\lfloor\frac{h+1+i}{2}\right\rfloor.
+\tag{FS6}
+\]
+
+All coefficients of (FS1)--(FS2) belong to $\mathbb Z[1/6]$. Reduction modulo $p=101$, using precisely (FS1)--(FS4), yields
+\[
+\begin{array}{c|c|c|c|c}
+\sigma&n&C\bmod101&\deg\overline R_0&\deg\overline R_1\\ \hline
+1/3&3&77&2&2\\
+5/3&7&19&11&11\\
+1/3&11&87&28&28
+\end{array}
+\]
+In each row the reduced degrees attain the upper bounds in (FS6). The three nonzero values of $C\bmod101$ also verify that normalization introduces no denominator divisible by $101$. The explicit coefficient vectors below give polynomials $U,V\in\mathbb F_{101}[q]$ such that
+\[
+U\overline R_0+V\overline R_1=1.
+\tag{FS7}
+\]
+Both degrees are preserved by reduction. Gauss's lemma therefore implies $\gcd(R_0,R_1)=1$ in $\mathbb Q[q]$: a common positive-degree factor, normalized over the local ring $\mathbb Z_{(101)}$, would have a positive-degree reduction dividing both reduced polynomials. Thus (FS5) is impossible for every $q_0\in\mathbb C$.
+
+It follows that the geometric seed group in each of the three exceptional degrees contains $A_n$ and is not contained in $A_n$, hence is $S_n$. This completes the all-degree seed proof on both rational sum lines. The translated-power and arithmetic conclusions follow from the simple zero at the same rational split fiber, exactly as in the earlier Hahn theorem.
+
+\subsection{Explicit modular certificates}
+
+Every vector below lists coefficients in ascending powers of $q$. All calculations are modulo $101$. The vectors $R0,R1$ are the raw remainders defined in (FS4), without primitive-part rescaling. The identity to check is $U\,R0+V\,R1=1$. This last check needs only elementary polynomial multiplication.
+
+\paragraph{$\sigma=1/3$, $n=3$}
+\begin{quote}\small\ttfamily
+R0 = [26, 32, 90]\par
+R1 = [71, 42, 87]\par
+U = [10, 25]\par
+V = [12, 2]\par
+\end{quote}
+
+\paragraph{$\sigma=5/3$, $n=7$}
+\begin{quote}\small\ttfamily
+R0 = [5, 66, 90, 50, 36, 30, 31, 99, 21, 12, 32, 94]\par
+R1 = [99, 50, 78, 6, 43, 5, 15, 61, 26, 81, 23, 67]\par
+U = [3, 46, 82, 21, 15, 99, 86, 40, 64, 32, 58]\par
+V = [7, 86, 39, 12, 77, 99, 31, 7, 31, 38, 95]\par
+\end{quote}
+
+\paragraph{$\sigma=1/3$, $n=11$}
+\begin{quote}\small\ttfamily
+R0 = [54, 50, 25, 87, 62, 67, 97, 46, 31, 86, 73, 6, 50, 94, 95, 72, 8, 4, 24, 79, 38, 58, 3, 77, 100, 75, 71, 4, 84]\par
+R1 = [15, 85, 39, 4, 45, 84, 7, 69, 64, 41, 30, 43, 86, 96, 6, 71, 1, 58, 57, 43, 70, 99, 61, 49, 13, 74, 49, 53, 54]\par
+U = [85, 97, 59, 15, 13, 33, 83, 43, 100, 94, 89, 2, 4, 47, 64, 21, 78, 0, 6, 19, 98, 7, 89, 36, 24, 26, 2, 62]\par
+V = [24, 26, 69, 10, 64, 30, 24, 47, 19, 61, 40, 77, 47, 48, 86, 64, 3, 4, 72, 27, 2, 12, 96, 23, 84, 36, 35, 27]\par
+\end{quote}
+
+\subsection{Reproduction}
+
+The file \texttt{discriminant\_square\_locus.py} reconstructs the rational discriminants and obstruction polynomials. The separate file \texttt{replay\_modular\_square\_obstruction.py} reconstructs (FS1)--(FS4) directly over $\mathbb F_{101}$, checks the degree bounds and the values of $C$, and verifies (FS7) with elementary coefficient convolution. The three rational computations and the independent modular reconstruction agree exactly. The large rational discriminants and the complete coefficient certificates are retained with the source files.
+
+Primary Laguerre source: S. Laishram, \emph{On the Galois groups of generalized Laguerre polynomials}, Hardy--Ramanujan J. \textbf{37} (2014), 8--12, Theorem~1.1 and Lemma~2.3: \url{https://hrj.episciences.org/1317/pdf}.

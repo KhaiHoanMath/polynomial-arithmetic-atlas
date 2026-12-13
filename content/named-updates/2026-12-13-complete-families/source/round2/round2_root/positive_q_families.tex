@@ -1,0 +1,250 @@
+\section{Fixed positive bases: Wall and little \(q\)-Jacobi}
+\label{sec:positive-q}
+
+Write \((z;q)_k=\prod_{i=0}^{k-1}(1-zq^i)\), with empty
+product \(1\). Throughout this section \(q>0\) and \(q\ne1\).
+All geometric groups are over the displayed complex rational
+function field. The normalizations below agree, up to nonzero
+parameter factors, with \cite[Sections 3.12, 3.20, 3.21 and 3.23]{KS98}.
+
+\subsection{Two local lemmas}
+
+\begin{lemma}[A single cluster]\label{lem:q-cluster}
+Let \(F(Y,z)\) be a degree \(n\) polynomial in \(Y\), holomorphic
+near \(z=z_0\). Suppose its leading coefficient is a unit,
+\[
+ F(Y,z_0)=Y^jR(Y),\qquad R(0)\ne0,
+\]
+where \(R\) has distinct roots, and \(F(0,z)\) has a simple zero
+at \(z_0\). Local monodromy contains a pure \(j\)-cycle.
+The same conclusion holds for \(j\) roots escaping to infinity
+if the reversed polynomial satisfies these hypotheses.
+\end{lemma}
+\begin{proof}
+Hensel factorization separates the simple nonzero roots from
+the degree \(j\) factor reducing to \(Y^j\). The latter factor
+is Eisenstein for \(z-z_0\): all its nonleading coefficients
+vanish modulo \(z-z_0\), and its constant term has valuation one.
+In characteristic zero its roots have Puiseux order \(1/j\),
+so a loop about \(z_0\) cyclically permutes them and fixes all
+other roots. Apply the same argument to \(Y^nF(Y^{-1},z)\)
+for roots at infinity.
+\end{proof}
+
+\begin{lemma}[Powers and a private valuation]\label{lem:q-private}
+Suppose \(F(Y,z)\) has geometric group \(S_n\), its splitting
+field is unramified at \(z=0\), and at some finite nonzero \(z_0\)
+the roots of \(F\) are unramified and exactly one of
+\(y_1-B,\ldots,y_n-B\) has valuation \(1\) or \(-1\), the others
+having valuation zero. Then, for all \(d,r\ge1\) and
+\(A,D\in\mathbb C^\times\),
+\[
+                 F(A X^d+B,D t^r)
+\]
+has group \(C_d^n\rtimes S_n=C_d\wr S_n\), acting transitively
+on its \(nd\) roots.
+\end{lemma}
+\begin{proof}
+Every nontrivial subextension of \(\mathbb C(t)/\mathbb C(z)\),
+\(z=D t^r\), ramifies at zero. Its intersection with the seed
+splitting field is therefore trivial. Thus the seed group
+remains \(S_n\). The cover is unramified at \(z_0\), so the
+stated valuations persist. Conjugating the private valuation
+by \(S_n\) gives one for each coordinate. Consequently
+\[
+ \prod_{i=1}^n ((y_i-B)/A)^{e_i}\in L^{\times d}
+ \quad\Longrightarrow\quad d\mid e_i\ \ (1\le i\le n),
+\]
+where \(L\) is the seed splitting field after the base change.
+Kummer theory gives the full kernel \(C_d^n\), proving the claim.
+\end{proof}
+
+When all fixed coefficients are rational, the same conclusion
+over \(\mathbb Q(t)\) is
+\begin{equation}\label{eq:q-arithmetic}
+ C_d^n\rtimes\bigl(S_n\times(\mathbb Z/d\mathbb Z)^\times\bigr),
+ \qquad K\cap\overline{\mathbb Q}=\mathbb Q(\zeta_d).
+\end{equation}
+Indeed the arithmetic group embeds in this semilinear permutation
+group. The splitting field contains \(\zeta_d\), by taking ratios
+within one block; its geometric subgroup already has order
+\(d^n n!\). These lower and upper bounds coincide.
+
+\subsection{Wall, \(q\)-Charlier and \(q\)-Laguerre}
+
+Use the polynomial normalization
+\begin{equation}\label{eq:wall-normal}
+ H_{n,q}(Y,a)=
+ \sum_{k=0}^n
+ \frac{(q^{-n};q)_k q^k}{(q;q)_k}
+ (a q^{k+1};q)_{n-k}Y^k.
+\end{equation}
+It equals \((aq;q)_n p_n(Y;a\mid q)\), and its leading
+coefficient is the nonzero constant
+\((-1)^nq^{-n(n-1)/2}\).
+
+\begin{theorem}\label{thm:wall-positive}
+For every fixed \(q>0\), \(q\ne1\), all integers \(n,d,r\ge1\),
+and all \(A,D\in\mathbb C^\times\), the polynomial
+\[
+                    H_{n,q}(A X^d,D t^r)
+\]
+is irreducible over \(\mathbb C(t)\), with group \(C_d\wr S_n\).
+If \(q,A,D\) are rational, its arithmetic group and constants
+are given by \eqref{eq:q-arithmetic}.
+\end{theorem}
+\begin{proof}
+For \(1\le j\le n\), direct cancellation in
+\eqref{eq:wall-normal} gives
+\begin{equation}\label{eq:wall-collapse}
+ H_{n,q}(Y,q^{-j})
+ =\frac{(q^{-n};q)_j q^j(q;q)_{n-j}}{(q;q)_j}
+       Y^j p_{n-j}(Y;q^j\mid q).
+\end{equation}
+The scalar is nonzero. The last factor has constant term \(1\)
+and distinct roots. For \(0<q<1\) this follows from positive
+Wall orthogonality. For \(q>1\), use its monic recurrence
+\[
+ R_{k+1}(Y)=(Y-B_k)R_k(Y)-E_kR_{k-1}(Y),
+\]
+where
+\[
+ B_k=q^k\{1+a-aq^k(1+q)\},\qquad
+ E_k=a q^{2k-1}(1-q^k)(1-aq^k).
+\]
+At \(a=q^j\), every \(E_k>0\). The finite real symmetric
+tridiagonal matrix with diagonal \(B_k\) and adjacent entries
+\(\sqrt{E_k}\) therefore has simple spectrum. This also proves
+the asserted separability without invoking orthogonality at
+bases greater than one.
+
+The constant term \(H_{n,q}(0,a)=(aq;q)_n\) has a simple zero
+at each \(a=q^{-j}\). Lemma~\ref{lem:q-cluster} gives a pure
+\(j\)-cycle for every \(j\). For \(n\ge3\), the \(n\)-cycle
+makes the group transitive, the \((n-1)\)-cycle makes it doubly
+transitive, and a transposition then generates \(S_n\) under
+conjugacy. Degrees one and two follow directly.
+
+The fiber at zero is
+\[
+             H_{n,q}(Y,0)=(q^{1-n}Y;q)_n;
+\]
+its roots \(1,q,\ldots,q^{n-1}\) are distinct. At \(a=q^{-1}\)
+there is exactly one simple zero root and all other roots
+are simple and nonzero. Lemma~\ref{lem:q-private} with \(B=0\)
+finishes the proof.
+\end{proof}
+
+The following exact finite-sum identities transfer the theorem
+to the usual \(q\)-Charlier and \(q\)-Laguerre parameters.
+Define
+\begin{align*}
+ \mathcal C_{n,q}(Y,c)
+ &=\sum_{k=0}^n
+   \frac{(q^{-n};q)_k(Y;q)_k}{(q;q)_k}
+       (-q^{n+1})^k c^{\,n-k},\\
+ \mathcal L_{n,q}(Y,t)
+ &=\sum_{k=0}^n
+   \frac{(q^{-n};q)_k(-Y;q)_k}{(q;q)_k}
+       q^{(n+1)k}t^{\,n-k}.
+\end{align*}
+Thus \(\mathcal C_{n,q}=c^nC_n(Y;c;q)\) and
+\(\mathcal L_{n,q}=t^n(q;q)_nL_n^{(\alpha)}(Y;q)\), where
+\(t=q^{-\alpha}\), with the terminating definitions of
+\cite[Sections 3.21 and 3.23]{KS98}. Expanding the shifted
+factorials by the finite \(q\)-binomial identity gives
+\begin{align}
+ \mathcal C_{n,q}(Y,c)
+   &=q^{n(n+1)/2}H_{n,q^{-1}}(Y,-c),\label{eq:q-charlier-wall}\\
+ \mathcal L_{n,q}(Y,t)
+   &=(-1)^nq^{n(n+1)/2}H_{n,q^{-1}}(-Y,t).
+       \label{eq:q-laguerre-wall}
+\end{align}
+In particular, both
+\[
+ \mathcal C_{n,q}(A X^d,D t^r),\qquad
+ \mathcal L_{n,q}(A X^d,D t^r)
+\]
+have all the conclusions of Theorem~\ref{thm:wall-positive}.
+These assertions hold for every positive base other than one,
+every degree, and both power exponents.
+
+\subsection{Little \(q\)-Jacobi with a fixed positive shape}
+
+Let
+\begin{equation}\label{eq:little-q-jacobi}
+ J_n(Y;a,b)=
+ \sum_{k=0}^n
+ \frac{(q^{-n};q)_k(abq^{n+1};q)_k}
+      {(aq;q)_k(q;q)_k}\,q^kY^k.
+\end{equation}
+Fix \(a\) in one of the ranges
+\begin{equation}\label{eq:little-q-range}
+       0<q<1,\quad 0<a<q^{-1};
+       \qquad\text{or}\qquad
+       q>1,\quad a>q^{-1}.
+\end{equation}
+
+\begin{theorem}\label{thm:little-q-positive}
+Under \eqref{eq:little-q-range}, for all \(n,d,r\ge1\),
+\(A,D\in\mathbb C^\times\), and
+\(B\in\mathbb C\setminus\mathbb R_{<0}\), the polynomial
+\[
+                    J_n(A X^d+B;a,D t^r)
+\]
+is irreducible over \(\mathbb C(t)\), with group \(C_d\wr S_n\).
+For rational fixed coefficients, \eqref{eq:q-arithmetic} holds.
+In particular the unshifted assertion holds for every degree
+and every pair of power exponents.
+\end{theorem}
+\begin{proof}
+Put \(b_j=q^{-n-j-1}/a\), for \(0\le j<n\). At \(b=b_j\),
+interchanging the two upper parameters in the finite sum gives
+\[
+                 J_n(Y;a,b_j)=J_j(Y;a,b_j).
+\]
+The latter has degree exactly \(j\). Its roots are simple
+negative real numbers, as follows directly from the recurrence.
+For the monic little \(q\)-Jacobi polynomials the diagonal
+coefficient is \(A_k+C_k\) and the adjacent product is
+\(A_{k-1}C_k\), where
+\begin{align*}
+ A_k&=
+ \frac{q^k(1-aq^{k+1})(1-abq^{k+1})}
+ {(1-abq^{2k+1})(1-abq^{2k+2})},\\
+ C_k&=
+ \frac{aq^k(1-q^k)(1-bq^k)}
+ {(1-abq^{2k})(1-abq^{2k+1})}.
+\end{align*}
+These formulas are \cite[(3.12.3)--(3.12.4)]{KS98}.
+At \(b=b_j\), their denominators do not vanish in the required
+range \(0\le k<j\). In either range \eqref{eq:little-q-range},
+\(A_k<0\) for \(0\le k<j\) and \(C_k<0\) for \(1\le k<j\).
+The products \(A_{k-1}C_k\) are positive, hence the roots are
+real and simple. Every coefficient in
+\[
+ {}_2\phi_1(q^{-n},q^{-j};aq;q,qY)
+\]
+is positive, so it has no nonnegative root. This proves the
+claim about the reduced fiber.
+
+The leading coefficient of \(J_n\) has a simple zero at each
+\(b_j\). The reversed polynomial and
+Lemma~\ref{lem:q-cluster} now give a pure \((n-j)\)-cycle.
+As above, these cycles imply \(S_n\).
+At \(b=0\) the polynomial is a Wall polynomial of fixed shape
+\(a\). Its monic recurrence has \(E_k>0\) throughout
+\eqref{eq:little-q-range}, so this fiber is separable.
+Consequently every substitution \(b=D t^r\) preserves \(S_n\).
+
+Finally, at \(b=b_{n-1}=q^{-2n}/a\), exactly one root has a
+simple pole. All other roots specialize to distinct negative
+numbers. Since \(B\notin\mathbb R_{<0}\), subtracting \(B\)
+leaves all these roots units. The private pole therefore gives
+the full Kummer kernel by Lemma~\ref{lem:q-private}.
+\end{proof}
+
+Theorems~\ref{thm:wall-positive} and \ref{thm:little-q-positive}
+classify the stated power substitutions. A general rational
+composition \(G(X)\) has its own ramification and is not
+asserted to have the same group.

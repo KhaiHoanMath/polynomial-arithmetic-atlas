@@ -1,0 +1,222 @@
+\section{Complete groups for Wilson and continuous dual Hahn families}
+
+Throughout this section, the indicated free parameters remain algebraically independent indeterminates. The results determine function-field groups and do not assert that every arithmetic specialization has the same group. No historical-priority claim is made.
+
+\subsection{Definitions}
+
+Write $(z)_k=z(z+1)\cdots(z+k-1)$ and $P_k(Y;a)=\prod_{i=0}^{k-1}(Y+(a+i)^2)$. Use the polynomial-continuation definitions
+
+\[
+S_n(Y;a,b,c)=\sum_{k=0}^n\frac{(-n)_k}{k!}(a+b+k)_{n-k}(a+c+k)_{n-k}P_k(Y;a)
+\]
+and
+\[
+\begin{aligned}
+W_n(Y;a,b,c,d)&=\sum_{k=0}^n\frac{(-n)_k(T)_k}{k!}
+ (a+b+k)_{n-k}(a+c+k)_{n-k}\\
+&\hspace{28mm}\cdot(a+d+k)_{n-k}P_k(Y;a),\\
+T&=n+a+b+c+d-1.
+\end{aligned}
+\]
+The leading coefficients in $Y$ are $(-1)^n$ and $(-1)^n(T)_n$, respectively. These are the finite forms of Koekoek--Swarttouw (1998), §§1.1,1.3. Scalar normalizations do not change irreducibility or splitting fields.
+
+For $m\ge1$ write $\mathcal W_{m,n}=C_m^n\rtimes S_n$, acting on $n$ blocks of size $m$. Over $\mathbb Q$ the maximal corresponding semilinear group is
+\[
+\mathcal A_{m,n}=C_m^n\rtimes\bigl(S_n\times(\mathbb Z/m\mathbb Z)^\times\bigr),
+\]
+where $S_n$ permutes coordinates and the unit group multiplies every cyclic coordinate by the same unit. For $m=1,2$ the unit group is trivial.
+
+\subsection{Theorem W: every fixed positive pair, every degree and every coordinate power}
+
+Fix $a,c>0$ real and let $b,d$ be algebraically independent over $\mathbb C$. For every $n,m\ge1$,
+\[
+\operatorname{Gal}\bigl(W_n(X^m;a,b,c,d)/\mathbb C(b,d)\bigr)=\mathcal W_{m,n}.
+\]
+In particular it is irreducible of degree $mn$; at $m=1$ the group is $S_n$, and in the usual physical variable $Y=X^2$ it is $C_2\wr S_n$.
+
+If $a,c\in\mathbb Q_{>0}$, the arithmetic group over $\mathbb Q(b,d)$ is exactly $\mathcal A_{m,n}$ and its algebraic constant field is $\mathbb Q(\zeta_m)$.
+
+\subsubsection{Step 1. Pure cycles from degree loss}
+
+By the symmetry of Wilson polynomials in $a,c$, order the fixed parameters so $0<a\le c$. Regard $b,T$ as independent parameters and set $d=T-n-a-b-c+1$.
+
+For $0\le j\le n-1$, take the discrete valuation $\varepsilon=T+j$. The leading coefficient $(-1)^n(T)_n$ has valuation exactly one. Every coefficient of $Y^k$ for $k>j$ has positive valuation because each summand of index $k>j$ contains $(T)_k$. The reduction at $T=-j$ has degree exactly $j$: its leading coefficient is
+\[
+\frac{(-n)_j(-j)_j}{j!}
+ (a+b+j)_{n-j}(a+c+j)_{n-j}(1-n-c-b)_{n-j},
+\]
+which is nonzero in $\mathbb C(b)$.
+
+This degree-$j$ reduction is generically separable. For $j\ge1$, specialize $b=-a-j+1$. Every term with $k<j$ vanishes, and the result is a nonzero scalar times $P_j(Y;a)$. Nonvanishing uses $(a-c-n+j)_{n-j}\ne0$, since $a-c\le0$. Its roots $-(a+i)^2$, $0\le i<j$, are pairwise distinct.
+
+After passing to the algebraic closure of the residue field, the $j$ finite roots lift by Hensel's lemma and are fixed by inertia. To describe the other roots explicitly, put $r=n-j$, $\varepsilon=t^r$, and $Y=t^{-1}Z$. If $c_j$ is the nonzero reduced coefficient of $Y^j$ and the leading coefficient is $\varepsilon v+O(\varepsilon^2)$, then
+\[
+t^jW_n(t^{-1}Z)\equiv Z^j(vZ^r+c_j)\pmod t.
+\]
+The $r$ nonzero roots of $vZ^r+c_j$ are simple, so they lift to $r$ escaping Puiseux roots with valuation $-1/r$ in $\varepsilon$. The tame inertia generator $t\mapsto\zeta_rt$ cycles these $r$ roots and fixes the finite roots. Thus the generic geometric group contains a pure $(n-j)$-cycle for every $j$.
+
+For $n\ge3$, use $j=0,1,n-2$. The $n$-cycle gives transitivity; the $(n-1)$-cycle makes the stabilizer of its fixed point transitive on the other points, hence the group is doubly transitive. A doubly transitive subgroup containing a transposition is $S_n$: its conjugates contain every transposition. For $n=2$ the $j=0$ inertia is a transposition; $n=1$ is immediate. This proves the seed group $S_n$.
+
+The same seed argument remains valid when $a,c$ are real with $a+c>0$ and $\min(a,c)>-1/2$: the smaller parameter still has distinct squared grid values and $a-c\le0$. This includes every pair in the earlier fifty-seven fixed-sum bands.
+
+\subsubsection{Step 2. A simple zero giving an independent cyclic block}
+
+The following exact identities hold by polynomial continuation:
+\[
+W_n(0;a,b,c,0)=(a)_n(b)_n(c)_n,
+\tag{W1}
+\]
+\[
+W_n(Y;a,0,c,0)=-(n+a+c-1)Y\,W_{n-1}(Y;a,1,c,1).
+\tag{W2}
+\]
+For (W1), cancel the repeated upper/lower parameter $a$ in the terminating hypergeometric definition at $Y=0$, and apply Pfaff--Saalschutz, DLMF (16.4.3). Specifically the remaining ${}_3F_2$ equals $(c)_n(b)_n/((a+b)_n(a+c)_n)$, which cancels the prefactors as stated.
+
+For a direct verification of (W2), expand both sides in $P_k(Y;a)$ and use
+\[
+YP_k(Y;a)=P_{k+1}(Y;a)-(a+k)^2P_k(Y;a).
+\]
+If $e_k$ is the coefficient of $P_k$ in $W_{n-1}(Y;a,1,c,1)$, then the coefficient on the right is $-(n+a+c-1)(e_{k-1}-(a+k)^2e_k)$, with $e_{-1}=e_n=0$. Substitution of the displayed finite coefficients gives exactly the coefficient of $P_k$ in $W_n(Y;a,0,c,0)$, including $k=0,n$.
+
+Because $a,1,c,1$ are positive, orthogonality implies that the $n-1$ roots of $W_{n-1}(Y;a,1,c,1)$ are positive and simple. At $(b,d)=(0,0)$, (W2) therefore gives exactly one simple zero root and $n-1$ distinct nonzero roots. The leading coefficient there is nonzero because $n+a+c-1>0$. By (W1),
+\[
+\left.\partial_b W_n(0;a,b,c,d)\right|_{b=d=0}
+=(a)_n(c)_n(n-1)!\ne0.
+\]
+Consequently the divisor where this root vanishes is smooth near the point. At its generic point the seed polynomial is separable, this root has valuation one, and every other root is a unit.
+
+Pass to the seed splitting field and adjoin $m$th roots of all seed roots. At this place, tame inertia is a generator of $C_m$ on exactly one block, fixing all other blocks. The splitting group is contained in $C_m^n\rtimes S_n$ and projects onto $S_n$. Conjugating the isolated cyclic generator by lifts of the seed permutations gives an independent generator in each block. Hence the kernel contains $C_m^n$, and the full group is $\mathcal W_{m,n}$.
+
+\subsubsection{Step 3. Arithmetic group}
+
+For rational $a,c$, every arithmetic automorphism sends a chosen $m$th root $\beta_i$ to $\zeta_m^{r_i}\beta_{\pi(i)}$ and sends $\zeta_m$ to $\zeta_m^u$. Thus the arithmetic group embeds in $\mathcal A_{m,n}$. The geometric subgroup already has order $m^n n!$, and the splitting field contains $\zeta_m$ because it contains all roots of $X^m-\alpha_i$ with $\alpha_i\ne0$. Therefore the arithmetic group has order at least $m^n n!\varphi(m)$, matching the upper bound, and equality follows. The same degree comparison shows that the constant field is exactly $\mathbb Q(\zeta_m)$.
+
+\subsection{Theorem W-shift: all fifty-seven bands, including their permitted negative endpoints}
+
+Fix real $a,c$ with $a+c>0$ and $\min(a,c)>-1/2$. Put $u=\max(a,c)>0$. Then for all $n,m\ge1$,
+\[
+\operatorname{Gal}\bigl(W_n(X^m-u^2;a,b,c,d)/\mathbb C(b,d)\bigr)=\mathcal W_{m,n}.
+\]
+For rational $a,c$, the arithmetic group is $\mathcal A_{m,n}$.
+
+The seed proof is Step 1 above. Interchange $a,c$ so the finite expansion uses $a=u$. At
+\[
+b_0=-u-n+1
+\]
+all summands with $k<n$ vanish, giving a nonzero scalar times $P_n(Y;u)$ over $\mathbb C(d)$. These roots are distinct. Also
+\[
+W_n(-u^2;u,b,c,d)=(u+b)_n(u+c)_n(u+d)_n.
+\]
+This has a simple zero in $b$ at $b_0$ over $\mathbb C(d)$. Under $Y=X^m-u^2$, exactly one seed root yields $X^m=0$, while every other shifted seed root is $-j(2u+j)\ne0$. Thus isolated inertia again gives all $C_m$ coordinates. This proof needs no orthogonality at a negative parameter.
+
+\subsection{Theorem H: fifty-four complete rational sum lines}
+
+Define
+\[
+\Sigma=\{1/4,2/3,3/4,1,5/4,4/3,7/4\}
+\ \cup\ \{(2r+3)/2:-1\le r\le45,\ r\in\mathbb Z\}.
+\]
+The two displayed sets are disjoint and $|\Sigma|=7+47=54$. These are exactly the earlier fifty-seven sums with $1/3,5/3,2$ removed.
+
+Fix any rational $a,c$ with $a+c\in\Sigma$; there is no restriction on $|a-c|$. Let $u=\max(a,c)>0$. Then the geometric and arithmetic seed groups of $S_n(Y;a,b,c)$ are $S_n$ for every $n\ge1$, with exactly one explicitly described exception:
+\[
+n=2,\qquad\{a,c\}=\{11/8,-1/8\}.
+\tag{H-exception}
+\]
+In the exception the seed splits into two distinct affine-linear factors. For every nonexceptional pair and all $m\ge1$,
+\[
+\operatorname{Gal}\bigl(S_n(X^m-u^2;a,b,c)/\mathbb C(b)\bigr)=\mathcal W_{m,n},
+\]
+and the arithmetic group is $\mathcal A_{m,n}$. Thus every nonexceptional composition is irreducible of degree $mn$.
+
+In the exception $u=11/8$ and, in monic normalization,
+\[
+S_2(Y;11/8,b,-1/8)=
+\left(Y-\frac34b+\frac7{64}\right)
+\left(Y-\frac{15}4b-\frac{209}{64}\right).
+\]
+Consequently
+\[
+S_2(X^m-u^2;11/8,b,-1/8)=
+\left(X^m-\frac34\left(b+\frac{19}8\right)\right)
+\left(X^m-\frac{15}4\left(b+\frac{11}8\right)\right).
+\]
+Each factor is irreducible of degree $m$ over $\mathbb C(b)$, and their distinct simple zero divisors give geometric group $C_m^2$ and arithmetic group $C_m^2\rtimes(\mathbb Z/m\mathbb Z)^\times$.
+
+\subsubsection{Proof of H}
+
+Put $\sigma=a+c$ and $t=ac$. The monic recurrence is
+\[
+\widehat S_{j+1}=(Y-B_j)\widehat S_j-C_j\widehat S_{j-1},
+\]
+\[
+B_j=b(2j+\sigma)+2j^2+(2\sigma-1)j+t,
+\quad C_j=j(j+\sigma-1)(b+a+j-1)(b+c+j-1).
+\]
+At $b=\infty$, scale $Y=bZ$. Then
+\[
+b^{-n}\widehat S_n(bZ;a,b,c)\longrightarrow(-1)^n n!L_n^{(\sigma-1)}(Z).
+\tag{H1}
+\]
+All roots of this Laguerre polynomial are positive and distinct because $\sigma>0$. Its splitting group over $\mathbb Q$ embeds as a decomposition group of the generic arithmetic splitting group at this unramified place.
+
+At $b_0=-u-n+1$, the finite definition, using the symmetry $a\leftrightarrow c$, gives
+\[
+\widehat S_n(Y;a,b_0,c)=P_n(Y;u).
+\tag{H2}
+\]
+All roots are distinct rational numbers. Hensel lifting embeds the generic splitting field into $\mathbb Q((b-b_0))$, whose algebraic constants are exactly $\mathbb Q$. Therefore the splitting field is regular over $\mathbb Q$, and geometric and arithmetic groups agree.
+
+The needed Laguerre groups are published theorems: Schur at $\alpha=0$; Laishram (2014), Theorem 1.1 and Lemma 2.3, for the selected fractions; Laishram--Nair--Shorey (2020), Theorem 2 (author version arXiv:1901.01072), for $\alpha=r+1/2$, $-1\le r\le45$. On our set they give $S_n$ in every degree except $(\sigma,n)=(5/4,2),(23/2,3)$. The two alternating fractional slopes $\alpha=\pm2/3$ and the integral slope $\alpha=1$ have deliberately been excluded. Thus (H1)--(H2) give the seed result outside those two small cases.
+
+For $(\sigma,n)=(5/4,2)$, the discriminant in $Y$ is a quadratic in $b$ with nonzero leading coefficient; its discriminant in $b$ is
+\[
+16\sigma(\sigma+1)((a-c)^2-\sigma-1).
+\]
+It is a square in $\mathbb C(b)$ exactly when $(a-c)^2=9/4$. This yields precisely (H-exception), and direct expansion gives the displayed factors. In every other case it has two simple roots in $b$, so the seed group is $S_2$.
+
+For $(\sigma,n)=(23/2,3)$, the slope polynomial is
+\[
+\frac18(2Z-15)(4Z^2-132Z+1035),
+\]
+whose group is $C_2$, acting as a transposition. It remains to prove irreducibility over $\mathbb Q(b)$. A rational root of the monic total-degree-three polynomial must be affine-linear in $b$. Its slope is the sole rational slope $15/2$. With $q=(a-c)^2$ and $t=ac$, coefficient comparison forces the line $Y=(15/2)b+t-44/3$. Substitution gives
+\[
+\widehat S_3((15/2)b+t-44/3)
+=\frac{(35100-2592q)b+229325-15300q}{54}.
+\]
+The two affine polynomials in $q$ have no common zero. Hence there is no rational root and the cubic is irreducible. Its transitive group contains the slope transposition, so it is $S_3$. Regularity (H2) gives the same geometric group.
+
+For the power compositions, (H2) gives a separable split fiber and
+\[
+\widehat S_n(-u^2;u,b,c)=(-1)^n(u+b)_n(u+c)_n
+\]
+has a simple zero at $b_0$. The same isolated-inertia argument as in W-shift gives the geometric wreath group; the semilinear upper bound gives the arithmetic group and constant field. The exceptional factor groups follow directly from two distinct affine functions with distinct simple zeros.
+
+\subsection{Balanced unshifted Hahn powers}
+
+For $a>0$ rational with $2a\in\Sigma$, all $n,m\ge1$ also satisfy
+\[
+\operatorname{Gal}(S_n(X^m;a,b,a)/\mathbb C(b))=\mathcal W_{m,n},
+\]
+with arithmetic group $\mathcal A_{m,n}$.
+
+To prove the required simple zero, write $\widehat S_n(Y;a,b,a)=\det(YI-bL-K)$ using the recurrence, where $L,K$ are real symmetric with indices $0\le j\le n-1$, $L_{jj}=2j+2a$, $K_{jj}=2j^2+(4a-1)j+a^2$, $L_{j-1,j}=\sqrt{j(j+2a-1)}$, and $K_{j-1,j}=(a+j-1)L_{j-1,j}$. The matrix $L$ is positive definite: it equals $BB^{\mathsf T}$ for lower bidiagonal $B$ with $B_{jj}=\sqrt{j+2a}$, $B_{j,j-1}=\sqrt j$.
+
+The zeros in $b$ of $\widehat S_n(0;a,b,a)$ are eigenvalues of the real symmetric matrix $-L^{-1/2}KL^{-1/2}$. They are simple. Indeed, unless $b=-a-j$, $0\le j\le n-2$, the tridiagonal matrix $bL+K$ is irreducible and its nullity is at most one. At one of these exceptional $b$ it splits into two blocks; the first block has eigenvalues $-(a+i)^2$, $0\le i\le j$, hence is invertible, and the second block is an irreducible tridiagonal matrix, again with nullity at most one. Thus the symmetric generalized eigenvalue problem has $n$ distinct real eigenvalues.
+
+There are only $n-1$ exceptional $b$ values where an off-diagonal entry vanishes. At least one of the $n$ simple zeros of $\widehat S_n(0)$ therefore occurs where the entire seed polynomial has simple roots. This supplies exactly the simple zero required for isolated Kummer inertia. At $n=1$ the assertion is immediate from the linear seed.
+
+\subsection{Scope that remains unresolved}
+
+The unrestricted fixed-shape continuous-dual-Hahn classification is not claimed. For example, $S_2(Y;5/2,b,1/2)$ is reducible. The exact group for an arbitrary polynomial substitution $G(X)$ is not asserted by a cyclic-power theorem. Bernoulli, Euler, Eulerian and all-pairs negative-parameter Laguerre conjectures are not consequences of these function-field results.
+
+\subsection{Primary references}
+\begin{enumerate}
+
+\item R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue}, Delft report 98-17 (1998), §§1.1,1.3: \url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf} .
+\item NIST DLMF §16.4(ii), equation (16.4.3), Pfaff--Saalschutz sum: \url{https://dlmf.nist.gov/16.4.E3} .
+\item NIST DLMF §18.25, Table 18.25.1, Wilson orthogonality for positive parameters: \url{https://dlmf.nist.gov/18.25} .
+\item S. Laishram, \emph{On the Galois groups of generalized Laguerre polynomials}, Hardy--Ramanujan J. \textbf{37} (2014), 8--12, Theorem 1.1 and Lemma 2.3: \url{https://hrj.episciences.org/1317/pdf} .
+\item S. Laishram, S. G. Nair and T. N. Shorey, \emph{Irreducibility of extensions of Laguerre polynomials}, Funct. Approx. Comment. Math. \textbf{62} (2020), 143--164, Theorem 2; author version \url{https://arxiv.org/pdf/1901.01072} .
+\item P. Banerjee, M. Filaseta, C. E. Finch and J. R. Leidy, \emph{On classifying Laguerre polynomials which have Galois group the alternating group}, J. Théor. Nombres Bordeaux \textbf{25} (2013), 1--30, p.2 (Schur's ordinary Laguerre theorem): \url{https://www.numdam.org/article/JTNB_2013__25_1_1_0.pdf} .
+\end{enumerate}

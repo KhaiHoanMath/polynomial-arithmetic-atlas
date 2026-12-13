@@ -1,0 +1,120 @@
+<p>This note reconstructs the precise number-field input needed by <a href="perron-coefficients-three-four-five.html">Perron coefficients three, four and five in every degree</a>. It does not use the normalization or cutoff calculation in Garmi’s proof of Theorem 1.1. Completeness of the small-field enumerations is an external published computational result; we have not repeated the Hunter searches which established completeness.</p>
+<h2 id="perron-small-discriminant-fields-theorem">1. The exact input required</h2>
+<p>Let \(K\ne\mathbb Q\) be a number field with at least one real embedding.</p>
+<ol type="1">
+<li>If \(K\) is unramified outside \(3\) and \(\operatorname{rd}(K)&lt;3^{4/3}\), no such field exists.</li>
+<li>If \(K\) is unramified outside \(2\) and \(\operatorname{rd}(K)&lt;9/2\), then \(\mathbb Q(\sqrt2)\subseteq K\).</li>
+<li>If \(K\) is unramified outside \(5\) and \(\operatorname{rd}(K)&lt;5.989\), then \(K=\mathbb Q(\sqrt5)\).</li>
+</ol>
+<p>In the Perron proof, \(K\) is a subfield of a root field which has a real embedding, so the real-embedding hypothesis is automatic. For \(|a|=4\) and \(n\ge51\), the local estimate gives \[
+ \operatorname{rd}(K)\le 2^{2+3/n}
+ \le4\cdot2^{1/17}&lt;\frac92.
+\] The last inequality is equivalent to \(2&lt;(9/8)^{17}\). Thus the smaller threshold in item 2 is sufficient and avoids any dependence on octic tables at that prime.</p>
+<h2 id="primary-unconditional-discriminant-bounds">2. Primary unconditional discriminant bounds</h2>
+<p>Andrew M. Odlyzko, <em>Discriminant bounds</em>, 29 November 1976:</p>
+<ul>
+<li>Description: https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.tables.txt</li>
+<li>Unconditional Table 2: https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.table2</li>
+<li>Unconditional Table 4: https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.table4</li>
+</ul>
+<p>The description explicitly says that Tables 2 and 4 are unconditional. An entry \(B\) in the totally-complex column at \(n_0\) is a strict lower bound for the root discriminant of <strong>every</strong> field of degree at least \(n_0\). The entries needed here are:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Degree at least</th>
+<th style="text-align: right;">Strict lower bound for the root discriminant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">\(6\)</td>
+<td style="text-align: right;">\(4.549\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">\(7\)</td>
+<td style="text-align: right;">\(5.121\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">\(8\)</td>
+<td style="text-align: right;">\(5.646\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">\(9\)</td>
+<td style="text-align: right;">\(6.134\)</td>
+</tr>
+</tbody>
+</table>
+<p>For a sextic field with a real embedding, the number \(r_1\) of real embeddings is at least two. Table 4 at \(b=1.750\) gives \[
+ |\operatorname{Disc}K|
+ &gt;16.259^{r_1}\,9.903^{2r_2}\exp(-4.6667).
+\] Since \(r_1\ge2\) and \(r_1+2r_2=6\), this exceeds \[
+ \frac{16^2(99/10)^4}{(11/4)^5}
+ =\frac{107495424}{6875}&gt;5^6.
+\] Here we used \(e&lt;11/4\) and \(4.6667&lt;5\). Thus every such sextic has \(\operatorname{rd}(K)&gt;5\). All comparisons in this note are checked by rational arithmetic in <em>verify_perron_field_input.py</em>.</p>
+<h2 id="the-complete-lists-in-degrees-two-through-five">3. The complete lists in degrees two through five</h2>
+<p>John W. Jones’s primary author tables are:</p>
+<ul>
+<li>Overview: https://hobbes.la.asu.edu/Number_Fields/</li>
+<li>Degrees two and three: https://hobbes.la.asu.edu/Number_Fields/cum-lows.html</li>
+<li>Degree four: https://hobbes.la.asu.edu/Number_Fields/cum-quartics.html</li>
+<li>Degree five: https://hobbes.la.asu.edu/Number_Fields/cum-quintics.html</li>
+</ul>
+<p>Completeness in the cases used here is independently stated on the current LMFDB completeness page: https://www.lmfdb.org/NumberField/Completeness . It states completeness for fields ramified at one prime \(p&lt;102\) in every degree at most seven. The source page attributes these lists to Jones and Roberts and describes the Hunter-search and class-field methods: https://www.lmfdb.org/NumberField/Source .</p>
+<p>The actual small lists downloaded from the author’s site are:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Allowed prime</th>
+<th>Quadratic and cubic defining polynomials</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">\(2\)</td>
+<td>\(X^2+2,\ X^2+1,\ X^2-2\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">\(3\)</td>
+<td>\(X^2+X+1,\ X^3-3,\ X^3-3X+1\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">\(5\)</td>
+<td>\(X^2+X-1\)</td>
+</tr>
+</tbody>
+</table>
+<p>The corresponding raw files are <em>low-cum/low2c.gp</em>, <em>low-cum/low3c.gp</em>, and <em>low-cum/low5c.gp</em>, relative to https://hobbes.la.asu.edu/Number_Fields/ .</p>
+<p>There are no quartics ramified only at \(3\). The seven quartics ramified only at \(2\), in <em>quartic-cum/quart2c.gp</em>, are \[
+\begin{gathered}
+ X^4-2,\quad X^4-2X^2-1,\quad X^4+1,\quad X^4+4X^2+2,\\
+ X^4-4X^2+2,\quad X^4-2X^2+2,\quad X^4+2.
+\end{gathered}
+\] Each is a quadratic polynomial in \(X^2\). If \(\alpha\) is its quartic root, \(\mathbb Q(\alpha^2)\) is a genuine quadratic subfield: otherwise \(\alpha\) would have degree at most two. The inner quadratic discriminants, up to rational squares, are respectively \[
+ 2,\quad2,\quad-1,\quad2,\quad2,\quad-1,\quad-2.
+\] Thus every quartic contains one of \(\mathbb Q(\sqrt2),\mathbb Q(i),\mathbb Q(\sqrt{-2})\), without requiring a Galois-group computation. The only quartic ramified only at \(5\), in <em>quartic-cum/quart5c.gp</em>, is \[
+ X^4-X^3+X^2-X+1=\Phi_{10}(X).
+\] Its field is \(\mathbb Q(\zeta_5)\), which contains \(\mathbb Q(\sqrt5)\) and has no real embedding.</p>
+<p>There are no quintics ramified only at \(2\) or only at \(3\). The three quintics ramified only at \(5\), in <em>quintic-cum/quint5c.gp</em>, are \[
+\begin{aligned}
+ q_1&amp;=X^5-10X^3-5X^2+10X-1,\\
+ q_2&amp;=X^5+5X^3+5X-1,\\
+ q_3&amp;=X^5-5.
+\end{aligned}
+\] Their polynomial discriminants are respectively \[
+ 7^2\,5^8,\qquad 5^7,\qquad 5^9.
+\] The first two, after \(X\mapsto X+1\), are Eisenstein at \(5\); the third already is. Each translated root is therefore a uniformizer of a totally ramified extension of \(\mathbb Q_5\) of degree five, and its powers form an integral basis over \(\mathbb Z_5\). Their field discriminant valuations at \(5\) are exactly \(8,7,9\). In particular all three have root discriminant at least \(5^{7/5}&gt;5.989\). No global integral-basis software is needed for this exclusion.</p>
+<p>For the cubic list at \(3\), the polynomial \(X^3-3\) is Eisenstein at \(3\) and has discriminant \(-3^5\). The other cubic has polynomial discriminant \(3^4\). Its field discriminant must be \(81,9\), or \(1\); Minkowski’s bound excludes the last two possibilities, since already \(\pi&gt;3\) gives \[
+ |\operatorname{Disc}K|&gt;\frac{729}{64}&gt;9.
+\] Its root discriminant is therefore exactly \(3^{4/3}\), excluded by the strict cutoff.</p>
+<h2 id="deduction-of-the-three-statements">4. Deduction of the three statements</h2>
+<p>At \(2\) and \(3\), the upper bounds \(4.5\) and \(3^{4/3}\) are below \(4.549\). Odlyzko reduces the problem to degrees at most five. The lists above give item 2; at \(3\), they leave only \(\mathbb Q(\sqrt{-3})\), which has no real embedding. This proves item 1.</p>
+<p>At \(5\), degrees at least nine are impossible because \(6.134&gt;5.989\). In degree seven or eight, write \(|\operatorname{Disc}K|=5^a\). The exact inequalities \[
+ (5.989)^7&lt;5^8,\qquad (5.989)^8&lt;5^9
+\] force \(a\le7\) or \(a\le8\), respectively, and hence \(\operatorname{rd}(K)\le5\). This contradicts the respective lower bounds \(5.121\) and \(5.646\). In degree six, the inequality \((5.989)^6&lt;5^7\) similarly forces \(\operatorname{rd}(K)\le5\), contrary to the real-place bound in Section 2. The complete lists in degrees at most five leave only \(\mathbb Q(\sqrt5)\): the cyclic quartic has no real place and all three quintics exceed the cutoff. This proves item 3.</p>
+<p>This is an independent reconstruction of the precise classification needed in the Perron theorem from primary tables and unconditional bounds. Completeness of the historical number-field enumerations remains the explicitly cited external input.</p>
+<h2 id="related-proofs">Related family proofs</h2>
+<ul>
+<li><a href="perron-coefficients-three-four-five.html">Fixed coefficients three, four and five</a></li>
+</ul>
+
+<p class="named-note">Exact programs, original proof inputs and replay instructions: <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/main/scripts/galois_iii">Galois III verification guide</a>.</p>

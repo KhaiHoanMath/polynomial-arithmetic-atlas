@@ -1,0 +1,1921 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype,xcolor}
+\usepackage{fancyhdr}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Complete families and remaining Galois problems},pdfauthor={Research report prepared for Khai-Hoan Nguyen-Dang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Polynomial Arithmetic Atlas}
+\fancyhead[R]{\small Complete families and remaining problems}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{\textbf{Complete families and remaining Galois problems}\\[0.5em]
+\large A continuation of the Polynomial Arithmetic Atlas}
+\author{Research report prepared for Khai-Hoan Nguyen-Dang}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give complete Galois-group results, with proofs, for four explicitly specified infinite families: weighted-divisor quintics with every positive input power; Meixner polynomials at every positive real shape, including parameter powers and a corresponding Meixner--Pollaczek theorem; Wilson polynomials at every positive fixed pair with every coordinate power; and continuous dual Hahn polynomials on fifty-four rational sum lines, with a completely classified reducible exception and two additional complete balanced families. The weighted-divisor result is an arithmetic classification over $\mathbb Q$; the orthogonal-polynomial results concern function fields with the displayed free parameters. An audit of the current catalogue records 150 entries with at least one unresolved status among 689 entries. The appendix identifies all 150 records. The theorems here do not resolve every outstanding family or every larger composition scope recorded in those entries.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{Results, coefficient fields, and the remaining scope}
+
+\subsection{What is completed}
+
+Write $C_m$ for the cyclic group of order $m$ and $C_m\wr S_n=C_m^n\rtimes S_n$ for its natural imprimitive action on $mn$ roots. Every statement below includes all positive degrees or powers in its displayed range; none is inferred from a finite computation.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Family & Complete parameter range & Exact conclusion \\
+\midrule
+Weighted divisor & Signed, coprime, squarefree $a,b$, $|a|,|b|\ge2$; all $u\ge1$; steps $(2,3)$ & $abX^{5u}-bX^{2u}-aX^u+1$ is irreducible over $\mathbb Q$; explicit affine group with only stated quadratic compatibilities. \\
+\addlinespace
+Meixner & Every fixed real $a>0$, every $n\ge1$, all positive powers of the free parameter & $S_n$; also $C_d\wr S_n$ for every spectral power $d$ and the specified real affine shifts. \\
+\addlinespace
+Meixner--Pollaczek & Every fixed real $\lambda>0$, every degree and every angular-parameter power & $S_n$ over $\mathbb C(T)$. \\
+\addlinespace
+Wilson & Every fixed real $a,c>0$; free $b,d$; all $n,m\ge1$ & $W_n(X^m)$ has group $C_m\wr S_n$; a larger real range is covered for translated powers. \\
+\addlinespace
+Continuous dual Hahn & Every rational pair on the 54 stated sum lines; every degree and every translated power & $C_m\wr S_n$, with one completely classified split quadratic exception; balanced native powers are also classified. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the full wreath-product Wilson and Hahn cases with rational fixed parameters, the arithmetic group is
+\[
+C_m^n\rtimes\bigl(S_n\times(\mathbb Z/m\mathbb Z)^\times\bigr),
+\]
+and the constant field of the splitting field is exactly $\mathbb Q(\zeta_m)$.
+
+A theorem over $\mathbb C(b)$ or $\mathbb C(b,d)$ keeps those parameters indeterminate. It does not determine the group at each numerical specialization. In particular, the Meixner theorem does not solve the Habsieger problems at the fixed value $c=1/2$.
+
+\subsection{How these statements relate to the catalogue}
+
+The weighted-divisor theorem closes the entire two-step sector $(q_1,q_2)=(2,3)$, with every signed squarefree weight pair and every input power. Arbitrary step tuples remain outside it. The Meixner theorem settles the seed groups for all positive real shapes and extends to the affine-power range proved below; arbitrary complex shapes and all rational substitutions remain larger questions. The Wilson theorem extends the original finite list of sum bands to every positive pair for native coordinate powers. The Hahn theorem extends the permitted differences $a-c$ without restriction on the stated 54 rational sum lines, while recording the resulting exceptional pair explicitly. The additional balanced cases $a=c=1/6$ and $a=c=5/6$ close all native and translated powers in two more whole families. Thus balanced native powers are classified for 56 of the original 57 sums; the sum $2$ is not completed here.
+
+The current catalogue also contains assertions for \emph{arbitrary} polynomials $G(X)$ or rational functions $G(X)$. A group formula for $X^m$ or $X^m-u^2$ does not automatically determine the group for every such $G$. Accordingly, no complete catalogue entry is relabelled solely because a complete subfamily has been established here.
+
+\subsection{Catalogue audit}
+
+The source is the \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html}{Polynomial Families catalogue}, checked against repository snapshot
+\par\smallskip
+{\small\texttt{28b405798c46c0d9781b30aacadc05e4d4adab0f}}.
+\par\smallskip
+There are 689 entries. Selecting any record whose irreducibility or Galois status is \emph{Partial}, \emph{Open}, \emph{Claimed}, or \emph{Not determined} gives 150 entries. These are the site's recorded labels, not independent certifications of all its previous proofs. The entries overlap in family and parameter scope, so 150 is not a count of distinct conjectures.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Status & Irreducibility & Galois group \\
+\midrule
+Proved & 615 & 534\\
+Partial & 56 & 106\\
+Open & 12 & 9\\
+Claimed & 6 & 1\\
+Not determined & 0 & 34\\
+Not applicable & 0 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separate CSV preserves the title, exact catalogue identifier, topic, both recorded statuses, source link, and recorded scope for each selected entry. The appendix lists all 150 entries with links. Both inventories describe the audited source before applying the new results of this report.
+
+
+\clearpage
+\section{Weighted divisor quintics: every signed weight and every input power}
+\label{sec:weighted-divisor}
+
+This section gives a complete classification for the two-step sector
+\(q_1=2,\ q_2=3\) of the weighted-divisor operator family. Both signed
+squarefree weights and the input power vary throughout their allowed
+ranges. The result is a classification of this entire sector; other
+choices of the two steps require their own analysis.
+
+\subsection{The explicit classification}
+
+Let \(a,b\) be signed squarefree integers satisfying
+\[
+ |a|\geq 2,\qquad |b|\geq 2,\qquad \gcd(a,b)=1,
+\]
+and let \(u\geq 1\). Define
+\[
+ F_{a,b}(X)=abX^5-bX^2-aX+1,\qquad
+ P_{a,b}(X)=X^5-aX^4-bX^3+ab.
+\]
+These polynomials are reciprocal:
+\(P_{a,b}(X)=X^5F_{a,b}(X^{-1})\).
+Put
+\begin{align}
+ r&=-ab, \label{eq:wd-r}\\
+ H&=256a^6+1600a^4b+27a^2b^3
+       +2250a^2b^2-3125a^2b+108b^4, \label{eq:wd-H}\\
+ \delta&=-a^2b^3H=\operatorname{disc}(P_{a,b}). \label{eq:wd-discriminant}
+\end{align}
+For \(c\in\mathbb Q^\times\), let \(D(c)\) denote the fundamental
+discriminant of \(\mathbb Q(\sqrt c)\), with \(D(c)=1\) when \(c\)
+is a rational square. Thus \(D(c)\) depends only on the square class
+of \(c\). Set
+\[
+ U_u=(\mathbb Z/u\mathbb Z)^\times.
+\]
+Whenever \(|D(c)|\mid u\), the quadratic field
+\(\mathbb Q(\sqrt c)\) is contained in \(\mathbb Q(\zeta_u)\).
+Write
+\[
+ \chi_c:U_u\longrightarrow\{1,-1\}
+\]
+for the character determined by
+\(\sqrt c\mapsto\chi_c(v)\sqrt c\) under the cyclotomic
+automorphism \(\zeta_u\mapsto\zeta_u^v\). For a square \(c\), this
+character is trivial.
+
+Define the following subspace of \(\mathbb F_2^2\):
+\begin{equation}
+ W_u=
+ \left\{(e,f)\in\mathbb F_2^2:
+ \begin{array}{l}
+ f=0\ \text{if }u\text{ is odd},\\
+ |D(\delta^e r^f)|\mid u
+ \end{array}
+ \right\}.
+ \label{eq:wd-W}
+\end{equation}
+
+\medskip
+\noindent\textbf{Theorem.}
+\emph{For every permitted \(a,b,u\), the polynomial}
+\[
+ abX^{5u}-bX^{2u}-aX^u+1
+\]
+\emph{is irreducible over \(\mathbb Q\). Its Galois group, in its
+natural action on the \(5u\) roots, consists exactly of the triples}
+\[
+ (t,\sigma,v)\in
+ (\mathbb Z/u\mathbb Z)^5\times S_5\times U_u
+\]
+\emph{acting by}
+\begin{equation}
+ (i,j)\longmapsto\bigl(\sigma(i),\,vj+t_i\bigr),
+ \qquad
+ 1\leq i\leq 5,\quad j\in\mathbb Z/u\mathbb Z,
+ \label{eq:wd-action}
+\end{equation}
+\emph{and satisfying}
+\begin{equation}
+ \bigl(\operatorname{sgn}\sigma\bigr)^e
+ (-1)^{f\sum_{i=1}^{5}t_i}
+ =\chi_{\delta^e r^f}(v)
+ \qquad\text{for every }(e,f)\in W_u.
+ \label{eq:wd-conditions}
+\end{equation}
+\emph{The parity term occurs only when \(u\) is even. There are no
+additional restrictions. In particular, the group has order}
+\begin{equation}
+ \frac{120\,\varphi(u)\,u^5}
+ {2^{\dim_{\mathbb F_2}W_u}}.
+ \label{eq:wd-order}
+\end{equation}
+
+For the precise root labels in \eqref{eq:wd-action}, let
+\(x_1,\ldots,x_5\) be the roots of \(P_{a,b}\), and choose
+\(\beta_i^u=x_i\). The labels for \(P_{a,b}(X^u)\) are
+\(\beta_i\zeta_u^j\). The corresponding labels for \(F_{a,b}(X^u)\)
+are \(\beta_i^{-1}\zeta_u^{-j}\). Reciprocation transports exactly
+the same permutation action.
+
+There are at most three displayed quadratic compatibilities:
+\[
+\begin{array}{c|c}
+ \text{Condition for the equation to apply}&\text{Equation}\\ \hline
+ |D(\delta)|\mid u
+   &\operatorname{sgn}\sigma=\chi_\delta(v)\\
+ u\text{ even and }|D(r)|\mid u
+   &(-1)^{\sum_i t_i}=\chi_r(v)\\
+ u\text{ even and }|D(\delta r)|\mid u
+   &\operatorname{sgn}\sigma\,(-1)^{\sum_i t_i}=\chi_{\delta r}(v).
+\end{array}
+\]
+If all three apply, only two are independent. For \(u=1\), the
+theorem gives \(S_5\). For \(u=2\), it gives the full wreath product
+\(C_2\wr S_5\), of order \(3840\): the nontrivial quadratic fields
+appearing here have no fundamental discriminant dividing \(2\).
+
+\subsection{The seed polynomial is irreducible with group \(S_5\)}
+\label{subsec:wd-seed}
+
+Write \(P=P_{a,b}\). Choose any prime \(q\mid b\). Reduction modulo
+\(q\) gives
+\[
+ P(X)\equiv X^4(X-a)\pmod q.
+\]
+The two factors on the right are coprime. Hensel's lemma therefore
+factors \(P\) over \(\mathbb Z_q\) into a monic quartic reducing to
+\(X^4\) and a monic linear factor reducing to \(X-a\). The constant
+term of the linear factor is a unit, whereas \(v_q(P(0))=1\).
+Consequently the quartic is Eisenstein.
+
+Every rational factorization of \(P\) must therefore contain a
+linear factor: over \(\mathbb Q_q\), the only irreducible factor
+degrees are \(4\) and \(1\). A rational root \(z\) would be an integer
+dividing \(ab\). If a prime \(\ell\mid ab\) divided \(z\), then the
+constant term of
+\[
+ P(z)=z^5-az^4-bz^3+ab
+\]
+would have \(\ell\)-adic valuation one, and each of the other terms
+would have valuation at least three. This is impossible. Thus
+\(z=\pm1\). But
+\[
+ P(1)=(a-1)(b-1),\qquad
+ P(-1)=(a+1)(b-1),
+\]
+and neither value is zero under the hypotheses. Hence \(P\) is
+irreducible over \(\mathbb Q\).
+
+Next choose a prime \(p\mid a\). Modulo \(p\),
+\[
+ P(X)\equiv X^3(X^2-b)\pmod p.
+\]
+The displayed factors are coprime, including when the quadratic
+itself has repeated roots. Hensel's lemma gives an Eisenstein cubic
+factor and a quadratic factor with unit constant term. The local
+splitting-field degree is divisible by three. Hence the global
+Galois group \(G\subseteq S_5\) has order divisible by three and
+contains an element of order three, necessarily a three-cycle.
+Irreducibility and the prime degree five make \(G\) primitive.
+It follows that \(A_5\subseteq G\).
+
+Here the last group-theoretic step has an elementary degree-five
+proof. Let \(N\) be the normal subgroup generated by the conjugates
+of the given three-cycle. Its orbits are blocks for \(G\), so \(N\)
+is transitive. Consider the supports of its generating three-cycles.
+Two distinct supports meet in one or two points. Three-cycles whose
+supports meet in two points generate \(A_4\) on the four-point
+union, as is checked after relabeling the cycles as
+\((1\,2\,3)\) and \((1\,2\,4)\), with either orientation.
+If two supports meet in one point, conjugating one cycle by the
+other produces two supports meeting in two points; the resulting
+\(A_4\), together with a cycle involving the fifth point, generates
+\(A_5\). More generally, once \(A_4\) on four points is present,
+transitivity of \(N\) supplies a generating three-cycle involving
+the fifth point and two of those four points. The two-transitivity
+of \(A_4\) on its four points then gives all such three-cycles,
+which generate \(A_5\). Thus \(N\), and hence \(G\), contains \(A_5\).
+
+If \(b\) has an odd prime divisor \(q\), the Eisenstein quartic at
+\(q\) is tamely and totally ramified. In the splitting field its
+inertia group is cyclic and acts transitively on the four quartic
+roots. The fifth root belongs to \(\mathbb Q_q\). Thus \(G\)
+contains a four-cycle, an odd permutation, and \(G=S_5\).
+
+Since \(b\) is squarefree, the only remaining possibility is
+\(b=\pm2\). The exact resultant calculation gives
+\[
+\begin{aligned}
+ \operatorname{disc}(P)
+ =-a^2b^3\bigl(&256a^6+1600a^4b+27a^2b^3\\
+ &+2250a^2b^2-3125a^2b+108b^4\bigr).
+\end{aligned}
+\]
+For \(b=2\), this becomes
+\[
+ -16a^2\bigl(128a^6+1600a^4+1483a^2+864\bigr)<0.
+\]
+For \(b=-2\), it becomes
+\[
+ 16a^2\bigl(128a^6-1600a^4+7517a^2+864\bigr).
+\]
+In the second case \(a\) is odd, so the expression in parentheses
+is congruent to \(5\pmod8\) and cannot be a square. In both cases
+the discriminant is nonsquare. Since \(A_5\subseteq G\), the
+discriminant criterion again gives \(G=S_5\).
+
+Let \(L\) denote this \(S_5\) splitting field. Its unique quadratic
+subfield is \(\mathbb Q(\sqrt\delta)\).
+
+\subsection{No multiplicative relation modulo a prime in the seed field}
+\label{subsec:wd-independence}
+
+For each prime \(\ell\), define
+\[
+ R_\ell=
+ \left\{
+ (c_1,\ldots,c_5)\in\mathbb F_\ell^5:
+ \prod_{i=1}^{5}x_i^{c_i}\in L^{\times\ell}
+ \right\}.
+\]
+Integer representatives may be used in the product; changing a
+representative does not change its class modulo \(\ell\)-th powers.
+Thus \(R_\ell\) is a well-defined \(S_5\)-stable vector space.
+We shall prove
+\begin{equation}
+ R_\ell=0\qquad\text{for every prime }\ell.
+ \label{eq:wd-seed-independence}
+\end{equation}
+
+\subsubsection{The two diagonal obstructions}
+
+First, the product \(r=\prod_i x_i=-ab\) is not a square in \(L\).
+It is a signed squarefree integer of absolute value at least six,
+so it is not a square in \(\mathbb Q\). Moreover,
+\[
+ \frac{\delta}{r}=ab^2H
+\]
+is not a rational square. To see this, for every prime \(p\mid a\)
+one has
+\begin{equation}
+ v_p(H)=
+ \begin{cases}
+ 2,&p=2\text{ or }3,\\
+ 0,&p\geq5.
+ \end{cases}
+ \label{eq:wd-H-valuations}
+\end{equation}
+For \(p\geq5\), the reduction is \(H\equiv108b^4\pmod p\), which
+is nonzero. For \(p=2\), write \(a=2c\); squarefreeness and
+coprimality make \(c,b\) odd, and
+\[
+ \frac H4
+ =4096c^6+6400c^4b+27c^2b^3
+  +2250c^2b^2-3125c^2b+27b^4
+ \equiv1\pmod2.
+\]
+For \(p=3\), write \(a=3c\), where \(3\nmid cb\). Then
+\[
+ \frac H9
+ =20736c^6+14400c^4b+27c^2b^3
+  +2250c^2b^2-3125c^2b+12b^4
+ \equiv-3125c^2b\not\equiv0\pmod3.
+\]
+Consequently \(ab^2H\) has odd valuation at every prime dividing
+\(a\). The fields \(\mathbb Q(\sqrt r)\) and
+\(\mathbb Q(\sqrt\delta)\) are therefore distinct. Uniqueness of
+the quadratic subfield of \(L\) proves \(r\notin L^{\times2}\).
+In particular the square classes of \(\delta\) and \(r\) in
+\(\mathbb Q^\times/\mathbb Q^{\times2}\) are independent.
+
+Second, \(r\) is not a cube in \(L\). The polynomial \(X^3-r\) is
+Eisenstein at any prime dividing the squarefree integer \(ab\).
+A cube root in \(L\) would therefore give a degree-three subfield
+of \(L\), and hence a subgroup of index three in \(S_5\). No such
+subgroup exists: the action on three cosets would give a
+homomorphism \(S_5\to S_3\); its restriction to the simple group
+\(A_5\) must be trivial, leaving an image of order at most two,
+which cannot act transitively on three cosets.
+
+\subsubsection{An odd prime divisor of \(b\)}
+
+Suppose \(q\mid b\) is odd. The local factorization used above is
+an Eisenstein quartic and a linear factor. The quartic is tame;
+its splitting field has ramification index four, because tame
+inertia is cyclic and acts faithfully as a transitive permutation
+group on its four roots. The linear root is in \(\mathbb Q_q\).
+An integer-normalized valuation at a prime of \(L\) above \(q\)
+therefore has root valuation vector
+\[
+ (1,1,1,1,0),
+\]
+up to permutation. Conjugating the valuation by \(S_5\) supplies
+every four-element support. An \(\ell\)-th power has valuation
+divisible by \(\ell\), so every \(c\in R_\ell\) satisfies
+\[
+ \sum_{i\in I}c_i=0
+ \quad\text{for every four-element subset }
+ I\subseteq\{1,\ldots,5\}.
+\]
+Subtracting two equations shows that all coordinates equal a
+common \(c\), and then \(4c=0\). For odd \(\ell\), this forces
+\(c=0\). For \(\ell=2\), the only nonzero possibility is the
+diagonal relation asserting that \(r\) is square in \(L\), already
+excluded.
+
+\subsubsection{\(b=\pm2\) and a prime divisor of \(a\) at least five}
+
+Suppose \(p\geq5\) divides \(a\). The cubic Hensel factor at \(p\)
+is Eisenstein and tame. The complementary quadratic has separable
+reduction \(X^2-b\), so its splitting field is unramified. The
+local splitting field therefore has ramification index three.
+Conjugating its valuation vector supplies every vector having
+three entries equal to one and two equal to zero. Hence a relation
+vector has zero sum on every three-element subset. Subtracting
+these equations again makes all coordinates equal, with \(3c=0\).
+The only possible nonzero case is \(\ell=3\), and that would make
+\(r\) a cube in \(L\). Indeed, if \(r^c\) is a cube and
+\(c\not\equiv0\pmod3\), Bezout's identity makes \(r\) a cube.
+This case is also excluded.
+
+\subsubsection{The four remaining signed weight pairs}
+
+The hypotheses leave only \(a=\pm3,\ b=\pm2\). At \(p=3\), the
+cubic factor is Eisenstein and the complementary quadratic is
+unramified. The splitting field of a cubic has group contained
+in \(S_3\), so its ramification index is three or six. The root
+valuation vector consequently has three entries equal to
+\(h\in\{1,2\}\) and two zero entries. For every odd \(\ell\), the
+factor \(h\) is invertible modulo \(\ell\). The preceding
+three-element-support argument therefore excludes every odd-prime
+relation, with the diagonal cube obstruction used at \(\ell=3\).
+
+It remains to treat \(\ell=2\). A nonzero vector in \(R_2\) cannot
+be constant, because \(r\) is not square in \(L\). Interchange two
+unequal coordinates and subtract the resulting vector. This puts
+the pair vector \(e_i+e_j\) in \(R_2\). The \(S_5\)-invariance then
+puts every pair vector in \(R_2\), and implies that every quotient
+\(x_i/x_j\) is a square in \(L\), since \(x_i x_j\) and \(x_i/x_j\)
+differ by the square \(x_j^2\).
+
+Two exact finite certificates contradict this conclusion. The
+following rows have \(a=3\); the quadratic characters are listed
+in the same order as the roots.
+\begin{center}
+\small
+\begin{tabular}{c c l l}
+\hline
+\(b\)&prime \(q\)&roots of \(P_{3,b}\) modulo \(q\)&characters\\
+\hline
+\(-2\)&\(3617\)&\(504,770,1221,2324,2418\)&\(-1,+1,-1,-1,+1\)\\
+\(2\)&\(8089\)&\(1175,2224,5437,7559,7875\)&\(-1,-1,-1,-1,+1\)\\
+\hline
+\end{tabular}
+\end{center}
+These certificates consist of the following finite integer checks.
+The numbers \(3617\) and \(8089\) are prime, as trial division up
+to \(60\) and \(89\), respectively, verifies. If the five roots in
+a row are denoted by \(s_1,\ldots,s_5\), then
+\[
+ \prod_{i=1}^{5}(X-s_i)\equiv P_{3,b}(X)\pmod q,
+ \qquad
+ s_i^{(q-1)/2}\equiv\text{the listed sign}\pmod q.
+\]
+The roots in each row are distinct and nonzero; hence \(q\) does
+not divide the discriminant and splits completely in \(L\).
+At a prime of \(L\) above \(q\), the residues of the five roots
+are precisely the five listed elements of \(\mathbb F_q\).
+If every quotient were a square in \(L\), each quotient of these
+nonzero residues would be a square in \(\mathbb F_q\). The mixed
+characters contradict this. Finally,
+\[
+ P_{-3,b}(X)=-P_{3,b}(-X),
+\]
+and both primes are \(1\pmod4\). Negation preserves every listed
+quadratic character, which treats the negative values of \(a\).
+This completes the proof of \eqref{eq:wd-seed-independence} for
+every prime and every permitted weight pair.
+
+\subsection{Central descent through the norm radical}
+\label{subsec:wd-descent}
+
+Choose \(\beta_i^u=x_i\), and set
+\[
+ \rho=\prod_{i=1}^{5}\beta_i,\qquad
+ \rho^u=r,\qquad
+ E_u=\mathbb Q(\zeta_u,\rho),\qquad
+ M=LE_u.
+\]
+The extension \(E_u/\mathbb Q\) is Galois and solvable: its group
+embeds in the affine group
+\((\mathbb Z/u\mathbb Z)\rtimes U_u\).
+The intersection \(L\cap E_u\) is Galois over \(\mathbb Q\), and
+its group is a solvable quotient of \(S_5\). Consequently
+\[
+ L\cap E_u=\mathbb Q
+ \quad\text{or}\quad
+ L\cap E_u=\mathbb Q(\sqrt\delta).
+\]
+Every \(\sigma\in A_5\) therefore has a canonical lift to
+\(\operatorname{Gal}(M/\mathbb Q)\) fixing \(E_u\).
+These lifts commute with \(\operatorname{Gal}(M/L)\): under the
+compositum embedding into
+\[
+ \operatorname{Gal}(L/\mathbb Q)\times
+ \operatorname{Gal}(E_u/\mathbb Q),
+\]
+they have the form \((\sigma,1)\), whereas an element fixing \(L\)
+has the form \((1,\tau)\).
+
+Fix a prime \(\ell\mid u\), and suppose
+\[
+ \gamma^\ell=\prod_{i=1}^{5}x_i^{c_i},
+ \qquad \gamma\in M.
+\]
+For \(\tau\in\operatorname{Gal}(M/L)\), the quotient
+\(\tau(\gamma)/\gamma\) belongs to \(\mu_\ell\subset E_u\).
+Every lifted \(\sigma\in A_5\) fixes this quotient. Commutation
+therefore gives
+\[
+ \tau\!\left(\frac{\sigma(\gamma)}{\gamma}\right)
+ =\frac{\sigma(\tau(\gamma))}{\tau(\gamma)}
+ =\frac{\sigma(\gamma)}{\gamma}.
+\]
+Thus \(\sigma(\gamma)/\gamma\in L\). Its \(\ell\)-th power is
+\[
+ \prod_{i=1}^{5}
+ \left(\frac{x_{\sigma(i)}}{x_i}\right)^{c_i}.
+\]
+The seed-field independence \eqref{eq:wd-seed-independence} implies
+that \(c\) is fixed by every \(\sigma\in A_5\). Transitivity of
+\(A_5\) makes all its coordinates equal modulo \(\ell\).
+Conversely, the diagonal vector is a relation over \(M\), because
+\[
+ \prod_i x_i=r=\rho^u
+\]
+is an \(\ell\)-th power in \(M\). The relation space over \(M\)
+is therefore exactly the diagonal line.
+
+In particular, \(x_1,\ldots,x_4\) are independent modulo
+\(\ell\)-th powers in \(M\) for every prime \(\ell\mid u\).
+They are consequently independent modulo \(u\)-th powers as
+well. Here is the precise reduction. Suppose
+\[
+ \prod_{i=1}^{4}x_i^{c_i}=y^u,\qquad y\in M,
+\]
+where the exponent vector is nonzero modulo \(u\). Let
+\[
+ d=\gcd(u,c_1,c_2,c_3,c_4),\quad
+ m=u/d>1,\quad b_i=c_i/d.
+\]
+Then
+\[
+ \prod_{i=1}^{4}x_i^{b_i}=y^m\varepsilon
+ \qquad\text{for some }\varepsilon\in\mu_d.
+\]
+The map \(\mu_u\to\mu_d\) given by \(\eta\mapsto\eta^m\) is
+surjective. Absorbing such an \(\eta\) into \(y\) makes the right
+side an \(m\)-th power. For any prime \(\ell\mid m\), at least one
+\(b_i\) is nonzero modulo \(\ell\), since
+\(\gcd(m,b_1,b_2,b_3,b_4)=1\). This is a forbidden prime-level
+relation. Thus no nonzero relation modulo \(u\) exists.
+
+The standard Kummer pairing, over the field \(M\) containing
+\(\mu_u\), now gives
+\begin{equation}
+ [M(\beta_1,\ldots,\beta_4):M]=u^4.
+ \label{eq:wd-kummer-degree}
+\end{equation}
+Indeed, the subgroup generated by the four independent classes
+in \(M^\times/M^{\times u}\) has order \(u^4\), and the pairing
+identifies its character group with the radical Galois group.
+Since
+\[
+ \beta_5=\frac{\rho}{\beta_1\beta_2\beta_3\beta_4},
+\]
+the field in \eqref{eq:wd-kummer-degree} is exactly the full
+splitting field \(N_u\) of \(P_{a,b}(X^u)\). Its group over \(M\)
+is the entire subgroup
+\begin{equation}
+ \left\{
+ t\in(\mathbb Z/u\mathbb Z)^5:
+ \sum_{i=1}^{5}t_i=0
+ \right\}.
+ \label{eq:wd-zero-sum}
+\end{equation}
+The containment follows from the fixed product \(\rho\), and
+equality follows because both groups have order \(u^4\).
+All remaining restrictions arise from the simultaneous actions
+on \(L\), on \(\zeta_u\), and on the norm radical \(\rho\).
+
+\subsection{The binomial field and its maximal abelian subfield}
+\label{subsec:wd-binomial}
+
+We determine those remaining restrictions explicitly. Recall that
+\(r=-ab\) is signed squarefree with \(|r|\geq6\). The group of
+\(E_u=\mathbb Q(\zeta_u,\rho)\), where \(\rho^u=r\), consists of
+the affine pairs
+\[
+ (s,v)\in(\mathbb Z/u\mathbb Z)\rtimes U_u,
+ \qquad
+ \rho\longmapsto\zeta_u^s\rho,\quad
+ \zeta_u\longmapsto\zeta_u^v.
+\]
+Every pair occurs unless \(u\) is even and \(|D(r)|\mid u\).
+In that case the group is exactly the index-two subgroup
+\begin{equation}
+ \{(s,v):(-1)^s=\chi_r(v)\}.
+ \label{eq:wd-binomial-condition}
+\end{equation}
+
+To prove the assertion, put \(K=\mathbb Q(\zeta_u)\) and
+\(h=[E_u:K]\). The translation kernel is the unique subgroup of
+\(\mathbb Z/u\mathbb Z\) of order \(h\), so it fixes \(\rho^h\).
+Thus \(K\) contains a \((u/h)\)-th root of \(r\).
+
+An abelian extension of \(\mathbb Q\) cannot contain an
+odd-prime root of \(r\). If it contained any root of \(X^\ell-r\)
+for odd \(\ell\), normality would place the real root in it as
+well. The real pure field generated by that root has degree
+\(\ell\), by Eisenstein, and is not normal: it is contained in
+\(\mathbb R\) but the polynomial has nonreal roots. This
+contradicts the fact that every subfield of an abelian extension
+is Galois.
+
+Nor can an abelian extension contain a fourth root of \(r\).
+For \(r>0\), use the same real-root argument. For \(r=-s<0\),
+suppose that \(\gamma^4=-s\) and \(\mathbb Q(\gamma)\) is normal.
+Its degree is four by Eisenstein. Normality puts \(i\) in this
+field, and \(\gamma^2=\pm i\sqrt s\) then puts \(\sqrt s\) in it.
+Consequently
+\(\mathbb Q(\gamma)=\mathbb Q(i,\sqrt s)\).
+Write \(\gamma=x+iy\), with \(x,y\in\mathbb Q(\sqrt s)\).
+Squaring shows \(x^2=y^2\), hence \(x=\pm y\), and then
+\(2x^2=\pm\sqrt s\). If \(x=c+d\sqrt s\), \(c,d\in\mathbb Q\),
+comparison of rational parts gives
+\[
+ c^2+s d^2=0,
+\]
+which is impossible for nonzero \(x\).
+
+It follows that \(u/h\) has no odd prime factor and is not
+divisible by four, so \(u/h\in\{1,2\}\). The second case occurs
+exactly when \(u\) is even and \(\sqrt r\in K\), equivalently
+\(|D(r)|\mid u\), by the quadratic conductor criterion. In that
+case the action on \(\rho^{u/2}=\sqrt r\) imposes
+\eqref{eq:wd-binomial-condition}. Comparing the resulting group
+orders proves that this is the only restriction.
+
+We also require the maximal subfield of \(E_u\) abelian over
+\(\mathbb Q\). It is
+\begin{equation}
+ E_u^{\mathrm{ab}}=
+ \begin{cases}
+ \mathbb Q(\zeta_u),&u\text{ odd},\\[2pt]
+ \mathbb Q(\zeta_u,\sqrt r),&u\text{ even}.
+ \end{cases}
+ \label{eq:wd-abelian}
+\end{equation}
+For completeness, compute the commutator subgroup. In the full
+affine group every commutator is a translation. Commuting
+translations with a lift of inversion \(v=-1\) produces all
+translations when \(u\) is odd, and all even translations when
+\(u\) is even. For even \(u\), all units are odd, so every
+commutator is indeed an even translation.
+
+In the index-two case \eqref{eq:wd-binomial-condition}, the pure
+translations are already even. Commuting these with a lift of
+inversion produces the translations by multiples of four. If
+\(4\nmid u\), these generate every even translation. Suppose
+instead that \(4\mid u\). The two nontrivial characters
+\(\chi_r\) and \(\chi_{-1}\) on \(U_u\) are distinct, since their
+quadratic fields are distinct: the square class of the signed
+squarefree integer \(r\), of absolute value at least six, is not
+the square class of \(-1\). Choose
+\[
+ w\in U_u\quad\text{with}\quad
+ \chi_r(w)=1,\quad w\equiv3\pmod4,
+\]
+and choose \(v\in U_u\) with \(\chi_r(v)=-1\).
+The allowed pairs \((0,w)\) and \((1,v)\) have a commutator equal,
+in one order, to the translation by \(1-w\), which is \(2\pmod4\).
+Together with the multiples of four, this generates every even
+translation. Thus in all cases the commutator subgroup is exactly
+the subgroup whose fixed field is displayed in
+\eqref{eq:wd-abelian}. In particular, no additional quartic
+abelian subfield is hidden in the binomial extension.
+
+\subsection{Completion of the exact group computation}
+\label{subsec:wd-exact}
+
+An automorphism of \(N_u/\mathbb Q\) determines a triple
+\((t,\sigma,v)\) as in \eqref{eq:wd-action}. Its action on
+\(\sqrt\delta\) is multiplication by
+\(\operatorname{sgn}\sigma\). Its action on
+\(\rho=\prod_i\beta_i\) is
+\[
+ \rho\longmapsto\zeta_u^{\sum_i t_i}\rho.
+\]
+When \(u\) is even, the action on
+\(\sqrt r=\rho^{u/2}\) is therefore multiplication by
+\((-1)^{\sum_i t_i}\).
+Whenever \(\sqrt{\delta^e r^f}\) belongs to
+\(\mathbb Q(\zeta_u)\), this action must agree with its
+cyclotomic action. All equations \eqref{eq:wd-conditions} are
+therefore necessary.
+
+They are also sufficient. Section~\ref{subsec:wd-binomial}
+describes every possible action on \(E_u\). The only possible
+nontrivial intersection with \(L\) is
+\(\mathbb Q(\sqrt\delta)\). For odd \(u\),
+\eqref{eq:wd-abelian} and the quadratic conductor criterion give
+\[
+ \mathbb Q(\sqrt\delta)\subset E_u
+ \quad\Longleftrightarrow\quad |D(\delta)|\mid u.
+\]
+For even \(u\), the criterion is
+\begin{equation}
+ \mathbb Q(\sqrt\delta)\subset E_u
+ \quad\Longleftrightarrow\quad
+ \bigl(|D(\delta)|\mid u
+       \ \text{or}\ |D(\delta r)|\mid u\bigr).
+ \label{eq:wd-intersection}
+\end{equation}
+Indeed, the square root \(\sqrt\delta\) of the rational number
+\(\delta\) lies in
+\(K(\sqrt r)\) precisely when either \(\sqrt\delta\in K\) or
+\(\sqrt{\delta r}\in K\). If \(\sqrt r\notin K\), write an
+element as \(x+y\sqrt r\) and square it; membership of its square
+in \(K\) forces \(xy=0\), proving this assertion. If
+\(\sqrt r\in K\), it is immediate.
+
+The binomial condition and these intersection conditions are
+exactly the equations indexed by \(W_u\). A triple satisfying
+them therefore defines compatible automorphisms of \(L\) and
+\(E_u\), hence an automorphism of \(M=LE_u\), with the prescribed
+action on \(\rho\). The extension \(N_u/\mathbb Q\) is Galois,
+so this automorphism extends to \(N_u\). Any one lift has the
+prescribed total translation; the full kernel
+\eqref{eq:wd-zero-sum} then supplies all translation vectors with
+that same total. Thus every proposed triple occurs, proving the
+exact group description.
+
+The square classes of \(\delta\) and \(r\) are independent by
+Section~\ref{subsec:wd-independence}. The pairs for which their
+product square root lies in \(\mathbb Q(\zeta_u)\) therefore
+form the subspace \(W_u\) of \eqref{eq:wd-W}. Its independent
+equations each divide the ambient order
+\(120\varphi(u)u^5\) by two. Explicitly, for even \(u\) the
+sign of \(\sigma\) and the parity of \(\sum_i t_i\) can be
+varied independently before the equations are imposed; for odd
+\(u\), only the first coordinate is involved. This proves
+\eqref{eq:wd-order}.
+
+Finally, the subgroup \eqref{eq:wd-zero-sum} acts transitively
+inside each block of \(u\) roots: make any desired translation
+in that block and the opposite translation in another block.
+The induced action on the five blocks is \(S_5\), since
+restriction to \(L\) is surjective. Hence the full action on
+all \(5u\) roots is transitive. This proves irreducibility for
+every positive \(u\) and completes the theorem.
+
+\subsection{A concrete infinite family with three visible conductors}
+
+Take \(a=2,\ b=-3\). Multiplication by \(-1\) gives the particularly
+simple family
+\[
+ 6X^{5u}-3X^{2u}+2X^u-1,\qquad u\geq1.
+\]
+For its reciprocal seed,
+\[
+ P(X)=X^5-2X^4+3X^3-6,
+ \qquad r=6,\qquad
+ \delta=6\,902\,928=348^2\cdot57.
+\]
+The three quadratic conductors are
+\[
+ |D(\delta)|=57,\qquad |D(r)|=24,\qquad
+ |D(\delta r)|=152,
+\]
+because the relevant square classes are \(57,6,38\).
+The full group is therefore the affine group
+\eqref{eq:wd-action}, subject exactly to
+\[
+\begin{array}{rcll}
+ \operatorname{sgn}\sigma&=&\chi_{57}(v),
+   &\text{if }57\mid u,\\
+ (-1)^{\sum_i t_i}&=&\chi_6(v),
+   &\text{if }24\mid u,\\
+ \operatorname{sgn}\sigma\,(-1)^{\sum_i t_i}
+   &=&\chi_{38}(v),
+   &\text{if }152\mid u.
+\end{array}
+\]
+Any two of these divisibility conditions hold together precisely
+when \(456\mid u\), in which case all three hold and two equations
+are independent. Thus the group order is
+\[
+ \begin{cases}
+ 120\,\varphi(u)\,u^5,
+   &57\nmid u,\ 24\nmid u,\ 152\nmid u,\\
+ 60\,\varphi(u)\,u^5,
+   &\begin{gathered}
+     \text{at least one of }57,24,152\text{ divides }u,\\
+     456\nmid u,
+    \end{gathered}\\
+ 30\,\varphi(u)\,u^5,
+   &456\mid u.
+ \end{cases}
+\]
+Every member is irreducible. The case \(152\mid u\) with
+\(57\nmid u\) and \(24\nmid u\) illustrates why the mixed
+quadratic condition is necessary: the product of the two
+quadratic classes lies in the cyclotomic field even though
+neither individual quadratic class does.
+
+\subsection{Standard ingredients and exact verification}
+
+The proof uses Hensel factorization, tame inertia, elementary
+Galois theory, the Kummer pairing, and the conductor criterion
+for quadratic subfields of cyclotomic fields. References for
+the latter two standard ingredients are:
+
+\begin{enumerate}
+ \item J.~S. Milne, \emph{Fields and Galois Theory}, the section
+ on Kummer theory:
+ \url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+ \item R. Sharifi, \emph{Group Cohomology}, Chapter 2,
+ Theorem 2.5.13 and Remark 2.5.14, for the Kummer pairing and
+ its restriction to a subgroup of the multiplicative group:
+ \url{https://www.math.ucla.edu/~sharifi/notes/groupcoh-ch02.html}.
+ \item J.~S. Milne, \emph{Class Field Theory}, Chapter V,
+ Example 3.11 and the conductor discussion, for the quadratic
+ conductor criterion:
+ \url{https://www.jmilne.org/math/CourseNotes/CFT.pdf}.
+\end{enumerate}
+
+The discriminant identity, its two specializations at \(b=\pm2\),
+the coefficient congruences in \eqref{eq:wd-H-valuations}, both
+complete-splitting factorizations, primality of the two certificate
+primes, and all ten quadratic characters have also been verified
+by exact integer and symbolic arithmetic in the accompanying
+verification script. These finite calculations certify only the
+explicit identities used above; the all-parameter and all-power
+conclusions follow from the proof.
+
+
+\clearpage
+\section{Meixner polynomials at every positive real shape}
+\label{sec:meixner-positive}
+
+Write $Y^{\underline j}=Y(Y-1)\cdots(Y-j+1)$ for a falling factorial,
+and $(a)_j=a(a+1)\cdots(a+j-1)$ for a rising factorial; both products
+are $1$ when $j=0$. For a fixed real number $a>0$, define the monic
+Meixner polynomial
+\begin{equation}\label{eq:meixner-definition}
+ Q_{n,a}(Y,p)=\sum_{j=0}^{n}\binom nj
+             Y^{\underline j}(a+j)_{n-j}p^{n-j}.
+\end{equation}
+The relation with the conventional Meixner normalization is
+\begin{equation}\label{eq:meixner-native}
+ Q_{n,a}(Y,p)=(a)_np^nM_n(Y;a,c),
+ \qquad p=\frac{c}{c-1}.
+\end{equation}
+The finite-series convention is recorded in DLMF 18.20.7,
+\url{https://dlmf.nist.gov/18.20.E7}.
+
+\begin{theorem}\label{thm:meixner-positive-group}
+For every $a>0$ and every integer $n\ge1$, the polynomial
+$Q_{n,a}(Y,p)$ is irreducible over $\mathbb C(p)$ and its Galois group
+on the $n$ roots is $S_n$. For every integer $b\ge1$, the same conclusion
+holds after either of the substitutions
+\[
+ p=t^b,
+ \qquad\text{or}\qquad
+ c=t^b,\quad p=\frac{t^b}{t^b-1}.
+\]
+For any subfield $k\subseteq\mathbb R$ containing $a$, both the
+arithmetic and geometric groups over $k(p)$, and over $k(t)$ after
+these substitutions, are $S_n$. Here $S_1$ denotes the trivial group.
+\end{theorem}
+
+We prove the theorem by locating a simple collision of two roots and
+then excluding every nontrivial block system. The analysis below
+extends the positive-integral and block-sum argument used for Charlier
+polynomials in the preceding research notes.
+
+\subsection{The two equations and the split fibers}
+
+In this section write $Q=Q_{n,a}$. Direct coefficient comparison in
+\eqref{eq:meixner-definition} gives the difference equation
+\begin{equation}\label{eq:meixner-difference}
+ p(Y+a)Q(Y+1,p)+(p-1)YQ(Y-1,p)
+   =\bigl(n+(2p-1)Y+ap\bigr)Q(Y,p).
+\end{equation}
+For fixed nonintegral $y$, reversing the finite sum gives
+\[
+ \frac{Q(y,p)}{n!}
+ =\binom yn\,{}_2F_1(-n,1-a-n;1+y-n;p).
+\]
+Consequently, as a function of $p$, it satisfies
+\begin{equation}\label{eq:meixner-parameter-ode}
+ p(1-p)f''+\bigl(1+y-n+(a+2n-2)p\bigr)f'
+              -n(n+a-1)f=0.
+\end{equation}
+Both equations are polynomial identities and hence remain valid at
+integral $y$ as well. The conventional difference equation is in
+DLMF \S18.22(ii), \url{https://dlmf.nist.gov/18.22}; the hypergeometric
+equation and its fundamental solutions are in DLMF \S15.10,
+\url{https://dlmf.nist.gov/15.10}.
+
+Viewed as a polynomial in $p$ over $\mathbb C[Y]$, $Q$ is Eisenstein
+at $Y$. Its leading coefficient is the nonzero constant $(a)_n$;
+every other coefficient is divisible by $Y$; and the constant
+coefficient $Y^{\underline n}$ is divisible by $Y$ exactly once.
+Thus $Q$ is irreducible in $\mathbb C[Y,p]$, and hence in
+$\mathbb C(p)[Y]$.
+
+The fibers at $p=0$ and $p=1$ are
+\begin{equation}\label{eq:meixner-split-fibers}
+ Q(Y,0)=Y^{\underline n},\qquad Q(Y,1)=(Y+a)_n.
+\end{equation}
+Both have distinct roots. Label the analytic roots near $p=0$ by
+$y_i(0)=i$, $0\le i<n$. Since $Q(i,p)=O(p^{n-i})$ and
+$\partial_YQ(i,0)\ne0$, the implicit-function theorem gives
+\begin{equation}\label{eq:meixner-root-orders}
+ y_i(p)=i+O(p^{n-i}).
+\end{equation}
+
+\subsection{A positive connection formula}
+
+Fix nonintegral $y$ with $0<y<n-1$ and let $0<p<1$. Put
+$k=n+a-1>0$ and define
+\begin{align}
+ I_p(y)&=\int_1^{1/p}(u-1)^y u^{-n-1}(1-pu)^k\,du,
+                                                  \label{eq:meixner-I}\\
+ H_p(y)&=\frac{\Gamma(n+a)}{\Gamma(a+y)}
+ p^{n-y}(1-p)^{n+a+y}
+ \sum_{j\ge0}
+ \frac{(n+1)_j(n+a)_j p^j}{j!\,\Gamma(n-y+1+j)}.
+                                                  \label{eq:meixner-H}
+\end{align}
+Both quantities are strictly positive.
+
+\begin{lemma}\label{lem:meixner-connection}
+For the parameters just specified,
+\begin{equation}\label{eq:meixner-connection}
+ \frac{Q(y,p)}{n!}
+ =H_p(y)+\frac{(-1)^{n+1}\sin(\pi y)}{\pi}I_p(y).
+\end{equation}
+For fixed $y$, the quotient $I_p(y)/H_p(y)$ is strictly decreasing
+as $p$ runs from $0$ to $1$, with limits $+\infty$ and $0$.
+\end{lemma}
+
+\begin{proof}
+Euler's transformation rewrites \eqref{eq:meixner-H} as
+\[
+ H_p(y)=\frac{\Gamma(n+a)}{
+              \Gamma(a+y)\Gamma(n-y+1)}
+ p^{n-y}{}_2F_1(-y,1-a-y;n-y+1;p).
+\]
+This is the second fundamental solution at zero of
+\eqref{eq:meixner-parameter-ode}. In \eqref{eq:meixner-I}, substitute
+$v=1/u$ and then $v=p+(1-p)t$. Euler's integral formula gives
+\[
+ I_p(y)=(1-p)^{n+a+y}
+ \frac{\Gamma(n+a)\Gamma(y+1)}{\Gamma(n+a+y+1)}
+ {}_2F_1(a+y,y+1;n+a+y+1;1-p),
+\]
+which is a solution at $p=1$ of the same equation. These identities
+use the standard Euler integral and hypergeometric connection
+formulas; see \url{https://dlmf.nist.gov/15.6.E1} and
+\url{https://dlmf.nist.gov/15.10}.
+
+Their endpoint limits are
+\[
+ H_0(y)=0,\qquad
+ I_0(y)=\frac{\Gamma(y+1)\Gamma(n-y)}{n!},
+ \qquad
+ I_1(y)=0,\qquad H_1(y)=\frac{(a+y)_n}{n!}.
+\]
+The last identity follows from Gauss summation applied to the
+transformed expression for $H$; its excess is $n+a+y>0$.
+For the summation formula see
+\url{https://dlmf.nist.gov/15.4.E20}.
+These endpoint behaviors show that $H$ and $I$ are independent.
+Expand $Q/n!$ in this solution basis. Its values at $p=0,1$ fix the
+two coefficients, and the gamma reflection formula gives
+\eqref{eq:meixner-connection}.
+
+By Abel's identity, the Wronskian of two independent solutions of
+\eqref{eq:meixner-parameter-ode} never vanishes on $(0,1)$.
+Therefore the derivative of $I/H$ has a constant nonzero sign.
+The endpoint limits force this sign to be negative.
+\end{proof}
+
+\subsection{Concavity on the top interval}
+
+Assume $n\ge3$ and set $J=(n-2,n-1)$. For $y\in J$, define
+\[
+ M_p(y)=\frac{|\sin(\pi y)|I_p(y)}{\pi H_p(y)}.
+\]
+
+\begin{lemma}\label{lem:meixner-concavity}
+For every $0<p<1$, the function $\log M_p(y)$ is strictly concave
+on $J$. More precisely,
+\begin{equation}\label{eq:meixner-concavity-bound}
+ \partial_y^2\log M_p(y)\le-\frac{\pi^2}{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\psi_1=(\log\Gamma)''$. Its series representation gives
+$\psi_1(s)=\sum_{j\ge0}(s+j)^{-2}\le\pi^2/6$ for $s\ge1$.
+For a sum of positive functions, the second derivative of its
+logarithm is the weighted mean of the individual second logarithmic
+derivatives plus the variance of the first logarithmic derivatives.
+Applying this identity to the positive series in
+\eqref{eq:meixner-H} yields
+\begin{equation}\label{eq:meixner-H-concavity}
+ \partial_y^2\log H_p(y)
+ \ge-\psi_1(a+y)-\psi_1(n-y+1)\ge-\frac{\pi^2}{3}.
+\end{equation}
+All series and derivatives converge uniformly on compact subsets of
+the indicated parameter region. Both arguments in the last bound
+exceed $1$, because $y\in(n-2,n-1)$ and $n\ge3$.
+
+For $I$, put $x=\log(u-1)$. Its second logarithmic derivative in $y$
+is the variance of $x$ under the normalized density
+\begin{equation}\label{eq:meixner-density}
+ \rho_p(x)\ \propto\
+ e^{(y+1)x}(1+e^x)^{-n-1}
+ (1-p-pe^x)^k\,
+ \mathbf 1_{\{x<\log((1-p)/p)\}}.
+\end{equation}
+Let $\rho_0$ be the density obtained by omitting the last factor
+and the support restriction. The extra weight is strictly decreasing
+where positive and is zero afterward. Hence
+$\mathbb E_p x<\mathbb E_0 x$; equivalently, this follows by the
+strictly negative covariance of $x$ and the decreasing weight under
+$\rho_0$. Put $c=\mathbb E_0x-\mathbb E_px>0$. The densities
+$\rho_p(x-c)$ and $\rho_0(x)$ have equal means.
+
+On the support of the first density, the logarithmic derivative of
+their ratio is
+\begin{equation}\label{eq:meixner-density-ratio}
+ e^{x-c}\left(
+ \frac{(n+1)(e^c-1)}{(1+e^x)(1+e^{x-c})}
+ -\frac{kp}{1-p-pe^{x-c}}
+ \right).
+\end{equation}
+The expression in parentheses is strictly decreasing. Thus the ratio
+has at most one maximum, and its superlevel set above $1$ is an
+interval. Equal masses require both signs in the difference of the
+densities. A single crossing would contradict equal means: integrate
+the difference against $x$ minus that crossing point. Therefore the
+difference has signs $-,+,-$ at two crossings $r<s$.
+Multiplying by $(x-r)(x-s)$ and integrating gives a nonpositive
+quantity. The terms of degree at most one cancel because masses and
+means agree. Consequently
+$\operatorname{Var}_p(x)\le\operatorname{Var}_0(x)$.
+The beta integral evaluates the latter variance, so
+\begin{equation}\label{eq:meixner-I-concavity}
+ \partial_y^2\log I_p(y)
+ \le\psi_1(y+1)+\psi_1(n-y)\le\frac{\pi^2}{3}.
+\end{equation}
+The exponential left tail and the finite upper endpoint justify all
+moments and differentiations for $\rho_p$; $\rho_0$ has exponential
+tails in both directions.
+
+Finally,
+\[
+ \partial_y^2\log|\sin(\pi y)|
+       =-\pi^2\csc^2(\pi y)\le-\pi^2.
+\]
+Combining this with \eqref{eq:meixner-H-concavity} and
+\eqref{eq:meixner-I-concavity} proves
+\eqref{eq:meixner-concavity-bound}.
+\end{proof}
+
+\subsection{The first collision is a transposition}
+
+On $J$, the sign in \eqref{eq:meixner-connection} is negative, so
+\[
+ Q(y,p)/n!=H_p(y)(1-M_p(y)).
+\]
+For fixed $p$, $M_p$ extends continuously by zero at both endpoints
+of $J$. For every interior $y$, Lemma~\ref{lem:meixner-connection}
+shows that $M_p(y)$ decreases strictly from infinity to zero as
+$p$ increases from $0$ to $1$. The maximum on the closed interval
+is continuous and strictly decreasing: for $p_2>p_1$, evaluate at a
+maximizer for $p_2$ and use strict pointwise decrease. Its limit at
+$p=0$ is infinity, as is seen at any fixed interior $y$.
+Its limit at $p=1$ is zero uniformly in $y$: the integral expression
+for $I$ tends uniformly to zero, while $H$ tends uniformly on this
+compact interval to the positive function $(a+y)_n/n!$.
+Thus there is a unique $p_*\in(0,1)$ at which the maximum is $1$.
+
+Strict logarithmic concavity gives two simple zeros of $Q$ in $J$
+for $p<p_*$, a single double zero for $p=p_*$, and no zeros there
+for $p>p_*$. At the double zero,
+\[
+ Q_{YY}>0,\qquad
+ Q_p=-n!H_p(y)\,\partial_pM_p(y)>0.
+\]
+The curve is smooth there, and its projection to the $p$-line has
+ramification index exactly two.
+
+We next show that this is the first collision anywhere in the fiber.
+This step does not require concavity on any lower interval.
+For an integer $k\ge0$ of parity opposite to $n$, formula
+\eqref{eq:meixner-connection} is positive throughout $(k,k+1)$,
+provided that interval lies in $(0,n-1)$. The defining finite sum
+also makes $Q$ positive at every nonnegative integer when $0<p<1$.
+If $z=y+2$ is a root in an allowed interval, the difference equation
+at $Y=y+1$ gives
+\[
+ (p-1)(y+1)Q(y,p)
+ =\bigl(n-y-1+p(2y+2+a)\bigr)Q(y+1,p).
+\]
+The bracket is positive. The rightmost polynomial value is positive
+because $y+1$ lies in the intervening forbidden interval. The
+coefficient on the left is negative. Hence $Q(y,p)<0$, and the two
+neighboring integer values are positive. There are therefore at
+least two roots in the next lower allowed interval. Repeating this
+argument propagates downward from the top interval.
+
+For $p<p_*$ these intervals account for all $n$ roots when $n$ is
+even. When $n$ is odd they account for $n-1$ roots, and there is a
+negative root because $Q(0,p)>0$ whereas $Q(Y,p)\to-\infty$ as
+$Y\to-\infty$. Degree counting shows that every root just obtained
+is simple. The same count at $p=p_*$, including the top root with
+multiplicity two, proves that this double root is the only multiple
+root. Its two branches originate at $n-2$ and $n-1$ by
+\eqref{eq:meixner-root-orders}. The geometric group therefore
+contains the transposition $(n-2\ n-1)$.
+
+For $n=2$ the same conclusion follows directly from
+\[
+ \operatorname{disc}_YQ_{2,a}=1+4(a+1)p(p-1),
+\]
+which has two simple zeros when $a>0$.
+
+\subsection{Primitivity from orders of motion}
+
+Since $Q$ is monic in $Y$ and has total degree $n$ in $(Y,p)$,
+every root is $O(p)$ at infinity. One can see this by applying the
+usual bound for roots of a monic polynomial to $p^{-n}Q(pZ,p)$,
+whose coefficients remain bounded as $p\to\infty$.
+
+Suppose the transitive Galois group preserves a nontrivial partition
+into $h>1$ blocks, each of size greater than one. The top two labels
+$n-2,n-1$ lie in the same block: their transposition fixes all the
+other labels, so it cannot exchange two distinct nonsingleton
+blocks. The $h$ highest labels consequently occupy at most $h-1$
+blocks. Choose a block $T$ avoiding these labels, and put
+\[
+ w_A(p)=\sum_{i\in A}y_i(p)
+\]
+for each block $A$. Every $i\in T$ satisfies $i\le n-h-1$, so
+\eqref{eq:meixner-root-orders} gives
+\[
+ w_T(p)-w_T(0)=O(p^{h+1}).
+\]
+The expression
+\[
+ R(p)=\prod_{A\text{ a block}}\bigl(w_A(p)-w_T(0)\bigr)
+\]
+is Galois invariant and integral over $\mathbb C[p]$. It therefore
+belongs to $\mathbb C[p]$. Each factor is $O(p)$ at infinity,
+so $\deg R\le h$ unless $R=0$.
+
+In fact $R\ne0$. Otherwise one block sum is the constant $w_T(0)$.
+Transitivity on blocks would then make every block sum that same
+constant. Their total would be constant, contrary to the exact
+trace identity
+\[
+ \sum_{i=0}^{n-1}y_i(p)=\frac{n(n-1)}2-n(a+n-1)p.
+\]
+But the zero of $R$ at $p=0$ has order at least $h+1$, contradicting
+$\deg R\le h$. Thus the action is primitive.
+
+A primitive permutation group containing a transposition is $S_n$.
+Indeed, form the graph whose edges are the conjugates of that
+transposition. Its connected components form an invariant partition,
+so the graph is connected. The edge transpositions of a connected
+graph generate $S_n$. Together with the quadratic and linear cases,
+this proves the first assertion of
+Theorem~\ref{thm:meixner-positive-group}.
+
+\subsection{Parameter powers and smaller coefficient fields}
+
+The splitting field over $\mathbb C(p)$ is unramified at $p=0$,
+because that fiber is split and simple. Its intersection with
+$\mathbb C(t)$ under $p=t^b$ is trivial: every nontrivial
+intermediate field of the cyclic extension
+$\mathbb C(t)/\mathbb C(p)$ is ramified at zero. Hence the Galois
+group remains $S_n$ after this base change. For the substitution
+$c=t^b$, use the same argument at the native fiber $c=0$, where
+$p=0$ and the roots are again split and simple.
+
+For a smaller coefficient field $k$ containing $a$, the arithmetic
+group contains the geometric $S_n$ and is itself a subgroup of
+$S_n$. Thus both groups equal $S_n$, completing the proof of
+Theorem~\ref{thm:meixner-positive-group}.
+
+\subsection{Meixner--Pollaczek and affine powers}
+
+\begin{corollary}\label{cor:meixner-pollaczek-positive}
+For every fixed $\lambda>0$, every $n\ge1$ and every $b\ge1$,
+the Meixner--Pollaczek polynomial
+$P_n^{(\lambda)}(X;T^b)$, expressed in the indeterminate algebraic
+angular coordinate $T=e^{i\varphi}$, is irreducible over
+$\mathbb C(T)$ and has Galois group $S_n$.
+\end{corollary}
+
+\begin{proof}
+The precise normalization is
+\begin{equation}\label{eq:meixner-pollaczek-identification}
+ P_n^{(\lambda)}(X;T)
+ =\frac{(T^2-1)^n}{n!T^n}
+ Q_{n,2\lambda}\left(-\lambda-iX,\frac{T^2}{T^2-1}\right).
+\end{equation}
+DLMF 18.20.10 expresses the left side as
+\[
+ \frac{(2\lambda)_nT^n}{n!}
+ {}_2F_1(-n,\lambda+iX;2\lambda;1-T^{-2});
+\]
+see \url{https://dlmf.nist.gov/18.20.E10}. By DLMF 18.20.7,
+Meixner at $Y=-\lambda-iX$, $a=2\lambda$ and $c=T^2$ has exactly
+the same terminating hypergeometric sum. This proves
+\eqref{eq:meixner-pollaczek-identification}. The scalar is nonzero
+in $\mathbb C(T)$, the spectral change is affine, and replacing
+$T$ by $T^b$ replaces the native Meixner parameter by $c=T^{2b}$.
+The theorem applies.
+\end{proof}
+
+\begin{corollary}\label{cor:meixner-positive-wreath}
+Let $a>0$, let $n,d,b\ge1$, let $A\in\mathbb C^\times$, and let
+$B$ be real with $B>0$ or $B<-a$. For each of the two parameter
+substitutions
+\[
+ p=t^b,\qquad\text{or}\qquad p=\frac{t^b}{t^b-1},
+\]
+the polynomial $Q_{n,a}(AX^d+B,p)$ is irreducible of degree $nd$
+over $\mathbb C(t)$ and has the full imprimitive group
+$C_d\wr S_n$ on its roots.
+\end{corollary}
+
+\begin{proof}
+First suppose $B>0$. For $p<0$, the native parameter
+$c=p/(p-1)$ lies in $(0,1)$. Meixner orthogonality gives $n$ distinct
+positive spectral roots. The positive weights are
+$(a)_j c^j/j!$, as recorded in DLMF Table 18.19.1,
+\url{https://dlmf.nist.gov/18.19}.
+The smallest root depends continuously on $p$, tends to zero as
+$p\to0^-$, and tends to infinity as $p\to-\infty$. For the last
+claim, use the coefficient limit
+\[
+ p^{-n}Q_{n,a}(pZ,p)\longrightarrow
+ \sum_{j=0}^n\binom nj(a+j)_{n-j}Z^j
+ =n!L_n^{(a-1)}(-Z).
+\]
+Since $a-1>-1$, the limiting Laguerre polynomial has distinct
+negative zeros. Thus all positive Meixner roots tend to infinity
+as $p\to-\infty$. The Laguerre orthogonality and zero theorem are
+in DLMF \S18.3 and \S18.2(vi),
+\url{https://dlmf.nist.gov/18.3} and
+\url{https://dlmf.nist.gov/18.2#vi}.
+
+There is therefore a $p_0<0$ with $Q(B,p_0)=0$, and the entire
+spectral fiber at $p_0$ is simple. As a polynomial in $p$,
+$Q(B,p)$ has only simple zeros away from $0,1$: if both it and its
+first derivative vanished at an ordinary point of
+\eqref{eq:meixner-parameter-ode}, uniqueness for that differential
+equation would force the polynomial to vanish identically. This is
+impossible because its coefficient of $p^n$ is $(a)_n\ne0$.
+
+In the spectral splitting field, which is unramified at $p_0$,
+exactly one of the functions $y_i-B$ has valuation one and all
+others have valuation zero. The same remains true after either
+parameter substitution in the statement: the relevant parameter
+value is finite and nonzero, so its positive-power map is
+unramified there. The spectral group after base change is $S_n$
+by Theorem~\ref{thm:meixner-positive-group}. Conjugation supplies
+such a valuation for each coordinate.
+
+Let $E$ be this spectral splitting field and put
+$u_i=(y_i-B)/A$. If $\prod_i u_i^{e_i}$ is a $d$th power in $E$,
+the coordinate valuations show $d\mid e_i$ for every $i$.
+Since $E$ contains all $d$th roots of unity, Kummer theory therefore
+gives a kernel $C_d^n$ for adjoining all $d$th roots of the $u_i$.
+The total root action embeds in $C_d\wr S_n$ and has its full
+kernel and full quotient; it is consequently the whole wreath
+product. Its transitivity proves irreducibility.
+
+Finally, the reflection identity
+\[
+ Q_{n,a}(Y,p)=(-1)^nQ_{n,a}(-a-Y,1-p)
+\]
+reduces $B<-a$ to the positive-shift argument at a parameter
+$p_0>1$. Its native value $c_0=p_0/(p_0-1)$ is again finite and
+nonzero, so the same private valuation and both power substitutions
+are valid.
+\end{proof}
+
+\subsection{Scope and verification}
+
+These are full-degree statements for positive real shapes and a
+free function-field parameter. They do not classify arbitrary
+complex shapes, every affine shift, arbitrary rational spectral
+substitutions, or numerical parameter specializations. Historical
+novelty has not been assessed.
+
+The accompanying verification script checks seven identities---the
+difference equation, parameter differential equation, reflection,
+two split fibers, trace and Laguerre limit---symbolically in degrees
+$1$ through $8$. It checks the exact Meixner--Pollaczek normalization
+in degrees $1$ through $6$. Six independent integral checks at
+$60$-digit precision, including $a=0.01$, have relative errors below
+$4\cdot10^{-61}$. Five representative solutions of $Q=Q_Y=0$ satisfy
+$Q_{YY}>0$ and $Q_p>0$. These finite checks verify formulas and
+examples; the family conclusions follow from the preceding proofs.
+
+
+\clearpage
+\section{Complete groups for Wilson and continuous dual Hahn families}
+
+Throughout this section, the indicated free parameters remain algebraically independent indeterminates. The results determine function-field groups and do not assert that every arithmetic specialization has the same group. No historical-priority claim is made.
+
+\subsection{Definitions}
+
+Write $(z)_k=z(z+1)\cdots(z+k-1)$ and $P_k(Y;a)=\prod_{i=0}^{k-1}(Y+(a+i)^2)$. Use the polynomial-continuation definitions
+
+\[
+S_n(Y;a,b,c)=\sum_{k=0}^n\frac{(-n)_k}{k!}(a+b+k)_{n-k}(a+c+k)_{n-k}P_k(Y;a)
+\]
+and
+\[
+\begin{aligned}
+W_n(Y;a,b,c,d)&=\sum_{k=0}^n\frac{(-n)_k(T)_k}{k!}
+ (a+b+k)_{n-k}(a+c+k)_{n-k}\\
+&\hspace{28mm}\cdot(a+d+k)_{n-k}P_k(Y;a),\\
+T&=n+a+b+c+d-1.
+\end{aligned}
+\]
+The leading coefficients in $Y$ are $(-1)^n$ and $(-1)^n(T)_n$, respectively. These are the finite forms of Koekoek--Swarttouw (1998), §§1.1,1.3. Scalar normalizations do not change irreducibility or splitting fields.
+
+For $m\ge1$ write $\mathcal W_{m,n}=C_m^n\rtimes S_n$, acting on $n$ blocks of size $m$. Over $\mathbb Q$ the maximal corresponding semilinear group is
+\[
+\mathcal A_{m,n}=C_m^n\rtimes\bigl(S_n\times(\mathbb Z/m\mathbb Z)^\times\bigr),
+\]
+where $S_n$ permutes coordinates and the unit group multiplies every cyclic coordinate by the same unit. For $m=1,2$ the unit group is trivial.
+
+\subsection{Theorem W: every fixed positive pair, every degree and every coordinate power}
+
+Fix $a,c>0$ real and let $b,d$ be algebraically independent over $\mathbb C$. For every $n,m\ge1$,
+\[
+\operatorname{Gal}\bigl(W_n(X^m;a,b,c,d)/\mathbb C(b,d)\bigr)=\mathcal W_{m,n}.
+\]
+In particular it is irreducible of degree $mn$; at $m=1$ the group is $S_n$, and in the usual physical variable $Y=X^2$ it is $C_2\wr S_n$.
+
+If $a,c\in\mathbb Q_{>0}$, the arithmetic group over $\mathbb Q(b,d)$ is exactly $\mathcal A_{m,n}$ and its algebraic constant field is $\mathbb Q(\zeta_m)$.
+
+\subsubsection{Step 1. Pure cycles from degree loss}
+
+By the symmetry of Wilson polynomials in $a,c$, order the fixed parameters so $0<a\le c$. Regard $b,T$ as independent parameters and set $d=T-n-a-b-c+1$.
+
+For $0\le j\le n-1$, take the discrete valuation $\varepsilon=T+j$. The leading coefficient $(-1)^n(T)_n$ has valuation exactly one. Every coefficient of $Y^k$ for $k>j$ has positive valuation because each summand of index $k>j$ contains $(T)_k$. The reduction at $T=-j$ has degree exactly $j$: its leading coefficient is
+\[
+\frac{(-n)_j(-j)_j}{j!}
+ (a+b+j)_{n-j}(a+c+j)_{n-j}(1-n-c-b)_{n-j},
+\]
+which is nonzero in $\mathbb C(b)$.
+
+This degree-$j$ reduction is generically separable. For $j\ge1$, specialize $b=-a-j+1$. Every term with $k<j$ vanishes, and the result is a nonzero scalar times $P_j(Y;a)$. Nonvanishing uses $(a-c-n+j)_{n-j}\ne0$, since $a-c\le0$. Its roots $-(a+i)^2$, $0\le i<j$, are pairwise distinct.
+
+After passing to the algebraic closure of the residue field, the $j$ finite roots lift by Hensel's lemma and are fixed by inertia. To describe the other roots explicitly, put $r=n-j$, $\varepsilon=t^r$, and $Y=t^{-1}Z$. If $c_j$ is the nonzero reduced coefficient of $Y^j$ and the leading coefficient is $\varepsilon v+O(\varepsilon^2)$, then
+\[
+t^jW_n(t^{-1}Z)\equiv Z^j(vZ^r+c_j)\pmod t.
+\]
+The $r$ nonzero roots of $vZ^r+c_j$ are simple, so they lift to $r$ escaping Puiseux roots with valuation $-1/r$ in $\varepsilon$. The tame inertia generator $t\mapsto\zeta_rt$ cycles these $r$ roots and fixes the finite roots. Thus the generic geometric group contains a pure $(n-j)$-cycle for every $j$.
+
+For $n\ge3$, use $j=0,1,n-2$. The $n$-cycle gives transitivity; the $(n-1)$-cycle makes the stabilizer of its fixed point transitive on the other points, hence the group is doubly transitive. A doubly transitive subgroup containing a transposition is $S_n$: its conjugates contain every transposition. For $n=2$ the $j=0$ inertia is a transposition; $n=1$ is immediate. This proves the seed group $S_n$.
+
+The same seed argument remains valid when $a,c$ are real with $a+c>0$ and $\min(a,c)>-1/2$: the smaller parameter still has distinct squared grid values and $a-c\le0$. This includes every pair in the earlier fifty-seven fixed-sum bands.
+
+\subsubsection{Step 2. A simple zero giving an independent cyclic block}
+
+The following exact identities hold by polynomial continuation:
+\[
+W_n(0;a,b,c,0)=(a)_n(b)_n(c)_n,
+\tag{W1}
+\]
+\[
+W_n(Y;a,0,c,0)=-(n+a+c-1)Y\,W_{n-1}(Y;a,1,c,1).
+\tag{W2}
+\]
+For (W1), cancel the repeated upper/lower parameter $a$ in the terminating hypergeometric definition at $Y=0$, and apply Pfaff--Saalschutz, DLMF (16.4.3). Specifically the remaining ${}_3F_2$ equals $(c)_n(b)_n/((a+b)_n(a+c)_n)$, which cancels the prefactors as stated.
+
+For a direct verification of (W2), expand both sides in $P_k(Y;a)$ and use
+\[
+YP_k(Y;a)=P_{k+1}(Y;a)-(a+k)^2P_k(Y;a).
+\]
+If $e_k$ is the coefficient of $P_k$ in $W_{n-1}(Y;a,1,c,1)$, then the coefficient on the right is $-(n+a+c-1)(e_{k-1}-(a+k)^2e_k)$, with $e_{-1}=e_n=0$. Substitution of the displayed finite coefficients gives exactly the coefficient of $P_k$ in $W_n(Y;a,0,c,0)$, including $k=0,n$.
+
+Because $a,1,c,1$ are positive, orthogonality implies that the $n-1$ roots of $W_{n-1}(Y;a,1,c,1)$ are positive and simple. At $(b,d)=(0,0)$, (W2) therefore gives exactly one simple zero root and $n-1$ distinct nonzero roots. The leading coefficient there is nonzero because $n+a+c-1>0$. By (W1),
+\[
+\left.\partial_b W_n(0;a,b,c,d)\right|_{b=d=0}
+=(a)_n(c)_n(n-1)!\ne0.
+\]
+Consequently the divisor where this root vanishes is smooth near the point. At its generic point the seed polynomial is separable, this root has valuation one, and every other root is a unit.
+
+Pass to the seed splitting field and adjoin $m$th roots of all seed roots. At this place, tame inertia is a generator of $C_m$ on exactly one block, fixing all other blocks. The splitting group is contained in $C_m^n\rtimes S_n$ and projects onto $S_n$. Conjugating the isolated cyclic generator by lifts of the seed permutations gives an independent generator in each block. Hence the kernel contains $C_m^n$, and the full group is $\mathcal W_{m,n}$.
+
+\subsubsection{Step 3. Arithmetic group}
+
+For rational $a,c$, every arithmetic automorphism sends a chosen $m$th root $\beta_i$ to $\zeta_m^{r_i}\beta_{\pi(i)}$ and sends $\zeta_m$ to $\zeta_m^u$. Thus the arithmetic group embeds in $\mathcal A_{m,n}$. The geometric subgroup already has order $m^n n!$, and the splitting field contains $\zeta_m$ because it contains all roots of $X^m-\alpha_i$ with $\alpha_i\ne0$. Therefore the arithmetic group has order at least $m^n n!\varphi(m)$, matching the upper bound, and equality follows. The same degree comparison shows that the constant field is exactly $\mathbb Q(\zeta_m)$.
+
+\subsection{Theorem W-shift: all fifty-seven bands, including their permitted negative endpoints}
+
+Fix real $a,c$ with $a+c>0$ and $\min(a,c)>-1/2$. Put $u=\max(a,c)>0$. Then for all $n,m\ge1$,
+\[
+\operatorname{Gal}\bigl(W_n(X^m-u^2;a,b,c,d)/\mathbb C(b,d)\bigr)=\mathcal W_{m,n}.
+\]
+For rational $a,c$, the arithmetic group is $\mathcal A_{m,n}$.
+
+The seed proof is Step 1 above. Interchange $a,c$ so the finite expansion uses $a=u$. At
+\[
+b_0=-u-n+1
+\]
+all summands with $k<n$ vanish, giving a nonzero scalar times $P_n(Y;u)$ over $\mathbb C(d)$. These roots are distinct. Also
+\[
+W_n(-u^2;u,b,c,d)=(u+b)_n(u+c)_n(u+d)_n.
+\]
+This has a simple zero in $b$ at $b_0$ over $\mathbb C(d)$. Under $Y=X^m-u^2$, exactly one seed root yields $X^m=0$, while every other shifted seed root is $-j(2u+j)\ne0$. Thus isolated inertia again gives all $C_m$ coordinates. This proof needs no orthogonality at a negative parameter.
+
+\subsection{Theorem H: fifty-four complete rational sum lines}
+
+Define
+\[
+\Sigma=\{1/4,2/3,3/4,1,5/4,4/3,7/4\}
+\ \cup\ \{(2r+3)/2:-1\le r\le45,\ r\in\mathbb Z\}.
+\]
+The two displayed sets are disjoint and $|\Sigma|=7+47=54$. These are exactly the earlier fifty-seven sums with $1/3,5/3,2$ removed.
+
+Fix any rational $a,c$ with $a+c\in\Sigma$; there is no restriction on $|a-c|$. Let $u=\max(a,c)>0$. Then the geometric and arithmetic seed groups of $S_n(Y;a,b,c)$ are $S_n$ for every $n\ge1$, with exactly one explicitly described exception:
+\[
+n=2,\qquad\{a,c\}=\{11/8,-1/8\}.
+\tag{H-exception}
+\]
+In the exception the seed splits into two distinct affine-linear factors. For every nonexceptional pair and all $m\ge1$,
+\[
+\operatorname{Gal}\bigl(S_n(X^m-u^2;a,b,c)/\mathbb C(b)\bigr)=\mathcal W_{m,n},
+\]
+and the arithmetic group is $\mathcal A_{m,n}$. Thus every nonexceptional composition is irreducible of degree $mn$.
+
+In the exception $u=11/8$ and, in monic normalization,
+\[
+S_2(Y;11/8,b,-1/8)=
+\left(Y-\frac34b+\frac7{64}\right)
+\left(Y-\frac{15}4b-\frac{209}{64}\right).
+\]
+Consequently
+\[
+S_2(X^m-u^2;11/8,b,-1/8)=
+\left(X^m-\frac34\left(b+\frac{19}8\right)\right)
+\left(X^m-\frac{15}4\left(b+\frac{11}8\right)\right).
+\]
+Each factor is irreducible of degree $m$ over $\mathbb C(b)$, and their distinct simple zero divisors give geometric group $C_m^2$ and arithmetic group $C_m^2\rtimes(\mathbb Z/m\mathbb Z)^\times$.
+
+\subsubsection{Proof of H}
+
+Put $\sigma=a+c$ and $t=ac$. The monic recurrence is
+\[
+\widehat S_{j+1}=(Y-B_j)\widehat S_j-C_j\widehat S_{j-1},
+\]
+\[
+B_j=b(2j+\sigma)+2j^2+(2\sigma-1)j+t,
+\quad C_j=j(j+\sigma-1)(b+a+j-1)(b+c+j-1).
+\]
+At $b=\infty$, scale $Y=bZ$. Then
+\[
+b^{-n}\widehat S_n(bZ;a,b,c)\longrightarrow(-1)^n n!L_n^{(\sigma-1)}(Z).
+\tag{H1}
+\]
+All roots of this Laguerre polynomial are positive and distinct because $\sigma>0$. Its splitting group over $\mathbb Q$ embeds as a decomposition group of the generic arithmetic splitting group at this unramified place.
+
+At $b_0=-u-n+1$, the finite definition, using the symmetry $a\leftrightarrow c$, gives
+\[
+\widehat S_n(Y;a,b_0,c)=P_n(Y;u).
+\tag{H2}
+\]
+All roots are distinct rational numbers. Hensel lifting embeds the generic splitting field into $\mathbb Q((b-b_0))$, whose algebraic constants are exactly $\mathbb Q$. Therefore the splitting field is regular over $\mathbb Q$, and geometric and arithmetic groups agree.
+
+The needed Laguerre groups are published theorems: Schur at $\alpha=0$; Laishram (2014), Theorem 1.1 and Lemma 2.3, for the selected fractions; Laishram--Nair--Shorey (2020), Theorem 2 (author version arXiv:1901.01072), for $\alpha=r+1/2$, $-1\le r\le45$. On our set they give $S_n$ in every degree except $(\sigma,n)=(5/4,2),(23/2,3)$. The two alternating fractional slopes $\alpha=\pm2/3$ and the integral slope $\alpha=1$ have deliberately been excluded. Thus (H1)--(H2) give the seed result outside those two small cases.
+
+For $(\sigma,n)=(5/4,2)$, the discriminant in $Y$ is a quadratic in $b$ with nonzero leading coefficient; its discriminant in $b$ is
+\[
+16\sigma(\sigma+1)((a-c)^2-\sigma-1).
+\]
+It is a square in $\mathbb C(b)$ exactly when $(a-c)^2=9/4$. This yields precisely (H-exception), and direct expansion gives the displayed factors. In every other case it has two simple roots in $b$, so the seed group is $S_2$.
+
+For $(\sigma,n)=(23/2,3)$, the slope polynomial is
+\[
+\frac18(2Z-15)(4Z^2-132Z+1035),
+\]
+whose group is $C_2$, acting as a transposition. It remains to prove irreducibility over $\mathbb Q(b)$. A rational root of the monic total-degree-three polynomial must be affine-linear in $b$. Its slope is the sole rational slope $15/2$. With $q=(a-c)^2$ and $t=ac$, coefficient comparison forces the line $Y=(15/2)b+t-44/3$. Substitution gives
+\[
+\widehat S_3((15/2)b+t-44/3)
+=\frac{(35100-2592q)b+229325-15300q}{54}.
+\]
+The two affine polynomials in $q$ have no common zero. Hence there is no rational root and the cubic is irreducible. Its transitive group contains the slope transposition, so it is $S_3$. Regularity (H2) gives the same geometric group.
+
+For the power compositions, (H2) gives a separable split fiber and
+\[
+\widehat S_n(-u^2;u,b,c)=(-1)^n(u+b)_n(u+c)_n
+\]
+has a simple zero at $b_0$. The same isolated-inertia argument as in W-shift gives the geometric wreath group; the semilinear upper bound gives the arithmetic group and constant field. The exceptional factor groups follow directly from two distinct affine functions with distinct simple zeros.
+
+\subsection{Balanced unshifted Hahn powers}
+
+For $a>0$ rational with $2a\in\Sigma$, all $n,m\ge1$ also satisfy
+\[
+\operatorname{Gal}(S_n(X^m;a,b,a)/\mathbb C(b))=\mathcal W_{m,n},
+\]
+with arithmetic group $\mathcal A_{m,n}$.
+
+To prove the required simple zero, write $\widehat S_n(Y;a,b,a)=\det(YI-bL-K)$ using the recurrence, where $L,K$ are real symmetric with indices $0\le j\le n-1$, $L_{jj}=2j+2a$, $K_{jj}=2j^2+(4a-1)j+a^2$, $L_{j-1,j}=\sqrt{j(j+2a-1)}$, and $K_{j-1,j}=(a+j-1)L_{j-1,j}$. The matrix $L$ is positive definite: it equals $BB^{\mathsf T}$ for lower bidiagonal $B$ with $B_{jj}=\sqrt{j+2a}$, $B_{j,j-1}=\sqrt j$.
+
+The zeros in $b$ of $\widehat S_n(0;a,b,a)$ are eigenvalues of the real symmetric matrix $-L^{-1/2}KL^{-1/2}$. They are simple. Indeed, unless $b=-a-j$, $0\le j\le n-2$, the tridiagonal matrix $bL+K$ is irreducible and its nullity is at most one. At one of these exceptional $b$ it splits into two blocks; the first block has eigenvalues $-(a+i)^2$, $0\le i\le j$, hence is invertible, and the second block is an irreducible tridiagonal matrix, again with nullity at most one. Thus the symmetric generalized eigenvalue problem has $n$ distinct real eigenvalues.
+
+There are only $n-1$ exceptional $b$ values where an off-diagonal entry vanishes. At least one of the $n$ simple zeros of $\widehat S_n(0)$ therefore occurs where the entire seed polynomial has simple roots. This supplies exactly the simple zero required for isolated Kummer inertia. At $n=1$ the assertion is immediate from the linear seed.
+
+\subsection{Scope that remains unresolved}
+
+The unrestricted fixed-shape continuous-dual-Hahn classification is not claimed. For example, $S_2(Y;5/2,b,1/2)$ is reducible. The exact group for an arbitrary polynomial substitution $G(X)$ is not asserted by a cyclic-power theorem. Bernoulli, Euler, Eulerian and all-pairs negative-parameter Laguerre conjectures are not consequences of these function-field results.
+
+\subsection{Primary references}
+\begin{enumerate}
+
+\item R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue}, Delft report 98-17 (1998), §§1.1,1.3: \url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf} .
+\item NIST DLMF §16.4(ii), equation (16.4.3), Pfaff--Saalschutz sum: \url{https://dlmf.nist.gov/16.4.E3} .
+\item NIST DLMF §18.25, Table 18.25.1, Wilson orthogonality for positive parameters: \url{https://dlmf.nist.gov/18.25} .
+\item S. Laishram, \emph{On the Galois groups of generalized Laguerre polynomials}, Hardy--Ramanujan J. \textbf{37} (2014), 8--12, Theorem 1.1 and Lemma 2.3: \url{https://hrj.episciences.org/1317/pdf} .
+\item S. Laishram, S. G. Nair and T. N. Shorey, \emph{Irreducibility of extensions of Laguerre polynomials}, Funct. Approx. Comment. Math. \textbf{62} (2020), 143--164, Theorem 2; author version \url{https://arxiv.org/pdf/1901.01072} .
+\item P. Banerjee, M. Filaseta, C. E. Finch and J. R. Leidy, \emph{On classifying Laguerre polynomials which have Galois group the alternating group}, J. Théor. Nombres Bordeaux \textbf{25} (2013), 1--30, p.2 (Schur's ordinary Laguerre theorem): \url{https://www.numdam.org/article/JTNB_2013__25_1_1_0.pdf} .
+\end{enumerate}
+
+
+\clearpage
+\section{Two additional balanced Hahn families}
+
+\subsection{Statement}
+
+For each fixed parameter
+\[
+a\in\left\{\frac16,\frac56\right\}
+\]
+and every $n,m\ge1$, the polynomial $S_n(Y;a,b,a)$ has geometric and arithmetic seed group $S_n$, and
+\[
+\operatorname{Gal}\bigl(S_n(X^m;a,b,a)/\mathbb C(b)\bigr)
+=\operatorname{Gal}\bigl(S_n(X^m-a^2;a,b,a)/\mathbb C(b)\bigr)
+=C_m^n\rtimes S_n.
+\]
+In both power families the arithmetic group over $\mathbb Q(b)$ is
+\[
+C_m^n\rtimes\bigl(S_n\times(\mathbb Z/m\mathbb Z)^\times\bigr),
+\]
+and the algebraic constant field of the splitting field is exactly $\mathbb Q(\zeta_m)$. In particular, all these power compositions are irreducible of degree $mn$.
+
+The proof closes all degrees of two balanced families on the omitted sum lines $a+c=1/3$ and $a+c=5/3$. It does not assert that every shape on either line has the same group.
+
+\subsection{A strictly real-rooted pencil}
+
+The following argument applies to every real $0<a<1$. Set
+\[
+P_r(Y;a)=\prod_{i=0}^{r-1}\bigl(Y+(a+i)^2\bigr),
+\qquad F_n(Y;b)=(-1)^nS_n(Y;a,b,a).
+\]
+The monic three-term recurrence realizes $F_n$ as
+\[
+F_n(Y;b)=\det(YI-J_n(b)),\qquad J_n(b)=bL+K,
+\]
+where the real symmetric tridiagonal matrices have entries, indexed by $0\le j\le n-1$,
+\[
+L_{jj}=2j+2a,\qquad K_{jj}=2j^2+(4a-1)j+a^2,
+\]
+\[
+L_{j-1,j}=\sqrt{j(j+2a-1)},\qquad
+K_{j-1,j}=(a+j-1)\sqrt{j(j+2a-1)}.
+\]
+If $b\notin\{-a,-a-1,\ldots,-a-n+2\}$, all off-diagonal entries of $J_n(b)$ are nonzero. Such a real symmetric tridiagonal matrix has simple spectrum: an eigenvector is uniquely determined by its first coordinate, and an eigenvector whose first coordinate vanishes must vanish identically. Thus every root of $F_n(Y;b)$ is real and simple at these $b$.
+
+We analyze the excluded real values by an exact factorization. For $1\le r\le n$,
+\[
+F_n(Y;-a-r+1)
+=P_r(Y;a)\,(-1)^{n-r}
+S_{n-r}(Y;a+r,1-a,a).
+\tag{BH1}
+\]
+Here is a direct derivation. In the finite definition of $S_n$, the factor
+$(a+b+k)_{n-k}=(1-r+k)_{n-k}$ vanishes for $k<r$. Write $k=r+\ell$ and $N=n-r$. Since
+\[
+P_{r+\ell}(Y;a)=P_r(Y;a)P_\ell(Y;a+r),
+\]
+and
+\[
+\frac{(-n)_{r+\ell}}{(r+\ell)!}(1+\ell)_{N-\ell}
+=(-1)^r\frac{(-N)_\ell}{\ell!}(r+1+\ell)_{N-\ell},
+\]
+the remaining finite sum is exactly $(-1)^rS_N(Y;a+r,1-a,a)$. Multiplying by $(-1)^n$ gives (BH1).
+
+All three tail parameters $a+r$, $1-a$, and $a$ are positive. Continuous dual Hahn orthogonality with positive parameters therefore puts its $N$ roots in $(0,\infty)$, with multiplicity one. The roots of $P_r$ are the distinct negative numbers $-(a+i)^2$. Thus the two factors in (BH1) are separable and have disjoint root sets. This proves that $F_n(Y;b)$ has $n$ distinct real roots for \emph{every} real $b$.
+
+The positive-parameter orthogonality used here is the continuous dual Hahn relation in Koekoek--Swarttouw, \S1.3, or DLMF \S18.25; no extension to zero or negative parameters is needed.
+
+\subsection{An odd-degree obstruction to a square discriminant}
+
+Let $D_n(b)=\operatorname{disc}_Y F_n(Y;b)$. The preceding argument gives
+\[
+D_n(b)>0\qquad\text{for every }b\in\mathbb R.
+\tag{BH2}
+\]
+The leading-slope limit is
+\[
+b^{-n}F_n(bZ;b)\longrightarrow
+\ell_n(Z):=(-1)^n n!L_n^{(2a-1)}(Z)
+\qquad (b\longrightarrow\infty).
+\]
+Since $2a-1>-1$, $\ell_n$ has $n$ distinct positive roots. Discriminant scaling consequently gives
+\[
+D_n(b)=\operatorname{disc}(\ell_n)\,b^{n(n-1)}
++O\bigl(b^{n(n-1)-1}\bigr),
+\tag{BH3}
+\]
+where the leading constant is nonzero. In particular, $\deg D_n=n(n-1)$.
+
+If $D_n$ were a square in $\mathbb C(b)$, unique factorization would make it the square of a polynomial. Since $D_n$ is real with positive leading coefficient, that polynomial square root can be chosen real: its leading coefficient is real, and comparison of successive coefficients then makes all its coefficients real. For $n\equiv2,3\pmod4$, its degree $n(n-1)/2$ would be odd, forcing a real zero. This contradicts (BH2). Hence
+\[
+n\equiv2,3\pmod4\quad\Longrightarrow\quad
+D_n\notin\mathbb C(b)^{\times2}.
+\tag{BH4}
+\]
+
+\subsection{The exact Laguerre inputs and the missing cubic exception}
+
+For $a=1/6$ the Laguerre parameter is $-2/3$, and for $a=5/6$ it is $2/3$. Laishram's 2014 result gives $S_n$ for these slope polynomials outside the alternating cases
+\[
+(\alpha,n)=(-2/3,3),\quad(-2/3,11),\quad(2/3,7).
+\]
+The pair $(-2/3,3)$ is omitted from the printed statement of Theorem~1.1, but appears in the discriminant calculation of Lemma~2.3. We verify it directly rather than use the erroneous omission: the monic cubic slope polynomial is
+\[
+\ell_3(Z)=Z^3-7Z^2+\frac{28}{3}Z-\frac{28}{27},
+\qquad\operatorname{disc}(\ell_3)=784=28^2.
+\]
+After the invertible scaling $X=3Z$, its integral form is
+\[
+g(X)=27\ell_3(X/3)=X^3-21X^2+84X-28.
+\]
+Modulo $5$, the values of $g$ at $0,1,2,3,4$ are respectively $2,1,4,2,1$, so the cubic is irreducible. Its group is therefore $A_3$. The other two exceptional groups are $A_{11}$ and $A_7$, respectively, as stated in Laishram's theorem.
+
+At the rational split fiber $b=-a-n+1$, (BH1) gives $F_n=P_n(Y;a)$, with distinct rational roots. Hensel lifting embeds the generic splitting field into $\mathbb Q((b+a+n-1))$, so its algebraic constants are $\mathbb Q$ and its geometric and arithmetic groups agree. At infinity, the slope polynomial is separable, and its arithmetic group embeds in the generic group as the unramified decomposition group. Thus the seed group is already $S_n$ outside the three exceptional degrees; in each exceptional degree it contains $A_n$.
+
+All three exceptional degrees $3,7,11$ are congruent to $3$ modulo $4$. By (BH4), the generic discriminant is not a square, so the seed group is not contained in $A_n$. It follows that the seed group is $S_n$ in these degrees as well. This proves the all-degree seed assertions for both balanced families.
+
+\subsection{Power compositions and arithmetic constants}
+
+For completeness, the strictly real-rooted pencil also supplies the isolated zero needed for the native powers. The matrix $L$ is positive definite: $L=BB^{\mathsf T}$ for the lower bidiagonal matrix
+\[
+B_{jj}=\sqrt{j+2a},\qquad B_{j,j-1}=\sqrt j.
+\]
+The zeros of $F_n(0;b)$ are the eigenvalues of the real symmetric matrix $-L^{-1/2}KL^{-1/2}$. Each is simple, because the nullity of $bL+K$ is at most one at every real $b$, as proved above. At any of these zeros, exactly one seed root vanishes to order one and all other seed roots are distinct and nonzero. Adjoining $m$th roots consequently supplies tame inertia acting as a generator of $C_m$ in exactly one block. Conjugating by lifts of the seed group $S_n$ supplies an independent cyclic generator in every block. The geometric splitting group is therefore $C_m^n\rtimes S_n$.
+
+For the translated powers, use the separable split fiber $b=-a-n+1$ and the identity
+\[
+F_n(-a^2;b)=(-1)^n(a+b)_n(2a)_n.
+\]
+Its zero at this fiber is simple. The other shifted roots are $-i(2a+i)\ne0$ for $1\le i<n$, so the same inertia argument applies.
+
+Finally, the arithmetic group embeds in
+$C_m^n\rtimes(S_n\times(\mathbb Z/m\mathbb Z)^\times)$: automorphisms permute the seed roots, multiply their chosen $m$th roots by powers of $\zeta_m$, and act on $\zeta_m$ by a common unit. The geometric subgroup has order $m^n n!$, while the splitting field contains $\mathbb Q(\zeta_m)$. Comparing this lower bound with the displayed upper bound proves equality and shows that there are no additional algebraic constants.
+
+\subsection{References for this addendum}
+
+\begin{enumerate}
+\item R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue}, Delft report 98-17 (1998), \S1.3: \url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\item NIST DLMF, \S18.25, Wilson-class orthogonality: \url{https://dlmf.nist.gov/18.25}.
+\item S. Laishram, \emph{On the Galois groups of generalized Laguerre polynomials}, Hardy--Ramanujan J. \textbf{37} (2014), 8--12, Theorem~1.1 and Lemma~2.3, with the explicit cubic correction given above: \url{https://hrj.episciences.org/1317/pdf}.
+\end{enumerate}
+
+
+\clearpage
+\section{What remains to be proved}
+
+The research objective of completing every remaining important family has not been achieved. The proofs in this report establish the precise infinite families stated above. The following larger targets still need mathematical arguments; neither a finite check nor an unspecified discriminant-square test is counted as their completion.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}
+\toprule Family or collection & Missing whole-family conclusion \\
+\midrule\endhead
+Bernoulli, Euler, Genocchi & All-index irreducibility of the appropriate nontrivial factors and their exact groups; diagonal and higher-order variants require their own arguments.\\
+\addlinespace
+Eulerian, type B/D, Touchard, Fubini, Apéry & Existing infinite subfamilies and certificates do not prove all degrees. The exact residual factors and Galois actions must be identified uniformly.\\
+\addlinespace
+Hermite Wronskians, rectangular and Okamoto families & All partitions or shapes, and the arithmetic groups of the residual factors, remain larger than the proved ranges.\\
+\addlinespace
+Unequal integral Jacobi, Gegenbauer, Zernike & The remaining parameter ranges and their exact groups must be handled without extrapolating from the already proved special ranges.\\
+\addlinespace
+Negative-parameter Laguerre and general Pad\'e pairs & The unrestricted pairs and all groups are not completed by currently proved diagonal or bounded-parameter families.\\
+\addlinespace
+Meixner--Habsieger at $c=1/2$ & Fixed numerical parameter problems are arithmetic questions separate from the free-parameter theorem proved here.\\
+\addlinespace
+Fixed-base $q$ families and general compositions & Full groups for all allowed bases, shapes, and arbitrary polynomial or rational substitutions are not supplied by an irreducibility theorem alone.\\
+\addlinespace
+Fekete, necklace, Fermat and weighted divisor & General conductor/residual-factor questions and arbitrary divisor-operator step tuples remain beyond the closed quintic sector.\\
+\addlinespace
+Gleason, Misiurewicz, Morton--Vivaldi and related dynamics & All-index irreducibility and the exact constrained dynamical root actions remain to be established in their full scopes.\\
+\addlinespace
+Hecke/Maeda and Eisenstein-zero polynomials & All weights or levels and exact Galois groups remain larger targets than their certified ranges.\\
+\addlinespace
+Yamamura logarithmic Taylor polynomials & Irreducibility and a large alternating subgroup do not by themselves settle the remaining symmetric-group conjecture.\\
+\addlinespace
+Third derivatives of geometric sums & The remaining exact group requires the missing large-group/primitivity step in the stated ranges; a nonsquare discriminant alone does not imply $S_n$.\\
+\addlinespace
+Tutte and other graph/matroid polynomials & Special graphs or matroids do not resolve every connected case or its exact group.\\
+\addlinespace
+Random matrix, Kac and Littlewood ensembles & Asymptotic probability statements and their distributional hypotheses must be proved uniformly; finite certificates do not replace them.\\
+\bottomrule
+\end{longtable}
+
+For example, Cullinan--Gajek-Leonard, \emph{On a conjecture of Yamamura}, Integers \textbf{25} (2025), A39, explicitly formulate the all-degree symmetric-group assertion as a conjecture; see \url{https://math.colgate.edu/~integers/z39/z39.pdf}. The inventory records the current atlas scope rather than assuming that a historical conjecture remains unchanged in every later source.
+
+\subsection{Verification and reproducibility}
+
+The source bundle contains the self-contained LaTeX report, the catalogue inventory and metadata, and the exact or numerical checks used while auditing the proofs. The Wilson/Hahn verifier records 543 successful symbolic checks. The Meixner verifier checks seven polynomial identities in degrees $1$ through $8$, six exact Meixner--Pollaczek normalization identities, six high-precision connection integrals, and five representative double-root collisions. The weighted-divisor verifier checks the discriminant calculations and the two exact completely split-prime certificates used in the proof. Those two finite certificates resolve a finite exceptional set of weight pairs in an otherwise uniform argument.
+
+The additional balanced-family verifier checks fifteen exact polynomial factorizations with an indeterminate shape parameter, and the discriminant and modular irreducibility certificate for the cubic Laguerre exception.
+
+The family theorems follow from the proofs, with the published inputs identified where used. No historical-priority claim is made.
+
+\appendix
+\clearpage
+\section{All 150 entries selected by the status audit}
+\label{sec:inventory}
+
+Every title links to its exact catalogue entry. The labels below are preserved from the audited source; they do not incorporate this report's new scoped theorems. ``Undet.'' abbreviates ``Not determined''. The accompanying CSV retains each entry's full recorded statement.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule Topic & Selected records\\\midrule
+Basic hypergeometric polynomials & 20\\
+Bernoulli and combinatorial families & 16\\
+Orthogonal polynomials & 29\\
+Algebra and arithmetic & 5\\
+Taylor sections & 11\\
+Finite fields, class fields and modular forms & 5\\
+Sparse and recursive polynomials & 12\\
+Fekete, necklace and Fermat families & 20\\
+Graphs and combinatorics & 12\\
+Dynamics, geometry and topology & 11\\
+Random ensembles and matrices & 9\\
+\midrule Total & 150\\\bottomrule
+\end{tabular}\end{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.58\linewidth}ll@{}}
+\toprule No. & Catalogue title & Irr. & Group\\\midrule\endfirsthead
+\toprule No. & Catalogue title (continued) & Irr. & Group\\\midrule\endhead
+\bottomrule\endfoot
+1 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-al-salam-carlitz-i-fixed-base-coordinate-powers}{Al-Salam–Carlitz I at fixed base under coordinate powers} & Proved & Undet. \\[3pt]
+2 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-al-salam-carlitz-fixed-complex-base-polynomial-compositions}{Al-Salam–Carlitz I and II at every defined complex base} & Proved & Undet. \\[3pt]
+3 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-al-salam-carlitz-fixed-base-rational-compositions-and-powers}{Al-Salam–Carlitz I and II under rational composition and parameter powers} & Proved & Undet. \\[3pt]
+4 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-al-salam-carlitz-ii-fixed-base-coordinate-powers}{Al-Salam–Carlitz II at fixed base under coordinate powers} & Proved & Undet. \\[3pt]
+5 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-apery-zeta2-polynomials}{Apéry polynomials for $\zeta$(2)} & Partial & Partial \\[3pt]
+6 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-apery-zeta3-polynomials}{Apéry polynomials for $\zeta$(3)} & Partial & Partial \\[3pt]
+7 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-charlier-fixed-base-rational-compositions-and-powers}{q-Charlier under rational composition and parameter powers} & Proved & Undet. \\[3pt]
+8 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-charlier-fixed-base-coordinate-powers}{q-Charlier at fixed base under coordinate powers} & Proved & Undet. \\[3pt]
+9 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-alternative-q-charlier-fixed-complex-base-polynomial-compositions}{Alternative q-Charlier at every nonzero base} & Proved & Undet. \\[3pt]
+10 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-meixner-fixed-shape-rational-compositions-and-powers}{q-Meixner at fixed shape under rational composition and parameter powers} & Proved & Undet. \\[3pt]
+11 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-meixner-fixed-shape-coordinate-powers}{q-Meixner at fixed base and shape under coordinate powers} & Proved & Undet. \\[3pt]
+12 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-hahn-fixed-first-shape-polynomial-compositions}{q-Hahn with every fixed first shape under polynomial composition} & Proved & Partial \\[3pt]
+13 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-continuous-big-q-hermite-fixed-complex-base-polynomial-compositions}{Continuous big q-Hermite at a fixed complex base} & Proved & Partial \\[3pt]
+14 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-little-q-jacobi-fixed-first-shape-polynomial-compositions}{Little q-Jacobi with every fixed lower shape} & Proved & Partial \\[3pt]
+15 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-affine-q-krawtchouk-rational-compositions-and-powers}{Affine q-Krawtchouk under rational composition and native parameter powers} & Proved & Undet. \\[3pt]
+16 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-affine-q-krawtchouk-fixed-cutoff-coordinate-powers}{Affine q-Krawtchouk at fixed base and cutoff under coordinate powers} & Proved & Undet. \\[3pt]
+17 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-quantum-q-krawtchouk-rational-compositions-and-powers}{Quantum q-Krawtchouk under rational composition and native parameter powers} & Proved & Undet. \\[3pt]
+18 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-quantum-q-krawtchouk-fixed-cutoff-coordinate-powers}{Quantum q-Krawtchouk at fixed base and cutoff under coordinate powers} & Proved & Undet. \\[3pt]
+19 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-q-laguerre-fixed-base-rational-compositions-and-powers}{q-Laguerre under rational composition and multiplicative shape powers} & Proved & Undet. \\[3pt]
+20 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-big-q-laguerre-fixed-shape-rational-compositions-and-powers}{Big q-Laguerre at nonzero fixed second shape} & Proved & Undet. \\[3pt]
+21 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-big-q-laguerre-zero-shape-rational-factorization}{Big q-Laguerre at zero second shape} & Proved & Undet. \\[3pt]
+22 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-wall-positive-base-polynomial-compositions}{Wall polynomials at every positive base other than one} & Proved & Undet. \\[3pt]
+23 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-bateman-polynomials-terminating-2f2-sequence}{Bateman polynomials (terminating 2F2 sequence)} & Partial & Partial \\[3pt]
+24 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-bateman-polynomials-fourier-transform-sequence}{Bateman polynomials (Fourier-transform sequence)} & Partial & Partial \\[3pt]
+25 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-touchard-bell-or-stirling-partition-polynomials}{Touchard (Bell or Stirling partition) polynomials} & Partial & Partial \\[3pt]
+26 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-fubini-polynomials-ordered-bell-or-geometric}{Fubini polynomials (ordered Bell or geometric)} & Partial & Partial \\[3pt]
+27 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-bernoulli-even}{Bernoulli polynomials, even index} & Open & Partial \\[3pt]
+28 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-bernoulli-polynomials-odd-index}{Bernoulli polynomials, odd index} & Partial & Partial \\[3pt]
+29 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-euler-polynomials-nonrational-roots}{Euler polynomials (nonrational roots)} & Partial & Partial \\[3pt]
+30 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-euler-polynomials-ordinary-appell-family}{Euler polynomials (ordinary Appell family)} & Proved & Partial \\[3pt]
+31 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-genocchi-polynomials}{Genocchi polynomials} & Proved & Partial \\[3pt]
+32 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-higher-order-euler-diagonal}{Higher-order Euler polynomials, diagonal order and degree} & Partial & Partial \\[3pt]
+33 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-bernoulli-diagonal}{Higher-order Bernoulli polynomials, diagonal} & Open & Partial \\[3pt]
+34 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-frobenius-euler-arithmetic}{Frobenius–Euler polynomials at rational shapes} & Partial & Partial \\[3pt]
+35 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-generalized-bessel-fixed-scale-polynomial-compositions}{Generalized Bessel with fixed nonzero scale under polynomial composition} & Proved & Partial \\[3pt]
+36 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-exponential-pade-numerator-and-denominator}{Exponential Padé numerator and denominator} & Partial & Partial \\[3pt]
+37 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-half-integral-binomial-taylor-power-families}{Half-integral Taylor sections with fixed numerator} & Proved & Partial \\[3pt]
+38 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-truncated-binomial-free-upper-parameter-polynomial-compositions}{Truncated binomial with free upper parameter under polynomial composition} & Proved & Partial \\[3pt]
+39 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-truncated-binomial}{Truncated binomial expansions} & Partial & Partial \\[3pt]
+40 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-inverted-kloosterman-extension}{Inverted Kloosterman polynomials over extension fields} & Claimed & Claimed \\[3pt]
+41 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-weil-polynomials-of-abelian-varieties}{Weil polynomials of abelian varieties} & Proved & Partial \\[3pt]
+42 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-ramanujan-polynomials}{Ramanujan polynomials} & Partial & Partial \\[3pt]
+43 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-signed-divisor-derivative-residuals}{Signed divisor derivatives and every power substitution} & Proved & Partial \\[3pt]
+44 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-weighted-divisor-operator-polynomials}{Weighted divisor operator polynomials} & Proved & Undet. \\[3pt]
+45 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-elliptic-division-polynomials-at-a-prime}{Elliptic division polynomials at an odd prime} & Proved & Partial \\[3pt]
+46 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-ehrhart-polynomials}{Ehrhart polynomials} & Partial & Partial \\[3pt]
+47 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-derangement-polynomials-by-excedances}{Derangement polynomials by excedances} & Partial & Partial \\[3pt]
+48 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-eulerian-classical}{Eulerian (classical Euler–Frobenius)} & Open & Partial \\[3pt]
+49 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-eulerian-polynomials-of-type-b}{Eulerian polynomials of type B} & Partial & Partial \\[3pt]
+50 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-type-d-eulerian-polynomials}{Type D Eulerian polynomials} & Partial & Partial \\[3pt]
+51 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-higher-order-eulerian-transcendental-order-powers}{Higher-order Eulerian polynomials with transcendental order} & Proved & Partial \\[3pt]
+52 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-higher-order-eulerian-polynomials-of-stirling-permutations}{Higher-order Eulerian polynomials of Stirling permutations} & Partial & Partial \\[3pt]
+53 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-carlitz-simultaneous-coordinate-powers}{Carlitz coordinate powers and dominant monomial pullbacks} & Proved & Partial \\[3pt]
+54 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-tangent-and-hyperbolic-tangent-derivative-polynomials}{Tangent and hyperbolic tangent derivative polynomials} & Partial & Partial \\[3pt]
+55 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-secant-and-hyperbolic-secant-derivative-polynomials}{Secant and hyperbolic secant derivative polynomials} & Partial & Partial \\[3pt]
+56 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-factorial-multisections-all-residues}{Factorial multisections in every natural residue class} & Proved & Partial \\[3pt]
+57 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-shifted-factorial-ternary-sections}{Shifted factorial sections with ternary coefficients} & Proved & Partial \\[3pt]
+58 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-shifted-factorial-height-two-sections}{Shifted factorial sections with coefficient height at most two} & Proved & Partial \\[3pt]
+59 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-schurs-unit-perturbations-of-falling-factorials}{Schur’s unit perturbations of falling factorials} & Proved & Partial \\[3pt]
+60 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-fekete-general-quadratic}{Fekete polynomials, general quadratic character} & Open & Partial \\[3pt]
+61 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-fekete-prime}{Fekete polynomials, prime quadratic character} & Partial & Partial \\[3pt]
+62 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-principal-fekete}{Principal Fekete} & Proved & Partial \\[3pt]
+63 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-principal-fekete-semiprime-residual-and-trace}{Principal Fekete, semiprime residual and trace} & Open & Open \\[3pt]
+64 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-third-derivatives-geometric-sums}{Third derivatives of geometric sums} & Proved & Partial \\[3pt]
+65 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-one-moving-graph-potential}{One moving matrix potential: all fixed and moving factors} & Proved & Undet. \\[3pt]
+66 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-ihara-zeta-reciprocal-and-hashimoto-polynomial}{Ihara zeta reciprocal and Hashimoto polynomial} & Proved & Partial \\[3pt]
+67 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-hahn-fixed-first-shape-polynomial-compositions}{Hahn with every fixed first shape under polynomial composition} & Proved & Partial \\[3pt]
+68 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-continuous-hahn-three-fixed-shapes-polynomial-compositions}{Continuous Hahn with every triple of fixed shapes} & Proved & Partial \\[3pt]
+69 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-continuous-dual-hahn-fifty-seven-fixed-sums}{Continuous dual Hahn in fifty-seven fixed-sum bands} & Proved & Undet. \\[3pt]
+70 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-wronskian-hermite-general-partitions}{Wronskian Hermite, general partitions} & Partial & Partial \\[3pt]
+71 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-wronskian-hermite-two-row-partitions}{Wronskian Hermite, two-row partitions} & Partial & Partial \\[3pt]
+72 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-generalized-hermite-polynomials-painleve-iv-rectangles}{Generalized Hermite polynomials (Painlevé IV), rectangles} & Partial & Partial \\[3pt]
+73 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-generalized-okamoto-polynomials-painleve-iv}{Generalized Okamoto polynomials (Painlevé IV)} & Partial & Partial \\[3pt]
+74 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-jensen-polynomials-of-the-riemann-xi-function}{Jensen polynomials of the Riemann xi function} & Partial & Partial \\[3pt]
+75 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-jacobi-integral}{Jacobi (unequal integral parameters)} & Partial & Partial \\[3pt]
+76 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-jacobi-fixed-first-shape-polynomial-compositions}{Jacobi with every fixed first shape under polynomial composition} & Proved & Partial \\[3pt]
+77 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-gegenbauer-symmetric}{Gegenbauer polynomials at positive half-integral parameters} & Partial & Partial \\[3pt]
+78 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-gegenbauer-fixed-positive-integral-parameter}{Gegenbauer, fixed positive integral parameter} & Partial & Partial \\[3pt]
+79 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-even-degree-monic-chebyshev-residual-powers}{Even-degree monic Chebyshev residuals under every power} & Proved & Partial \\[3pt]
+80 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-zernike-radial-polynomials-at-integral-azimuthal-order}{Zernike radial polynomials at integral azimuthal order} & Partial & Partial \\[3pt]
+81 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-jones-polynomials-of-torus-knots}{Jones polynomials of torus knots} & Proved & Partial \\[3pt]
+82 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-parabolic-riley-polynomials-of-two-bridge-knots}{Parabolic Riley polynomials of two-bridge knots} & Partial & Partial \\[3pt]
+83 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-riley-character-polynomial-with-variable-meridian-trace}{Riley character polynomial with variable meridian trace} & Partial & Partial \\[3pt]
+84 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-laguerre-rational-compositions-and-parameter-powers}{Generalized Laguerre under rational composition and every parameter power} & Proved & Partial \\[3pt]
+85 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-hajir-laguerre}{Generalized Laguerre (Hajir’s family)} & Open & Open \\[3pt]
+86 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-laguerre-polynomial-compositions}{Laguerre under every polynomial substitution} & Proved & Partial \\[3pt]
+87 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-prime-leading-stern-strong-residuals}{Prime-leading Stern residuals under every power} & Proved & Undet. \\[3pt]
+88 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-quadratic-seed-stern-strong-residuals}{Quadratic-seed Stern residuals under every power} & Proved & Undet. \\[3pt]
+89 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-stern-polynomials-klavzarmilutinovicpetr}{Stern polynomials (Klavžar–Milutinović–Petr)} & Partial & Partial \\[3pt]
+90 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-stern-0-1-polynomials-dilcherstolarsky}{Stern (0,1)(0,1)(0,1) polynomials (Dilcher–Stolarsky)} & Partial & Partial \\[3pt]
+91 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-polynomials-with-stern-number-coefficients}{Polynomials with Stern-number coefficients} & Partial & Partial \\[3pt]
+92 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-matching-polynomial-of-a-complete-bipartite-graph}{Matching polynomial of a complete bipartite graph} & Partial & Partial \\[3pt]
+93 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-rectangular-rook-polynomial}{Rectangular rook polynomial} & Partial & Partial \\[3pt]
+94 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixner-fixed-shape-rational-compositions-and-powers}{Meixner at fixed shape under rational composition and parameter powers} & Proved & Undet. \\[3pt]
+95 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixner-at-one-half-second-family}{Meixner at one half, second family} & Partial & Partial \\[3pt]
+96 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixner-fixed-shape-polynomial-compositions}{Meixner at every fixed shape under polynomial composition} & Proved & Undet. \\[3pt]
+97 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixner-fixed-shape-coordinate-powers}{Meixner at every fixed shape under both coordinate powers} & Proved & Undet. \\[3pt]
+98 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixnerhabsieger-at-one-half-first-family}{Meixner–Habsieger at one half, first family} & Open & Partial \\[3pt]
+99 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-charlier-rational-compositions-and-parameter-powers}{Charlier under rational composition and every parameter power} & Proved & Partial \\[3pt]
+100 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-charlier-polynomial-compositions}{Charlier under every polynomial substitution} & Proved & Partial \\[3pt]
+101 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-krawtchouk-reduced}{Binary Krawtchouk polynomials (reduced)} & Partial & Open \\[3pt]
+102 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-krawtchouk-fixed-cutoff-polynomial-compositions}{Krawtchouk at every fixed cutoff under polynomial composition} & Proved & Undet. \\[3pt]
+103 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-krawtchouk-fixed-cutoff-coordinate-powers}{Krawtchouk at fixed cutoff under both coordinate powers} & Proved & Undet. \\[3pt]
+104 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-krawtchouk-fixed-cutoff-rational-compositions-and-powers}{Krawtchouk at fixed cutoff under rational composition and transformed parameter powers} & Proved & Undet. \\[3pt]
+105 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-cauchyliouvillemirimanoff-polynomials-odd-indices}{Cauchy–Liouville–Mirimanoff polynomials, odd indices} & Partial & Partial \\[3pt]
+106 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-cauchyliouvillemirimanoff-polynomials-prime-indices}{Cauchy–Liouville–Mirimanoff polynomials, prime indices} & Partial & Partial \\[3pt]
+107 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-nanningas-even-index-polynomials-in-the-fermat-family}{Nanninga’s even-index polynomials in the Fermat family} & Partial & Partial \\[3pt]
+108 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-hecke-level-one}{Hecke polynomials (level one)} & Open & Open \\[3pt]
+109 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-eisenstein-zero}{Eisenstein series zero polynomials} & Open & Open \\[3pt]
+110 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-prime-power-level-uniform}{Necklace levels at all indices under prime-power criteria} & Proved & Partial \\[3pt]
+111 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-witt-or-moreau-whole-polynomial}{Necklace (Witt or Moreau), whole polynomial} & Proved & Partial \\[3pt]
+112 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-at-six-times-a-prime}{Necklace at six times a prime} & Proved & Partial \\[3pt]
+113 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-at-twice-a-product-of-two-odd-primes}{Necklace at twice a product of two odd primes} & Partial & Partial \\[3pt]
+114 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-coprime-supported-compositions}{Necklace coprime levels under supported powers} & Proved & Partial \\[3pt]
+115 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-integral-levels}{Necklace polynomials at integral levels} & Partial & Partial \\[3pt]
+116 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-noncyclotomic-residual}{Necklace, noncyclotomic residual} & Partial & Partial \\[3pt]
+117 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-necklace-residuals-at-indices-with-separated-prime-factors}{Necklace, residuals at indices with separated prime factors} & Proved & Undet. \\[3pt]
+118 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-gleason-quadratic}{Gleason polynomials} & Open & Open \\[3pt]
+119 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-mortonvivaldi-delta-factors-in-higher-periods}{Morton–Vivaldi delta factors in higher periods} & Open & Partial \\[3pt]
+120 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-mortonvivaldi-period-four-delta-factors}{Morton–Vivaldi period-four delta factors} & Claimed & Partial \\[3pt]
+121 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-prime-degree-misiurewicz-uniform}{Prime-degree Misiurewicz polynomials in the uniform tail range} & Claimed & Partial \\[3pt]
+122 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-misiurewicz-quadratic}{Quadratic Misiurewicz polynomials} & Partial & Partial \\[3pt]
+123 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-meixner-pollaczek-fixed-shape-coordinate-powers}{Meixner–Pollaczek at fixed shape under coordinate powers} & Proved & Undet. \\[3pt]
+124 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-ljunggrenmills-quadrinomials}{Ljunggren–Mills quadrinomials} & Proved & Partial \\[3pt]
+125 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-newman-symmetric-outer-residuals}{Newman pentanomials with symmetric outer exponents} & Proved & Partial \\[3pt]
+126 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-newman-pentanomials}{Newman pentanomials} & Partial & Partial \\[3pt]
+127 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-dyson-random-hopping-jacobi-characteristic-polynomials}{Dyson random-hopping Jacobi characteristic polynomials} & Partial & Partial \\[3pt]
+128 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-one-dimensional-anderson-model-random-jacobi-characteristic-polynomial}{One-dimensional Anderson model (random Jacobi characteristic polynomial)} & Partial & Partial \\[3pt]
+129 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-babaivuwood-random-matrix-characteristic-polynomials}{Random integer-matrix characteristic polynomials (fixed coefficient law)} & Partial & Partial \\[3pt]
+130 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-wigner-symmetric-rademacher-characteristic-polynomials}{Wigner symmetric Rademacher characteristic polynomials} & Claimed & Open \\[3pt]
+131 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-kac-polynomials-with-fixed-integer-coefficient-law}{Kac polynomials with fixed integer coefficient law} & Partial & Partial \\[3pt]
+132 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-random-multiplicative-rademacher-polynomials}{Random multiplicative Rademacher polynomials} & Partial & Undet. \\[3pt]
+133 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-random-reciprocal-monic-polynomials}{Random reciprocal monic polynomials} & Claimed & Partial \\[3pt]
+134 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-littlewood-polynomials-independent-fair-signs}{Littlewood polynomials (independent fair signs)} & Partial & Partial \\[3pt]
+135 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-odlyzkopoonen-binary-polynomials}{Odlyzko–Poonen binary polynomials} & Claimed & Partial \\[3pt]
+136 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-yablonskiivorobev-painleve-ii-arbitrary-index}{Yablonskii–Vorob’ev, Painlevé II, arbitrary index} & Open & Partial \\[3pt]
+137 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-lanneauthiffeault-polynomials}{Lanneau–Thiffeault polynomials} & Partial & Partial \\[3pt]
+138 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-perron-s-dominant-coefficient-trinomials}{Perron's dominant-coefficient trinomials} & Proved & Partial \\[3pt]
+139 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-mignotte-root-separation-polynomials-at-integral-parameters}{Mignotte root-separation polynomials at integral parameters} & Proved & Partial \\[3pt]
+140 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-rudinshapiro-polynomials}{Rudin–Shapiro polynomials} & Partial & Partial \\[3pt]
+141 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-sylvester-polynomials-terminating-2f0-family}{Sylvester polynomials (terminating 2F0 family)} & Partial & Partial \\[3pt]
+142 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-trinomial-odd-degree-level-exponent-criterion}{Odd-degree trinomials under every power substitution} & Proved & Partial \\[3pt]
+143 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-trinomial-negative-prime-power-level-compositions}{Negative prime-power trinomial levels under every power} & Proved & Partial \\[3pt]
+144 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-trinomial-odd-prime-level-compositions}{Odd-prime trinomial levels under every power} & Proved & Partial \\[3pt]
+145 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-tutte-polynomial-of-a-connected-matroid}{Tutte polynomial of a connected matroid} & Proved & Open \\[3pt]
+146 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-chromatic-polynomial-of-a-graph}{Chromatic polynomial of a graph} & Proved & Partial \\[3pt]
+147 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-wilson-fifty-seven-fixed-sums}{Wilson in fifty-seven fixed-sum bands} & Proved & Undet. \\[3pt]
+148 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-yamamura-logarithmic-taylor}{Logarithmic Taylor polynomials (Yamamura)} & Proved & Open \\[3pt]
+149 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-newton-fixed-data-polynomial-compositions}{Newton polynomials with fixed data under arbitrary polynomial composition} & Proved & Undet. \\[3pt]
+150 & \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html#item-newton-fixed-data-rational-compositions}{Newton polynomials with fixed data under arbitrary rational composition} & Proved & Undet. \\[3pt]
+\end{longtable}
+\normalsize
+\end{document}

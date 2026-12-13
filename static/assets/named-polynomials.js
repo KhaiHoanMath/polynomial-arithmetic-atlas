@@ -1,5 +1,17 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 (() => {
+  function hashTarget(){
+    try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return null;}
+  }
+  function openAncestors(target){
+    for(let current=target;current;current=current.parentElement)if(current.matches('details'))current.open=true;
+  }
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    let target;try{target=document.getElementById(decodeURIComponent(link.hash.slice(1)));}catch{return;}
+    if(target)openAncestors(target);
+  });
   function followMovedProof(){
     let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
     if(!id)return;
@@ -102,64 +114,119 @@
 
   const familyForm=document.querySelector('[data-family-search]');
   if(familyForm){
+    familyForm.hidden=false;
     const input=familyForm.querySelector('input'),cards=[...document.querySelectorAll('[data-family-card]')];
+    const groups=[...document.querySelectorAll('[data-family-group]')];
+    let beforeSearch=null;
     const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
     function filterFamilies(){
       const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean);let shown=0;
+      if(terms.length&&!beforeSearch)beforeSearch=new Map(groups.map(group=>[group,group.open]));
       for(const card of cards){card.hidden=!terms.every(term=>normalize(card.dataset.search).includes(term));if(!card.hidden)shown++;}
-      for(const group of document.querySelectorAll('[data-family-group]'))group.hidden=![...group.querySelectorAll('[data-family-card]')].some(card=>!card.hidden);
+      for(const group of groups){
+        const matches=[...group.querySelectorAll('[data-family-card]')].filter(card=>!card.hidden).length;
+        group.hidden=!matches;
+        group.querySelector('[data-directory-group-count]').textContent=matches;
+        if(terms.length&&matches)group.open=true;
+        else if(!terms.length&&beforeSearch)group.open=beforeSearch.get(group);
+      }
+      if(!terms.length)beforeSearch=null;
       for(const jump of document.querySelectorAll('.family-directory-jumps a'))jump.hidden=document.querySelector(jump.hash).hidden;
-      familyForm.querySelector('[data-family-count]').textContent=`${shown} of ${cards.length} directory entries`;
+      familyForm.querySelector('[data-family-count]').textContent=shown?`${shown} of ${cards.length} family headings`:'No matching families. Try another name or clear the search.';
+    }
+    const controls=document.querySelector('[data-directory-controls]');
+    controls.hidden=false;
+    controls.addEventListener('click',event=>{
+      const action=event.target.closest('[data-directory-action]')?.dataset.directoryAction;
+      if(action)for(const group of groups)if(!group.hidden)group.open=action==='expand';
+    });
+    function revealFamily(){
+      const target=hashTarget();if(!target?.matches('[data-family-group]'))return;
+      if(target.hidden){input.value='';filterFamilies();}
+      openAncestors(target);
     }
     familyForm.addEventListener('submit',event=>event.preventDefault());input.addEventListener('input',filterFamilies);filterFamilies();
+    addEventListener('hashchange',revealFamily);revealFamily();
   }
   const resultForm=document.querySelector('[data-highlight-search]');
   if(resultForm){
-    const area=resultForm.closest('#new-results'),input=resultForm.querySelector('input');
+    const area=resultForm.closest('#new-results'),input=resultForm.querySelector('input'),category=resultForm.elements.namedItem('category');
     const normalize=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−-]/g,' ');
     const cards=[...area.querySelectorAll('[data-highlight-id]')].map(card=>({
-      card,terms:normalize([card.dataset.familyId,card.dataset.highlightCategory,card.querySelector('h3').textContent,
-        card.querySelector('.family-highlight-scope').textContent].join(' '))
+      card,terms:normalize([card.dataset.resultSearch,card.dataset.familyId,card.dataset.highlightCategory,
+        card.closest('[data-result-family]').querySelector('summary').textContent,card.textContent].join(' '))
     }));
+    const families=[...area.querySelectorAll('[data-result-family]')];
+    const familyRows=families.map(family=>({family,cards:cards.filter(({card})=>card.closest('[data-result-family]')===family),counter:family.querySelector('[data-result-family-total]')}));
     const groups=[...area.querySelectorAll('.named-result-group')].map(section=>({
-      section,link:area.querySelector(`.named-group-nav a[href="#${section.id}"]`)
+      section,link:area.querySelector(`.named-group-nav a[href="#${section.id}"]`),
+      families:familyRows.filter(({family})=>family.closest('[data-result-topic]')===section),
+      counter:section.querySelector('.named-group-count'),familyCounter:section.querySelector('[data-result-family-count]')
     }));
+    const disclosures=[...groups.map(({section})=>section),...families];
+    let beforeSearch=null;
     function filterHighlights(){
       const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      const active=!!(terms.length||category.value);
+      if(active&&!beforeSearch)beforeSearch=new Map(disclosures.map(panel=>[panel,panel.open]));
       let shown=0;
       for(const item of cards){
-        item.card.hidden=!terms.every(term=>item.terms.includes(term));
+        item.card.hidden=!!((category.value&&category.value!==item.card.dataset.highlightCategory)||!terms.every(term=>item.terms.includes(term)));
         if(!item.card.hidden)shown++;
       }
-      for(const {section,link} of groups){
-        const count=section.querySelectorAll('[data-highlight-id]:not([hidden])').length;
-        link.hidden=section.hidden=count===0;
-        link.querySelector('span').textContent=section.querySelector('.named-group-count').textContent=count;
+      for(const item of familyRows){
+        item.visible=item.cards.reduce((count,{card})=>count+Number(!card.hidden),0);
+        item.family.hidden=item.visible===0;
+        item.counter.textContent=item.visible;
       }
+      for(const {section,link,families:members,counter,familyCounter} of groups){
+        const count=members.reduce((total,family)=>total+family.visible,0);
+        link.hidden=section.hidden=count===0;
+        link.querySelector('span').textContent=counter.textContent=count;
+        familyCounter.textContent=members.filter(family=>family.visible>0).length;
+      }
+      for(const panel of disclosures){
+        if(active&&!panel.hidden)panel.open=true;
+        else if(!active&&beforeSearch)panel.open=beforeSearch.get(panel);
+      }
+      if(!active)beforeSearch=null;
       resultForm.querySelector('[data-result-count]').textContent=shown
         ? `${shown} of ${cards.length} results` : 'No matching results. Try a family name or clear the search.';
     }
     resultForm.hidden=false;
     resultForm.addEventListener('submit',event=>event.preventDefault());
     input.addEventListener('input',filterHighlights);
-    addEventListener('hashchange',()=>{
-      const target=document.getElementById(location.hash.slice(1));
-      if(target&&area.contains(target)&&target.hidden){
-        input.value='';filterHighlights();target.scrollIntoView({block:'start'});
+    category.addEventListener('change',filterHighlights);
+    const controls=area.querySelector('[data-result-controls]');
+    controls.hidden=false;
+    controls.addEventListener('click',event=>{
+      const action=event.target.closest('[data-result-action]')?.dataset.resultAction;
+      if(action)for(const panel of disclosures){
+        if(action==='collapse')panel.open=false;
+        else if(panel.matches('[data-result-topic]')&&!panel.hidden)panel.open=true;
       }
     });
+    function revealResult(){
+      const target=hashTarget();if(!target||!area.contains(target))return;
+      if(target.dataset.resultCategoryLink){
+        input.value='';category.value=target.dataset.resultCategoryLink;filterHighlights();
+        openAncestors(area);return;
+      }
+      if(target.hidden||target.closest('[hidden]')){input.value='';category.value='';filterHighlights();}
+      openAncestors(target);
+    }
+    addEventListener('hashchange',revealResult);
     filterHighlights();
+    revealResult();
   }
 
   function openScope(){
-    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-    const target=document.getElementById(id);if(!target)return;
-    if(target.matches('details'))target.open=true;
-    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;
+    const target=hashTarget();if(target)openAncestors(target);
   }
   openScope();addEventListener('hashchange',openScope);
   const form=document.getElementById('named-filters');
   if(!form)return;
+  form.hidden=false;
   const entries=[...document.querySelectorAll('[data-named-entry]')];
   const count=document.getElementById('named-count');
   const empty=document.getElementById('named-empty');
@@ -168,23 +235,51 @@
     group, counter:group.querySelector('.named-group-count'),
     entries:[...group.querySelectorAll('[data-named-entry]')]
   }));
+  const catalogueTopics=[...document.querySelectorAll('[data-catalogue-topic]')];
+  const topicRows=catalogueTopics.map(topic=>({
+    topic,groups:catalogueGroups.filter(({group})=>group.closest('[data-catalogue-topic]')===topic),
+    counter:topic.querySelector('[data-catalogue-topic-count]'),familyCounter:topic.querySelector('[data-catalogue-family-count]'),
+    jump:document.querySelector(`[data-catalogue-jump="${topic.dataset.catalogueTopic}"]`)
+  }));
+  const catalogueDisclosures=[...catalogueTopics,...catalogueGroups.map(({group})=>group)];
+  const recordPanels=new Map(entries.map(entry=>[entry,entry.closest('[data-catalogue-record]')]));
+  let beforeFilter=null;
   const normalized=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
-  const searches=new Map(entries.map(e=>[e,normalized(e.dataset.search)]));
+  const searches=new Map(entries.map(e=>[e,normalized(e.dataset.search+' '+e.textContent)]));
   const contributions=new Map(entries.map(e=>[e,JSON.parse(e.dataset.contribution)]));
   let debounce;
   function update(writeURL=true){
     const values=Object.fromEntries(names.map(name=>[name,form.elements.namedItem(name).value]));
     const terms=normalized(values.q).trim().split(/\s+/).filter(Boolean);
+    const active=names.some(name=>values[name].trim());
+    if(active&&!beforeFilter)beforeFilter=new Map(catalogueDisclosures.map(panel=>[panel,panel.open]));
     let shown=0;
     for(const entry of entries){
       const match=terms.every(t=>searches.get(entry).includes(t))&&names.slice(1).every(name=>!values[name]||(name==='contribution'?contributions.get(entry).includes(values[name]):entry.dataset[name]===values[name]));
-      entry.hidden=!match;if(match)shown++;
+      entry.hidden=!match;
+      recordPanels.get(entry).hidden=!match;
+      if(match)shown++;
     }
     for(const item of catalogueGroups){
       const visible=item.entries.reduce((n,e)=>n+Number(!e.hidden),0);
+      item.visible=visible;
       item.group.hidden=visible===0;
       item.counter.textContent=visible;
     }
+    for(const {topic,groups,counter,familyCounter,jump} of topicRows){
+      const visibleGroups=groups.filter(item=>item.visible>0);
+      const visibleEntries=groups.reduce((total,item)=>total+item.visible,0);
+      topic.hidden=visibleGroups.length===0;
+      familyCounter.textContent=visibleGroups.length;
+      counter.textContent=visibleEntries;
+      jump.hidden=topic.hidden;
+      jump.querySelector('span').textContent=visibleGroups.length;
+    }
+    for(const panel of catalogueDisclosures){
+      if(active&&!panel.hidden)panel.open=true;
+      else if(!active&&beforeFilter)panel.open=beforeFilter.get(panel);
+    }
+    if(!active)beforeFilter=null;
     count.textContent=`${shown} of ${entries.length} scoped entries`;
     empty.hidden=shown!==0;
     if(writeURL){
@@ -204,13 +299,23 @@
     revealHash();
   }
   function revealHash(){
-    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
-    if(!id.startsWith('item-'))return;
-    const target=document.getElementById(id);
-    if(!target)return;
-    if(target.hidden){for(const name of names)form.elements.namedItem(name).value='';update();}
+    const target=hashTarget();
+    if(!target?.closest('[data-catalogue-topic]'))return;
+    if(target.hidden||target.closest('[hidden]')){for(const name of names)form.elements.namedItem(name).value='';update();}
+    openAncestors(target);
     requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
   }
+  const catalogueControls=document.querySelector('[data-catalogue-controls]');
+  catalogueControls.hidden=false;
+  catalogueControls.addEventListener('click',event=>{
+    const action=event.target.closest('[data-catalogue-action]')?.dataset.catalogueAction;
+    if(!action)return;
+    if(action==='expand'){
+      for(const topic of catalogueTopics)if(!topic.hidden)topic.open=true;
+    }else if(action==='collapse'){
+      for(const panel of document.querySelectorAll('.named-entries details'))panel.open=false;
+    }
+  });
   form.addEventListener('submit',event=>event.preventDefault());
   form.addEventListener('input',event=>{clearTimeout(debounce);if(event.target.name==='q')debounce=setTimeout(update,100);else update();});
   form.addEventListener('change',()=>{clearTimeout(debounce);update();});

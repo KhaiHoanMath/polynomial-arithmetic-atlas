@@ -78,21 +78,32 @@ test('Borisov quotient is a display fraction and the indices are mathematical su
  assert.ok(display.closest('math').querySelector('msub'));
 });
 
-test('new results render the curated whole-family and uniform-scope registry',()=>{
+test('new results group the curated registry by mathematics and then by family',()=>{
  const index=d.getElementById('new-results');
  assert.ok(index);
  const categories=['whole-family','finite-exceptions','uniform-classification','major-subfamily'];
  const groups=[...index.querySelectorAll('.named-result-group')];
- assert.deepEqual(groups.map(g=>g.id),categories.map(category=>'results-'+category));
+ assert.ok(groups.length>4,'mathematical groups replace the four scope buckets');
+ assert.ok(groups.some(group=>group.id==='results-orthogonal'));
+ assert.ok(groups.some(group=>group.id==='results-arithmetic'));
+ for(const category of categories){
+  const alias=index.querySelector('#results-'+category);
+  assert.equal(alias?.dataset.resultCategoryLink,category,'legacy scope links remain available');
+ }
  assert.equal(index.querySelector('#partial-results'),null,'partial records belong on family pages, not in the curated highlights');
  const declared=new Map(highlights.map(h=>[h.id,h]));
  assert.equal(declared.size,highlights.length,'highlight IDs are unique');
  const rendered=new Set();
  for(const group of groups){
-  const category=group.id.slice('results-'.length);
   const cards=[...group.querySelectorAll('.family-highlight')];
-  const expected=highlights.filter(h=>h.category===category);
-  assert.deepEqual(cards.map(card=>card.dataset.highlightId),expected.map(h=>h.id));
+  assert.equal(group.tagName,'DETAILS','each subject is a native disclosure');
+  const familyPanels=[...group.querySelectorAll('[data-result-family]')];
+  assert.equal(new Set(familyPanels.map(panel=>panel.dataset.resultFamily)).size,familyPanels.length);
+  for(const panel of familyPanels){
+   assert.equal(panel.tagName,'DETAILS');
+   const expected=highlights.filter(h=>h.family===panel.dataset.resultFamily);
+   assert.deepEqual([...panel.querySelectorAll('[data-highlight-id]')].map(card=>card.dataset.highlightId),expected.map(h=>h.id));
+  }
   assert.ok(cards.length>0);
   assert.equal(Number(group.querySelector('.named-group-count').textContent),cards.length);
   assert.ok(index.querySelector(`.named-group-nav a[href="#${group.id}"]`));
@@ -102,7 +113,9 @@ test('new results render the curated whole-family and uniform-scope registry',()
    assert.ok(!rendered.has(h.id),`Duplicate highlight: ${h.id}`);
    rendered.add(h.id);
    assert.equal(card.dataset.highlightCategory,h.category);
+   assert.ok(categories.includes(h.category));
    assert.equal(card.dataset.familyId,h.family);
+   assert.equal(card.closest('[data-result-family]').dataset.resultFamily,h.family);
    assert.equal(card.querySelector('h3').textContent,h.title);
    assert.ok(new URL(card.querySelector('h3 a').href).pathname.endsWith(`/named-polynomials/families/${h.family}.html`));
    assert.equal(sourceText(card.querySelector('.family-highlight-scope')),h.scope,h.id+' preserves the complete scope text');
@@ -159,13 +172,16 @@ test('the contributions page uses the same curated scopes and separate mathemati
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
+ const originalCatalogue=await readFile(new URL('publication/named-polynomials/012.html',base),'utf8');
+ const originalIds=new Set([...originalCatalogue.matchAll(/id="item-([^"]+)"/g)].map(match=>match[1]));
  const latest=new Map(), additions=[];
- for(const file of ['classification-chapters','galois-action-chapters','galois-ii-chapters']){
-  const manifest=JSON.parse(await readFile(new URL(`scripts/${file}.json`,base),'utf8'));
+ for(const path of ['scripts/classification-chapters.json','scripts/galois-action-chapters.json','scripts/galois-ii-chapters.json','scripts/galois_iii/chapters.json','content/named-updates/2026-12-13-complete-families/chapters.json']){
+  const manifest=JSON.parse(await readFile(new URL(path,base),'utf8'));
   for(const chapter of manifest.chapters){
    const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
    for(const row of data.entries){
-    if(row.insertBefore)additions.push(row.id);
+    // insertBefore is a creation fallback; a retained original record is an update.
+    if(row.insertBefore&&!originalIds.has(row.id))additions.push(row.id);
     const entry=d.getElementById('item-'+row.id);
     assert.ok(entry,row.id+' is present');
     for(const section of row.sections)assert.ok(entry.querySelector(`a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' retains the proof in '+chapter.slug);
@@ -458,6 +474,83 @@ test('the catalogue selector and overview headings use the same membership',asyn
  form.reset();await tick();
  assert.equal(visible().length,rows.length);
  assert.ok(groups.every(group=>!group.hidden));
+});
+
+test('all catalogue records have compact native subject, family and scope disclosures',()=>{
+ const topics=[...d.querySelectorAll('[data-catalogue-topic]')];
+ assert.ok(topics.length>=8&&topics.length<=12,'the initial catalogue is a short subject outline');
+ assert.doesNotMatch(html,/<details\b[^>]*\bopen(?:\s|>)[^>]*data-catalogue-(?:topic|group|record)/);
+ for(const topic of topics){
+  assert.equal(topic.tagName,'DETAILS');
+  assert.ok(topic.querySelector(':scope > summary .browse-topic-heading').textContent.trim());
+ }
+ for(const entry of d.querySelectorAll('[data-named-entry]')){
+  const record=entry.closest('[data-catalogue-record]');
+  assert.ok(record,entry.id+' has one compact scope row');
+  assert.equal(record.tagName,'DETAILS');
+  assert.equal(record.dataset.catalogueRecord,entry.id.slice(5));
+  assert.equal(record.querySelectorAll('[data-named-entry]').length,1);
+  assert.equal(record.closest('[data-catalogue-group]').tagName,'DETAILS');
+  assert.ok(record.closest('[data-catalogue-topic]'));
+  const status=[...record.querySelectorAll(':scope > summary .named-status')].map(el=>el.textContent);
+  assert.deepEqual(status,['Factors: '+entry.dataset.irr,'Galois: '+entry.dataset.gal],entry.id+' states the two independent statuses in its closed row');
+ }
+});
+
+test('catalogue expansion, filtered counts and deep links work through every disclosure level',async()=>{
+ form.reset();await tick();
+ const topics=[...d.querySelectorAll('[data-catalogue-topic]')],groups=[...d.querySelectorAll('[data-catalogue-group]')];
+ d.querySelector('[data-catalogue-action="collapse"]').click();
+ assert.ok([...topics,...groups].every(panel=>!panel.open));
+ d.querySelector('[data-catalogue-action="expand"]').click();
+ assert.ok(topics.every(panel=>panel.open));
+ assert.ok(groups.every(panel=>!panel.open),'show headings does not expand hundreds of scope records');
+ set('family','hermite');
+ const matchingGroups=groups.filter(panel=>!panel.hidden);
+ assert.equal(matchingGroups.length,1);
+ assert.equal(matchingGroups[0].open,true);
+ assert.equal(matchingGroups[0].closest('[data-catalogue-topic]').open,true);
+ for(const topic of topics){
+  assert.equal(Number(topic.querySelector('[data-catalogue-topic-count]').textContent),topic.querySelectorAll('[data-named-entry]:not([hidden])').length);
+ }
+ set('q','no-such-family-a9f01');
+ assert.ok(topics.every(panel=>panel.hidden));
+ assert.equal(d.querySelectorAll('[data-catalogue-record]:not([hidden])').length,0);
+ assert.equal(d.querySelectorAll('[data-catalogue-jump]:not([hidden])').length,0);
+ w.location.hash='item-yamamura-logarithmic-taylor';await tick();
+ const target=d.getElementById('item-yamamura-logarithmic-taylor');
+ assert.equal(target.hidden,false);
+ for(let parent=target.parentElement;parent;parent=parent.parentElement){
+  assert.equal(parent.hidden,false,target.id+' has no hidden ancestor');
+  if(parent.tagName==='DETAILS')assert.equal(parent.open,true,target.id+' opens '+parent.className);
+ }
+ form.reset();await tick();
+ d.querySelector('[data-catalogue-action="collapse"]').click();
+ const jump=d.querySelector('[data-catalogue-jump="orthogonal"]');
+ jump.click();await tick();
+ const topic=d.querySelector('[data-catalogue-topic="orthogonal"]');
+ assert.equal(topic.open,true);
+ topic.open=false;jump.click();await tick();
+ assert.equal(topic.open,true,'clicking the same hash opens a topic again');
+ form.reset();await tick();
+});
+
+test('highlight scope filters expand matching families and preserve mathematical grouping',()=>{
+ const area=d.getElementById('new-results'),search=area.querySelector('[data-highlight-search]');
+ const category=search.elements.namedItem('category'),input=search.querySelector('input');
+ area.querySelector('[data-result-action="collapse"]').click();
+ category.value='major-subfamily';category.dispatchEvent(new w.Event('change',{bubbles:true}));
+ const actual=[...area.querySelectorAll('[data-highlight-id]:not([hidden])')].map(card=>card.dataset.highlightId).sort();
+ assert.deepEqual(actual,highlights.filter(h=>h.category==='major-subfamily').map(h=>h.id).sort());
+ for(const card of area.querySelectorAll('[data-highlight-id]:not([hidden])')){
+  assert.equal(card.closest('[data-result-family]').open,true);
+  assert.equal(card.closest('[data-result-topic]').open,true);
+ }
+ category.value='';category.dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.ok([...area.querySelectorAll('[data-result-topic],[data-result-family]')].every(panel=>!panel.open),'clearing a filter restores the compact reading state');
+ input.value='Hahn';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.ok(area.querySelectorAll('[data-highlight-id]:not([hidden])').length>0);
+ input.value='';input.dispatchEvent(new w.Event('input',{bubbles:true}));
 });
 
 async function secondVolumePage(path) {

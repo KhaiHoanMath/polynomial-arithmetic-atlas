@@ -1,0 +1,99 @@
+<!-- Family-separated edition of the supplied 13 December 2026 research sources. -->
+<span id="q-hahn-positive-shape-powers-theorem"></span>
+<h2 id="sec-q-hahn-positive">Fixed positive shapes for \(q\)-Hahn: both power substitutions</h2>
+<p>Write \((z;q)_k=\prod_{i=0}^{k-1}(1-zq^i)\), with empty product equal to \(1\). Fix <span id="eq-qh-positive-range"></span>\[
+        0&lt;q&lt;1,\qquad 0&lt;a&lt;q^{-1},\qquad N\ge n\ge1,\tag{1}\] where \(N,n\) are integers. We use the standard \(q\)-Hahn normalization from <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf">Koekoek–Swarttouw (1998), Section 3.6</a>: <span id="eq-qh-definition"></span>\[
+ Q_n(Y;a,b,N)=
+ \sum_{k=0}^{n}
+ \frac{(q^{-n};q)_k(abq^{n+1};q)_k(Y;q)_kq^k}
+ {(aq;q)_k(q^{-N};q)_k(q;q)_k}.\tag{2}\] All its denominators are nonzero under <a href="q-hahn-positive-shape-powers.html#eq-qh-positive-range">(1)</a>. The symbol \(b\) denotes a variable parameter, while \(q,a,N\) remain fixed.</p>
+<div class="theorem">
+<p><strong>Theorem 1.</strong> <span id="thm-qh-both-powers"></span> Under <a href="q-hahn-positive-shape-powers.html#eq-qh-positive-range">(1)</a>, let \(d,r\ge1\) be integers and \(A,D\in\mathbb C^\times\). If either \(B\) is real and \(B\ge aq\), or \(B\notin\mathbb R\), then \[Q_n(A X^d+B;a,D t^r,N)\] is irreducible over \(\mathbb C(t)\), and its Galois group on its \(nd\) roots is \[C_d^n\rtimes S_n=C_d\wr S_n.\] In particular, the shift \(B=1\) is permitted for every shape in <a href="q-hahn-positive-shape-powers.html#eq-qh-positive-range">(1)</a>.</p>
+<p>If \(q,a,A,B,D\) are rational, its splitting field \(K\) over \(\mathbb Q(t)\) satisfies \[\operatorname{Gal}(K/\mathbb Q(t))
+   =C_d^n\rtimes\bigl(S_n\times(\mathbb Z/d\mathbb Z)^\times\bigr),
+ \qquad K\cap\overline{\mathbb Q}=\mathbb Q(\zeta_d).\] The symmetric group permutes the \(n\) coordinates, and the unit group acts by scalar multiplication on every coordinate.</p>
+</div>
+<p>The proof treats every \(N\ge n\). When \(N&lt;2n-1\), some of the reduced fibers below contain an explicit grid of roots. Separating that grid from a smaller \(q\)-Hahn polynomial is what makes the same argument work throughout this range.</p>
+<h3 id="a-projective-local-lemma">A projective local lemma</h3>
+<div class="lemma">
+<p><strong>Lemma 1.</strong> <span id="lem-qh-infinity"></span> Let \(F(Y,z)\) be a degree \(n\) polynomial in \(Y\) with coefficients holomorphic near \(z=z_0\). Suppose that \(F(Y,z_0)\) has degree exactly \(j&lt;n\) and has \(j\) distinct finite roots, and that the coefficient of \(Y^n\) has a simple zero at \(z_0\). The local monodromy contains a pure \((n-j)\)-cycle; all \(j\) finite roots are fixed. If \(j=n-1\), every root is unramified there, exactly one root has a pole of order one, and all other roots have finite limits.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(w=z-z_0\) and \[f(Z,w)=Z^nF(Z^{-1},z_0+w).\] At \(w=0\), its zero at \(Z=0\) has order exactly \(n-j\). The Weierstrass preparation theorem therefore factors \(f\), near \((Z,w)=(0,0)\), as a holomorphic unit times a monic degree \(n-j\) polynomial \(g(Z,w)\) with \(g(Z,0)=Z^{n-j}\). Its constant term has order one in \(w\), because \(f(0,w)\) is the leading coefficient of \(F\). Thus \(g\) is Eisenstein over \(\mathbb C[[w]]\). The resulting extension of \(\mathbb C((w))\) is totally ramified of degree \(n-j\); in residue characteristic zero its inertia acts as an \((n-j)\)-cycle on these roots. The \(j\) distinct finite roots of \(F(Y,z_0)\) each have a holomorphic lift by the implicit function theorem. When \(n-j=1\), the root \(Z\) has order one, so \(Y=Z^{-1}\) has a pole of order one.</p>
+<p>No hypothesis on the value \(F(0,z_0)\) is needed. In particular, the argument still works when a reduced finite root is zero. ◻</p>
+</div>
+<h3 id="all-reduced-fibers-have-simple-real-roots-at-most-aq">All reduced fibers have simple real roots at most \(aq\)</h3>
+<p>For \(0\le j&lt;n\), put <span id="eq-qh-collapse-values"></span>\[
+                  \beta_j=\frac{q^{-n-j-1}}a,\qquad M=n+j.\tag{3}\] Interchanging the two upper parameters in <a href="q-hahn-positive-shape-powers.html#eq-qh-definition">(2)</a> gives the exact identity <span id="eq-qh-collapse"></span>\[
+             Q_n(Y;a,\beta_j,N)=Q_j(Y;a,\beta_j,N).\tag{4}\] Indeed the two upper parameters become \(q^{-n},q^{-j}\). The reduced polynomial has degree exactly \(j\).</p>
+<div class="lemma">
+<p><strong>Lemma 2.</strong> <span id="lem-qh-reduced-roots"></span> For every \(N\ge n\) and \(0\le j&lt;n\), the polynomial on the right side of <a href="q-hahn-positive-shape-powers.html#eq-qh-collapse">(4)</a> has distinct real roots, all at most \(aq\). If \(n+j\le N\), all its roots are strictly less than \(aq\).</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The assertion is empty for \(j=0\), so assume \(j\ge1\). For fixed parameters let \(R_k\) be the monic normalization of \(Q_k\). The recurrence <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf">Koekoek–Swarttouw (1998), (3.6.3)–(3.6.4)</a> is <span id="eq-qh-monic-recurrence"></span>\[
+ R_{k+1}(Y)=\bigl(Y-1+A_k+C_k\bigr)R_k(Y)
+                  -A_{k-1}C_kR_{k-1}(Y),\tag{5}\] with \(R_0=1\), \(R_{-1}=0\), and <span id="eq-qh-a"></span><span id="eq-qh-c"></span>\[\begin{aligned}
+ A_k&amp;=\frac{(1-q^{k-N})(1-aq^{k+1})(1-abq^{k+1})}
+               {(1-abq^{2k+1})(1-abq^{2k+2})},
+                 \\
+ C_k&amp;=-\frac{aq^{k-N}(1-q^k)(1-bq^k)
+                         (1-abq^{N+k+1})}
+               {(1-abq^{2k})(1-abq^{2k+1})}.
+                 
+\end{aligned}\tag{6}\] At \(b=\beta_j\), all denominators needed through degree \(j\) are nonzero. In fact \(ab=q^{-M-1}\), and their exponents in the factors \(1-q^e\) are strictly negative in this range. The leading coefficient of \(Q_k\), \(0\le k\le j\), is <span id="eq-qh-leading"></span>\[
+ \kappa_k=\frac{(abq^{k+1};q)_k}
+                   {(aq;q)_k(q^{-N};q)_k}
+         =\frac{(q^{k-M};q)_k}
+                   {(aq;q)_k(q^{-N};q)_k}&gt;0.\tag{7}\]</p>
+<h4 id="first-case-mle-n.">First case: \(M\le N\).</h4>
+<p>The formulas give \(A_k&gt;0\) for \(0\le k&lt;j\) and \(C_k&gt;0\) for \(1\le k&lt;j\). For example, the last factor in the numerator of \(C_k\) is \(1-q^{N+k-M}&gt;0\), while \(1-bq^k&lt;0\); the two denominator factors are both negative before multiplication. Therefore the adjacent products \(A_{k-1}C_k\) are positive. The polynomial \(R_j\) is the characteristic polynomial of a real symmetric tridiagonal matrix \(J_j\), with diagonal entries \(1-A_k-C_k\) and nonzero adjacent entries \(\sqrt{A_{k-1}C_k}\). Its eigenvalues are real and simple.</p>
+<p>Canceling \((aq;q)_k\) at \(Y=aq\), the terminating \(q\)-Chu–Vandermonde identity gives, for \(0\le k\le j\), <span id="eq-qh-evaluate-aq"></span>\[
+ Q_k(aq;a,\beta_j,N)
+       =q^{k(k-M)}
+          \frac{(q^{M-N-k};q)_k}{(q^{-N};q)_k}&gt;0.\tag{8}\] Both shifted factorials in the ratio have \(k\) negative factors. By <a href="q-hahn-positive-shape-powers.html#eq-qh-leading">(7)</a>, all leading principal minors \(R_k(aq)\) of \(aqI-J_j\) are positive. Sylvester’s criterion makes \(aqI-J_j\) positive definite, so every root of \(Q_j\) is strictly less than \(aq\).</p>
+<h4 id="second-case-hm-n0.">Second case: \(h=M-N&gt;0\).</h4>
+<p>Here \(1\le h\le j\), and \(C_h=0\). At degree \(h\), the upper parameter \(abq^{h+1}=q^{-N}\) cancels a lower parameter. Another \(q\)-Chu–Vandermonde evaluation gives <span id="eq-qh-grid"></span>\[
+ Q_h(Y;a,\beta_j,N)
+       =\frac{\prod_{i=1}^{h}(Y-aq^i)}{(aq;q)_h}.\tag{9}\] The zero \(C_h=0\) in the monic recurrence implies that \(R_h\) divides every \(R_{h+k}\) in the required range. For their quotients, the recurrence coefficients are \(A_{h+k}\) and \(C_{h+k}\).</p>
+<p>Set \[a&#39;=aq^h,\qquad b&#39;=\beta_jq^h,\qquad
+       n&#39;=n-h,\qquad j&#39;=j-h,\qquad N&#39;=N.\] Direct substitution in <a href="q-hahn-positive-shape-powers.html#eq-qh-a">(6)</a>–<a href="q-hahn-positive-shape-powers.html#eq-qh-c">(6)</a> gives the exact coefficient identities <span id="eq-qh-tail-shift"></span>\[
+ A_{h+k}(a,\beta_j,N)=A_k(a&#39;,b&#39;,N),\qquad
+ C_{h+k}(a,\beta_j,N)=C_k(a&#39;,b&#39;,N).\tag{10}\] To see the cancellation explicitly, use \(ab=q^{-N-h-1}\). In \(A\), the factors \(1-q^{h+k-N}\) and \(1-q^{k-N}\) exchange roles; in \(C\), the factors \(1-q^{h+k}\) and \(1-q^k\) exchange roles. All remaining factors agree. The initial conditions and the recurrence now give <span id="eq-qh-full-tail"></span>\[
+ R_j(Y;a,\beta_j,N)
+    =\prod_{i=1}^{h}(Y-aq^i)\,
+                      R_{j&#39;}(Y;a&#39;,b&#39;,N).\tag{11}\] The shifted shape still satisfies \(0&lt;a&#39;&lt;q^{-1}\), and \[b&#39;=\frac{q^{-n&#39;-j&#39;-1}}{a&#39;},\qquad
+ n&#39;&gt;j&#39;\ge0,\qquad n&#39;+j&#39;=N-h\le N.\] The first case applies to the tail, so its roots are real, simple, and strictly less than \(a&#39;q=aq^{h+1}\). They are disjoint from the distinct grid \(aq,aq^2,\ldots,aq^h\). This proves the lemma. If \(h=j\), which occurs when \(N=n\), the tail is the constant polynomial \(R_0=1\), and the same conclusion follows directly from the grid. ◻</p>
+</div>
+<h3 id="symmetric-seed-group-and-arbitrary-powers">Symmetric seed group and arbitrary powers</h3>
+<div class="proof">
+<p><em>Proof of Theorem <a href="q-hahn-positive-shape-powers.html#thm-qh-both-powers">1</a>.</em> The coefficient of \(Y^n\) in <a href="q-hahn-positive-shape-powers.html#eq-qh-definition">(2)</a> is \[\kappa_n(b)=
+       \frac{(abq^{n+1};q)_n}{(aq;q)_n(q^{-N};q)_n}.\] It has a simple zero at each of the \(n\) distinct points \(\beta_j\), \(0\le j&lt;n\): precisely the factor with index \(j\) in the numerator vanishes. At that point the degree is exactly \(j\), and Lemma <a href="q-hahn-positive-shape-powers.html#lem-qh-reduced-roots">2</a> makes all finite roots simple. Lemma <a href="q-hahn-positive-shape-powers.html#lem-qh-infinity">1</a> therefore gives a pure \((n-j)\)-cycle. For \(n\ge3\), the \(n\)-cycle makes the seed group transitive, the \((n-1)\)-cycle makes a point stabilizer transitive on the remaining points, and the transposition together with double transitivity gives every transposition by conjugacy. Thus the seed group over \(\mathbb C(b)\) is \(S_n\). For \(n=2\), the \(2\)-cycle gives \(S_2\); degree one is immediate.</p>
+<p>At \(b=0\), the leading coefficient is nonzero and the recurrence coefficients simplify to \[A_k=(1-q^{k-N})(1-aq^{k+1}),\qquad
+ C_k=-aq^{k-N}(1-q^k).\] Both are negative in their required nonzero ranges \(0\le k&lt;n\) and \(1\le k&lt;n\). Hence all adjacent products \(A_{k-1}C_k\) are positive, and this fiber is separable. Equivalently, the limiting \(q\)-Hahn orthogonality measure at \(b=0\) is supported on \(q^{-y}\), \(0\le y\le N\), with strictly positive weights \[\begin{bmatrix}N\\y\end{bmatrix}_q
+                  \frac{(aq;q)_y}{(aq)^y},\qquad
+       \begin{bmatrix}N\\y\end{bmatrix}_q
+           =\frac{(q;q)_N}{(q;q)_y(q;q)_{N-y}}.\] These weights follow by taking \(b\to0\) in <a href="https://tudelft.roelofkoekoek.nl/documents/as98.pdf">Koekoek–Swarttouw (1998), (3.6.2)</a>. In particular the seed splitting field is unramified at \(b=0\).</p>
+<p>Now make the substitution \(b=D t^r\). The cyclic extension \(\mathbb C(t)/\mathbb C(b)\) is totally ramified at zero, as is every nontrivial intermediate extension. Its intersection with the seed splitting field is therefore \(\mathbb C(b)\), since that splitting field is unramified there. Thus the base change preserves the full group \(S_n\).</p>
+<p>First suppose that \(B&gt;aq\) is real or that \(B\) is nonreal. At the finite nonzero point \[b=\beta_{n-1}=q^{-2n}/a\] the original degree drops by exactly one. By Lemma <a href="q-hahn-positive-shape-powers.html#lem-qh-infinity">1</a>, every root is unramified there, one root \(y_i\) has a pole of order one, and the other roots tend to the distinct roots of the reduced polynomial. Their limits are real and at most \(aq\). The hypothesis on \(B\) therefore makes all \(y_k-B\), \(k\ne i\), units at this place, while \(y_i-B\) has valuation \(-1\). The parameter cover \(b=D t^r\) is unramified over this point, so these valuations persist after base change.</p>
+<p>It remains to treat the endpoint \(B=aq\). At the finite nonzero parameter \[b_* = q^{-N-n-1}/a,\] the upper parameter \(ab_*q^{n+1}=q^{-N}\) cancels a lower parameter. Applying the terminating sum evaluation gives <span id="eq-qh-endpoint-full-grid"></span>\[
+ Q_n(Y;a,b_*,N)
+   ={}_2\phi_1\!\left(\begin{matrix}q^{-n},Y\\ aq\end{matrix};q;q\right)
+   =\frac{\prod_{i=1}^{n}(Y-aq^i)}{(aq;q)_n}.\tag{12}\] This is a degree \(n\) polynomial with distinct roots, exactly one of which equals \(aq\). The same identity, now obtained by canceling the upper parameter \(Y=aq\), gives the polynomial identity in \(b\) <span id="eq-qh-endpoint-parameter"></span>\[
+ Q_n(aq;a,b,N)
+   =\frac{\prod_{j=0}^{n-1}
+                  (abq^{n+1}-q^{j-N})}{(q^{-N};q)_n}.\tag{13}\] The factor with \(j=0\) vanishes simply at \(b=b_*\), and no other factor vanishes there. Consequently the unique local root \(y_i\) tending to \(aq\) satisfies \(\operatorname{ord}_{b_*}(y_i-aq)=1\), while all other \(y_k-aq\) are units. Indeed the implicit-function theorem applies to <a href="q-hahn-positive-shape-powers.html#eq-qh-endpoint-full-grid">(12)</a>, and <a href="q-hahn-positive-shape-powers.html#eq-qh-endpoint-parameter">(13)</a> makes the derivative of this root nonzero. The seed splitting field and the parameter cover are both unramified at \(b_*\); hence this private valuation also persists after \(b=D t^r\).</p>
+<p>Let \(L\) be the splitting field of the seed after that base change. Conjugating this valuation by \(\operatorname{Gal}(L/\mathbb C(t))=S_n\) supplies a place private to each root. Consequently, for any integers \(e_1,\ldots,e_n\), \[\prod_{i=1}^n\left(\frac{y_i-B}{A}\right)^{e_i}
+                       \in L^{\times d}
+             \quad\Longrightarrow\quad
+                       d\mid e_i\quad(1\le i\le n).\] Since \(L\) contains every \(d\)-th root of unity, Kummer theory gives \[\left[L\left(
+       \sqrt[d]{(y_1-B)/A},\ldots,\sqrt[d]{(y_n-B)/A}
+                  \right):L\right]=d^n.\] The Galois action embeds in \(C_d\wr S_n\), and both its kernel and its quotient have the full possible orders. It is therefore the full wreath product. This action is transitive, proving irreducibility, including the cases \(n=1\) or \(d=1\).</p>
+<p>Finally assume all fixed coefficients are rational. The arithmetic splitting field contains \(\zeta_d\), by taking ratios of the \(d\) roots in any block. Its group embeds in the semilinear permutation group \[C_d^n\rtimes
+                    \bigl(S_n\times(\mathbb Z/d\mathbb Z)^\times\bigr).\] The geometric subgroup has order \(d^n n!\), while the constant field has degree at least \(\varphi(d)\). The displayed upper bound is \(d^n n!\varphi(d)\). These bounds force equality, both for the group and for the constant field. This proves the arithmetic assertion. ◻</p>
+</div>
+<h3 id="exact-verification-and-boundary-cases">Exact verification and boundary cases</h3>
+<p>The proof above is uniform in all indices. Supplementary exact checks are recorded in and its JSON report. The two coefficient shifts <a href="q-hahn-positive-shape-powers.html#eq-qh-tail-shift">(10)</a> are checked as rational-function identities in independent indeterminates \(q,a,q^h,q^k,q^N\), with \(b=(a q^{N+h+1})^{-1}\). The finite checks use three rational shapes, degrees \(1\le n\le5\), and all \(n\le N\le2n+1\). They verify upper-parameter collapse, exact degree, simple vanishing of the top coefficient, the monic recurrence, the \(q\)-Chu–Vandermonde evaluations, positive leading principal minors, the grid and tail factorization, the degree-zero tail, and the positive orthogonality moments at \(b=0\). All \(5073\) exact checks pass. The endpoint identities <a href="q-hahn-positive-shape-powers.html#eq-qh-endpoint-full-grid">(12)</a> and <a href="q-hahn-positive-shape-powers.html#eq-qh-endpoint-parameter">(13)</a>, together with the simple-zero conditions just used, have an additional exact verification in and its JSON report.</p>
+<p>The projective formulation of Lemma <a href="q-hahn-positive-shape-powers.html#lem-qh-infinity">1</a> is necessary for the proof as stated: for example, \[q=\frac12,\quad a=\frac87,\quad n=2,\quad N=3,\quad
+ \beta_1=14
+ \quad\Longrightarrow\quad
+       Q_2(Y;a,\beta_1,N)=Q_1(Y;a,\beta_1,N)=Y.\] Thus a reduced polynomial may have a zero root. This causes no difficulty for the Weierstrass factor at infinity, or for the private valuation after an allowed shift \(B\).</p>

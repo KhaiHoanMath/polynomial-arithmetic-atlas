@@ -3,6 +3,21 @@
 The public reading order is family, exact scope, proof, and shared method.
 Report chronology belongs in the source correspondence and review history.
 
+## Browsing hierarchy
+
+The catalogue opens with mathematical subjects. Within a subject, a reader
+chooses a group of related families, then an exact scope. Each closed scope
+shows its title and the separate irreducibility and Galois statuses. Its full
+definition, statement, attribution and proof links remain inside the disclosure.
+The directory and highlights use the same subject structure; highlights are
+grouped by their actual polynomial family, with scope type as a secondary filter.
+
+Native `details` and `summary` elements keep the hierarchy usable without
+JavaScript. Search and filters expose matching ancestors. A direct scope or
+proof link opens its containing disclosures before scrolling to the target.
+Keep these behaviors when changing markup: a compact initial page must not
+make an exact statement or an older anchor inaccessible.
+
 ## Canonical pages
 
 - `named-polynomials/proofs.html` is the searchable directory of family guides.
@@ -75,7 +90,8 @@ lists dependencies and exceptions.
 `content/family-organization.json`, `family-organization-classical.json`,
 `family-organization-q.json`, `family-organization-groups.json`,
 `family-organization-classifications.json` and
-`family-organization-actions.json` define family ownership and shared
+`family-organization-actions.json`, together with
+`family-organization-ii.json` and `family-organization-20261213.json`, define family ownership and shared
 methods.
 Records with the same family ID are merged. Each family may declare:
 
@@ -105,6 +121,15 @@ The `shared` top-level array defines methods. A common proof is preserved once;
 do not duplicate its intervals into several family notes. The `superseded`
 metadata identifies older proof scopes, with specific exceptions retained for
 coordinate changes that do not preserve a parameter-power assertion.
+
+An edition config can set `currentReviewHtml` to place its concise mathematical
+review before the historical review sections. Links are relative to
+`named-polynomials/review.html`. New family sources are registered through
+`scripts/named-polynomial-updates.mjs`; the 13 December chapter registries are
+`content/named-updates/2026-12-13-complete-families/chapters.json` and
+`scripts/galois_iii/chapters.json`. Do not replace a stronger existing catalogue statement
+with a narrower statement from a later report. Compare the complete current
+record, including its attribution, before integrating any imported inventory.
 
 `content/family-highlights.json` is a deliberate editorial registry. Every
 entry has a family, category, selection reason, exact scope, separate
@@ -159,7 +184,7 @@ After every relevant change run:
 ```sh
 npm run build
 npm run check
-node --max-old-space-size=5120 --test scripts/*.test.mjs
+node --max-old-space-size=5120 --test --test-concurrency=1 scripts/*.test.mjs
 ```
 
 The build creates `.build/family-organization-audit.json`. The migration tests
@@ -168,6 +193,8 @@ ordered TeX expressions, all anchors, ancestor-wrapper integrity, legacy
 destinations, and direct internal routing. Both CI workflows run the generated
 catalogue and migration tests after the build. Existing mathematical
 certificate and manuscript-fidelity jobs remain required.
+The [verification guide](verification.md) links every reproduction suite and
+the complete release workflows.
 
 The deployment contains rendered pages and display assets. Source inputs,
 manuscripts, certificates, audit JSON, and downloadable exports are not public

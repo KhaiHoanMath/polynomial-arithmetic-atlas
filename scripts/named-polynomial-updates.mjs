@@ -12,6 +12,8 @@ import {familyGroupEditions,applyFamilyGroupNotices} from './family-group-editio
 import {signTest,volumeII} from './galois-ii.mjs';
 const actions=JSON.parse(await readFile(new URL('./galois-action-chapters.json',import.meta.url),'utf8'));
 const classifications=JSON.parse(await readFile(new URL('./classification-chapters.json',import.meta.url),'utf8'));
+const volumeIII=JSON.parse(await readFile(new URL('./galois_iii/chapters.json',import.meta.url),'utf8'));
+const completeFamilies20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-complete-families/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -469,7 +471,9 @@ const editions=[
   ...familyGroupEditions,
   ...classifications.chapters,
   ...actions.chapters,
-  ...volumeII.chapters
+  ...volumeII.chapters,
+  ...volumeIII.chapters,
+  ...completeFamilies20261213.chapters
 ];
 
 export async function applyNamedUpdates(context){

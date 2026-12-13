@@ -1,0 +1,475 @@
+\section{Meixner polynomials at every positive real shape}
+\label{sec:meixner-positive}
+
+Write $Y^{\underline j}=Y(Y-1)\cdots(Y-j+1)$ for a falling factorial,
+and $(a)_j=a(a+1)\cdots(a+j-1)$ for a rising factorial; both products
+are $1$ when $j=0$. For a fixed real number $a>0$, define the monic
+Meixner polynomial
+\begin{equation}\label{eq:meixner-definition}
+ Q_{n,a}(Y,p)=\sum_{j=0}^{n}\binom nj
+             Y^{\underline j}(a+j)_{n-j}p^{n-j}.
+\end{equation}
+The relation with the conventional Meixner normalization is
+\begin{equation}\label{eq:meixner-native}
+ Q_{n,a}(Y,p)=(a)_np^nM_n(Y;a,c),
+ \qquad p=\frac{c}{c-1}.
+\end{equation}
+The finite-series convention is recorded in DLMF 18.20.7,
+\url{https://dlmf.nist.gov/18.20.E7}.
+
+\begin{theorem}\label{thm:meixner-positive-group}
+For every $a>0$ and every integer $n\ge1$, the polynomial
+$Q_{n,a}(Y,p)$ is irreducible over $\mathbb C(p)$ and its Galois group
+on the $n$ roots is $S_n$. For every integer $b\ge1$, the same conclusion
+holds after either of the substitutions
+\[
+ p=t^b,
+ \qquad\text{or}\qquad
+ c=t^b,\quad p=\frac{t^b}{t^b-1}.
+\]
+For any subfield $k\subseteq\mathbb R$ containing $a$, both the
+arithmetic and geometric groups over $k(p)$, and over $k(t)$ after
+these substitutions, are $S_n$. Here $S_1$ denotes the trivial group.
+\end{theorem}
+
+We prove the theorem by locating a simple collision of two roots and
+then excluding every nontrivial block system. The analysis below
+extends the positive-integral and block-sum argument used for Charlier
+polynomials in the preceding research notes.
+
+\subsection{The two equations and the split fibers}
+
+In this section write $Q=Q_{n,a}$. Direct coefficient comparison in
+\eqref{eq:meixner-definition} gives the difference equation
+\begin{equation}\label{eq:meixner-difference}
+ p(Y+a)Q(Y+1,p)+(p-1)YQ(Y-1,p)
+   =\bigl(n+(2p-1)Y+ap\bigr)Q(Y,p).
+\end{equation}
+For fixed nonintegral $y$, reversing the finite sum gives
+\[
+ \frac{Q(y,p)}{n!}
+ =\binom yn\,{}_2F_1(-n,1-a-n;1+y-n;p).
+\]
+Consequently, as a function of $p$, it satisfies
+\begin{equation}\label{eq:meixner-parameter-ode}
+ p(1-p)f''+\bigl(1+y-n+(a+2n-2)p\bigr)f'
+              -n(n+a-1)f=0.
+\end{equation}
+Both equations are polynomial identities and hence remain valid at
+integral $y$ as well. The conventional difference equation is in
+DLMF \S18.22(ii), \url{https://dlmf.nist.gov/18.22}; the hypergeometric
+equation and its fundamental solutions are in DLMF \S15.10,
+\url{https://dlmf.nist.gov/15.10}.
+
+Viewed as a polynomial in $p$ over $\mathbb C[Y]$, $Q$ is Eisenstein
+at $Y$. Its leading coefficient is the nonzero constant $(a)_n$;
+every other coefficient is divisible by $Y$; and the constant
+coefficient $Y^{\underline n}$ is divisible by $Y$ exactly once.
+Thus $Q$ is irreducible in $\mathbb C[Y,p]$, and hence in
+$\mathbb C(p)[Y]$.
+
+The fibers at $p=0$ and $p=1$ are
+\begin{equation}\label{eq:meixner-split-fibers}
+ Q(Y,0)=Y^{\underline n},\qquad Q(Y,1)=(Y+a)_n.
+\end{equation}
+Both have distinct roots. Label the analytic roots near $p=0$ by
+$y_i(0)=i$, $0\le i<n$. Since $Q(i,p)=O(p^{n-i})$ and
+$\partial_YQ(i,0)\ne0$, the implicit-function theorem gives
+\begin{equation}\label{eq:meixner-root-orders}
+ y_i(p)=i+O(p^{n-i}).
+\end{equation}
+
+\subsection{A positive connection formula}
+
+Fix nonintegral $y$ with $0<y<n-1$ and let $0<p<1$. Put
+$k=n+a-1>0$ and define
+\begin{align}
+ I_p(y)&=\int_1^{1/p}(u-1)^y u^{-n-1}(1-pu)^k\,du,
+                                                  \label{eq:meixner-I}\\
+ H_p(y)&=\frac{\Gamma(n+a)}{\Gamma(a+y)}
+ p^{n-y}(1-p)^{n+a+y}
+ \sum_{j\ge0}
+ \frac{(n+1)_j(n+a)_j p^j}{j!\,\Gamma(n-y+1+j)}.
+                                                  \label{eq:meixner-H}
+\end{align}
+Both quantities are strictly positive.
+
+\begin{lemma}\label{lem:meixner-connection}
+For the parameters just specified,
+\begin{equation}\label{eq:meixner-connection}
+ \frac{Q(y,p)}{n!}
+ =H_p(y)+\frac{(-1)^{n+1}\sin(\pi y)}{\pi}I_p(y).
+\end{equation}
+For fixed $y$, the quotient $I_p(y)/H_p(y)$ is strictly decreasing
+as $p$ runs from $0$ to $1$, with limits $+\infty$ and $0$.
+\end{lemma}
+
+\begin{proof}
+Euler's transformation rewrites \eqref{eq:meixner-H} as
+\[
+ H_p(y)=\frac{\Gamma(n+a)}{
+              \Gamma(a+y)\Gamma(n-y+1)}
+ p^{n-y}{}_2F_1(-y,1-a-y;n-y+1;p).
+\]
+This is the second fundamental solution at zero of
+\eqref{eq:meixner-parameter-ode}. In \eqref{eq:meixner-I}, substitute
+$v=1/u$ and then $v=p+(1-p)t$. Euler's integral formula gives
+\[
+ I_p(y)=(1-p)^{n+a+y}
+ \frac{\Gamma(n+a)\Gamma(y+1)}{\Gamma(n+a+y+1)}
+ {}_2F_1(a+y,y+1;n+a+y+1;1-p),
+\]
+which is a solution at $p=1$ of the same equation. These identities
+use the standard Euler integral and hypergeometric connection
+formulas; see \url{https://dlmf.nist.gov/15.6.E1} and
+\url{https://dlmf.nist.gov/15.10}.
+
+Their endpoint limits are
+\[
+ H_0(y)=0,\qquad
+ I_0(y)=\frac{\Gamma(y+1)\Gamma(n-y)}{n!},
+ \qquad
+ I_1(y)=0,\qquad H_1(y)=\frac{(a+y)_n}{n!}.
+\]
+The last identity follows from Gauss summation applied to the
+transformed expression for $H$; its excess is $n+a+y>0$.
+For the summation formula see
+\url{https://dlmf.nist.gov/15.4.E20}.
+These endpoint behaviors show that $H$ and $I$ are independent.
+Expand $Q/n!$ in this solution basis. Its values at $p=0,1$ fix the
+two coefficients, and the gamma reflection formula gives
+\eqref{eq:meixner-connection}.
+
+By Abel's identity, the Wronskian of two independent solutions of
+\eqref{eq:meixner-parameter-ode} never vanishes on $(0,1)$.
+Therefore the derivative of $I/H$ has a constant nonzero sign.
+The endpoint limits force this sign to be negative.
+\end{proof}
+
+\subsection{Concavity on the top interval}
+
+Assume $n\ge3$ and set $J=(n-2,n-1)$. For $y\in J$, define
+\[
+ M_p(y)=\frac{|\sin(\pi y)|I_p(y)}{\pi H_p(y)}.
+\]
+
+\begin{lemma}\label{lem:meixner-concavity}
+For every $0<p<1$, the function $\log M_p(y)$ is strictly concave
+on $J$. More precisely,
+\begin{equation}\label{eq:meixner-concavity-bound}
+ \partial_y^2\log M_p(y)\le-\frac{\pi^2}{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\psi_1=(\log\Gamma)''$. Its series representation gives
+$\psi_1(s)=\sum_{j\ge0}(s+j)^{-2}\le\pi^2/6$ for $s\ge1$.
+For a sum of positive functions, the second derivative of its
+logarithm is the weighted mean of the individual second logarithmic
+derivatives plus the variance of the first logarithmic derivatives.
+Applying this identity to the positive series in
+\eqref{eq:meixner-H} yields
+\begin{equation}\label{eq:meixner-H-concavity}
+ \partial_y^2\log H_p(y)
+ \ge-\psi_1(a+y)-\psi_1(n-y+1)\ge-\frac{\pi^2}{3}.
+\end{equation}
+All series and derivatives converge uniformly on compact subsets of
+the indicated parameter region. Both arguments in the last bound
+exceed $1$, because $y\in(n-2,n-1)$ and $n\ge3$.
+
+For $I$, put $x=\log(u-1)$. Its second logarithmic derivative in $y$
+is the variance of $x$ under the normalized density
+\begin{equation}\label{eq:meixner-density}
+ \rho_p(x)\ \propto\
+ e^{(y+1)x}(1+e^x)^{-n-1}
+ (1-p-pe^x)^k\,
+ \mathbf 1_{\{x<\log((1-p)/p)\}}.
+\end{equation}
+Let $\rho_0$ be the density obtained by omitting the last factor
+and the support restriction. The extra weight is strictly decreasing
+where positive and is zero afterward. Hence
+$\mathbb E_p x<\mathbb E_0 x$; equivalently, this follows by the
+strictly negative covariance of $x$ and the decreasing weight under
+$\rho_0$. Put $c=\mathbb E_0x-\mathbb E_px>0$. The densities
+$\rho_p(x-c)$ and $\rho_0(x)$ have equal means.
+
+On the support of the first density, the logarithmic derivative of
+their ratio is
+\begin{equation}\label{eq:meixner-density-ratio}
+ e^{x-c}\left(
+ \frac{(n+1)(e^c-1)}{(1+e^x)(1+e^{x-c})}
+ -\frac{kp}{1-p-pe^{x-c}}
+ \right).
+\end{equation}
+The expression in parentheses is strictly decreasing. Thus the ratio
+has at most one maximum, and its superlevel set above $1$ is an
+interval. Equal masses require both signs in the difference of the
+densities. A single crossing would contradict equal means: integrate
+the difference against $x$ minus that crossing point. Therefore the
+difference has signs $-,+,-$ at two crossings $r<s$.
+Multiplying by $(x-r)(x-s)$ and integrating gives a nonpositive
+quantity. The terms of degree at most one cancel because masses and
+means agree. Consequently
+$\operatorname{Var}_p(x)\le\operatorname{Var}_0(x)$.
+The beta integral evaluates the latter variance, so
+\begin{equation}\label{eq:meixner-I-concavity}
+ \partial_y^2\log I_p(y)
+ \le\psi_1(y+1)+\psi_1(n-y)\le\frac{\pi^2}{3}.
+\end{equation}
+The exponential left tail and the finite upper endpoint justify all
+moments and differentiations for $\rho_p$; $\rho_0$ has exponential
+tails in both directions.
+
+Finally,
+\[
+ \partial_y^2\log|\sin(\pi y)|
+       =-\pi^2\csc^2(\pi y)\le-\pi^2.
+\]
+Combining this with \eqref{eq:meixner-H-concavity} and
+\eqref{eq:meixner-I-concavity} proves
+\eqref{eq:meixner-concavity-bound}.
+\end{proof}
+
+\subsection{The first collision is a transposition}
+
+On $J$, the sign in \eqref{eq:meixner-connection} is negative, so
+\[
+ Q(y,p)/n!=H_p(y)(1-M_p(y)).
+\]
+For fixed $p$, $M_p$ extends continuously by zero at both endpoints
+of $J$. For every interior $y$, Lemma~\ref{lem:meixner-connection}
+shows that $M_p(y)$ decreases strictly from infinity to zero as
+$p$ increases from $0$ to $1$. The maximum on the closed interval
+is continuous and strictly decreasing: for $p_2>p_1$, evaluate at a
+maximizer for $p_2$ and use strict pointwise decrease. Its limit at
+$p=0$ is infinity, as is seen at any fixed interior $y$.
+Its limit at $p=1$ is zero uniformly in $y$: the integral expression
+for $I$ tends uniformly to zero, while $H$ tends uniformly on this
+compact interval to the positive function $(a+y)_n/n!$.
+Thus there is a unique $p_*\in(0,1)$ at which the maximum is $1$.
+
+Strict logarithmic concavity gives two simple zeros of $Q$ in $J$
+for $p<p_*$, a single double zero for $p=p_*$, and no zeros there
+for $p>p_*$. At the double zero,
+\[
+ Q_{YY}>0,\qquad
+ Q_p=-n!H_p(y)\,\partial_pM_p(y)>0.
+\]
+The curve is smooth there, and its projection to the $p$-line has
+ramification index exactly two.
+
+We next show that this is the first collision anywhere in the fiber.
+This step does not require concavity on any lower interval.
+For an integer $k\ge0$ of parity opposite to $n$, formula
+\eqref{eq:meixner-connection} is positive throughout $(k,k+1)$,
+provided that interval lies in $(0,n-1)$. The defining finite sum
+also makes $Q$ positive at every nonnegative integer when $0<p<1$.
+If $z=y+2$ is a root in an allowed interval, the difference equation
+at $Y=y+1$ gives
+\[
+ (p-1)(y+1)Q(y,p)
+ =\bigl(n-y-1+p(2y+2+a)\bigr)Q(y+1,p).
+\]
+The bracket is positive. The rightmost polynomial value is positive
+because $y+1$ lies in the intervening forbidden interval. The
+coefficient on the left is negative. Hence $Q(y,p)<0$, and the two
+neighboring integer values are positive. There are therefore at
+least two roots in the next lower allowed interval. Repeating this
+argument propagates downward from the top interval.
+
+For $p<p_*$ these intervals account for all $n$ roots when $n$ is
+even. When $n$ is odd they account for $n-1$ roots, and there is a
+negative root because $Q(0,p)>0$ whereas $Q(Y,p)\to-\infty$ as
+$Y\to-\infty$. Degree counting shows that every root just obtained
+is simple. The same count at $p=p_*$, including the top root with
+multiplicity two, proves that this double root is the only multiple
+root. Its two branches originate at $n-2$ and $n-1$ by
+\eqref{eq:meixner-root-orders}. The geometric group therefore
+contains the transposition $(n-2\ n-1)$.
+
+For $n=2$ the same conclusion follows directly from
+\[
+ \operatorname{disc}_YQ_{2,a}=1+4(a+1)p(p-1),
+\]
+which has two simple zeros when $a>0$.
+
+\subsection{Primitivity from orders of motion}
+
+Since $Q$ is monic in $Y$ and has total degree $n$ in $(Y,p)$,
+every root is $O(p)$ at infinity. One can see this by applying the
+usual bound for roots of a monic polynomial to $p^{-n}Q(pZ,p)$,
+whose coefficients remain bounded as $p\to\infty$.
+
+Suppose the transitive Galois group preserves a nontrivial partition
+into $h>1$ blocks, each of size greater than one. The top two labels
+$n-2,n-1$ lie in the same block: their transposition fixes all the
+other labels, so it cannot exchange two distinct nonsingleton
+blocks. The $h$ highest labels consequently occupy at most $h-1$
+blocks. Choose a block $T$ avoiding these labels, and put
+\[
+ w_A(p)=\sum_{i\in A}y_i(p)
+\]
+for each block $A$. Every $i\in T$ satisfies $i\le n-h-1$, so
+\eqref{eq:meixner-root-orders} gives
+\[
+ w_T(p)-w_T(0)=O(p^{h+1}).
+\]
+The expression
+\[
+ R(p)=\prod_{A\text{ a block}}\bigl(w_A(p)-w_T(0)\bigr)
+\]
+is Galois invariant and integral over $\mathbb C[p]$. It therefore
+belongs to $\mathbb C[p]$. Each factor is $O(p)$ at infinity,
+so $\deg R\le h$ unless $R=0$.
+
+In fact $R\ne0$. Otherwise one block sum is the constant $w_T(0)$.
+Transitivity on blocks would then make every block sum that same
+constant. Their total would be constant, contrary to the exact
+trace identity
+\[
+ \sum_{i=0}^{n-1}y_i(p)=\frac{n(n-1)}2-n(a+n-1)p.
+\]
+But the zero of $R$ at $p=0$ has order at least $h+1$, contradicting
+$\deg R\le h$. Thus the action is primitive.
+
+A primitive permutation group containing a transposition is $S_n$.
+Indeed, form the graph whose edges are the conjugates of that
+transposition. Its connected components form an invariant partition,
+so the graph is connected. The edge transpositions of a connected
+graph generate $S_n$. Together with the quadratic and linear cases,
+this proves the first assertion of
+Theorem~\ref{thm:meixner-positive-group}.
+
+\subsection{Parameter powers and smaller coefficient fields}
+
+The splitting field over $\mathbb C(p)$ is unramified at $p=0$,
+because that fiber is split and simple. Its intersection with
+$\mathbb C(t)$ under $p=t^b$ is trivial: every nontrivial
+intermediate field of the cyclic extension
+$\mathbb C(t)/\mathbb C(p)$ is ramified at zero. Hence the Galois
+group remains $S_n$ after this base change. For the substitution
+$c=t^b$, use the same argument at the native fiber $c=0$, where
+$p=0$ and the roots are again split and simple.
+
+For a smaller coefficient field $k$ containing $a$, the arithmetic
+group contains the geometric $S_n$ and is itself a subgroup of
+$S_n$. Thus both groups equal $S_n$, completing the proof of
+Theorem~\ref{thm:meixner-positive-group}.
+
+\subsection{Meixner--Pollaczek and affine powers}
+
+\begin{corollary}\label{cor:meixner-pollaczek-positive}
+For every fixed $\lambda>0$, every $n\ge1$ and every $b\ge1$,
+the Meixner--Pollaczek polynomial
+$P_n^{(\lambda)}(X;T^b)$, expressed in the indeterminate algebraic
+angular coordinate $T=e^{i\varphi}$, is irreducible over
+$\mathbb C(T)$ and has Galois group $S_n$.
+\end{corollary}
+
+\begin{proof}
+The precise normalization is
+\begin{equation}\label{eq:meixner-pollaczek-identification}
+ P_n^{(\lambda)}(X;T)
+ =\frac{(T^2-1)^n}{n!T^n}
+ Q_{n,2\lambda}\left(-\lambda-iX,\frac{T^2}{T^2-1}\right).
+\end{equation}
+DLMF 18.20.10 expresses the left side as
+\[
+ \frac{(2\lambda)_nT^n}{n!}
+ {}_2F_1(-n,\lambda+iX;2\lambda;1-T^{-2});
+\]
+see \url{https://dlmf.nist.gov/18.20.E10}. By DLMF 18.20.7,
+Meixner at $Y=-\lambda-iX$, $a=2\lambda$ and $c=T^2$ has exactly
+the same terminating hypergeometric sum. This proves
+\eqref{eq:meixner-pollaczek-identification}. The scalar is nonzero
+in $\mathbb C(T)$, the spectral change is affine, and replacing
+$T$ by $T^b$ replaces the native Meixner parameter by $c=T^{2b}$.
+The theorem applies.
+\end{proof}
+
+\begin{corollary}\label{cor:meixner-positive-wreath}
+Let $a>0$, let $n,d,b\ge1$, let $A\in\mathbb C^\times$, and let
+$B$ be real with $B>0$ or $B<-a$. For each of the two parameter
+substitutions
+\[
+ p=t^b,\qquad\text{or}\qquad p=\frac{t^b}{t^b-1},
+\]
+the polynomial $Q_{n,a}(AX^d+B,p)$ is irreducible of degree $nd$
+over $\mathbb C(t)$ and has the full imprimitive group
+$C_d\wr S_n$ on its roots.
+\end{corollary}
+
+\begin{proof}
+First suppose $B>0$. For $p<0$, the native parameter
+$c=p/(p-1)$ lies in $(0,1)$. Meixner orthogonality gives $n$ distinct
+positive spectral roots. The positive weights are
+$(a)_j c^j/j!$, as recorded in DLMF Table 18.19.1,
+\url{https://dlmf.nist.gov/18.19}.
+The smallest root depends continuously on $p$, tends to zero as
+$p\to0^-$, and tends to infinity as $p\to-\infty$. For the last
+claim, use the coefficient limit
+\[
+ p^{-n}Q_{n,a}(pZ,p)\longrightarrow
+ \sum_{j=0}^n\binom nj(a+j)_{n-j}Z^j
+ =n!L_n^{(a-1)}(-Z).
+\]
+Since $a-1>-1$, the limiting Laguerre polynomial has distinct
+negative zeros. Thus all positive Meixner roots tend to infinity
+as $p\to-\infty$. The Laguerre orthogonality and zero theorem are
+in DLMF \S18.3 and \S18.2(vi),
+\url{https://dlmf.nist.gov/18.3} and
+\url{https://dlmf.nist.gov/18.2#vi}.
+
+There is therefore a $p_0<0$ with $Q(B,p_0)=0$, and the entire
+spectral fiber at $p_0$ is simple. As a polynomial in $p$,
+$Q(B,p)$ has only simple zeros away from $0,1$: if both it and its
+first derivative vanished at an ordinary point of
+\eqref{eq:meixner-parameter-ode}, uniqueness for that differential
+equation would force the polynomial to vanish identically. This is
+impossible because its coefficient of $p^n$ is $(a)_n\ne0$.
+
+In the spectral splitting field, which is unramified at $p_0$,
+exactly one of the functions $y_i-B$ has valuation one and all
+others have valuation zero. The same remains true after either
+parameter substitution in the statement: the relevant parameter
+value is finite and nonzero, so its positive-power map is
+unramified there. The spectral group after base change is $S_n$
+by Theorem~\ref{thm:meixner-positive-group}. Conjugation supplies
+such a valuation for each coordinate.
+
+Let $E$ be this spectral splitting field and put
+$u_i=(y_i-B)/A$. If $\prod_i u_i^{e_i}$ is a $d$th power in $E$,
+the coordinate valuations show $d\mid e_i$ for every $i$.
+Since $E$ contains all $d$th roots of unity, Kummer theory therefore
+gives a kernel $C_d^n$ for adjoining all $d$th roots of the $u_i$.
+The total root action embeds in $C_d\wr S_n$ and has its full
+kernel and full quotient; it is consequently the whole wreath
+product. Its transitivity proves irreducibility.
+
+Finally, the reflection identity
+\[
+ Q_{n,a}(Y,p)=(-1)^nQ_{n,a}(-a-Y,1-p)
+\]
+reduces $B<-a$ to the positive-shift argument at a parameter
+$p_0>1$. Its native value $c_0=p_0/(p_0-1)$ is again finite and
+nonzero, so the same private valuation and both power substitutions
+are valid.
+\end{proof}
+
+\subsection{Scope and verification}
+
+These are full-degree statements for positive real shapes and a
+free function-field parameter. They do not classify arbitrary
+complex shapes, every affine shift, arbitrary rational spectral
+substitutions, or numerical parameter specializations. Historical
+novelty has not been assessed.
+
+The accompanying verification script checks seven identities---the
+difference equation, parameter differential equation, reflection,
+two split fibers, trace and Laguerre limit---symbolically in degrees
+$1$ through $8$. It checks the exact Meixner--Pollaczek normalization
+in degrees $1$ through $6$. Six independent integral checks at
+$60$-digit precision, including $a=0.01$, have relative errors below
+$4\cdot10^{-61}$. Five representative solutions of $Q=Q_Y=0$ satisfy
+$Q_{YY}>0$ and $Q_p>0$. These finite checks verify formulas and
+examples; the family conclusions follow from the preceding proofs.

@@ -2435,15 +2435,15 @@
   {
     "id": "odd-degree-trinomial-powers",
     "family": "prime-power-level-trinomials",
-    "title": "Odd-degree trinomials and all power substitutions",
-    "category": "whole-family",
+    "title": "Odd-degree trinomials at every prime-power level",
+    "category": "uniform-classification",
     "entryIds": [
       "trinomial-odd-prime-integral-powers",
       "trinomial-odd-degree-level-exponent-criterion"
     ],
-    "scope": "For odd \\(n\\ge3\\), \\(\\varepsilon=\\pm1\\), \\(0\\ne c\\in\\mathbb Z\\) and \\(d\\ge1\\), put \\(P(X)=X^n+\\varepsilon X-c\\) and consider \\[P(X^d)=X^{nd}+\\varepsilon X^d-c.\\]",
-    "irreducibility": "Irreducible over \\(\\mathbb Q\\) exactly when \\(P\\) is. At \\(|c|=q^b\\) for any prime \\(q\\) and \\(b\\ge1\\), only \\(\\varepsilon=1\\), \\(|c|=2\\) gives reducibility.",
-    "galois": "In prime degree the discriminant is never a square, and every irreducible \\(P\\) has group \\(S_n\\). The sign and rotation-sum conditions determine the group for every power. In composite degree this group formula assumes \\(\\operatorname{Gal}(P)\\supseteq A_n\\). For each fixed odd \\(n\\ge5\\), an effective finite set of levels suffices to ensure \\(S_n\\) on the blocks of every irreducible composition outside that set.",
+    "scope": "For odd \\(n\\ge3\\), \\(\\varepsilon=\\pm1\\), a prime \\(q\\), \\(b,d\\ge1\\) and \\(c=\\pm q^b\\), consider over \\(\\mathbb Q\\) the polynomial \\[X^{nd}+\\varepsilon X^d-c.\\]",
+    "irreducibility": "Irreducible except exactly when \\(\\varepsilon=1\\) and \\(|c|=2\\). In that case the seed has the rational root \\(\\operatorname{sgn}(c)\\), and every power substitution is reducible.",
+    "galois": "For irreducible seeds of odd prime degree the seed group is \\(S_n\\), and explicit sign and rotation-sum conditions determine every power action. In composite degree the same formula requires \\(\\operatorname{Gal}(P)\\supseteq A_n\\), for example in the stated range \\(q\\nmid n-1\\). The general composite-degree group question remains separate from the complete irreducibility classification.",
     "proofs": [
       {
         "slug": "odd-trinomial-power-groups",
@@ -2456,7 +2456,7 @@
         "label": "Integral levels in fixed degree"
       }
     ],
-    "reason": "The power criterion holds in every odd degree, with a full group theorem for all irreducible seeds of odd prime degree."
+    "reason": "Every odd degree and prime-power level has an exact irreducibility decision under all positive input powers. The broader power-stability transfer theorem and conditional group extensions remain on the family guide."
   },
   {
     "id": "q-bateman-22-complete-power-groups",
@@ -3258,15 +3258,21 @@
   {
     "id": "jones-winding-five",
     "family": "jones",
-    "title": "Jones polynomials at winding five and the folded family",
+    "title": "Jones polynomials at winding five: every coprime partner",
     "category": "major-subfamily",
     "entryIds": [
+      "jones-winding-five-all-partners",
       "jones-winding-five"
     ],
-    "scope": "For \\(n\\ge3\\), set \\[Q_n(Y)=Y^n+Y^{n-1}-Y^2-Y-1.\\] Then \\(J_{5,b}(X)=Q_n(X^2)\\) for \\(b=2n-3\\) prime to five.",
-    "irreducibility": "Both \\(Q_n\\) and \\(Q_n(X^2)\\) are irreducible for every \\(n\\ge3\\), including indices outside the knot interpretation.",
-    "galois": "Put \\(\\Gamma_n=A_n\\) when \\(\\operatorname{disc}Q_n\\) is a square, and \\(S_n\\) otherwise. The folded group is \\(\\Gamma_n\\). The group on the \\(2n\\) roots is \\(V_n\\rtimes\\Gamma_n\\), with \\(V_n=\\mathbb F_2^n\\) in even degree and the even-sign subspace in odd degree. The projection is \\(S_n\\) whenever \\(n\\not\\equiv2,10,18,21\\pmod{24}\\).",
+    "scope": "Over \\(\\mathbb Q\\), for every \\(b\\ge2\\) prime to five, take \\[J_{5,b}(X)=\\frac{X^{b+5}-X^{b+1}-X^6+1}{X^2-1}.\\] For odd \\(b=2n-3\\), this is \\(Q_n(X^2)\\), where \\(Q_n(Y)=Y^n+Y^{n-1}-Y^2-Y-1\\).",
+    "irreducibility": "Every \\(J_{5,b}\\) is irreducible. The folded \\(Q_n\\) and \\(Q_n(X^2)\\) remain irreducible for all \\(n\\ge3\\), including indices outside the knot interpretation.",
+    "galois": "For even \\(b\\), set \\(N=b+3\\): the group is \\(A_N\\) or \\(S_N\\) by an explicit integer discriminant test, and is \\(S_N\\) unless \\(N\\equiv9\\pmod{24}\\). For odd \\(b\\), put \\(\\Gamma_n=A_n\\) or \\(S_n\\) according as \\(\\operatorname{disc}Q_n\\) is or is not a square. The action is \\(V_n\\rtimes\\Gamma_n\\), with all sign vectors for even \\(n\\), and the even-sign subspace for odd \\(n\\).",
     "proofs": [
+      {
+        "slug": "jones-winding-five-all-partners",
+        "anchor": "jones-winding-five-all-partners-theorem",
+        "label": "Every even and odd partner"
+      },
       {
         "slug": "jones-winding-five",
         "anchor": "section-1",
@@ -3278,6 +3284,271 @@
         "label": "Congruences for the discriminant"
       }
     ],
-    "reason": "The folded family covers every degree from three on. It contains all torus knots of winding five with odd second winding and gives the full action, including the signs."
+    "reason": "The even-partner theorem completes an entire winding family, while the retained folded theorem covers every degree from three on. Both exact discriminant tests and the full root actions remain explicit."
+  },
+  {
+    "id": "uniform-tutte-all-coordinate-powers",
+    "family": "tutte",
+    "title": "Uniform-matroid Tutte polynomials under both coordinate powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "uniform-matroid-tutte-coordinate-powers"
+    ],
+    "scope": "For every \\(1\\le a<b\\) and \\(u,v\\ge1\\), take \\(T_{U_{a,b}}(X^u,Q^v)\\) over \\(\\mathbb Q(Q)\\), with \\(Q\\) transcendental. Put \\(s=b-a\\) and \\(d=\\gcd(u,v)\\).",
+    "irreducibility": "Geometrically irreducible when \\(s\\ge2\\), \\(a\\ge2\\), or \\(d=1\\). At \\(a=s=1\\), the polynomial \\(X^u+Q^v\\) has \\(d\\) geometric factors and is arithmetically irreducible exactly when \\(d\\) is a power of two (including one); all arithmetic factors are explicit.",
+    "galois": "If \\(s\\ge2\\), the geometric group is \\(C_u\\wr S_a\\) and the constants are \\(\\mathbb Q(\\zeta_u)\\). If \\(s=1\\), the geometric group is \\(\\{(t_1,\\ldots,t_a)\\in(\\mathbb Z/u\\mathbb Z)^a:\\sum t_i=0\\pmod d\\}\\rtimes S_a\\). The exact arithmetic action is given by the product character; its constants are \\(\\mathbb Q(\\zeta_u)\\) for even \\(a\\) and \\(\\mathbb Q(\\zeta_{\\operatorname{lcm}(u,2d)})\\) for odd \\(a\\).",
+    "proofs": [
+      {
+        "slug": "tutte-uniform-coordinate-powers",
+        "anchor": "tutte-uniform-coordinate-powers-theorem",
+        "label": "All coordinate powers, constants and boundary factors"
+      },
+      {
+        "slug": "tutte-uniform-all-ranks",
+        "anchor": "tutte-uniform-all-ranks-theorem",
+        "label": "Seed theorem and retained attribution"
+      }
+    ],
+    "reason": "Every rank, corank and pair of powers is classified, including the exact irreducibility and factorization of the rank-one, corank-one boundary. The all-size seed theorem was already recorded with its attribution; this highlight concerns the power extension."
+  },
+  {
+    "id": "weighted-divisor-all-prime-step-powers",
+    "family": "signed-divisor",
+    "title": "Weighted divisors: all odd prime steps and every power",
+    "category": "uniform-classification",
+    "entryIds": [
+      "weighted-divisor-all-prime-step-powers"
+    ],
+    "scope": "\\(abX^{(2s-1)u}-bX^{(s-1)u}-aX^u+1\\), where \\(s\\ge3\\) is an odd prime, \\(u\\ge1\\), and \\(a,b\\) are coprime signed squarefree integers with \\(|a|,|b|\\ge2\\). Base field: \\(\\mathbb Q\\).",
+    "irreducibility": "Irreducible for every displayed choice and every input power. The irreducibility argument also works for every odd integer \\(s\\ge3\\).",
+    "galois": "Put \\(n=2s-1\\) and \\(\\delta=\\operatorname{disc}(T^n-aT^{n-1}-bT^s+ab)\\). The seed group is \\(A_n\\) or \\(S_n\\) according to the square class of \\(\\delta\\); every signed quintic seed gives \\(S_5\\). The exact affine action on all \\(nu\\) roots retains every quadratic compatibility between \\(\\delta\\), \\(-ab\\) and \\(\\mathbb Q(\\zeta_u)\\), using the fundamental-discriminant conductor tests in the proof.",
+    "proofs": [
+      {
+        "slug": "weighted-divisor-prime-step-powers",
+        "anchor": "weighted-divisor-prime-step-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "All coprime signed squarefree weights, unbounded prime steps and every input power are classified. The discriminant and conductor tests form part of the exact answer."
+  },
+  {
+    "id": "meixner-positive-shapes-nonexceptional-shifts",
+    "family": "meixner",
+    "title": "Meixner: every positive shape and nonexceptional complex shift",
+    "category": "uniform-classification",
+    "entryIds": [
+      "meixner-positive-shapes-nonexceptional-shifts"
+    ],
+    "scope": "\\(Q_{n,a}(Y,p)=\\sum_{j=0}^n\\binom njY^{\\underline j}(a+j)_{n-j}p^{n-j}\\); the native parameter is \\(c=p/(p-1)\\). Take \\(a>0\\), \\(A,D\\ne0\\), \\(B\\notin\\{0,-a\\}\\), \\(n,d,r\\ge1\\), and substitute \\(Y=A X^d+B\\), with either \\(p=D t^r\\) or \\(p=D t^r/(D t^r-1)\\). Base field: \\(\\mathbb C(t)\\), or \\(k(t)\\) for any \\(k\\subseteq\\mathbb C\\) containing the fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\) in every stated degree, positive real shape, shift and pair of powers. The seed group is \\(S_n\\) for every positive real shape and every degree.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). Over \\(k(t)\\), the exact constant field is \\(k(\\zeta_d)\\); the arithmetic action is the full \\((i,j)\\mapsto(\\sigma(i),uj+v_i)\\), with \\(\\sigma\\in S_n\\), \\(v\\in(\\mathbb Z/d\\mathbb Z)^n\\), and \\(u\\) in the cyclotomic image of \\(\\operatorname{Gal}(k(\\zeta_d)/k)\\).",
+    "proofs": [
+      {
+        "slug": "meixner-all-complex-shifts",
+        "anchor": "meixner-all-complex-shifts-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "All positive real shapes, every shift outside the two distinguished values, every degree and both powers are covered."
+  },
+  {
+    "id": "meixner-pollaczek-positive-shapes-coordinate-powers",
+    "family": "meixner-pollaczek",
+    "title": "Meixner–Pollaczek: every positive shape and real shift",
+    "category": "uniform-classification",
+    "entryIds": [
+      "meixner-pollaczek-positive-shapes-coordinate-powers"
+    ],
+    "scope": "\\(P_n^{(\\lambda)}(A X^d+B;T^r)\\), with angular coordinate \\(T=e^{i\\varphi}\\) transcendental, \\(\\lambda>0\\), \\(n,d,r\\ge1\\), \\(A\\ne0\\), and \\(B\\notin\\{i\\lambda,-i\\lambda\\}\\). Every real shift is permitted. Base field: \\(\\mathbb C(T)\\).",
+    "irreducibility": "Irreducible of degree \\(nd\\) in every displayed shape, degree and both powers. The seed has group \\(S_n\\) after every angular power.",
+    "galois": "Exact geometric group \\(C_d\\wr S_n\\). The affine Meixner identity maps the two excluded shifts to \\(0,-2\\lambda\\). When \\(2\\lambda\\in\\{1,\\ldots,6\\}\\), the complete norm-index theorem also determines both distinguished shifts.",
+    "proofs": [
+      {
+        "slug": "meixner-pollaczek-positive-shape-groups",
+        "anchor": "meixner-pollaczek-positive-shape-groups-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every positive shape, real shift, degree and pair of powers is covered. The angular parameter stays transcendental."
+  },
+  {
+    "id": "wilson-every-positive-pair-both-parameter-powers",
+    "family": "wilson",
+    "title": "Wilson: all positive fixed pairs and simultaneous powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "wilson-every-positive-pair-both-parameter-powers"
+    ],
+    "scope": "\\(W_n(Y;a,b,c,d)\\) is the standard terminating Wilson polynomial in the squared coordinate \\(Y\\), with its finite-sum normalization given in the proof. Fix arbitrary \\(a,c>0\\), let \\(u=\\max(a,c)\\), and take \\(W_n(A X^m;a,B t^r,c,D z^s)\\) or \\(W_n(A X^m-u^2;a,B t^r,c,D z^s)\\), with \\(n,m,r,s\\ge1\\), nonzero scales and independent \\(t,z\\). Base field: \\(\\mathbb C(t,z)\\); \\(\\mathbb Q(t,z)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nm\\) for every positive fixed pair and all four positive integer indices. There is no restriction on \\(a+c\\).",
+    "galois": "Geometric group \\(C_m\\wr S_n\\). For rational fixed data, arithmetic group \\(C_m^n\\rtimes(S_n\\times(\\mathbb Z/m\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_m)\\).",
+    "proofs": [
+      {
+        "slug": "wilson-positive-morse-compositions",
+        "anchor": "wilson-positive-morse-compositions-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "There is no restriction on the positive sum. The degree, spectral power and both independent parameter powers are unrestricted."
+  },
+  {
+    "id": "wilson-positive-pairs-fixed-morse-compositions",
+    "family": "wilson",
+    "title": "Wilson: whole families of fixed Morse substitutions",
+    "category": "uniform-classification",
+    "entryIds": [
+      "wilson-positive-pairs-fixed-morse-compositions"
+    ],
+    "scope": "\\(W_n(Y;a,b,c,d)\\) is the standard terminating Wilson polynomial in the squared coordinate \\(Y\\), with its finite-sum normalization given in the proof. Fix arbitrary \\(a,c>0\\). Let \\(G\\in\\mathbb R[X]\\) be Morse of degree \\(m\\ge2\\), whose largest real critical value exists and satisfies \\(v> -\\min(a,c)^2\\). Base field: \\(\\mathbb C(b,d)\\); \\(\\mathbb Q(b,d)\\) for rational fixed data.",
+    "irreducibility": "\\(W_n(G(X);a,b,c,d)\\) is irreducible of degree \\(nm\\) for all \\(n\\ge1\\), including every \\(G_m=X^m-mX+m\\). If \\(v\\le0\\), the same conclusions hold after \\(b=B t^r,d=D z^s\\), for \\(r,s\\ge1\\), \\(B,D\\in\\mathbb C^\\times\\), and independent \\(t,z\\), over \\(\\mathbb C(t,z)\\); the arithmetic statement holds over \\(\\mathbb Q(t,z)\\) when all fixed data are rational. The explicit \\(H_m=X^m-mX+(-1)^m(m-1)\\) satisfies the required critical-value condition for every \\(m\\ge2\\).",
+    "galois": "Exact group \\(S_m\\wr S_n\\), geometrically and arithmetically for rational data, with constant field \\(\\mathbb Q\\). For an arbitrary fixed nonconstant \\(G\\in\\mathbb C[X]\\) and an independent translation \\(h\\), the geometric group of \\(W_n(G(X)+h;a,b,c,d)\\) over \\(\\mathbb C(b,d,h)\\) is \\(K\\wr S_n\\), where \\(K\\) is the monodromy of \\(G(X)-z\\).",
+    "proofs": [
+      {
+        "slug": "wilson-positive-morse-compositions",
+        "anchor": "wilson-positive-morse-compositions-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "The criterion applies to arbitrary real Morse substitutions in the stated range and gives explicit fixed substitutions in every degree."
+  },
+  {
+    "id": "continuous-dual-hahn-fifty-six-rational-sum-lines",
+    "family": "continuous-dual-hahn",
+    "title": "Continuous dual Hahn: 56 rational sum lines and every power",
+    "category": "uniform-classification",
+    "entryIds": [
+      "continuous-dual-hahn-fifty-six-rational-sum-lines"
+    ],
+    "scope": "\\(S_n(Y;a,b,c)=\\sum_{k=0}^n\\frac{(-n)_k}{k!}(a+b+k)_{n-k}(a+c+k)_{n-k}\\prod_{i=0}^{k-1}(Y+(a+i)^2)\\). Fix rational \\(a,c\\) with \\(a+c\\in\\Sigma_{56}\\), where \\(\\Sigma_{56}=\\{1/4,1/3,2/3,3/4,1,5/4,4/3,5/3,7/4\\}\\cup\\{1/2,3/2,\\ldots,93/2\\}\\). Put \\(u=\\max(a,c)>0\\), and consider \\(S_n(X^d-u^2;a,b,c)\\), \\(n,d\\ge1\\). Base field: \\(\\mathbb C(b)\\) and \\(\\mathbb Q(b)\\).",
+    "irreducibility": "Irreducible of degree \\(nd\\), except exactly \\(n=2,\\{a,c\\}=\\{11/8,-1/8\\}\\). In that exception the factors are \\(X^d-\\tfrac34(b+19/8)\\) and \\(X^d-\\tfrac{15}4(b+11/8)\\), each irreducible of degree \\(d\\).",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\). In the exception the groups are \\(C_d^2\\) and \\(C_d^2\\rtimes(\\mathbb Z/d\\mathbb Z)^\\times\\), respectively.",
+    "proofs": [
+      {
+        "slug": "continuous-dual-hahn-fractional-sum-groups",
+        "anchor": "continuous-dual-hahn-fractional-sum-groups-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every rational pair on 56 entire sum lines, every degree and every translated power is classified, with the split quadratic and its action retained."
+  },
+  {
+    "id": "continuous-dual-hahn-positive-solved-shapes-both-powers",
+    "family": "continuous-dual-hahn",
+    "title": "Continuous dual Hahn: positive shapes and both powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "continuous-dual-hahn-positive-solved-shapes-both-powers"
+    ],
+    "scope": "\\(\\Sigma_{56}=\\{1/4,1/3,2/3,3/4,1,5/4,4/3,5/3,7/4\\}\\cup\\{1/2,3/2,\\ldots,93/2\\}\\). A solved positive pair has \\(a,c\\in\\mathbb Q_{>0}\\) and \\(a+c\\in\\Sigma_{56}\\); also allowed is \\(a+c=2\\) when the reduced denominator of \\(a\\) has no prime divisor \\(p\\ge19\\) congruent to \\(3\\) modulo \\(4\\). For all \\(n,d,r\\ge1\\) and \\(A,D\\ne0\\), take \\(S_n(A X^d;a,D t^r,c)\\) or \\(S_n(A X^d-u^2;a,D t^r,c)\\), with \\(u=\\max(a,c)\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational scales.",
+    "irreducibility": "Irreducible of degree \\(nd\\) for every displayed fixed pair, degree and both powers.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "continuous-dual-hahn-positive-powers",
+        "anchor": "continuous-dual-hahn-positive-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every positive pair in the stated whole sum-line classes, all degrees and both powers are covered. The pair need not be balanced."
+  },
+  {
+    "id": "wall-every-positive-base-both-powers",
+    "family": "wall",
+    "title": "Wall: every positive base and both powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "wall-every-positive-base-both-powers"
+    ],
+    "scope": "\\(H_{n,q}(A X^d,D t^r)\\), where \\(H_{n,q}(Y,z)=\\sum_{k=0}^n\\frac{(q^{-n};q)_kq^k}{(q;q)_k}Y^k(zq^{k+1};q)_{n-k}\\), \\(q>0\\), \\(q\\ne1\\), \\(n,d,r\\ge1\\), \\(A,D\\ne0\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\) for every stated base, degree and both positive power exponents.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "wall-positive-base-powers",
+        "anchor": "wall-positive-base-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every positive nonunit base, all degrees and both independent powers are covered, including bases greater than one."
+  },
+  {
+    "id": "q-charlier-every-positive-base-both-powers",
+    "family": "q-charlier",
+    "title": "q-Charlier: every positive base and both powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "q-charlier-every-positive-base-both-powers"
+    ],
+    "scope": "\\(\\mathcal C_{n,q}(A X^d,D t^r)\\), where \\(\\mathcal C_{n,q}(Y,c)=\\sum_{k=0}^n\\frac{(q^{-n};q)_k(Y;q)_k}{(q;q)_k}(-q^{n+1})^k c^{n-k}=c^nC_n(Y;c;q)\\), \\(q>0\\), \\(q\\ne1\\), \\(n,d,r\\ge1\\), \\(A,D\\ne0\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\) for every stated base, degree and both positive power exponents.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "q-charlier-positive-base-powers",
+        "anchor": "q-charlier-positive-base-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "The entire positive-base range has the exact group in every degree and both powers, with the ordinary normalization specified."
+  },
+  {
+    "id": "q-laguerre-every-positive-base-both-powers",
+    "family": "q-laguerre",
+    "title": "q-Laguerre: every positive base and both powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "q-laguerre-every-positive-base-both-powers"
+    ],
+    "scope": "\\(\\mathcal L_{n,q}(A X^d,D t^r)\\), where \\(\\mathcal L_{n,q}(Y,z)=\\sum_{k=0}^n\\frac{(q^{-n};q)_k(-Y;q)_k}{(q;q)_k}q^{(n+1)k}z^{n-k}\\), \\(q>0\\), \\(q\\ne1\\), \\(n,d,r\\ge1\\), \\(A,D\\ne0\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\) for every stated base, degree and both positive power exponents.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "q-laguerre-positive-base-powers",
+        "anchor": "q-laguerre-positive-base-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every positive nonunit base and all degrees and powers are covered in the multiplicative shape parameter."
+  },
+  {
+    "id": "little-q-jacobi-positive-shape-both-powers",
+    "family": "little-q-jacobi",
+    "title": "Little q-Jacobi: positive shapes, shifts and both powers",
+    "category": "uniform-classification",
+    "entryIds": [
+      "little-q-jacobi-positive-shape-both-powers"
+    ],
+    "scope": "\\(p_n(A X^d+B;a,D t^r\\mid q)\\), with \\(n,d,r\\ge1\\), \\(A,D\\ne0\\), \\(B\\notin\\mathbb R_{<0}\\), and either \\(0<q<1,\\ 0<a<q^{-1}\\) or \\(q>1,\\ a>q^{-1}\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\) throughout both displayed ranges, in every degree and both power exponents.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "little-q-jacobi-positive-shape-powers",
+        "anchor": "little-q-jacobi-positive-shape-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Both positive-shape regions and every permitted complex shift have exact groups after simultaneous parameter and coordinate powers."
+  },
+  {
+    "id": "q-hahn-positive-shape-every-cutoff-both-powers",
+    "family": "q-hahn",
+    "title": "q-Hahn: every cutoff in the positive-shape range",
+    "category": "uniform-classification",
+    "entryIds": [
+      "q-hahn-positive-shape-every-cutoff-both-powers"
+    ],
+    "scope": "\\(Q_n(A X^d+B;a,D t^r,N\\mid q)\\), with \\(0<q<1\\), \\(0<a<q^{-1}\\), integers \\(N\\ge n\\ge1\\), \\(d,r\\ge1\\), \\(A,D\\ne0\\), and either real \\(B\\ge aq\\) or nonreal \\(B\\). Base field: \\(\\mathbb C(t)\\); \\(\\mathbb Q(t)\\) for rational fixed data.",
+    "irreducibility": "Irreducible of degree \\(nd\\), for every cutoff \\(N\\ge n\\), including \\(N<2n-1\\), every permitted shift and both powers.",
+    "galois": "Geometric group \\(C_d\\wr S_n\\). For rational fixed data, arithmetic group \\(C_d^n\\rtimes(S_n\\times(\\mathbb Z/d\\mathbb Z)^\\times)\\), with exact constant field \\(\\mathbb Q(\\zeta_d)\\).",
+    "proofs": [
+      {
+        "slug": "q-hahn-positive-shape-powers",
+        "anchor": "q-hahn-positive-shape-powers-theorem",
+        "label": "Complete statement, exceptions and proof"
+      }
+    ],
+    "reason": "Every cutoff at least the degree is covered, including the small-cutoff grid regime, all permitted shifts and both powers."
   }
 ]
