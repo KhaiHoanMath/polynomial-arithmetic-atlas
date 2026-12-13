@@ -228,7 +228,7 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false,
 
 export async function organizeFamilies(context){
   const {root,pages,titles,math}=context;
-  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q','family-organization-groups','family-organization-classifications','family-organization-actions','family-organization-ii','family-organization-20261213','family-organization-galois-completion','family-organization-omitted-20261213','family-organization-galois-continuation','family-organization-classical-omissions-20261213','family-organization-completions-20261213','family-organization-algebra-norms-20261213'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
+  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q','family-organization-groups','family-organization-classifications','family-organization-actions','family-organization-ii','family-organization-20261213','family-organization-galois-completion','family-organization-omitted-20261213','family-organization-galois-continuation','family-organization-classical-omissions-20261213','family-organization-completions-20261213','family-organization-algebra-norms-20261213','family-organization-galois-further'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
   const highlightsData=JSON.parse(await readFile(new URL('content/family-highlights.json',root),'utf8'));
   const highlights=Array.isArray(highlightsData)?highlightsData:highlightsData.highlights;
   const families=new Map(),noteOwners=new Map(),routes=new Map(),defaults=new Map(),audit=[];

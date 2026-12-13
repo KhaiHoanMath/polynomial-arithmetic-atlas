@@ -198,3 +198,15 @@ Git history.
 ## Further complete Galois groups
 
 The [continuation review](literature/reviews/2026-12-13-galois-continuation.md) records ten complete proof chapters for new arithmetic and parameter-cover scopes. The exact diagnostic runner is `scripts/galois_continuation_20261213/run_checks.py`; its scope and classical inputs are documented alongside the proofs.
+
+The [further Galois review](literature/reviews/2026-12-13-galois-further.md)
+supplies the complete odd-degree Daubechies classes and every input power,
+the full cubic Stern arithmetic classification, and new Wall, q-Charlier,
+Charlier and Laguerre parameter-cover theorems. It retains the Meixner
+independent proof supplement and the explicit Meixner–Pollaczek corollary
+without replacing the stronger concurrent 2,198-shape Meixner edition.
+The [replay instructions](scripts/galois_further_20261213/README.md)
+distinguish exhaustive finite proof certificates from bounded diagnostics.
+A [primary-literature comparison](literature/reviews/2026-12-13-truncated-binomial-overlap.md)
+checks the diagonal scope against Filaseta–Moy and the complete
+Laishram–Yadav results reproduced in Yadav's thesis.

@@ -75,3 +75,12 @@ the automatic checks.
 ## Further complete Galois groups
 
 The [continuation review](../literature/reviews/2026-12-13-galois-continuation.md) records ten complete proof chapters for new arithmetic and parameter-cover scopes. The exact diagnostic runner is `scripts/galois_continuation_20261213/run_checks.py`; its scope and classical inputs are documented alongside the proofs.
+
+The [further Galois review](../literature/reviews/2026-12-13-galois-further.md)
+records the Daubechies all-input-power proof, cubic Stern arithmetic groups,
+the independent Meixner supplement, and the branch-cover results. Run
+`python -B scripts/galois_further_20261213/run_checks.py` after installing
+its pinned requirements. The runner checks reviewed source fingerprints,
+all exhaustive Daubechies finite bridges, uniform Meixner square-fiber
+certificates, and separately labelled exact diagnostics. Both CI workflows
+run this gate; the Pages deployment depends on it.

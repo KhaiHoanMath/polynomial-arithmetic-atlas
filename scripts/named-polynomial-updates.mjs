@@ -20,6 +20,7 @@ const galoisContinuation20261213=JSON.parse(await readFile(new URL('../content/n
 const classicalOmissions20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-classical-omissions/chapters.json',import.meta.url),'utf8'));
 const galoisCompletions20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-completions/chapters.json',import.meta.url),'utf8'));
 const algebraNorms20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-algebra-norms/chapters.json',import.meta.url),'utf8'));
+const galoisFurther20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-further-completions/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -485,7 +486,8 @@ const editions=[
   ...galoisContinuation20261213.chapters,
   ...classicalOmissions20261213.chapters,
   ...galoisCompletions20261213.chapters,
-  ...algebraNorms20261213.chapters
+  ...algebraNorms20261213.chapters,
+  ...galoisFurther20261213.chapters
 ];
 
 export async function applyNamedUpdates(context){
