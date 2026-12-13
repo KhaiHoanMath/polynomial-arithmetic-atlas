@@ -375,7 +375,7 @@ def broad(slug, id, title, gal, status, attribution, note=None, irr=None):
 ROWS["yamamura-cofactor-three-prime-powers"].append(broad(
     "yamamura-cofactor-three-prime-powers", "yamamura-logarithmic-taylor",
     "Logarithmic Taylor polynomials (Yamamura)",
-    r"Contains \(A_n\) in every degree. Published results give \(S_n\) for \(n\not\equiv1\pmod4\), odd prime powers, and \(n=mq\) for fixed \(m\) and sufficiently large primes \(q\), including every prime for \(m=3,5,7\). The additional theorem gives \(S_n\) for every \(n=3p^e\), \(p\ne3\), \(e\ge1\). The all-degree symmetric-group assertion remains Yamamura’s conjecture.",
+    r"Contains \(A_n\) in every degree. Published results give \(S_n\) for \(n\not\equiv1\pmod4\), odd positive powers of primes, and \(n=mq\) for fixed \(m\) and sufficiently large primes \(q\), including every prime for \(m=3,5,7\). The additional theorem gives \(S_n\) for every \(n=3p^e\), \(p\ne3\), \(e\ge1\). The all-degree symmetric-group assertion remains Yamamura’s conjecture.",
     "Open", "Shokri–Shaffaf–Taleb prove all-degree irreducibility and alternating containment; Cullinan–Gajek-Leonard give the published discriminant ranges. The linked proof extends the cofactor-three range to every prime-power exponent.",
 ))
 ROWS["carlitz-four-mixed-monomials"].append(broad(
@@ -422,7 +422,7 @@ PRIMARY = {
  "tutte": {"label": "Goodall–Jouve–Sereni, Galois groups of Tutte polynomials, arXiv:2510.05658v1",
   "url": "https://arxiv.org/html/2510.05658v1",
   "scope": "Connected-matroid irreducibility and the precise earlier fixed-rank large-size and thick-cycle group ranges. The all-size attribution is separately retained."},
- "yamamura": {"label": "Cullinan–Gajek-Leonard, On a conjecture of Yamamura, Integers 25 (2025), A39",
+ "yamamura": {"label": "Cullinan–Gajek-Leonard, On the Discriminants of Truncated Logarithmic Polynomials, Integers 25 (2025), A39",
   "url": "https://math.colgate.edu/~integers/z39/z39.pdf",
   "scope": "All-degree irreducibility and alternating containment as attributed there; published discriminant ranges, including Proposition 2 at cofactors three, five and seven."},
  "garmi": {"label": "Garmi, Galois Groups of Trinomials with Small Coefficients, arXiv:2610.22764v3",

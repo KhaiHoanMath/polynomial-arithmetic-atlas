@@ -90,6 +90,16 @@ attribution and stronger retained bundled-cycle theorem are explicit.
 The established irreducibility, alternating containment and earlier
 discriminant ranges were checked in
 [Cullinan–Gajek-Leonard, Integers 25 (2025), A39](https://math.colgate.edu/~integers/z39/z39.pdf).
+The article's exact title is *On the Discriminants of Truncated Logarithmic
+Polynomials*. Theorem 1 on printed page 3 proves the prime-power case with
+an **odd exponent**. Corollary 1 on page 7 explicitly distinguishes odd
+exponents from even ones; it does not prove the symmetric-group assertion
+for every power of an odd prime. The integration summary has been corrected
+from the ambiguous phrase “odd prime powers” to “odd positive powers of
+primes”, and its bibliographic label has been corrected. The proof's existing
+title and its restriction excluding unresolved powers `3^(2h)` were already
+accurate. These corrections do not change the new `3 p^e`, `p != 3`, theorem.
+
 The added proof is an exact valuation argument. Its cofactor-three
 resultant is `143/216`, leaving the residue primes 11 and 13; the latter
 does not occur in the outstanding congruence range. At 11 the proof gives

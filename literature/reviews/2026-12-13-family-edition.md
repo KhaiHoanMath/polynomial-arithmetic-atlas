@@ -112,6 +112,11 @@ never occurs.
   coordinate notation are corrected.
 - The Stern offset-eleven linear boundary uses the binomial correction at
   `8 | u`. The norm relation `6 | u` applies only to the nonlinear range.
+- The Yamamura summary now says **odd powers of a prime**, as in Theorem 1
+  of Cullinan–Gajek-Leonard, rather than the broader phrase “odd prime
+  powers.” Its citation uses the published title, *On the Discriminants of
+  Truncated Logarithmic Polynomials*. The separate `3 p^e` result keeps
+  `p != 3`; no general square-prime-power conclusion is inferred.
 - Existing full uniform-matroid, all-thickness bundled-cycle, multinacci and
   small Perron-coefficient conclusions are not counted again as newly solved
   problems. The stronger prior bundled-cycle range includes even thickness.
