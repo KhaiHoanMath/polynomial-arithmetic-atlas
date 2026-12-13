@@ -11,7 +11,7 @@ records=[]
 for opening,body in re.findall(r'(<article\b[^>]*\bdata-named-entry[^>]*>)(.*?)</article>',source,re.S):
     attrs={k:html.unescape(v) for k,v in re.findall(r'([\w-]+)="([^"]*)"',opening)}
     if attrs.get('data-irr')!='Proved' or attrs.get('data-gal') not in ['Partial','Not determined','Open']:continue
-    heading=re.search(r'<h2\b[^>]*>(.*?)</h2>',body,re.S)
+    heading=re.search(r'<h[23]\b[^>]*>(.*?)</h[23]>',body,re.S)
     title=html.unescape(re.sub(r'<[^>]*>','',heading.group(1))).strip() if heading else attrs['id']
     ident=attrs['id'].removeprefix('item-')
     records.append(dict(id=ident,title=title,irreducibility=attrs['data-irr'],
