@@ -1,0 +1,1029 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{143D51}
+\definecolor{accent}{HTML}{10685F}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Adjacent Chebyshev combinations and linear Salem--Boyd seeds}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Adjacent Chebyshev combinations}}
+\fancyhead[R]{\small\color{ink}Linear Salem--Boyd seeds}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\RD}{\operatorname{rd}}
+\newcommand{\bmu}{\boldsymbol\mu}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Adjacent Chebyshev combinations\\[3pt]
+and linear Salem--Boyd seeds\par}
+\medskip
+{\small Research draft of 12 December 2026}
+\end{center}
+\begin{abstract}
+For all four Chebyshev families at adjacent coefficient $2$,
+the irreducible trace factor has symmetric group in every degree
+except for one cyclic cubic and one dihedral quartic. We prove this
+by bounding the different of the field of blocks at two and three.
+For every degree $n\ge5$ and every integral coefficient $a$ with
+$\log |a|>O(n^4\log n)$, the group is symmetric or alternating,
+distinguished by the discriminant. We give an explicit bound and an
+exact finite prescription inside the bound, using rational interval
+arithmetic and polynomial congruences. This is an effective
+classification, with potentially large finite tests in general.
+We also determine the joint action on all roots of the corresponding
+Salem--Boyd polynomials, including their cyclotomic factors.
+\end{abstract}
+
+\section{Results and notation}
+For $P=D,E,V,W$ put $P_{j+1}=YP_j-P_{j-1}$ for $j\ge1$, with
+\[
+\begin{array}{c|cccc}
+ P&D&E&V&W\\ \hline
+ P_0&2&1&1&1\\
+ P_1&Y&Y&Y-1&Y+1
+\end{array}
+\]
+These are respectively $2T_j(Y/2),U_j(Y/2),V_j(Y/2),W_j(Y/2)$
+in the usual notation \cite{DLMF}. Let $a\in\Z$, $n\ge1$ and put
+\[
+ Q_{n,a}^P=P_n-aP_{n-1},\qquad
+ F_{N,a}^\sigma(X)=X^{N-1}(X-a)+\sigma(1-aX),\qquad \sigma=\pm1 .
+\]
+We give groups over $\Q$ on the distinct roots. For $Y=X+X^{-1}$,
+\begin{equation}\label{eq:table}
+ F_{N,a}^\sigma(X)=X^n B(X)Q_{n,a}^P(Y),\qquad
+\begin{array}{c|ccc}
+ P&N&\sigma&B(X)\\\hline
+ D&2n&+1&1\\
+ E&2n+2&-1&X^2-1\\
+ V&2n+1&+1&X+1\\
+ W&2n+1&-1&X-1
+\end{array}
+\end{equation}
+by the recurrence. The remaining case is $F^-_{2,a}=X^2-1$.
+Replacing $X$ by $-X$ takes $a$ to $-a$ and $\sigma$ to
+$(-1)^N\sigma$ up to an overall sign. Thus a negative $a$ reduces
+to a positive one, exchanging $V,W$ and preserving $D,E$.
+
+For $a\ge2$ let $R=Q_{n,a}^P$ with a single factor $Y-1$ removed
+in just the following cases:
+\begin{equation}\label{eq:extra}
+ (P,a)=(D,2),\quad n\equiv0\bmod3,\qquad\text{or}\qquad
+ (P,a)=(W,2),\quad n\equiv1\bmod3 .
+\end{equation}
+Write $d=\deg R$, $\Delta=\disc R$, and $G=\Gal(R/\Q)$.
+The factorization in the Atlas \cite{Atlas} gives irreducibility
+when $d>0$. We include its short argument in Section~\ref{sec:base}.
+
+\begin{theorem}[The coefficient two]\label{th:two}
+For $a=2$ and any of the four kinds, $G=S_d$ with exactly
+the following exceptions, where $D_8$ denotes the group of the
+square, of order eight:
+\[
+\begin{array}{cclc}
+ P& n&R(Y)&G\\\hline
+ V&3&Y^3-3Y^2+3&C_3\\
+ E&4&Y^4-2Y^3-3Y^2+4Y+1&D_8 .
+\end{array}
+\]
+Any removed root is fixed. The group in degree zero is trivial.
+\end{theorem}
+
+\begin{theorem}[All integer coefficients]\label{th:main}
+For $a\ge2$ the following rules determine the entire permutation
+group.
+\begin{enumerate}
+\item For any $n$ and any kind one has $G=S_d$ if
+\[
+ \gcd(a,N)=\gcd(a^2-1,N-1)=1 .
+\]
+For example, the conditions hold on the progression
+$a\equiv1\bmod N$, $a\equiv0\bmod(N-1)$.
+\item For $n\ge5$ and $a>B_n$ one has
+\[
+ G=\begin{cases}
+ A_n&\Delta\text{ is a square},\\
+ S_n&\text{otherwise}.
+ \end{cases}
+\]
+The explicit integer $B_n$ in \eqref{eq:bound} satisfies
+$\log B_n=O(n^4\log n)$. If $\disc P_{n-1}$ is a square, only
+$S_n$ occurs in this range.
+\item For $d\le4$ use the elementary rules of
+Section~\ref{sec:small}. For $n\ge5$ the entire finite set of inputs
+$3\le a\le B_n$ is decided by the integer test of
+Section~\ref{sec:test}. It gives $G$ by its action on the roots in
+increasing order. The test uses no factorization over an auxiliary
+field and requires only polynomially many bits of precision in $n$
+and $\log a$.
+\end{enumerate}
+The cases $a=0,\pm1$ have the cyclotomic rule in
+Section~\ref{sec:base}.
+\end{theorem}
+
+The finite test may be very expensive. The theorem gives the group
+at every input and bounds the interval requiring the general test
+for each $n$. It does not enumerate the exceptional pairs in this
+interval or bound their degrees. Indeed small groups can occur even
+for prime degree, as illustrated in Section~\ref{sec:test}.
+
+\begin{theorem}[The lift to all reciprocal roots]\label{th:salem}
+Suppose $a\ge2$, $n\ge2$. On the $2d$ roots above $R$ put
+\[
+ C=R(2)R(-2),\qquad L=\text{the splitting field of }R,\qquad
+ V_d=\F_2^d .
+\]
+Label the two preimages of each root by the two signs of its
+quadratic radical. The group on these roots consists of the
+permutations $(i,j)\mapsto(\pi(i),j+v_i)$ for $\pi\in G$,
+$v\in V_d$, subject to this rule.
+\begin{enumerate}
+\item For $d$ even every $v$ occurs.
+\item For $d$ odd every $v$ occurs unless $\sqrt C\in L$.
+If $\sqrt C\in L$, impose
+\[
+ (-1)^{\sum_i v_i}=\pi(\sqrt C)/\sqrt C .
+\]
+For $G=S_d$ or $A_d$ this is the even sign condition when $C$ is
+a rational square, and the block-sign condition
+$(-1)^{\sum v_i}=\sgn(\pi)$ when $C/\Delta$ is a rational square
+and $C$ is not. Otherwise all signs occur. The general character
+test in Section~\ref{sec:test} uses only the coefficients and
+real intervals of the trace polynomial.
+\end{enumerate}
+The roots of $B$ are fixed. When \eqref{eq:extra} occurs, the two
+additional roots form a separate, independent $C_2$ action.
+\end{theorem}
+
+At $n=1$ the trace polynomial is linear $Y-b$, with $b$ given
+by the initial conditions. The reciprocal part $X^2-bX+1$
+has the usual quadratic action according to $b^2-4$, with a
+single fixed root when $b^2=4$.
+For instance the exceptional cubic in Theorem~\ref{th:two}
+has $C=Q(2)Q(-2)=-1\cdot(-17)=17$. Its reciprocal lift has
+group $C_2^3\rtimes C_3$. The exceptional quartic has lift
+$C_2^4\rtimes D_8$.
+
+\paragraph{Relation to earlier work.}
+The starting questions are the two arithmetic classifications of
+Nguyen-Dang \cite{Atlas}, which give the factors for integral
+coefficients. The seed $X-2$ also occurs in the list of short
+Salem polynomials of McKee and Smyth \cite[Table 3]{MS}.
+The general sign-kernel result for Salem polynomials is due to
+Christopoulos and McKee \cite{CM}. We give its permutation form
+and the disjointness needed for the extra factors. For the
+specialization argument compare M\"uller \cite{Muller} on
+finiteness for Hilbert irreducibility and Krumm and Sutherland
+\cite{KS} on explicit exceptional sets. The proof of
+Theorem~\ref{th:main} uses Runge's method, as in \cite{BP},
+with a dimension bound independent of the index of the subgroup
+being excluded. The key feature of the four families is that at
+infinity all but one branch converge to roots in a small common
+cyclotomic field.
+
+\section{Factorization and the sign kernel}\label{sec:base}
+
+\paragraph{The cyclotomic range.}
+For $a=0,\pm1$ use
+\[
+ F_{N,0}^{\sigma}=X^N+\sigma,\quad
+ F_{N,1}^{\sigma}=(X-1)(X^{N-1}-\sigma),\quad
+ F_{N,-1}^{\sigma}=(X+1)(X^{N-1}+\sigma).
+\]
+For the reciprocal action take the orders $h$ of the distinct
+roots of these products. For the trace action first divide by
+$B(X)$, then identify inverse roots. To obtain the orders use
+$h\mid k$ for $X^k-1$ and $h\mid2k$, $h\nmid k$ for $X^k+1$,
+retaining multiplicities during the division. For either list let
+$m$ be the least common multiple of its orders. The group is the
+image of $(\Z/m\Z)^\times$ acting by multiplication on primitive
+exponents modulo $h$, taken up to sign for traces. This is the
+cyclotomic Galois action on the chosen roots.
+
+\paragraph{The trace roots for $a\ge2$.}
+We recall the argument of \cite{Atlas}. For $n\ge2$ the
+polynomial $Q$ is the characteristic polynomial of a real
+symmetric tridiagonal matrix. All off-diagonal entries beside
+the diagonal are one except for the first edge, of weight
+$\sqrt2$ for $D$. The first diagonal entry is $0,0,1,-1$ for
+$D,E,V,W$ respectively, the last is $a$ and the rest are zero.
+Expansion by the last row proves the assertion. The eigenspace
+at each eigenvalue is at most one-dimensional by the recurrence.
+The leading principal minor of order $n-1$ has spectrum strictly
+in $(-2,2)$ by the trigonometric formulas. Strict interlacing
+follows since $P_n,P_{n-1}$ have no common root.
+Increasing the last diagonal entry from zero cannot decrease any
+eigenvalue, so no root is at most $-2$. The four values at $2$ are
+\[
+ 2(1-a),\quad n+1-an,\quad 1-a,\quad 2n+1-a(2n-1),
+\]
+all strictly negative. Thus one trace root exceeds $2$ and the
+rest lie in $(-2,2)$. In particular \eqref{eq:table} has a
+single inverse pair off the unit circle.
+
+For a root of unity $\xi$ of order $h$, the mean of its conjugates is
+$\tau(\xi)=\mu(h)/\varphi(h)$. At $\xi\ne1$ this is at most $1/2$,
+with equality only at $h=6$. At $\xi\ne-1$ it is at least $-1/2$,
+with equality only at $h=3$. If $F(\xi)=0$ then
+\[
+ a^2(1+\sigma\tau(\xi^{N-2}))=1+\sigma\tau(\xi^N)
+\]
+by taking absolute squares of
+$a(\xi^{N-1}+\sigma\xi)=\xi^N+\sigma$ and averaging.
+If $\xi^{N-2}=-\sigma$, then $\xi=\pm1$. Otherwise equality of
+the upper and lower bounds forces $a=2$, $\xi^N=\sigma$, and
+$\xi^{N-2}$ of order six for $\sigma=-1$, three for $\sigma=1$.
+Substitution in $F(\xi)=0$ now gives
+$\xi+\xi^{-1}=1$. Thus precisely the extra factor
+$X^2-X+1$ occurs in \eqref{eq:extra}. Since no trace root is
+$\pm2$, all these factors have multiplicity one. Any irreducible
+factor containing a root of modulus less than one must contain the
+unique root of modulus greater than one by its nonzero integral
+norm. All remaining factors have roots of unity by Kronecker's
+theorem. This proves the irreducibility of the reciprocal residual,
+hence also that of $R$ by \eqref{eq:table}.
+
+\begin{proof}[Proof of Theorem~\ref{th:salem}]
+Let $y_i$ be the roots of $R$. The two roots above $y_i$ are
+$(y_i\pm\sqrt{y_i^2-4})/2$. The kernel on pairs contains complex
+conjugation, which flips all pairs but the one over the trace
+greater than two. Transitivity gives this vector with its zero
+at every position. Their differences give all even flips.
+For even $d$ complex conjugation itself is odd. For odd $d$
+the product of the chosen radicals has square $C$, which proves
+the claimed dichotomy and the formula for the group, since each
+projected element lifts. For $G=S_d$ its only possible nontrivial
+quadratic character is the sign, and for $A_d$ in odd degree
+there is none.
+
+In the cases \eqref{eq:extra} the extra pair generates
+$\Q(\sqrt{-3})$. Here $3\mid N$. In characteristic three,
+\[
+ F=(X+1)(X^{N-1}+\sigma).
+\]
+The second factor is separable. One has a double root at $-1$
+and no multiple roots elsewhere. A multiple root of $Q$ would
+give either a nonendpoint multiple root or an endpoint of
+multiplicity at least four. Thus $L$ is unramified at $3$.
+Moreover $Q(2)$ is a unit there, and $Q(-2)$ is divisible by
+three exactly once, by the displayed endpoint formulas and
+$Q^D(-2)=6(-1)^n$, $Q^W(-2)=3(-1)^n$. Dividing by $Y-1$
+therefore gives $3\nmid C$. All the individual radicands in $L$
+are integral and their product is a unit at every place over three.
+Adjoining their square roots does not ramify there. This excludes
+$\Q(\sqrt{-3})$ and proves independence.
+\end{proof}
+
+\section{Local inertia and the field of blocks}\label{sec:local}
+
+For the associated $N$ write
+\[
+ U=N+(N-2)a^2,\qquad V_*=(N-1)a.
+\]
+By direct differentiation,
+\begin{equation}\label{eq:crit}
+ X(X-a)F'-(NX-(N-1)a)F
+   =\sigma X\bigl(V_*(X+X^{-1})-U\bigr).
+\end{equation}
+At a root $x$ above a root $y$ of $Q$ we thus have
+\begin{equation}\label{eq:der}
+ (x-a)x^n B(x)(1-x^{-2})Q'(y)=\sigma(V_*y-U).
+\end{equation}
+
+\begin{lemma}\label{lem:good}
+If $U,V_*$ do not both vanish in the residue field, $Q$ has
+at most one multiple root in that field's algebraic closure,
+and it is double. This holds also in characteristic zero.
+\end{lemma}
+\begin{proof}
+At a root $x$ of multiplicity $j$ of $F$, the left side of
+\eqref{eq:crit} vanishes to order at least $j-1$. The right
+side is a nonzero polynomial of degree at most two.
+A multiple root of $Q$ at $y=2$ or $-2$ would give $j\ge4$.
+At any other $y$ a multiple root gives two distinct inverse
+roots of $F$, each of multiplicity at least two, exhausting
+the available two zeros on the right.
+\end{proof}
+
+For a rational prime $p$ outside
+\begin{equation}\label{eq:bad}
+ \mathcal S=\{p:p\mid\gcd(a,N)\ \text{or}\ p\mid\gcd(a^2-1,N-1)\},
+\end{equation}
+at least one of $U,V_*$ is nonzero modulo $p$.
+Inertia can permute only roots in the same residue class.
+Thus on the roots of $R$ this inertia is trivial or generated
+by a transposition. If $\mathcal S$ is empty these groups
+generate $G$, since the fixed field of their normal closure
+is unramified at every finite prime and hence trivial by
+Minkowski's theorem. A transitive group generated by
+transpositions is symmetric, proving the first assertion of
+Theorem~\ref{th:main}.
+
+For general $\mathcal S$ let $J$ be the subgroup generated by
+\emph{all} transpositions in $G$. Its orbits are the connected
+components of the graph whose edges are these transpositions,
+and $J$ contains the full symmetric group on each component.
+Normality makes the orbits a block system. For one root $y$ write
+\[
+ E_y=\Q(y),\qquad K=L^{G_{\mathcal B}}\subseteq E_y,
+\]
+where $\mathcal B$ is its block and $G_{\mathcal B}$ the setwise
+stabilizer. The field $K$ is totally real of degree the number
+of blocks, unramified outside $\mathcal S$. If $K=\Q$ then
+$G=S_d$.
+
+For a completion $M/\Q_p$ let $\delta(M)$ be the valuation of
+the different, normalized by $v_p(p)=1$. Two useful bounds are
+\begin{equation}\label{eq:diff}
+ \delta(K_w)\le\delta((E_y)_v)\le v_p(Q'(y)),\qquad
+ \delta(M)\le1-1/e+v_p(e),
+\end{equation}
+where $v\mid w$ and $e$ is the ramification index of $M$.
+The first uses transitivity of the different and the derivative
+bound for an integral generator, since the local minimal polynomial
+divides $Q$. The second follows by adjoining a uniformizer over
+the maximal unramified subfield and differentiating its Eisenstein
+polynomial. The derivative terms have distinct valuations modulo
+one. See also \cite[III]{Serre}. We have
+\begin{equation}\label{eq:reldisc}
+ v_p(\disc K)=\sum_{w\mid p}[K_w:\Q_p]\delta(K_w).
+\end{equation}
+
+We record numerical bounds for totally real fields to specify
+the exact input in the argument. For degree $s$ write
+$\RD(K)=|\disc K|^{1/s}$.
+
+\begin{lemma}\label{lem:rd}
+The least discriminants in degrees $2,3,4$ are $5,49,725$,
+respectively. In degree at least five $\RD(K)>6$.
+\end{lemma}
+\begin{proof}
+For degrees two through seven see the table in
+\cite[\S6.1]{PY}. The minima in degrees five through seven
+are $14641,300125,20134393$. For $s\ge8$ take $x=2$ in
+the unconditional Odlyzko bound of \cite[\S6.2]{PY}.
+Here $b=(5+\sqrt{43})/6>1.9$ meets the given condition
+$b\ge1+x\sqrt{(14-\sqrt{128})/34}$. With $\psi=\Gamma'/\Gamma$
+the lower bound for $\log\RD(K)$ is
+\[
+ \log\pi-\psi(1)+\tfrac34\psi'(b/2)
+ -\frac{3+3/b^2+3/(b-1)^2}{s}.
+\]
+It exceeds $\log6$ by $b<2$, $\psi'(b/2)>\pi^2/6$,
+$-\psi(1)>0.57$ and $s\ge8$.
+\end{proof}
+
+\section{The four families at coefficient two}\label{sec:short}
+
+Assume $a=2$. We may take $d\ge3$, since the irreducible cases
+of smaller degree have symmetric group. Now
+\[
+ U=5N-8,\qquad V_*=2(N-1),\qquad
+ \mathcal S\subseteq\{2,3\}.
+\]
+The bad primes are $2$ if $2\mid N$ and $3$ if $3\mid N-1$.
+We work with valuations on $\overline{\Q}_p$ normalized as
+in \eqref{eq:diff}. All the roots of $F$ are units.
+An Eisenstein cluster below means that the monic Hensel factor
+lifting a power of a linear residual factor becomes Eisenstein
+upon translation by a specified lift. This follows as soon as
+the polynomial evaluated there has valuation one and all other
+residual factors are units there. We can pass to a finite
+unramified extension containing the required residue roots and
+their prime-to-$p$ roots-of-unity lifts without changing the
+ramification indices or normalized differents.
+
+\subsection{The prime three}
+
+Suppose $N-1=3^b q$, $b\ge1$ and $3\nmid q$. Then
+\[
+ F\equiv(X+1)(X^q+\sigma)^{3^b}\pmod3 .
+\]
+At a root $\zeta$ of $X^q+\sigma$ other than $\pm1$, lifted
+as a root of unity, $F(\zeta)=3\sigma(1-\zeta)$ has valuation
+one. The corresponding cluster has degree $3^b$ and is totally
+ramified. If $x$ belongs to it, then
+\[
+ v_3(x-\zeta)=v_3(y-\zeta-\zeta^{-1})=1/3^b .
+\]
+In particular the local ramification index for the trace $y$ is
+also $3^b$, by counting roots in its trace cluster. All factors
+on the left of \eqref{eq:der} preceding $Q'$ are units.
+For $b\ge2$, $v_3(U)=1$ and $v_3(V_*)=b$, so $v_3(Q'(y))=1$.
+For $b=1$, the ratio $U/V_*=(5q-1)/(2q)$ reduces to $0$ or
+$-1$. The second is the endpoint $2$ in characteristic three.
+Thus the only possibility for $v_3(Q')>1$ at these roots is
+\begin{equation}\label{eq:four}
+ b=1,\qquad \zeta+\zeta^{-1}\equiv0\pmod3,\qquad
+ \ord(\zeta)=4 .
+\end{equation}
+In this case $v_3(Q')\le 1+1/3$.
+
+If $-1$ is a root of $X^q+\sigma$ then the trace cluster
+over $-2$ has size $(3^b+1)/2$. It is Eisenstein since
+$F(-1)=\pm6$ and $B(-1)$ is a unit. If $1$ is a root then
+$\sigma=-1$, $B$ has one zero there, and the trace cluster
+over $2$ has size $(3^b-1)/2$. For $b\ge2$ it is Eisenstein
+because $F'(1)=4-N$ has valuation one and $B'(1)$ is a unit.
+For $b=1$ it is simple. Both cluster sizes are prime to three.
+Consequently every endpoint place is tame and has normalized
+different strictly below one.
+
+When $N$ is even, $q$ is odd. There is exactly one endpoint
+cluster and \eqref{eq:four} is impossible because a primitive
+fourth root cannot have odd power $\pm1$. In particular
+\begin{equation}\label{eq:three}
+ \delta((E_y)_v)\le 4/3,\qquad
+ \delta((E_y)_v)\le1\quad\text{if }2\mid N .
+\end{equation}
+In this paragraph $3\mid N-1$, so no linear factor has been
+removed from $Q$.
+
+\subsection{The prime two}
+
+Suppose $N=2^h M$, $h\ge1$, $M$ odd. In characteristic two,
+$F=(X^M-1)^{2^h}$. At a residue root $\zeta\ne1$ the trace
+is nonzero. Again the factors preceding $Q'$ in
+\eqref{eq:der} are units. We have $v_2(V_*)=1$. For $h\ge2$,
+$4\mid U$, so $v_2(Q')=1$. For $h=1$ we still have
+$v_2(Q')=1$ unless $\zeta+\zeta^{-1}=1$ in the residue
+field, that is, $\zeta$ has order three. In that event the
+trace cluster has size two, giving $\delta\le3/2$ by
+\eqref{eq:diff}.
+
+At $\zeta=1$ the trace residue is zero. For $h=1$ there is just
+one simple trace root in kind $D$ and none in kind $E$.
+For $h\ge2$ the cluster size is $c=2^{h-1}$ in kind $D$ and
+$c=2^{h-1}-1$ in kind $E$. The respective indices $n=N/2$
+and $n=N/2-1$ are even and odd. Thus $Q(0)=\pm2$ by the
+recurrence. The cluster is Eisenstein, and if $c>1$, then
+$v_2(y)=1/c<1$. We have
+$v_2(1-x^{-2})=v_2(y^2-4)/2=1/c$. Also $v_2(V_*y-U)=1+1/c$,
+so $v_2(Q')\le1$ by \eqref{eq:der}. For $c=1$ the place is
+unramified.
+
+It follows that all normalized differents at two are at most
+$3/2$. They are at most one if $3\nmid N$, and there is
+always at least one place with normalized different at most one
+for $d\ge3$. Indeed the possible difficulty is $h=1$,
+$3\mid M$. For $D$ use the simple zero residue, which is
+unaffected by removing $Y-1$. For $E$ we have $M>3$ by degree
+and can use a primitive $M$th root.
+
+\subsection{Excluding fields of blocks}
+
+Put $s=[K:\Q]$. If the only bad prime is $2$, then
+$\RD(K)\le 2^{3/2}$. Lemma~\ref{lem:rd} leaves $s\le2$.
+The only real quadratic field unramified outside two is
+$\Q(\sqrt2)$, whose unique place over two has normalized
+different $3/2$. The place of $E_y$ with different at most
+one excludes this by \eqref{eq:diff}.
+
+If the only bad prime is $3$, then $\RD(K)\le3^{4/3}$. There is no
+real quadratic field unramified outside three, and
+Lemma~\ref{lem:rd} leaves only $s=3$ besides $s=1$.
+At $s=3$ the discriminant is a power of three between $49$
+and $81$, hence equals $81$. Every place of $E_y$ over three
+must attain the upper bound $4/3$. Thus \eqref{eq:four}
+applies to all roots of $X^q+\sigma$. They are distinct,
+at most two in number, and $q$ is even since $N$ is odd.
+Therefore $q=2,\sigma=+1,b=1$ and $N=7$. This is $Q^V_{3,2}$,
+with discriminant $81$ and group $C_3$.
+
+Finally suppose both primes are bad, so $N$ is even and
+$3\mid N-1$. The normalized differents are at most one
+at both primes, and there is a tame endpoint place over three.
+By \eqref{eq:reldisc},
+\[
+ |\disc K|\le 2^s3^{s-1},\qquad
+ |\disc K|\le 2^{s-1}3^{s-1}\quad(s\text{ odd}).
+\]
+For odd $s$ at least one place above two has odd local degree,
+hence is tame. Lemma~\ref{lem:rd} excludes $s\ge3$, including
+the bounds $36$ and $432$ for $s=3,4$. A real quadratic field
+with these restrictions can only be $\Q(\sqrt3)$, of
+discriminant $12$.
+
+Suppose $K=\Q(\sqrt3)$. Every place in $E_y$ over two or three
+must have even ramification index. The nonendpoint clusters
+over three have odd index $3^b$, so $q=1$ and
+$N=3^b+1$. At two, the normalized different of $K$ is one,
+the exact upper bound for $E_y$. Thus $E_y/K$ is unramified
+at two by transitivity of the different. Every place over two
+has absolute ramification index exactly two.
+
+If $b$ is odd, then $N=4M$ with $M$ odd. The degree
+$(3^b-1)/2$ in kind $E$ is odd, which leaves only kind $D$.
+Here $M>1$ by $d\ge3$. Take a primitive $M$th root $\zeta$
+in an unramified extension at two. We have
+\[
+ F(\zeta)=2(1-\zeta-\zeta^{-1})
+\]
+of valuation one since $3\nmid M$. The cluster over $\zeta$
+has degree four and is Eisenstein. The trace map is unramified
+at this residue, giving index four, a contradiction.
+
+If $b$ is even, then $N=2M$ with $M$ odd. Kind $D$ has odd
+degree, so only $E$ remains. Take a primitive $M$th root
+$\zeta$ as before and choose $x=\zeta(1+u)$ above it.
+Write $y_0=\zeta+\zeta^{-1}$. Now
+$F(\zeta)=-2(\zeta^{-1}-\zeta)$ has valuation one, and the
+cluster is Eisenstein quadratic, so $v_2(u)=1/2$.
+Since $X^2-yX+1$ has distinct residue roots, after adjoining
+unramified scalars the trace and reciprocal root generate
+the same local field by Hensel lifting. This field must
+contain $\sqrt3$. Over a sufficiently large finite unramified
+extension it is therefore generated by $w=1+\sqrt3$, where
+$w^2=2+2w$ is Eisenstein in the sense that $w$ is a root of
+$Z^2-2Z-2$. Thus $u\equiv c w\bmod 2$ with $c$ an
+unramified unit, since $1,w$ form an integral basis.
+
+Substituting $x$ into $F=x^{2M}-1-2(x^{2M-1}-x)$ gives
+\[
+ u^2\equiv 2y_0+2(1+y_0)u\pmod4 .
+\]
+Indeed the quadratic coefficient is odd, the cubic coefficient
+is even, and terms of order at least four vanish modulo four.
+Also $u^2\equiv 2c^2(1+w)\bmod4$. Comparing coefficients of
+$1,w$ after division by two yields in the residue field
+\[
+ c^2=y_0=c(1+y_0),\qquad y_0^2+y_0+1=0 .
+\]
+Hence $\zeta^4+\zeta^3+\zeta^2+\zeta+1=0$ modulo two. This
+forces $M=5$, so $N=10$ and $n=4$. The quartic $Q^E_{4,2}$
+has discriminant $4752$ and cubic resolvent
+$(Z+4)(Z^2-Z-8)$. The test in Section~\ref{sec:small} gives
+$D_8$ since the quadratic block field has discriminant $12$
+and $4752/12=396$ is nonsquare. This proves
+Theorem~\ref{th:two} in all cases.
+\hfill$\square$
+
+\section{A uniform bound for the large coefficients}\label{sec:runge}
+Here $n\ge5$. The following integers depend only on $n$:
+\begin{equation}\label{eq:bound}
+\begin{aligned}
+ M&=8n,\qquad l=M+n-1,\qquad r=(n-1)(l+1),\\
+ J_0&=n(n-1)/2,\qquad R_0=(40n^2)^n,\qquad V_0=n!\,3^{J_0},\\
+ A_0&=n2^n V_0\big((4n)^{2n}R_0\big)^l,\\
+ B_n&=2(r+1)r!\,A_0^r V_0 R_0^{l+1}.
+\end{aligned}
+\end{equation}
+The formula gives $\log B_n=O(n^4\log n)$.
+We prove the bound in Theorem~\ref{th:main} by constructing
+integer-valued auxiliary functions. The number of roots in a
+subgroup resolvent can be as large as $n!$. Bounding the
+coefficients of that resolvent would be costly. We use only
+$r$ linear conditions at one point of the quotient curve and
+its conjugates to control the heights.
+
+\subsection{The ordered roots above the affine line}
+
+Write $f=P_n$, $g=P_{n-1}$ and replace $a$ by an indeterminate
+$T$. The rational map $Y\mapsto f(Y)/g(Y)$ has $n$ distinct
+simple poles, including infinity. By Lemma~\ref{lem:good} each
+finite branch value has exactly one simple ramification. Indeed,
+$U,V_*$ never vanish together in characteristic zero. The
+connected degree-$n$ cover therefore has geometric monodromy
+$S_n$, since it is generated by these transpositions. The
+arithmetic group over $\Q(T)$ is also $S_n$. There are
+$2n-2$ simple branch values by Riemann--Hurwitz.
+
+Let $X$ denote the smooth projective curve of the splitting
+field of $f-Tg$, with ordered roots $y_i$. We recall a
+property of its affine ring, giving details to control pole
+orders. The monomials
+\[
+ m_{\vec j}=\prod_{i=1}^n y_i^{j_i},
+       \qquad 0\le j_i\le n-i ,
+\]
+are a basis of the functions regular above the affine $T$-line
+as a free module over $\Q[T]$. Indeed, successively choose each
+root from the monic polynomial after dividing out the previous
+linear factors. The resulting ordered-root algebra is free in
+the displayed basis and its generic fiber is the splitting field
+by the group order. It is normal. To see this, pass to the
+completed local base at a finite geometric value. At an
+unbranched value the roots lift as distinct power series. At a
+branch value the $n-2$ simple roots lift, and the remaining
+quadratic has discriminant of valuation one. The latter fact
+follows by differentiating with respect to $T$ at the double root,
+where $-g$ is nonzero, or by completing the square in this
+quadratic. The ordered-root algebra thus completes to a product
+of power series rings, adjoining a square root of a uniformizer
+at the double pair. These rings are regular, proving normality
+and hence the basis assertion.
+
+Moreover a function with pole order at most $M$ at each point
+over infinity and regular elsewhere has an expansion in the
+displayed basis with coefficients of degree at most $M$ in $T$.
+For large $|T|$ one root is asymptotic to $T$ and the others
+tend to the distinct roots of $g$. Recover the monomial
+coefficients from the values at all $n!$ orderings by successive
+Lagrange interpolation. First hold the first $n-2$ entries fixed
+and interpolate in the penultimate entry at the two remaining
+roots. Then fix the first $n-3$ entries, interpolate the
+resulting coefficients at the three remaining roots, and
+continue. Every Lagrange basis polynomial for any such subset
+has bounded coefficients as $T\to\infty$. In a term with
+bounded interpolation node the only unbounded numerator factor
+is compensated by its own unbounded denominator. For the large
+interpolation node all numerator factors have bounded
+coefficients. Consequently the recovered polynomial coefficients
+are $O(|T|^M)$, proving the assertion.
+
+\subsection{A linear system with no common finite zero}
+
+Let $H\le S_n$ be transitive and not contain $A_n$, and let
+$X_H=X/H$. Put $m=[S_n:H]$ and let $\gamma$ be the genus of
+$X_H$. The action of inertia at every branch value on the $m$
+cosets is an involution or the identity. Riemann--Hurwitz gives
+\begin{equation}\label{eq:genus}
+ 2\gamma-2\le-2m+(2n-2)m/2=(n-3)m .
+\end{equation}
+At infinity all the sheets are unramified. The field of
+definition of any ordered point at infinity is contained in
+$K_0=\Q(\zeta_h+\zeta_h^{-1})$, where one can take
+\[
+ h=4(n-1),\quad 2n,\quad 2(2n-1),\quad 2n-1
+ \quad\text{for }D,E,V,W,\ \text{respectively}.
+\]
+Indeed these numbers give the orders needed for the roots of $g$
+by \eqref{eq:table} at $a=0$. The finite branches at infinity
+lift from those simple roots and the remaining branch follows by
+the sum of the roots. In every case $e=[K_0:\Q]\le n-1$.
+
+Choose any point of $X_H$ above infinity and let $\mathcal O$
+be its orbit over $\Q$ of size $e'\le e$. Let $D_\infty$ be the
+sum of the $m$ points above infinity and set
+\[
+ \mathcal D=M D_\infty-(M+1)\sum_{P\in\mathcal O} P .
+\]
+We claim $\deg\mathcal D\ge2\gamma$. First $m\ge n$ since a
+coset action of degree less than $n$ cannot be faithful, and
+a nontrivial normal subgroup of $S_n$ contains $A_n$ for $n\ge5$.
+For $5\le n\le9$, $m-e'\ge m/n$ suffices by \eqref{eq:genus}.
+For $n\ge10$ we have $m\ge2(n-1)$. In the primitive case this is
+Bochert's bound $m\ge\lfloor(n+1)/2\rfloor!$ \cite[\S3]{Praeger}.
+If $H$ preserves blocks of size $b\ge3$ then $m$ is at least
+the number of such partitions, hence at least
+$\binom{n-1}{b-1}\ge\binom{n-1}2$, by selecting the block of
+one letter. At $b=2$ the count is at least $(n-1)(n-3)$.
+Thus $m-e'\ge m/2$ in this range. In both ranges
+$M(m-e')-e'\ge(n-3)m+2$ as claimed.
+
+We will also use this argument with $H=A_n$ when $\disc g$
+is square. Here $m=2$ and $e'=1$, since the Galois action on
+the bounded roots at infinity is even and the large root is
+fixed. The same degree inequality holds.
+
+By Riemann--Roch \cite[IV, \S1]{Hart}, the space
+$\mathcal L(\mathcal D)$ has no base point. Indeed over the
+algebraic closure the dimension drops by one after subtracting
+any single point, since both divisors have degree greater than
+$2\gamma-2$. Rational sections span after this scalar extension
+since the divisor is rational. In particular there is no
+common zero of these sections at finite points.
+
+We now give a system of linear equations over $\Q$ recovering
+all these sections. Sum each monomial $m_{\vec j}$ over
+$H$ to obtain $w_{\vec j}$, using all elements even if
+values repeat. The monomial basis and the pole-order assertion
+above, followed by averaging over $H$, show that every section
+is a linear combination of the functions
+\begin{equation}\label{eq:spanning}
+ T^k w_{\vec j},\qquad 0\le k\le M .
+\end{equation}
+Some combinations may have poles of order as high as $l$,
+but none higher since only one root is unbounded and its exponent
+is at most $n-1$. Put $s=1/T$ and, at any ordering above the
+chosen point of $X_H$, require the coefficients of
+$s^0,\ldots,s^l$ in $s^l$ times the combination to vanish.
+For rational coefficients, these conditions imply vanishing at
+every point of $\mathcal O$. The image of their solution space contains
+$\mathcal L(\mathcal D)$ and consists of functions vanishing
+at the chosen point. No restriction is needed on the remaining
+points at infinity for the no-common-zero conclusion at finite
+points. Since these Taylor coefficients lie in $K_0$, there are
+at most $e(l+1)\le r$ rational rows.
+
+\subsection{Heights of sections}
+
+Let $\xi$ run through the roots of $g$. Distinct $\xi$ are at
+distance at least $1/n^2$. Indeed they are $2\cos\theta$
+for distinct angles in $[0,\pi]$ differing by at least $2\pi/h$.
+The product formula for a difference of cosines gives the lower
+bound $4\sin^2(\pi/h)\ge16/h^2$.
+On $|Y-\xi|=1/(4n^2)$ we have
+\[
+ |g(Y)|\ge (4n^2)^{1-n},\qquad |f(Y)|\le 5^n ,
+\]
+because all roots of $f$ lie in $(-2,2)$. Thus the bounded roots
+of $g-sf$ lift holomorphically on $|s|\le R_0^{-1}$ by
+Rouch\'e's theorem and have absolute value less than three.
+The remaining root multiplied by $s$ has absolute value at most
+two by the root sum. Each function in \eqref{eq:spanning}
+multiplied by $s^l$ is therefore holomorphic there of absolute
+value at most $V_0$.
+
+For $D_0=|\disc g|$ we have $1\le D_0\le(4n)^n$ by Hadamard's
+inequality applied to the Vandermonde determinant with its power
+columns replaced by $1,D_1,\ldots,D_{n-2}$, all bounded by two.
+If $Y(s)$ lifts $\xi$, then
+\[
+ D_0^{\,2j-1}[s^j]Y(s)\ \text{is integral}\qquad (j\ge1).
+\]
+Indeed $D_0/g'(\xi)$ is integral. In $g(Y)=sf(Y)$ the
+coefficient at $j$ is recovered by dividing by $g'(\xi)$.
+For a term containing $b\ge2$ positive-order coefficients of
+total order $j$ the denominator before this division divides
+$D_0^{2j-b}$ by induction. The terms on the right have total
+order $j-1$ before the shift by $s$. This proves the claim,
+including $j=1$. The sum formula gives the same denominator
+bound $D_0^{2j}$ at order $j$ for the large root multiplied by
+$s$. Thus multiplying all the rows by $D_0^{2l}$ clears
+denominators in the ring of integers of $K_0$.
+
+With $\eta=\zeta_h+\zeta_h^{-1}$, take traces after multiplication
+by $\eta^i$, $0\le i<e$, to obtain rational integer rows.
+The trace pairing is nonsingular, so this is equivalent.
+Cauchy's estimate for all embeddings gives entries of absolute
+value at most $A_0$. For a matrix of rank $r'\le r$, choose
+$r'$ independent rows and pivot columns. For each remaining
+column, solve using these pivots and clear the determinant.
+The resulting spanning vectors of the rational kernel have
+support at most $r+1$ and entries at most $r!\, A_0^r$ in
+absolute value. This also covers rank zero.
+
+\begin{proof}[Proof of the large-coefficient assertion]
+Order the branches at $T=a>B_n$, and suppose the specialized
+group is $H$ as above, in this ordering. Take the orbit
+$\mathcal O$ corresponding to the same ordering at infinity.
+For every spanning vector just constructed, let $Z$ be the
+associated linear combination of \eqref{eq:spanning}. At $T=a$
+its value is an algebraic integer fixed by the specialized
+Galois group, hence a rational integer. The function $s^l Z$
+on the chosen branch has a zero of order at least $l+1$ at
+zero. On $|s|=1/R_0$ its absolute value is at most
+$(r+1)r!A_0^r V_0$. Applying the maximum principle after
+dividing by $s^{l+1}$ gives
+\[
+ |Z(a)|\le (r+1)r!A_0^r V_0 R_0^{l+1}/a<1.
+\]
+All these values vanish. Their rational span contains
+$\mathcal L(\mathcal D)$, contradicting the absence of a common
+finite zero. Hence $G$ contains $A_n$, and if $\disc g$ is
+square, $G$ cannot be $A_n$ either. The sign of the Vandermonde
+gives the discriminant test.
+\end{proof}
+
+\section{Small degrees}\label{sec:small}
+
+For the irreducible trace polynomial $R$, $d\le2$ gives $S_d$.
+For $d=3$ the group is $A_3$ or $S_3$ according as $\Delta$
+is or is not a rational square. For $d=4$ write
+\[
+ R=Y^4+b_1Y^3+b_2Y^2+b_3Y+b_4
+\]
+and use the cubic
+\[
+ Z^3-b_2 Z^2+(b_1 b_3-4b_4) Z+
+ 4b_2 b_4-b_1^2 b_4-b_3^2 .
+\]
+Its three roots are the values $y_1 y_2+y_3 y_4$ for the
+three partitions into two pairs, as expansion shows. They
+are distinct since their differences are products of
+differences of distinct roots.
+If there are no integer roots, transitivity on the four roots
+and on the three partitions forces $A_4$ or $S_4$ by order,
+distinguished by $\Delta$. If all three are integral the group
+is the transitive Klein four group. Otherwise let $z$ be the
+unique integer root and put
+\[
+ q=b_1^2-4(b_2-z),\qquad
+ u=\begin{cases}q&q\ne0,\\ z^2-4b_4&q=0.\end{cases}
+\]
+The group is cyclic of order four if $\Delta/u$ is a square
+and $D_8$ otherwise.
+
+Indeed the difference of the two pair sums has square $q$ and
+that of the two pair products has square $z^2-4b_4$. At least
+one difference is nonzero, and the character exchanging the
+two pairs is that of $\sqrt u$. The group is transitive in
+the order-eight stabilizer of the partition and acts
+nontrivially on the other two partitions. This leaves $C_4$
+and $D_8$ since the transitive Klein four group fixes all
+three partitions. In $C_4$ the sign equals the exchange character,
+whereas $D_8$ contains an odd permutation fixing both pairs
+individually.
+
+\section{An exact integer test inside the bound}\label{sec:test}
+
+Here is a uniform rule completing the determination for every
+integer in the finite range of Theorem~\ref{th:main}. It also
+computes the radical character in Theorem~\ref{th:salem}.
+The underlying elementary observation applies to any monic
+separable polynomial in $\Z[Y]$ with all roots real. The test
+uses the specified input itself and needs no splitting field.
+The dimension of the polynomial calculations grows rapidly,
+so it is primarily a finite classification criterion.
+
+Take $n\ge2$. Order the roots of $R$ as $y_1<\cdots<y_d$. Use $d$ independent
+variables $Z_i$ and define
+\[
+ \mathcal A=\Q[Z_1,\ldots,Z_d]/(R(Z_1),\ldots,R(Z_d)),
+ \qquad D_*=(-1)^{d(d-1)/2}\Delta .
+\]
+We always use representatives of degree $<d$ in each variable.
+For a permutation $\pi$ put
+\[
+ B_\pi(\mathbf Z)=\prod_{i=1}^d
+       \prod_{j\ne\pi(i)}(Z_i-y_j).
+\]
+Take the following finite steps for each transitive subgroup
+$H$ of $S_d$, with letters labelled as above. One may enumerate
+all subsets containing the identity closed under products and
+then keep the transitive ones.
+\begin{enumerate}
+\item Set $U=|a|+4$, $J=d(d-1)$, $L_0=d^d U^J$,
+$\epsilon=1/(8L_0)$. Obtain a rational approximation to every
+coefficient of $A_H=\sum_{\pi\in H}B_\pi$ with error
+$<\epsilon/4$, by the rule below. Reject $H$ if a coefficient
+approximation has distance greater than $\epsilon/2$ from
+the nearest integer. Otherwise round each to obtain $A$.
+\item Keep $H$ exactly when
+\begin{equation}\label{eq:test}
+ A(A-D_*)=0\quad\text{in }\mathcal A.
+\end{equation}
+This uses only polynomial remainders by monic integer polynomials.
+\end{enumerate}
+The answer for $G$ is the unique smallest retained subgroup,
+equivalently their intersection.
+
+\begin{proof}
+The conjugates of the array $B_\pi$ under $g\in G$ are
+$B_{g\pi}$. Its value on a tuple of roots is zero unless
+the tuple is exactly $(y_{\pi(1)},\ldots,y_{\pi(d)})$, where
+its value is $\prod_i R'(y_i)=D_*$. Hence $G\le H$ implies
+that $A_H$ has rational integer coefficients and satisfies
+\eqref{eq:test}. Conversely if $H$ is retained, then on every
+tuple the approximation error of the rounded polynomial $A$
+from $A_H$ is less than $\epsilon L_0<1/2$, since all roots
+have absolute value $<U$ by the tridiagonal description.
+Equation \eqref{eq:test} restricts the values of $A$ to
+$0,D_*$. Hence they agree with those of $A_H$ on the entire
+grid. Interpolation gives $A=A_H$, and rationality therefore
+forces $gH=H$ for every $g\in G$. This is equivalent to
+$G\le H$.
+\end{proof}
+
+For the additional character test let $d$ be odd and $C>0$.
+For every homomorphism $\chi:G\to\{\pm1\}$ use the same
+coefficient test, now on
+\[
+ W_\chi=\sqrt C\sum_{\pi\in G}\chi(\pi) B_\pi
+\]
+with the positive real square root. For its rounded polynomial
+$W$ require
+\[
+ W^2=C D_* A_G\quad\text{in }\mathcal A.
+\]
+Indeed the designated values are $0,\pm D_*\sqrt C$, separated
+by at least one, and the same error argument proves exactness
+of the rounded polynomial when retained. Rationality of
+$W_\chi$ is equivalent to
+$g(\sqrt C)=\chi(g|_L)\sqrt C$ for every automorphism of
+$L(\sqrt C)/\Q$, by the permutation of the $B_\pi$. Thus a
+character passes precisely if $\sqrt C\in L$ and it is the
+character needed. If none passes the sign kernel is full.
+
+\paragraph{Explicit precision.}
+The approximations can always be made by rational bisection.
+For example take
+\[
+ M_0=(J+2)d!\,2^J(U+3)^{J+2d+1},\qquad
+ 0<\eta<\epsilon/(4M_0).
+\]
+Isolate and approximate each $y_i$ and, if needed, $\sqrt C$
+to absolute error at most $\eta$. The positive square root
+is at most $(U+2)^d$ by the product formula. Each coefficient
+uses at most $d!2^J$ products of at most $J$ root factors,
+possibly with one more factor $\sqrt C$. Telescoping one
+product a factor at a time gives total error at most
+$M_0\eta$. Real roots can be isolated with Sturm counts using
+the signs of the tridiagonal recurrence, or the usual signed
+remainder sequence for $R$. The separation needed also costs
+only polynomial bit precision, since $\Delta$ is a nonzero
+integer and all root differences are at most $2U$. Thus
+distinct roots are separated by at least
+$(2U)^{1-d(d-1)/2}$ when $d\ge2$. Taking the largest dyadic
+power below the indicated tolerance uses
+$O(d^2\log(U+3)+d\log(d+1))$ fractional bits.
+
+\paragraph{A dihedral quintic at a larger coefficient.}
+At $P=W,n=5,a=11$ the polynomial is
+\[
+ R=Y^5-10Y^4-15Y^3+30Y^2+25Y-10.
+\]
+For an undirected Hamilton cycle $A$ on the five labels put
+$z_A=\sum_{\{i,j\}\in A}y_i y_j$. The twelve values give
+\begin{align*}
+ \prod_A (Z-z_A)
+ &= (Z-20)(Z+35)\\
+ &\quad{}\cdot(Z^5+10Z^4-400Z^3-4375Z^2+19000Z+193500)\\
+ &\quad{}\cdot(Z^5+65Z^4+1250Z^3+6625Z^2-1625Z-21000).
+\end{align*}
+For a short verification let $p_i=\sum_j y_j^i$, with $p_0=5$,
+computed by Newton's identities. For a list of exponents define
+$T(\varnothing)=1$ and
+\[
+ T(a_1,\ldots,a_j)
+ =p_{a_j} T(a_1,\ldots,a_{j-1})
+ -\sum_{i<j} T(a_1,\ldots,a_i+a_j,\ldots,a_{j-1}).
+\]
+This sums the monomials over ordered distinct labels.
+For $k=1,\ldots,12$, the power sum of the $z_A$ is
+\[
+ \frac1{10}\sum_{u_1+\cdots+u_5=k}
+ \binom{k}{u_1,\ldots,u_5}
+ T(u_5+u_1,u_1+u_2,u_2+u_3,u_3+u_4,u_4+u_5),
+\]
+summing over nonnegative integers. This is just the expansion
+on ordered cycles, each counted ten times. Newton's identities
+now give the displayed product. The file
+\texttt{adjacent\_checks.py} reproduces this integer calculation.
+The value $20$ occurs just once, so $G$ preserves a pentagon.
+The factorization modulo three is
+$(Y-1)(Y^2-Y-1)(Y^2+Y-1)$ with both quadratics irreducible
+and distinct. This supplies an involution. By transitivity the
+group is the full dihedral group of order ten.
+
+\begin{thebibliography}{99}
+\bibitem{Atlas}
+K.-H. Nguyen-Dang,
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-further-families/integer-adjacent-chebyshev.html}{Every integer parameter in the four quasi-orthogonal Chebyshev families}
+and the companion
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/407ad84bc6797a417325f6e11dce5ca79e770cc5/content/named-updates/2026-12-11-further-families/integer-salem-boyd.html}{integer-seed Salem--Boyd theorem},
+\emph{Polynomial Arithmetic Atlas}, 11 December 2026.
+\bibitem{DLMF}
+NIST, \href{https://dlmf.nist.gov/18.5}{Digital Library of Mathematical Functions},
+\S18.5(i), equations 18.5.1--18.5.4.
+\bibitem{MS}
+J. McKee and C. Smyth, \href{https://arxiv.org/abs/2605.19013}{Short Salem polynomials},
+arXiv:2605.19013, 2026.
+\bibitem{CM}
+C. Christopoulos and J. McKee,
+\href{https://doi.org/10.1017/S0305004109990284}{Galois theory of Salem polynomials},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{148} (2010), 47--54.
+\bibitem{Muller}
+P. M\"uller, \href{https://doi.org/10.5802/aif.1907}{Finiteness results for Hilbert's irreducibility theorem},
+\emph{Ann. Inst. Fourier} \textbf{52} (2002), 983--1015.
+\bibitem{KS}
+D. Krumm and N. Sutherland,
+\href{https://doi.org/10.1016/j.jsc.2019.11.003}{Galois groups over rational function fields and explicit Hilbert irreducibility},
+\emph{J. Symbolic Comput.} \textbf{103} (2021), 108--126.
+\bibitem{BP}
+Y. Bilu and P. Parent, \href{https://doi.org/10.1093/imrn/rnq141}{Runge's method and modular curves},
+\emph{Int. Math. Res. Not.} \textbf{2011} (2011), 1997--2027.
+\bibitem{Serre}
+J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67,
+Springer, 1979.
+\bibitem{PY}
+G. Prasad and S.-K. Yeung,
+\href{https://arxiv.org/abs/math/0512115}{Fake projective planes},
+\emph{Invent. Math.} \textbf{168} (2007), 321--370.
+Section numbers refer to the revised arXiv version incorporating
+the 2010 addendum.
+\bibitem{Praeger}
+C. E. Praeger,
+\href{https://doi.org/10.1017/S0004972700021080}{Finite simple groups and finite primitive permutation groups},
+\emph{Bull. Austral. Math. Soc.} \textbf{28} (1983), 355--365.
+\bibitem{Hart}
+R. Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in
+Mathematics 52, Springer, 1977.
+\end{thebibliography}
+
+\end{document}

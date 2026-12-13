@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\HH}{\mathcal H}
+\title{Every shifted power of the quadratic Wall polynomial\\
+at every nonzero complex base}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the full geometric and arithmetic groups, constants,
+and geometric factorization of every affine spectral power and
+parameter power of the quadratic Wall polynomial at every nonzero
+complex base. The generic case has exactly two exceptional spectral
+shifts. Bases $-1$, $-3$, and $1$ have complete separate tables.
+At $q=-3$ a shifted even power splits into exactly two irreducible
+factors; its joint group and arithmetic descent are determined.
+The seed degree is two but the total degree and parameter power
+are unbounded. The proof uses a rational conic, exact Kummer
+intersections, and explicit arithmetic upper bounds.
+\end{abstract}
+
+\section{Definition and the generic table}
+The monic canceled Wall polynomial in degree two is
+\[
+ W_2(Y,a;q)=(Y-1)(Y-q)+q^2(q+1)a(Y-1)+q^4a^2.\tag{1.1}
+\]
+For ordinary admissible bases this is
+$q(aq;q)_2p_2(Y;a\mid q)$, with standard Wall notation
+\cite[Section 3.20]{KS}. Formula (1.1) defines its canonical
+coefficientwise continuation at all complex bases. Fix
+\[
+ P(X,t)=W_2(AX^d+B,Dt^s;q),\quad
+ q,A,D\ne0,\quad B\in\C,\quad d,s\ge1.\tag{1.2}
+\]
+Negative nonzero parameter exponents reduce to this case by
+$t\mapsto t^{-1}$. For $h\mid d$, let
+\[
+ \HH_d(h)=\{(v_1,v_2)\in(\Z/d\Z)^2:
+                     v_1+v_2\equiv0\pmod h\}.\tag{1.3}
+\]
+The group $S_2$ exchanges the two coordinates.
+
+\begin{theorem}[All nonexceptional bases]\label{thm:generic}
+Suppose $q\notin\{0,1,-1,-3\}$ and put
+\[
+ B_*=(q-1)/(q+3).
+\]
+Then every polynomial (1.2) is irreducible over $\C(t)$, with
+\[
+ \boxed{G_{\rm geom}=\HH_d(h)\rtimes S_2,\qquad
+ |G_{\rm geom}|=2d^2/h,}\tag{1.4}
+\]
+where the complete table is
+\[
+ h=\begin{cases}
+ \gcd(d,2s),&B=1,\\
+ \gcd(d,2),&B=B_*,\\
+ 1,&B\notin\{1,B_*\}.
+ \end{cases}\tag{1.5}
+\]
+The two exceptional shifts are distinct.
+
+Let $k\subseteq\C$ contain $q,A,B,D$. In the generic-shift case
+the exact constants are $K=k(\zeta_d)$. In the two exceptional
+cases they are
+\[
+ K=k(\zeta_d,\eta),\qquad \eta^h=c,\qquad
+ c=\begin{cases}q^4D^2/A^2,&B=1,\\q^4/A^2,&B=B_*.
+ \end{cases}\tag{1.6}
+\]
+At $B=B_*$ this equals $k(\zeta_d)$, since $h\le2$ and $c$ is
+a square in $k$. For $\tau\in\Gal(K/k)$ write
+$\tau(\zeta_d)=\zeta_d^u$. The complete arithmetic root action is
+\[
+ (i,j)\longmapsto(\pi(i),uj+v_i),\quad
+ i\in\{1,2\},\quad j\in\Z/d\Z,\quad\pi\in S_2,\tag{1.7}
+\]
+with the sole extra condition
+\[
+ \zeta_h^{v_1+v_2}=\tau(\eta)/\eta\tag{1.8}
+\]
+at exceptional shifts, and no condition at generic shifts.
+Every displayed permutation occurs. The arithmetic order is
+$2d^2[K:k]/h$.
+\end{theorem}
+
+\section{The two remaining distinct-root bases}
+\begin{theorem}[The base $q=-1$]\label{thm:minusone}
+Here $W_2(Y,a;-1)=Y^2+a^2-1$. All polynomials (1.2) are
+irreducible over $\C(t)$, with the complete table
+\[
+\begin{array}{c|c|c}
+ B&G_{\rm geom}&\text{exact arithmetic constants}\\\hline
+ 0&C_{2d}&k(\zeta_{2d})\\
+ B\notin\{0,1,-1\}&C_d\wr S_2&k(\zeta_d)\\
+ B=1\text{ or }-1&\HH_d(h)\rtimes S_2&k(\zeta_d,\eta)
+\end{array}\tag{2.1}
+\]
+In the last row $h=\gcd(d,2s)$ and $\eta^h=D^2/A^2$; the
+arithmetic action is (1.7)--(1.8). In the middle row it is the
+unrestricted semilinear wreath action (1.7). In the first row
+it is the full affine action $j\mapsto uj+v$ on $\Z/(2d)\Z$,
+where $u$ is the cyclotomic action of
+$\Gal(k(\zeta_{2d})/k)$ and $v$ is arbitrary.
+\end{theorem}
+
+\begin{theorem}[The parabolic base $q=-3$]\label{thm:parabolic}
+If $B\ne1$, (1.2) is irreducible with geometric group
+$C_d\wr S_2$, exact constants $k(\zeta_d)$, and unrestricted
+semilinear arithmetic action (1.7).
+If $B=1$ and $d$ is odd, put $h=\gcd(d,s)$. The polynomial is
+irreducible, its geometric group is $\HH_d(h)\rtimes S_2$,
+its exact constants are
+\[
+ K=k(\zeta_d,\eta),\qquad\eta^h=81D^2/A^2,\tag{2.2}
+\]
+and its arithmetic action is (1.7)--(1.8).
+
+If $B=1$ and $d=2e$ is even, put $g=\gcd(e,s)$ and
+$\rho^2=-A$. The complete geometric factorization is
+\[
+ \boxed{P=(AX^{2e}-9Dt^s-2\rho X^e)
+             (AX^{2e}-9Dt^s+2\rho X^e).}\tag{2.3}
+\]
+Both factors are irreducible of degree $2e$ over $\C(t)$.
+The group of their joint splitting field is
+\[
+ \boxed{G_{\rm geom}=\HH_e(g)\rtimes S_2,
+              \qquad |G_{\rm geom}|=2e^2/g,}\tag{2.4}
+\]
+in an action on $4e$ roots with exactly two orbits. Its exact
+arithmetic constants are
+\[
+ K=k(\zeta_{2e},\rho,\eta),\qquad \eta^g=-9D/A.\tag{2.5}
+\]
+Here is the full arithmetic action, which also specifies the
+intersection of the factor splitting fields. Label roots
+$(i,j)$ with $i\in\{1,2\}$, $j\in\Z/(2e)\Z$. For
+$\tau\in\Gal(K/k)$ put $\tau(\zeta_{2e})=\zeta_{2e}^u$ and
+$\tau(\rho)/\rho=(-1)^\epsilon$. All permutations are
+\[
+ (i,j)\longmapsto(\pi(i),uj+v_i),\qquad\pi\in S_2,\tag{2.6}
+\]
+subject precisely to
+\[
+ v_1\equiv v_2\equiv\epsilon\pmod2,
+ \qquad \zeta_{2g}^{v_1+v_2}=\tau(\eta)/\eta.\tag{2.7}
+\]
+The arithmetic order is $2e^2[K:k]/g$. Over $k(t)$ the
+polynomial has two irreducible factors (2.3) if $-A$ is a
+square in $k$, and is irreducible otherwise.
+\end{theorem}
+
+\section{Conic calculation and generic-base proof}
+Put $r=q^2(q+1)$ and $c=q^4$. The seed discriminant is
+\[
+ \Delta(a)=(q-1)\{q^4(q+3)a^2-2q^2(q+1)a+q-1\}.\tag{3.1}
+\]
+For $q\notin\{0,1,-3\}$ it has two distinct nonzero roots,
+since its discriminant in $a$ is $16q^4(q-1)^2$.
+The splitting field $L_0/\C(a)$ is quadratic. Put
+$z=(Y_1-1)/a$. Direct substitution gives
+\[
+ a=\frac{(q-1)z}{z^2+rz+c},\quad
+ Y_1=1+az,\quad Y_2=1+ac/z,\tag{3.2}
+\]
+so $L_0=\C(z)$, with involution $z\mapsto c/z$.
+At the generic bases of Theorem~\ref{thm:generic}, the denominator
+has two distinct nonzero roots. Thus $a$ has simple zeros at
+$z=0,\infty$, simple poles at those two denominator roots, and
+the seed is unramified over $a=\infty$ with two distinct nonzero
+linear slopes in $a$.
+For $\alpha_i=(Y_i-B)/A$, the norm is
+\begin{align}
+ A^2\alpha_1\alpha_2=N_B(a)
+ &=c a^2+r(B-1)a+(B-1)(B-q),\tag{3.3}\\
+ \operatorname{disc}_aN_B
+ &=q^4(q-1)(q+3)(B-1)(B-B_*).\tag{3.4}
+\end{align}
+At the exceptional shifts,
+\[
+ N_1(a)=q^4a^2,\qquad
+ N_{B_*}(a)=q^4(a-a_*)^2,\quad
+ a_*=\frac{2(q+1)}{q^2(q+3)}.\tag{3.5}
+\]
+They satisfy $\Delta(0)=\Delta(a_*)=(q-1)^2\ne0$.
+Also $a_*\ne0$ and $B_*\notin\{1,q\}$ under the generic-base
+hypotheses.
+
+\begin{lemma}[Before a parameter power]\label{lem:before}
+Let $M_0$ split $W_2(AX^d+B,a;q)$ over $\C(a)$, at a generic
+base. Its group is $C_d\wr S_2$ if $B\notin\{1,B_*\}$,
+and $\HH_d(\gcd(d,2))\rtimes S_2$ otherwise.
+\end{lemma}
+\begin{proof}
+For a generic shift, $N_B$ has two distinct zeros. They cannot
+both be seed branch values: the repeated seed values are
+$(q+1)(1-q^2a)/2$ at the two distinct branch parameters,
+and these are distinct because $q+1\ne0$. At least one norm
+zero is therefore unramified in $L_0$. Above it, $\alpha_1$
+and $\alpha_2$ have separate simple zeros. The two independent
+local Eisenstein valuations give radical degree $d^2$ over
+$L_0$, hence the full wreath group.
+For an exceptional shift, $\alpha_i$ has a zero of order two
+at one of the two distinct places over the norm zero, while the
+other radical is a unit there. Each has simple poles at both
+places over infinity. Thus adjoining $\beta_1^d=\alpha_1$ has
+degree $d$. At the zero of $\alpha_2$, this first extension is
+locally split, and adjoining $\beta_2$ has ramification degree
+$d/g$, where $g=\gcd(d,2)$. The norm square in (3.5) gives the
+matching upper bound $d/g$ for the second degree: for even $d$,
+$(\beta_1\beta_2)^{d/2}$ is already in $L_0$. Hence the exact
+radical degree is $d^2/g$. The product relation imposes
+$v_1+v_2\equiv0\pmod g$, is preserved by exchange of the
+two radicals, and the degree count fills this whole upper bound.
+\end{proof}
+
+\begin{lemma}[Parameter powers]\label{lem:powers}
+The substitution $a=Dt^s$ changes the value of $h$ only at
+$B=1$, where it becomes $\gcd(d,2s)$.
+\end{lemma}
+\begin{proof}
+The seed remains quadratic because $\Delta(Dt^s)$ has $2s$
+simple nonzero zeros. At $B=1$, the two radicals on (3.2) are
+\[
+ \alpha_1=\frac{(q-1)z^2}{A(z^2+rz+c)},\qquad
+ \alpha_2=\frac{c(q-1)}{A(z^2+rz+c)}.\tag{3.6}
+\]
+Let $g=\gcd(d,2)$ and $r_0=d/g$. The inertia degree of
+$M_0/L_0$ at $z=0$ is exactly $r_0$. The cyclic extension
+$L_0(t)/L_0$ has degree $s$ and is totally ramified there,
+since $a(z)$ has a simple zero. Consequently the intersection
+degree divides $\gcd(s,r_0)$. This bound is attained: the
+product relation $(\beta_1\beta_2)^d=(q^4/A^2)a^2$ places
+$a^{1/r_0}$ in $M_0$ up to a nonzero complex constant. For odd
+$d$ use Bezout on exponents $2,d$; for even $d$ use
+$(\beta_1\beta_2)^{d/2}=\pm(q^2/A)a$.
+The intersection degree is exactly $\gcd(s,d/g)$, and the
+remaining radical degree is
+\[
+ d^2/(g\gcd(s,d/g))=d^2/\gcd(d,2s).
+\]
+
+If $B\notin\{1,q\}$, at $a=0$ the seed roots are the distinct
+values $1,q$, and both shifted roots are nonzero. The full
+radical splitting field is unramified there. Every nontrivial
+subextension of $\C(t)/\C(a)$ is totally ramified there, so the
+intersection is trivial. This includes $B=B_*$.
+
+It remains to treat $B=q$, a generic shift. Here
+$N_q(a)=q^4a(a-a_1)$ with $a_1=(1-q^2)/q^2\ne0$.
+The abelianization of $C_d\wr S_2$ is $C_d\times C_2$, given
+by total rotation and block sign. If $a_1$ is seed-unramified,
+inertia there maps to a generator $(1,0)$; a seed branch value
+where the norm is nonzero supplies $(0,1)$. Such a branch
+value exists because the two repeated seed values are distinct.
+If $a_1$ is seed-ramified, its norm has a simple zero, so a
+local inertia generator has primitive total rotation and
+nontrivial block sign; the other branch supplies $(0,1)$.
+These still generate the entire abelianization. Explicitly,
+$2q-(q+1)(1-q^2a_1)=-q(q-1)(q+2)$, so this latter subcase is
+exactly $q=-2$. In either case every cyclic quotient unramified
+at all nonzero finite values of $a$ is trivial. The intersection
+with $\C(t)$ is such a quotient, and is therefore trivial.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+The two lemmas give the exact geometric order. Choose the
+radicals so that, at $B=1$,
+$(\beta_1\beta_2)^{d/h}=\eta t^{2s/h}$, and at $B=B_*$,
+$(\beta_1\beta_2)^{d/h}=\eta(Dt^s-a_*)^{2/h}$.
+These identities impose precisely (1.8). The geometric degree
+fills this bound, yielding (1.4); its coordinate-sum kernel
+projects onto each coordinate, so together with $S_2$ it is
+transitive, proving irreducibility.
+Root ratios contain $\zeta_d$, and the product identities put
+$\eta$ in the constant field. Every arithmetic automorphism
+must have form (1.7) and obey (1.8). For each $\tau$ there are
+exactly $2d^2/h$ permitted permutations, equal to the geometric
+degree. The upper bound and contained constants prove equality,
+the exact constant field, and every asserted arithmetic action.
+\end{proof}
+
+\section{Proofs at minus one and minus three}
+\begin{proof}[Proof of Theorem~\ref{thm:minusone}]
+For $B=0$, the polynomial is
+$A^2X^{2d}-(1-D^2t^{2s})$. The radicand has simple nonzero
+finite zeros, hence gives a degree-$2d$ Kummer extension over
+$\C(t)$ and the stated affine arithmetic group.
+For $B\notin\{0,1,-1\}$, the norm of the two shifted seed
+roots is $a^2+B^2-1$, with two distinct nonzero zeros that are
+not seed branch values $a=\pm1$. Private valuations give the
+full wreath group; the full extension is unramified at $a=0$,
+so every parameter power preserves it.
+For $B=1$, parametrize the seed by
+$a=2z/(1+z^2)$, $Y_1=(1-z^2)/(1+z^2)$, $Y_2=-Y_1$.
+The shifted roots have double private zeros at $z=0,\infty$
+and simple poles at $z=\pm i$. The same local-degree and
+cyclic-intersection proof as Lemmas~\ref{lem:before} and
+\ref{lem:powers} gives $h=\gcd(d,2s)$, now with norm $a^2$.
+The case $B=-1$ exchanges and negates these shifted roots.
+The norm-product and arithmetic upper-bound argument gives
+exactly the constants and actions in the table.
+\end{proof}
+
+At $q=-3$ there is the exact polynomial identity
+\[
+ W_2(Y,a;-3)=16\,\mathsf C_2((1-Y)/4;-9a/4),\qquad
+ \mathsf C_2(Z;b)=Z^2-(2b+1)Z+b^2.\tag{4.1}
+\]
+Here $\mathsf C_2$ is the monic quadratic Charlier polynomial.
+\begin{lemma}[Every shifted Charlier quadratic]\label{lem:charlier}
+For $A_0,D_0\ne0$, consider
+$\mathsf C_2(A_0X^d+B_0;D_0t^s)$.
+If $B_0\ne0$, its group is $C_d\wr S_2$.
+If $B_0=0$, put $c_0=\gcd(d,2)$, $e=d/c_0$ and
+$g=\gcd(e,s)$. Its whole geometric group has order $2e^2/g$
+and is $\HH_e(g)\rtimes S_2$; it is transitive for odd $d$
+and has two orbits of size $2e$ for even $d$.
+\end{lemma}
+\begin{proof}
+The seed discriminant is $4b+1$. The norm of the shifted roots
+is $b^2-2B_0b+B_0(B_0-1)$, with distinct roots if $B_0\ne0$.
+At most one is the seed branch value $-1/4$; the other gives
+private simple zeros and therefore the full wreath group before
+parameter powers. If $B_0\notin\{0,1\}$ the full splitting
+field is unramified at $b=0$, proving preservation under $b=D_0t^s$.
+At $B_0=1$, the nonzero norm root $b=2$ is unramified and
+supplies a full one-block rotation. Inertia at $b=-1/4$ has
+nonzero norm and supplies a transposition. Their images generate
+the abelianization, excluding every nontrivial cyclic
+intersection ramified only at zero and infinity.
+
+At $B_0=0$, the seed conic has parameterization
+\[
+ b=z^2-z,\qquad Z_1=z^2,\qquad Z_2=(1-z)^2.\tag{4.2}
+\]
+Its involution is $z\mapsto1-z$. For odd $d$, adjoining $d$th
+roots of $Z_i/A_0$ is, over $\C(z)$, equivalent to adjoining
+$d$th roots of $z$ and $1-z$ because $2$ is invertible modulo
+$d$. For even $d=2e$, it is equivalent to adjoining $e$th
+roots of $z$ and $1-z$. Their separate simple zeros at $0,1$
+give independent degree $e$ extensions (with $e=d$ in the odd
+case). Their product gives an $e$th root of $-b$ up to constants.
+The cyclic extension $\C(z,t)/\C(z)$ is totally ramified of
+degree $s$ at $z=0$. Exactly as above, its intersection with
+the radical extension has degree $\gcd(e,s)$: local inertia
+gives the upper bound and the product gives equality. The
+radical kernel is consequently $\HH_e(g)$, and the involution
+exchanges its coordinates. It projects onto each coordinate,
+which proves transitivity in each asserted orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parabolic}]
+In (4.1) put $A_0=-A/4$, $B_0=(1-B)/4$, $D_0=-9D/4$.
+The geometric groups follow from Lemma~\ref{lem:charlier}.
+At $B=1$, direct expansion gives (2.3). Its two factors are
+the two geometric orbits just established, and are irreducible.
+For odd $d$, the product of the two radical bases is
+$(81D^2/A^2)t^{2s}$. The same product normalization and degree
+argument as in Theorem~\ref{thm:generic} gives (2.2) and its
+full arithmetic action.
+
+For even $d=2e$, retain (4.2), set $z_1=z$, $z_2=1-z$, and
+choose $\beta_i^e=z_i/(\rho/2)$, where $\rho^2=-A$.
+Then $\beta_i^{2e}=Z_i/A_0$, so the roots are
+$\zeta_{2e}^j\beta_i$. Also
+\[
+ (\beta_1\beta_2)^e=-9Dt^s/A,
+ \qquad (\beta_1\beta_2)^{e/g}=\eta t^{s/g}.\tag{4.3}
+\]
+The splitting field contains $\zeta_{2e}$ by root ratios,
+$\rho$ by $z_i/\beta_i^e=\rho/2$, and $\eta$ by (4.3).
+Any arithmetic automorphism must preserve these relations.
+The first relation defining $\beta_i^e$ imposes
+$(-1)^{v_i}=\tau(\rho)/\rho$ for both $i$; the product relation
+imposes the second condition in (2.7). For each $\tau$ these
+conditions allow exactly $2e^2/g$ permutations, matching the
+geometric order. Thus (2.5) is the exact constant field and
+every allowed permutation occurs. Geometrically $v_i$ are
+even, so the two orbits are the parity classes of $j$.
+An arithmetic automorphism exchanges these orbits exactly when
+it negates $\rho$. This proves the factorization assertion over
+$k(t)$ as well. Generic shifts use the unrestricted wreath
+upper bound and contained $\zeta_d$ to give their exact constants.
+\end{proof}
+
+\section{The repeated boundary at base one}
+At the canonical continued base $q=1$,
+\[
+ P=(AX^d+B-1+Dt^s)^2.\tag{5.1}
+\]
+If $B\ne1$, the inner factor is irreducible, its geometric
+group is $C_d$, exact constants are $k(\zeta_d)$, and its
+arithmetic action is the full cyclotomic affine action.
+If $B=1$, put $g=\gcd(d,s)$, $e=d/g$, and choose
+$\eta^g=-D/A$. The complete geometric factorization is
+\[
+ P=A^2\prod_{j=0}^{g-1}
+ (X^e-\zeta_g^j\eta t^{s/g})^2.\tag{5.2}
+\]
+Each displayed factor is irreducible because $\gcd(e,s/g)=1$.
+The splitting group is $C_e$; exact arithmetic constants are
+$K=k(\zeta_d,\eta)$. On all $d$ distinct root labels, its
+arithmetic action is $j\mapsto uj+v$, with
+\[
+ \tau(\zeta_d)=\zeta_d^u,\qquad
+ \zeta_g^v=\tau(\eta)/\eta.\tag{5.3}
+\]
+This gives order $e[K:k]$ and complete descent of (5.2): the
+arithmetic factors correspond to the irreducible factors of
+$Z^g+D/A$ over $k$, each geometric factor retaining multiplicity
+two. These assertions follow directly from the one-radical
+equation $X^d=(-D/A)t^s$. This boundary is a polynomial
+continuation statement, not evaluation of uncanceled
+hypergeometric denominators at $q=1$.
+
+\section{Named transfers, scope, and verification}
+The canceled ordinary $q$-Charlier and $q$-Laguerre sums obey
+\[
+ \mathcal C_{n,q}(Y,c)=q^{n(n+1)/2}H_{n,q^{-1}}(Y,-c),
+ \qquad
+ \mathcal L_{n,q}(Y,z)=(-1)^nq^{n(n+1)/2}H_{n,q^{-1}}(-Y,z),
+\tag{6.1}
+\]
+where $H_{n,q}=(-1)^nq^{-\binom n2}W_n$; the finite identities
+are proved by the terminating $q$-binomial expansion, and are
+also recorded with explicit normalizations in the companion
+Wall composition manuscript. Consequently this entire
+quadratic table transfers, with $q\mapsto q^{-1}$ and the
+displayed signs, to both named families wherever their canceled
+coefficient continuations are used. All constants are retained
+by these rational scalar transformations.
+
+This paper fixes $q$ and keeps $t$ transcendental. It does not
+claim a numerical-specialization theorem or arbitrary rational
+spectral substitutions. Its complete scope is every affine
+spectral power, every parameter power, all nonzero complex
+bases, and every boundary in that scope. The current Atlas
+snapshot \texttt{3dbfaf20f52651a565e2a64f83d87df665ec76b3}
+already proves positive-base zero-shift powers in all seed
+degrees; that input is not claimed as a new result here.
+The accompanying exact verifier checks the normalization,
+discriminants, conic, exceptional norm identities, parabolic
+transformation and factorization, and finite samples of all
+group-order formulas. The unbounded proof is the argument
+above, not those finite checks.
+\begin{thebibliography}{9}
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials
+and its $q$-analogue}, Report 98-17, Delft University of Technology,
+1998, Sections 1.12 and 3.20--3.23.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Atlas} K. H. Math, \emph{Polynomial Arithmetic Atlas},
+snapshot cited above.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

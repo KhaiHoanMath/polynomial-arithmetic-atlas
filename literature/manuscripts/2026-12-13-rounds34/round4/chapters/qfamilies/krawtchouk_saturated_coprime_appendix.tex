@@ -1,0 +1,675 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\title{Saturated Krawtchouk cutoffs:\\
+all shifted powers in complete degree ranges}
+\author{A complete extension of the Meixner--Krawtchouk manuscript}
+\date{13 December 2026}
+\setlength{\emergencystretch}{1em}
+\begin{document}\maketitle
+
+\section{Normalization and the exact difference equation}
+Throughout,
+\[
+ Q_n(Y,p)=Q_{n,-n}(Y,p)
+ =n!\sum_{k=0}^n\frac{(-p)^{n-k}}{k!}\fall Yk,
+ \qquad n\ge1.                                      \tag{1.1}
+\]
+This is the monic saturated Krawtchouk normalization used in
+the main Meixner--Krawtchouk manuscript. Its established seed
+theorem gives $\Gal(Q_n/\C(p))=S_n$ for $n\ge2$.
+The proof below uses that proved seed theorem; it introduces
+no assumption about a numerical specialization's Galois group.
+
+For every integer $0\le j\le n$ the binomial theorem gives
+\[
+ Q_n(j,p)=(-1)^n n!p^{n-j}(p-1)^j.                    \tag{1.2}
+\]
+In particular every one of these grid values is nonzero when
+$p\ne0,1$. The exact difference equation is
+\[
+ p(n-Y)Q_n(Y+1,p)+(1-p)YQ_n(Y-1,p)
+ +\{n(1-p)-(1-2p)Y\}Q_n(Y,p)=0.                    \tag{1.3}
+\]
+Here is a direct sign and normalization check, valid in every
+degree. Put $f_k=\fall Yk$ and
+\[
+ \mathcal D=p(n-Y)(E_+-1)+(1-p)Y(E_--1),
+ \quad E_\pm f(Y)=f(Y\pm1).
+\]
+The falling-factorial identities give
+\[
+ \mathcal Df_k=pk(n-k+1)f_{k-1}-kf_k.
+\]
+For $c_k=n!(-p)^{n-k}/k!$, one has
+$c_k+p(k+1)c_{k+1}=0$. Therefore
+$(\mathcal D+n)\sum c_kf_k=0$, which expands to (1.3).
+
+\section{No high perfect-power fibers}
+We include the needed polynomial $abc$ inequality in full.
+\begin{lemma}[Mason--Stothers]
+If nonzero pairwise coprime polynomials $A,B,C\in\C[Y]$
+satisfy $A+B+C=0$ and are not all constant, then
+\[
+ \max(\deg A,\deg B,\deg C)\le\deg\rad(ABC)-1.       \tag{2.1}
+\]
+\end{lemma}
+\begin{proof}
+The polynomial $W=A'B-AB'$ is nonzero: otherwise $A/B$
+would be constant, and coprimality would force $A,B,C$ all
+constant. At a root of multiplicity $s$ in any one of
+$A,B,C$, the Wronskian has order at least $s-1$; for $C$
+use the identical expression $W=A C'-A'C$.
+Thus $ABC/\rad(ABC)$ divides $W$, and
+\[
+ \deg A+\deg B+\deg C-\deg\rad(ABC)
+ \le\deg W\le\deg A+\deg B-1.
+\]
+This bounds $\deg C$ as asserted; cyclic permutation bounds
+the other two degrees. The inequality is classical
+\cite{Stothers,Mason}; the argument here makes its use
+independent of any omitted reference proof.
+\end{proof}
+
+\begin{theorem}[Perfect-power fiber obstruction]\label{thm:fiber}
+For every $n\ge1$, every $p_0\in\C\setminus\{0,1\}$,
+and every integer $\ell\ge5$, the polynomial
+$Q_n(Y,p_0)$ is not a nonconstant perfect $\ell$th power
+in $\C[Y]$.
+\end{theorem}
+\begin{proof}
+Write $p=p_0$ and $Q(Y)=Q_n(Y,p_0)$.
+There are no adjacent roots. Indeed, if a finite chain of
+roots contains two consecutive values, choose its leftmost
+member $u$, so $Q(u)=Q(u+1)=0$ and $Q(u-1)\ne0$.
+Equation (1.3) at $Y=u$ then gives
+$(1-p)uQ(u-1)=0$, hence $u=0$, contradicting (1.2).
+Such a leftmost member exists because a polynomial has only
+finitely many roots; ``leftmost'' refers to the finite chain
+under subtraction of integers, not to an ordering of $\C$.
+
+Suppose now $Q=R^\ell$, with $R$ nonconstant and $\ell\ge2$.
+There are also no roots at distance two. For if
+$Q(u)=Q(u+2)=0$, then $Q(u+1)\ne0$ by the preceding
+paragraph. Put $L(Y)=n(1-p)-(1-2p)Y$.
+Equation (1.3) at $u+1$ gives $L(u+1)=0$.
+Differentiate (1.3) with respect to $Y$ and evaluate there.
+Since every root of $Q$ is multiple, every term vanishes
+except $L'(u+1)Q(u+1)$. Thus $L'=0$, so $p=1/2$;
+but then $L=n/2\ne0$, a contradiction.
+
+Apply (2.1) to
+\[
+ A=p(n-Y)R(Y+1)^\ell,\quad
+ B=(1-p)Y R(Y-1)^\ell,\quad C=L(Y)R(Y)^\ell.
+\]
+They are nonzero and sum to zero. The shifted $R$ factors
+of $A$ and $B$ are coprime by the distance-two exclusion.
+Their extra linear factors cannot introduce a common zero:
+$n\ne0$, $Q(1)\ne0$, and $Q(n-1)\ne0$ by (1.2).
+Thus $\gcd(A,B)=1$, and the sum relation makes the three
+polynomials pairwise coprime.
+If $d=\deg R$, then $n=\ell d$, $\deg A=\deg B=n+1$,
+and $\deg\rad(ABC)\le3d+3$. Consequently
+\[
+ n+1\le3d+2,\qquad (\ell-3)d\le1.                 \tag{2.2}
+\]
+For $\ell\ge5$ and $d\ge1$ this is impossible.
+\end{proof}
+
+\section{Ratio descent and the grid obstruction}
+\begin{lemma}[Odd-prime ratio descent]\label{lem:descent}
+Let $E/K$ have Galois group $S_n$, with $n\ge3$ and
+$K\supseteq\C$. Let nonzero $u_1,\ldots,u_n\in E$ be
+naturally permuted by this group. If all $u_i/u_j$ are
+$\ell$th powers in $E$, where $\ell$ is an odd prime,
+then $u_1=h w^\ell$, with $h\in K^\times$ and
+$w\in E^{S_{n-1}}$.
+\end{lemma}
+\begin{proof}
+Choose $z_i^\ell=u_i$ with $z_i/z_1\in E$ and set
+$M=E(z_1)$. This is Galois over $K$. Its kernel over $E$
+is either trivial or the common scalar group $\mu_\ell$;
+the latter is central. This central extension of $S_n$
+splits. To see this directly, scale lifts of the adjacent
+transpositions to be involutions, using that $2$ is invertible
+modulo $\ell$. The commutator of two disjoint such lifts is
+central and inverted by either involution, so has order
+dividing two and is trivial. The cube of the product of
+two adjacent lifts is likewise central and inverted by
+either involution, and is trivial. The Coxeter relations
+therefore give a complement $S_n$.
+
+The complement's point stabilizer acts on $z_1$ through a
+character $S_{n-1}\to\mu_\ell$. This is trivial because
+its abelianization has order at most two. Let $\chi$ be the
+character of $\Gal(M/K)$ equal to the scalar action on the
+central factor and trivial on the complement. There is a
+nonzero $\chi$-eigenvector $v\in M$: the character projector
+is nonzero by linear independence of field automorphisms.
+Then $v^\ell\in K$ and $z_1/v$ is fixed by the central
+factor and by the point stabilizer. Thus $h=v^\ell$ and
+$w=z_1/v$ give the asserted relation. If $M=E$, the same
+argument uses the trivial scalar factor.
+\end{proof}
+
+\begin{lemma}[Quadratic ratio descent]\label{lem:quadratic-descent}
+Lemma~\ref{lem:descent} also holds for $\ell=2$ when
+$n=3$ or $n\ge5$. For $n=4$, it holds if there is a
+simple transposition branch at which all $u_i$ are nonzero.
+\end{lemma}
+\begin{proof}
+In the same central extension, every lift of a transposition
+is an involution: it fixes a block, and its square fixes
+that block's radical, so its central square is trivial.
+For $n\ge5$, lifts of disjoint transpositions commute
+because they share a fixed block and their central
+commutator acts trivially there. For $n=3$ there is no
+disjoint-transposition relation. The cubes of products of
+adjacent lifts are central signs. Adjust signs successively
+along the chain to make each cube one; this preserves all
+square and disjoint-commutation relations. Thus the Coxeter
+relations again give a complement $S_n$.
+
+For $n=4$ use the assumed simple branch. Its inertia lift
+is an involution fixing the radicals in its two fixed
+blocks, since the nonzero radicands have unramified square
+roots locally. Every other transposition lift is a conjugate
+of this lift, possibly multiplied by the common sign; its
+signs on its two fixed blocks are therefore equal.
+Two disjoint transposition lifts commute, as can be checked
+on either of the fixed blocks of one of them; their
+commutator is central. The same sign adjustment completes
+the Coxeter relations. Finally, the point stabilizer's
+character on $z_1$ is trivial or sign, and extends to $S_n$.
+Use this extended character, together with the scalar
+character, in the eigenvector argument of the preceding
+lemma. It gives $u_1=h w^2$ in the root field.
+\end{proof}
+
+The seed splitting field is unramified at $p=0,1,\infty$.
+Indeed the two finite fibers are
+\[
+ Q_n(Y,0)=\fall Yn,\qquad Q_n(Y,1)=(Y-n)_n,
+\]
+both simple. At infinity the highest homogeneous form is
+\[
+ (-1)^nn!p^n\sum_{k=0}^n\frac{(-Y/p)^k}{k!}.
+\]
+The truncated exponential has distinct nonzero roots:
+a common root with its derivative would annihilate the
+difference $z^n/n!$, contrary to its constant term one.
+Thus there are $n$ distinct infinity branches, and $Y,p$
+have simple poles at each.
+
+\begin{lemma}[No ratio obstruction for a grid gcd prime to six]
+Let $1\le j\le n-1$ and $\gcd(\gcd(n,j),6)=1$.
+In the seed splitting field $E$, no ratio
+$(y_i-j)/(y_h-j)$, $i\ne h$, is an $\ell$th power
+for any prime $\ell$.
+\end{lemma}
+\begin{proof}
+If one ratio were an $\ell$th power, double transitivity
+would make all ratios $\ell$th powers. At the split fiber
+$p=0$ one shifted root has order $n-j$ and the others
+are units, by (1.2). At $p=1$ the corresponding private
+order is $j$. Hence $\ell$ divides both $n-j$ and $j$.
+The hypothesis implies $\ell\ge5$, and in particular
+$n\ge2\ell\ge10$.
+
+Lemma~\ref{lem:descent} gives
+\[
+                       Y-j=h(p)w^\ell               \tag{3.1}
+\]
+in the root function field. At a unit branch over $0$,
+unramifiedness gives $\ord_0 h\equiv0\pmod\ell$;
+similarly $\ord_1h\equiv0\pmod\ell$.
+At every infinity branch the left side has order $-1$,
+so $\ord_\infty h\equiv-1\pmod\ell$.
+The divisor of $h$ has degree zero. Therefore there is
+some finite $c\ne0,1$ with
+$\ord_c h\not\equiv0\pmod\ell$.
+At every place $P$ over $c$, the function $Y-j$ is a unit,
+since $Q_n(j,c)\ne0$. Taking valuations in (3.1) gives
+\[
+ 0=e_P\ord_c h+\ell\ord_Pw,
+\]
+hence $\ell\mid e_P$.
+The multiplicity of each root of $Q_n(Y,c)$ is the sum
+of these ramification indices over that root (the residue
+degrees are one over $\C$). Every multiplicity is therefore
+divisible by $\ell$, so the monic polynomial $Q_n(Y,c)$
+is a perfect $\ell$th power. This contradicts
+Theorem~\ref{thm:fiber}.
+\end{proof}
+
+\section{Exact groups before and after parameter powers}
+For $J\mid m$ define
+\[
+ V_m(J,n)=\{v\in(\Z/m\Z)^n:\textstyle\sum_i v_i=0\pmod J\},
+ \qquad G_J=V_m(J,n)\rtimes S_n.                    \tag{4.1}
+\]
+\begin{theorem}[Prime-to-six grid scope]\label{thm:grid}
+Fix $n\ge2$, $1\le j\le n-1$ with
+$\gcd(\gcd(n,j),6)=1$, $A,D\in\C^\times$, and
+$m,r\ge1$. For each convention below, the polynomial
+\[Q_n(AX^m+j,p(t))\]
+is geometrically irreducible and has
+the complete geometric group $G_J$, of order $m^n n!/J$:
+\[
+\begin{array}{c|c|c}
+p(t)&J&\kappa\\\hline
+Dt^r&\gcd(m,j,r(n-j))&n!(-1)^jD^{n-j}/A^n\\[2pt]
+Dt^r/(Dt^r-1)&\gcd(m,n,r(n-j))&n!D^{n-j}/A^n.
+\end{array}                                                     \tag{4.2}
+\]
+For any coefficient field $k\subseteq\C$ containing
+$A,D$, put $K=k(\zeta_m,\eta)$, where $\eta^J=\kappa$.
+This is the exact arithmetic constant field. On roots
+indexed by $(i,h)\in\{1,\ldots,n\}\times\Z/m\Z$,
+every arithmetic permutation, and every permitted one, is
+\[
+ (i,h)\longmapsto(\pi(i),uh+v_i),\qquad
+ \zeta_J^{\sum_i v_i}=\frac{\tau(\eta)}{\eta},\quad
+ \tau(\zeta_m)=\zeta_m^u,\quad \tau\in\Gal(K/k).
+                                                               \tag{4.3}
+\]
+The arithmetic order is $[K:k]m^n n!/J$.
+\end{theorem}
+\begin{proof}
+Put $u_i=(y_i-j)/A$ and
+\[
+ U=\prod_i u_i=\frac{n!}{A^n}p^{n-j}(p-1)^j,
+ \qquad h_0=\gcd(m,n,j).                              \tag{4.4}
+\]
+A Kummer relation $\prod u_i^{a_i}\in E^{\times m}$
+must be diagonal. Otherwise subtracting a transposition
+conjugate yields $(u_i/u_h)^{a_i-a_h}\in E^{\times m}$.
+Choose a prime $\ell$ whose valuation in $a_i-a_h$ is
+smaller than its valuation in $m$. Removing the common
+$\ell$-power and using Bezout forces $u_i/u_h$ to be
+an $\ell$th power in $E$, contrary to the previous lemma.
+Here every required root of unity belongs to $\C$.
+
+A diagonal exponent $a$ is a relation exactly when
+$m\mid a(n-j)$ and $m\mid aj$. Necessity follows from
+the unramified valuations at $0$ and $1$; sufficiency
+follows directly from (4.4), since constants have $m$th
+roots in $\C$. There are exactly $h_0$ such relations.
+Thus Kummer duality gives radical degree $m^n/h_0$ over
+$E$. Choosing phases of $\beta_i^m=u_i$ gives the symmetric
+relation
+\[
+ (\textstyle\prod_i\beta_i)^{m/h_0}
+ =C p^{(n-j)/h_0}(p-1)^{j/h_0},\qquad C^{h_0}=n!/A^n.
+                                                               \tag{4.5}
+\]
+Consequently the full group $G$ before a parameter power
+is contained in $G_{h_0}$. The degree just proved attains
+this upper bound, so $G=G_{h_0}$.
+
+Let $Z=\prod_i\beta_i$. Total rotation
+$\Sigma(v,\pi)=\sum_i v_i\in\Z/m\Z$ has image
+$h_0\Z/m\Z$, and its fixed field is
+\[
+ M=\C(p)(Z),\quad [M:\C(p)]=d=m/h_0,\quad
+ Z^d=Cp^a(p-1)^b,
+ \quad a=(n-j)/h_0,\ b=j/h_0.                       \tag{4.6}
+\]
+Here $\gcd(d,a,b)=1$.
+Let $H$ be the normal closure of all finite inertia away
+from $0,1$. Since the right side of (4.6) is a unit there,
+$H\subseteq\ker\Sigma$. Its projection to $S_n$ is onto,
+because the seed is unramified at $0,1,\infty$, and its
+remaining inertia generates the seed group.
+If $n\ge3$, for distinct $i,h,k$ use the rotation
+$v=e_i-e_k\in V_m(h_0,n)$ and an element of $H$ projecting
+to $(ih)$. Their commutator supplies $e_i-e_h$.
+These generate all sum-zero rotations, so
+\[
+                              H=\ker\Sigma.          \tag{4.7}
+\]
+If $n=2$, the allowed interior shift has $h_0=1$;
+the same argument uses the unrestricted rotation $e_i$.
+
+Both cyclic parameter covers are unramified away from
+the indicated endpoint branch values, so their intersection
+with the full splitting field lies in $M$ by (4.7).
+For $e\mid d$, the unique degree-$e$ subfield of $M$ is
+obtained by adjoining an $e$th root of $Cp^a(p-1)^b$.
+In the direct convention it can be contained in the
+parameter cover only when $e\mid b$ (unramified at $1$).
+Then $\gcd(e,a)=1$, so this is exactly
+$\C(p)(p^{1/e})$, which is contained if and only if $e\mid r$.
+Thus the exact intersection degree is
+\[
+ I=\gcd(d,b,r)
+  =\gcd(m,j,r(n-j))/h_0.                             \tag{4.8}
+\]
+For the transformed convention put $c=p/(p-1)$.
+The right side in (4.6) becomes $Cc^a/(c-1)^{a+b}$.
+Containment requires $e\mid a+b$ (unramified at $c=1$);
+then $\gcd(e,a)=1$, and containment is again equivalent
+to $e\mid r$. Hence
+\[
+ I=\gcd(d,a+b,r)
+  =\gcd(m,n,r(n-j))/h_0.                             \tag{4.9}
+\]
+The group after pullback has order $m^n n!/(h_0I)=m^n n!/J$.
+This computation excludes mixed sign/rotation intersections.
+
+After substitution, (4.4) reads $U=\kappa R_0(t)^J$ with
+\[
+ R_0(t)=
+ \begin{cases}
+ t^{r(n-j)/J}(1-Dt^r)^{j/J},&p=Dt^r,\\[2pt]
+ t^{r(n-j)/J}/(Dt^r-1)^{n/J},&p=Dt^r/(Dt^r-1).
+ \end{cases}                                                   \tag{4.10}
+\]
+Every exponent is integral. The relation
+$Z^{m/J}=\eta R_0(t)$ bounds the geometric group by
+$G_J$; its order equals the already established degree,
+so this is the exact group. Its sum-zero rotations move
+any specified block arbitrarily, and its $S_n$ quotient
+is transitive on the blocks. Therefore it is transitive
+on all roots, proving geometric irreducibility.
+
+Arithmetically, ratios of roots in a block contain
+$\zeta_m$, and $Z^{m/J}/R_0(t)$ contains $\eta$.
+Every root permutation has the semilinear form (4.3),
+and the norm relation imposes exactly its displayed
+character condition. This upper bound has
+$[K:k]m^n n!/J$ elements; the contained constants and the
+geometric degree already attain it. Thus $K$ is the exact
+constant field and all permitted arithmetic permutations occur.
+\end{proof}
+
+\section{Squarefree discriminants and degrees through ten}
+\begin{theorem}[Squarefree-discriminant criterion]\label{thm:squarefree}
+If $n\ge3$ and $\Delta_n(p)=\operatorname{disc}_Y Q_n(Y,p)$
+is squarefree, then the conclusions of Theorem~\ref{thm:grid}
+hold for every interior grid shift $1\le j\le n-1$,
+without any restriction on $\gcd(n,j)$.
+\end{theorem}
+\begin{proof}
+A perfect $\ell$th-power fiber, for any prime $\ell$, has
+at most $n/\ell$ distinct roots. At such a fiber the order
+of the discriminant is at least $n-n/\ell$. To verify this
+bound directly, separate the fiber into its distinct root
+clusters by local factorization. For a monic cluster of
+degree $s$, all nonleading coefficients vanish at the
+parameter value. Its roots have Puiseux orders at least
+$1/s$: otherwise the leading power would be the unique
+lowest-order term in its equation. The discriminant of
+that cluster therefore has order at least $s-1$.
+Differences between separate clusters are units. Summing
+gives at least $n$ minus the number of distinct roots.
+For $n\ge3$, any prime $\ell\mid n$ gives
+$n-n/\ell\ge2$, contradicting squarefreeness.
+
+If a ratio were an $\ell$th power, use the same grid
+valuation argument and ratio descent as in Section 3.
+For odd $\ell$, Lemma~\ref{lem:descent} applies. For
+$\ell=2$, Lemma~\ref{lem:quadratic-descent} applies;
+when $n=4$, a simple discriminant zero supplies a
+transposition branch, away from $0,1$, where all shifted
+radicands are units by (1.2). The discriminant is nonconstant
+because the seed group is nontrivial and unramified at
+$0,1,\infty$. The descended twist forces a perfect
+$\ell$th-power fiber away from $0,1$, as before, a
+contradiction. Thus all ratio obstructions are excluded.
+The proof of Section 4 now applies without alteration:
+it uses only this exclusion and the explicit seed and norm
+identities, not the prime-to-six hypothesis separately.
+\end{proof}
+
+For $2\le n\le10$, squarefreeness has the following exact
+finite certificate. Divide the integer discriminant by
+its content, choosing positive leading coefficient, to
+obtain $D_n\in\Z[p]$. The accompanying certificate gives
+the full integer coefficient array of every $D_n$ and
+two polynomials $U_n,V_n\in\mathbb F_{101}[p]$ satisfying
+\[
+ \overline D_n\text{ has degree }n(n-1),\qquad
+ U_n\overline D_n+V_n\overline D_n'=1.                 \tag{5.1}
+\]
+The degree table is
+\[
+\begin{array}{c|rrrrrrrrr}
+n&2&3&4&5&6&7&8&9&10\\\hline
+\deg D_n&2&6&12&20&30&42&56&72&90\\
+\deg U_n&0&4&10&18&28&40&54&70&88\\
+\deg V_n&1&5&11&19&29&41&55&71&89.
+\end{array}                                                     \tag{5.2}
+\]
+Every identity is reconstructed by the exact script
+\texttt{verify\_krawtchouk\_mason\_extension.py}; the
+coefficient arrays are in its adjacent JSON certificate.
+An additional pure-integer convolution checks each Bezout
+identity independently of the polynomial-gcd implementation.
+This is an exact finite algebraic certificate, not numerical
+root sampling. To see that it proves the characteristic-zero
+claim, a nonconstant repeated factor over $\Q$ would give
+one over $\Z$ by Gauss's lemma. Its degree cannot drop
+modulo $101$, since the leading coefficient of $D_n$ does
+not vanish. Its reduction would divide both
+$\overline D_n$ and $\overline D_n'$, contradicting (5.1).
+
+Consequently every interior grid shift is classified for
+$3\le n\le10$. For $n=2$ the only interior shift is $j=1$,
+already covered by Theorem~\ref{thm:grid}.
+
+\section{Every nongrid shift at every saturated degree}
+\begin{theorem}\label{thm:nongrid}
+For every $n\ge2$ and $B\notin\{0,1,\ldots,n\}$,
+all nonzero $A,D$ and all $m,r\ge1$, both parameter
+conventions give an irreducible polynomial
+$Q_n(AX^m+B,p(t))$ with geometric group $C_m\wr S_n$.
+Over any $k\subseteq\C$ containing $A,B,D$, its exact
+constants are $k(\zeta_m)$ and its arithmetic group is
+the unrestricted semilinear wreath action, of order
+$[k(\zeta_m):k]m^n n!$.
+\end{theorem}
+\begin{proof}
+Set $N_B(p)=Q_n(B,p)$. It has degree $n$ and avoids zero
+at $p=0,1$. Its roots are simple. Indeed the defining sum
+gives the parameter differential equation
+\[
+ p(1-p)Q_{pp}+[1+Y-n+(n-2)p]Q_p+nQ=0.                \tag{6.1}
+\]
+At $p\ne0,1$, simultaneous vanishing of $Q$ and $Q_p$
+would, by uniqueness for this differential equation with
+$Y$ fixed, make the polynomial in $p$ identically zero,
+contrary to its leading coefficient $(-1)^nn!$.
+The projective plane curve $Q_n(Y,p)=0$ is smooth:
+this argument handles finite points away from $0,1$;
+the endpoint fibers are simple; and the highest homogeneous
+form has the distinct nonzero roots proved in Section 3.
+There are $n$ transverse infinity points, at each of which
+$Y,p$ have simple poles.
+
+We use the following elementary consequence of smoothness.
+A function regular on the affine curve, with poles of order
+at most $s$ at each infinity point, has a polynomial
+representative of total degree at most $s$. The affine
+coordinate ring is normal, so a polynomial representative
+exists. Choose one of least degree $e$. If $e>s$, its
+highest binary form vanishes at all $n$ infinity points.
+For $e<n$ this is impossible. For $e\ge n$, that form is
+divisible by the squarefree top form of $Q_n$; subtracting
+a suitable multiple of $Q_n$ lowers the degree, also a
+contradiction.
+
+Suppose $n\ge5$ and a ratio of two shifted roots is an
+$\ell$th power. Double transitivity and the two ratio-descent
+lemmas give $Y-B=h(p)w^\ell$ in the root field.
+At a root $c$ of $N_B$, there is one point $P$ with
+$Y=B$. Since $Q_p(B,c)\ne0$, the function $Y-B$ is a
+local parameter there. If $e$ is its ramification index
+over $c$, then
+$e\ord_c h\equiv1\pmod\ell$.
+At every other point over $c$, the shifted function is
+a unit, so its ramification index is divisible by $\ell$.
+Summing the indices gives $e\equiv n\not\equiv0\pmod\ell$
+and $\ord_c h\equiv n^{-1}\pmod\ell$.
+At any other finite parameter, an order of $h$ nonzero
+modulo $\ell$ would make every ramification index divisible
+by $\ell$, contrary to $\ell\nmid n$.
+Consequently $h=N_B^k$ modulo $\ell$th powers, where
+$kn\equiv1\pmod\ell$.
+
+Write $n=\ell s+r_0$, $1\le r_0<\ell$.
+The descended relation implies
+\[
+                  S^\ell=N_B(p)/(Y-B)^{r_0}.         \tag{6.2}
+\]
+At the point $P$ just considered, $e\equiv r_0$ and
+$e\ge r_0$, so $S$ has nonnegative order. It is regular
+at every other affine point and has pole order $s$ at
+every infinity point. The bounded-poles argument supplies
+a polynomial representative of degree at most $s$.
+Comparing degrees and setting $Y=B$ therefore gives
+\[
+                    Q_n(Y,p)=N_B(p)-(Y-B)^{r_0}S(Y,p)^\ell.
+                                                               \tag{6.3}
+\]
+The coefficient of $p^{n-1}$ in $Q_{n,Y}(B,p)$ is
+$(-1)^{n-1}n!\ne0$, so (6.3) forces $r_0=1$.
+At $p=0$, with $W(Y)=\fall Yn$, it yields
+\[
+                 W(Y)-W(B)=-(Y-B)S(Y,0)^\ell.        \tag{6.4}
+\]
+The derivative $W'$ has only simple roots, by interlacing
+the distinct real roots of $W$. Any root of $S(Y,0)$
+would be a root of $W'$ of multiplicity at least $\ell-1$,
+and of at least $\ell$ if that root were $B$.
+Thus $\ell\ge3$ is impossible. For $\ell=2$, $n$ is odd,
+$S(Y,0)$ is squarefree, avoids $B$, and has degree
+$(n-1)/2\ge2$.
+
+The critical values of $W$ in odd degree are pairwise
+distinct. Reflection about $(n-1)/2$ negates $W$.
+On successive intervals to the right of that center,
+\[
+            \left|\frac{W(x+1)}{W(x)}\right|
+                         =\frac{x+1}{n-1-x}>1.
+\]
+The absolute extrema therefore strictly increase outwards;
+reflection pairs equal absolute values with opposite signs.
+But (6.4) would give at least two different critical points
+with value $W(B)$, a contradiction. All ratio powers are
+excluded.
+
+Every Kummer relation is now diagonal. The squarefree norm
+$N_B$ could have a prime radical in the $S_n$ seed field
+only through its unique quadratic sign subfield. Thus the
+only possible relation would require $N_B/\Delta_n$ to
+be a square. For odd $n$ its infinity valuation is odd,
+so this is impossible. For even $n$, reflection gives
+$\Delta_n(1-p)=\Delta_n(p)$ and hence would make
+$N_B(p)/N_B(1-p)$ a square. Both polynomials are squarefree
+and, in even degree, have the same leading coefficient.
+They must therefore be equal. Their $p^{n-1}$ coefficients
+give $-n!B=n!(B-n)$, or $B=n/2$, an excluded grid value.
+There are no diagonal relations either.
+
+For $n=2,3,4$, the exact remainder certificates reproduced
+in Section 8 of the main manuscript give a private simple
+place directly. For clarity, take the remainder of the
+general-shape discriminant on division by $Q_{n,a}(B,p)$,
+clear denominators, and remove shape-only contents. The
+monic gcd in $\Q[a]$ of the resultants in $B$ of its first
+primitive coefficient with each remaining coefficient is
+\[
+\begin{array}{c|c}
+n&\text{resultant gcd}\\\hline
+2&a(a+1)\\
+3&a^{16}(a+1)^3\\
+4&a^{81}(a+1)^{25}(a+2)^3.
+\end{array}                                                     \tag{6.5}
+\]
+All removed denominators and contents have their roots in
+$\{0,-1,\ldots,1-n\}$; none vanish at $a=-n$.
+Thus the remainder cannot vanish identically for any $B$.
+Since $N_B$ is squarefree, it has a root at which the
+discriminant is nonzero. This is a private simple zero
+of one shifted seed root, yielding a full single-block
+rotation for every coordinate power. Conjugation supplies
+every block. The exact arrays and resultant identities
+are supplied by the main manuscript's
+\texttt{verify\_nongrid\_small\_degrees.py} and its JSON
+certificate. Thus the full wreath group holds in these
+three degrees as well.
+
+Finally the whole radical extension is unramified at the
+split $p=0$ fiber, where every shifted root is nonzero.
+Every nontrivial subextension of either parameter power
+is ramified there, so the intersection is trivial. Both
+powers preserve the full wreath group and transitivity.
+Root ratios contain $\zeta_m$; the unrestricted semilinear
+upper bound then proves the exact constants and arithmetic
+group by the same degree comparison as before.
+\end{proof}
+
+\section{The complete all-shift consequence and the retained boundary}
+\begin{corollary}[Every shift in the complete degree ranges]
+For every $n\ge2$ satisfying
+\[
+                    n\le10\quad\text{or}\quad\gcd(n,6)=1,
+\]
+cutoff $N=n$,
+every $B\in\C$, all $A,D\ne0$, and all $m,r\ge1$,
+the geometric and arithmetic groups of
+$Q_n(AX^m+B,p(t))$ are completely determined under both
+parameter conventions. For $B\notin\{0,1,\ldots,n\}$
+the group is $C_m\wr S_n$, with exact constants
+$k(\zeta_m)$ and the unrestricted semilinear action.
+For $B=j\in\{0,1,\ldots,n\}$, formulas (4.2)--(4.3)
+give the group and exact constants, including the endpoints.
+Every displayed polynomial is geometrically irreducible.
+The coefficient field contains $A,B,D$.
+\end{corollary}
+\begin{proof}
+If $\gcd(n,6)=1$, every interior $\gcd(n,j)$ is prime
+to six, so Theorem~\ref{thm:grid} applies. For $n\le10$,
+Section 5 proves every interior grid case. The endpoint theorem in
+the main manuscript gives the same table at $j=0,n$;
+alternative endpoint normalizations differ only by
+$J$th powers in the coefficient field: in the transformed
+convention $J\mid n$, so both $D^n$ and $(-1)^n$ are
+$J$th powers in $k$. Every nongrid shift at every saturated
+degree is covered by Theorem~\ref{thm:nongrid}.
+These three disjoint scopes exhaust all $B$.
+\end{proof}
+
+\paragraph{Exact remaining restriction.}
+For degrees $n>10$, interior grid shifts whose common
+divisor with $n$ is divisible by $2$ or $3$ remain outside
+the stated theorems, unless the separately stated
+squarefree-discriminant criterion is verified for that
+degree. No uniform exclusion of every square or cube
+fiber is claimed. Every nongrid shift and both endpoint
+shifts are covered in every degree $n\ge2$.
+
+\begin{thebibliography}{9}
+\bibitem{Stothers} W. W. Stothers,
+\emph{Polynomial identities and Hauptmoduln},
+Quarterly Journal of Mathematics \textbf{32} (1981), 349--370.
+\href{https://doi.org/10.1093/qmath/32.3.349}{doi:10.1093/qmath/32.3.349}.
+\bibitem{Mason} R. C. Mason,
+\emph{Diophantine Equations over Function Fields},
+London Mathematical Society Lecture Note Series 96,
+Cambridge University Press, 1984.
+\href{https://www.cambridge.org/core/books/diophantine-equations-over-function-fields/ED25EE0B46E1D916BBA236C98308B4C8}{Publisher record}.
+\end{thebibliography}
+\end{document}

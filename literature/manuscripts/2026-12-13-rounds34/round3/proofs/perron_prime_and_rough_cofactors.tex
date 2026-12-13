@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\emergencystretch=1em
+\title{Perron trinomials with coefficient sixteen:\\
+all prime cofactors and unbounded rough cofactors}
+\author{Research proof and exact certificates}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $p$, the two polynomials $X^{16p}\pm16X+1$ are
+irreducible with Galois group $S_{16p}$.  The same conclusion holds for
+$X^{16m}\pm16X+1$ whenever $m$ is odd and every prime divisor of $m$
+is at least $89$, including $m=1$.  There is no bound on the number or
+multiplicity of these prime divisors.  The proof works inside the root
+field: one exceptional dyadic place, of different exponent $65$ rather
+than $64$, excludes every proper subfield of odd index.  A discriminant
+bound then constrains the field of transposition blocks.  The finite
+prime bridge is certified by exact irreducibility and divisibility tests
+over finite fields.  This completes two explicit infinite scopes inside
+the previously unclaimed degree valuation $v_2(n)=4$; it does not assert
+a classification for every odd cofactor $m$.
+\end{abstract}
+
+\section{The complete statements}
+
+\begin{theorem}\label{main}
+For each $\varepsilon\in\{1,-1\}$ the following polynomials are
+irreducible over $\Q$ and have the full symmetric Galois group in their
+natural action on the roots:
+\begin{enumerate}
+\item $X^{16p}+16\varepsilon X+1$ for every prime $p$;
+\item $X^{16m}+16\varepsilon X+1$ for every odd positive integer $m$
+such that each prime divisor of $m$ is at least $89$.
+\end{enumerate}
+The second assertion includes $m=1$.  Reciprocating either polynomial
+preserves its splitting field and the same conclusion.
+\end{theorem}
+
+The retained Atlas coefficient-sixteen theorem covers $v_2(n)\ne4$.
+The odd prime cofactors in assertion (1), and all the odd cofactors in
+assertion (2), are in the remaining stratum $n\equiv16\pmod {32}$.
+We prove all needed polynomial and local statements below.  The external
+global inputs are precisely the following established results:
+\begin{itemize}
+\item Every number field of degree at least $88$ has root discriminant
+greater than $16.032$.  This is the all-signature rightmost column,
+row $88$, of Odlyzko's unconditional Table 2, with its stated
+all-larger-degree interpretation \cite{odlyzko,interpretation}.
+\item Every number field of degree at most eight, unramified at all odd
+primes, has a Galois closure with a $2$-group as Galois group.  This
+known small-degree theorem is recorded explicitly in \cite[Section 2,
+item (2), p.~6]{jwjones}.
+\item A primitive permutation group containing a cycle of prime length
+that fixes at least three points contains the alternating group.
+This classical theorem of Jordan is stated in \cite[Theorem 1.1]{gajones}.
+\end{itemize}
+None of these inputs assumes the generalized Riemann hypothesis.
+The passage from odd-prime transpositions to a subfield of the root
+field follows the strategy made explicit in Garmi's general trinomial
+criterion \cite[Theorems 1.2 and 3.2]{garmi}.  Its small-coefficient
+theorem does not include coefficient sixteen.  The exceptional-place
+argument below supplies the additional restriction used here; no claim
+of historical priority is made for the overall strategy.
+
+\section{Irreducibility, real roots, and odd inertia}
+
+Write $f_n(X)=X^n+16X+1$ with $n$ even.  The substitution $X\mapsto-X$
+exchanges the two signs, so it suffices to treat this polynomial.
+The reciprocal is $f_n^*(X)=X^n+16X^{n-1}+1$.  On $|X|=1$, its middle
+term has absolute value $16$, whereas $|X^n+1|\le2$.  Rouch\'e's theorem
+gives exactly $n-1$ roots of $f_n^*$ in the unit disk and one outside it.
+If it had a proper monic integral factor omitting the outside root,
+the nonzero constant term of that factor would have absolute value
+strictly less than one.  This is impossible.  Gauss's lemma proves
+irreducibility of $f_n^*$ and $f_n$.  Consequently $f_n$ has exactly
+one root inside the unit disk and the remaining $n-1$ outside it.
+
+Since $f_n'=nX^{n-1}+16$ has exactly one real zero, $f_n$ has at most
+two real roots.  The signs $f_n(-1)=-14<0<f_n(0)$, together with
+$f_n(X)\to+\infty$ as $X\to-\infty$, give exactly two.  If $16\mid n$,
+complex conjugation is therefore a product of $(n-2)/2=8(n/16)-1$
+transpositions, an odd permutation.
+
+Let $L$ be the splitting field, $G=\Gal(L/\Q)$, and let $T$ be the
+normal subgroup generated by the transpositions in $G$.
+At an odd prime $\ell$, reduction is either separable or has exactly
+one double root and no other repeated roots.  Indeed if $\ell\mid n$
+then $f_n'$ is the nonzero constant $16$.  If $\ell\nmid n$ then
+\[
+ n f_n-Xf_n'=16(n-1)X+n.
+\]
+If $\ell\mid n-1$ the right side is the nonzero constant $n$.
+Otherwise a repeated root must equal $-n/(16(n-1))$ and is nonzero;
+the second derivative $n(n-1)X^{n-2}$ does not vanish there.  Hence its
+multiplicity is exactly two.
+
+Over a maximal unramified local extension, Hensel lifting separates all
+simple roots; only the two roots in that double cluster can be exchanged
+by inertia.  Thus odd inertia is trivial or generated by a transposition.
+It follows that $L^T/\Q$ is unramified at all odd primes.
+
+Choose a real root $\alpha$ and put $E=\Q(\alpha)$, so $[E:\Q]=n$.
+With $G_\alpha$ the root stabilizer, define the block field
+\begin{equation}\label{blockfield}
+ B=L^{T G_\alpha}\subset E\cap L^T.
+\end{equation}
+The index $[B:\Q]$ equals the number of $T$-orbits on the roots.
+The group generated by the edges of any connected transposition graph
+is the full symmetric group on that component.  Therefore $T$ is the
+product of symmetric groups on its orbits.  In particular,
+\begin{equation}\label{blockgoal}
+ B=\Q\quad\Longrightarrow\quad T\text{ is transitive}
+ \quad\Longrightarrow\quad G=S_n.
+\end{equation}
+
+\section{One exceptional dyadic place}
+
+For a completion $E_w/\Q_2$, let $e_w,f_w,d_w$ denote its ramification
+index, residue degree, and different exponent, respectively.  The
+valuation defining $d_w$ is normalized to give a uniformizer value one.
+
+\begin{lemma}\label{local}
+Let $n=16m$ with $m$ odd.  Every dyadic completion of $E$ has $e_w=16$.
+There is a unique place $w_0$ with
+\[
+ f_{w_0}=1,\qquad d_{w_0}=65.
+\]
+At every other dyadic place $d_w=64$.  Consequently
+\begin{equation}\label{localdisc}
+ v_2(\disc E)=4n+1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Modulo two we have $f_n=(X^m+1)^{16}$, and $X^m+1$ is separable.
+Over an unramified extension that contains the odd-order roots of unity
+$\zeta$ with $\zeta^m=1$, Hensel lifting separates the residue clusters.
+The monic factor for the cluster centered at $\zeta$ has degree $16$;
+after translating by $\zeta$ all nonleading coefficients are even.
+Moreover,
+\[
+ f_n(\zeta)=2+16\zeta
+\]
+has valuation one.  The other cluster factors evaluated at $\zeta$ are
+units, so the translated cluster factor is Eisenstein.  Thus each local
+extension has ramification index $16$; its residue degree is that of the
+corresponding irreducible factor of $X^m+1$ over $\mathbb F_2$.
+
+In $E_w$, let $F$ be the maximal unramified subfield, and take the
+Teichm\"uller lift $\zeta\in F$ of the residue of $\alpha$.
+Then $\pi=\alpha-\zeta$ is an Eisenstein uniformizer and
+$\mathcal O_{E_w}=\mathcal O_F[\pi]$.  Factors belonging to other
+clusters are units at $\alpha$, so the local different exponent is
+$w(f_n'(\alpha))$.  Since
+\[
+ f_n'(\alpha)=16\bigl(m\alpha^{16m-1}+1\bigr),
+\]
+the inner factor has residue $\bar\zeta^{-1}+1$.
+This is nonzero unless $\bar\zeta=1$, giving $d_w=64$ in every other
+cluster.
+
+The cluster $\zeta=1$ is defined over $\Q_2$, has residue degree one,
+and is unique.  Write $\alpha=1+\pi$ there.  The constant coefficient
+of $m(1+\pi)^{16m-1}+1$ is $m+1$, of valuation at least $16$ in $E_w$;
+the linear coefficient is odd, hence its term has valuation one.
+Every later term has valuation at least two.  The inner factor therefore
+has valuation exactly one, and $d_{w_0}=65$.
+Finally $\sum_w 16 f_w=n$ and $f_{w_0}=1$, so
+$\sum_w f_wd_w=64(n/16)+1=4n+1$, proving \eqref{localdisc}.
+\end{proof}
+
+The exceptional place controls subfields even though the Galois closure
+may be much larger than the root field.
+
+\begin{lemma}\label{subfield}
+Let $E$ be as in Lemma~\ref{local} and $B\subsetneq E$ a proper
+subfield.  Then $[E:B]$ is even.  If $B$ is unramified at all odd primes,
+then $\rd(B)<16$.  For an arbitrary subfield $B\subset E$ unramified at
+all odd primes, including $B=E$ if that case occurs, one always has
+\begin{equation}\label{weakrd}
+ \rd(B)\le 2^{4+1/n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $r=[E:B]$ and let $v$ be a dyadic place of $B$.
+For every $w\mid v$,
+\[
+ e(E_w/B_v)=16/e_v,
+ \qquad
+ r=\sum_{w\mid v} e(E_w/B_v)f(E_w/B_v).
+\]
+If $r$ is odd, the common power of two $16/e_v$ must be one.
+Every extension $E_w/B_v$ is then unramified.  At the place $v_0$
+below $w_0$, the different tower formula gives $d_{v_0}=65$.
+Every $w\mid v_0$ would have different exponent $65$, so uniqueness in
+Lemma~\ref{local} forces $w=w_0$.  Its relative residue degree is also
+one, because $f_{w_0}=1$.  The displayed local degree sum now gives
+$r=1$, a contradiction.  Thus every proper subfield has even index.
+
+The same argument at $v_0$ shows that $e_{v_0}=16$ is impossible for
+any proper subfield: all the extensions above that place would be
+unramified and the unique exceptional place would again force $r=1$.
+Therefore $e_{v_0}\le8$.  The elementary local different bound
+\[
+ d_v\le e_v-1+e_v v_2(e_v)
+\]
+gives $d_{v_0}/e_{v_0}\le31/8<4$.  For completeness, remove the maximal
+unramified subfield and use an Eisenstein uniformizer.  In the derivative
+of its degree-$e_v$ minimal polynomial, the term with index $i$ has
+valuation congruent to $i-1$ modulo $e_v$.  Distinct nonzero terms
+therefore have distinct valuation classes and cannot cancel at the
+minimum.  The leading term has valuation
+$e_vv_2(e_v)+e_v-1$, proving the bound.
+
+For every other $v$, choose any $w\mid v$.  The different tower formula
+$d_w=e(E_w/B_v)d_v+d(E_w/B_v)$ yields
+\[
+ \frac{d_v}{e_v}\le\frac{d_w}{e_w}=4.
+\]
+The dyadic discriminant exponent per degree is the weighted average
+\[
+ \frac{v_2(\disc B)}{[B:\Q]}
+ =\frac{\sum_{v\mid2} f_vd_v}{\sum_{v\mid2}f_ve_v}<4.
+\]
+If $B$ is unramified at odd primes, this proves $\rd(B)<16$.
+
+Finally the relative discriminant formula, without assuming $B$ proper,
+implies
+\[
+ [E:B]v_2(\disc B)\le v_2(\disc E)=4n+1.
+\]
+Divide by $n=[E:B][B:\Q]$ and use the absence of odd ramification
+in $B$ to obtain \eqref{weakrd}.
+\end{proof}
+
+\section{The coefficient budget excludes the real quadratic field}
+
+We reproduce the finite coefficient obstruction from the retained
+coefficient-sixteen proof, so its exact use here is independently
+replayable.
+
+\begin{lemma}\label{quadratic}
+For every even $n>26$, the field $\Q(\alpha)$, with
+$\alpha^n+16\alpha+1=0$, does not contain $\Q(\sqrt2)$.
+\end{lemma}
+\begin{proof}
+If it did, the irreducibility of $f_n$ would give conjugate monic
+factors $g,\bar g\in\Z[\sqrt2][X]$ of degree $n/2$, with
+$f_n=g\bar g$.  Algebraic integrality of their coefficients uses
+$\mathcal O_{\Q(\sqrt2)}=\Z[\sqrt2]$.
+For $A^*(X)=X^{\deg A}A(1/X)$ put $H=g\bar g^*$.
+Then $H\bar H=f_nf_n^*$ and $H^*=\bar H$.  Writing
+$H=\sum_{j=0}^n h_jX^j$ gives
+\begin{equation}\label{budget}
+ h_{n-j}=\bar h_j,\qquad h_0\bar h_0=1,
+ \qquad \sum_{j=0}^n h_j^2=258.
+\end{equation}
+The last equation is the coefficient of $X^n$ in the product.
+
+The original polynomial has one root inside the unit circle and all
+others outside it.  One of $g,\bar g$ omits the inside root, hence its
+constant coefficient has absolute value greater than one.
+Interchanging $H,\bar H$ and changing the overall sign if necessary
+normalizes $h_0>1$ and $0<\bar h_0<1$.  Set $h_0=u+v\sqrt2$.
+The norm equation and endpoint contribution to \eqref{budget} imply
+\[
+ u^2-2v^2=1,\qquad 2u^2+4v^2\le258,\qquad |v|\le5.
+\]
+Enumeration of these eleven values of $v$ leaves exactly
+$h_0=3+2\sqrt2$ under the normalization.  The two endpoints cost $34$,
+leaving $224$.
+
+For $1\le j\le13$ write $h_j=u_j+v_j\sqrt2$.  These thirteen
+coefficient pairs are distinct from their conjugate partners because
+$n>26$.  Comparing coefficients of $X^j$ in $H\bar H=f_nf_n^*$ yields
+\begin{equation}\label{recursion}
+ 6u_j-8v_j=16\mathbf1_{j=1}
+ -\sum_{i=1}^{j-1}(u_i u_{j-i}-2v_i v_{j-i}),
+ \qquad \sum_{j=1}^{13}(2u_j^2+4v_j^2)\le224.
+\end{equation}
+All irrational terms cancel in pairs.  Given a remaining budget $C$ and
+required trace $t$, the complete list of possibilities is
+\[
+ -\lfloor\sqrt{C/4}\rfloor\le v\le\lfloor\sqrt{C/4}\rfloor,
+ \qquad u=(t+8v)/6\in\Z,
+ \qquad 2u^2+4v^2\le C.
+\]
+The exact numbers of surviving prefixes after steps one through thirteen
+are
+\[
+ 4,\ 7,\ 16,\ 17,\ 25,\ 38,\ 50,\ 8,\ 4,\ 3,\ 2,\ 1,\ 0.
+\]
+The unique prefix after step twelve is
+\[
+\begin{split}
+ &(0,-2),(4,2),(0,2),(0,3),(0,1),(4,0),\\
+ &(4,-1),(-1,-1),(-2,1),(-1,1),(-2,-1),(0,0).
+\end{split}
+\]
+It has remaining budget zero and required thirteenth trace $-8$, so it
+has no extension.  The accompanying verifier enumerates every integer
+in the displayed finite ranges and checks these counts and the last
+prefix.  Thus \eqref{recursion} has no solution, excluding the quadratic
+subfield.
+\end{proof}
+
+\section{The unbounded rough-cofactor proof}
+
+Suppose $m>1$ is odd and each of its prime divisors is at least $89$.
+Then $n=16m\ge1424$.  Apply \eqref{weakrd} to the block field
+\eqref{blockfield}.  The binomial theorem gives
+$(1001/1000)^{1000}>2$, so
+\[
+ \rd(B)\le2^{4+1/n}
+ <16\frac{1001}{1000}=16.016<16.032.
+\]
+Odlyzko's unconditional row $88$ therefore gives $b=[B:\Q]<88$.
+In particular $B\ne E$; this deduction handles explicitly the possibility
+that the transposition subgroup was initially trivial.
+Lemma~\ref{subfield} implies that $[E:B]$ is even.  Since
+$b\mid16m$ and no odd prime divisor of $m$ is below $89$, it follows that
+\[
+ b\in\{1,2,4,8\}.
+\]
+
+If $b>1$, the small-degree theorem recorded by Jones makes the Galois
+closure of $B$ a $2$-extension of $\Q$.  Any proper subgroup of a finite
+$2$-group lies in a subgroup of index two.  By the Galois correspondence,
+$B$ consequently contains a quadratic field.  Because $B\subset E$
+and $E$ was embedded in $\mathbb R$, that quadratic field is real.
+It is unramified at every odd prime, so it must be $\Q(\sqrt2)$:
+the only quadratic fields with discriminant supported at two are
+$\Q(i)$, $\Q(\sqrt2)$, and $\Q(\sqrt{-2})$.
+This contradicts Lemma~\ref{quadratic}, since $n>26$.
+Therefore $b=1$, and \eqref{blockgoal} proves $G=S_n$.
+
+This argument treats arbitrarily large products and powers of primes
+at least $89$; it makes no bounded-degree search assumption.  The case
+$m=1$, and every prime cofactor below $89$, are settled next.
+
+\section{The finite prime bridge}
+
+\begin{lemma}\label{jordanbridge}
+Let $f_n=X^n+16X+1$ with $16\mid n$.  Suppose a squarefree reduction
+modulo a prime $q$ has an irreducible factor of prime degree $k$ with
+$n/2<k\le n-3$.  Then $\Gal(f_n/\Q)=S_n$.
+\end{lemma}
+\begin{proof}
+Frobenius gives an element with a $k$-cycle.  All other factor degrees
+are less than $k$, so the least common multiple of those degrees is
+coprime to $k$.  Raising to that power isolates a $k$-cycle.
+Irreducibility gives transitivity.
+
+Such a transitive group is primitive.  Indeed a nontrivial system of
+blocks has both its number of blocks and its block size at most $n/2$.
+A permutation of prime order $k>n/2$ acts trivially on the block set,
+and then cannot act nontrivially within a block either.  This contradicts
+its being a $k$-cycle.
+Jordan's theorem now yields $A_n$, because $n-k\ge3$.
+The odd permutation supplied by complex conjugation in Section 2 then
+gives the full $S_n$.
+\end{proof}
+
+The following exact certificates cover $m=1$ and every prime $m<89$.
+The entries $q,k$ specify the reduction prime and the prime degree of
+one irreducible factor of $X^{16m}+16X+1$ modulo $q$.
+
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$m$&$n$&$q$&$k$&$m$&$n$&$q$&$k$\\
+\midrule
+1&16&71&11&41&656&13&439\\
+2&32&13&17&43&688&37&439\\
+3&48&11&31&47&752&11&607\\
+5&80&41&67&53&848&17&433\\
+7&112&29&107&59&944&37&547\\
+11&176&11&131&61&976&163&709\\
+13&208&17&193&67&1072&23&769\\
+17&272&13&173&71&1136&53&647\\
+19&304&5&211&73&1168&47&947\\
+23&368&7&311&79&1264&37&883\\
+29&464&29&293&83&1328&29&971\\
+31&496&17&317&37&592&83&571\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete coefficient lists of the selected monic factors are in
+\path{prime_cofactor_certificates.json}, in increasing coefficient
+order.  The verifier checks primality of $q$ and $k$, the inequalities
+in Lemma~\ref{jordanbridge}, squarefreeness of the entire reduction, and
+exact divisibility by the listed factor $g$.  Since $\deg g=k$ is
+prime, the Rabin irreducibility criterion is exactly
+\[
+ X^{q^k}\equiv X\pmod g,\qquad
+ \gcd(g,X^q-X)=1.
+\]
+Both checks use exact arithmetic.  No factorization or Galois-group
+routine is called by the verifier.  Thus each row proves its claimed
+group, and the list exhausts the finite primes omitted from the
+unbounded argument.  This proves Theorem~\ref{main} in full.
+
+\section{Scope and reproducibility}
+
+The new field-theoretic step is Lemma~\ref{subfield}: the exceptional
+dyadic place restricts subfield indices and discriminants.  The existing
+coefficient-budget obstruction is reproduced and replayed; the new
+prime-cycle bridge is also checked independently of its generation.
+This combination resolves every member of the two stated infinite
+families.  It does not resolve $n=16m$ for an arbitrary odd composite
+$m$ having a prime factor below $89$.
+
+From the directory containing this article and the JSON certificate run
+\begin{verbatim}
+python verify_perron_prime_cofactor.py
+\end{verbatim}
+The verifier requires Python with \texttt{python-flint}; all its polynomial
+calculations are finite-field operations.  It writes
+\path{perron_prime_cofactor_checks.json}.  The coefficient recursion,
+the rational discriminant comparison, and all 24 finite bridge rows are
+proof inputs.  The unbounded local and global implications are proved
+in the article, rather than inferred from computation.
+
+\begin{thebibliography}{9}
+\bibitem{jwjones} J.~W.~Jones, \emph{Number fields unramified away from 2},
+Journal of Number Theory \textbf{130} (2010), 1282--1291.
+\url{https://hobbes.la.asu.edu/papers/awayfrom2.pdf}.
+\bibitem{odlyzko} A.~M.~Odlyzko, \emph{Discriminant bounds},
+unconditional Table 2, 29 November 1976, row 88, rightmost column.
+\url{https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.table2}.
+\bibitem{interpretation} A.~M.~Odlyzko, \emph{Discriminant bounds:
+description of tables}, item (ii).
+\url{https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.tables.txt}.
+\bibitem{gajones} G.~A.~Jones, \emph{Primitive permutation groups
+containing a cycle}, Bulletin of the Australian Mathematical Society
+\textbf{89} (2014), 159--165, Theorem 1.1 (Jordan's theorem).
+\url{https://arxiv.org/pdf/1209.5169}.
+\bibitem{garmi} H.~Garmi, \emph{Galois Groups of Trinomials with Small
+Coefficients}, preprint, 2026, Theorems 1.2 and 3.2.
+\url{https://arxiv.org/pdf/2610.22764}.
+\bibitem{atlas} Polynomial Arithmetic Atlas, \emph{Perron coefficient
+sixteen in complete dyadic degree ranges}, retained proof at commit
+\texttt{52a7071a37aeccc09d53c02aeffe228019e24516}, Sections 4--5
+(coefficient-budget obstruction).
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

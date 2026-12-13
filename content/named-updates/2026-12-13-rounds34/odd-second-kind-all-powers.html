@@ -1,0 +1,131 @@
+<!-- Retained source edition; numbering from a source-hashed LaTeX compilation. -->
+<p>Every odd second-kind index, both coefficient-two signs, and every positive input power are irreducible over \(\mathbb Q\). The full arithmetic action has precisely the displayed seed-discriminant character and the norm character at exponents divisible by eight. The degree-one binomial is explicitly included.</p>
+<span id="odd-second-kind-all-powers-theorem"></span>
+<h2 id="the-complete-arithmetic-theorem">1. The complete arithmetic theorem</h2>
+<p>Set \(E_0=1\), \(E_1=Y\), and \(E_{j+1}=YE_j-E_{j-1}\). Let \[n\ge3\text{ be odd},\quad \varepsilon\in\{1,-1\},\qquad
+ f(Y)=E_n(Y)-2\varepsilon E_{n-1}(Y),\qquad
+ c=2\varepsilon(-1)^{(n-1)/2}.                              \tag{1.1}\] Write \(\Delta=\operatorname{disc}f\) and \(D=\operatorname{disc}\mathbb Q(\sqrt\Delta)\) for the positive fundamental discriminant. The retained coefficient-two seed theorem [<a href="#ref-AtlasSeed">AtlasSeed</a>, Theorem 1 (coefficient two)] gives irreducibility and natural group \(S_n\). Its only second-kind exception is index four, which is outside this scope. For a fundamental discriminant \(H\), write \(\chi_H\) for the primitive quadratic character of conductor \(|H|\). Define \(U_m=(\mathbb Z/m\mathbb Z)^\times\).</p>
+<div id="thm-main" class="theorem">
+<p><strong>Theorem 1.1</strong>.  <em>For every input in (1.1) and every integer \(m\ge1\), \(f(X^m)\) is irreducible over \(\mathbb Q\). Its Galois group consists of exactly the triples \[(v,\pi,u)\in(\mathbb Z/m\mathbb Z)^n\times S_n\times U_m\] acting on the \(nm\) roots by \[(i,j)\longmapsto(\pi(i),uj+v_i),                             \tag{1.2}\] subject only to \[\boxed{\begin{aligned}
+ D\mid m&amp;\ \Longrightarrow\ \operatorname{sgn}\pi=\chi_D(u),\\
+ 8\mid m&amp;\ \Longrightarrow\ (-1)^{\sum_i v_i}=\chi_{4c}(u).
+ \end{aligned}}                                             \tag{1.3}\] In particular \[\boxed{|\operatorname{Gal}(f(X^m)/\mathbb Q)|=
+ \frac{m^n n!\varphi(m)}{2^{[D\mid m]+[8\mid m]}}.}           \tag{1.4}\] Every allowed triple occurs. The statements include all mixtures of odd and even prime powers in \(m\).</em></p>
+</div>
+<p>We will use the following more general notation for the structural argument. If \(f\) is monic of degree \(d\ge3\), has natural group \(S_d\), real roots of both signs, and root product \(c=\pm2\), put \[A=\operatorname{disc}\mathbb Q(\sqrt c),\quad B=\operatorname{disc}\mathbb Q(\sqrt{c\Delta}),\qquad
+ \mathcal B_m=\{(\pi,u):\operatorname{sgn}\pi=\chi_D(u)\text{ if }D\mid m\}.
+                                                               \tag{1.5}\] Write \(b_m=2^{[D\mid m]}\) and \[\kappa_m=\begin{cases}
+ 2&amp;2\mid m\text{ and }(|A|\mid m\text{ or }|B|\mid m),\\
+ 1&amp;\text{otherwise}.
+ \end{cases}                                                   \tag{1.6}\] When \(\kappa_m=2\), set \[\rho_m(\pi,u)=\begin{cases}
+ \chi_A(u),&amp;|A|\mid m,\\
+ \operatorname{sgn}(\pi)\chi_B(u),&amp;|A|\nmid m,\ |B|\mid m.
+ \end{cases}\] The general group formula to be proved is \[\mathcal G_m=\{(v,\pi,u): (\pi,u)\in\mathcal B_m,
+ \ (-1)^{\sum_i v_i}=\rho_m(\pi,u)\text{ if }\kappa_m=2\},       \tag{1.7}\] with order \(m^d d!\varphi(m)/(b_m\kappa_m)\). The two alternatives for \(\rho_m\) agree when both conductor conditions hold.</p>
+<h2 id="two-descent-facts-for-odd-primes">2. Two descent facts for odd primes</h2>
+<div id="lem-binomial" class="lemma">
+<p><strong>Lemma 2.1</strong>.  <em>For a field \(k\) of characteristic zero, \(a\in k^\times\), and an odd prime \(\ell\), \(X^\ell-a\) is irreducible over \(k\) whenever \(a\notin k^{\times\ell}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If a proper monic factor has degree \(r\), \(1\le r&lt;\ell\), its constant term \(b\) satisfies \(((-1)^r b)^\ell=a^r\). Bezout’s identity for \(r,\ell\) would then make \(a\) an \(\ell\)th power in \(k\). ◻</p>
+</div>
+<div id="lem-descent" class="lemma">
+<p><strong>Lemma 2.2</strong> (Odd-root descent).  <em>Let \(L/\mathbb Q\) be finite Galois and totally real, let \(K\) be any subfield of \(L\), and let \(E/L\) be an abelian extension. If \(\gamma\in K^\times\) becomes an \(\ell\)th power in \(E\), for an odd prime \(\ell\), then it was already an \(\ell\)th power in \(K\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> First suppose \(\gamma\notin L^{\times\ell}\). A root \(\beta\in E\) of \(X^\ell-\gamma\) generates an extension of degree \(\ell\) over \(L\) by Lemma <a href="#lem-binomial">2.1</a>. Since \(E/L\) is abelian, this root field is normal over \(L\) and contains \(\zeta_\ell\). But \([L(\zeta_\ell):L]\) is a nontrivial divisor of \(\ell-1\), since \(L\) is real. It cannot divide \(\ell\). Thus an \(\ell\)th root belongs to \(L\). If \(\gamma\notin K^{\times\ell}\), its binomial is irreducible over \(K\). Normality of \(L/K\) would then put all its roots, and hence \(\zeta_\ell\), into the totally real field \(L\), again a contradiction. ◻</p>
+</div>
+<h2 id="all-kummer-relations-from-rational-twist-obstructions">3. All Kummer relations from rational-twist obstructions</h2>
+<div id="thm-structural" class="theorem">
+<p><strong>Theorem 3.1</strong> (Structural criterion).  <em>Let \(f\in\mathbb Q[Y]\) be monic and irreducible of degree \(d\ge3\), with nonzero real roots of both signs and natural group \(S_d\). Suppose their product is \(c=2\) or \(-2\). Assume also that, for a root \(y\), every nonzero rational \(a\) and every odd prime \(\ell\) satisfy \[ay\notin\mathbb Q(y)^{\times\ell}.                 \tag{3.0}\] For every \(m\), the formula (1.7) holds with the discriminants defined by \(f\) in place of \(R\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let \(L\) be the splitting field, \(C=\mathbb Q(\zeta_m)\) and \(E=LC\). The extension \(E/L\) is abelian and \(L\) is totally real. In particular, Lemma <a href="#lem-descent">2.2</a> applies to every root field inside \(L\).</p>
+<h3 id="odd-primary-relations">Odd-primary relations.</h3>
+<p>Fix an odd prime \(\ell\mid m\). The relation space \[V_\ell=\{a\in\mathbb F_\ell^d:
+                  \prod_i y_i^{a_i}\in E^{\times\ell}\}\] is stable under \(S_d\), since all seed automorphisms extend to \(E\). If it contains a nonconstant vector, subtracting the conjugate by a transposition gives a nonzero multiple of \(e_i-e_j\). Conjugating again shows that it contains every coordinate difference. Therefore all \(y_i\) have the same class modulo \(E^{\times\ell}\), and \[y_i^d/c\in E^{\times\ell}.             \tag{3.1}\] The rational number \(c\) is not an \(\ell\)th power in \(E\), by Lemma <a href="#lem-descent">2.2</a> with \(K=\mathbb Q\). If \(\ell\mid d\), (3.1) already contradicts this. Otherwise choose integers \(r,s\) with \(rd+s\ell=1\). Equation (3.1) gives \(c^{-r}y_i\in E^{\times\ell}\). Odd-root descent puts this power in \(\mathbb Q(y_i)\), contrary to (3.0). Finally a nonzero constant relation would make \(c\) an \(\ell\)th power, also impossible. Thus \(V_\ell=0\).</p>
+<p>There are consequently no relations modulo \(\ell^k\) whenever \(\ell^k\mid m\). Indeed reduce such a relation modulo \(\ell\), divide all exponents by \(\ell\), and absorb the resulting root of unity using \(\mu_{\ell^k}\subset E\). Induction gives the assertion.</p>
+<h4 id="the-two-primary-relation-vectors-are-diagonal">The two-primary relation vectors are diagonal.</h4>
+<p>Complex conjugation is central on \(E\): it is the identity on \(L\) and lies in the abelian cyclotomic action on \(C\). A nonzero real square \(b=\beta^2\) in \(E\) has conjugates all of one sign. To see this, complex conjugation sends \(\beta\) to \(\beta\) or \(-\beta\), and centrality makes the same choice on every conjugate of \(\beta\). Those conjugates are accordingly all real or all purely imaginary.</p>
+<p>Every ratio \(y_i/y_j\), \(i\ne j\), has conjugates of both signs: an opposite-sign pair and a same-sign pair exist, the latter because \(d\ge3\), and \(S_d\) sends an ordered pair to either. Thus no such ratio is square in \(E\). Subtracting a transposition conjugate of a relation modulo \(2^k\) would give \((y_i/y_j)^{a_i-a_j}\in E^{\times2^k}\). If \(a_i-a_j=2^t b\) with \(b\) odd and \(t&lt;k\), extraction of a \(2^t\)th root introduces only a root of unity in \(\mu_{2^t}\). That root has a \(2^{k-t}\)th root in \(\mu_{2^k}\subset E\). Absorbing it and using Bezout’s identity for \(b,2^{k-t}\) would make \(y_i/y_j\) square in \(E\). Hence every relation vector is diagonal modulo \(2^k\).</p>
+<p>Combining the prime-power parts by the Chinese remainder theorem, every relation vector modulo \(m\) is diagonal, and its diagonal entry must be zero at every odd-primary component.</p>
+<h5 id="only-a-square-root-of-the-norm-can-occur">Only a square root of the norm can occur.</h5>
+<p>The numbers \(2,-2\) are not fourth powers in \(E\). If a fourth root of \(2\) belonged to the Galois field \(E\), all its roots would belong to \(E\), and in particular its positive real fourth root would. Central complex conjugation makes every conjugate of a real element of \(E\) real, contrary to the irreducible polynomial \(X^4-2\). If a fourth root of \(-2\) belonged to \(E\), normality would also give \(i\). Its square gives \(\sqrt{-2}\), hence \(\sqrt2\) and \(\zeta_8=(1+i)/\sqrt2\); multiplying that fourth root by a suitable power of \(\zeta_8\) gives the already excluded fourth root of \(2\).</p>
+<p>For completeness, if \(c^e\in E^{\times m}\) and \(g=\gcd(e,m)\), Bezout’s identity gives \(c^g\in E^{\times m}\). Taking a \(g\)th root and absorbing the resulting root of unity in \(\mu_m\) proves that \(c\) is an \((m/g)\)th power in \(E\). Odd-root descent and the fourth-power exclusion show \(m/g\in\{1,2\}\). Consequently the full relation module is \[\{0\}\quad\hbox{or}\quad
+ \{0,(m/2)(1,\ldots,1)\},                                    \tag{3.2}\] with the second case precisely when \(2\mid m\) and \(\sqrt c\in E\).</p>
+<h5 id="the-two-quadratic-characters">The two quadratic characters.</h5>
+<p>The only nontrivial abelian subfield of \(L\) is \(F=\mathbb Q(\sqrt{\operatorname{disc}f})\), since \(S_d^{\rm ab}=C_2\). The cyclotomic conductor criterion gives \(L\cap C=F\) if \(|D|\mid m\), and \(\mathbb Q\) otherwise, proving (1.5). The commutator subgroup of \(\operatorname{Gal}(E/\mathbb Q)\) is \(A_d\) in the seed coordinate: it is contained there and projects onto \(S_d'=A_d\). Thus its maximal abelian subfield is exactly \(FC\).</p>
+<p>A quadratic field belongs to \(FC\) precisely when it belongs to \(C\) or its product with \(F\) belongs to \(C\). This proves the two conductor alternatives (1.6) for \(\sqrt c\in E\). The action on \(\sqrt c\) is \(\chi_A(u)\) in the first case; in the second use \(\sqrt c=\sqrt{\operatorname{disc}f}\sqrt{c\operatorname{disc}f}/\operatorname{disc}f\) to obtain \(\operatorname{sgn}(\pi)\chi_B(u)\). If both alternatives apply, their product also puts \(F\) in \(C\), and the two expressions agree by (1.5).</p>
+<h5 id="the-full-action-and-irreducibility">The full action and irreducibility.</h5>
+<p>Kummer duality applied to (3.2) gives the rotation kernel of order \(m^d/\kappa_m\). Choose radicals \(z_i^m=y_i\), and, when \(\kappa_m=2\), choose their phases so that \((\prod_i z_i)^{m/2}=\sqrt c\). An automorphism acts on the left by \((-1)^{\sum v_i}\) and on the right by \(\rho_m(\pi,u)\). Restriction to \(E\) is surjective, and the resulting allowed permutation group has exactly the field degree. Therefore all triples in (1.7) occur and its order is the displayed degree formula.</p>
+<p>Irreducibility also follows from the prime norm alone. If \(\alpha\) is a seed root, \(\beta^m=\alpha\), and \(q=[\mathbb Q(\alpha,\beta):\mathbb Q(\alpha)]\le m\), then \[\bigl(N_{\mathbb Q(\alpha,\beta)/\mathbb Q}\beta\bigr)^m=c^q.\] The 2-adic valuation of this rational equality gives \(m\mid q\), so \(q=m\) and \([\mathbb Q(\beta):\mathbb Q]=dm\). ◻</p>
+</div>
+<h2 id="a-strict-fractional-trace-inequality">4. A strict fractional-trace inequality</h2>
+<p>For \(0&lt;s&lt;1\) write \(\phi_s(x)=\operatorname{sgn}(x)|x|^s\), with \(\phi_s(0)=0\). For a real symmetric matrix we define \(\phi_s\) by its eigenvalues.</p>
+<div id="lem-fractional" class="lemma">
+<p><strong>Lemma 4.1</strong> (A symmetric rank-one perturbation).  <em>Let \(H\) be real symmetric, and suppose there is a real orthogonal involution \(J\) such that \(JHJ=-H\). Let \(v\) be a real unit vector with \(Jv=v\) or \(Jv=-v\), and assume \(Hv\ne0\). For every \(b&gt;0\) and \(0&lt;s&lt;1\), \[0&lt;\operatorname{Tr}\phi_s(H+bvv^{\mathrm T})&lt;b^s.
+                                                               \tag{4.1}\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The identity \(JHJ=-H\) pairs the eigenvalues of \(H\) by sign. It also gives \(v^{\mathrm T}H(H^2+t^2I)^{-1}v=0\) for \(t&gt;0\). Consequently \[v^{\mathrm T}(itI-H)^{-1}v=-i r(t),\qquad
+ r(t)=t\,v^{\mathrm T}(H^2+t^2I)^{-1}v.\] The spectral theorem and \(\|v\|=1\) give \(0&lt;r(t)\le1/t\). Equality would require \(Hv=0\), so in our case \(r(t)&lt;1/t\) for every \(t&gt;0\). The matrix determinant lemma yields \[\frac{\det(itI-H-bvv^{\mathrm T})}{\det(itI-H)}=1+i b r(t).
+                                                               \tag{4.2}\] Let \(\lambda_1,\ldots,\lambda_n\) be the eigenvalues of \(H+bvv^{\mathrm T}\). Since the eigenvalues of \(H\) pair by sign, \(\det(I+iH/t)&gt;0\). Comparing continuous arguments in (4.2), with both sides tending to argument zero as \(t\to\infty\), proves \[\sum_i\arctan(\lambda_i/t)=\arctan(b r(t)).        \tag{4.3}\] There is no ambiguity by a multiple of \(2\pi\): both arguments are continuous for \(t&gt;0\) and have the same limit at infinity.</p>
+<p>For real \(x\), integration by parts gives \[\phi_s(x)=\frac{2s\cos(\pi s/2)}{\pi}
+       \int_0^\infty t^{s-1}\arctan(x/t)\,dt.                 \tag{4.4}\] The integral converges absolutely at both endpoints for \(0&lt;s&lt;1\); the formula for negative \(x\) follows by oddness. Summing (4.4) over the eigenvalues and using (4.3) gives an integral with the strictly positive integrand \(t^{s-1}\arctan(b r(t))\). Since \(0&lt;r(t)&lt;1/t\), it is strictly smaller than the integral in (4.4) for \(x=b\). This proves (4.1). ◻</p>
+</div>
+<h2 id="every-odd-rational-twist-is-excluded">5. Every odd rational twist is excluded</h2>
+<div id="thm-twist" class="theorem">
+<p><strong>Theorem 5.1</strong>.  <em>Let \(f\in\mathbb Z[Y]\) be monic and irreducible, and suppose it is the characteristic polynomial of \(H+2vv^{\mathrm T}\) under the hypotheses of Lemma <a href="#lem-fractional">4.1</a>. For every root \(\alpha\), every odd prime \(\ell\), and every \(a\in\mathbb Q^\times\), \[a\alpha\notin\mathbb Q(\alpha)^{\times\ell}.\] There is no norm or root-size hypothesis.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If such a twist exists, absorb a rational \(\ell\)th power and its sign to write \(\alpha=A w^\ell\), where \(w\in\mathbb Q(\alpha)\) and \(A\) is a positive integer with \(0\le v_p(A)&lt;\ell\) for all primes \(p\). The conjugates of \(\alpha\) are exactly the eigenvalues of the matrix, because \(f\) is irreducible.</p>
+<p>If \(A&gt;1\), let \(R=\prod_{p\mid A}p\) and \(\gamma=Rw\). Then \(\gamma^\ell=(R^\ell/A)\alpha\), where \(R^\ell/A\) is an integer divisible by every \(p\mid R\). Thus \(\gamma\) is an algebraic integer. For every conjugate \(\gamma_i\) and every prime ideal over each \(p\mid R\) in a common normal closure, \(\gamma_i^\ell\) has positive valuation, and so does \(\gamma_i\). The rational integer \(T=\sum_i\gamma_i\) therefore lies in \(p\mathbb Z\) for every \(p\mid R\); hence \(R\mid T\). But with \(s=1/\ell\) the strict fractional-trace inequality gives \[0&lt;T=R A^{-s}\sum_i\phi_s(\alpha_i)
+       &lt;R(2/A)^s\le R,\] a contradiction.</p>
+<p>If \(A=1\), then \(w\) is an algebraic integer, and its trace \(T\) satisfies \(0&lt;T&lt;2^{1/\ell}&lt;2\). Thus \(T=1\). Frobenius modulo \(\ell\) in the normal closure gives \[T^\ell\equiv\sum_i w_i^\ell=\sum_i\alpha_i=2\pmod\ell.\] The rational integer congruence holds modulo \(\ell\mathbb Z\) because \(\ell\mathcal O_L\cap\mathbb Z=\ell\mathbb Z\); Fermat’s theorem yields \(T\equiv2\pmod\ell\), contradicting \(T=1\). ◻</p>
+</div>
+<div id="thm-rankone" class="theorem">
+<p><strong>Theorem 5.2</strong> (A general rank-one power criterion).  <em>Let \(f\in\mathbb Z[Y]\) be monic and irreducible of degree \(d\ge3\), with natural Galois group \(S_d\), root product \(c=\pm2\), and real roots of both signs. If it is the characteristic polynomial of \(H+2vv^{\mathrm T}\) under the hypotheses of Lemma <a href="#lem-fractional">4.1</a>, then formula (1.7) determines the full arithmetic group of \(f(X^m)\) for every \(m\ge1\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Theorem <a href="#thm-twist">5.1</a> gives every rational-twist obstruction required by Theorem <a href="#thm-structural">3.1</a>. Apply that structural theorem. ◻</p>
+</div>
+<h2 id="application-to-all-odd-second-kind-indices">6. Application to all odd second-kind indices</h2>
+<p>It suffices first to take \(\varepsilon=1\). Let \(H\) be the adjacency matrix of the path on \(n\) vertices, with all consecutive edge entries one and all diagonal entries zero. Its characteristic polynomial is \(E_n\). With \(v\) the last coordinate vector, \(H+2vv^{\mathrm T}\) has characteristic polynomial \(E_n-2E_{n-1}\). The diagonal involution with alternating signs anticommutes with \(H\), and \(Hv\ne0\).</p>
+<p>The path spectrum is simple and lies in \((-2,2)\). The positive rank-one perturbation has simple spectrum by the tridiagonal recurrence. At parameter \(t&gt;0\), its constant coefficient is \(-t(-1)^{(n-1)/2}\), so no eigenvalue crosses zero. At \(t=0\) there are \((n-1)/2\) negative roots, the same number positive, and one zero root; therefore at \(t=2\) both signs occur. Interlacing leaves all but possibly the largest eigenvalue in \((-2,2)\). The recurrence at three gives \(E_n(3)&gt;2E_{n-1}(3)\), while \(E_n(2)-2E_{n-1}(2)=1-n&lt;0\). Thus the largest root is in \((2,3)\), and every root has absolute value less than three. The root product is \(c=2(-1)^{(n-1)/2}\) and the root sum is two.</p>
+<p>The complete coefficient-two seed theorem [<a href="#ref-AtlasSeed">AtlasSeed</a>, Theorem 1 (coefficient two)] gives \(S_n\) in every odd index \(n\ge3\); its second-kind exception is \(n=4\). All hypotheses of Theorem <a href="#thm-rankone">5.2</a> therefore hold. For \(\varepsilon=-1\), replace \(Y\) by \(-Y\) and reflect every root. The odd-power rational-twist obstruction is preserved by also negating the rational multiplier. The structural theorem then applies with the stated value of \(c\).</p>
+<h2 id="the-exact-dyadic-discriminant-and-conductor-eight-correction">7. The exact dyadic discriminant and conductor-eight correction</h2>
+<div id="lem-disc" class="lemma">
+<p><strong>Lemma 7.1</strong>.  <em>For odd \(n\ge3\) and either sign, \[v_2(\operatorname{disc}(E_n-2\varepsilon E_{n-1}))=n-1.\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Reflection reduces to \(\varepsilon=1\); write \(f=E_n-2E_{n-1}\). Let \(q=2^{v_2(n+1)}\), so \(n+1=qM\) with \(M\) odd. In characteristic two, parametrize \(Y=z+z^{-1}\). The identity \[E_n(Y)=\frac{z^{n+1}-z^{-(n+1)}}{z-z^{-1}}\] gives \(\overline E_n=Y^{q-1}H_M(Y)^{2q}\), where \(H_M(0)\ne0\). The zero-residue Hensel factor of \(f\) therefore has degree \(q-1\). It is Eisenstein: all lower coefficients vanish modulo two, and its constant coefficient has valuation one because \(f(0)=\pm2\) and all other Hensel factors are units at zero. Each of these \(q-1\) roots has valuation \(1/(q-1)\).</p>
+<p>The recurrence gives \(\operatorname{Res}(E_n,E_{n-1})=\pm1\). Thus \(E_{n-1}(\alpha)\) is a unit at every root of \(f\) above two. The adjacent derivative identities give, at such a root, \[(\alpha^2-4)f'(\alpha)
+  =2\bigl((2n+1)\alpha-(5n+1)\bigr)E_{n-1}(\alpha).           \tag{7.1}\] For a unit root, the linear bracket and \(\alpha^2-4\) are units, since \(2n+1\) is odd and \(5n+1\) even. Hence \(v_2(f'(\alpha))=1\).</p>
+<p>If \(q=2\), the zero-residue factor is linear and its root is a simple root modulo two; its derivative is a unit. This contributes zero, while the other \(n-1\) roots contribute one each.</p>
+<p>If \(q\ge4\), then \(n\equiv3\pmod4\), so \(v_2(5n+1)\ge2\). At a zero-residue root the bracket in (7.1) has valuation \(1/(q-1)\), and the denominator has valuation \(2/(q-1)\). Thus \[v_2(f'(\alpha))=1-\frac1{q-1}.\] The \(q-1\) zero-residue roots contribute \(q-2\) and the remaining \(n-q+1\) roots contribute \(n-q+1\). The total is \(n-1\), as asserted. ◻</p>
+</div>
+<p>Because \(n-1\) is even, the squarefree part of \(\Delta\) is odd. Hence \(D\) has 2-part one or four. The norm fields \(\mathbb Q(\sqrt c)\) have conductors eight. The twisted fields \(\mathbb Q(\sqrt{c\Delta})\) also have conductor 2-part exactly eight, because \(c=\pm2\). Consequently \(\sqrt c\in L(\zeta_m)\) if and only if \(8\mid m\): the direct conductor eight suffices, while neither possible conductor can divide \(m\) unless eight divides it. The general formula (1.7) therefore becomes (1.3), proving Theorem <a href="#thm-main">1.1</a> completely.</p>
+<h2 id="examples-and-scope">8. Examples and scope</h2>
+<p>At \(n=3\), \[f(Y)=Y^3-2Y^2-2Y+2,\qquad \Delta=148=4\cdot37,
+ \quad D=37,\quad c=-2.\] For every \(m\ge1\), its power substitution is irreducible and has group order \[\frac{6m^3\varphi(m)}{2^{[37\mid m]+[8\mid m]}}.\] At \(n=5\), \[f(Y)=Y^5-2Y^4-4Y^3+6Y^2+3Y-2.\] The same formula uses its exact discriminant and \(c=2\). The theorem is arithmetic over \(\mathbb Q\); there is no indeterminate parameter or specialization qualification. It does not assert a theorem for the even second-kind indices or silently include the exceptional seed at index four. The seed result is retained and attributed; the all-power relation and conductor calculations are the additional arguments here.</p>
+<h3 class="unnumbered" id="the-degree-one-boundary">The degree-one boundary</h3>
+<p>At \(n=1\) the polynomial is \(X^m-2\varepsilon\), irreducible by Eisenstein at two. Its complete group consists of \((v,u)\in\mathbb Z/m\mathbb Z\rtimes U_m\), acting as \(j\mapsto uj+v\), with the condition \[8\mid m\quad\Longrightarrow\quad(-1)^v=\chi_{8\varepsilon}(u).\] Its order is \(m\varphi(m)/2^{[8\mid m]}\). Indeed the only possible nontrivial rational radical of \(2\varepsilon\) in a cyclotomic field is its square root, by odd-root descent and the same fourth-root exclusion as above; the conductor of that square root is eight. Thus the theorem, with this separate affine formula, covers every positive odd index.</p>
+<h2 class="unnumbered" id="references">References</h2>
+<ol>
+<li><div id="ref-AtlasSeed">
+
+</div>
+<p>Polynomial Arithmetic Atlas, <em>Adjacent Chebyshev and Salem–Boyd families</em>, research manuscript, 12 December 2026, Theorem 1 (coefficient two) and Sections 4–7. <a href="https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/adjacent-chebyshev-actions.html#ref-th-two" class="uri">https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/adjacent-chebyshev-actions.html#ref-th-two</a>.</p></li>
+<li><div id="ref-DLMF">
+
+</div>
+<p>NIST Digital Library of Mathematical Functions, Sections 18.3 and 18.9. <a href="https://dlmf.nist.gov/18.9" class="uri">https://dlmf.nist.gov/18.9</a>.</p></li>
+<li><div id="ref-Lenstra">
+
+</div>
+<p>H. W. Lenstra, <em>Galois groups of radical extensions</em>, Kummer pairing, Theorem 1.1. <a href="https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf" class="uri">https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf</a>.</p></li>
+<li><div id="ref-Conrad">
+
+</div>
+<p>B. Conrad, <em>Quadratic characters associated to quadratic fields</em>. <a href="https://math.stanford.edu/~conrad/252Page/handouts/quadchar.pdf" class="uri">https://math.stanford.edu/~conrad/252Page/handouts/quadchar.pdf</a>.</p></li>
+</ol>

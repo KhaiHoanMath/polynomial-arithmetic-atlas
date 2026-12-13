@@ -1,0 +1,225 @@
+<!-- Retained source edition; numbering from a source-hashed LaTeX compilation. -->
+<aside class="named-scope-note"><p>The complete source proof is retained below. Its coefficient fields, parameter restrictions and exceptional factors are part of the theorem.</p></aside>
+<span id="classical-pencils-complex-shapes-theorem"></span>
+<h2 id="sec-classical-pencils">1. Consecutive classical pencils: every shift and both powers</h2>
+<p>This chapter gives a complete classification for consecutive classical orthogonal pencils, including every fixed spectral shift. The parameter remains transcendental. In particular, the theorem does not assert that every rational specialization of the parameter has the same Galois group. The differential identities used below are classical. The argument combines them with a local calculation at infinity which determines all radical relations, and then computes exactly the effect of a parameter power. We make no assertion of historical priority.</p>
+<h3 id="the-polynomials-and-the-answer">1.1. The polynomials and the answer</h3>
+<p>Fix \(n\ge2\). Let \(P_n,P_{n-1}\) be one of the following pairs, with each polynomial normalized to be <em>monic</em>:</p>
+<ol>
+<li><p>the probabilists’ Hermite polynomials \(\operatorname{He}_0=1\), \(\operatorname{He}_1=Y\), \(\operatorname{He}_{j+1}=Y\operatorname{He}_j-j\operatorname{He}_{j-1}\);</p></li>
+<li><p>the Laguerre polynomials \(P_j(Y)=(-1)^j j!L_j^{(\alpha)}(Y)\), with \(\alpha\in\mathbb C\setminus\{-1,-2,\ldots,-n\}\);</p></li>
+<li><p>the monic normalization of \(P_j^{(\alpha,\beta)}(Y)\), with \(\alpha,\beta\notin\{-1,-2,\ldots,-n\}\) and \(\alpha+\beta\notin\{-n,-n-1,\ldots,-2n\}\).</p></li>
+</ol>
+<p>In particular, every degree in the classical real orthogonality ranges \(\alpha&gt;-1\) and \(\alpha,\beta&gt;-1\) is included. All affine changes of the spectral coordinate are included by changing the constants below. Thus the Jacobi case includes the Legendre, Gegenbauer, and four Chebyshev sequences in their orthogonality ranges.</p>
+<p>Fix a subfield \(k\subseteq\mathbb C\) containing the coefficients of the chosen polynomials and constants \(A,D\in k^\times\), \(B\in k\). Let \(n\ge2\), \(d,b\ge1\), and let \(t\) be transcendental over \(k\). Put <span id="eq-cp-polynomial"></span>\[
+ F(X,t)=P_n(AX^d+B)-Dt^bP_{n-1}(AX^d+B).\]<span class="source-equation-number">(1)</span> Write \(Q=P_{n-1}\). Define \(h\mid d\) and \(\kappa\in k^\times\) by the following exhaustive table: <span id="eq-cp-cases"></span>\[
+\begin{array}{c|c|c}
+\text{condition}&amp;h&amp;\kappa\\\hline
+ Q(B)=0&amp;d&amp;(-1)^nP_n(B)/A^n\\[2pt]
+ P_n(B)=0&amp;\gcd(d,b)&amp;(-1)^{n+1}D Q(B)/A^n\\[2pt]
+ P_n(B)Q(B)\ne0&amp;1&amp;1.
+\end{array}\]<span class="source-equation-number">(2)</span> The first two rows cannot overlap. Choose a primitive \(d\)-th root \(\zeta_d\), put \(\zeta_h=\zeta_d^{d/h}\), and choose \(\eta\in\overline{k}\) with \(\eta^h=\kappa\). Set <span id="eq-cp-constants"></span>\[
+ K=k(\zeta_d,\eta).\]<span class="source-equation-number">(3)</span> This is a finite Galois extension of \(k\), independent of the choice of \(\eta\).</p>
+<div id="thm-cp-main" class="theorem">
+<p><strong>Theorem 1.1</strong> (Complete classification).  <em>The polynomial <a href="#eq-cp-polynomial">(1)</a> is irreducible over \(\overline{k}(t)\), of degree \(nd\). Its geometric Galois group is <span id="eq-cp-geometric"></span>\[
+ G_h=\left\{(v,\pi)\in(\mathbb Z/d\mathbb Z)^n\rtimes S_n:
+                \sum_{i=1}^n v_i\equiv0\pmod h\right\},
+ \qquad |G_h|=\frac{d^n n!}{h},\]<span class="source-equation-number">(4)</span> acting on the roots labelled \((i,j)\), \(1\le i\le n\), \(j\in\mathbb Z/d\mathbb Z\), by \((i,j)\mapsto(\pi(i),j+v_i)\).</em></p>
+<p><em>If \(L\) is its splitting field over \(k(t)\), then its exact constant field is \(L\cap\overline{k}=K\). The full arithmetic Galois group is the following explicit permutation group. For every \(\tau\in\operatorname{Gal}(K/k)\), write \(\tau(\zeta_d)=\zeta_d^u\). It consists of all permutations <span id="eq-cp-arithmetic"></span>\[
+ (i,j)\longmapsto(\pi(i),uj+v_i),\qquad \pi\in S_n,
+ \qquad
+ \zeta_h^{\sum_i v_i}=\frac{\tau(\eta)}{\eta}.\]<span class="source-equation-number">(5)</span> Every choice satisfying this equation occurs. Consequently <span id="eq-cp-arithmetic-order"></span>\[
+ [L:k(t)]=[K:k]\frac{d^n n!}{h}.\]<span class="source-equation-number">(6)</span></em></p>
+</div>
+<p>Thus the generic shift gives the full wreath product \(C_d\wr S_n\). A zero of the denominator gives exactly one product constraint, of order \(d\). A zero of the numerator gives a constraint of order \(\gcd(d,b)\). These are all exceptions, including arbitrary complex shifts \(B\) and arbitrary nonzero complex multipliers when \(k=\mathbb C\).</p>
+<h3 id="a-general-theorem-for-rational-pencils">1.2. A general theorem for rational pencils</h3>
+<p>The power and shift classification is not specific to classical polynomials. Here is the precise general statement used in the proof.</p>
+<div id="thm-cp-general" class="theorem">
+<p><strong>Theorem 1.2</strong> (Simple poles and the norm constraint).  <em>Let \(P,Q\in k[Y]\) be monic, coprime and squarefree, with \(\deg P=n\ge2\) and \(\deg Q=n-1\). Suppose <span id="eq-cp-seed-hypothesis"></span>\[
+ \operatorname{Gal}(P(Y)-TQ(Y)/\overline{k}(T))=S_n.\]<span class="source-equation-number">(7)</span> Then Theorem <a href="#thm-cp-main">1.1</a>, including its exact constants and all arithmetic actions, holds for \(P(AX^d+B)-Dt^bQ(AX^d+B)\), using the table <a href="#eq-cp-cases">(2)</a> with \(P_n=P\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We first work over the algebraically closed field \(\mathbb C\), with \(T\) independent. The rational map \(R=P/Q\) has degree \(n\). It is unramified over \(T=0\), because \(P\) is squarefree, and over \(T=\infty\), because all its poles, including \(Y=\infty\), are simple. Let \(E/\mathbb C(T)\) be the splitting field of \(P-TQ\), with roots \(y_1,\ldots,y_n\), and put \[\alpha_i=(y_i-B)/A,\qquad \beta_i^d=\alpha_i.\] The splitting field \(M=E(\beta_1,\ldots,\beta_n)\) has its group embedded in \((\mathbb Z/d\mathbb Z)^n\rtimes S_n\). The projection to \(S_n\) is onto.</p>
+<p>At a place above \(T=\infty\), the roots admit the following expansions: one root is \(T+O(1)\), and for each zero \(q\) of \(Q\) there is one root <span id="eq-cp-infinity-expansions"></span>\[
+ y=q+\frac{P(q)}{Q'(q)}T^{-1}+O(T^{-2}).\]<span class="source-equation-number">(8)</span> Indeed, the seed extension is unramified there and these are obtained by the implicit function theorem. With the valuation normalized by \(v(T)=-1\), the coordinate with the pole has valuation \(-1\).</p>
+<p>If \(Q(B)\ne0\), all other \(\alpha_i\) have valuation zero. Over the completed field, every unit has a \(d\)-th root, since the residue field is algebraically closed and the characteristic is zero. Consequently inertia in \(M/E\) contains a rotation of just the pole coordinate, with exponent a unit modulo \(d\). Conjugation by the transitive seed group supplies the rotation in every coordinate. Hence <span id="eq-cp-free-kernel"></span>\[
+ \operatorname{Gal}(M/\mathbb C(T))=(\mathbb Z/d\mathbb Z)^n\rtimes S_n
+ \quad\text{if }Q(B)\ne0.\]<span class="source-equation-number">(9)</span></p>
+<p>If \(Q(B)=0\), exactly one of the finite branches in <a href="#eq-cp-infinity-expansions">(8)</a> has \(\alpha_i\) of valuation \(+1\). The remaining coordinates have valuation zero. Thus inertia supplies the difference of two coordinate rotations. Since \(S_n\) is doubly transitive, all differences \(e_i-e_j\) occur in the radical kernel. They generate the entire augmentation subgroup \[V_0=\{v\in(\mathbb Z/d\mathbb Z)^n:\sum v_i=0\}.\] On the other hand, <span id="eq-cp-norm-general"></span>\[
+ \prod_{i=1}^n\alpha_i
+       =\frac{(-1)^n\{P(B)-TQ(B)\}}{A^n}.\]<span class="source-equation-number">(10)</span> In the present case this is constant. We may choose the \(\beta_i\) so that their product is a fixed \(d\)-th root of that constant. Every geometric automorphism therefore has coordinate sum zero. The lower and upper bounds agree, giving <span id="eq-cp-pole-group"></span>\[
+ \operatorname{Gal}(M/\mathbb C(T))=V_0\rtimes S_n.\]<span class="source-equation-number">(11)</span> This proves equality of permutation groups; it does not assume in advance that an arbitrary group extension splits.</p>
+<p>Now make the base change \(T=Dt^b\). Geometrically \(\mathbb C(t)/\mathbb C(T)\) is cyclic of degree \(b\), totally ramified at zero and infinity. If \(P(B)\ne0\), all \(\alpha_i\) are units above \(T=0\), so \(M\) is unramified there. Every nontrivial subextension of \(\mathbb C(t)/\mathbb C(T)\) is ramified there. The two extensions therefore have trivial intersection, and their base change preserves the entire group already computed. This handles both the denominator-zero and generic row of <a href="#eq-cp-cases">(2)</a>.</p>
+<p>It remains to consider \(P(B)=0\); then \(Q(B)\ne0\), so the original group is the full wreath product. Its sum homomorphism to \(\mathbb Z/d\mathbb Z\) corresponds, by <a href="#eq-cp-norm-general">(10)</a>, to the cyclic extension generated by <span id="eq-cp-norm-cover"></span>\[
+ \delta=\prod_i\beta_i,
+ \qquad \delta^d=cT,
+ \qquad c=(-1)^{n+1}Q(B)/A^n.\]<span class="source-equation-number">(12)</span> We show that this is the entire quotient that can be ramified only at zero and infinity. Let \(N\) be the normal subgroup generated by all inertia groups at nonzero finite values of \(T\). The norm cover is unramified there, so \(N\subseteq\ker\Sigma\), where \(\Sigma(v,\pi)=\sum v_i\). The image of \(N\) in \(S_n\) is all of \(S_n\): the seed cover is unramified at zero and infinity, and the inertia groups at its other branch values generate its group. Their fixed quotient would otherwise be a nontrivial everywhere unramified cover of \(\mathbb P^1\), impossible in characteristic zero.</p>
+<p>For \(g\in N\) projecting to \(\pi\), its commutators with coordinate rotations give the differences \(e_i-e_{\pi(i)}\) in \(N\). Since the projection of \(N\) is transitive, these generate \(V_0\). Thus \(N\) contains \(V_0\) and maps onto \(S_n\). As \(\ker\Sigma=V_0\rtimes S_n\), this proves \(N=\ker\Sigma\). Any intersection of \(M\) with the cyclic base-change extension lies in the norm cover. Conversely the two cyclic extensions \(\delta^d=cT\) and \(T=Dt^b\) have intersection of degree \(h=\gcd(d,b)\). Hence the group after base change is precisely \(G_h\) in <a href="#eq-cp-geometric">(4)</a>.</p>
+<p>For completeness, that cyclic intersection can be computed inside \(\mathbb C(T^{1/\operatorname{lcm}(d,b)})\): the two subfields \(\mathbb C(T^{1/d})\) and \(\mathbb C(T^{1/b})\) intersect in \(\mathbb C(T^{1/h})\). Nonzero constants have roots in \(\mathbb C\) and cause no geometric change.</p>
+<p>All groups obtained are transitive on the \(nd\) roots. When \(n\ge2\), a vector with entries \(a,-a,0,\ldots,0\) can effect any desired rotation in one coordinate, and the seed group can move between coordinates. This proves geometric irreducibility. The calculation over \(\mathbb C\) is unchanged over \(\overline{k}\), since extending algebraically closed constants does not change a finite separable function-field monodromy group.</p>
+<p>We finally descend to \(k(t)\). The splitting field contains \(\zeta_d\), as the ratio of two roots in any one block. In the first row of <a href="#eq-cp-cases">(2)</a>, it contains \(\eta=\prod_i\beta_i\), with \(\eta^d=\kappa\). In the second row it contains <span id="eq-cp-eta-formula"></span>\[
+ \eta=\frac{(\prod_i\beta_i)^{d/h}}{t^{b/h}},
+ \qquad \eta^h=\kappa.\]<span class="source-equation-number">(13)</span> Thus \(K\subseteq L\cap\overline{k}\). Every automorphism over \(k(t)\) has the semilinear block form <a href="#eq-cp-arithmetic">(5)</a>; applying it to the displayed product relation gives exactly the stated constraint. For each \(\tau\), there are exactly \(d^n n!/h\) choices of \((v,\pi)\).</p>
+<p>This gives the upper bound \([L:k(t)]\le [K:k]d^n n!/h\). Containment of \(K\) and the geometric calculation give the reverse bound, since \([L:K(t)]\ge [L\overline{k}:\overline{k}(t)]=d^n n!/h\). Equality proves both that every allowed permutation occurs and that no additional constants occur. ◻</p>
+</div>
+<h3 id="the-classical-seed-simple-distinct-branch-values">1.3. The classical seed: simple, distinct branch values</h3>
+<p>We now verify the seed hypothesis throughout the stated complex parameter domain, without a degree bound. The facts about recurrences and differential equations used here are recorded in NIST DLMF §§18.2, 18.8 and 18.9. Sawa–Uchida’s work on discriminants of quasi-orthogonal polynomials uses the same first-order identities. The following proof checks the ramification needed for the group assertion.</p>
+<div id="lem-cp-morse" class="lemma">
+<p><strong>Lemma 1.3</strong> (Consecutive classical ratios are Morse).  <em>For each of the three sequences above and every \(n\ge2\), the rational map \(R=P_n/P_{n-1}\) has \(2n-2\) simple critical points, with pairwise distinct critical values. Neither zero nor infinity is a branch value. In the real orthogonality ranges, all critical points and values are nonreal.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(P=P_n\), \(Q=P_{n-1}\), and \(W=P'Q-PQ'\). The polynomials satisfy the same differential equation except for the eigenvalue: \[\sigma P_j''+\tau P_j'+\lambda_jP_j=0,\] where <span id="eq-cp-ode-table"></span>\[
+\begin{array}{c|c|c|c}
+ &amp;\sigma(Y)&amp;\tau(Y)&amp;\lambda_j\\\hline
+\operatorname{He}_j&amp;1&amp;-Y&amp;j\\
+L_j^{(\alpha)}&amp;Y&amp;\alpha+1-Y&amp;j\\
+P_j^{(\alpha,\beta)}&amp;1-Y^2&amp;\beta-\alpha-(\alpha+\beta+2)Y
+ &amp;j(j+\alpha+\beta+1).
+\end{array}\]<span class="source-equation-number">(14)</span> First, both polynomials have the asserted degrees. In the Jacobi case the leading coefficient of the usual degree-\(j\) expression is \(2^{-j}\binom{2j+\alpha+\beta}{j}\). For \(j=n,n-1\), the excluded values of \(\alpha+\beta\) are exactly the union of the zeros of those two leading coefficients.</p>
+<p>They are squarefree. At any point where \(\sigma\ne0\), a multiple zero would have both value and derivative zero; uniqueness for the regular second-order differential equation would make the polynomial identically zero. At the zeros of \(\sigma\), nonvanishing follows from \[L_j^{(\alpha)}(0)=\binom{j+\alpha}{j},\qquad
+ P_j^{(\alpha,\beta)}(1)=\binom{j+\alpha}{j},\qquad
+ P_j^{(\alpha,\beta)}(-1)=(-1)^j\binom{j+\beta}{j}.\] The stated exclusions guarantee these values are nonzero for \(j=n,n-1\). They are also coprime. Indeed the first derivative identities displayed below have nonzero coefficient of \(Q\): \(n\) for Hermite, \(n(n+\alpha)\) for Laguerre, and \(C_n\) for Jacobi. A common zero would therefore make \(P'=0\) at a regular point of the differential equation, which is impossible. No common zero is at a singular point, by the preceding endpoint evaluations.</p>
+<p>Thus the zeros and poles of \(R\), including its pole at infinity, are simple. Zero and infinity are unramified. The differential equations give <span id="eq-cp-wronskian-ode"></span>\[
+ \sigma W'=-\tau W+(\lambda_{n-1}-\lambda_n)PQ.\]<span class="source-equation-number">(15)</span> At a zero of \(W\), both \(P\) and \(Q\) are nonzero. Also \(\lambda_n-\lambda_{n-1}\) is nonzero: it is \(1\) for Hermite and Laguerre, and \(2n+\alpha+\beta\) for Jacobi. Equation <a href="#eq-cp-wronskian-ode">(15)</a> rules out a zero of \(W\) at \(\sigma=0\), since \(P,Q\) do not vanish there. At every other zero it implies \(W'\ne0\). Since \(W\) is monic of degree \(2n-2\), there are exactly \(2n-2\) simple critical points.</p>
+<p>To prevent two critical points from having the same value, set \(T=R(Y)\) at a critical point. Then \(T\ne0\), and the derivative and recurrence identities give these linear equations for \(Y\): <span id="eq-cp-critical-identities"></span>\[
+\begin{array}{c|l}
+\text{sequence}&amp;\text{equation at a critical point}\\\hline
+\operatorname{He}_j&amp;T^2-YT+n=0,\\[2pt]
+L_j^{(\alpha)}&amp;T^2+(2n+\alpha-Y)T+n(n+\alpha)=0,\\[2pt]
+P_j^{(\alpha,\beta)}&amp;
+ (2n+s-1)T^2-\left((2n+s)Y+\dfrac{s\delta}{2n+s}\right)T+C_n=0.
+\end{array}\]<span class="source-equation-number">(16)</span> Here \(s=\alpha+\beta\), \(\delta=\alpha-\beta\), and <span id="eq-cp-jacobi-C"></span>\[
+ C_n=\frac{4n(n+s)(n+\alpha)(n+\beta)}
+                 {(2n+s)^2(2n+s-1)}.\]<span class="source-equation-number">(17)</span> The identities producing the first two rows are \[P_n'=nP_{n-1},\qquad P_{n-1}'=YP_{n-1}-P_n
+ \quad\text{(Hermite)},\] \[YP_n'=nP_n+n(n+\alpha)P_{n-1},\qquad
+ YP_{n-1}'=(Y-n-\alpha)P_{n-1}-P_n
+ \quad\text{(monic Laguerre)}.\] For monic Jacobi they are \[\begin{aligned}
+ (1-Y^2)P_n'&amp;=n\left(\frac{\delta}{2n+s}-Y\right)P_n+C_nP_{n-1},\\
+ (1-Y^2)P_{n-1}'&amp;=-(2n+s-1)P_n+
+       (n+s)\left(Y+\frac{\delta}{2n+s}\right)P_{n-1}.
+\end{aligned}\] Subtracting cross products gives <a href="#eq-cp-critical-identities">(16)</a>. The coefficient of \(Y\) is nonzero because \(T\ne0\), and in the Jacobi case \(2n+s\ne0\). A critical value determines its critical point uniquely, proving pairwise distinctness.</p>
+<p>For the additional real assertion, the consecutive polynomials have simple real, strictly interlacing zeros in the orthogonality ranges. Their monic recurrence has positive subdiagonal coefficient, so <span id="eq-cp-pick"></span>\[
+ R(Y)=Y-a-\sum_{j=1}^{n-1}\frac{\rho_j}{Y-q_j},
+ \qquad a,q_j\in\mathbb R,\quad \rho_j&gt;0.\]<span class="source-equation-number">(18)</span> Here positivity of residues follows from interlacing and monicity. Thus \(R'(x)&gt;0\) for real nonpoles, while \(\operatorname{Im}R(z)\) has the sign of \(\operatorname{Im}z\). Every critical point and its value are consequently nonreal. ◻</p>
+</div>
+<div id="cor-cp-seed" class="corollary">
+<p><strong>Corollary 1.4</strong> (Classical seed group).  <em>For every stated shape and every \(n\ge2\), \[\operatorname{Gal}(P_n(Y)-TP_{n-1}(Y)/\overline{k}(T))=S_n.\] The arithmetic seed group over \(k(T)\) is also \(S_n\), and its constant field is \(k\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The polynomial \(P_n(Y)-TP_{n-1}(Y)\) is irreducible: a factorization in \(\mathbb C[Y,T]\), viewed as a degree-one polynomial in \(T\), would give a nonconstant common divisor of \(P_n,P_{n-1}\). Equivalently, \([\mathbb C(Y):\mathbb C(R(Y))]=n\). Its monodromy group is transitive. By Lemma <a href="#lem-cp-morse">1.3</a>, inertia at each branch value is a single transposition, and these inertia groups generate the group. A transitive group generated by transpositions is \(S_n\): the graph formed by the transpositions is connected, and edge transpositions of a connected graph generate the symmetric group. The arithmetic group embeds in \(S_n\) and contains the geometric \(S_n\), so both groups are equal and constants unchanged. ◻</p>
+</div>
+<p>Theorem <a href="#thm-cp-main">1.1</a> now follows from Theorem <a href="#thm-cp-general">1.2</a>.</p>
+<h3 id="degree-one-without-hiding-reducible-cases">1.4. Degree one, without hiding reducible cases</h3>
+<p>For \(n=1\), write \(P_1(Y)=Y-a_0\), so \[F(X,t)=AX^d+B-a_0-Dt^b.\] If \(B\ne a_0\), this polynomial is geometrically irreducible, with geometric group \(C_d\), constants \(k(\zeta_d)\), and arithmetic group \(C_d\rtimes\operatorname{Gal}(k(\zeta_d)/k)\) in its usual affine action. Indeed its radicand has simple zeros in the \(t\)-line.</p>
+<p>If \(B=a_0\), put \(h=\gcd(d,b)\), \(d_0=d/h\), \(b_0=b/h\), and \(c=D/A\). There is the exact geometric factorization <span id="eq-cp-degree-one-factors"></span>\[
+ F(X,t)=A\prod_{\xi^h=c}(X^{d_0}-\xi t^{b_0}).\]<span class="source-equation-number">(19)</span> Every displayed factor is irreducible over \(\overline{k}(t)\), since \(\gcd(d_0,b_0)=1\). The factors over \(k(t)\) correspond exactly to the irreducible factors \(g(Z)\) of \(Z^h-c\) over \(k\): if \(e=\deg g\), the corresponding factor is \[t^{b_0e}g(X^{d_0}/t^{b_0}).\] The joint splitting field has geometric group \(C_{d_0}\), exact constants \(k(\zeta_d,c^{1/h})\), and precisely the action in <a href="#eq-cp-arithmetic">(5)</a> with one coordinate. Its order is \(d_0[k(\zeta_d,c^{1/h}):k]\). This includes \(d=1\) and every constant-field factorization.</p>
+<h3 id="endpoint-potentials-on-paths">1.5. Endpoint potentials on paths</h3>
+<p>Define \(E_0(Y)=1\), \(E_1(Y)=Y\), and \(E_{j+1}(Y)=YE_j(Y)-E_{j-1}(Y)\). Thus \(E_j(Y)=U_j(Y/2)\). The determinant recurrence for a path on \(n\) vertices gives \[\det(YI-A_{\mathrm{path}}-TE_{11})=E_n(Y)-TE_{n-1}(Y).\] Hence Theorem <a href="#thm-cp-main">1.1</a> determines the group of <span id="eq-cp-path"></span>\[
+ E_n(AX^d+B)-Dt^bE_{n-1}(AX^d+B)\]<span class="source-equation-number">(20)</span> for every \(n\ge2\), all powers, and every fixed shift. The exceptional shifts and constants can be written explicitly: <span id="eq-cp-path-table"></span>\[
+\begin{array}{c|c|c}
+ B&amp;h&amp;\kappa\\\hline
+2\cos(k\pi/n),\quad1\le k\le n-1
+ &amp;d&amp;(-1)^{n+k}/A^n\\[2pt]
+2\cos(k\pi/(n+1)),\quad1\le k\le n
+ &amp;\gcd(d,b)&amp;(-1)^{n+k}D/A^n\\[2pt]
+\text{all other }B&amp;1&amp;1.
+\end{array}\]<span class="source-equation-number">(21)</span> Indeed \(E_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta\). At a zero of \(E_{n-1}\), the numerator equals \((-1)^k\). At a zero of \(E_n\), the denominator equals \((-1)^{k+1}\). Consecutive zero sets are disjoint. The field \(k\) must contain the selected shift \(B\).</p>
+<h3 id="examples-that-distinguish-the-three-cases">1.6. Examples that distinguish the three cases</h3>
+<h4 id="hermite-a-generic-shift">Hermite, a generic shift.</h4>
+<p>Take \(P_3(Y)=Y^3-3Y\), \(P_2(Y)=Y^2-1\), \(A=D=1\), and \(B=2\). For every \(d,b\ge1\), \[(X^d+2)^3-3(X^d+2)-t^b\{(X^d+2)^2-1\}\] has geometric group \(C_d\wr S_3\), of order \(6d^3\), and over \(\mathbb Q(t)\) has exact constants \(\mathbb Q(\zeta_d)\) and arithmetic order \(6d^3\varphi(d)\).</p>
+<h5 id="hermite-a-numerator-zero">Hermite, a numerator zero.</h5>
+<p>For the same pair but \(B=0\), the polynomial is \[X^{3d}-t^bX^{2d}-3X^d+t^b.\] Its group has the sole condition \(\sum v_i=0\pmod{\gcd(d,b)}\). Here \(\kappa=-1\), so the exact constants are \(\mathbb Q(\zeta_d,\eta)\), with \(\eta^{\gcd(d,b)}=-1\). For example \(d=b=2\) gives geometric order \(24\) and arithmetic order \(48\), with constants \(\mathbb Q(i)\).</p>
+<h5 id="a-laguerre-denominator-zero">A Laguerre denominator zero.</h5>
+<p>For \(\alpha=0\), take \(P_2(Y)=Y^2-4Y+2\), \(P_1(Y)=Y-1\), and \(A=D=1\), \(B=1\). The result is \[X^{2d}-(t^b+2)X^d-1.\] Its geometric group is the dihedral group of order \(2d\), interpreted as \(C_d\rtimes C_2\) with inversion, including \(d=1,2\). Its exact constants are \(\mathbb Q(\zeta_{2d})\), and its arithmetic order is \(2d\varphi(2d)\). Thus for \(d=2\) the geometric group is the Klein four group while the arithmetic group is the dihedral group of order eight.</p>
+<h5 id="path-endpoint">Path endpoint.</h5>
+<p>For \(n=4\), \(B=0\), \(A=D=1\), \[X^{4d}-3X^{2d}+1-t^b(X^{3d}-2X^d)\] is irreducible of degree \(4d\) for every \(d,b\ge1\). Here the denominator vanishes at zero and \(\kappa=1\). The geometric group is \((C_d)^3\rtimes S_4\), and the exact arithmetic constants are \(\mathbb Q(\zeta_d)\). This is a theorem about the variable potential; it is separate from fixed-potential arithmetic questions.</p>
+<h3 id="scope-and-source-record">1.7. Scope and source record</h3>
+<p>The unrestricted one-moving-matrix-potential entry allows arbitrary fixed matrices. It includes examples with imprimitive seed groups, so the present result should be added as a complete classical-pencils and path-endpoint scope, without changing that broader entry to complete. The classical seed identities appear, with the usual nonmonic normalizations, in the following sources:</p>
+<ol>
+<li><p>NIST Digital Library of Mathematical Functions, Chapter 18, <a href="https://dlmf.nist.gov/18.2">§18.2</a>, <a href="https://dlmf.nist.gov/18.8">§18.8</a>, and <a href="https://dlmf.nist.gov/18.9">§18.9</a>.</p></li>
+<li><p>M. Sawa and Y. Uchida, <em>Discriminants of classical quasi-orthogonal polynomials with application to Diophantine equations</em>, Journal of the Mathematical Society of Japan <strong>71</strong> (2019), no. 3, 831–860, <a href="https://doi.org/10.2969/jmsj/79877987">doi:10.2969/jmsj/79877987</a>. The earlier preprint is <a href="https://arxiv.org/abs/1802.00605">arXiv:1802.00605</a>; its Theorem 4.1 and Appendix A record the first-order structure.</p></li>
+<li><p>H. Matsumura, <em>A generalization of formulas for the discriminants of quasi-orthogonal polynomials with applications to hypergeometric polynomials</em>, <a href="https://doi.org/10.1007/s11139-024-00852-3">doi:10.1007/s11139-024-00852-3</a>; <a href="https://arxiv.org/abs/2303.15934">arXiv:2303.15934</a>. This supplies context for the discriminant method; it is not used as a substitute for the group proof above.</p></li>
+</ol>
+<p>The accompanying symbolic verification checks the monic identities, Wronskian equation, representative discriminants and displayed examples. These finite checks audit the formulas; the proofs establish all degrees and all admissible shapes.</p>
+<h2 id="sec-all-laguerre">2. Laguerre pencils at every complex shape, including degenerations</h2>
+<p>The preceding chapter covers every nonsingular consecutive Laguerre pair. Here we classify the remaining shapes as well. The result includes every complex \(\alpha\), every degree, every affine spectral power, and every parameter power. Some boundary polynomials factor; their factors and joint groups are included explicitly.</p>
+<p>Write \[\mathcal L_j^{(\alpha)}(Y)=(-1)^j j!L_j^{(\alpha)}(Y),\qquad
+ \mathcal F_{n,\alpha}(X,t)=
+ \mathcal L_n^{(\alpha)}(AX^d+B)-Dt^b
+ \mathcal L_{n-1}^{(\alpha)}(AX^d+B),\] where \(n,d,b\ge1\), \(A,D\ne0\), and the coefficient field \(k\subseteq\mathbb C\) contains \(\alpha,A,B,D\). All Laguerre normalizations in this chapter are monic and are defined at every complex shape by their polynomial finite sums.</p>
+<h3 id="removing-the-squarefreeness-condition-in-the-numerator">2.1. Removing the squarefreeness condition in the numerator</h3>
+<div id="prop-lp-multiple-numerator" class="proposition">
+<p><strong>Proposition 2.1</strong>.  <em>In Theorem <a href="#thm-cp-general">1.2</a>, squarefreeness of \(P\) may be omitted in each of the following cases: \(P(B)=0\); or \(Q(B)=0\) and \(n\ge3\); or \(P(B)Q(B)\ne0\) and there is a nonzero finite seed branch value, different from \(T_B=P(B)/Q(B)\), whose inertia contains an odd permutation. Coprimality, squarefreeness of \(Q\), the degree conditions, and geometric seed group \(S_n\) remain the hypotheses. The three-case table, geometric group, exact constants, and arithmetic action remain unchanged under these hypotheses.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The calculations at infinity do not use squarefreeness of \(P\), and give the full wreath product if \(Q(B)\ne0\), or its sum-zero subgroup if \(Q(B)=0\). Let \(N\) be the normal closure of all inertia groups over nonzero finite parameter values in the radical splitting field. Its projection to \(S_n\) is surjective. Indeed the seed is unramified at infinity, so the quotient by these projected inertia groups could be ramified only at zero. A nontrivial cover of \(\mathbb P^1\) cannot have just one branch value in characteristic zero, by Riemann–Hurwitz.</p>
+<p>If \(Q(B)\ne0\), commutators with the individual coordinate rotations show that \(N\) contains the augmentation subgroup \(V_0\). The remaining sum quotient is exactly the norm cover \[\delta^d=(-1)^n\{P(B)-TQ(B)\}/A^n.\] If \(P(B)\ne0\), this cover has full inertia at the nonzero value \(T_B=P(B)/Q(B)\), so the image of \(N\) in the sum quotient is the whole cyclic group. One must also rule out a coupling with the sign character. Modulo \(V_0\), the ambient group is \(C_d\times S_n\). Since \(N\) projects onto \(S_n\), commutators with \(\{0\}\times S_n\) put \(\{0\}\times A_n\) in its image. At the additional branch value from the hypothesis the norm cover is unramified, so inertia gives an element \((0,\pi)\) with \(\pi\) odd. Hence the image contains \(\{0\}\times S_n\), independently of its full sum image. Thus \(N\) is the whole wreath product, and every power base change is disjoint. If \(P(B)=0\), the norm cover is ramified only at zero and infinity, and the proof of Theorem <a href="#thm-cp-general">1.2</a> gives precisely the intersection of degree \(\gcd(d,b)\).</p>
+<p>If \(Q(B)=0\) and \(n\ge3\), the original group is \(V_0\rtimes S_n\). We have \([V_0,S_n]=V_0\): for distinct \(i,j,k\), subtract the image of \(e_i-e_k\) under the transposition \((i\ j)\), obtaining \(e_i-e_j\). Since \(N\) projects onto \(S_n\), these commutators lie in \(N\), hence \(N\) is the whole group. Again every power base change is disjoint. The arithmetic upper bound and contained-constant argument are exactly the same as before, and prove the asserted constants and all actions. ◻</p>
+</div>
+<h3 id="the-exceptional-numerator-at-shape-minus-the-degree">2.2. The exceptional numerator at shape minus the degree</h3>
+<p>At this shape, <span id="eq-lp-truncated"></span>\[
+ \mathcal L_n^{(-n)}(Y)=Y^n,\qquad
+ Q_n(Y):=\mathcal L_{n-1}^{(-n)}(Y)
+       =(n-1)!\sum_{j=0}^{n-1}\frac{Y^j}{j!}.\]<span class="source-equation-number">(22)</span> The next lemma supplies the seed for every degree.</p>
+<div id="lem-lp-truncated-seed" class="lemma">
+<p><strong>Lemma 2.2</strong>.  <em>For every \(n\ge2\), the polynomial \(Y^n-TQ_n(Y)\) has geometric and arithmetic group \(S_n\) over \(k(T)\). The finite nonzero branch values are \(n-1\) distinct simple branch values, each with one transposition. The fiber over zero is a single point of ramification index \(n\), and infinity is unramified.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The displayed finite sum proves \(Q_n(0)=(n-1)!\ne0\) and \(Q_n'=Q_n-Y^{n-1}\). A common zero of \(Q_n,Q_n'\) would therefore be zero, which is impossible. Thus \(Q_n\) is squarefree and coprime to \(Y^n\), and all poles of \(R=Y^n/Q_n\) are simple. Its derivative numerator is \[Y^{n-1}C(Y),\qquad C(Y)=nQ_n-YQ_n'.\] Here \(C\) is monic of degree \(n-1\) and \(C(0)\ne0\). Direct differentiation using \(Q_n'=Q_n-Y^{n-1}\) gives \(C'=C-Q_n\). At a zero of \(C\), the polynomial \(Q_n\) cannot vanish, since \(C=(n-Y)Q_n+Y^n\) and \(C(0)\ne0\). Thus \(C'=-Q_n\ne0\) there, so all these critical points are simple. At such a point, \[0=(n-Y)Q_n+Y^n,\qquad R(Y)=Y-n.\] Consequently the \(n-1\) critical values are distinct. They are nonzero because \(C(n)=n^n\ne0\). All have transposition inertia. The rational map has degree \(n\), so its monodromy is transitive. The nonzero branch inertia groups generate it: their quotient could be ramified only at zero, because infinity is unramified, and hence would be trivial. A transitive group generated by transpositions is \(S_n\). Arithmetic equality and regularity follow as before. ◻</p>
+</div>
+<div id="cor-lp-exceptional-main" class="corollary">
+<p><strong>Corollary 2.3</strong>.  <em>For \(\alpha=-n\) and \(n\ge3\), the exact answer for \(\mathcal F_{n,-n}\) is Theorem <a href="#thm-cp-main">1.1</a>, with \(P(Y)=Y^n\) and \(Q=Q_n\). In particular it is geometrically irreducible for every shift \(B\), every multiplier and both powers. The same statement holds when \(n=2\) and \(B\notin\{-1,-2\}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Apply Proposition <a href="#prop-lp-multiple-numerator">2.1</a> and Lemma <a href="#lem-lp-truncated-seed">2.2</a>. If \(n\ge3\), there are at least two distinct nonzero simple branch values, so at least one differs from the single norm zero \(T_B\). When \(n=2\), \(Q_2=Y+1\), the only nonzero branch value is \(-4\), and \(B^2/(B+1)=-4\) holds precisely when \(B=-2\). ◻</p>
+</div>
+<h3 id="the-quadratic-denominator-zero-boundary">2.3. The quadratic denominator-zero boundary</h3>
+<p>For \(n=2,\alpha=-2,B=-1\), put <span id="eq-lp-quadratic"></span>\[
+ F(X,t)=(AX^d-1)^2-ADt^bX^d.\]<span class="source-equation-number">(23)</span> If at least one of \(d,b\) is odd, this is geometrically irreducible, with geometric group \(C_d\rtimes C_2\) of order \(2d\). Its exact arithmetic constants are \[K_0=k(\zeta_d,\eta),\qquad \eta^d=A^{-2},\] and all arithmetic actions are <a href="#eq-cp-arithmetic">(5)</a> with \(n=2,h=d,\kappa=A^{-2}\).</p>
+<p>If both \(d=2e\) and \(b=2r\) are even, there are exactly two geometric irreducible factors: <span id="eq-lp-two-factors"></span>\[
+ F(X,t)=
+ (AX^{2e}-1-A\gamma t^rX^e)
+ (AX^{2e}-1+A\gamma t^rX^e),
+ \qquad \gamma^2=D/A.\]<span class="source-equation-number">(24)</span> Each factor has degree \(2e=d\). Over \(k(t)\), they are separate irreducible factors precisely when \(D/A\) is a square in \(k\); otherwise their product is irreducible. The geometric group of their joint splitting field has order \(d\) and is \(C_e\rtimes C_2\), acting on the two displayed orbits.</p>
+<p>Choose \(\delta\) with \(\delta^e=-1/A\), and set <span id="eq-lp-quadratic-constants"></span>\[
+ K=k(\zeta_d,\delta,\gamma).\]<span class="source-equation-number">(25)</span> This is the exact arithmetic constant field. To specify the entire group, choose roots \(\theta_1,\theta_2\) with \(\theta_1\theta_2=\delta\) and \(\theta_1^e+\theta_2^e=\gamma t^r\). Label all roots by \((i,j)\leftrightarrow\theta_i\zeta_d^j\), \(i=1,2\), \(j\in\mathbb Z/d\mathbb Z\). For each \(\tau\in\operatorname{Gal}(K/k)\), let \(\tau(\zeta_d)=\zeta_d^u\). All and only the following actions occur: <span id="eq-lp-quadratic-action"></span>\[
+ \begin{gathered}
+ (i,j)\longmapsto(\pi(i),uj+v_i),\quad \pi\in S_2,\\
+ \zeta_d^{v_1+v_2}=\frac{\tau(\delta)}{\delta},\qquad
+ (-1)^{v_1}=(-1)^{v_2}=\frac{\tau(\gamma)}{\gamma}.
+ \end{gathered}\]<span class="source-equation-number">(26)</span> The order is \(d[K:k]\).</p>
+<div class="proof">
+<p><em>Proof.</em> Before a power base change, the group of \((AX^d-1)^2-ATX^d\) is the sum-zero group \(C_d\rtimes C_2\), by the calculation at infinity. Its seed has two branch values, \(0\) and \(-4\). Both have reflection inertia in the dihedral group, and their product is a generator of the cyclic rotation subgroup. The normal closure of the reflection at \(-4\) is the whole group when \(d\) is odd, and has index two when \(d\) is even. This follows from \(srs=r^{-1}\): conjugates of a reflection give \(r^2\), while the two reflection classes are different exactly when \(d\) is even. For \(d=2e\), the possible quadratic intersection is explicitly \(\mathbb C(T)(\sqrt{T/A})\). Indeed if \(\theta_1\theta_2=\delta\) with \(\delta^e=-1/A\), then \[(\theta_1^e+\theta_2^e)^2=T/A.\] The base change \(T=Dt^b\) contains this quadratic extension exactly when \(b\) is even. This proves the geometric group orders.</p>
+<p>In the even-even case, the displayed factorization is immediate. Each factor is geometrically irreducible by Theorem <a href="#thm-cp-general">1.2</a> for \(P(Z)=Z^2-1/A\), \(Q(Z)=Z\), after replacing its parameter by \(\pm\gamma t^r\) and substituting \(Z=X^e\). Its group is \(C_e\rtimes C_2\) of order \(2e=d\). The two factors have the same geometric splitting field: replacing \(X\) by \(\zeta_{2e}X\) interchanges them. Thus that group is the joint geometric group. The factors are exchanged precisely by automorphisms negating \(\gamma\), proving the factorization over \(k(t)\).</p>
+<p>The constants \(\zeta_d,\delta,\gamma\) are in the splitting field by ratios, the product relation and the square-root identity. Applying an arithmetic automorphism to those relations gives exactly <a href="#eq-lp-quadratic-action">(26)</a>. The norm constraint already implies equal parities because \(\delta^e=-1/A\in k\). For each \(\tau\) there are \(d\) allowed pairs \((v,\pi)\). The upper bound therefore equals \(d[K:k]\), which the geometric order and the contained constants force as a lower bound. This proves exactness and all lifts. In the other cases the same argument using just the product relation gives the exact constants \(K_0\). ◻</p>
+</div>
+<h3 id="the-quadratic-normsign-boundary">2.4. The quadratic norm–sign boundary</h3>
+<p>For \(n=2,\alpha=-2,B=-2\), the polynomial is <span id="eq-lp-sign-boundary"></span>\[
+ F(X,t)=(AX^d-2)^2-Dt^b(AX^d-1).\]<span class="source-equation-number">(27)</span> It is geometrically irreducible for every \(d,b\ge1\). If at least one of \(d,b\) is odd, its geometric group is the full \(C_d\wr S_2\), of order \(2d^2\), and its exact constants are \(k(\zeta_d)\). Its arithmetic group consists of all semilinear wreath actions, without an additional constraint.</p>
+<p>If both \(d,b\) are even, its geometric group is <span id="eq-lp-sign-group"></span>\[
+ \left\{(v_1,v_2;\pi)\in(\mathbb Z/d\mathbb Z)^2\rtimes S_2:
+ (-1)^{v_1+v_2}\operatorname{sgn}(\pi)=1\right\},\]<span class="source-equation-number">(28)</span> of order \(d^2\). Its exact constant field is \[K=k(\zeta_d,\gamma),\qquad \gamma^2=D.\] For \(\tau\in\operatorname{Gal}(K/k)\), with \(\tau(\zeta_d)=\zeta_d^u\), all arithmetic actions are \[(i,j)\longmapsto(\pi(i),uj+v_i),\qquad
+ (-1)^{v_1+v_2}\operatorname{sgn}(\pi)=\tau(\gamma)/\gamma.\] Their group has order \(d^2[K:k]\).</p>
+<div class="proof">
+<p><em>Proof.</em> Write \(T=Dt^b\). Before this base change the group is the full wreath product, by the infinity calculation. The only nonzero finite branch value is \(T=-4\). Put \(z=T+4\); then the polynomial becomes \[A^2X^{2d}-AzX^d+z.\] It is Eisenstein over \(\mathbb C((z))\), so its inertia is a \(2d\)-cycle. In the quotient by the augmentation subgroup \(V_0\), which is \(C_d\times C_2\), its image is \((1,1)\), after choosing an inertia generator. Its normal closure contains \(V_0\), by commutators with the individual coordinate rotations. The quotient by that normal closure is therefore trivial for odd \(d\), and is \(C_2\) for even \(d\).</p>
+<p>For even \(d\), the latter quotient is explicitly the cover \(\sqrt T\). Indeed, let \(y_1,y_2\) be the seed roots, and choose \(\beta_i^d=(y_i+2)/A\). Put \(s=y_1-y_2\) and \(\delta=\beta_1\beta_2\). Then \[s^2=T(T+4),\qquad \delta^d=(T+4)/A^2,\qquad
+ \left(\frac{s}{A\delta^{d/2}}\right)^2=T.\] The power cover contains this quadratic field exactly when \(b\) is even. This proves the geometric groups. The subgroup <a href="#eq-lp-sign-group">(28)</a> is transitive: its sum-zero rotations act transitively within each block, and an odd-sum block interchange connects the two blocks. Thus the polynomial remains irreducible.</p>
+<p>In the even-even case, \(\gamma=s/(A\delta^{d/2}t^{b/2})\) is a contained constant. Applying an arithmetic automorphism to this identity gives exactly the displayed parity–sign condition. The upper bound from that condition is \(d^2[K:k]\), equal to the geometric order times the degree of the contained constants. This proves the exact constant field and every asserted lift. In the other cases the unrestricted semilinear upper bound similarly proves exact constants \(k(\zeta_d)\). ◻</p>
+</div>
+<p>For example, when \(A=D=1,d=b=2\), \[X^4-(t^2+4)X^2+t^2+4\] has geometric and arithmetic group \(C_4\). This example is also a useful check that the norm and permutation-sign characters cannot be treated independently without the extra branch hypothesis in Proposition <a href="#prop-lp-multiple-numerator">2.1</a>.</p>
+<p>Here is a direct verification of this example. Put \(a=t^2+4\). The polynomial is Eisenstein at any simple zero of \(a\), so is irreducible over \(\mathbb C(t)\) and hence over \(\mathbb Q(t)\). If \(\beta\) is one root, set \[u=\frac{2\beta^2-a}{t},\qquad \gamma=\frac{u}{\beta}.\] Then \(u^2=a\), \(\beta^2=(a+tu)/2\), and \(\gamma^2=(a-tu)/2\). Thus all four roots \(\pm\beta,\pm\gamma\) already lie in the degree-four root field, which is Galois. The automorphism \(\beta\mapsto\gamma\) sends \(u\) to \(-u\) and then \(\gamma\) to \(-\beta\), so it has order four. This proves \(C_4\) over either base field without using a resolvent.</p>
+<h3 id="every-other-negative-integral-shape-and-the-joint-group">2.5. Every other negative integral shape and the joint group</h3>
+<p>If \(\alpha=-m\), where \(1\le m\le n-1\), the finite Laguerre sum gives the exact monic identity <span id="eq-lp-negative-factor"></span>\[
+ \mathcal L_j^{(-m)}(Y)=Y^m\mathcal L_{j-m}^{(m)}(Y)
+ \qquad(j\ge m).\]<span class="source-equation-number">(29)</span> Consequently, putting \(r=n-m\ge1\), <span id="eq-lp-full-factor"></span>\[
+ \begin{split}
+ \mathcal F_{n,-m}(X,t)=(AX^d+B)^m\Bigl(&amp;
+ \mathcal L_r^{(m)}(AX^d+B)\\
+ &amp;-Dt^b\mathcal L_{r-1}^{(m)}(AX^d+B)\Bigr).
+ \end{split}\]<span class="source-equation-number">(30)</span> The moving factor has the complete classification in the preceding chapter, including its degree-one rule if \(r=1\). It is coprime to the fixed factor: its value at \(Y=0\) is a nonzero polynomial in \(t\), since the two constant terms for positive shape \(m\) are nonzero.</p>
+<p>Here is an exact description of the whole splitting group, so the fixed factor does not leave an unspecified compositum. Let \(K_{\rm mov}\) be the exact constant field of the moving splitting field, and let \(K_{\rm fix}\) be the splitting field of \(AX^d+B\) over \(k\). If \(B=0\), set \(K_{\rm fix}=k\); the only fixed root is zero. Otherwise \[K_{\rm fix}=k(\zeta_d,\rho),\qquad \rho^d=-B/A.\] The exact constant field of the joint splitting field is \(K_{\rm mov}K_{\rm fix}\), its geometric group is the already determined moving group, and its arithmetic group is exactly <span id="eq-lp-fiber-product"></span>\[
+ G_{\rm mov}\mathop{\times}_{\operatorname{Gal}(K_{\rm mov}/k)}
+ \operatorname{Gal}(K_{\rm mov}K_{\rm fix}/k).\]<span class="source-equation-number">(31)</span> The first map is restriction to constants, and the second is field restriction. On fixed roots \(\rho\zeta_d^j\), an element whose constant action is \(\tau\) acts by \[j\longmapsto uj+w,\qquad
+ \tau(\zeta_d)=\zeta_d^u,\quad
+ \tau(\rho)/\rho=\zeta_d^w.\] Every compatible pair in <a href="#eq-lp-fiber-product">(31)</a> occurs. Indeed the moving splitting field is regular over its exact constants, so any algebraic extension of those constants is linearly disjoint from it. The fixed factors are the ordinary irreducible factors of the explicit binomial \(X^d+B/A\), each with multiplicity \(m\). Equivalently they are the orbits of the displayed finite constant-field action. This describes the group over an arbitrary coefficient field; no further function-field group is left to determine.</p>
+<p>Together, the nonsingular theorem, the shape \(\alpha=-n\), <a href="#eq-lp-full-factor">(30)</a>, and the degree-one rule cover every \(\alpha\in\mathbb C\) and every \(n,d,b\ge1\).</p>

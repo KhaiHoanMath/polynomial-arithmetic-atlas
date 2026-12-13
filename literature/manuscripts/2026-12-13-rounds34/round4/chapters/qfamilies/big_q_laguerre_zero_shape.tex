@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\title{Big $q$-Laguerre at zero second shape:\\
+all shifted coordinate powers, joint groups and exact constants}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The zero-second-shape big $q$-Laguerre pencil splits into linear
+factors in its spectral coordinate. We determine, for every
+nonzero complex base, every degree, every affine coordinate power,
+and every parameter power, the full geometric and arithmetic
+groups of the joint splitting field, its constants, and complete
+factorization. A nonzero spectral shift gives independent cyclic
+blocks. At zero shift all blocks share one geometric cyclic
+extension, and the precise constant radicals account for their
+arithmetic entanglement. Root-of-unity multiplicities and the
+continued base one are included.
+\end{abstract}
+
+\section{The exact product and conventions}
+The standard big $q$-Laguerre definition in
+Koekoek--Swarttouw \cite[Section 3.11]{KS}, with second shape
+zero, and the terminating $q$-Chu--Vandermonde sum give
+\[
+ (aq;q)_nP_n(Y;a,0;q)=\prod_{j=1}^n(Y-q^ja).\tag{1.1}
+\]
+The right side is the canceled polynomial normalization and
+defines its coefficientwise continuation also at roots of unity.
+It is the same exact product already recorded in the Atlas
+\cite{Atlas}; the product itself is not a new result here.
+Fix $n,d,s\ge1$, $q,A,D\in\C^\times$, $B\in\C$, and put
+\[
+ F(X,t)=\prod_{j=1}^n(AX^d+B-q^jDt^s).\tag{1.2}
+\]
+The groups below concern its splitting field, so repeated
+factors do not change a group but their multiplicities are kept.
+Negative nonzero parameter powers reduce to positive ones by
+$t\mapsto t^{-1}$. Let $\ell$ be the multiplicative order of
+$q$ if it is finite. If $q$ has infinite order, put $r=n$ and
+$m_j=1$ for $1\le j\le r$. Otherwise put
+\[
+ r=\min(n,\ell),\qquad
+ m_j=1+\left\lfloor\frac{n-j}{\ell}\right\rfloor,
+ \quad 1\le j\le r.\tag{1.3}
+\]
+Thus the $r$ distinct factors in (1.2) are indexed by $j=1,\ldots,r$
+and occur with multiplicity $m_j$.
+
+\section{Every nonzero shift}
+\begin{theorem}\label{thm:nonzero}
+If $B\ne0$, each distinct factor in (1.2) is irreducible of
+degree $d$ over $\C(t)$. The complete geometric group of their
+joint splitting field is
+\[
+ \boxed{C_d^r.}\tag{2.1}
+\]
+Let $k\subseteq\C$ contain $q,A,B,D$. The exact arithmetic
+constant field is $K=k(\zeta_d)$ and the complete arithmetic
+group is
+\[
+ \boxed{C_d^r\rtimes\Gal(k(\zeta_d)/k).}\tag{2.2}
+\]
+On roots labeled $(j,h)$ with $1\le j\le r$, $h\in\Z/d\Z$,
+its permutations are
+\[
+ (j,h)\longmapsto(j,uh+v_j),\quad v_j\in\Z/d\Z,
+ \quad\tau(\zeta_d)=\zeta_d^u.\tag{2.3}
+\]
+The $r$ rotations are independent and the cyclotomic action is
+common to all blocks. The orders are $d^r$ and $d^r[K:k]$.
+\end{theorem}
+\begin{proof}
+For $c_j(t)=(q^jDt^s-B)/A$, every zero is nonzero and simple.
+Distinct $j$ have disjoint zero sets, since the $q^j$ are
+distinct and $B\ne0$. At any zero of $c_j$, all other $c_i$
+are units. Over an algebraically closed residue field their
+radical extensions are unramified and locally split, while
+adjoining a $d$th root of $c_j$ is Eisenstein of degree $d$.
+Successive private valuations give degree $d^r$. This proves
+the geometric group and the irreducibility of each factor.
+The splitting field contains $\zeta_d$ by ratios of roots in
+one block, and every arithmetic automorphism must have form
+(2.3). This upper bound has order $d^r[K:k]$; the geometric
+degree and contained constants give equality and exactness.
+\end{proof}
+
+\section{Zero shift and complete entanglement}
+For $B=0$, put
+\[
+ g=\gcd(d,s),\quad e=d/g,\quad s_0=s/g,
+ \quad c_j=q^jD/A.\tag{3.1}
+\]
+Choose $\eta^g=c_1$. If $n\ge2$, also choose $\theta^d=q$.
+If $n=1$, use $\theta=1$ only as a notational placeholder;
+it is not required to satisfy $\theta^d=q$ in that case.
+
+\begin{theorem}\label{thm:zero}
+If $B=0$, the complete geometric group of the whole polynomial
+(1.2) is
+\[
+ \boxed{C_e,}\tag{3.2}
+\]
+acting simultaneously on every block. Its complete geometric
+factorization, with multiplicities, is
+\[
+ F=A^n\prod_{j=1}^r\prod_{h=0}^{g-1}
+ \left(X^e-\zeta_g^h\eta_jt^{s_0}\right)^{m_j},\tag{3.3}
+\]
+where $\eta_1=\eta$ and, when $n\ge2$,
+$\eta_j=\theta^{(j-1)e}\eta$. Each factor is irreducible of
+degree $e$ over $\C(t)$, and all displayed factors are distinct
+apart from the stated multiplicities.
+
+For $k\subseteq\C$ containing $q,A,D$, the exact arithmetic
+constant field is
+\[
+ \boxed{K=
+ \begin{cases}
+ k(\zeta_d,\eta),&n=1,\\
+ k(\zeta_d,\eta,\theta),&n\ge2.
+ \end{cases}}\tag{3.4}
+\]
+The arithmetic group has order $e[K:k]$. For
+$\tau\in\Gal(K/k)$ put $\tau(\zeta_d)=\zeta_d^u$ and,
+when $n\ge2$, $\tau(\theta)=\zeta_d^{w_\tau}\theta$.
+For $n=1$ put $w_\tau=0$. On the distinct roots indexed by
+$1\le j\le r$, $h\in\Z/d\Z$, every arithmetic permutation is
+\[
+ \boxed{(j,h)\longmapsto
+ (j,uh+(j-1)w_\tau+v),}\tag{3.5}
+\]
+where $v\in\Z/d\Z$ satisfies the sole constraint
+\[
+ \zeta_g^v=\tau(\eta)/\eta.\tag{3.6}
+\]
+The geometric action has $u=1$, $w_\tau=0$, and $v\equiv0\pmod g$.
+Finally the irreducible factors over $k(t)$ of the $j$th
+distinct block correspond exactly to the irreducible factors
+of $Z^g-c_j$ over $k$, each degree being multiplied by $e$.
+Every multiplicity remains $m_j$.
+\end{theorem}
+\begin{proof}
+Choose $\beta$ with $\beta^d=c_1t^s$ and
+$\beta^e=\eta t^{s_0}$. The roots in block $j$ are
+$\zeta_d^h\theta^{j-1}\beta$. Thus the splitting field is
+contained in $K(t,\beta)$. Conversely it contains
+$\zeta_d$ by root ratios and $\eta=\beta^e/t^{s_0}$.
+If $n\ge2$, the ratio of a root in the second block to a root
+in the first supplies a $d$th root of $q$; all choices differ
+by $\zeta_d$, so it contains the chosen $\theta$. This remains
+true when $q=1$ and the blocks repeat, since then $\theta$ is
+already a $d$th root of unity. Hence the splitting field is
+exactly $K(t,\beta)$.
+
+As $\gcd(e,s_0)=1$, the Kummer extension defined by
+$\beta^e=\eta t^{s_0}$ has degree $e$ even over $\C(t)$.
+It is regular over $K$: choose integers $u_0,v_0$ with
+$u_0s_0+v_0e=1$ and put $w=\beta^{u_0}t^{v_0}$. Then
+\[
+ w^e=\eta^{u_0}t,\qquad \beta=\eta^{v_0}w^{s_0}.
+\]
+Thus $K(t,\beta)=K(w)$ and the exact constants are $K$.
+The same coprimality proves each factor in (3.3) irreducible.
+Distinct $q^j$ give distinct constant $g$th powers $c_j$, so
+there are no omitted coincidences among those factors.
+
+An arithmetic automorphism must send
+$\beta$ to $\zeta_d^v\beta$. The relation defining $\eta$
+imposes (3.6); its action on $\theta^{j-1}\beta\zeta_d^h$
+is (3.5). Conversely each $\tau$ and each of the $e$ choices
+of $v$ satisfying (3.6) respects the equation
+$\beta^e=\eta t^{s_0}$ and extends to an automorphism.
+This proves the whole root action and order. Over $k(t)$,
+the geometric factors in block $j$ are permuted exactly as
+the $g$ roots of $Z^g-c_j$, while the cyclic geometric group
+is transitive within each factor. Their arithmetic orbits
+therefore give exactly the final factorization assertion.
+\end{proof}
+
+\section{Scope and proof status}
+The theorem includes every $n,d,s\ge1$, every nonzero complex
+base and nonzero multipliers, all shifts, and all root-of-unity
+multiplicities, for the canceled zero-second-shape family.
+It gives the joint splitting field, not merely the groups of
+the individual binomial factors. At zero shift the geometric
+group is one cyclic group, rather than $r$ independent copies;
+formula (3.4) records the exact additional constant radicals.
+The theorem does not assert an arbitrary fixed rational
+spectral-map classification beyond the affine powers (1.2).
+The accompanying exact verifier checks the finite product
+identity, factorization, multiplicities, and action counts;
+the local and field-theoretic arguments above are the proofs
+for unbounded degrees.
+\begin{thebibliography}{9}
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials
+and its $q$-analogue}, Report 98-17, Delft University of Technology,
+1998, Sections 0.5 and 3.11.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Atlas} K. H. Math, \emph{Polynomial Arithmetic Atlas},
+snapshot \texttt{3dbfaf20f52651a565e2a64f83d87df665ec76b3},
+big $q$-Laguerre zero-shape rational factorization entry.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

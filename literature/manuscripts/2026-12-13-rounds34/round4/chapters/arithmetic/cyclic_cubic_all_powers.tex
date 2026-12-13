@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}\newcommand{\sgn}{\operatorname{sgn}}
+\emergencystretch=2em
+\title{Every input power of the exceptional cyclic cubic\\$Y^3-3Y^2+3$}
+\author{Research supplement for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the full arithmetic Galois group and prove irreducibility of
+$X^{3m}-3X^{2m}+3$ for every $m\ge1$, and also of its reflected companion
+$X^{3m}+3X^{2m}-3$. These are the input powers of the exceptional cyclic
+cubic among adjacent coefficient-two third-kind Chebyshev seeds.
+The proof is self-contained apart from elementary Galois and Kummer theory.
+An explicit integral basis and a finite exact unit certificate show that
+the three seed roots form a basis, up to torsion, of the group of units
+outside the unique prime above three. Central complex conjugation then
+restricts every radical relation to a quadratic diagonal relation.
+The arithmetic cyclotomic intersection and its character are retained.
+\end{abstract}
+
+\section{The complete arithmetic answer}
+Let
+\[
+ f(Y)=Y^3-3Y^2+3,
+ \qquad f_\epsilon(Y)=\epsilon^3 f(\epsilon Y)
+ \quad(\epsilon=\pm1).
+\]
+Thus $f_1(X^m)=X^{3m}-3X^{2m}+3$ and
+$f_{-1}(X^m)=X^{3m}+3X^{2m}-3$.
+Put $c=-3\epsilon$ and
+\[
+ \kappa=\begin{cases}
+ 2,&\epsilon=1\text{ and }6\mid m,\\
+ 2,&\epsilon=-1\text{ and }12\mid m,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+Let $\sigma=(123)$. If $9\mid m$ and $u\in(\Z/m\Z)^\times$, define
+$\nu(u)\in\Z/3\Z$ uniquely by $u\equiv\pm2^{\nu(u)}\pmod9$.
+The quadratic characters $\chi_{-3}$ and $\chi_{12}$ are the primitive
+characters of the indicated fundamental discriminants.
+
+\begin{theorem}\label{main}
+For every $m\ge1$ and $\epsilon=\pm1$, $f_\epsilon(X^m)$ is irreducible
+and its splitting-field degree is
+\[
+ \boxed{\displaystyle
+ \frac{3m^3\varphi(m)}{3^{[9\mid m]}\kappa}.}
+\]
+More precisely, label the roots by $(i,j)$ with $1\le i\le3$ and
+$j\in\Z/m\Z$. Its exact faithful permutation group consists of all
+\[
+ (v,\sigma^a,u)\in(\Z/m\Z)^3\times C_3\times(\Z/m\Z)^\times
+\]
+with action
+\[
+ (i,j)\longmapsto(\sigma^a(i),uj+v_i),
+\]
+subject to precisely these constraints:
+\[
+ 9\mid m\Longrightarrow a=\nu(u),
+\]
+\[
+ \kappa=2\Longrightarrow
+ (-1)^{v_1+v_2+v_3}=
+ \begin{cases}\chi_{-3}(u),&\epsilon=1,\\
+ \chi_{12}(u),&\epsilon=-1.
+ \end{cases}
+\]
+If $\kappa=1$, there is no condition on the sum of the coordinates.
+All displayed triples occur.
+\end{theorem}
+The labels can be fixed without ambiguity as follows. If $\alpha_i$ are
+the three roots of $f$, take $\theta_i^m=\epsilon\alpha_i$ and, when
+$\kappa=2$, normalize $(\theta_1\theta_2\theta_3)^{m/2}=\sqrt c$.
+Then $(i,j)$ denotes $\theta_i\zeta_m^j$.
+
+\section{An explicit unit certificate in the real ninth cyclotomic field}
+Let $u=2\cos(2\pi/9)$, so $u^3-3u+1=0$. Put
+\[
+ v=u^2-2,\qquad w=2-u-u^2.
+\]
+These are the cyclic conjugates of $u$, with
+\[
+ uv=u-1,\qquad uvw=-1.
+\]
+The roots of $g(Y)=Y^3-3Y+1$ lie respectively in
+$(3/2,8/5)$, $(1/3,2/5)$, and $(-2,-9/5)$; substitution at the endpoints
+and the degree give an exact verification. The field
+$L=\Q(u)=\Q(\zeta_9+\zeta_9^{-1})$ is cyclic cubic.
+Its integral ring is $\Z[u]$. Indeed $g$ has discriminant $81$, so only
+three could divide the index of $\Z[u]$. But $\alpha=1+u$ satisfies the
+Eisenstein polynomial $Y^3-3Y^2+3$ at three. Its local degree is three,
+$v_3(\alpha)=1/3$, and the values of $1,\alpha,\alpha^2$ are distinct
+modulo the integral valuation group of $\Q_3$. Thus a linear combination
+of these basis elements is integral exactly when every coefficient is
+in $\Z_3$, proving that three does not divide the index.
+
+\begin{lemma}\label{units}
+The full unit group is
+\[
+ \mathcal O_L^\times=\{\pm u^a v^b:a,b\in\Z\}.
+\]
+\end{lemma}
+\begin{proof}
+The logarithmic vectors of $u$ and $v$ are linearly independent.
+Otherwise cyclically permuting their three coordinates would act on their
+nonzero real span by a real scalar of order three, hence by one, forcing
+all three coordinates equal. Their sum is zero, which would make them
+all zero, contrary to $|u|\ne1$.
+They therefore span the two-dimensional plane with coordinate sum zero.
+For an arbitrary unit, subtract integer multiples of these two logarithmic
+vectors so that its new logarithmic vector lies in the centered
+parallelogram with both coefficients in $[-1/2,1/2]$.
+Call the resulting unit $\eta$.
+At each embedding,
+\[
+ |\eta_i|\le
+ \sqrt{\max(|u_i|,|u_i|^{-1})\max(|v_i|,|v_i|^{-1})}<\sqrt6.
+\]
+Indeed one conjugate of $u$ has absolute value between $1/3$ and $1$,
+and the other two have absolute value between one and two. The two
+conjugates paired at any embedding are distinct, so at most one of the
+two maxima is as large as three, and the other is less than two.
+It follows that $\Tr(\eta^2)<18$.
+
+Write $\eta=A+Bu+Cu^2$ with $A,B,C\in\Z$, and $T=A+2C$.
+Exact trace and norm formulas are
+\[
+ \Tr(\eta^2)=3T^2+6B^2-6BC+6C^2
+ =3T^2+6(B-C/2)^2+\tfrac92C^2,
+\]
+\begin{align*}
+ \N(\eta)={}&A^3+6A^2C-3AB^2+3ABC+9AC^2\\
+ &-B^3+3BC^2+C^3.
+\end{align*}
+The trace bound gives $|T|\le2$, $|C|\le1$, and $|B|\le2$.
+Substitution of these 75 integer triples into the displayed norm form,
+retaining $\N(\eta)=\pm1$ and $\Tr(\eta^2)<18$, gives exactly
+\[
+\begin{array}{c|c|c}
+\Tr(\eta^2)&\eta\text{ up to sign}&(A,B,C)\text{ up to sign}\\\hline
+3&1&(1,0,0)\\
+6&u,v,w&(0,1,0),\ (-2,0,1),\ (2,-1,-1)\\
+9&u^{-1},v^{-1},w^{-1}&(3,0,-1),\ (-1,1,1),\ (1,-1,0).
+\end{array}
+\]
+This is a finite exact certificate: the bounds and the cubic norm form
+specify every substitution, and the accompanying script checks the table
+using integer arithmetic. Every listed unit belongs to $\langle-1,u,v\rangle$
+because $w=-(uv)^{-1}$. Undoing the two integer logarithmic translations
+proves the lemma.
+\end{proof}
+
+\section{The roots form an integral basis for the units outside three}
+The unique prime $\mathfrak p$ of $L$ above three is generated by
+$\alpha=1+u$, since its norm is $-3$. The group of elements of $L^\times$
+whose prime-ideal valuations vanish outside $\mathfrak p$ is therefore
+\[
+ \{\pm\alpha^a u^b v^c:a,b,c\in\Z\}.
+\]
+Indeed, dividing by the corresponding power of $\alpha$ leaves an ordinary
+unit, and Lemma~\ref{units} applies.
+
+Order the roots of $f$ as
+\[
+ \alpha_1=1+u=\alpha,\quad
+ \alpha_2=1+v=\alpha uv,\quad
+ \alpha_3=1+w=-\alpha v.
+\]
+The identities follow by reducing modulo $u^3-3u+1$.
+Their exponent columns with respect to $(\alpha,u,v)$ are
+\[
+ \begin{pmatrix}1&1&1\\0&1&0\\0&1&1\end{pmatrix},
+\]
+which has determinant one. Consequently the three roots, modulo the
+sign torsion, form a basis of this rank-three group. Replacing all three
+by their negatives does not change this basis statement.
+
+\section{Every radical relation over the cyclotomic compositum}
+Put $K=L(\zeta_m)$ and $a_i=\epsilon\alpha_i$.
+Suppose
+\[
+ a_1^{e_1}a_2^{e_2}a_3^{e_3}=\gamma^m,\qquad\gamma\in K.
+\]
+Complex conjugation is central in $\Gal(K/\Q)$, since $K/\Q$ is abelian.
+For $\tau\in\Gal(K/L)$, $\tau(\gamma)/\gamma\in\mu_m$, so
+$h=\gamma\bar\gamma$ is fixed by $\tau$. Thus $h\in L$ and
+\[
+ h^m=a_1^{2e_1}a_2^{2e_2}a_3^{2e_3}.
+\]
+The right side is a unit outside $\mathfrak p$, so $h$ is such a unit.
+The basis just proved forces $m\mid2e_i$ for every $i$.
+If $m$ is odd, there is no nonzero relation modulo $m$.
+If $m$ is even, every relation is a half-exponent vector
+$(m/2)(r_1,r_2,r_3)$ with $r_i\in\{0,1\}$.
+Such a relation is equivalent to $a_1^{r_1}a_2^{r_2}a_3^{r_3}$ being
+square in $K$: the possible root-of-unity factor is absorbed using
+$\mu_m\subset K$.
+
+A real square in a field with central conjugation has conjugates of a
+single sign, because its square root is either real or purely imaginary,
+and every automorphism preserves that alternative.
+Each $\alpha_i$ has exactly one negative embedding, and their negative
+embeddings occur in different positions. Hence the sign vector of
+$\prod_i\alpha_i^{r_i}$ has all coordinates equal exactly when
+$r_1=r_2=r_3$. Reflection adds the same parity to all these signs and
+leaves this condition unchanged. The only possible nonzero relation is
+therefore the diagonal half-exponent vector. It occurs exactly when
+$c=\prod_i a_i=-3\epsilon$ is square in $K$.
+
+Adjoining the odd-degree cyclic field $L$ creates no new quadratic
+subfield beyond those of $\Q(\zeta_m)$. Thus $-3$ is square in $K$
+exactly when $3\mid m$, and $3$ is square exactly when $12\mid m$.
+Together with the requirement $2\mid m$ for a half-exponent vector,
+this proves that the full relation module has order $\kappa$ and is
+precisely the module specified in the theorem.
+
+\section{Arithmetic compatibility and irreducibility}
+The field $L$ has conductor nine, since it is the cubic real subfield
+of $\Q(\zeta_9)$. Equivalently its primitive cubic character is the
+quotient map $(\Z/9\Z)^\times\to(\Z/9\Z)^\times/\{\pm1\}$.
+Thus
+\[
+ [K:\Q]=\frac{3\varphi(m)}{3^{[9\mid m]}}.
+\]
+When $9\mid m$, the actions on $L$ and $\zeta_m$ must agree, which is
+exactly $a=\nu(u)$; otherwise they are independent.
+Kummer theory and the computed relation module give
+\[
+ \Gal(M/K)=\{v\in(\Z/m\Z)^3:
+ \kappa=2\Longrightarrow v_1+v_2+v_3\equiv0\pmod2\},
+\]
+where $M$ is the splitting field of $f_\epsilon(X^m)$.
+Applying an automorphism to the normalized product of the $\theta_i$
+gives the indicated quadratic character when $\kappa=2$.
+Every compatible base automorphism lifts to $M$, and the number of
+solutions to its sum constraint equals the size of the Kummer kernel;
+hence all listed triples occur. The degree formula follows.
+Finally this kernel is transitive on each root fiber, by assigning an
+arbitrary coordinate and its negative to another coordinate. The cyclic
+seed group is transitive on the three fibers. Thus the whole permutation
+action is transitive and $f_\epsilon(X^m)$ is irreducible.
+The action is faithful because the labeled roots generate $M$.
+
+\section{Context}
+The seed $f$ is $V_3-2V_2$ for the normalized third-kind recurrence
+$V_0=1,V_1=Y-1,V_{j+1}=YV_j-V_{j-1}$.
+Its reflection is $W_3+2W_2$ with $W_0=1,W_1=Y+1$.
+Cohen--Stothers explicitly separate cyclic cubic seeds from the usual
+symmetric-group argument for powers; see \cite[p.~76]{CS}.
+The integral unit certificate above handles that distinction directly.
+No claim that this result is absent from all prior literature is made.
+
+\begin{thebibliography}{9}
+\bibitem{CS} S. D. Cohen and W. W. Stothers,
+\emph{The Galois group of $f(x^r)$}, Glasgow Math. J. \textbf{25} (1984),
+75--91. \href{https://doi.org/10.1017/S0017089500005449}{doi:10.1017/S0017089500005449}.
+\end{thebibliography}
+\end{document}

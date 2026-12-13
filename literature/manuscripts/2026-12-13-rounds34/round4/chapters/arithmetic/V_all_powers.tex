@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\sgn}{\operatorname{sgn}}
+\emergencystretch=2em
+\title{Every input power of adjacent third-kind coefficient-two seeds\\including the binomial, golden-ratio, and cyclic-cubic boundaries}
+\author{Research supplement for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the arithmetic power-substitution problem for
+$V_n(Y)-2V_{n-1}(Y)$, with $V_0=1,V_1=Y-1$, and every $n\ge1$.
+Every input exponent and both reflected signs are included. The new
+obstruction combines a fractional-trace interval with a small-house
+construction: a rational odd radical twist would produce a nonrational
+algebraic integer of house below two in a primitive nonabelian root
+field, contradicting Kronecker's theorem. This resolves in particular
+the indices that are pure powers of three, where every root is a
+three-adic nonunit and the simpler unit-place argument fails.
+Exact arithmetic actions include all cyclotomic compatibility and norm
+characters. The degree-two positive seed really does factor for even
+input exponent; that factorization and its full joint action are given.
+The cyclic cubic is treated by the complete independent companion proof.
+\end{abstract}
+
+\section{Definitions and the large-degree answer}
+Let
+\[
+ V_0=1,\quad V_1=Y-1,\quad V_{j+1}=YV_j-V_{j-1},\qquad
+ P_n=V_n-2V_{n-1}.
+\]
+For $\epsilon=\pm1$ set $P_{n,\epsilon}(Y)=\epsilon^nP_n(\epsilon Y)$.
+Its roots are $\epsilon$ times the roots of $P_n$.
+The reflection is the adjacent fourth-kind companion
+$P_{n,-1}=W_n+2W_{n-1}$.
+The seed $P_n$ is irreducible for every $n$; its natural group is $S_n$
+except at $n=3$, where $P_3=Y^3-3Y^2+3$ has group $C_3$.
+A proof of the seed input is recalled in Section~\ref{sec:seed}.
+
+For $n\ge4$ put $D=\disc\Q(\sqrt{\disc P_n})$.
+It is an odd positive fundamental discriminant greater than one.
+The product of the roots of $P_{n,\epsilon}$ is
+\[
+ c=\epsilon^n c_n,\qquad
+ \begin{array}{c|rrrr}n\bmod4&0&1&2&3\\\hline c_n&-1&3&1&-3.\end{array}
+\]
+For rational $t\ne0$, let $D_t$ be the fundamental discriminant of
+$\Q(\sqrt t)$, equal to one if $t$ is a rational square.
+For $m\ge1$, define
+\[
+\begin{array}{c|c|c}
+\text{case}&\kappa&\beta\ (\beta^\kappa=c)\\\hline
+c=1&m&1\\
+c=-1,\ m\text{ odd}&m&-1\\
+c=-1,\ m\text{ even}&m/2&\zeta_m\\
+c=\pm3,\ 2\mid m,\ (|D_c|\mid m\text{ or }|D_{cD}|\mid m)&2&\sqrt c\\
+c=\pm3,\text{ otherwise}&1&c.
+\end{array}
+\]
+This is an explicit integer-conductor test.
+
+\begin{theorem}\label{main}
+For every $n\ge4$, $\epsilon=\pm1$, and $m\ge1$,
+$P_{n,\epsilon}(X^m)$ is irreducible over $\Q$ and its Galois group has order
+\[
+ \boxed{\displaystyle\frac{m^n n!\varphi(m)}{2^{[D\mid m]}\kappa}.}
+\]
+Its exact faithful permutation action is the set of triples
+$(v,\pi,u)\in(\Z/m\Z)^n\times S_n\times(\Z/m\Z)^\times$ acting by
+\[
+ (i,j)\longmapsto(\pi(i),uj+v_i),
+\]
+subject precisely to
+\[
+ D\mid m\Longrightarrow\sgn\pi=\chi_D(u),\qquad
+ \zeta_\kappa^{\sum_i v_i}=\sigma_{\pi,u}(\beta)/\beta.
+\]
+For $\beta=\sqrt c$ the character on the right is $\chi_{D_c}(u)$ if
+$|D_c|\mid m$, and otherwise is $\sgn\pi\,\chi_{D_{cD}}(u)$.
+For $\beta=\zeta_m$ it is $\zeta_m^{u-1}$; for a rational $\beta$ it is one.
+Every displayed triple occurs. The labels are fixed by choosing
+$\theta_i^m=\epsilon\alpha_i$ with
+$(\prod_i\theta_i)^{m/\kappa}=\beta$ and putting
+$(i,j)=\theta_i\zeta_m^j$.
+\end{theorem}
+
+\section{A fractional trace interval}
+Write $E_0=1,E_1=Y,E_{j+1}=YE_j-E_{j-1}$, so
+\[
+ P_n=E_n-3E_{n-1}+2E_{n-2}\quad(n\ge2).
+\]
+It is the characteristic polynomial of the path matrix with endpoint
+diagonal entries one and two, all interior diagonal entries zero, and
+all off-diagonal entries one.
+For $0<s<1$ let $\phi_s(x)=\sgn(x)|x|^s$ and
+$T_n(s)=\sum_{P_n(\alpha)=0}\phi_s(\alpha)$.
+
+\begin{lemma}\label{trace}
+For every $n\ge3$ and $0<s<1$,
+\[
+                \boxed{3^s<T_n(s)<1+2^s<2\cdot3^s.}
+\]
+For $n\ge2$, the upper bound and positivity remain valid.
+\end{lemma}
+\begin{proof}
+Write $E_j(it)=i^j a_j(t)$ for $t>0$. Then
+$a_0=1,a_1=t,a_{j+1}=t a_j+a_{j-1}$, so all $a_j$ are positive.
+Put $r_j=a_{j-1}/a_j$. Thus $r_1=1/t$ and
+$r_{j+1}=1/(t+r_j)$. Direct substitution gives
+\[
+ P_n(it)=i^n a_{n-1}(t)\{t-r_{n-1}(t)+3i\}.
+\]
+Comparing continuous arguments tending to zero at infinity yields
+\[
+ \sum_i\arctan(\alpha_i/t)
+       =\operatorname{Arg}(t-r_{n-1}(t)+3i),
+\]
+where the argument is in $(0,\pi)$.
+Since $r_j\le1/t$, comparison after multiplication by $t$ gives
+\[
+ 0<\operatorname{Arg}(t^2-tr_{n-1}+3it)
+ <\operatorname{Arg}(t^2-2+3it)
+ =\arctan(1/t)+\arctan(2/t).
+\]
+The Mellin identity
+\[
+ \phi_s(x)=\frac{2s\cos(\pi s/2)}{\pi}
+ \int_0^\infty t^{s-1}\arctan(x/t)\,dt
+\]
+therefore proves $0<T_n(s)<1+2^s$.
+
+For $j\ge2$ one has $r_j\ge r_2$. Indeed $r_3-r_2=1/[t(t^2+1)(t^2+2)]>0$ and $r_3<r_1$; hence
+$x\mapsto1/(t+x)$ takes $[r_2,r_3]$ into itself.
+The argument above increases as $r_{n-1}$ increases, so
+$T_n(s)\ge T_3(s)$ for $n\ge3$.
+Let the roots of $P_3$ be $a,b,-c$, with $a>b>1$ and $0<c<1$.
+They satisfy $abc=3$ and $a+b=c(1+ab)$.
+Set $U=(\log a-\log b)/2$ and $V=(\log a+\log b)/2$, so $0\le U<V$.
+The function
+\[
+ s\longmapsto\frac{\log\cosh(Vs)-\log\cosh(Us)}s
+\]
+is strictly increasing: its derivative has numerator
+$h(Vs)-h(Us)>0$, where
+$h(x)=x\tanh x-\log\cosh x$ and $h'(x)=x\operatorname{sech}^2x$.
+Its value at one is $-\log c$. Therefore, for $0<s<1$,
+\[
+ \frac{a^s+b^s}{1+(ab)^s}
+ =\frac{\cosh(Us)}{\cosh(Vs)}>c^s.
+\]
+Equivalently, $T_3(s)=a^s+b^s-c^s>(abc)^s=3^s$.
+The last inequality in the lemma follows termwise from $1<3^s$ and
+$2^s<3^s$.
+\end{proof}
+
+\section{A small-house obstruction for rational radical twists}
+\begin{lemma}\label{house}
+For $n\ge2$, all roots of $P_n$ have absolute value at most
+$(3+\sqrt5)/2<8/3$. Exactly one root exceeds two and all others lie in
+$(-2,2)$. For $n\ge3$ both signs occur.
+\end{lemma}
+\begin{proof}
+The path matrix and rank-one interlacing give the location statement,
+as in the seed proof. A leading $2\times2$ principal minor with diagonal
+entries one and zero has a negative eigenvalue, so $n\ge3$ has a negative
+root; the outlying root is positive.
+For $Y>2$, the positive ratios $E_{j-1}(Y)/E_j(Y)$ increase with $j$
+from $1/Y$, by the recurrence $r\mapsto1/(Y-r)$.
+At the outlying root $\lambda$ of $P_n$,
+$\lambda-3+E_{n-2}(\lambda)/E_{n-1}(\lambda)=0$.
+Hence $\lambda\le3-1/\lambda$, yielding
+$\lambda\le(3+\sqrt5)/2$. The other roots have absolute value below two.
+\end{proof}
+
+\begin{lemma}[A positive lattice point]\label{lattice}
+If $\ell\ge5$ is prime and $2\le r<\ell$, there exist positive integers
+$k,t<\ell$ such that $rk+t\equiv0\pmod\ell$ and
+$k+t\le(\ell+1)/2$.
+\end{lemma}
+\begin{proof}
+For $r\ge(\ell+1)/2$ take $k=1,t=\ell-r$.
+Otherwise take $k=\lfloor\ell/r\rfloor$ and $t=\ell-rk$.
+Primality makes $t>0$. The sum is at most $\ell/r+r-1$.
+This convex function on $[2,(\ell-1)/2]$ has maximum at an endpoint;
+the endpoint values are $(\ell+2)/2$ and
+$(\ell+1)/2+2/(\ell-1)\le(\ell+2)/2$. Since the sum is an
+integer and $\ell$ is odd, it is at most $(\ell+1)/2$.
+\end{proof}
+
+\begin{theorem}\label{twists}
+For $n\ge4$, a root $\alpha$ of $P_n$, any odd prime $\ell$, and any
+$a\in\Q^\times$, one has $a\alpha\notin\Q(\alpha)^{\times\ell}$.
+\end{theorem}
+\begin{proof}
+Normalize a putative relation as $\alpha=A w^\ell$, with $A$ a positive
+integer whose prime exponents lie in $\{0,\ldots,\ell-1\}$.
+At a prime $p\ne3$, $\alpha$ is a unit, since its norm is $\pm1$ or
+$\pm3$. The good-prime inertia calculation in Section~\ref{sec:seed}
+gives ramification index one or two at every place of $\Q(\alpha)$
+above $p$. Valuations in the relation therefore force
+$\ell\mid v_p(A)$, so $A=3^r$ with $0\le r<\ell$.
+
+If $r=0$, $w$ is integral and its integer trace is
+$T_n(1/\ell)\in(0,3)$, hence is one or two. Frobenius modulo $\ell$
+gives $\Tr(w)\equiv\Tr(w^\ell)=\Tr(\alpha)=3\pmod\ell$,
+a contradiction for every odd prime.
+If $r=1$, $\gamma=3w$ is integral because
+$\gamma^\ell=3^{\ell-1}\alpha$. Every conjugate of $\gamma$ belongs
+to every prime above three in a normal closure, so its integer trace
+is divisible by three. Thus $\Tr(w)$ is an integer. But
+Lemma~\ref{trace} gives
+$\Tr(w)=3^{-1/\ell}T_n(1/\ell)\in(1,2)$, a contradiction.
+
+Suppose $r\ge2$. If $\ell=3$, then $r=2$ and $\gamma=3w$ satisfies
+$\gamma^3=3\alpha$. It is integral, and Lemma~\ref{house} gives
+$\operatorname{house}(\gamma)<(3\cdot8/3)^{1/3}=2$.
+If $\ell\ge5$, take $k,t$ from Lemma~\ref{lattice} and put
+\[
+ \gamma=3^{(rk+t)/\ell}w^k\in\Q(\alpha),\qquad
+ \gamma^\ell=3^t\alpha^k.
+\]
+It is integral at every finite place: its $\ell$th power is integral,
+so every finite valuation of $\gamma$ is nonnegative.
+Every conjugate has absolute value strictly below
+\[
+ 3^{(k+t)/\ell}\le3^{(\ell+1)/(2\ell)}\le3^{3/5}<2.
+\]
+In either case $\gamma$ is nonrational: otherwise a positive power of
+$\alpha$ would be rational, contradicting its unique conjugate of
+absolute value greater than two.
+The natural $S_n$ root field $\Q(\alpha)$ has no proper intermediate
+field because $S_{n-1}$ is maximal in $S_n$.
+Hence $\Q(\gamma)=\Q(\alpha)$.
+But a totally real algebraic integer of house below two is
+$\zeta+\zeta^{-1}$ for a root of unity $\zeta$: apply Kronecker's
+theorem to the product of its reciprocal quadratics
+$X^2-\gamma_iX+1$.
+Thus $\Q(\gamma)$ is abelian, whereas an $S_n$ root field with $n\ge4$
+is not Galois. This final contradiction proves the theorem.
+\end{proof}
+
+The same twist obstruction holds after reflection, since odd powers
+absorb a minus sign.
+
+\section{From the twist obstruction to the full arithmetic group}
+We include the group reconstruction, so Theorem~\ref{main} does not rely
+on an uncomputed radical-membership test. Let $L$ split $P_n$, put
+$K=L(\zeta_m)$, and write $a_i=\epsilon\alpha_i$.
+Complex conjugation is central in $\Gal(K/\Q)$ because it fixes the
+totally real field $L$ and is central on the cyclotomic factor.
+
+For an odd prime $\ell\mid m$, an $\ell$th root in $K$ of an element
+of $L$ has its unique real $\ell$th root in $K$, since $\mu_\ell\subset K$.
+That real root must lie in $L$. Otherwise the prime binomial is
+irreducible over $L$, and its real-root field is an intermediate field
+of the abelian extension $K/L$, hence is normal over $L$ and would
+contain nonreal conjugates, a contradiction. The prime-binomial
+irreducibility fact follows from the constant term of a proper factor
+and Bezout for its degree and $\ell$.
+
+If one ratio $a_i/a_j$ were an $\ell$th power in $K$, two-transitivity
+would make every ratio one. Their unique real roots in $L$ give the
+cocycle $c_\sigma=(\sigma(a_1)/a_1)^{1/\ell}$.
+Hilbert's theorem 90 supplies $b\in L^\times$ with
+$c_\sigma=\sigma(b)/b$. Its elementary proof takes a nonzero
+$b=\sum_\sigma c_\sigma^{-1}\sigma(z)$, whose existence follows from
+Artin independence, and checks the cocycle identity.
+Thus $a_1/b^\ell\in\Q$. The stabilizer of $a_1$ fixes $b$, so
+$b\in\Q(a_1)$, contradicting Theorem~\ref{twists}.
+No ratio is square in $K$ either: a real square in a field with central
+conjugation has conjugates all of one sign, while the root ratios here
+have both signs among their conjugates. There are at least two roots
+of one sign and at least one of the other, and $S_n$ is two-transitive.
+
+A non-$\ell$th-power in a field containing $\mu_{\ell^a}$ has exact
+order $\ell^a$ modulo $\ell^a$th powers. If its smaller power were an
+$\ell^a$th power, extraction introduces only a root of unity whose
+needed root is already in $\mu_{\ell^a}$; absorption would make the
+original element an $\ell$th power. Subtracting the transposition
+conjugate of any relation $\prod_i a_i^{e_i}\in K^{\times m}$ now
+forces $e_i=e_j$ in every prime-power component of $\Z/m\Z$.
+The relation module is therefore diagonal.
+
+The maximal abelian subfield of $L$ is $F=\Q(\sqrt D)$.
+Consequently $L\cap\Q(\zeta_m)$ is $F$ if $D\mid m$ and is $\Q$
+otherwise, and
+\[
+ [K:\Q]=n!\varphi(m)/2^{[D\mid m]}.
+\]
+The maximal abelian subfield of $K$ is $F(\zeta_m)$: the commutator
+of its compatible subgroup of $S_n\times(\Z/m\Z)^\times$ is
+$A_n$ in the first coordinate. For rational $t\ne0$,
+\[
+ \sqrt t\in F(\zeta_m)\quad\Longleftrightarrow\quad
+ |D_t|\mid m\ \text{or}\ |D_{tD}|\mid m,
+\]
+by the primitive quadratic-character conductor criterion.
+
+If $b^r=c$ with $r\mid m$ and $b\in K$, central conjugation implies
+$b\bar b=|c|^{2/r}\in\Q$. For $c=\pm3$ this forces $r\mid2$,
+and the quadratic criterion gives the table exactly.
+For $c=1$ every divisor works. For $c=-1$, all divisors of $m$ work
+if $m$ is odd, while if $m$ is even all divisors of $m/2$ work.
+No divisor with the full two-part of even $m$ can work: it would give
+$\zeta_{2m}\in F(\zeta_m)$. Equality of the two possible quadratic
+extensions would imply $F\subset\Q(\zeta_{2m})$, hence $D\mid2m$.
+Since $D$ is odd, $D\mid m$, already putting $F$ in $\Q(\zeta_m)$,
+a contradiction. These are precisely the successful divisors of
+$\kappa$ in the stated table.
+A diagonal exponent $e$ is a relation precisely when
+$c^e\in K^{\times m}$, equivalently
+$c\in K^{\times m/\gcd(e,m)}$ by Bezout and absorption of roots of
+unity. Thus the relation module is generated by
+$(m/\kappa,\ldots,m/\kappa)$ and has order $\kappa$.
+
+Kummer duality identifies the kernel with
+\[
+ \{v\in(\Z/m\Z)^n:\ \textstyle\sum_i v_i\equiv0\pmod\kappa\},
+\]
+of size $m^n/\kappa$.
+The product normalization of the $\theta_i$ can be arranged by changing
+one phase. Applying an automorphism to that normalized product gives
+exactly the norm-character constraint of Theorem~\ref{main}.
+Compatibility on $F$ gives its first constraint. Every compatible base
+pair lifts because the splitting field is normal over $\Q$, and each
+base pair has exactly $m^n/\kappa$ lifts. The displayed sum condition
+also has that many solutions, so all allowed triples occur.
+The formula for the order and the stated characters follow.
+The kernel rotates any chosen fiber arbitrarily by compensating its
+translation in another coordinate; the seed $S_n$ is transitive on the
+fibers. Hence $P_{n,\epsilon}(X^m)$ is irreducible, completing the proof
+of Theorem~\ref{main}.
+
+
+\section{The three small-index boundaries}
+\subsection{Index one: Eisenstein binomials}
+Here $P_{1,\epsilon}(X^m)=X^m-3\epsilon$ is Eisenstein at three.
+Put $c=3\epsilon$, $d_c=12$ for $c=3$, and $d_c=-3$ for $c=-3$.
+Let $\kappa=2$ exactly when $2\mid m$ and $|d_c|\mid m$, and let
+$\kappa=1$ otherwise. The full group has order $m\varphi(m)/\kappa$.
+It acts by $j\mapsto uj+v$ on $\Z/m\Z$, where
+$u\in(\Z/m\Z)^\times$, $v\in\Z/m\Z$, with the sole condition
+$(-1)^v=\chi_{d_c}(u)$ when $\kappa=2$.
+Indeed, the norm of a rational radical under central complex conjugation
+forces $|c|^{2/r}=3^{2/r}$ to be rational, so the only possible radical
+in $\Q(\zeta_m)$ beyond the trivial one is $\sqrt c$.
+The quadratic conductor criterion and Kummer duality give exactly this
+order and action.
+
+\subsection{Index two: the golden-ratio boundary}
+Set $\rho=(1+\sqrt5)/2$ and $E=\Q(\sqrt5)$.
+Then
+\[
+ P_2(Y)=Y^2-3Y+1=(Y-\rho^2)(Y-\rho^{-2}).
+\]
+For $m\ge1$ put $g=\gcd(m,2)$ and $h=2^{[5\mid m]}$.
+
+\begin{theorem}\label{quadratic}
+For the positive seed $P_2(X^m)=X^{2m}-3X^m+1$, the full splitting
+group has order
+\[
+                 \boxed{\frac{2m\varphi(m)}{g h}.}
+\]
+Label the roots $(i,j)$ with $i\in\{1,-1\}$ and $j\in\Z/m\Z$.
+Its exact action is
+\[
+ (i,j)\longmapsto((-1)^e i,uj+i t),
+\]
+where $e\in\{0,1\}$, $u\in(\Z/m\Z)^\times$, $t\in\Z/m\Z$,
+subject to
+\[
+ t\equiv e\pmod g,\qquad
+ 5\mid m\Longrightarrow(-1)^e=\chi_5(u).
+\]
+For odd $m$ the polynomial is irreducible. For even $m=2r$ its complete
+factorization is
+\[
+ X^{4r}-3X^{2r}+1
+ =(X^{2r}-X^r-1)(X^{2r}+X^r-1),
+\]
+and both factors are irreducible. The displayed action is the faithful
+joint action on both factors.
+
+For the reflected seed $P_{2,-1}(X^m)=X^{2m}+3X^m+1$, every $m$ gives
+an irreducible polynomial. For odd $m$ its action and order are the same
+as the preceding odd case, by $X\mapsto-X$.
+For even $m=2r$, put $N=\operatorname{lcm}(m,4)$.
+Its full group has order
+\[
+ \boxed{\frac{m\varphi(N)}h
+       =\frac{2m\varphi(m)}{2^{[4\mid m]}h}.}
+\]
+The exact action on two blocks of size $m$ is
+$(i,j)\mapsto(\pi_e(i),uj+v_i)$, where $\pi_e$ fixes or exchanges the
+two blocks according as $e=0$ or $1$, and
+\[
+ u\in(\Z/N\Z)^\times,\quad v_1,v_2\in\Z/m\Z,
+\]
+\[
+ v_1+v_2\equiv u-1\pmod m,\qquad
+ v_1\equiv (u-1)/2+e\pmod2,
+\]
+\[
+ 5\mid m\Longrightarrow(-1)^e=\chi_5(u).
+\]
+All stated permutations occur.
+\end{theorem}
+\begin{proof}
+First, $\mathcal O_E^\times=\{\pm\rho^k:k\in\Z\}$.
+The ring is $\Z[\rho]$ since its discriminant is squarefree.
+Scale a unit, and change its sign, so its positive first embedding lies
+in $[1,\rho)$. If its norm is one, its integer trace lies in
+$[2,\sqrt5)$, so is two and the unit is one.
+If its norm is minus one, its integer trace lies in $[0,1)$, so is zero;
+this would give first embedding one and second embedding minus one,
+impossible for the rational element one. This proves the unit assertion.
+
+In every $E(\zeta_M)$, $\rho$ is not square: its conjugates have
+opposite signs and complex conjugation is central. Nor is it an odd-prime
+power there when that prime divides $M$: odd real-root descent puts the
+root in $E$, contradicting the unit generator just proved.
+Consequently, whenever $s\mid M$, adjoining an $s$th root of $\rho$
+has degree $s$ over $E(\zeta_M)$, by Kummer theory and the exact-order
+argument for prime powers.
+
+For the positive seed put $r=m/g$, take $\delta^r=\rho$, and put
+$\eta=\zeta_{2r}$. The splitting field is
+\[
+                         M=E(\eta,\delta).
+\]
+For odd $m$, the root $\theta=\delta^2$ recovers
+$\delta=\theta^{(m+1)/2}/\rho$; for even $m$, $\theta=\delta$.
+All roots are $\theta^{\pm1}\zeta_m^j$.
+Conversely these roots give $E$, $\zeta_m$, and $\delta$; when $m$ is
+odd $\Q(\zeta_{2m})=\Q(\zeta_m)$, so they give $\eta$ as well.
+Thus $[M:\Q]=2r\varphi(m)/h$.
+A compatible base automorphism has
+$\rho\mapsto(-1)^e\rho^{(-1)^e}$ and cyclotomic exponent $u$.
+Its possible actions on $\delta$ are
+$\delta\mapsto\zeta_r^v\delta$ for $e=0$, and
+$\delta\mapsto\eta\zeta_r^v\delta^{-1}$ for $e=1$.
+On $\theta=\delta^{2/g}$ these give the displayed translation
+$t=2v+e\pmod m$, exactly $t\equiv e\pmod g$.
+The count of these actions equals the field degree, so all occur.
+For odd $m$, arbitrary translations give transitivity.
+For even $m=2r$, each displayed factor is irreducible: its roots are
+$\delta\zeta_r^j$ and $\eta\delta^{-1}\zeta_r^j$, or their companion
+pair. The $r$ translations and the nontrivial quadratic automorphism
+are transitive on each such pair of fibers.
+
+For the negative seed with even $m=2r$, choose $z^r=i\rho$ and put
+$K=E(\zeta_N)$ with $N=\operatorname{lcm}(m,4)$.
+The splitting field is $K(z)$, with root representatives
+$\theta_1=z$ and $\theta_2=\zeta_m/z$.
+Indeed $\theta_1^m=-\rho^2$, $\theta_2^m=-\rho^{-2}$.
+Conversely the splitting field contains $E$, $\zeta_m$, and
+$i=z^r/\rho$, hence $K$.
+The element $i\rho$ is not square in $K$: if $b^2=i\rho$,
+then $(b\bar b)^2=\rho^2$, forcing $b\bar b=\pm\rho$,
+impossible since $b\bar b$ is totally positive and $\rho$ has
+mixed-sign conjugates. If an odd prime $\ell\mid r$ made $i\rho$
+an $\ell$th power, an $\ell$th root of $i$ already in $K$
+(because $4\ell\mid N$) would make
+$\rho$ one as well, which was excluded. Thus $[K(z):K]=r$,
+and the stated degree follows.
+
+The product $\theta_1\theta_2=\zeta_m$ gives the sum constraint.
+Since $\theta_1^r=i\rho$ and $\theta_2^r=i\rho^{-1}$,
+raising a proposed image of $\theta_1$ to the $r$th power gives exactly
+$v_1\equiv(u-1)/2+e\pmod2$. There are precisely $r$ solutions per
+compatible base pair, equal to the Kummer kernel size, so all occur.
+This action is transitive. Its kernel has every even translation in a
+block; there is also a compatible base element with $e=0$ and
+$u\equiv3\pmod4$ (choose $u\equiv1$ at the odd part of $N$), giving
+an odd translation. A base element with $e=1$ exchanges the blocks.
+Therefore the negative polynomial is irreducible. Every action is
+faithful because the roots generate the displayed splitting fields.
+\end{proof}
+
+\subsection{Index three: the cyclic cubic}
+Here $P_3(Y)=Y^3-3Y^2+3$.
+The complete independent proof in the companion paper \cite{Cubic}
+shows that both signs remain irreducible after every input power.
+Their orders are
+\[
+ \boxed{\frac{3m^3\varphi(m)}{3^{[9\mid m]}2^{[6\mid m]}}}
+ \quad(\epsilon=1),\qquad
+ \boxed{\frac{3m^3\varphi(m)}{3^{[9\mid m]}2^{[12\mid m]}}}
+ \quad(\epsilon=-1).
+\]
+The exact action is $(i,j)\mapsto(\sigma^a(i),uj+v_i)$ on three blocks,
+where $\sigma=(123)$ and $u\in(\Z/m\Z)^\times$.
+If $9\mid m$, require $u\equiv\pm2^a\pmod9$; otherwise $a$ is free.
+In the positive case, when $6\mid m$, require
+$(-1)^{\sum v_i}=\chi_{-3}(u)$.
+In the negative case, when $12\mid m$, require
+$(-1)^{\sum v_i}=\chi_{12}(u)$.
+There are no other constraints. The companion proof gives a 75-triple
+integer certificate for the fundamental units of $\Q(\zeta_9)^+$,
+shows that the three roots are a unimodular basis of its units outside
+three, and deduces every radical relation from central conjugation.
+Thus this case does not rely on an $S_n$ hypothesis.
+
+\section{The seed theorem and its good-prime information}\label{sec:seed}
+For completeness we specialize the retained coefficient-two seed proof
+\cite{AC}; the fourth-kind companion \cite[Appendix A]{W} contains the
+parallel local argument with the other sign.
+Put $N=2n+1$ and
+\[
+ F(X)=X^N-2X^{N-1}-2X+1
+       =X^n(X+1)P_n(X+X^{-1}).
+\]
+For $n\ge2$ the path matrix in Section 2 is a positive rank-one
+perturbation of the matrix for $V_n$, whose spectrum is in $(-2,2)$.
+Interlacing and $P_n(2)=-1$ give exactly one root greater than two,
+and all others in $(-2,2)$; simplicity follows from the nonzero
+Jacobi off-diagonals. The reciprocal polynomial has just one inverse
+pair off the unit circle.
+
+For a root of unity $\xi$ write $\tau(\xi)$ for the mean of its
+conjugates, equal to $\mu(h)/\varphi(h)$ if its order is $h$.
+The equation $F(\xi)=0$ implies
+\[
+ 4(1+\tau(\xi^{N-2}))=1+\tau(\xi^N).
+\]
+If $\xi^{N-2}=-1$, the original equation forces $\xi=\pm1$ and only
+$\xi=-1$ is a root. Otherwise $\tau(\xi^{N-2})\ge-1/2$;
+equality of the resulting lower bound two and upper bound two forces
+$\xi^N=1$ and $\xi^{N-2}$ of order three. Substitution gives
+$\xi+\xi^{-1}=1$, so $\xi$ has order six. This contradicts odd $N$.
+Thus $X+1$ is the only cyclotomic factor. The integral-norm and
+Kronecker argument from \cite[Appendix A]{W} proves that the reciprocal
+residual is irreducible, hence $P_n$ is irreducible.
+
+Let $U=5N-8$ and $V=2(N-1)$. The derivative identity is
+\[
+ X(X-2)F'-(NX-2(N-1))F=X\{V(X+X^{-1})-U\}.
+\]
+If $U,V$ do not both vanish modulo a prime, there is at most one
+multiple trace residue, and it is double, by the degree-two right side.
+At two the reduction is the same squarefree polynomial as the
+fourth-kind reduction, so it is unramified. Since the only possible
+common prime divisor of $U,V$ is three, inertia at every $p\ne3$ is
+trivial or a transposition. In particular every root-field ramification
+index there is one or two, the fact used in Theorem~\ref{twists}.
+The same holds at three unless $3\mid n$.
+
+To finish the group determination when $3\mid n$, write
+$N-1=3^bq$, with $q$ even and prime to three. The reduction is
+\[
+                  F=(X+1)(X^q+1)^{3^b}\pmod3.
+\]
+The root $-1$ cancels the displayed factor $X+1$; neither endpoint
+$\pm1$ is a root of $X^q+1$. At a prime-to-three root-of-unity lift
+$\zeta$ of such a residue, $F(\zeta)=3(1-\zeta)$ has valuation one.
+The translated Hensel cluster is Eisenstein of degree $3^b$, and the
+trace map has unit derivative. Every root-field place above three thus
+has ramification index $3^b$.
+At a root $x$ above $y$, differentiation gives
+\[
+ (x-2)x^n(x+1)(1-x^{-2})P_n'(y)=Vy-U.
+\]
+All factors preceding $P_n'$ are units in these clusters.
+For $b\ge2$, $v_3(U)=1<v_3(V)$, so $v_3(P_n'(y))=1$.
+For $b=1$, $U/V=(5q-1)/(2q)$ reduces to zero or the endpoint trace
+$-1=2$; the only nonendpoint cancellation is at residue trace zero,
+where $\zeta$ has order four and $v_3(y)=1/3$.
+It gives $v_3(P_n'(y))=4/3$. Thus every normalized different is at most
+$4/3$, and equality can occur only for $b=1$ and order-four residues.
+
+Let $J$ be generated by the transpositions in the transitive seed group.
+Its orbits are blocks, and the associated block field $K_0$ is a totally
+real subfield of a root field, unramified outside three. Transitivity of
+the different gives $\operatorname{RD}(K_0)\le3^{4/3}$.
+The discriminant bounds explained in \cite[Appendix A]{W}, using
+\cite[\S6.1]{PY} and Minkowski, leave only degrees one or three; a real
+quadratic field cannot be unramified outside three.
+In degree three the discriminant must be $81$, the field is cyclic,
+and its unique place above three has normalized different $4/3$.
+Every root-field place would then have different at least $4/3$.
+This forces $b=1$ and every root of $X^q+1$ to have order four.
+There are at most two such roots, so $q=2$ and $N=7$, giving $n=3$.
+In that case $P_3=Y^3-3Y^2+3$ has square discriminant $81$ and group $C_3$.
+For every other index the block field is $\Q$, the transposition graph
+is connected, and the group is $S_n$.
+Finally, reduction modulo two is $V_n=W_n$ in characteristic two,
+which is squarefree by the odd cyclotomic trace identity. Thus every
+seed discriminant, and its fundamental discriminant when nontrivial,
+is odd. This proves all seed facts used above.
+
+\section{Scope and verification}
+Together with the fourth-kind paper \cite{W}, the present results give
+all input powers for both third and fourth kinds at adjacent coefficients
+$2$ and $-2$. There is no restriction on the seed index or on the input
+exponent. The actual factorization at the golden-ratio boundary is part
+of the classification. The papers make no assertion about other adjacent
+coefficients, and no claim of historical novelty is inferred from a
+literature search. The exact verification script checks the finite
+identities, small-degree Galois groups, displayed factorization, and
+permutation actions; the uniform proofs are the arguments above.
+
+\begin{thebibliography}{9}
+\bibitem{W} Companion manuscript, \emph{All input powers of adjacent
+fourth-kind Chebyshev seeds and their reflected third-kind companions},
+13 December 2026; source \texttt{W\_all\_powers.tex} and its complete seed appendix.
+\bibitem{Cubic} Companion manuscript, \emph{Every input power of the
+exceptional cyclic cubic $Y^3-3Y^2+3$}, 13 December 2026;
+source \texttt{cyclic\_cubic\_all\_powers.tex} with its exact unit certificate.
+\bibitem{AC} Retained research manuscript, \emph{Adjacent Chebyshev
+polynomials}, coefficient-two theorem, 13 December 2026.
+\bibitem{PY} G. Prasad and S.-K. Yeung, \emph{Fake projective planes},
+Invent. Math. \textbf{168} (2007), 321--370; revised version incorporating
+the 2010 addendum, \href{https://arxiv.org/abs/math/0512115}{arXiv:math/0512115v7}, \S6.1.
+\end{thebibliography}
+\end{document}

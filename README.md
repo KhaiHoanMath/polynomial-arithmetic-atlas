@@ -29,13 +29,25 @@ and unresolved questions.
 
 ## Reviewed edition · 13 December 2026
 
-The [completion and organization review](literature/reviews/2026-12-13-completions-family-edition.md)
-adds complete arithmetic power groups for coefficient-two and coefficient-three
-Chebyshev families, all shifted adjacent Hermite/Laguerre/Jacobi/Chebyshev
-pencils, 2,198 complete Meixner shapes, and seven fixed-prime Yamamura degree
-classes. Nine proof pages separate the four adjacent families from their shared
-Kummer argument. The highlights are grouped by related families and select
-complete factorization and group results in substantial stated scopes.
+The [rounds 3–4 review](literature/reviews/2026-12-13-rounds34.md)
+integrates the full coefficient-two classifications for all four Chebyshev
+kinds, all positive Meixner and Meixner–Pollaczek shapes, every complex
+Laguerre pencil shape, the stated complete Krawtchouk ranges, and the enlarged
+Wilson and q-family results. Each classification retains its factors,
+multiplicities, arithmetic constants and exceptional root actions.
+
+The all-positive Meixner theorem replaces the former 2,198-shape and parity
+restrictions. A supplementary Chebyshev proof distinguishes the full
+polynomial from its residual, with an exact example where adjoining the
+removed cyclotomic roots doubles the splitting-field degree. Mixed chapters
+are separated into family applications and shared methods. Arbitrary-map
+transfer results appear at first glance only through substantial corollaries
+whose map groups are evaluated explicitly.
+
+The [earlier completion review](literature/reviews/2026-12-13-completions-family-edition.md)
+retains the preceding coefficient-two/coefficient-three power proofs, adjacent
+pencil methods, bounded Meixner theorem and seven fixed-prime Yamamura classes.
+The earlier proofs and section URLs remain available.
 
 Six further complete scopes are recorded in the
 [Galois completion review](literature/reviews/2026-12-13-galois-completion.md):
@@ -55,13 +67,14 @@ and [Galois Volume III](literature/reviews/2026-12-13-galois-iii.md).
 | Family | Principal scope of this edition |
 | --- | --- |
 | [Signed and weighted divisors](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/signed-divisor.html) | Odd prime steps, coprime signed squarefree weights and every power, with exact discriminant and cyclotomic conditions. |
-| [Meixner](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/meixner.html) | Every degree, shift and both powers at 2,198 rational shapes, including integers 1–1310; expanded complete ranges for arbitrary positive shapes. |
-| [Chebyshev](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/chebyshev.html) | Coefficient-two even residuals and coefficient-three all-degree powers over the rationals; adjacent pencils of all four kinds over function fields. |
-| Adjacent Hermite, Laguerre and Jacobi | Every complex shift and both powers, with fixed shapes in the stated orthogonality ranges, explicit constants and the separate linear boundary. |
+| [Meixner](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/meixner.html) | Every positive real shape, complex shift and both powers in the native and direct conventions, with the direct linear factorization boundary. |
+| [Chebyshev](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/chebyshev.html) | All four kinds at coefficient two, every index, both signs and all input powers, including reducible members and joint groups; the coefficient-three and function-field pencil results remain separate. |
+| Adjacent Hermite, Laguerre and Jacobi | Every shift and both powers: all complex Laguerre shapes with their degenerations, the stated nonsingular complex Jacobi domain, and scaled Hermite pencils. |
+| [Krawtchouk](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/krawtchouk.html) | All shifts at every strict cutoff; saturated cutoffs have separate unbounded gcd criteria and finite exact certificates. The remaining square/cube grid cases are explicit. |
 | [Yamamura](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/yamamura.html) | Seven fixed-prime degree classes with unbounded cofactors; the all-degree conjecture remains open. |
 | [Continuous dual Hahn](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/continuous-dual-hahn.html) | Rational parameter-sum lines, balanced lines and exact exceptions, distinct from the discrete Hahn family. |
-| [Wilson](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/wilson.html) | Positive fixed shapes, coordinate powers, shifts and specified polynomial substitutions. |
-| Basic hypergeometric families | Wall, q-Charlier, q-Laguerre, little q-Jacobi and q-Hahn at fixed positive bases in the stated ranges. |
+| [Wilson](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/wilson.html) | Every affine shift and power in the enlarged real shape region, arbitrary separate rational changes of two independent parameters, and even-degree complex Morse substitutions. |
+| Basic hypergeometric families | Explicit unbounded Morse and odd-Chebyshev substitutions for Wall and its transfers; root-of-unity full blocks for Carlitz I/II and alternative q-Charlier; complete zero-shape big q-Laguerre factors and joint groups. |
 | [Tutte](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/tutte.html) | Uniform-matroid coordinate powers, including corank-one compatibility and rank-one factorization. Earlier seed theorems and the stronger all-thickness cycle theorem retain their attribution and scope. |
 | Jones, Stern, Perron, Carlitz and Yamamura | Further exact actions and factorizations. Small fixed indices and finite seed lists stay on their family guides. |
 

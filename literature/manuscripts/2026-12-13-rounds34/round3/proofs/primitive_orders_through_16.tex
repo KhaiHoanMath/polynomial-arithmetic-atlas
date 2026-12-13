@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\emergencystretch=2em
+\title{Every index and both powers of Al-Salam--Carlitz polynomials\\
+at all primitive orders from one through sixteen}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give complete factorization, geometric groups, arithmetic groups and
+constant fields for $U_n(AX^d;Dt^s,q)$ and its type-II analogue whenever
+$q$ is a primitive root of unity of order $1\le\ell\le16$.
+There is no bound on $n,d,s$. The proof reduces every index to a full
+cyclic block and a residual seed of degree below $\ell$. A general
+criterion combines a squarefree discriminant, private simple norm
+zeros, and a private cyclic-block branch point. A table of exact
+nonzero finite-field resultants certifies all 105 residual degrees
+needed. The accompanying file supplies 315 explicit B\'ezout identities
+and all private-branch remainders. The reduction to finite fields proves
+characteristic-zero nonvanishing; no extrapolation from finitely many
+polynomial indices is involved.
+\end{abstract}
+
+\section{The complete classification}
+Use the standard monic recurrence
+\[
+ U_0=1,\quad U_1=Y-a-1,\quad
+ U_{j+1}=(Y-(a+1)q^j)U_j+a q^{j-1}(1-q^j)U_{j-1}.
+\tag{1.1}
+\]
+Type II is $V_j(Y;a,q)=U_j(Y;a,q^{-1})$ \cite{KS}.
+Let $A,D\in\C^\times$, let $d,s\ge1$, and let $t$ be transcendental.
+Write $W_r=C_d\wr S_r=C_d^r\rtimes S_r$ for $r\ge1$,
+so $W_1=C_d$.
+
+\begin{theorem}\label{thm:main}
+Let $q$ be primitive of order $2\le\ell\le16$ and write
+$n=m\ell+r$, $0\le r<\ell$. Put
+\[
+ B_\ell=A^\ell X^{\ell d}-D^\ell t^{\ell s}-1,
+ \qquad R_r=U_r(AX^d;Dt^s,q).
+\]
+Then
+\[
+ U_n(AX^d;Dt^s,q)=B_\ell^mR_r.
+\tag{1.2}
+\]
+Every nonconstant displayed block is geometrically irreducible.
+When both occur, they are distinct. The following table gives the
+full splitting group of all distinct roots and its exact constants
+over $k(t)$, where $k\subseteq\C$ contains $q,A,D$:
+\[
+\begin{array}{c|c|c|c}
+\text{case}&\text{geometric group}&\text{geometric order}&\text{constants}\\\hline
+m=0,\ r\ge1&W_r&d^r r!&k(\zeta_d)\\
+m\ge1,\ r=0&C_{\ell d}&\ell d&k(\zeta_{\ell d})\\
+m\ge1,\ r\ge1&C_{\ell d}\times W_r&\ell d^{r+1}r!&k(\zeta_{\ell d}).
+\end{array}
+\tag{1.3}
+\]
+In each row the full arithmetic group has the common cyclotomic
+action described explicitly below. All conclusions hold for $V_n$
+as well, replacing the residual block by $V_r$.
+
+At $q=1$, for every $n\ge1$ the polynomial is
+$(AX^d-Dt^s-1)^n$, with irreducible block of group $C_d$,
+constants $k(\zeta_d)$, and full cyclotomic affine action.
+At $n=0$ the polynomial is the unit $1$ and the group is trivial.
+\end{theorem}
+
+In the third row label the full-block roots by $j\in\Z/(\ell d)\Z$
+and the residual roots by $(i,j)\in\{1,\ldots,r\}\times\Z/d\Z$.
+Every arithmetic permutation is
+\[
+ j\longmapsto uj+v_0,\qquad
+ (i,j)\longmapsto(\sigma(i),uj+v_i),
+\tag{1.4}
+\]
+where $v_0\in\Z/(\ell d)\Z$, $v_i\in\Z/d\Z$, $\sigma\in S_r$,
+and $u$ ranges over the image of
+$\Gal(k(\zeta_{\ell d})/k)$; on the residual block $u$ is reduced
+modulo $d$. Every such permutation occurs. The arithmetic order is
+the geometric order times the displayed constant-field degree.
+The first and second rows have the corresponding single-block action.
+
+For $r=0$ or $r=1$, the coefficients of \textup{(1.2)} do not involve
+$q$. In those cases the statements remain valid over every coefficient
+field containing $A,D$, whether or not it contains $q$.
+With rational $A,D$, for example, the exact constants in the mixed
+$r=1$ case over $\Q(t)$ are $\Q(\zeta_{\ell d})$.
+When $m>1$ the full block is repeated; when $m\ge1,r>0$ there are
+two factors. These original polynomials are not asserted to be
+irreducible. Their factors and joint splitting groups are classified.
+
+\section{A criterion for every power of a residual seed}
+Fix any primitive order $\ell\ge3$ and $2\le r<\ell$.
+Set
+\[
+ F_r(Y,a)=U_r(Y;a,q),\quad
+ N_r(a)=(-1)^rF_r(0,a),\quad
+ \Delta_r(a)=\disc_YF_r(Y,a).
+\]
+The three conditions needed below are
+\begin{align}
+ &\Delta_r\text{ squarefree},\tag{2.1}\\
+ &N_r\text{ squarefree and }\gcd(N_r,\Delta_r)=1,\tag{2.2}\\
+ &a^\ell+1\nmid N_r\Delta_r.\tag{2.3}
+\end{align}
+
+\begin{lemma}\label{lem:criterion}
+Conditions \textup{(2.1)--(2.3)} imply every entry of
+Theorem~\ref{thm:main} involving residual degree $r$, for
+every $m,d,s$ and every nonzero $A,D$.
+\end{lemma}
+\begin{proof}
+The Newton expansion, obtained by induction from \textup{(1.1)}, is
+\[
+ U_r(Y;a,q)=\sum_{j=0}^r
+ {r\brack j}_q(-a)^{r-j}q^{\binom{r-j}{2}}
+ \prod_{i=0}^{j-1}(Y-q^i).
+\tag{2.4}
+\]
+The Gaussian coefficients are well defined since $r<\ell$.
+As a polynomial in $a$ this is Eisenstein at $Y-1$: the leading
+coefficient is a nonzero constant, every other coefficient is divisible
+by $Y-1$, and the constant coefficient has exactly one such factor
+because $1,q,\ldots,q^{r-1}$ are distinct. Gauss's lemma proves
+irreducibility over $\C(a)$ in $Y$.
+
+The leading homogeneous part is $\prod_{i=0}^{r-1}(Y-aq^i)$.
+At $a=\infty$ all roots therefore have distinct slopes $q^i$ and
+unramified Laurent expansions, by Hensel's lemma after $Y=aZ$.
+At each zero of the squarefree discriminant, inertia is one
+transposition; there are no other finite branch points. The finite
+inertia groups generate the geometric group: a quotient killing them
+is also unramified at infinity, and Riemann--Hurwitz excludes a
+nontrivial unramified cover of $\mathbb P^1_\C$.
+Thus the transitive seed group is generated by transpositions and is
+$S_r$.
+
+At a root of $N_r$, condition \textup{(2.2)} says the seed is
+unramified and exactly one seed root has a simple zero. Transitivity
+gives a private simple-zero place for each root in the seed splitting
+field. Writing $\alpha_i=Y_i/A$, their $d$th radicals are independent:
+at the private place of $\alpha_i$, the other radicals are units and
+split over the completed field, while $X^d-\alpha_i$ is Eisenstein.
+The extension degree is $d^r$, and the full group is $W_r$.
+
+At $a=0$ the seed roots are $1,q,\ldots,q^{r-1}$, all distinct and
+nonzero. The whole radical splitting field is unramified there.
+Every nontrivial subextension of the cyclic cover $a=Dt^s$ is ramified
+there, so its intersection with that splitting field is trivial.
+The group is preserved under every parameter power.
+
+The root-of-unity identity is
+\[
+ U_{m\ell+r}(Y;a,q)=(Y^\ell-a^\ell-1)^mU_r(Y;a,q).
+\tag{2.5}
+\]
+Indeed \textup{(2.4)} at index $\ell$ has only the two endpoint
+terms, giving $U_\ell=Y^\ell-a^\ell-1$. Periodicity of the recurrence
+coefficients and the vanishing of $1-q^{m\ell}$ then give
+\textup{(2.5)} by induction. The full-block field is cyclic of degree
+$\ell d$, ramified fully at every root of $a^\ell+1$.
+Condition \textup{(2.3)} supplies at least one such root where both
+$N_r$ and $\Delta_r$ are nonzero. The residual splitting field is
+unramified there. Every nontrivial subfield of the cyclic block is
+ramified there, so their intersection is trivial. The argument persists
+after $a=Dt^s$, since the selected value is nonzero and its preimages
+are simple. This gives the product in \textup{(1.3)}.
+
+The arithmetic seed group is bounded by $S_r$, and the residual
+arithmetic group by the semilinear wreath group with visible constants
+$k(\zeta_d)$. The geometric degree attains its upper bound after those
+constants are fixed, proving the exact constants and full action.
+For the joint field the full block contains $\mu_{\ell d}$; the same
+degree comparison with the common cyclotomic upper bound proves
+\textup{(1.4)} and excludes additional constants.
+\end{proof}
+
+Degree one has $U_1=Y-a-1$ and needs no certificate. For every
+$\ell\ge2$ the full block has a private branch away from $a=-1$,
+so the same argument gives the product with $C_d$ and the stated
+coefficient-field descent. The $r=0$ binomial and the $q=1$ recurrence
+are immediate.
+
+\section{Exact certificates for every required residual degree}
+The following computation is over finite fields only. Choose the
+prime $p$ and element $q_0$ from the table below. Each $q_0$ has exact
+order $\ell$ in $\mathbb F_p^\times$. For every $2\le r<\ell$,
+compute $\overline U_r$ by recurrence \textup{(1.1)} at $q=q_0$, and put
+\[
+ \delta_r=\disc_Y\overline U_r,\quad
+ \nu_r=(-1)^r\overline U_r(0,a),\quad
+ \rho_r=(\nu_r\delta_r)\bmod(a^\ell+1).
+\]
+The four table entries are the following elements of $\mathbb F_p$:
+\begin{align*}
+ D_\ell&=\prod_{r=2}^{\ell-1}\Res_a(\delta_r,\delta_r'),&
+ N_\ell&=\prod_{r=2}^{\ell-1}\Res_a(\nu_r,\nu_r'),\\
+ C_\ell&=\prod_{r=2}^{\ell-1}\Res_a(\nu_r,\delta_r),&
+ P_\ell&=\prod_{r=2}^{\ell-1}\operatorname{lc}(\rho_r),
+\end{align*}
+with $\operatorname{lc}(0)=0$.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$\ell$&$p$&$q_0$&$D_\ell$&$N_\ell$&$C_\ell$&$P_\ell$\\\midrule
+3&13&3&12&8&10&10\\
+4&13&8&4&11&4&4\\
+5&11&4&9&5&4&5\\
+6&31&26&27&15&27&8\\
+7&43&41&27&11&18&16\\
+8&97&64&79&64&23&22\\
+9&73&2&66&33&22&32\\
+10&41&25&23&17&12&23\\
+11&89&64&39&29&54&57\\
+12&109&101&86&56&88&64\\
+13&79&18&1&30&68&53\\
+14&29&4&19&1&17&19\\
+15&61&16&11&48&53&35\\
+16&113&40&100&101&87&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every displayed residue is nonzero. There are exactly
+$\sum_{\ell=3}^{16}(\ell-2)=105$ residual cases.
+All input coefficients come from the explicit recurrence; every
+resultant is an exact determinant or Euclidean calculation.
+The accompanying certificate file records each polynomial in ascending
+residue coefficients. For each of the three coprimality tests it
+also gives polynomials $u,v$ satisfying $uF+vG=1$ in
+$\mathbb F_p[a]$. Thus 315 explicit B\'ezout identities and every
+nonzero $\rho_r$ can be checked by multiplication and addition alone.
+
+For illustration, the first row uses $\ell=3$, $q_0=3$ in
+$\mathbb F_{13}$. Its only residual seed is
+\[
+ Y^2-4(a+1)Y+3a^2+4a+3.
+\]
+Hence $\delta_2=4a^2+3a+4$, $\nu_2=3a^2+4a+3$;
+the three resultants are $12,8,10$, and $\rho_2=10a^2$.
+This gives the first row of the table directly.
+
+\section{Why the certificates prove the characteristic-zero theorem}
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Work first in the integral domain
+$\mathcal A_\ell=\Z[q]/(\Phi_\ell(q))$.
+The exact-order check gives a ring homomorphism
+\[
+ \mathcal A_\ell\longrightarrow\mathbb F_p,\qquad q\longmapsto q_0.
+\]
+The leading homogeneous part of \textup{(2.4)} gives
+\[
+ \deg_aN_r=r,\quad\operatorname{lc}(N_r)=q^{r(r-1)/2},
+\]
+\[
+ \deg_a\Delta_r=r(r-1),\qquad
+ \operatorname{lc}(\Delta_r)=
+       \prod_{0\le i<j<r}(q^i-q^j)^2.
+\tag{4.1}
+\]
+These leading coefficients remain nonzero at $q_0$, because $r<\ell$
+and $q_0$ has exact order $\ell$. Also $p>\ell>r$, so the derivative
+degrees are preserved. There is no degree loss in the squarefreeness
+tests. Discriminants, resultants and remainders modulo the monic
+polynomial $a^\ell+1$ commute with this reduction.
+
+The nonzero entries $D_\ell,N_\ell,C_\ell$ imply that every
+corresponding characteristic-zero resultant is nonzero in $\Q(q)$.
+The nonzero entry $P_\ell$ implies that every characteristic-zero
+remainder modulo $a^\ell+1$ is nonzero. Thus all three conditions
+\textup{(2.1)--(2.3)} hold in characteristic zero.
+
+Every primitive complex $\ell$th root is the image of the class of
+$q$ under an embedding of $\Q[q]/(\Phi_\ell)$ into $\C$.
+Embeddings cannot send a nonzero field element to zero. One certificate
+therefore proves the conditions for \emph{every} primitive complex
+root of that order, not merely a preferred embedding.
+
+Lemma~\ref{lem:criterion} proves the table for all $m,d,s$.
+The elementary residual and repeated-block cases were treated above.
+Since inversion permutes primitive roots of each order, the result
+holds for type II as well. This completes the proof.
+\end{proof}
+
+\section{Scope, provenance, and reproducibility}
+The root-order range $1\le\ell\le16$ is explicit. Neither polynomial
+index nor either power is bounded, and no cases within this scope
+remain unproved. The theorem uses zero spectral shift; the companion
+quadratic and full cyclic-block articles allow every shift.
+The parameter stays transcendental; numerical specializations are
+not covered by a universal group assertion.
+
+The standard recurrence and type-I/type-II inversion are classical
+\cite{KS}. The root-of-unity block factorization is retained from the
+Atlas and proved again in \textup{(2.5)}. The additional result is the
+complete residual and joint-group classification over the stated
+primitive orders, including all powers and exact arithmetic actions.
+No historical priority claim follows from the literature search.
+
+Run \path{verify_primitive_orders_through_16.py} to reconstruct
+\path{verify_primitive_orders_through_16.json}. The verifier checks
+primality, exact order, cyclotomic specialization, all degrees and
+leading coefficients in \textup{(4.1)}, all four aggregate table
+entries, 315 B\'ezout identities and 105 private-branch remainders.
+These finite computations certify the explicit hypotheses of the
+unbounded proof in Section 2.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its q-analogue}, Report 98-17, Delft University of Technology, 1998,
+Sections 3.24 and 3.25.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Atlas} Polynomial Arithmetic Atlas, commit
+\texttt{52a7071a37aeccc09d53c02aeffe228019e24516}.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

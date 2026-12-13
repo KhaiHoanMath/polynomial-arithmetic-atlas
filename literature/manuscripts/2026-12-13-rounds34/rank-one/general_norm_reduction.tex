@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\emergencystretch=2em
+\title{An explicit norm reduction for power substitutions\\in symmetric rank-one seeds}
+\author{Research supplement for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a totally real symmetric seed satisfying a chiral rank-one hypothesis,
+all radical relations among its roots are diagonal. We give an explicit
+finite criterion for every diagonal relation, using only the integer norm,
+the quadratic discriminant of the seed, and cyclotomic conductors.
+Consequently every input-power Galois group is described as a faithful
+permutation group, with no undetermined radical membership condition.
+For perturbation coefficient one, two, or three, every positive input
+power is included. For an integer coefficient $B$, all exponents whose
+odd prime divisors are at least $B$ are included. A cubic counterexample
+shows that the unrestricted assertion cannot include coefficient four.
+\end{abstract}
+
+\section{Hypotheses and the finite norm calculation}
+Let $f\in\Z[Y]$ be monic and irreducible of degree $d\ge3$.
+Assume its natural Galois group is $S_d$, and $f$ is the characteristic polynomial of
+\[
+ H+Bvv^{\mathsf T},\qquad B\in\Z_{\ge1},
+\]
+where $H$ is real symmetric, $v$ is a real unit vector, $Hv\ne0$, and
+there is a real orthogonal involution $J$ with
+$JHJ=-H$ and $Jv=\pm v$.
+Put $c=(-1)^d f(0)\ne0$, $\Delta=\disc(f)$,
+$F=\Q(\sqrt\Delta)$, and $D=\disc(F)>1$.
+Let $m\ge1$ be such that every odd prime divisor of $m$ is at least $B$.
+There is no restriction on the power of two dividing $m$.
+
+For $t\in\Q^\times$, let $D_t$ denote the fundamental discriminant
+of $\Q(\sqrt t)$, with $D_t=1$ if $t$ is a rational square.
+Define the explicit predicate
+\[
+ Q_m(t):\quad |D_t|\mid m\quad\hbox{or}\quad |D_{tD}|\mid m.
+\]
+For each divisor $r\mid m$, define a predicate $P_m(r)$ as follows:
+\begin{enumerate}
+\item If $r$ is odd, $P_m(r)$ means $c\in\Q^{\times r}$.
+\item If $r$ is even, first require $q=|c|^{2/r}\in\Q$.
+If this fails, $P_m(r)$ is false. Otherwise apply the following table:
+\[
+\begin{array}{c|c}
+\text{case}&\text{remaining requirement}\\\hline
+c>0&Q_m(q)\\
+c<0,\ 2r\mid m&Q_m(q)\\
+c<0,\ v_2(r)=v_2(m)=1&Q_m(-q)\\
+c<0,\ v_2(r)=v_2(m)=2&Q_m(2q)\\
+c<0,\ v_2(r)=v_2(m)\ge3&\text{false}.
+\end{array}
+\]
+\end{enumerate}
+All tests are exact rational-power or quadratic-conductor tests.
+Let $\kappa$ be the greatest divisor of $m$ satisfying $P_m(r)$.
+The proof below shows that every successful $r$ divides $\kappa$.
+
+\begin{theorem}\label{main}
+Under these hypotheses, $f(X^m)$ is irreducible over $\Q$.
+Its Galois group has order
+\[
+ \boxed{\displaystyle
+ \frac{m^d d!\varphi(m)}{2^{[D\mid m]}\kappa}.}
+\]
+More precisely, choose a $\kappa$th root $\beta$ of $c$ in
+$F(\zeta_m)$ as specified below. The full group consists of all triples
+\[
+ (v,\pi,u)\in(\Z/m\Z)^d\times S_d\times(\Z/m\Z)^\times
+\]
+with action $(i,j)\mapsto(\pi(i),uj+v_i)$, subject exactly to
+\[
+ D\mid m\ \Longrightarrow\ \sgn(\pi)=\chi_D(u),\qquad
+ \zeta_\kappa^{\sum_i v_i}=\frac{\sigma_{\pi,u}(\beta)}{\beta}.
+\]
+Here $\sigma_{\pi,u}$ is the uniquely determined action of the
+compatible pair $(\pi,u)$ on $F(\zeta_m)$. All allowed triples occur,
+and the displayed action is faithful.
+\end{theorem}
+
+The scalar $\beta$ and its character are explicit. For odd $\kappa$,
+take the rational root $\beta=c^{1/\kappa}$, so its character is one.
+For even $\kappa$, write $q=|c|^{2/\kappa}$ and use
+\[
+\begin{array}{c|c}
+\text{case}&\beta\\\hline
+c>0&\sqrt q\\
+c<0,\ 2\kappa\mid m&\sqrt q\,\zeta_{2\kappa}\\
+c<0,\ v_2(\kappa)=v_2(m)=1&\sqrt{-q}\\
+c<0,\ v_2(\kappa)=v_2(m)=2&\sqrt{2q}(1+i)/2.
+\end{array}
+\]
+Every square root listed belongs to $F(\zeta_m)$ by the predicate.
+For any such $\sqrt t$, its action is $\chi_{D_t}(u)$ when
+$|D_t|\mid m$, and otherwise $\sgn(\pi)\chi_{D_{tD}}(u)$.
+These agree when both descriptions apply. The cyclotomic factors
+transform by $\zeta_N\mapsto\zeta_N^u$.
+
+\section{The strict trace obstruction}
+For $0<s<1$, write $\phi_s(x)=\sgn(x)|x|^s$.
+For any positive real $b$ the rank-one hypotheses give
+\begin{equation}\label{trace}
+ 0<\operatorname{Tr}\phi_s(H+bvv^{\mathsf T})<b^s.
+\end{equation}
+Here is a direct proof. Anticommutation and $Jv=\pm v$ imply
+$v^{\mathsf T}H(H^2+t^2I)^{-1}v=0$ for $t>0$. Put
+$r(t)=t v^{\mathsf T}(H^2+t^2I)^{-1}v$.
+The spectral theorem gives $0<r(t)<1/t$, with strictness from $Hv\ne0$.
+The determinant lemma gives
+\[
+ \frac{\det(itI-H-bvv^{\mathsf T})}{\det(itI-H)}=1+ibr(t).
+\]
+The eigenvalues of $H$ occur in opposite pairs. Comparing continuous
+arguments tending to zero as $t\to\infty$, the perturbed eigenvalues
+$\lambda_i$ satisfy
+\[
+ \sum_i\arctan(\lambda_i/t)=\arctan(br(t)).
+\]
+There is no multiple of $2\pi$, because both sides are continuous
+and have the same limit at infinity. Finally
+\[
+ \phi_s(x)=\frac{2s\cos(\pi s/2)}{\pi}
+ \int_0^\infty t^{s-1}\arctan(x/t)\,dt
+\]
+follows by integration by parts. These integrals converge absolutely.
+Comparison with $\arctan(b/t)$ proves \eqref{trace}.
+
+\begin{lemma}\label{twist}
+For every root $\alpha$, every odd prime $\ell\ge B$, and every
+$a\in\Q^\times$, one has
+$a\alpha\notin\Q(\alpha)^{\times\ell}$.
+\end{lemma}
+\begin{proof}
+Normalize a putative relation as $\alpha=Aw^\ell$, where $A$ is a
+positive integer with $0\le v_p(A)<\ell$ and $w\in\Q(\alpha)$.
+Put $R=\operatorname{rad}(A)$, with $\operatorname{rad}(1)=1$, and
+$\gamma=Rw$. Then
+$\gamma^\ell=(R^\ell/A)\alpha$ is integral, so $\gamma$ is integral.
+For every $p\mid R$, the rational coefficient $R^\ell/A$ is divisible
+by $p$. In a common normal closure, every conjugate $\gamma_i$ belongs
+to every prime ideal above $p$, because its $\ell$th power does.
+Thus its rational integer trace $T=\sum_i\gamma_i$ lies in $p\Z$.
+Consequently $R\mid T$.
+
+Irreducibility identifies the conjugates of $\alpha$ with every matrix
+eigenvalue. Taking real odd roots and using \eqref{trace} gives
+\[
+ 0<T<R(B/A)^{1/\ell}.
+\]
+For $A\ge B$ this is impossible. For $A<B\le\ell$, one has
+$(B/A)^{1/\ell}<2$, so divisibility forces $T=R$.
+Now $A,R$ are invertible modulo $\ell$. Frobenius and
+$\operatorname{Tr}\alpha=B$ imply
+$R^\ell\equiv(R^\ell/A)B\pmod\ell$, hence $A\equiv B\pmod\ell$.
+This contradicts $0<B-A<\ell$.
+\end{proof}
+
+\section{All root relations are diagonal}
+Let $L$ split $f$ and put $K=L(\zeta_m)$.
+The roots are real, and both signs occur automatically. Here are the
+details, to avoid an extra spectral assumption. Irreducibility and
+$d\ge3$ imply that $H+Bvv^{\mathsf T}$ is nonsingular. A rank-one
+update can decrease nullity by at most one, so $\dim\ker H\le1$.
+The sign pairing makes this nullity have the parity of $d$.
+If $d=2h$, then $H$ is invertible and has $h$ eigenvalues of each sign.
+Anticommutation gives $v^{\mathsf T}H^{-1}v=0$; hence
+$\det(H+t vv^{\mathsf T})=\det H$ for every $t\ge0$.
+No eigenvalue crosses zero, so the perturbed matrix still has $h$
+of each sign. If $d=2h+1$, then $H$ has exactly one zero eigenvalue
+and $h$ of each sign. Rank-one interlacing gives
+$\lambda_h(H+Bvv^{\mathsf T})\le\lambda_{h+1}(H)=0$;
+nonsingularity makes this strict. Positive semidefinite perturbation
+cannot increase the number of negative eigenvalues, so there are exactly
+$h$ negative and $h+1$ positive eigenvalues. In particular both signs
+occur in every allowed degree.
+
+We first recall an elementary odd-root descent fact. If $L/\Q$ is
+totally real Galois, $K/L$ is abelian, $F_1\subset L$, and $a\in F_1$
+is an $\ell$th power in $K$ for an odd prime $\ell$, then it is an
+$\ell$th power in $F_1$. Indeed, $X^\ell-a$ is irreducible unless
+$a$ is an $\ell$th power: the signed constant term of a proper factor
+has $\ell$th power $a^j$, with $0<j<\ell$, and Bezout gives the claim.
+An irreducible degree-$\ell$ radical subextension in the abelian
+extension $K/L$ would be normal and contain $\zeta_\ell$.
+Its nontrivial degree over real $L$ divides $\ell-1$, a contradiction.
+Descent from $L$ to $F_1$ follows in the same way from normality and
+total reality of $L/F_1$.
+
+If every root ratio is an $\ell$th power in $K$, take its unique real
+$\ell$th root in $L$. For a fixed root $\alpha$, the elements
+\[
+ c_\sigma=(\sigma(\alpha)/\alpha)^{1/\ell}
+\]
+form an exact cocycle. Hilbert 90 gives $c_\sigma=\sigma(b)/b$.
+For completeness, Artin independence of automorphisms allows a nonzero
+$b=\sum_\sigma c_\sigma^{-1}\sigma(z)$, and the cocycle identity
+gives this equation directly. Then $\alpha/b^\ell\in\Q$, while
+the stabilizer of $\alpha$ fixes $b$. Thus $b\in\Q(\alpha)$,
+contradicting Lemma~\ref{twist}.
+
+For an odd prime $\ell\mid m$, a nonconstant relation vector modulo
+$\ell$, minus its image under a transposition, would give one nonzero
+coordinate difference. Conjugating under $S_d$ would make every root
+ratio an $\ell$th power. This is impossible by the preceding paragraph.
+In particular no root ratio is an $\ell$th power in $K$.
+
+No root ratio is square in $K$ either. Complex conjugation is central
+on $K$, since it is trivial on $L$ and the cyclotomic action is abelian.
+A real square in $K$ therefore has conjugates all of the same sign:
+its square root is real or purely imaginary, and every automorphism
+preserves that choice. But the root ratios have conjugates of both signs,
+because $d\ge3$, both root signs occur, and $S_d$ is two-transitive.
+
+If $\ell^a\mid m$, a non-$\ell$th-power has exact order $\ell^a$
+modulo $K^{\times\ell^a}$: any contrary smaller-order relation, after
+taking a lower root, introduces a root of unity whose required root
+lies in $\mu_{\ell^a}\subset K$. Absorbing it would make the original
+element an $\ell$th power. Subtract a transposed relation modulo
+$\ell^a$. Exact order of the ratio forces its two coefficients equal
+modulo $\ell^a$. This holds for every pair and every prime divisor of
+$m$. Thus the full relation module modulo $m$ is diagonal.
+
+\section{Rational radicals in a cyclotomic real compositum}
+We now prove that the finite predicate above computes every diagonal
+relation exactly. The maximal abelian subfield of $K$ is
+$F(\zeta_m)$: its Galois group is the compatible fiber product of
+$S_d$ and the cyclotomic group, and its commutator is $A_d$ in the
+first coordinate. The projection onto $S_d$ is surjective, which gives
+equality of the commutator subgroup, including at $d=3,4$.
+
+Suppose $\beta^r=c\in\Q^\times$ with $r\mid m$ and $\beta\in K$.
+Centrality of complex conjugation gives
+\[
+ \sigma(\beta\bar\beta)
+ =\sigma(\beta)\overline{\sigma(\beta)}=|c|^{2/r}
+\]
+for every $\sigma\in\Gal(K/\Q)$. Hence
+$q=|c|^{2/r}=\beta\bar\beta\in\Q$.
+For odd $r$, multiply by an element of $\mu_r$ to make $\beta$ real.
+Centrality makes all its conjugates real, and the odd binomial has
+only one real root. Thus $\beta\in\Q$.
+For even $r$ and positive $c$, choose $\beta=\sqrt q$.
+For even $r$ and negative $c$, choose
+$\beta=\sqrt q\,\zeta_{2r}$.
+All these rational radicals lie in an abelian extension of $\Q$,
+so membership in $K$ is equivalent to membership in $F(\zeta_m)$.
+
+For rational $t\ne0$, the quadratic-character criterion \cite{Conrad} is
+\begin{equation}\label{quad}
+ \sqrt t\in F(\zeta_m)
+ \quad\Longleftrightarrow\quad
+ |D_t|\mid m\ \hbox{or}\ |D_{tD}|\mid m.
+\end{equation}
+Indeed, the quadratic characters in the compositum are products of
+the seed quadratic character and those of $\Q(\zeta_m)$.
+This proves the odd and positive cases of $P_m$, and the negative case
+when $2r\mid m$.
+
+For $c<0$, suppose now $v_2(r)=v_2(m)=k\ge1$.
+If $k=1$, then $(\sqrt{-q})^r=c$, so \eqref{quad} gives $Q_m(-q)$.
+If $k=2$, then
+\[
+ \left(\frac{\sqrt{2q}(1+i)}2\right)^4=-q^2;
+\]
+raising to the odd power $r/4$ gives $c$. Since $i\in\Q(\zeta_m)$,
+membership is exactly $Q_m(2q)$.
+
+Finally let $k\ge3$. If $\sqrt q\zeta_{2r}\in F(\zeta_m)$, then
+\[
+ \Q(\zeta_{2m})\subset F(\sqrt q,\zeta_m).
+\]
+The extension $\Q(\zeta_{2m})/\Q(\zeta_m)$ has degree two.
+Any quadratic extension of $\Q(\zeta_m)$ in the right side is obtained
+by adjoining the square root of a rational number (the three possibilities
+are the square classes of $D,q,Dq$). Thus
+$\Q(\zeta_{2m})=\Q(\zeta_m,\sqrt t)$ for some rational $t$ whose
+quadratic field is not already in $\Q(\zeta_m)$.
+But every fundamental discriminant dividing $2m$ already divides $m$:
+its two-adic valuation is at most three, and $8\mid m$.
+Every rational quadratic subfield of $\Q(\zeta_{2m})$ is therefore
+already in $\Q(\zeta_m)$, a contradiction.
+This proves every case of the finite predicate.
+
+\section{The exact group and irreducibility}
+For $r\mid m$, the equivalence
+\[
+ c^{m/r}\in K^{\times m}\quad\Longleftrightarrow\quad
+ c\in K^{\times r}
+\]
+follows by taking an $(m/r)$th root and absorbing its root of unity
+in $\mu_m$. The diagonal relation module is a subgroup of the cyclic
+group $\Z/m\Z$, hence is generated by $(m/\kappa)(1,\ldots,1)$
+for a unique divisor $\kappa\mid m$.
+The equivalence and the norm calculation show this is exactly the
+largest divisor satisfying $P_m$, and every other successful divisor
+divides it. Kummer duality \cite[Theorem 1.1]{Lenstra} gives extension
+degree $m^d/\kappa$ over $K$.
+
+The seed--cyclotomic intersection is $F$ when $D\mid m$ and $\Q$
+otherwise, so $[K:\Q]=d!\varphi(m)/2^{[D\mid m]}$.
+Choose $m$th roots $z_i$ of the seed roots so that
+$(\prod_i z_i)^{m/\kappa}=\beta$. The phase can always be adjusted,
+because the resulting ratio is a $\kappa$th root of unity.
+Every automorphism sends
+$z_i\mapsto\zeta_m^{v_i}z_{\pi(i)}$.
+Acting on the chosen product relation gives exactly
+\[
+ \zeta_\kappa^{\sum_i v_i}=\sigma_{\pi,u}(\beta)/\beta.
+\]
+The compatible base pair has $m^d/\kappa$ allowed rotation lifts.
+Their total number equals the computed extension degree, so every allowed
+triple occurs. The action is faithful. Its rotation kernel can rotate
+any one fiber arbitrarily by compensating in a second coordinate.
+Since the seed group is transitive, the full root action is transitive.
+This proves irreducibility and Theorem~\ref{main} completely.
+
+\section{The coefficient-three boundary and sharpness}
+Every odd prime is at least three, so Theorem~\ref{main} includes all
+positive input powers at each of the integer coefficients $B=1,2,3$.
+For a concrete complete example, let
+\[
+ f_\varepsilon(Y)=Y^3-3\varepsilon Y^2-2Y+3\varepsilon,
+ \qquad\varepsilon\in\{1,-1\}.
+\]
+The positive-sign polynomial is the characteristic polynomial of the
+three-vertex path adjacency matrix plus $3vv^{\mathsf T}$ at an endpoint.
+It has no rational root and has discriminant $473=11\cdot43$, so its
+natural group is $S_3$. The other sign is its reflection.
+Reflection negates each root and preserves every root ratio and odd
+rational-twist obstruction, so the same relation proof applies with the
+reflected norm.
+
+For $\varepsilon=1$, the norm is $c=-3$. The finite norm predicate
+gives $\kappa=2$ exactly when $6\mid m$, and $\kappa=1$ otherwise.
+Indeed no odd or higher even divisor can occur because $v_3(c)=1$;
+the square root $\sqrt{-3}$ belongs to $F(\zeta_m)$ exactly when
+$3\mid m$, since the two possible conductors are $3$ and $1419$.
+Thus every $f_1(X^m)$ is irreducible, and its exact group consists of
+\[
+ (v,\pi,u)\in(\Z/m\Z)^3\times S_3\times U_m
+\]
+with the standard action and the two conditional equations
+\[
+ 473\mid m\Rightarrow\sgn(\pi)=\chi_{473}(u),\qquad
+ 6\mid m\Rightarrow(-1)^{v_1+v_2+v_3}=\chi_{-3}(u).
+\]
+Its order is
+\[
+ \boxed{\displaystyle
+ \frac{6m^3\varphi(m)}{2^{[473\mid m]+[6\mid m]}}.}
+\]
+For $\varepsilon=-1$, the norm is $3$, so the norm condition instead
+occurs precisely at $12\mid m$ and uses $\chi_{12}(u)$.
+Its order is $6m^3\varphi(m)/2^{[473\mid m]+[12\mid m]}$, with
+the same seed condition. This covers every exponent and both signs.
+
+The all-prime twist obstruction fails at coefficient four, even for a
+totally real $S_3$ seed. Put
+\[
+ g(X)=X^3-X^2-4X+3,\qquad f(Y)=Y^3-4Y^2-73Y+27.
+\]
+The polynomial $g$ is irreducible modulo two and has discriminant $257$.
+If $w$ is a root, then $\alpha=w^3$ has degree three: otherwise
+$w^3$ would be rational, contradicting the nonzero quadratic coefficient
+of its minimal polynomial. Direct elimination gives
+$f(\alpha)=0$, and its splitting field equals that of $g$.
+Moreover $f$ is the characteristic polynomial of $H+4vv^{\mathsf T}$,
+where $v$ is the last coordinate vector and
+\[
+ H=\begin{pmatrix}
+ 0&\sqrt{27}/2&0\\
+ \sqrt{27}/2&0&\sqrt{265}/2\\
+ 0&\sqrt{265}/2&0
+ \end{pmatrix}.
+\]
+All the chiral rank-one and symmetric-group hypotheses hold, but
+\[
+ \begin{split}
+ f(X^3)={}&(X^3-X^2-4X+3)\\
+ &\cdot(X^6+X^5+5X^4+2X^3+19X^2+12X+9).
+ \end{split}
+\]
+Thus the unrestricted conclusion cannot extend to coefficient four.
+
+\section{Independent exact diagnostics}
+The script \path{verify_rational_radical_criterion.py} compares the finite
+conductor predicate with an independent exact number-field embedding
+algorithm. All $570$ selected tests agree. They include positive and
+negative norms, odd divisors, all three two-adic branches, and both direct
+and seed-twisted quadratic membership. The oracle constructs
+$\Q(\sqrt D,\zeta_m)$ explicitly and tests the displayed radical's
+membership by exact algebraic-number arithmetic; it does not use the
+conductor predicate. These finite diagnostics do not replace the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Lenstra} H.~W.~Lenstra, \emph{Galois groups of radical extensions},
+Theorem 1.1 (Kummer theory).
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}.
+\bibitem{Conrad} B.~Conrad, \emph{Quadratic characters associated to
+quadratic fields}.
+\url{https://math.stanford.edu/~conrad/252Page/handouts/quadchar.pdf}.
+\end{thebibliography}
+\end{document}

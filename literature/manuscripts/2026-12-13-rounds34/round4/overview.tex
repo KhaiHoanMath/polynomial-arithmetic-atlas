@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\emergencystretch=2em
+\title{Exact Galois groups in additional Atlas families\\
+\large Complete arithmetic power families, classical pencils,\\
+Krawtchouk shifts, and fixed basic-hypergeometric compositions}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report gives complete proofs for the precise infinite families listed
+below. Its arithmetic results include every index and every input power of
+the adjacent third- and fourth-kind Chebyshev polynomials with coefficient
+$\pm2$, including the exceptional cyclic cubic and every reducibility
+boundary. Its function-field results include all affine shifts and both
+powers in consecutive classical pencils, all complex Laguerre shapes,
+strict-cutoff Krawtchouk polynomials, and additional Wall, ordinary
+$q$-Charlier, $q$-Laguerre and zero-shape big $q$-Laguerre scopes.
+Geometric groups, arithmetic constants, full root actions and factorization
+are distinguished throughout. Exact symbolic certificates and independent
+proof audits accompany the report. The report does not assert that every
+unresolved Atlas family, or every numerical specialization of a generic
+family, has been settled.
+\end{abstract}
+
+\section{The catalogue audit and the meaning of completion}
+The comparison is the repository snapshot
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/tree/3dbfaf20f52651a565e2a64f83d87df665ec76b3}
+{\texttt{3dbfaf20f52651a565e2a64f83d87df665ec76b3}}.
+Its rebuilt named-polynomial catalogue has \textbf{778 scoped records}.
+Exactly \textbf{77} have a proved irreducibility or factorization assertion
+and an unresolved group label: 44 are \emph{Partial}, 31 are
+\emph{Not determined}, and two are \emph{Open}.
+
+These are scoped records, not 77 assertions that every displayed raw
+polynomial is irreducible. A proved factorization also receives the
+catalogue's proved label. The CSV and JSON audits preserve the definition,
+coefficient field, original result, original label, proof links and the
+precise outcome of this report for each record. Broader rows retain their
+original status when only a stated infinite subscope is completed.
+An absent catalogue determination is not a proof of absence from the
+literature; no historical priority claim is made here.
+
+\paragraph{How to read the report.}
+The following parts are independent manuscripts with their own section and
+equation numbers. Cross-references within each part use that local numbering.
+The continuous report page numbers and PDF bookmarks locate the parts.
+All source files and certificate programs are in the accompanying source
+archive. The supplied build script recompiles and assembles the collection.
+
+\input{report_contents.tex}
+
+\section{Complete arithmetic families over the rationals}
+Use the monic third- and fourth-kind conventions
+\[
+ V_0=W_0=1,\quad V_1=Y-1,\quad W_1=Y+1,\qquad
+ R_{j+1}=YR_j-R_{j-1}.
+\]
+The arithmetic chapters determine all four families
+\[
+ V_n(X^m)\pm2V_{n-1}(X^m),\qquad
+ W_n(X^m)\pm2W_{n-1}(X^m),\qquad n,m\ge1.
+\]
+The signs pair by reflection. Every group is specified as a faithful
+permutation group, with its order, cyclotomic compatibility and norm
+character; the answer is more than an alternating-containment bound.
+
+For $W_n-2W_{n-1}$, put $\delta=[n\equiv1\pmod3]$ and
+\[
+ f_n(Y)=\frac{W_n(Y)-2W_{n-1}(Y)}{(Y-1)^\delta}.
+\]
+For every $n\ge2$ and $m\ge1$, $f_n(X^m)$ and its reflected companion
+are irreducible. The full polynomial additionally has $X^m-1$, or
+$X^m+1$ after reflection, whose cyclotomic factors and joint-field
+intersection are explicitly retained. The seed group is $S_{n-\delta}$.
+
+For $V_n-2V_{n-1}$, every seed is irreducible. Its group is $S_n$ except
+at $n=3$, where it is $C_3$. For $n\ge4$, all positive input powers of
+both reflected seeds remain irreducible. The complete low-index cases are
+included. In particular,
+\[
+ X^{4r}-3X^{2r}+1
+ =(X^{2r}-X^r-1)(X^{2r}+X^r-1),
+\]
+and both factors are irreducible for every $r\ge1$.
+
+Three explicit order formulas illustrate the arithmetic precision:
+\begin{align*}
+ \left|\Gal(X^{2m}-X^m-3\,/\Q)\right|
+ &=\frac{2m^2\varphi(m)}{2^{[13\mid m]}2^{[6\mid m]}},\\
+ \left|\Gal(X^{3m}-3X^{2m}+3\,/\Q)\right|
+ &=\frac{3m^3\varphi(m)}{3^{[9\mid m]}2^{[6\mid m]}},\\
+ \left|\Gal(X^{3m}+3X^{2m}-3\,/\Q)\right|
+ &=\frac{3m^3\varphi(m)}{3^{[9\mid m]}2^{[12\mid m]}}.
+\end{align*}
+Each displayed polynomial is irreducible for every $m\ge1$.
+The denominators reflect actual cyclotomic intersections and radical
+relations. They cannot be omitted by replacing the arithmetic group with
+an unrestricted wreath product.
+
+\paragraph{The uniform obstruction.}
+For $n\ge3$ and $0<s<1$, with $\alpha_i$ ranging over the roots of
+$V_n-2V_{n-1}$, the proof gives
+\[
+ 3^s<\sum_{\alpha_i}\sgn(\alpha_i)|\alpha_i|^s<1+2^s<2\cdot3^s.
+\]
+This excludes the first two possible three-adic exponents of a rational
+odd radical twist. For the remaining exponents, a positive lattice-point
+argument constructs an integral $\gamma$ in the root field with every
+conjugate of absolute value below two. Kronecker's theorem makes
+$\Q(\gamma)$ abelian. Primitivity forces it to equal the non-Galois
+$S_n$ root field, a contradiction. The fourth-kind family has a distinct
+signed-resolvent trace bound. The cyclic cubic instead uses an explicit
+unimodular basis of its units outside three; its 75-candidate unit
+certificate is proved and reproduced exactly.
+
+\section{Classical consecutive pencils and all complex Laguerre shapes}
+For a monic consecutive pair $P_n,P_{n-1}$, consider
+\[
+ P_n(AX^d+B)-Dt^bP_{n-1}(AX^d+B),\qquad
+ A,D\ne0,\quad d,b\ge1.
+\]
+The first classical theorem covers Hermite in every degree, Laguerre for
+$\alpha\notin\{-1,\ldots,-n\}$, and Jacobi for
+\[
+ \alpha,\beta\notin\{-1,\ldots,-n\},\qquad
+ \alpha+\beta\notin\{-n,\ldots,-2n\}.
+\]
+These are complex-parameter statements. The subsequent chapter completes
+\emph{every} complex Laguerre shape, including all negative-integral
+degenerations and their joint splitting groups.
+
+For $n\ge2$ in the first theorem, define
+\[
+ \mathcal G_{n,d}(h)=
+ \{(v,\pi)\in(\Z/d\Z)^n\rtimes S_n:\ \textstyle\sum_i v_i=0\pmod h\}.
+\]
+The geometric group is exactly $\mathcal G_{n,d}(h)$, where
+\[
+\begin{array}{c|c|c}
+\text{shift}&h&\kappa\\\hline
+P_{n-1}(B)=0&d&(-1)^nP_n(B)/A^n\\
+P_n(B)=0&\gcd(d,b)&(-1)^{n+1}DP_{n-1}(B)/A^n\\
+P_n(B)P_{n-1}(B)\ne0&1&1.
+\end{array}
+\]
+For a coefficient field $k\subseteq\C$, the exact constants are
+$K=k(\zeta_d,\eta)$, $\eta^h=\kappa$. Every arithmetic permutation has
+the form
+\[
+ (i,j)\longmapsto(\pi(i),uj+v_i),\qquad
+ \tau(\zeta_d)=\zeta_d^u,\quad
+ \zeta_h^{\sum_i v_i}=\tau(\eta)/\eta,
+\]
+and every permitted permutation occurs.
+The polynomial is geometrically irreducible. Degree one has its explicit
+binomial factorization rule.
+
+The proof uses a common Wronskian differential identity to show that every
+critical point of $P_n/P_{n-1}$ is simple. First-order ladder identities
+make the critical value determine the critical point, so all critical
+values are distinct. This gives $S_n$ without a generic-parameter
+exception. Valuations at infinity and the norm of the shifted roots then
+give the entire radical kernel and every parameter-power intersection.
+
+\paragraph{A necessary correction at the multiple-numerator boundary.}
+For $\alpha=-n$, the numerator becomes $Y^n$ and the denominator a
+truncated exponential. There are $n-1$ nonzero simple branch values.
+For $n\ge3$ these suffice to keep the norm and sign characters separate.
+In degree two there are two exceptional shifts. At $B=-1$ an even-even
+power can split into two factors. At $B=-2$ it stays irreducible but the
+norm parity couples to the block permutation sign. For instance,
+\[
+ X^4-(t^2+4)X^2+t^2+4
+\]
+has group $C_4$ over both $\C(t)$ and $\Q(t)$, rather than the full
+degree-four wreath product. The report proves the entire family of these
+exceptions, not just this example. Every other negative-integral shape
+factors into a fixed coordinate factor and a positive-shape moving pencil;
+their exact arithmetic compositum is given as a compatible fiber product.
+
+\section{Krawtchouk and additional complex Meixner scopes}
+Define the monic polynomial
+\[
+ Q_{n,a}(Y,p)=\sum_{j=0}^n\binom nj\fall Yj(a+j)_{n-j}p^{n-j},
+ \qquad a\notin\{0,-1,\ldots,1-n\}.
+\]
+For $a=-N$ with integers $N\ge n$, this is the Krawtchouk normalization.
+All such seeds have geometric and arithmetic group $S_n$ over the
+parameter field. The same seed conclusion holds for every admissible
+complex shape when $2\le n\le5$, and for the explicit negative real
+range stated in the Meixner chapter. Every admissible complex seed is
+proved doubly transitive; this latter assertion is not promoted to an
+unproved $S_n$ assertion in the remaining degrees.
+
+For \textbf{every strict cutoff $N>n\ge2$}, every complex shift $B$, and
+all nonzero scalings and positive powers, the groups of
+\[
+ Q_{n,-N}(AX^m+B,Dt^r),\qquad
+ Q_{n,-N}\left(AX^m+B,\frac{Dt^r}{Dt^r-1}\right)
+\]
+are completely determined. If $B\notin\{0,N\}$, the geometric group is
+$C_m\wr S_n$, the exact constants are $k(\zeta_m)$, and the arithmetic
+action is the unrestricted semilinear wreath action. At $B=0,N$, the
+norm-deficit table and exact constant radicals in the chapter give the
+whole answer. All these polynomials are geometrically irreducible.
+
+The proof combines an orbital-sum double-transitivity criterion, a single
+double-root construction, and a private-valuation argument. For every
+real $B\in(0,N)$, a simple orthogonal fiber contains $B$, which isolates
+one radical coordinate. At other complex shifts a plane-curve pole bound
+and the distinct critical values of an odd falling factorial exclude
+simultaneous ratio powers. Low-degree algebra is certified by explicit
+integer subresultants and Bezout identities, not by parameter sampling.
+
+In seed degree two, the Meixner chapter also completes \emph{every}
+complex shift for \emph{every} admissible complex shape $a\ne0,-1$.
+Apart from the two distinguished shifts, the group is the full wreath
+product, except for the saturated case $a=-2,B=1$ in the transformed
+parameter convention, where $J=\gcd(m,2,r)$ and
+$\kappa=2D/A^2$ give the exact norm-congruence group and constants.
+
+The saturated-cutoff supplement determines \textbf{every complex shift
+when $2\le n\le10$ or $\gcd(n,6)=1$}, with cutoff $N=n$.
+In every degree it covers all nongrid shifts, both endpoints, and every
+interior grid shift $j$ with $\gcd(\gcd(n,j),6)=1$.
+A finite-difference argument and the Mason--Stothers polynomial $abc$
+inequality exclude all perfect-power fibers of exponent at least five.
+Endpoint valuations convert a putative radical-ratio relation into such
+a fiber. Exact modular Bezout certificates prove squarefreeness of the
+seed discriminants through degree ten, excluding the remaining square
+and cube obstructions in those degrees. The norm table accounts for both
+parameter conventions and every arithmetic constant.
+
+\section{Basic hypergeometric compositions and complete quadratic boundaries}
+For $q>0$, $q\ne1$, let $\mathcal W_n(Y,a;q)$ be the monic Wall polynomial in
+the normalization specified in its chapter. For every $n\ge1$, $s\ne0$
+and $D\ne0$, the report proves
+\[
+ \Gal\bigl(\mathcal W_n(X^e-eX+e-1,Dt^s;q)/\C(t)\bigr)=S_e\wr S_n
+ \quad(e\ge2),
+\]
+and
+\[
+ \Gal\left(\mathcal W_n\left(\frac{1-T_e(X)}2,Dt^s;q\right)/\C(t)\right)
+ =D_e\wr S_n\quad(e\ge3\text{ odd}),
+\]
+where $|D_e|=2e$. Both are irreducible. The first family is regular over
+its coefficient field. In the second, the exact constants are
+$k(\zeta_e+\zeta_e^{-1})$ and the arithmetic group has the explicitly
+specified common-constant fiber product. A general fixed-rational-map
+theorem explains both examples: inertia at target zero must normally
+generate the map group, and its other finite branch values must avoid the
+explicit residual-root interval. Exact identities transfer the results to
+ordinary $q$-Charlier and $q$-Laguerre.
+
+In seed degree two, a separate complete theorem permits \emph{every}
+nonzero complex base, every affine shift, all nonzero scalings and both
+powers. It starts from
+\[
+ \mathcal W_2(Y,a;q)=(Y-1)(Y-q)+q^2(q+1)a(Y-1)+q^4a^2.
+\]
+For $q\notin\{0,1,-1,-3\}$ the geometric group after
+$Y=AX^d+B,a=Dt^s$ is $\mathcal G_{2,d}(h)$ with
+\[
+ h=\begin{cases}
+ \gcd(d,2s),&B=1,\\
+ \gcd(d,2),&B=(q-1)/(q+3),\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+The bases $-1,-3,1$ have their own complete tables, including the two
+geometric factors at the parabolic boundary, their joint field, and
+their arithmetic descent. Finally, the zero-second-shape big $q$-Laguerre
+product has all affine-power factors and their joint groups determined
+at every nonzero base, including root-of-unity repetitions.
+
+\section{Verification, literature and remaining scope}
+Each uniform theorem is proved in its manuscript. Exact certificates
+verify the finite algebraic identities, including those valid for every
+complex shape in the stated domains. Further checks audit normalization,
+permutation actions and boundary factorizations. Independent reviews
+cover every major proof route and the corrected Laguerre exception.
+The written arguments establish the unbounded ranges.
+
+References appear at their uses: Koekoek--Swarttouw and DLMF for identities;
+Sawa--Uchida and Matsumura for discriminants; Cohen--Stothers for $f(X^m)$;
+Mason--Stothers for polynomial $abc$; and Prasad--Yeung for the
+minimum-discriminant bounds. Cullinan's binary Krawtchouk work varies the
+cutoff and includes rational cutoff specializations. Here the cutoff is
+fixed and probability varies; those separate specialization conjectures
+are not settled.
+
+Arbitrary-map scopes, the remaining complex Meixner degrees, and saturated
+Krawtchouk grid cases with $n>10$ and $\gcd(n,j)$ divisible by two or three
+remain outside these conclusions. The Yamamura and Tutte records retain
+their original open labels. The audit preserves these scope boundaries.
+
+\paragraph{Acknowledgement.}
+Support from the Morningside Center of Mathematics, Chinese Academy of
+Sciences, is gratefully acknowledged.
+\end{document}

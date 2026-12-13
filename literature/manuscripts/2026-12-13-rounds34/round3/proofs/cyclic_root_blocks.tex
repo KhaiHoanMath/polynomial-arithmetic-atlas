@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Aut}{\operatorname{Aut}}
+\title{Complete groups for shifted cyclic root blocks\\
+and root-of-unity Al-Salam--Carlitz and alternative q-Charlier polynomials}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the exact geometric and arithmetic permutation groups of
+$(AX^d+B)^\ell-C-Et^N$ and
+$(C+Et^N)(AX^d+B)^\ell-1$ for every positive $\ell,d,N$ and every
+$A,C,E\ne0$.  All shifts are included.  The exceptional direct group is a
+split subgroup of a cyclic wreath product; the exceptional reciprocal
+group has a different character condition and can be nonsplit.
+This completes every index-equals-order root-of-unity block of
+Al-Salam--Carlitz I/II and alternative q-Charlier, with both independent
+powers and every affine shift.  It also gives the splitting groups of
+all repeated full blocks, and joint splitting groups with a residual
+linear block at zero shift.  Two nonic families have the two distinct
+nonabelian groups of order $27$, uniformly under all indicated parameter
+powers; their arithmetic groups have order $54$ and constant field
+$\Q(\zeta_3)$.  The one-dimensional reducible boundary is factored
+explicitly.  No historical-priority assertion is made.
+\end{abstract}
+\tableofcontents
+
+\section{The two complete classifications}
+Let $k\subseteq\C$ be a field of characteristic zero, and suppose
+$A,B,C,E\in k$ with $ACE\ne0$.  Throughout, $t$ is transcendental and
+$\ell,d,N$ are positive integers.  Define
+\begin{align}
+ P(X,t)&=(AX^d+B)^\ell-C-Et^N,\label{eq:P}\\
+ Q(X,t)&=(C+Et^N)(AX^d+B)^\ell-1.\label{eq:Q}
+\end{align}
+Scalar leading coefficients do not affect splitting fields.
+
+For $h\mid d$, write
+\[
+ H_{\ell,d}(h)=\{v\in(\Z/d\Z)^\ell:\ \textstyle\sum_jv_j=0
+ \pmod h\}.
+\]
+The cyclic group $C_\ell=\Z/\ell\Z$ permutes the coordinates by cyclic
+translation.  For $h\mid\gcd(d,\ell)$, also define the permutation group
+\[
+ J_{\ell,d}(h)=\{(v,a)\in(\Z/d\Z)^\ell\rtimes C_\ell:
+            \textstyle\sum_jv_j\equiv a\pmod h\}.
+\]
+The sum and the residue of $a$ are well-defined with these divisibility
+conditions.  The action is on $\ell d$ points, labelled
+$(j,r)\in\Z/\ell\Z\times\Z/d\Z$, by
+\[
+ (j,r)\longmapsto(j+a,r+v_j).
+\]
+These groups have orders $\ell d^\ell/h$.  The first family
+$H_{\ell,d}(h)\rtimes C_\ell$ is explicitly split.  In general one must
+not replace $J_{\ell,d}(h)$ by that split group.
+
+\begin{theorem}[All geometric groups]\label{thm:geometric}
+Over $\C(t)$, the complete splitting-group table for \eqref{eq:P} is
+\[
+\begin{array}{c|c|c}
+\text{shift}&\text{group}&\text{order}\\ \hline
+B=0&C_{\ell d}&\ell d\\
+B\ne0,\ B^\ell\ne C&C_d\wr C_\ell&\ell d^\ell\\
+B^\ell=C&H_{\ell,d}(h)\rtimes C_\ell,
+\quad h=\gcd(d,N)&\ell d^\ell/h.
+\end{array}
+\tag{1.1}
+\]
+For \eqref{eq:Q}, the complete table is
+\[
+\begin{array}{c|c|c}
+\text{shift}&\text{group}&\text{order}\\ \hline
+B=0&C_{\ell d}&\ell d\\
+B\ne0,\ CB^\ell\ne1&C_d\wr C_\ell&\ell d^\ell\\
+CB^\ell=1&J_{\ell,d}(h),
+\quad h=\gcd(d,N,\ell)&\ell d^\ell/h.
+\end{array}
+\tag{1.2}
+\]
+Both polynomials are geometrically irreducible, with precisely one
+exception: for $P$ when $\ell=1$, $B=C$, and $g=\gcd(d,N)>1$, the
+complete factorization is
+\[
+ P=A\prod_{\eta^g=E/A}
+      \left(X^{d/g}-\eta t^{N/g}\right).
+\tag{1.3}
+\]
+Each factor in \textup{(1.3)} is irreducible over $\C(t)$.  The group
+in \textup{(1.1)} in this boundary acts on all the factors' roots and is
+$C_{d/g}$.
+\end{theorem}
+
+The next theorem gives exact arithmetic groups, including all constants.
+For $B\ne0$, let $z$ be a root of
+\[
+ z^\ell=C+Et^N\quad(P),\qquad
+ z^\ell=(C+Et^N)^{-1}\quad(Q).
+\]
+Choose roots $\beta_j$ with
+\[
+ \beta_j^d=\alpha_j:=\frac{\zeta_\ell^jz-B}{A},
+ \qquad j\in\Z/\ell\Z.
+\tag{1.4}
+\]
+The full roots are $\zeta_d^r\beta_j$.
+
+\begin{theorem}[Exact constants and arithmetic actions]\label{thm:arithmetic}
+Let $M/k(t)$ be the splitting field of $P$ or $Q$.
+\begin{enumerate}
+\item If $B=0$, the exact constant field is
+\[
+ K=k(\zeta_{\ell d}).
+\]
+The arithmetic group consists of the affine permutations
+$r\mapsto ur+v$ on $\Z/\ell d\Z$, with $v$ arbitrary and
+$u$ the action on $\zeta_{\ell d}$ of an arbitrary $\tau\in\Gal(K/k)$.
+Its order is $\ell d[K:k]$.
+\item If $B\ne0$ and the shift is not exceptional in the corresponding
+table, the exact constants are
+\[
+ K=k(\zeta_d,\zeta_\ell).
+\]
+For $\tau\in\Gal(K/k)$ write
+$\tau(\zeta_d)=\zeta_d^{u_d}$ and
+$\tau(\zeta_\ell)=\zeta_\ell^{u_\ell}$.
+All triples $(v,a,\tau)$ occur, with action
+\[
+ (j,r)\longmapsto
+     (a+u_\ell j,\ u_dr+v_j).
+\tag{1.5}
+\]
+The order is $\ell d^\ell[K:k]$.
+\item If $B^\ell=C$ for $P$, put
+\[
+ h=\gcd(d,N),\qquad
+ c=\frac{(-1)^{\ell+1}E}{A^\ell},\qquad
+ K=k(\zeta_d,\zeta_\ell,\eta),\quad\eta^h=c.
+\tag{1.6}
+\]
+Then $K$ is the exact constant field.  Choose the labels in
+\textup{(1.4)} so that
+\[
+ \left(\prod_j\beta_j\right)^{d/h}=\eta t^{N/h}.
+\tag{1.7}
+\]
+The arithmetic group is exactly the set of permutations \textup{(1.5)}
+such that
+\[
+ \zeta_h^{\sum_jv_j}=\frac{\tau(\eta)}{\eta}.
+\tag{1.8}
+\]
+Its order is $\ell d^\ell[K:k]/h$.
+\item If $CB^\ell=1$ for $Q$, put
+\[
+ h=\gcd(d,N,\ell),\qquad
+ c=\frac{(-1)^\ell E}{A^\ell C},\qquad
+ K=k(\zeta_d,\zeta_\ell,\eta),\quad\eta^h=c.
+\tag{1.9}
+\]
+Again $K$ is exact.  Normalize the labels by
+\[
+ \left(\prod_j\beta_j\right)^{d/h}
+     =\eta t^{N/h}z^{\ell/h}.
+\tag{1.10}
+\]
+The arithmetic group is exactly the set of permutations \textup{(1.5)}
+satisfying
+\[
+ \zeta_h^{\sum_jv_j-a}=\frac{\tau(\eta)}{\eta}.
+\tag{1.11}
+\]
+Its order is $\ell d^\ell[K:k]/h$.
+\end{enumerate}
+In particular these descriptions determine the extension, rather than
+only its kernel and quotient.  In the reducible boundary \textup{(1.3)},
+the factors over $k(t)$ correspond exactly to the irreducible factors
+of $Z^g-E/A$ over $k$; a degree-$e$ constant factor gives an
+$X$-factor of degree $ed/g$.
+\end{theorem}
+
+\section{Proof by exact cyclic intersections}
+\begin{lemma}[Private simple zeros]\label{lem:private}
+Let $L/\C(t)$ be a function field.  Suppose
+$f_1,\ldots,f_r\in L^\times$ admit places $P_i$ such that
+$v_{P_i}(f_i)=1$ and $v_{P_i}(f_j)=0$ for $j\ne i$.
+Then adjoining $d$th roots of all the $f_j$ gives a Galois extension
+of degree $d^r$ and group $(\Z/d\Z)^r$.
+\end{lemma}
+\begin{proof}
+At $P_i$, every other $f_j$ is a unit in a complete local field
+isomorphic to $\C((u))$.  Such a unit has a $d$th root in $\C((u))$:
+extract its nonzero constant term and use the formal binomial series.
+Consequently adjoining roots of the other $f_j$ is split locally at
+$P_i$.  The valuation of $f_i$ remains one, and $X^d-f_i$ is
+Eisenstein for that valuation.  Adjoining the roots one at a time
+therefore has degree $d$ at every step.  Independent multiplication
+by $d$th roots of unity gives all $d^r$ automorphisms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geometric}]
+Set $F=C+Et^N$.  It has $N$ distinct nonzero zeros.  Thus
+$z^\ell=F$ and $z^\ell=F^{-1}$ both define a cyclic extension
+$L/\C(t)$ of degree $\ell$; a simple zero or pole proves the degree.
+For $B=0$ the entire polynomial is a binomial of degree $\ell d$
+whose right-hand side has a simple zero or pole.  Its group is
+$C_{\ell d}$.
+
+Now suppose $B\ne0$.  In the direct nonexceptional case,
+$F(t)-B^\ell$ has distinct nonzero zeros.  Above any one of them,
+the seed extension is split and unramified.  At the place with
+$\zeta_\ell^jz=B$, exactly $\alpha_j$ in \textup{(1.4)} has a
+simple zero.  Lemma~\ref{lem:private} gives the full kernel
+$C_d^\ell$.  For the reciprocal case use instead the zeros of
+$1-B^\ell F(t)$, which are distinct and nonzero when
+$CB^\ell\ne1$.  The same argument applies.  The seed rotation
+$z\mapsto\zeta_\ell z$ lifts by $\beta_j\mapsto\beta_{j+1}$,
+so these groups are the stated wreath products.
+
+For an exceptional direct shift, work over the rational field $\C(z)$.
+The functions $\alpha_j=(\zeta_\ell^jz-B)/A$ have distinct simple
+zeros.  Let
+\[
+ E_0=\C(z)(\beta_0,\ldots,\beta_{\ell-1}).
+\]
+Lemma~\ref{lem:private} gives $\Gal(E_0/\C(z))=C_d^\ell$.
+The field $L=\C(z,t)$ is cyclic of degree $N$ over $\C(z)$, since
+\[
+ t^N=\frac{z^\ell-C}{E}
+\]
+has simple zeros.  Any common subextension of $E_0$ and $L$ is
+cyclic, and its degree divides both $d$ and $N$.  Hence its degree
+divides $h=\gcd(d,N)$.
+
+The norm identity is
+\[
+ \prod_j\alpha_j
+ =\frac{(-1)^{\ell+1}(z^\ell-B^\ell)}{A^\ell}
+ =c\,t^N.
+\tag{2.1}
+\]
+Since constants have all roots in $\C$, the field $E_0$ contains
+$t^{N/h}$, up to a nonzero constant.  Therefore
+$[E_0\cap L:\C(z)]=h$, exactly.  The compositum $M=E_0L$ has
+\[
+ [M:L]=d^\ell/h.
+\]
+The automorphisms fixing the common subfield are precisely
+$\sum_jv_j\equiv0\pmod h$.  Rotation of the $\beta_j$ fixes their
+product and is compatible with keeping $t$ fixed, by \textup{(2.1)}.
+It has order $\ell$, proving the split direct group in the table.
+
+For an exceptional reciprocal shift the same $E_0$ has group
+$C_d^\ell$ over $\C(z)$, while now
+\[
+ t^N=\frac{1-Cz^\ell}{Ez^\ell}.
+\tag{2.2}
+\]
+This still gives a cyclic extension of degree $N$.  If a common
+subfield has degree $e$, then $e\mid\gcd(d,N)$.  The unique
+degree-$e$ subfield of $L/\C(z)$ has ramification index
+$e/\gcd(e,\ell)$ at $z=0$.  In contrast, $E_0$ is unramified there:
+each $\alpha_j$ is a nonzero unit, because $B\ne0$.
+It follows that $e\mid\ell$.  Thus the intersection degree divides
+$h=\gcd(d,N,\ell)$.
+
+This upper bound is attained, since the exact norm identity is
+\[
+ \prod_j\alpha_j
+ =\frac{(-1)^{\ell+1}}{A^\ell}(z^\ell-B^\ell)
+ =\frac{(-1)^\ell E}{A^\ell C}\,t^Nz^\ell
+ =c\,t^Nz^\ell.
+\tag{2.3}
+\]
+Because $h$ divides both $d$ and $\ell$, the quotient
+$(\prod_j\beta_j)^{d/h}/z^{\ell/h}$ gives $t^{N/h}$ up to a
+constant.  Hence the intersection has degree exactly $h$, and
+$[M:L]=d^\ell/h$.
+If $z\mapsto\zeta_\ell^az$ and
+$\beta_j\mapsto\zeta_d^{v_j}\beta_{j+a}$, equation
+\textup{(2.3)} forces $\sum_jv_j\equiv a\pmod h$.
+There are $\ell d^\ell/h$ such permutations, the already known
+degree $[M:\C(t)]$.  Thus every one occurs.  This proves
+$J_{\ell,d}(h)$ without assuming a splitting of its cyclic quotient.
+
+For $\ell\ge2$, in both exceptional groups the kernel projects
+surjectively onto each coordinate: any chosen coordinate can be
+balanced by the negative entry in another coordinate.  Together
+with the transitive cyclic action on the blocks, this proves
+transitivity on all $\ell d$ roots.  The generic and binomial cases
+are transitive as well.  When $\ell=1$, the reciprocal value of
+$h$ is one, so it remains irreducible.  The exceptional direct
+polynomial is $AX^d-Et^N$ and has factorization \textup{(1.3)}.
+Each factor is irreducible because $\gcd(d/g,N/g)=1$; a valuation
+at $t=0$ gives this binomial irreducibility.  This proves all the
+claims, including the boundary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic}]
+For $B=0$, ratios of roots contain $\zeta_{\ell d}$.  Over that
+constant field a simple zero or pole makes the binomial extension
+have degree $\ell d$, just as geometrically.  The affine upper
+bound has exactly this degree times $[k(\zeta_{\ell d}):k]$,
+proving the first assertion and the exact constants.
+
+For $B\ne0$, the roots recover all values
+$\zeta_\ell^jz=A\beta_j^d+B$, so their ratios contain
+$\zeta_\ell$.  Ratios of roots within a block contain $\zeta_d$.
+Every automorphism must therefore have the form \textup{(1.5)}.
+In the generic case this gives an upper bound
+$\ell d^\ell[k(\zeta_d,\zeta_\ell):k]$.
+The geometric calculation reaches the corresponding maximal degree
+after fixing these constants, so no further constant is possible.
+The count also proves that every listed triple occurs.
+
+In each exceptional case the quotient defining $\eta$ in
+\textup{(1.7)} or \textup{(1.10)} is an element of $M$ algebraic
+over $k$.  Thus the displayed field $K$ is contained in the constants.
+It is Galois over $k$, since it contains all $h$th roots of unity.
+Applying an automorphism to the relation gives respectively
+\textup{(1.8)} or \textup{(1.11)}.  For each fixed $a$ and $\tau$
+there are exactly $d^\ell/h$ allowed vectors, because the coordinate
+sum map onto $\Z/h\Z$ is surjective.  The resulting arithmetic
+upper bound is $\ell d^\ell[K:k]/h$.  The geometric degree is
+$\ell d^\ell/h$, so equality holds and $K$ is the exact constant
+field.  Again every allowed permutation occurs by the degree count.
+
+In the direct one-dimensional boundary the geometric factors are
+indexed by the $g$ roots of $Z^g-E/A$.  The arithmetic action on
+them is exactly the constant-field action on those roots.  Hence
+the irreducible factors over $k(t)$ correspond to the irreducible
+constant factors, with the degrees stated in the theorem.
+\end{proof}
+
+\begin{remark}[A direct irreducibility check]
+For $\ell\ge2$, choose a root $\xi\ne0$ of
+$(AX^d+B)^\ell-C$ for $P$, or of
+$C(AX^d+B)^\ell-1$ for $Q$.  Such a root exists and is simple:
+there are at least two distinct nonzero target values of
+$AX^d+B$, and at most one is $B$.
+Viewed as polynomials in $t$, both defining polynomials are
+Eisenstein at $X-\xi$.  Their coefficients in $t$ have no common
+factor in $k[X]$, and they are primitive in $X$ over $k[t]$.
+This independently gives their geometric irreducibility by Gauss's
+lemma.  It is not used to infer the group.
+\end{remark}
+
+\section{Application to root-of-unity named families}
+The standard monic Al-Salam--Carlitz I normalization is
+\[
+ U_n(Y;a,q)=\sum_{j=0}^n{n\brack j}_q
+ (-a)^{n-j}q^{\binom{n-j}{2}}
+ \prod_{i=0}^{j-1}(Y-q^i).
+\tag{3.1}
+\]
+It has recurrence
+\[
+ U_0=1,\quad U_1=Y-a-1,\quad
+ U_{j+1}=(Y-(a+1)q^j)U_j+
+             aq^{j-1}(1-q^j)U_{j-1}.
+\tag{3.2}
+\]
+Al-Salam--Carlitz II is $V_n(Y;a,q)=U_n(Y;a,q^{-1})$.
+For alternative q-Charlier use the canceled terminating polynomial
+\[
+ K_n(Y;a,q)=\sum_{j=0}^n
+ (-1)^jq^{\binom j2-(n-1)j}{n\brack j}_q
+ (-aq^n;q)_jY^j.
+\tag{3.3}
+\]
+These agree with the standard definitions before a root-of-unity
+specialization \cite[Sections 3.22, 3.24, 3.25]{KS}.
+Gaussian binomials at roots of unity mean their polynomial values;
+the finite sums specify the coefficientwise continuations.
+
+\begin{lemma}[The retained root-of-unity factorizations]\label{lem:blocks}
+If $q$ is primitive of order $\ell\ge1$, write $n=m\ell+r$ with
+$0\le r<\ell$.  Then
+\begin{align}
+ U_n(Y;a,q)&=(Y^\ell-a^\ell-1)^mU_r(Y;a,q),\\
+ V_n(Y;a,q)&=(Y^\ell-a^\ell-1)^mV_r(Y;a,q),\\
+ K_n(Y;a,q)&=\bigl(1-(1-(-a)^\ell)Y^\ell\bigr)^m
+                   K_r(Y;a,q).
+\end{align}
+In particular $U_\ell=V_\ell=Y^\ell-a^\ell-1$ and
+$K_\ell=1-(1-(-a)^\ell)Y^\ell$.
+\end{lemma}
+\begin{proof}
+The finite q-binomial identity is
+\[
+ \prod_{i=0}^{n-1}(1+q^iZ)
+ =\sum_{j=0}^n q^{\binom j2}{n\brack j}_qZ^j.
+\tag{3.4}
+\]
+At primitive order $\ell$, the intermediate Gaussian binomial
+coefficients at $n=\ell$ vanish, while
+$q^{\ell(\ell-1)/2}=(-1)^{\ell-1}$.  Formula \textup{(3.1)}
+therefore gives $U_\ell=Y^\ell-a^\ell-1$.
+The coefficients in \textup{(3.2)} are periodic with period $\ell$,
+and the lower recurrence coefficient vanishes whenever $\ell\mid j$.
+Induction from each break gives $U_{m\ell+r}=U_\ell^mU_r$.
+Replacing $q$ by $q^{-1}$ gives the assertion for $V$.
+
+For $K$, comparison in \textup{(3.4)} gives the root-of-unity
+q-Lucas rule.  On writing $j=s\ell+u$ in \textup{(3.3)}, only
+$0\le u\le r$ occur, the Gaussian coefficient contributes
+$\binom ms{r\brack u}_q$, and
+\[
+ (-aq^n;q)_{s\ell+u}
+       =(1-(-a)^\ell)^s(-aq^r;q)_u.
+\]
+The remaining signs and powers give $(-1)^s$ times the degree-$r$
+coefficient.  Summing over $s$ is an ordinary binomial expansion,
+yielding the claimed block.  These factorizations were already
+recorded in the Atlas; their full shifted-power groups are the
+additional conclusion here.
+\end{proof}
+
+\begin{corollary}[Every primitive order, both powers, every shift]
+Fix a primitive $\ell$th root $q$, $\ell\ge2$, and let
+$A,D\in\C^\times$, $B\in\C$, $d,s\ge1$.
+The polynomials
+\[
+ U_\ell(AX^d+B;Dt^s,q),\quad
+ V_\ell(AX^d+B;Dt^s,q),\quad
+ K_\ell(AX^d+B;Dt^s,q)
+\]
+are all irreducible over $\C(t)$.  Their complete geometric and
+arithmetic groups are given by Theorems~\ref{thm:geometric} and
+\ref{thm:arithmetic} with
+\[
+\begin{array}{c|c|c|c|c}
+\text{family}&\text{orientation}&C&E&N\\ \hline
+U_\ell,V_\ell&P&1&D^\ell&s\ell\\
+K_\ell&Q&1&-(-D)^\ell&s\ell.
+\end{array}
+\]
+In the last row multiplication by $-1$ is immaterial.
+In particular, for $B\ne0$ the generic group is $C_d\wr C_\ell$.
+At $B^\ell=1$ the groups are respectively
+\[
+ H_{\ell,d}(\gcd(d,s\ell))\rtimes C_\ell,
+ \qquad
+ J_{\ell,d}(\gcd(d,\ell)).
+\]
+At $B=0$ both have group $C_{d\ell}$.
+The same statements give the splitting groups of the distinct roots
+at every index $n=m\ell$, $m\ge1$; those original polynomials are
+the $m$th powers of the displayed blocks.
+\end{corollary}
+
+These collapsed blocks have coefficients independent of $q$.  Therefore
+for rational $A,B,D$ the arithmetic theorem applies over $\Q(t)$,
+even though the named-family origin uses a primitive root of unity.
+Over $\Q(q)(t)$ use the same theorem with $k=\Q(q)$.
+
+\subsection{An entirely cyclotomic normalized arithmetic table}
+Take $A=D=1$ and $B\in\Q$.  For zero shift the constants are
+$\Q(\zeta_{\ell d})$.  For a nonzero nonexceptional shift they are
+$\Q(\zeta_{\lcm(\ell,d)})$.  At an exceptional rational shift
+$B^\ell=1$, put
+\[
+ h_U=\gcd(d,s\ell),\qquad h_K=\gcd(d,\ell).
+\]
+The exact fields are
+\[
+ K_U=\begin{cases}
+ \Q(\zeta_{\lcm(\ell,d)}),&\ell\text{ odd},\\
+ \Q(\zeta_{\lcm(\ell,d,2h_U)}),&\ell\text{ even},
+ \end{cases}
+\tag{3.5}
+\]
+and
+\[
+ K_K=\Q(\zeta_{\lcm(\ell,d,2h_K)}).
+\tag{3.6}
+\]
+Thus every arithmetic group order in this normalized rational family
+is an explicit geometric order multiplied by the Euler totient of
+the displayed cyclotomic index.  When $h$ is odd, one can choose
+the relevant root of $-1$ to be $-1$ itself, simplifying the
+character in Theorem~\ref{thm:arithmetic}.  Equations
+\textup{(3.5)--(3.6)} remain valid, including the familiar redundancy
+$\Q(\zeta_{2r})=\Q(\zeta_r)$ for odd $r$.
+
+\section{Two different nonabelian groups of order twenty-seven}
+\begin{corollary}[Uniform nonic examples]\label{cor:nonics}
+For every integer $s\ge1$, the two polynomials
+\begin{align}
+ P_s(X,t)&=(X^3+1)^3-t^{3s}-1
+          =X^9+3X^6+3X^3-t^{3s},\\
+ Q_s(X,t)&=(1+t^{3s})(X^3+1)^3-1
+\end{align}
+are irreducible over $\C(t)$ and over $\Q(t)$.
+Their geometric groups are the two distinct nonabelian groups of
+order $27$:
+\[
+ \Gal(P_s/\C(t))\simeq
+ \operatorname{UT}_3(\mathbb F_3),
+ \qquad
+ \Gal(Q_s/\C(t))\simeq C_9\rtimes C_3,
+\]
+where a generator of $C_3$ acts on $C_9$ by the fourth power.
+The first group has exponent $3$, and the second has exponent $9$.
+Both arithmetic groups over $\Q(t)$ have order $54$ and exact
+constant field $\Q(\zeta_3)$.
+\end{corollary}
+\begin{proof}
+For $P_s$, the theorem gives
+\[
+ G_+=\{(v,a)\in\mathbb F_3^3\rtimes C_3:\sum v_j=0\}.
+\]
+It has order $27$.  Every element has cube one: for nontrivial
+$a$, the cube's translation vector is the constant vector
+$\sum_jv_j=0$.  It is nonabelian because cyclic rotation acts
+nontrivially on the augmentation plane.  For example take the
+rotation $R=(0,1)$ and $V=((1,-1,0),0)$.  Their commutator is a
+nonzero constant vector; it is central of order three.  The standard
+presentation identifies this group with $\operatorname{UT}_3(\mathbb F_3)$.
+
+For $Q_s$ one obtains
+\[
+ G_-=\{(v,a)\in\mathbb F_3^3\rtimes C_3:\sum v_j=a\}.
+\]
+Let $R=((1,0,0),1)$.  Then $R^3=((1,1,1),0)$, so $R$ has
+order nine.  A suitable augmentation vector $V$ of order three
+satisfies $VRV^{-1}=R^4$; replacing $V$ by its inverse changes
+the exponent $4$ to $7$.  Thus $\langle R,V\rangle$ is a
+nonabelian group $C_9\rtimes C_3$ of order $27$ and equals $G_-$.
+The exact permutation descriptions also provide a direct verification
+independent of the classification of groups of order $27$.
+
+In the first case the norm constant is $1$; in the second it is
+$-1$, for which take $\eta=-1$ as its cube root.  In both cases
+Theorem~\ref{thm:arithmetic} gives precisely $\Q(\zeta_3)$.
+For complex conjugation the root action is obtained from
+$u_d=u_\ell=-1$, with $v=a=0$; this is an involution and gives
+an explicit complement to the geometric group.  The arithmetic
+groups therefore have the asserted order, with their full actions
+specified by the theorem.
+\end{proof}
+
+\begin{corollary}[Every odd prime order]
+Let $p$ be any odd prime and $s\ge1$.  The two degree-$p^2$
+polynomials
+\[
+ (X^p+1)^p-t^{sp}-1,
+ \qquad
+ (1+t^{sp})(X^p+1)^p-1
+\]
+are geometrically irreducible and have respective groups
+\[
+ \{(v,a)\in\mathbb F_p^p\rtimes C_p:\sum v_j=0\},
+ \quad
+ \{(v,a)\in\mathbb F_p^p\rtimes C_p:\sum v_j=a\}.
+\]
+Both have order $p^p$ and are nonabelian.  The first has exponent
+$p$, and the second has exponent $p^2$.  Both have exact constants
+$\Q(\zeta_p)$ over $\Q(t)$ and arithmetic order $p^p(p-1)$.
+\end{corollary}
+\begin{proof}
+Apply the full theorem with $\ell=d=p$ and $N=sp$.
+The norm constants are respectively $1$ and $-1$, whose relevant
+$p$th roots may be chosen in $\Q$ since $p$ is odd.  The exponent
+calculation is the same cyclic-sum calculation as for the nonics.
+\end{proof}
+
+\begin{remark}[The order-two boundary is different]
+For $\ell=d=2$, $s\ge1$, the direct polynomial
+$(X^2+1)^2-t^{2s}-1$ has geometric group $C_2^2$, whereas
+the reciprocal polynomial $(1-t^{2s})(X^2+1)^2-1$ has geometric
+group $C_4$.  Both have constants $\Q(i)$ and arithmetic group
+of order eight.  This is a low-degree check of the distinction
+between the split and nonsplit formulas.
+\end{remark}
+
+\section{A residual linear block: complete joint groups at zero shift}
+\begin{theorem}\label{thm:joint}
+Let $q$ have order $\ell\ge2$, let $m\ge1$, and put
+$n=m\ell+1$.  For $A,D\ne0$ and $d,s\ge1$, take zero spectral
+shift, $Y=AX^d$, and $a=Dt^s$.
+The distinct irreducible factors of $U_n$ and $V_n$ have degrees
+$\ell d$ and $d$.  Their joint geometric splitting group is
+\[
+ C_{\ell d}\times C_d.
+\]
+The same assertion holds for $K_n$, whose residual factor is
+$K_1(Y;a,q)=1-(1+aq)Y$.
+For any field $k$ containing the displayed coefficients (and $q$
+for the alternative q-Charlier residual), the exact arithmetic
+constants are $k(\zeta_{\ell d})$.  The arithmetic group is the
+full common cyclotomic action on the product:
+\[
+ (C_{\ell d}\times C_d)\rtimes
+       \Gal(k(\zeta_{\ell d})/k).
+\]
+Its order is $\ell d^2[k(\zeta_{\ell d}):k]$.
+\end{theorem}
+\begin{proof}
+For $U,V$, the factors are the full block
+$A^\ell X^{\ell d}-D^\ell t^{s\ell}-1$ and
+$AX^d-Dt^s-1$.  Each is an irreducible binomial, and their
+geometric splitting fields are cyclic of degrees $\ell d$ and
+$d$.  Every nontrivial subextension of the first is ramified at
+every zero of $D^\ell t^{s\ell}+1$, since those zeros are simple.
+At least one of these zeros is not a zero of $Dt^s+1$:
+there are $\ell$ distinct values of $Dt^s$ in the first set and
+only one in the second, with $\ell\ge2$.
+The second splitting field is unramified at such a point.
+Thus the intersection is trivial, and the joint group is the product.
+
+For $K$, the full block has right-hand side
+$1/(A^\ell(1-(-D)^\ell t^{s\ell}))$, and the residual binomial
+has right-hand side $1/(A(1+qDt^s))$.
+Choose a simple pole of the former that is not a pole of the latter;
+there is one for the same reason.  The identical ramification argument
+proves disjointness.  Finally roots of unity of order $\ell d$ are
+present in the joint splitting field, and the geometric degree reaches
+the full product upper bound after adjoining them.  This proves the
+exact constants and the full common cyclotomic action.
+\end{proof}
+
+\section{Scope, source comparison, and verification}
+The Atlas snapshot used here is commit
+\texttt{52a7071a37aeccc09d53c02aeffe228019e24516}.
+Its root-of-unity factorization and irreducibility statements are
+retained with attribution.  The additional conclusions are the
+explicit complete groups after both powers and every shift at the
+full root-of-unity block, the exact arithmetic constants, the
+distinction between the two character kernels, and the zero-shift
+joint action with a residual linear block.
+
+An index $m\ell$ polynomial with $m>1$ is a repeated block, and
+is not claimed irreducible.  An arbitrary residue $2\le r<\ell$
+retains a higher-degree residual factor; its unrestricted joint
+group is outside the present theorem.  The base $q$ is genuinely
+fixed at a root of unity.  The results do not settle the remaining
+non-root-of-unity bases, and do not assert a uniform group for
+every numerical specialization of the parameter $t$.
+
+The supplied exact verifier checks the polynomial continuation and
+block identities modulo cyclotomic polynomials, the norm identities,
+the finite permutation groups in representative low degrees, and
+the two nonic group presentations.  These checks are diagnostics
+and normalization checks.  The infinite theorems follow from the
+field-intersection proofs above and do not depend on extrapolation
+from the computations.
+
+The literature contains extensive work on Heisenberg covers of Fermat
+curves, including Banerjee--Merel \cite{BM}.  Accordingly, the nonic
+examples are presented as explicit consequences and Atlas completions,
+not as a claim to have first constructed these abstract groups or
+their associated Fermat covers.
+
+\begin{thebibliography}{9}
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and its
+q-analogue}, Report 98-17, Delft University of Technology, 1998,
+Sections 3.22, 3.24, 3.25.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Section 17.2, q-binomial identities.
+\url{https://dlmf.nist.gov/17.2}.
+\bibitem{Lenstra} H. W. Lenstra, Jr.,
+\emph{Galois groups of radical extensions}, lecture notes.
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}.
+\bibitem{BM} D. Banerjee and L. Merel,
+\emph{The Heisenberg covering of the Fermat curve},
+Canadian Journal of Mathematics \textbf{77} (2025), 1637--1663.
+\url{https://arxiv.org/abs/2210.04439}.
+\bibitem{Atlas} Polynomial Arithmetic Atlas,
+\emph{Further complete families at fixed bases}, Section 4 and the
+alternative q-Charlier block formula, retained in commit
+\texttt{52a7071a37aeccc09d53c02aeffe228019e24516}.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Every radical exponent for odd-index\\first-kind Chebyshev residuals}
+\author{Research proof prepared for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\emergencystretch=1em
+\begin{document}\maketitle
+\begin{abstract}
+For every odd index at least three, both coefficient signs, and every
+positive input power, we give the full arithmetic permutation Galois
+group of the first-kind coefficient-two Chebyshev residual. The norm is
+$4$ or $-4$, so its radical relation module has order one, two, or four.
+Private dyadic valuations remove all odd-primary relations; real signs
+remove all nonconstant dyadic relations. The quadratic seed at index
+three is proved separately. We also classify the degree-one binomial
+boundary, including its reducible power substitutions. The symmetric
+seed theorem is retained with explicit attribution.
+\end{abstract}
+
+\section{Exact statement and notation}
+Define $D_0=2$, $D_1=Y$, $D_{j+1}=YD_j-D_{j-1}$. Let
+\[
+ n\ge3\text{ be odd},\quad \varepsilon\in\{1,-1\},\quad
+ \delta=[3\mid n],\quad d=n-\delta,
+\]
+and put
+\[
+ R(Y)=\frac{D_n(Y)-2\varepsilon D_{n-1}(Y)}{(Y-\varepsilon)^\delta},
+ \qquad c=4\varepsilon^{1-\delta}(-1)^{(n-1)/2}.             \tag{1.1}
+\]
+The retained seed theorem \cite[Theorem 1 (coefficient two)]{AtlasSeed} gives
+irreducibility and natural group $S_d$. All roots are real, both signs
+occur, and their product is $c$. Put
+\[
+ \Delta=\disc R,\quad D=\disc\Q(\sqrt\Delta),\quad
+ H=\disc\Q(\sqrt{-\Delta}).                                \tag{1.2}
+\]
+Thus $D>1$ is a positive fundamental discriminant and $H<0$ a negative
+one. For fundamental $J$, let $\chi_J$ be its primitive quadratic
+Dirichlet character of conductor $|J|$. All divisibility statements
+involving negative discriminants use their absolute values.
+
+For $m\ge1$, set $U_m=(\Z/m\Z)^\times$ and define $\kappa$ and
+$\rho(\pi,u)$ by the following exhaustive table. No norm condition
+is imposed when $\kappa=1$.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Norm $c$&Exponent condition&$\kappa$&$\rho(\pi,u)$\\
+\midrule
+$4$&$m$ odd&1&---\\
+$4$&$2\mid m$, $8\nmid m$&2&$1$\\
+$4$&$8\mid m$&4&$\chi_8(u)$\\
+$-4$&$m$ odd&1&---\\
+$-4$&$m\equiv2\pmod4$, $|H|\nmid m$&1&---\\
+$-4$&$m\equiv2\pmod4$, $|H|\mid m$&2&$\sgn(\pi)\chi_H(u)$\\
+$-4$&$4\mid m$&4&$(1+i^u)/(1+i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the $\kappa=2$ rows interpret $\zeta_\kappa=-1$; in the
+$\kappa=4$ rows use $\zeta_\kappa=i$.
+
+\begin{theorem}\label{thm:main}
+For every input (1.1) and every $m\ge1$, $R(X^m)$ is irreducible over
+$\Q$. Label its $dm$ roots by $(j,k)$, $1\le j\le d$,
+$k\in\Z/m\Z$. Its exact Galois group consists of all triples
+\[
+ (v,\pi,u)\in(\Z/m\Z)^d\times S_d\times U_m
+\]
+acting by
+\[
+ (j,k)\longmapsto(\pi(j),uk+v_j),                            \tag{1.3}
+\]
+subject only to
+\[
+ \boxed{\begin{aligned}
+ D\mid m&\quad\Longrightarrow\quad\sgn(\pi)=\chi_D(u),\\
+ \kappa>1&\quad\Longrightarrow\quad
+ \zeta_\kappa^{\sum_jv_j}=\rho(\pi,u).
+ \end{aligned}}                                             \tag{1.4}
+\]
+Every allowed triple occurs, and
+\[
+ \boxed{|\Gal(R(X^m)/\Q)|
+ =\frac{m^d d!\varphi(m)}{2^{[D\mid m]}\kappa}.}              \tag{1.5}
+\]
+\end{theorem}
+
+For $c=-4$ and $4\mid m$, the last row says explicitly
+\[
+ \sum_jv_j\equiv
+ \begin{cases}0\pmod4,&u\equiv1\pmod4,\\
+ 3\pmod4,&u\equiv3\pmod4.
+ \end{cases}                                                 \tag{1.6}
+\]
+The right side depends on $u$ modulo four, not modulo eight.
+
+\section{Real roots and dyadic residue clusters}
+It suffices for the local calculation to take $\varepsilon=1$.
+Reflection $Y\mapsto-Y$ gives the other sign and preserves the
+relevant valuations. Write $F=D_n-2D_{n-1}$.
+
+The symmetric tridiagonal matrix with zero diagonal, first edge weight
+$\sqrt2$ and every other edge weight one has characteristic polynomial
+$D_n$. Adding two to its last diagonal entry gives $F$.
+Its spectrum is simple. At parameter zero, $n$ odd gives a single zero
+eigenvalue and $(n-1)/2$ eigenvalues of either sign. At every positive
+parameter its constant coefficient is nonzero, so the zero eigenvalue
+moves to the positive side and no later crossing occurs. Removing the
+root one when $\delta=1$ leaves both signs, including when $n=3$.
+These assertions also follow from the usual strict interlacing.
+
+\begin{lemma}\label{lem:reduction}
+In characteristic two,
+\[
+ D_n(Y)=Y H_n(Y)^2
+\]
+for a monic separable $H_n$ of degree $(n-1)/2$ with $H_n(0)\ne0$.
+The root one belongs to $H_n$ exactly when $3\mid n$.
+Consequently every residue multiplicity in $R$ is at most two.
+The zero-residue root is unique and has valuation two.
+The ramification index at two of the splitting field of $R$, or its
+compositum with any cyclotomic field, is a power of two.
+\end{lemma}
+\begin{proof}
+Use $D_n(z+z^{-1})=z^n+z^{-n}$. The $n$th roots of unity in
+characteristic two are distinct since $n$ is odd. The nontrivial pairs
+$\{z,z^{-1}\}$ give distinct nonzero values of $Y$; the root $z=1$
+gives $Y=0$. The value $Y=1$ corresponds exactly to primitive cube
+roots. This proves the factorization and separability claims.
+
+If $\delta=0$, $\overline R=YH_n^2$. If $\delta=1$,
+\[
+ \overline R=Y(Y+1)(H_n/(Y+1))^2.
+\]
+Thus the simple residues are zero, and also one in the second case.
+After a sufficiently large unramified extension of $\Q_2$, Hensel's
+lemma separates factors of degree one or two. Their splitting
+compositum has ramification index a power of two. Every root except the
+unique zero-residue root is a unit. Since the root product is $c=\pm4$,
+that root has valuation two. Finally a cyclotomic extension has dyadic
+ramification index a power of two, and the same remains true for the
+compositum.
+\end{proof}
+
+\begin{lemma}\label{lem:disc}
+The exact valuation is
+\[
+                 v_2(\Delta)=n-1-2\delta.                    \tag{2.1}
+\]
+In particular the squarefree part of $\Delta$ is odd, and the 2-part
+of the fundamental discriminant $D$ is either one or four.
+\end{lemma}
+\begin{proof}
+The recurrence and the adjacent derivative identities give, at any root
+$\alpha$ of $F$,
+\[
+ (\alpha^2-4)F'(\alpha)
+ =2\bigl((2n-1)\alpha-(5n-4)\bigr)D_{n-1}(\alpha).            \tag{2.2}
+\]
+For a unit root with residue different from one, all three factors on
+the right after the initial two, and the denominator, are units.
+Indeed $2n-1$ and $5n-4$ are odd, and the root-of-unity parametrization
+above gives $D_{n-1}(\alpha)\equiv\alpha$ at such a residue.
+Thus $v_2(F'(\alpha))=1$. Dividing out $Y-1$, if necessary,
+does not change that valuation.
+
+The simple residual roots at zero and, when $\delta=1$, at one have
+unit derivative. The remaining roots number $n-1$ when $\delta=0$
+and $n-3$ when $\delta=1$, and each contributes one. Summing the
+valuations of the derivatives gives (2.1).
+\end{proof}
+
+\section{The complete relation module in degree at least three}
+Assume $d\ge3$, which here is equivalent to $n\ge5$. Let $L$ split
+$R$, put $C=\Q(\zeta_m)$ and $K=LC$, and let $\alpha_1,\ldots,\alpha_d$
+be the roots. All seed automorphisms extend to $K$.
+
+\subsection{Every odd-primary relation vanishes}
+At a suitable prime of $L$ above two, exactly one root has valuation
+two and the others have valuation zero, in the normalization
+$v_2(2)=1$. Transitivity provides such a place for every root.
+By Lemma~\ref{lem:reduction}, the integer normalization in $K$ multiplies
+these valuations by a power of two. Therefore, if
+\[
+ \prod_j\alpha_j^{a_j}\in K^{\times\ell^r}
+\]
+for an odd prime $\ell$, each $a_j$ is divisible by $\ell^r$.
+This excludes all odd-primary relations at once.
+
+\subsection{Every dyadic relation is diagonal}
+Complex conjugation is central on $K$, since it acts trivially on the
+totally real field $L$ and belongs to the abelian cyclotomic action.
+If a nonzero real element $x$ is a square in $K$, all its conjugates
+have the same sign: a square root is real or purely imaginary, and
+centrality preserves that alternative on every conjugate.
+
+For $i\ne j$, the ratio $\alpha_i/\alpha_j$ has conjugates of both
+signs. There is an opposite-sign pair, and a same-sign pair exists
+because $d\ge3$; $S_d$ sends any ordered pair to either. Thus no such
+ratio is a square in $K$.
+
+If $2^r\mid m$, apply a transposition to a relation modulo $2^r$
+and divide. The resulting ratio relation is
+\[
+ (\alpha_i/\alpha_j)^{a_i-a_j}\in K^{\times2^r}.
+\]
+A nonsquare has order exactly $2^r$ in $K^\times/K^{\times2^r}$
+when $\mu_{2^r}\subset K$: otherwise extraction of a lower power,
+and absorption of the resulting root of unity, would make it a square.
+Hence $a_i\equiv a_j\pmod{2^r}$. Together with the odd-primary result,
+this proves that every relation vector modulo $m$ is diagonal.
+
+\subsection{Exact extraction from the norm}
+A diagonal vector with entry $a$ is a relation precisely when
+$c^a\in K^{\times m}$. If $g=\gcd(a,m)$, Bezout's identity and
+root-of-unity absorption show this is equivalent to $c$ being an
+$(m/g)$th power in $K$. No odd prime root of $c$ belongs to $K$ by the
+private-valuation argument. Neither $4$ nor $-4$ has an eighth root
+in $K$: if $\beta^8=c$, then
+\[
+ \beta\overline\beta=\sqrt2.
+\]
+Central conjugation makes every conjugate of the left side positive,
+whereas $\sqrt2$ has a negative conjugate. Thus only extraction degrees
+one, two, and four are possible.
+
+For $c=4$, its square root is $2$ and its fourth root is $\sqrt2$.
+For $c=-4$, a square root is $2i$ and a fourth root is $1+i$.
+We will determine their occurrence in $K$ in the next section.
+If the maximal allowed extraction degree dividing $m$ is $\kappa$,
+the complete relation module is exactly
+\[
+ \boxed{\left\{\frac{m}{\kappa}t(1,\ldots,1):
+                         t\in\Z/\kappa\Z\right\}.}          \tag{3.1}
+\]
+Its order is $\kappa$, and Kummer duality gives radical kernel
+of order $m^d/\kappa$.
+
+\section{All arithmetic intersections and characters}
+The only nontrivial abelian subfield of $L$ is
+$F=\Q(\sqrt\Delta)$. Hence $L\cap C=F$ when $D\mid m$, and
+$\Q$ otherwise. The seed/cyclotomic group is exactly
+\[
+ \{(\pi,u)\in S_d\times U_m:
+                  \sgn\pi=\chi_D(u)\text{ if }D\mid m\}.
+\]
+The commutator subgroup of $\Gal(K/\Q)$ is $A_d$ in the seed
+coordinate: it is contained there and projects onto $S_d'=A_d$.
+Thus the maximal abelian subfield of $K$ is exactly $FC$.
+A quadratic field belongs to $FC$ if it belongs to $C$ or if its
+product with $F$ belongs to $C$.
+
+For $c=4$, the conductor of $\Q(\sqrt2)$ is eight. By
+Lemma~\ref{lem:disc}, the conductor of $\Q(\sqrt{2\Delta})$
+also has 2-part exactly eight. Consequently $\sqrt2\in K$ exactly
+when $8\mid m$. This gives all three $c=4$ rows in the table.
+
+For $c=-4$, if $4\mid m$ then $i\in C$ and $1+i\in C$, so
+$\kappa=4$. If $m\equiv2\pmod4$, the direct conductor four does
+not divide $m$; the alternative conductor is $|H|$ for
+$\Q(\sqrt{-\Delta})$. Thus $i\in K$ exactly when $|H|\mid m$.
+This gives the remaining rows.
+
+Choose $m$th roots $z_j$ of $\alpha_j$ with phases such that
+\[
+               (\prod_j z_j)^{m/\kappa}=\beta,
+               \qquad \beta^\kappa=c.
+\]
+For $c=4$, take $\beta=2$ or $\sqrt2$. Their actions are $1$ and
+$\chi_8(u)$, respectively. For $c=-4$ and $\kappa=4$, take
+$\beta=1+i$, giving $(1+i^u)/(1+i)$ as in (1.6). For $c=-4$
+and $\kappa=2$, take $\beta=2i$; the quadratic product description
+above gives action $\sgn(\pi)\chi_H(u)$. These are exactly the
+values of $\rho$ in the table.
+
+An automorphism acts on the displayed radical product by
+$\zeta_\kappa^{\sum_jv_j}$. Thus every Galois automorphism satisfies
+(1.4). Conversely the group of all allowed triples has order
+$m^d d!\varphi(m)/(2^{[D\mid m]}\kappa)$, equal to the field degree
+from (3.1) and the seed/cyclotomic intersection. Hence every triple
+occurs. Its action is transitive: a rotation in one coordinate can be
+compensated in a second coordinate, and the projection onto the seed
+permutations is surjective. This proves irreducibility as well.
+
+\section{The quadratic boundary at index three}
+For $n=3$,
+\[
+ R(Y)=Y^2-\varepsilon Y-4,
+ \qquad a=\frac{\varepsilon+\sqrt{17}}2,
+ \quad b=\frac{\varepsilon-\sqrt{17}}2,
+ \quad ab=-4.
+\]
+Let $L=\Q(\sqrt{17})$ and $K=L(\zeta_m)$. Both signs occur among
+$a,b$. The dyadic private valuations of Lemma~\ref{lem:reduction}
+exclude all odd-primary relations exactly as before.
+
+If $m\equiv2\pmod4$, then $i\notin K$: neither conductor four
+nor the twisted conductor $68$ divides $m$. The three elements
+$a,b,ab$ are nonsquares. For the first two, use their mixed real
+signs and central conjugation. For the product, use $ab=-4$ and
+$i\notin K$. Thus their classes modulo squares are independent,
+and there is no dyadic relation in this case.
+
+Suppose $4\mid m$ and put $\beta=1+i$, so $\beta^4=-4$.
+The classes of $a$ and $\beta$ are independent modulo squares in $K$.
+The element $a$ is nonsquare by its signs. If $\beta=\gamma^2$,
+then $\gamma\bar\gamma=\sqrt2$, contradicting total positivity
+of conjugates. If $a\beta=\gamma^2$, then
+$\gamma\bar\gamma=\pm a\sqrt2$. This forces $\sqrt2\in K$;
+the independence of $\Q(\sqrt{17})$ and $\Q(\sqrt2)$ gives an
+automorphism fixing $a$ and negating $\sqrt2$, again contradicting
+positivity of all conjugates.
+
+Independence modulo squares implies independence modulo $2^r$th
+powers whenever $2^r\mid m$. Indeed, a nontrivial relation with
+minimal coefficient valuation can be divided by that power of two;
+any root of unity introduced has the needed root in $\mu_{2^r}$.
+The resulting relation modulo squares would be nontrivial.
+Since $b=\beta^4/a$, a relation $a^{e_1}b^{e_2}$ modulo $2^r$th
+powers is therefore equivalent to
+\[
+ e_1-e_2\equiv0\pmod{2^r},\qquad
+ 4e_2\equiv0\pmod{2^r}.
+\]
+These are exactly the diagonal relations of order four. The same
+arithmetic action as above follows, with $D=17$, $H=-68$ and $c=-4$.
+In particular
+\[
+ \boxed{|\Gal(X^{2m}-\varepsilon X^m-4)|
+ =\frac{2m^2\varphi(m)}{2^{[17\mid m]}4^{[4\mid m]}}.}
+\]
+This completes the only quadratic residual in the odd-index theorem.
+
+\section{Two explicit higher-degree examples}
+For $n=5$, $\varepsilon=1$,
+\[
+ R(Y)=Y^5-2Y^4-5Y^3+8Y^2+5Y-4,
+ \quad\Delta=16\cdot81\cdot587,
+ \quad D=2348,
+ \quad c=4.
+\]
+At $m=2$ the group is the even-sign signed permutation group on ten
+points, of order $1920$. At $m=8$ its order is $3932160$.
+
+For $n=5$, $\varepsilon=-1$, reflection preserves $D=2348$ but
+changes $c$ to $-4$. Here $H=-587$. At $m=1174$, the norm relation is
+\[
+       (-1)^{\sum_jv_j}=\sgn(\pi)\chi_{-587}(u).
+\]
+The seed discriminant itself has conductor $2348$, which does not
+divide $1174$. This is an explicit mixed discriminant/cyclotomic
+relation in an exponent with exactly one factor of two.
+
+\section{The complete linear boundary}
+At $n=1$, the raw polynomial is $X^m-4\varepsilon$. This boundary
+need not be irreducible. The following formulas classify all its factors
+and its full joint action on their roots.
+
+If $m$ is odd, both signs are irreducible and their splitting fields
+are those of $X^m-2$. Their full affine group has order $m\varphi(m)$.
+The equality of fields follows from Bezout's identity for $2,m$;
+negative signs are absorbed by negating a real root.
+
+For $\varepsilon=1$ and $m=2r$,
+\[
+ X^{2r}-4=(X^r-2)(X^r+2),
+\]
+and both factors are irreducible by Eisenstein at two. Their joint
+splitting field is $\Q(\zeta_{2r},2^{1/r})$. Put
+$\kappa=2$ if $4\mid r$, and $\kappa=1$ otherwise. The group has
+order $r\varphi(2r)/\kappa$. On roots $2^{1/r}\zeta_{2r}^j$,
+its action is
+\[
+ j\longmapsto uj+2v,
+ \quad u\in U_{2r},\ v\in\Z/r\Z,
+ \quad (-1)^v=\chi_8(u)\text{ if }4\mid r.
+\]
+Indeed the only possible nontrivial radical of $2$ in a cyclotomic
+field is its square root, whose conductor is eight. It is relevant
+exactly when $r$ is even and $8\mid2r$.
+
+For $\varepsilon=-1$ and $m\equiv2\pmod4$, the polynomial
+$X^m+4$ is irreducible, with full affine group of order $m\varphi(m)$.
+Odd-primary extraction is excluded by the valuation two, and a square
+root of $-4$ would require $i$, which is not in $\Q(\zeta_m)$.
+For $m=4r$,
+\[
+ X^{4r}+4=(X^{2r}-2X^r+2)(X^{2r}+2X^r+2),
+\]
+and both factors are Eisenstein at two. Set $\beta=1+i$ and choose
+$\gamma^r=\beta$. The joint splitting field is
+$\Q(\zeta_{4r},\gamma)$. The element $\beta$ has no nontrivial
+prime radical in the cyclotomic base: odd primes are excluded by the
+dyadic valuation, and a square root would again force the totally
+positive element $\sqrt2$. Thus the group has order $r\varphi(4r)$.
+On roots $\gamma\zeta_{4r}^j$, its action is
+\[
+ j\longmapsto uj+v,
+ \quad u\in U_{4r},\quad v\in\Z/4r\Z,
+ \quad i^v=(1+i^u)/(1+i).
+\]
+These formulas include $r=1$, and determine both the reducible
+factorization and the group on all distinct roots.
+
+\begin{thebibliography}{9}
+\bibitem{AtlasSeed} Polynomial Arithmetic Atlas,
+\emph{Adjacent Chebyshev and Salem--Boyd families}, research manuscript,
+12 December 2026, Theorem 1 (coefficient two) and its complete seed proof.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/52a7071/literature/manuscripts/2026-12-12-galois-ii/Adjacent_Chebyshev.tex}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Section 18.9. \url{https://dlmf.nist.gov/18.9}.
+\bibitem{Lenstra} H. W. Lenstra, \emph{Galois groups of radical extensions},
+Kummer pairing, Theorem 1.1.
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}.
+\bibitem{Conrad} B. Conrad, \emph{Quadratic characters associated to quadratic fields}.
+\url{https://math.stanford.edu/~conrad/252Page/handouts/quadchar.pdf}.
+\end{thebibliography}
+\end{document}

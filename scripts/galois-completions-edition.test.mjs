@@ -197,11 +197,19 @@ test('Chebyshev and Yamamura completions preserve exact hypotheses and broad par
     assert.ok(yamamura.definition.includes(hypothesis),'Yamamura retains '+hypothesis);
   }
   assert.match(yamamura.note,/all-degree symmetric-group conjecture remains open/);
-  for(const row of [even,odd,yamamura,(await manifest('meixner-2198-shapes-all-powers')).entries[0]]){
+  for(const row of [even,odd,yamamura]){
     assert.ok(selectedEntries.has(row.id),row.id+' is one of the complete substantial scopes');
     assert.equal(rows.get(row.id)?.irr,'Proved');
     assert.equal(rows.get(row.id)?.gal,'Proved');
   }
+  const stronger=highlights.find(result=>result.id==='meixner-positive-shapes-all-shifts-powers');
+  assert.ok(stronger?.aliases.includes('meixner-2198-rational-shapes-all-shifts'),
+    'the stronger all-positive-shape theorem preserves the former selected-result link');
+  assert.ok(selectedEntries.has('meixner-positive-shapes-all-shifts-powers'));
+  assert.equal(selectedEntries.has('meixner-2198-rational-shapes-all-shifts'),false,
+    'the former bounded range does not compete with its complete replacement');
+  assert.equal(rows.get('meixner-2198-rational-shapes-all-shifts')?.irr,'Proved');
+  assert.equal(rows.get('meixner-2198-rational-shapes-all-shifts')?.gal,'Proved');
   const meixner=tex(rows.get('meixner-2198-rational-shapes-all-shifts').body);
   for(const formula of ['B_0(A_0+21B_0)\\le1331','p=Dt^b/(Dt^b-1)','J=\\gcd(d,bn)','Z^g+aD/A']){
     assert.ok(meixner.includes(formula),'the displayed Meixner record preserves '+formula);
