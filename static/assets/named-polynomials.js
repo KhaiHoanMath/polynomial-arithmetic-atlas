@@ -153,11 +153,11 @@
     const area=resultForm.closest('#new-results'),input=resultForm.querySelector('input'),category=resultForm.elements.namedItem('category');
     const normalize=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−-]/g,' ');
     const cards=[...area.querySelectorAll('[data-highlight-id]')].map(card=>({
-      card,terms:normalize([card.dataset.resultSearch,card.dataset.familyId,card.dataset.highlightCategory,
-        card.closest('[data-result-family]').querySelector('summary').textContent,card.textContent].join(' '))
+      card,title:card.querySelector('h3').textContent,terms:normalize([card.dataset.resultSearch,card.dataset.familyId,card.dataset.highlightCategory,
+        card.closest('[data-result-family]').querySelector('summary').textContent,card.closest('[data-result-collection]')?.querySelector('.result-collection-heading').textContent??'',card.textContent].join(' '))
     }));
     const families=[...area.querySelectorAll('[data-result-family]')];
-    const familyRows=families.map(family=>({family,cards:cards.filter(({card})=>card.closest('[data-result-family]')===family),counter:family.querySelector('[data-result-family-total]')}));
+    const familyRows=families.map(family=>({family,cards:cards.filter(({card})=>card.closest('[data-result-family]')===family),counter:family.querySelector('[data-result-family-total]'),preview:family.querySelector('.result-family-preview')}));
     const collections=[...area.querySelectorAll('[data-result-collection]')].map(section=>({section,families:familyRows.filter(({family})=>family.closest('[data-result-collection]')===section),counter:section.querySelector('[data-result-collection-count]')}));
     const groups=[...area.querySelectorAll('.named-result-group')].map(section=>({
       section,link:area.querySelector(`.named-group-nav a[href="#${section.id}"]`),
@@ -179,6 +179,8 @@
         item.visible=item.cards.reduce((count,{card})=>count+Number(!card.hidden),0);
         item.family.hidden=item.visible===0;
         item.counter.textContent=item.visible;
+        const titles=item.cards.filter(({card})=>!card.hidden).map(({title})=>title);
+        item.preview.textContent=titles.slice(0,2).join(' · ')+(titles.length>2?' · '+(titles.length-2)+' more':'');
       }
       for(const {section,families:members,counter} of collections){
         const visible=members.filter(item=>item.visible>0).length;
@@ -203,6 +205,7 @@
     resultForm.addEventListener('submit',event=>event.preventDefault());
     input.addEventListener('input',filterHighlights);
     category.addEventListener('change',filterHighlights);
+    resultForm.addEventListener('reset',()=>setTimeout(filterHighlights,0));
     const controls=area.querySelector('[data-result-controls]');
     controls.hidden=false;
     controls.addEventListener('click',event=>{
@@ -220,6 +223,9 @@
       }
       if(target.hidden||target.closest('[hidden]')){input.value='';category.value='';filterHighlights();}
       openAncestors(target);
+      // A result fragment may start inside closed native disclosures. Scroll
+      // after opening them, once its position belongs to the rendered page.
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     }
     addEventListener('hashchange',revealResult);
     filterHighlights();
@@ -241,13 +247,14 @@
     group, counter:group.querySelector('.named-group-count'),
     entries:[...group.querySelectorAll('[data-named-entry]')]
   }));
+  const memberRows=[...document.querySelectorAll('[data-catalogue-member]')].map(member=>({member,counter:member.querySelector('[data-catalogue-member-count]'),entries:[...member.querySelectorAll('[data-named-entry]')]}));
   const catalogueTopics=[...document.querySelectorAll('[data-catalogue-topic]')];
   const topicRows=catalogueTopics.map(topic=>({
     topic,groups:catalogueGroups.filter(({group})=>group.closest('[data-catalogue-topic]')===topic),
     counter:topic.querySelector('[data-catalogue-topic-count]'),familyCounter:topic.querySelector('[data-catalogue-family-count]'),
     jump:document.querySelector(`[data-catalogue-jump="${topic.dataset.catalogueTopic}"]`)
   }));
-  const catalogueDisclosures=[...catalogueTopics,...catalogueGroups.map(({group})=>group)];
+  const catalogueDisclosures=[...catalogueTopics,...catalogueGroups.map(({group})=>group),...memberRows.map(({member})=>member)];
   const recordPanels=new Map(entries.map(entry=>[entry,entry.closest('[data-catalogue-record]')]));
   let beforeFilter=null;
   const normalized=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
@@ -266,11 +273,17 @@
       recordPanels.get(entry).hidden=!match;
       if(match)shown++;
     }
+    for(const {member,counter,entries:memberEntries} of memberRows){
+      const visible=memberEntries.filter(entry=>!entry.hidden).length;
+      member.hidden=visible===0;counter.textContent=visible;
+    }
     for(const item of catalogueGroups){
       const visible=item.entries.reduce((n,e)=>n+Number(!e.hidden),0);
       item.visible=visible;
       item.group.hidden=visible===0;
       item.counter.textContent=visible;
+      const memberTotal=item.group.querySelector('[data-catalogue-member-total]');
+      if(memberTotal)memberTotal.textContent=item.group.querySelectorAll('[data-catalogue-member]:not([hidden])').length||Number(visible>0);
     }
     for(const {topic,groups,counter,familyCounter,jump} of topicRows){
       const visibleGroups=groups.filter(item=>item.visible>0);

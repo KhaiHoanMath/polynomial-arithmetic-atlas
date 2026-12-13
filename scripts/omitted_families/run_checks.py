@@ -19,7 +19,7 @@ SUITES = [
     ('verify_combinatorics_omissions.py', False),
     ('verify_beta_audit.py', False),
     ('check_semaev_hafnians.py', False),
-    ('verify_rational_torus_thue_audit.py', False),
+    ('verify_rational_torus_thue_audit.py', True),
 ]
 
 def main():

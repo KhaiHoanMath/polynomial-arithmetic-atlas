@@ -1,7 +1,7 @@
 // Copyright © 2026 Khai-Hoan Nguyen-Dang. All rights reserved.
 // Exercise the generated catalogue with the same script used in the browser.
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {test} from 'node:test';
 import {JSDOM} from 'jsdom';
 
@@ -158,8 +158,16 @@ test('new results group the curated registry by mathematics and then by family',
  assert.equal(rendered.size,highlights.length);
 });
 
-test('the first-glance selection excludes partial classifications while retaining their family records',()=>{
+test('highlight eligibility requires complete factorization and group determinations in the selected scope',()=>{
  const selected=new Map(highlights.map(h=>[h.id,h]));
+ for(const [highlight,entry] of [
+  ['factorial-multisections-all-coefficients','factorial-multisections-all-residues'],
+  ['ihara-whole-polynomial-classification','ihara-zeta-reciprocal-and-hashimoto-polynomial']
+ ]){
+  assert.ok(!selected.has(highlight),highlight+' is retained on its family page, outside the complete selection');
+  assert.equal(d.getElementById('item-'+entry).dataset.irr,'Proved');
+  assert.equal(d.getElementById('item-'+entry).dataset.gal,'Partial',entry+' keeps the independently partial group determination');
+ }
  const entryIds=new Set(highlights.flatMap(h=>h.entryIds));
  for(const id of ['factorial-multisections-all-residues','ihara-zeta-reciprocal-and-hashimoto-polynomial']){
   assert.ok(!entryIds.has(id),'an undetermined general Galois action stays outside the first-glance selection: '+id);
@@ -171,12 +179,15 @@ test('the first-glance selection excludes partial classifications while retainin
  }
  for(const h of highlights)for(const id of h.entryIds){
   const entry=d.getElementById('item-'+id);
+  assert.equal(entry.dataset.irr,'Proved',h.id+' has a complete factorization conclusion');
+  assert.equal(entry.dataset.gal,'Proved',h.id+' has a determined group throughout its selected scope');
   assert.ok(!(entry.dataset.review==='Source checked'&&entry.dataset.irr==='Claimed'),h.id+' must not promote an unchecked manuscript claim');
  }
 });
 
-test('the contributions page uses the same curated scopes and separate mathematical conclusions',async()=>{
+test('the contributions page uses the same curated scopes and separate mathematical conclusions',async t=>{
  const contributions=new JSDOM(await readFile(new URL('dist/named-polynomials/contributions.html',base),'utf8'),{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html'});
+ t.after(()=>contributions.window.close());
  const page=contributions.window.document;
  const cards=[...page.querySelectorAll('#new-results .family-highlight')];
  assert.deepEqual(cards.map(card=>card.dataset.highlightId),[...d.querySelectorAll('#new-results .family-highlight')].map(card=>card.dataset.highlightId));
@@ -187,10 +198,9 @@ test('the contributions page uses the same curated scopes and separate mathemati
  assert.ok(page.querySelector('.named-section-nav a[href="proofs.html"]'),'the family directory is the proof navigation entry point');
  assert.ok(page.querySelector('.named-section-nav a[href="scopes.html"]'),'the scope index remains available');
  assert.match(page.getElementById('selection-policy').textContent,/finite|isolated/i,'the curated selection policy is visible');
- contributions.window.close();
 });
 
-test('catalogue and review status tables agree with every final scoped entry',async()=>{
+test('catalogue and review status tables agree with every final scoped entry',async t=>{
  const audit=JSON.parse(await readFile(new URL('.build/family-organization-audit.json',base),'utf8'));
  const routes=new Map(audit.routes.map(route=>[route.source,route]));
  const proofAnchors=new Map();
@@ -207,16 +217,37 @@ test('catalogue and review status tables agree with every final scoped entry',as
   }
   assert.equal(proofAnchors.get(destination.page).get(destination.anchor),1,message+' reaches one existing proof anchor');
  };
- const originalCatalogue=await readFile(new URL('publication/named-polynomials/012.html',base),'utf8');
- const originalIds=new Set([...originalCatalogue.matchAll(/id="item-([^"]+)"/g)].map(match=>match[1]));
- const latest=new Map(), additions=[];
- for(const path of ['scripts/classification-chapters.json','scripts/galois-action-chapters.json','scripts/galois-ii-chapters.json','scripts/galois_iii/chapters.json','content/named-updates/2026-12-13-complete-families/chapters.json','content/named-updates/2026-12-13-galois-completion/chapters.json','content/named-updates/2026-12-13-omitted-families/chapters.json','content/named-updates/2026-12-13-galois-continuation/chapters.json','content/named-updates/2026-12-13-classical-omissions/chapters.json']){
+ // Read the whole original edition, then accumulate the authored update IDs.
+ // Repeated insertBefore fallbacks update an existing scope rather than add it.
+ const publication=new URL('publication/named-polynomials/',base);
+ const fragments=(await readdir(publication)).filter(name=>/^\d{3}\.html$/.test(name)).sort();
+ assert.ok(fragments.length,'the original catalogue has ordered publication fragments');
+ const originalCatalogue=(await Promise.all(fragments.map(name=>readFile(new URL(name,publication),'utf8')))).join('');
+ const originalRows=[...originalCatalogue.matchAll(/<article\b[^>]*\bdata-named-entry\b[^>]*>/g)];
+ const originalIds=new Set(originalRows.map(([opening])=>opening.match(/\bid="item-([^"]+)"/)?.[1]));
+ assert.equal(originalIds.has(undefined),false,'every original record has a stable ID');
+ assert.equal(originalIds.size,originalRows.length,'the original fragments contain no duplicate records');
+ const expectedIds=new Set(originalIds);
+ async function includeUpdateIds(directory){
+  for(const entry of await readdir(directory,{withFileTypes:true})){
+   const file=new URL(entry.name+(entry.isDirectory()?'/':''),directory);
+   if(entry.isDirectory()){await includeUpdateIds(file);continue;}
+   if(!entry.isFile()||!entry.name.endsWith('.json'))continue;
+   const update=JSON.parse(await readFile(file,'utf8'));
+   if(!Array.isArray(update?.entries)||!Array.isArray(update?.proofFiles))continue;
+   for(const row of update.entries){
+    assert.equal(typeof row.id,'string',file.pathname+' declares a record ID');
+    expectedIds.add(row.id);
+   }
+  }
+ }
+ await includeUpdateIds(new URL('content/named-updates/',base));
+ const latest=new Map();
+ for(const path of ['scripts/classification-chapters.json','scripts/galois-action-chapters.json','scripts/galois-ii-chapters.json','scripts/galois_iii/chapters.json','content/named-updates/2026-12-13-complete-families/chapters.json','content/named-updates/2026-12-13-galois-completion/chapters.json','content/named-updates/2026-12-13-omitted-families/chapters.json','content/named-updates/2026-12-13-galois-continuation/chapters.json','content/named-updates/2026-12-13-classical-omissions/chapters.json','content/named-updates/2026-12-13-galois-completions/chapters.json']){
   const manifest=JSON.parse(await readFile(new URL(path,base),'utf8'));
   for(const chapter of manifest.chapters){
    const data=JSON.parse(await readFile(new URL(`content/named-updates/${chapter.folder}/${chapter.manifest}`,base),'utf8'));
    for(const row of data.entries){
-    // insertBefore is a creation fallback; a retained original record is an update.
-    if(row.insertBefore&&!originalIds.has(row.id))additions.push(row.id);
     const entry=d.getElementById('item-'+row.id);
     assert.ok(entry,row.id+' is present');
     for(const section of row.sections)await assertProof(entry,chapter,section,'a',row.id+' retains the proof in '+chapter.slug);
@@ -230,10 +261,10 @@ test('catalogue and review status tables agree with every final scoped entry',as
   if(row.irreducibilityStatus)assert.equal(entry.dataset.irr,row.irreducibilityStatus,row.id);
   for(const section of row.sections)await assertProof(entry,chapter,section,'.named-proof-links a',row.id+' links its current proof');
  }
- assert.equal(new Set(additions).size,additions.length);
- assert.equal(rows.length,650+additions.length,'the edition keeps all previous scopes and adds only new records');
  assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
+ assert.deepEqual(rows.map(row=>row.id).sort(),[...expectedIds].sort(),'the edition keeps every original and authored scope exactly once');
  const review=new JSDOM(await readFile(new URL('dist/named-polynomials/review.html',base),'utf8'));
+ t.after(()=>review.window.close());
  const statuses=['Proved','Claimed','Partial','Open','Not determined','Not applicable','Total'];
  for(const [label,document] of [['catalogue',d],['review',review.window.document]]){
   const captions=[...document.querySelectorAll('caption')].filter(e=>e.textContent==='Determinations in the stated scope');
@@ -246,10 +277,9 @@ test('catalogue and review status tables agree with every final scoped entry',as
    assert.equal(Number(g),status==='Total'?rows.length:rows.filter(r=>r.gStatus===status).length,`${label}, ${status}: Galois group`);
   }
  }
- review.window.close();
 });
 
-test('orthogonal proof rendering preserves certificate filenames and the unlabelled source number',async()=>{
+test('orthogonal proof rendering preserves certificate filenames and the unlabelled source number',async t=>{
  const [source,guide,norm]=await Promise.all([
   readFile(new URL('literature/manuscripts/2026-12-11/complete_irreducibility.tex',base),'utf8'),
   readFile(new URL('dist/named-polynomials/notes/orthogonal-certificate-guide.html',base),'utf8'),
@@ -258,11 +288,11 @@ test('orthogonal proof rendering preserves certificate filenames and the unlabel
  const paths=[...source.matchAll(/\\path\{([^}]+)\}/g)].map(match=>match[1]);
  assert.ok(paths.length>0,'the source includes explicit certificate paths');
  const guideDOM=new JSDOM(guide);
+ t.after(()=>guideDOM.window.close());
  const code=[...guideDOM.window.document.querySelectorAll('code')].map(element=>element.textContent);
  for(const path of paths)assert.ok(code.includes(path),`Missing literal certificate filename: ${path}`);
  assert.match(norm,/<strong>Remark 2\.4<\/strong>/);
  assert.doesNotMatch(norm,/<strong>Remark 4<\/strong>/);
- guideDOM.window.close();
 });
 
 test('every final catalogue subject is available in the subject filter',()=>{
@@ -368,9 +398,10 @@ test('finite seed and fixed-level classifications remain on their family pages',
  }
  for(const [family,slug] of [['binary-stern','stern-at-most-five-terms-groups'],['necklace','necklace-level-three-groups'],['rook','rook-independent-power-groups']]){
   const guide=new JSDOM(await readFile(new URL(`dist/named-polynomials/families/${family}.html`,base),'utf8'));
-  const links=guide.window.document.querySelectorAll('#family-proofs > ol a');
-  assert.ok([...links].some(a=>a.getAttribute('href')===`../notes/${slug}.html`),family+' exposes its current complete proof without opening earlier arguments');
-  guide.window.close();
+  try{
+   const links=guide.window.document.querySelectorAll('#family-proofs > ol a');
+   assert.ok([...links].some(a=>a.getAttribute('href')===`../notes/${slug}.html`),family+' exposes its current complete proof without opening earlier arguments');
+  }finally{guide.window.close();}
  }
 });
 
@@ -463,6 +494,7 @@ test('power and signed-action theorems leave the unrestricted ranges distinct',(
   assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id);
  }
  assert.equal(highlights.some(h=>h.id==='odd-degree-trinomial-powers'),false,'a partial generic trinomial group result is retained only in the family catalogue');
+ assert.ok(!highlights.some(h=>h.entryIds.includes('trinomial-odd-degree-level-exponent-criterion')),'the broad composite-degree group bound is not highlighted as a complete action');
  assert.equal(highlights.filter(h=>h.id==='ternary-necklace-smooth-classification').length,0);
  assert.equal(d.getElementById('result-ternary-necklace-smooth-classification').dataset.movedProof,'#result-necklace-odd-prime-power-groups');
 });
@@ -591,6 +623,85 @@ test('related result families share one visible collection and empty groups disa
  }
  input.value='';input.dispatchEvent(new w.Event('input',{bubbles:true}));
  assert.ok([...area.querySelectorAll('[data-result-collection]')].every(collection=>!collection.hidden));
+});
+
+test('collections expose each actual family before its exact scope records',async()=>{
+ form.reset();await tick();
+ const members=[...d.querySelectorAll('[data-catalogue-member]')];
+ assert.ok(members.length>100,'large editorial collections retain their individual polynomial families');
+ assert.equal(new Set(members.map(member=>member.id)).size,members.length,'member deep-link IDs are unique');
+ for(const member of members){
+  assert.equal(member.tagName,'DETAILS');
+  const id=member.dataset.catalogueMember,records=[...member.querySelectorAll('[data-named-entry]')];
+  assert.ok(records.length,id+' has actual owned records');
+  assert.equal(Number(member.querySelector('[data-catalogue-member-count]').textContent),records.length);
+  assert.ok(member.querySelector(`.browse-family-link a[href="named-polynomials/families/${id}.html"]`),id+' links directly to its guide');
+  for(const record of records)assert.ok(record.querySelector(`.named-family-guide a[href="named-polynomials/families/${id}.html"]`),record.id+' retains its guide ownership');
+ }
+ d.querySelector('[data-catalogue-action="collapse"]').click();
+ set('family','jacobi');set('q','Chebyshev');
+ for(const member of members){
+  const visibleRecords=[...member.querySelectorAll('[data-named-entry]')].filter(entry=>!entry.hidden);
+  assert.equal(member.hidden,visibleRecords.length===0);
+  assert.equal(Number(member.querySelector('[data-catalogue-member-count]').textContent),visibleRecords.length);
+  if(visibleRecords.length)assert.equal(member.open,true,'search opens a matching family within its collection');
+ }
+ assert.ok(visible().length>0);
+ form.reset();await tick();
+ assert.ok(members.every(member=>!member.open),'reset restores the compact state of member disclosures');
+});
+
+test('new results keep related families together and reset their search cleanly',async()=>{
+ const area=d.getElementById('new-results'),search=area.querySelector('[data-highlight-search]');
+ const collections=[...area.querySelectorAll('[data-result-collection]')];
+ assert.ok(collections.length>15,'the result index presents related families in named collection blocks');
+ const jacobi=area.querySelector('[data-result-collection="jacobi"]');
+ assert.ok(jacobi?.querySelector('[data-result-family="jacobi"]'));
+ assert.ok(jacobi?.querySelector('[data-result-family="legendre"]'));
+ for(const collection of collections){
+  assert.ok(collection.querySelector('.result-collection-heading a')?.getAttribute('href').endsWith('collections/'+collection.dataset.resultCollection+'.html'));
+  assert.equal(Number(collection.querySelector('[data-result-collection-count]').textContent),collection.querySelectorAll('[data-result-family]').length);
+ }
+ const input=search.querySelector('input'),category=search.elements.namedItem('category');
+ input.value='Daubechies';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ for(const collection of collections){
+  const visibleFamilies=[...collection.querySelectorAll('[data-result-family]')].filter(panel=>!panel.hidden);
+  assert.equal(collection.hidden,visibleFamilies.length===0);
+  assert.equal(Number(collection.querySelector('[data-result-collection-count]').textContent),visibleFamilies.length);
+ }
+ category.value='major-subfamily';category.dispatchEvent(new w.Event('change',{bubbles:true}));
+ search.querySelector('button[type="reset"]').click();await tick();
+ assert.equal(input.value,'');assert.equal(category.value,'');
+ assert.equal(area.querySelectorAll('[data-highlight-id]:not([hidden])').length,highlights.length);
+ assert.ok(collections.every(collection=>!collection.hidden));
+});
+
+test('withdrawn highlights keep their old links without returning to the selected results',async()=>{
+ const config=JSON.parse(await readFile(new URL('content/family-organization-completions-20261213.json',base),'utf8'));
+ const current=new Set(highlights.flatMap(result=>[result.id,...(result.aliases??[])]));
+ const retiredByFamily=new Map((config.retiredHighlights??[]).map(result=>[result.family+':'+result.id,result]));
+ for(const file of (await readdir(new URL('content/',base))).filter(file=>/^family-organization(?:-[^.]+)?\.json$/.test(file))){
+  const source=JSON.parse(await readFile(new URL('content/'+file,base),'utf8'));
+  for(const family of [...(source.families??[]),...(source.shared??[])])for(const result of family.formerHighlights??[]){
+   const key=family.id+':'+result.id;
+   if(!retiredByFamily.has(key))retiredByFamily.set(key,{...result,family:family.id});
+  }
+ }
+ const audit=JSON.parse(await readFile(new URL('.build/family-organization-audit.json',base),'utf8'));
+ assert.equal(new Set(audit.formerRoutes).size,audit.formerRoutes.length,'overlapping retirement formats emit each compatibility route once');
+ for(const retired of retiredByFamily.values()){
+  const scope=retired.entryId??retired.entryIds[0];
+  for(const id of [retired.id,...(retired.aliases??[])]){
+   if(current.has(id))continue;
+   assert.equal(d.querySelectorAll(`[id="result-${id}"]`).length,1,id+' has one public compatibility anchor');
+   const alias=d.getElementById('result-'+id);
+   assert.ok(alias?.dataset.movedProof,id+' retains a working public alias');
+   const target=new URL(alias.dataset.movedProof,w.location.href);
+   assert.ok(target.pathname.endsWith('/named-polynomials/families/'+retired.family+'.html'));
+   assert.equal(target.hash,'#scope-'+scope);
+   assert.equal(d.querySelector(`[data-highlight-id="${id}"]`),null,id+' is not displayed as a selected result');
+  }
+ }
 });
 
 test('highlight scope filters expand matching families and preserve mathematical grouping',()=>{

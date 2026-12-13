@@ -1,0 +1,86 @@
+<!-- Reproduced from adjacent_classical_power_groups.tex; SHA256 5ad90febfe1c2f19dc622b2acc5eb7ec6f70b1d698539280faaa98556c5bdaf1. -->
+<span id="adjacent-chebyshev-power-groups-theorem"></span>
+<aside class="named-scope-note"><p><strong>Shared proof.</strong> The <a href="adjacent-pencil-power-method.html">common adjacent-pencil theorem</a> contains the Kummer and arithmetic argument. This page gives the family normalization, seed proof, exact action and boundary cases.</p></aside>
+<h2 id="complete-classification">Normalization and complete classification</h2>
+<p>Define \(D,E,V,W\) by \(P_{j+1}=YP_j-P_{j-1}\), with \[\begin{array}{c|rrrr}
+ P&amp;D&amp;E&amp;V&amp;W\\ \hline
+ P_0&amp;2&amp;1&amp;1&amp;1\\
+ P_1&amp;Y&amp;Y&amp;Y-1&amp;Y+1.
+\end{array}\] Thus \(D_n(Y)=2T_n(Y/2)\), \(E_n(Y)=U_n(Y/2)\), and the last two are the standard third and fourth Chebyshev kinds at \(Y/2\). For \(n\ge2\) these are precisely the corresponding monic Jacobi systems after rescaling the spectral variable; consequently their adjacent seeds have group \(S_n\). The generic seed statement is also already proved in the Atlas’s adjacent-Chebyshev note, Section 5.1 <a href="adjacent-chebyshev-actions.html">the earlier adjacent Chebyshev proof</a>. The additions here concern all shifts and both powers, not the seed claim.</p>
+<p>For \(h\mid r\), define the permutation group on \(n\) blocks of size \(r\) \[W_{r,n}(h)=
+ \left\{(v,\pi)\in(\mathbb Z/r\mathbb Z)^n\rtimes S_n:
+             \sum_i v_i\equiv0\pmod h\right\}.\] Its action is \((i,j)\mapsto(\pi(i),j+v_i)\), and its order is \(r^n n!/h\). In particular \(W_{r,n}(1)=C_r\wr S_n\).</p>
+<p>For a chosen kind write \(f=P_n\), \(g=P_{n-1}\), and define \[h=\begin{cases}1,&amp;f(a)g(a)\ne0,\\
+ \gcd(r,s),&amp;f(a)=0,\\r,&amp;g(a)=0.
+ \end{cases}\] For the arithmetic statement let \(k\subseteq\mathbb C\) contain \(a\). The constants are \(k(\zeta_r)\) in the first case. In the other cases put \(c=(-1)^{n+1}g(a)\) or \(c=(-1)^nf(a)\), respectively, and \(K=k(\zeta_r,c^{1/h})\). The full root action is \((i,j)\mapsto(\pi(i),uj+v_i)\), with \(\pi\in S_n\), a constant automorphism \(\tau\) satisfying \(\tau(\zeta_r)=\zeta_r^u\), and \(\zeta_h^{\sum v_i}=\tau(c^{1/h})/c^{1/h}\) in the two norm cases. Every compatible action occurs; its order is \([K:k]r^n n!/h\).</p>
+<div class="corollary">
+<p><strong>Corollary 1</strong> (Every shift and both powers for four Chebyshev kinds).  <em>For \(P\in\{D,E,V,W\}\), every \(n\ge2\), \(a\in\mathbb C\) and \(r,s\ge1\), the polynomial \[P_n(a+X^r)-T^sP_{n-1}(a+X^r)\] is irreducible and has the complete geometric and arithmetic actions of <a href="adjacent-pencil-power-method.html#thm-general">the three-case theorem</a> and <a href="adjacent-pencil-power-method.html#thm-arithmetic">the arithmetic-action theorem</a>.</em></p>
+</div>
+<p>At \(a=0\) the complete geometric answer is especially short: \[\boxed{
+\begin{array}{c|c|c}
+ P&amp;\text{degree parity}&amp;G_{\rm geom}\\ \hline
+ V,W&amp;\text{all }n&amp;C_r\wr S_n\\
+ D,E&amp;n\text{ even}&amp;W_{r,n}(r)\\
+ D,E&amp;n\text{ odd}&amp;W_{r,n}(\gcd(r,s)).
+\end{array}}
+\tag{4.1}\] The constants \(c\) in the two lower rows are respectively <span id="eq-cheb-constants"></span>\[\begin{array}{c|cc}
+ &amp;n\text{ even}&amp;n\text{ odd}\\ \hline
+ D&amp;2(-1)^{n/2}&amp;2(-1)^{(n-1)/2}\\
+ E&amp;(-1)^{n/2}&amp;(-1)^{(n-1)/2}.
+\end{array}
+\tag{4.2}\]</p>
+<h2 id="sec-explicit">Explicit arithmetic Chebyshev groups</h2>
+<p><span id="arithmetic-action"></span></p>
+<p>Here the base is \(\mathbb Q(T)\) and \(a=0\). For \(V,W\), the constant field is \(\mathbb Q(\zeta_r)\) and the group is always \[C_r^n\rtimes\bigl(S_n\times(\mathbb Z/r\mathbb Z)^\times\bigr).
+\tag{5.1}\] For \(D,E\), set \(h=r\) if \(n\) is even and \(h=\gcd(r,s)\) if \(n\) is odd. Take \(c\) from <a href="adjacent-chebyshev-power-groups.html#eq-cheb-constants">(4.2)</a>.</p>
+<h3 id="the-second-kind-c1-or-c-1">The second kind: \(c=1\) or \(c=-1\)</h3>
+<p>If \(c=1\), the constant field is \(\mathbb Q(\zeta_r)\). The arithmetic group is \[\boxed{\{(v,\pi,u):v\in C_r^n,\ \pi\in S_n,
+ u\in(\mathbb Z/r\mathbb Z)^\times,\ \sum v_i\equiv0\pmod h\}.}
+\tag{5.2}\] If \(c=-1\), put \(m=\operatorname{lcm}(r,2h)\). The constant field is \(\mathbb Q(\zeta_m)\). The arithmetic group is the following explicit group of permutations: <span id="eq-cminusone"></span>\[\boxed{\left\{(v,\pi,u):
+ v\in C_r^n,\ \pi\in S_n,\ u\in(\mathbb Z/m\mathbb Z)^\times,
+ \ \sum v_i\equiv\frac{u-1}{2}\pmod h\right\}.}
+\tag{5.3}\] Its root action is \((i,j)\mapsto(\pi(i),uj+v_i)\), reducing \(u\) modulo \(r\) there. The integer \((u-1)/2\) is well defined modulo \(h\) because \(2h\mid m\) and every unit modulo \(m\) is odd. For \(h=1\) this expression is interpreted modulo one and is vacuous. Formula <a href="adjacent-chebyshev-power-groups.html#eq-cminusone">(5.3)</a> is faithful even if \(m=2r\): whenever two units modulo \(m\) lift the same multiplier modulo \(r\), they are distinguished by the sum condition. These formulas follow by choosing \(\eta=1\) when \(c=1\) and \(\eta=\zeta_{2h}\) when \(c=-1\) in <a href="adjacent-pencil-power-method.html#thm-arithmetic">the arithmetic-action theorem</a>.</p>
+<h3 id="the-first-kind-c2-or-c-2">The first kind: \(c=2\) or \(c=-2\)</h3>
+<p>For odd \(u\) define \[\chi_2(u)=(-1)^{(u^2-1)/8},\qquad
+ \chi_{-2}(u)=(-1)^{(u^2-1)/8+(u-1)/2}.\] These are the quadratic characters for \(\mathbb Q(\sqrt2)\) and \(\mathbb Q(\sqrt{-2})\), both of conductor eight.</p>
+<div id="prop-first" class="proposition">
+<p><strong>Proposition 2</strong> (Explicit first-kind arithmetic action).  <em>For \(c=\pm2\), the arithmetic group consists of all \[(v,\pi,u)\in C_r^n\times S_n\times(\mathbb Z/r\mathbb Z)^\times,\] except that when \(8\mid r\) and \(2\mid h\) one imposes the single condition <span id="eq-conductor8"></span>\[\boxed{(-1)^{\sum_i v_i}=\chi_c(u).}
+\tag{5.4}\] The action is again \((i,j)\mapsto(\pi(i),uj+v_i)\). The constant field is \(\mathbb Q(\zeta_r,c^{1/h})\) and its degree is \[[K:\mathbb Q]=
+ \begin{cases}
+  h\varphi(r)/2,&amp;8\mid r\text{ and }2\mid h,\\
+  h\varphi(r),&amp;\text{otherwise}.
+ \end{cases}
+\tag{5.5}\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(K_0=\mathbb Q(\zeta_r)\). If \(d\mid r\) and \(2\) has a \(d\)th root in \(K_0\), then its positive real \(d\)th root lies there, since \(\mu_d\subset
+K_0\). Its field is an abelian, hence normal, extension of \(\mathbb Q\). But \(X^d-2\) is Eisenstein at two. For \(d&gt;2\) its real root has a nonreal conjugate, contradicting normality of that real field. Thus \(d\le2\).</p>
+<p>The same conclusion holds for \(-2\). An odd prime divisor of \(d\) would give an odd prime root of \(2\) in \(K_0\) by changing sign. If \(4\mid d\), a fourth root \(\delta\) of \(-2\) lies in \(K_0\). Then \(i\in K_0\) and \(\delta^2=\pm\sqrt{-2}\) imply \(\sqrt2\in K_0\), and hence \(\zeta_8=(1+i)/\sqrt2\in K_0\). Multiplying \(\delta\) by a suitable power of \(\zeta_8\) gives the positive fourth root of \(2\) in \(K_0\), a contradiction. Therefore again \(d\le2\).</p>
+<p>For a field containing \(\mu_h\), Kummer theory says that the degree of \(K_0(c^{1/h})/K_0\) is \(h/d\), where \(d\) is the largest divisor of \(h\) for which \(c\) is a \(d\)th power in \(K_0\). Indeed, if that extension has degree \(e\), its cyclic Galois action fixes \((c^{1/h})^e\), so \(c\) is an \((h/e)\)th power in \(K_0\); the converse degree inequality follows by factoring \(X^h-c\) after extracting a \(d\)th root in \(K_0\). Here \(d=2\) exactly when \(h\) is even and \(\sqrt c\in K_0\), equivalently \(8\mid r\); otherwise \(d=1\). The last equivalence is the usual conductor criterion for these two quadratic cyclotomic fields, or follows from their displayed primitive characters modulo eight.</p>
+<p>In the exceptional case choose \(\eta\) so that \(\eta^{h/2}=\sqrt c\). A map \[\zeta_r\mapsto\zeta_r^u,\qquad
+ \eta\mapsto\zeta_h^b\eta\] preserves that relation precisely when \((-1)^b=\chi_c(u)\). This gives all automorphisms by the degree calculation. Outside that case every \(b\in\mathbb Z/h\mathbb Z\) is possible. Substituting \(b=\sum v_i\pmod h\) in <a href="adjacent-pencil-power-method.html#eq-arithmetic-action">(1.3)</a> proves the proposition. ◻</p>
+</div>
+<h2 id="seed-proof">Proof of every symmetric seed</h2>
+<p>For \(n\ge1\), the four kinds are exactly \(2^n\) times the monic Jacobi polynomial at \(Y/2\), with the following fixed parameters: \[\begin{array}{c|c|c}
+ P&amp;\alpha&amp;\beta\\\hline
+ D&amp;-1/2&amp;-1/2\\ E&amp;1/2&amp;1/2\\ V&amp;-1/2&amp;1/2\\ W&amp;1/2&amp;-1/2.
+ \end{array}\] The finite trigonometric or Jacobi definitions prove these identities. For \(n\ge2\), both adjacent degrees are positive, so the equation \(P_n(Y)-tP_{n-1}(Y)=0\) is the corresponding monic Jacobi seed after \(Y\mapsto Y/2\), \(t\mapsto t/2\). The <a href="adjacent-jacobi-power-groups.html#seed-proof">Jacobi seed proof</a> therefore establishes group \(S_n\), simple zero and pole fibers, and one simple critical point above each branch value. The <a href="adjacent-pencil-power-method.html#thm-general">common power theorem</a> then proves every complex shift and both powers. The exceptional normalization \(D_0=2\) is handled directly in degree one below.</p>
+<h2 id="degree-one">Every degree-one shift</h2>
+<p>Write \(P_1(Y)=Y-b_P\), \(P_0=q_P\), where \[\begin{array}{c|rrrr}P&amp;D&amp;E&amp;V&amp;W\\\hline
+ b_P&amp;0&amp;0&amp;1&amp;-1\\q_P&amp;2&amp;1&amp;1&amp;1.
+ \end{array}\] The polynomial is \(X^r+a-b_P-q_PT^s\). If \(a\ne b_P\), its simple nonzero parameter zeros give geometric group \(C_r\), geometric irreducibility and exact constants \(k(\zeta_r)\). The arithmetic group contains every translation and every multiplier in the cyclotomic image. If \(a=b_P\), put \(h=\gcd(r,s)\). Its geometric factorization is \[X^r-q_PT^s=\prod_{\gamma^h=q_P}
+       (X^{r/h}-\gamma T^{s/h}).\] Every factor is irreducible by the coprimality of \(r/h,s/h\). The geometric group is \(C_{r/h}\) on \(h\) orbits. Its exact constants are \(k(\zeta_r,q_P^{1/h})\), and the arithmetic action is the <a href="adjacent-pencil-power-method.html#thm-arithmetic">common norm action</a> with \(n=1\). Over \(\mathbb Q(T)\), the \(D\) boundary \(X^r-2T^s\) is irreducible: \(X^h-2\) is Eisenstein and its roots give a single orbit of the geometric factors. In each other kind the complete rational factorization is \[X^r-T^s=\prod_{e\mid h}T^{(s/h)\varphi(e)}
+       \Phi_e(X^{r/h}/T^{s/h}),\] and every displayed factor is irreducible. A factor root recovers its primitive \(e\)-th root of unity; the residual binomial degree is \(r/h\), giving total degree \((r/h)\varphi(e)\).</p>
+<h3 id="small-examples-that-distinguish-geometry-from-arithmetic">Small examples that distinguish geometry from arithmetic</h3>
+<p>The second-kind example \(n=2\), \(r=2\) is \[E_2(X^2)-T^sE_1(X^2)=X^4-T^sX^2-1.\] For every \(s\ge1\) its geometric group is \(C_2\times C_2\), whereas its arithmetic group over \(\mathbb Q(T)\) is the dihedral group of order eight. Its exact constant field is \(\mathbb Q(i)\).</p>
+<p>For \(n=3\), \(r=s=2\), the second-kind polynomial is \[X^6-T^2X^4-2X^2+T^2.\] Its geometric group is \(C_2^2\rtimes S_3\cong S_4\) in its six-point action, while its arithmetic group has order \(48\) and constant field \(\mathbb Q(i)\). For the first kind at the same parameters, \[X^6-T^2X^4-3X^2+2T^2,\] the geometric group is again \(S_4\) in degree six and the constant field is \(\mathbb Q(\sqrt{-2})\); the arithmetic group again has order \(48\).</p>
+<h2 id="references">Sources and scope</h2>
+<p>The parameter \(T\) is indeterminate throughout. The statements classify function-field Galois groups and do not assert the same group after every numerical specialization. The classical orthogonality and differential identities are established literature; the additional calculation determines the full actions after every shift and both powers in the stated ranges. No historical-priority claim is made from a literature search alone.</p>
+<ul>
+<li><p>NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.3">Section 18.3</a> (definitions and orthogonality), <a href="https://dlmf.nist.gov/18.5">Section 18.5</a> (finite representations), and <a href="https://dlmf.nist.gov/18.9">Section 18.9</a> (recurrences and derivatives).</p></li>
+<li><p>H. W. Lenstra, <em>Galois Groups of Radical Extensions</em>, <a href="https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf">Theorem 1.1</a>, for Kummer duality. The relation module needed here is calculated in the proof.</p></li>
+<li><p>M. Sawa and Y. Uchida, <em>Discriminants of classical quasi-orthogonal polynomials with application to Diophantine equations</em>, Journal of the Mathematical Society of Japan 71 (2019), 831–860, <a href="https://doi.org/10.2969/jmsj/79877987">doi:10.2969/jmsj/79877987</a>. This is predecessor work on adjacent classical discriminants; the seed and power-group arguments used here are displayed explicitly.</p></li>
+<li><p>K.-H. Nguyen-Dang, Polynomial Arithmetic Atlas, <a href="adjacent-chebyshev-actions.html">Adjacent Chebyshev actions</a>, for the earlier generic Chebyshev seed result, and <a href="one-moving-graph-potential.html">One moving graph potential</a>, for the earlier linear-pencil irreducibility framework.</p></li>
+</ul>
+<p>K. Dilcher and K. B. Stolarsky, <em>Resultants and discriminants of Chebyshev and related polynomials</em>, Transactions of the American Mathematical Society 357 (2005), 965–981, is further predecessor work on these discriminants. The complete radical actions here use the explicit proof above.</p>
+<aside class="named-scope-note"><p><strong>Read the related families.</strong> <a href="adjacent-pencil-power-method.html">Adjacent polynomial pencils: the common power theorem</a> · <a href="adjacent-hermite-power-groups.html">Adjacent Hermite polynomials: every shift and both powers</a> · <a href="adjacent-laguerre-power-groups.html">Adjacent Laguerre polynomials: every shift and both powers</a> · <a href="adjacent-jacobi-power-groups.html">Adjacent Jacobi polynomials: every shift and both powers</a></p></aside>

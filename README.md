@@ -18,9 +18,10 @@ their coefficient fields, exceptional cases and source attribution.
 | [Galois review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/group-audit.html) | The historical unresolved-group inventory compared with the current catalogue. |
 | [Methods](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html) | Proof techniques, dependencies and attributed constructions. |
 
-The directory starts with compact subject blocks. Related-family groups lead
-to individual guides and exact scopes. The results overview follows the same
-organization and shows theorem titles before the detailed statements.
+Subjects open into related-family collections, then individual families and
+their exact scopes. The compact subject grid keeps the initial page short.
+The results overview uses the same organization and previews theorem titles
+before their detailed statements.
 Search opens the matching subject and family. Direct links to a scope open its
 containing sections. Native disclosure controls also work without JavaScript.
 Family guides remain the canonical place for full statements, smaller cases
@@ -28,9 +29,18 @@ and unresolved questions.
 
 ## Reviewed edition · 13 December 2026
 
+The [completion and organization review](literature/reviews/2026-12-13-completions-family-edition.md)
+adds complete arithmetic power groups for coefficient-two and coefficient-three
+Chebyshev families, all shifted adjacent Hermite/Laguerre/Jacobi/Chebyshev
+pencils, 2,198 complete Meixner shapes, and seven fixed-prime Yamamura degree
+classes. Nine proof pages separate the four adjacent families from their shared
+Kummer argument. The highlights are grouped by related families and select
+complete factorization and group results in substantial stated scopes.
+
 Six further complete scopes are recorded in the
 [Galois completion review](literature/reviews/2026-12-13-galois-completion.md):
-Perron trinomials with coefficient valuation three; normalized cyclic Laguerre
+Perron trinomials with coefficient valuation three and the stated
+coefficient-sixteen degree classes; normalized cyclic Laguerre
 parameter covers; zero-base big q-Hermite shifts and powers; and central
 potentials on even and odd paths. The proofs give the exact groups in every
 stated degree, including the quaternionic Laguerre octics and all exceptional
@@ -45,7 +55,10 @@ and [Galois Volume III](literature/reviews/2026-12-13-galois-iii.md).
 | Family | Principal scope of this edition |
 | --- | --- |
 | [Signed and weighted divisors](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/signed-divisor.html) | Odd prime steps, coprime signed squarefree weights and every power, with exact discriminant and cyclotomic conditions. |
-| [Meixner](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/meixner.html) | Stated complex shifts and parameter powers, and the complete classification at six integral shapes. |
+| [Meixner](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/meixner.html) | Every degree, shift and both powers at 2,198 rational shapes, including integers 1–1310; expanded complete ranges for arbitrary positive shapes. |
+| [Chebyshev](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/chebyshev.html) | Coefficient-two even residuals and coefficient-three all-degree powers over the rationals; adjacent pencils of all four kinds over function fields. |
+| Adjacent Hermite, Laguerre and Jacobi | Every complex shift and both powers, with fixed shapes in the stated orthogonality ranges, explicit constants and the separate linear boundary. |
+| [Yamamura](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/yamamura.html) | Seven fixed-prime degree classes with unbounded cofactors; the all-degree conjecture remains open. |
 | [Continuous dual Hahn](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/continuous-dual-hahn.html) | Rational parameter-sum lines, balanced lines and exact exceptions, distinct from the discrete Hahn family. |
 | [Wilson](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/wilson.html) | Positive fixed shapes, coordinate powers, shifts and specified polynomial substitutions. |
 | Basic hypergeometric families | Wall, q-Charlier, q-Laguerre, little q-Jacobi and q-Hahn at fixed positive bases in the stated ranges. |

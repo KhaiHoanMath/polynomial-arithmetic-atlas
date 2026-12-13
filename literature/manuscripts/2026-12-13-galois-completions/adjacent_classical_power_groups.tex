@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Adjacent classical orthogonal polynomials:\\
+all shifts, coordinate powers, and parameter powers}
+\author{Research proof prepared for the Polynomial Arithmetic Atlas}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For adjacent monic Hermite, Laguerre, and Jacobi polynomials in their positive
+orthogonality ranges, we determine the geometric Galois group after every
+complex spectral shift and every positive coordinate and parameter power.
+The answer is a cyclic wreath product, with exactly one possible norm
+congruence. Its index is either one, the coordinate exponent, or the greatest
+common divisor of the two exponents. We also determine the arithmetic
+constant field and the full arithmetic permutation action. For the four
+Chebyshev families at zero spectral shift, the arithmetic groups are given
+by explicit congruences involving only roots of unity and the two quadratic
+characters of conductor eight. The proof computes the entire Kummer relation
+module before parameter base change; it does not infer independence from
+valuation data multiplied by the parameter exponent. All statements concern
+function fields in a transcendental parameter, not all numerical
+specializations of that parameter.
+\end{abstract}
+
+\section{The general three-case theorem}
+
+Write $C_r=\Z/r\Z$ additively. For $h\mid r$ and $n\ge1$, set
+\[
+ N_{r,n}(h)=\left\{(v_1,\ldots,v_n)\in C_r^n:
+                  \sum_{i=1}^n v_i\equiv0\pmod h\right\},
+ \qquad W_{r,n}(h)=N_{r,n}(h)\rtimes S_n.
+\]
+The action is the usual action on $n$ blocks of size $r$. Thus
+$W_{r,n}(1)=C_r\wr S_n$, and
+\[
+ |W_{r,n}(h)|=\frac{r^n n!}{h}.
+\]
+No assertion that this action is primitive is intended.
+
+\begin{theorem}[All shifts and both powers]\label{thm:general}
+Let $f,g\in\C[Y]$ be coprime, with $f$ monic of degree $n\ge2$ and
+$\deg g=n-1$. Assume that $f$ and $g$ have only simple roots and that
+$f(Y)-t g(Y)$ has Galois group $S_n$ over $\C(t)$. For every $a\in\C$
+and every $r,s\ge1$, the polynomial
+\[
+ F_{a,r,s}(X,T)=f(a+X^r)-T^s g(a+X^r)
+\]
+is irreducible over $\C(T)$. Its exact permutation Galois group is
+$W_{r,n}(h)$, where
+\[
+\boxed{
+ h=\begin{cases}
+  1,& f(a)g(a)\ne0,\\
+  \gcd(r,s),& f(a)=0,\\
+  r,&g(a)=0.
+ \end{cases}}
+\tag{1.1}\label{eq:trichotomy}
+\]
+The cases are disjoint and exhaustive because $f,g$ are coprime.
+\end{theorem}
+
+The theorem includes exceptional shifts at every root of either adjacent
+polynomial. In particular it is stronger than a statement valid outside a
+finite set of shifts.
+
+\subsection{Arithmetic constants and the full action}
+
+Let $k\subseteq\C$ be a field containing $a$ and all coefficients of $f,g$.
+For the first case of \eqref{eq:trichotomy}, put $K=k(\zeta_r)$.
+For the second and third cases put, respectively,
+\[
+ c=(-1)^{n+1}g(a),\quad h=\gcd(r,s),
+ \qquad\text{or}\qquad
+ c=(-1)^n f(a),\quad h=r,
+\]
+and define
+\[
+ K=k(\zeta_r,\eta),\qquad \eta^h=c.
+\tag{1.2}\label{eq:constants}
+\]
+Because $h\mid r$, this is a normal radical extension of $k$; the choice of
+$\eta$ does not change $K$.
+
+\begin{theorem}[Arithmetic permutation action]\label{thm:arithmetic}
+The algebraic closure of $k$ in the splitting field of $F_{a,r,s}$ over
+$k(T)$ is exactly $K$ above. In the first case the Galois group consists of
+all triples
+\[
+ (v,\pi,\sigma)\in C_r^n\times S_n\times\Gal(K/k).
+\]
+In the other two cases, define $b(\sigma)\in\Z/h\Z$ by
+\[
+ \sigma(\eta)=\zeta_h^{b(\sigma)}\eta,
+ \qquad\zeta_h=\zeta_r^{r/h}.
+\]
+The Galois group consists of exactly the triples
+\[
+\boxed{(v,\pi,\sigma),\qquad
+ \sum_i v_i\equiv b(\sigma)\pmod h.}
+\tag{1.3}\label{eq:arithmetic-action}
+\]
+If $\sigma(\zeta_r)=\zeta_r^{u(\sigma)}$, the action on the roots,
+labelled as $\zeta_r^j z_i$ with $z_i^r=y_i-a$, is
+\[
+ (i,j)\longmapsto \bigl(\pi(i),u(\sigma)j+v_i\bigr).
+\tag{1.4}\label{eq:root-action}
+\]
+Here $y_1,\ldots,y_n$ are the roots of $f(Y)-T^s g(Y)$.
+The total group order is
+\[
+ [K:k]\frac{r^n n!}{h},
+\]
+with $h=1$ in the first case.
+\end{theorem}
+
+Thus the only arithmetic constant calculation is the displayed single
+binomial radical extension. There are no unknown multiplicative relations
+among the spectral roots. Section~\ref{sec:explicit} makes this constant
+calculation completely explicit for the unshifted Chebyshev families.
+
+\section{Proof of the three-case theorem}
+
+\subsection{All Kummer relations before parameter powers}
+
+Let $L/\C(t)$ be the splitting field of $f(Y)-t g(Y)$, with roots
+$y_1,\ldots,y_n$, and write $w_i=y_i-a$. Let $M=L(z_1,\ldots,z_n)$,
+where $z_i^r=w_i$. The field $M$ is the splitting field of
+$f(a+X^r)-t g(a+X^r)$.
+
+The rational map $t=f(Y)/g(Y)$ has $n$ simple poles: the $n-1$ simple roots
+of $g$, and infinity. Its fiber above $t=0$ consists of the simple roots
+of $f$. Hence the root cover, and therefore its Galois closure $L$, is
+unramified above both $0$ and infinity. Over a point of $L$ above infinity,
+exactly one root has a simple pole, and each other root tends to a distinct
+root of $g$. These assertions follow either by the local inverse function
+theorem or by Hensel lifting in $\C((1/t))$.
+
+Suppose first that $g(a)\ne0$. At any point of $L$ above infinity where
+$y_i$ has its pole, the valuation vector of $(w_1,\ldots,w_n)$ is
+$-e_i$. Every index occurs, by the $S_n$ action. If
+\[
+ \prod_i w_i^{e_i'}\in L^{\times r},
+ \qquad e_i'\in\Z,
+\]
+these valuations force $e_i'\equiv0\pmod r$ for every $i$. Kummer theory
+therefore gives
+\[
+ \Gal(M/L)=C_r^n.
+\tag{2.1}\label{eq:full-kummer}
+\]
+The permutation group over $\C(t)$ embeds in $C_r^n\rtimes S_n$ and has
+the full possible order $r^n n!$. It is consequently that whole wreath
+product. This applies both when $f(a)=0$ and when $f(a)g(a)\ne0$.
+
+Suppose instead that $g(a)=0$. At a point above infinity, one root tends
+to $a$ with a simple zero of $w_i$, and a different root has a simple pole.
+The valuation vector is $e_i-e_j$. Since $S_n$ is doubly transitive, every
+ordered pair $i\ne j$ occurs. An $r$th-power relation therefore forces
+all exponents to be congruent modulo $r$. Conversely
+\[
+ \prod_i w_i=(-1)^n\bigl(f(a)-t g(a)\bigr)=(-1)^n f(a)=c
+\tag{2.2}\label{eq:constant-norm}
+\]
+is a nonzero constant, hence an $r$th power in $\C$. The full relation
+module in $(\Z/r\Z)^n$ is exactly the diagonal subgroup. Kummer theory
+gives
+\[
+ \Gal(M/L)=\left\{v\in C_r^n:\sum_i v_i=0\right\}.
+\tag{2.3}\label{eq:augmentation-kummer}
+\]
+Choose $z_i$ so that their product is a fixed $r$th root of $c$ in $\C$.
+Every automorphism then has $\sum v_i=0$, so the ambient upper bound has
+the same order as \eqref{eq:augmentation-kummer} times $n!$. Therefore
+\[
+ \Gal(M/\C(t))=W_{r,n}(r).
+\]
+This argument proves the relation module for every composite $r$ directly;
+no prime-by-prime saturation assumption is used. The Kummer input is the
+standard perfect pairing between the radical Galois group and the subgroup
+of $L^\times/L^{\times r}$ generated by the $w_i$; see
+\cite[Theorem 1.1]{Lenstra}.
+
+\subsection{The intersection with the parameter-power extension}
+
+Now put $t=T^s$. The required splitting field over $\C(T)$ is
+$M\C(T)$, and its group is determined by
+$M\cap\C(T)$ inside an algebraic closure of $\C(t)$.
+
+If $f(a)\ne0$, the polynomial $f(a+X^r)$ has distinct nonzero roots.
+Indeed the roots of $f$ are simple and none equals $a$. Thus $M$ is
+unramified above $t=0$. Every nontrivial intermediate extension of the
+cyclic extension $\C(T)/\C(t)$ is ramified at $0$. It follows that
+\[
+ M\cap\C(T)=\C(t).
+\tag{2.4}
+\]
+This proves the first and third cases of \eqref{eq:trichotomy} for every
+$s$, including the case $n=2$.
+
+Suppose $f(a)=0$. By \eqref{eq:full-kummer}, the group before base change
+is $W=C_r^n\rtimes S_n$. Set $u=\prod_i z_i$. Then
+\[
+ u^r=\prod_i(y_i-a)=(-1)^{n+1}g(a)t=ct.
+\tag{2.5}\label{eq:moving-norm}
+\]
+The sum homomorphism $W\to C_r$ has fixed field $\C(u)$, which is
+$\C(t^{1/r})$ after multiplication by a constant.
+
+For $n\ge2$ the abelianization is
+\[
+ W^{\mathrm{ab}}=C_r\times C_2,
+\tag{2.6}\label{eq:abelianization}
+\]
+with coordinates the sum of the rotations and the sign of the block
+permutation. To check this, commutators with transpositions generate all
+$e_i-e_j$ in $C_r^n$, and $S_n^{\mathrm{ab}}=C_2$ (also for $n=2$).
+
+The sign extension of $L/\C(t)$ is nontrivial and unramified at $0$ and
+infinity. It must ramify at some other finite point: a nontrivial cover
+of $\mathbb P^1_\C$ cannot be unramified everywhere. At an inertia element
+whose image in $S_n$ is odd, the sum coordinate is zero, because the norm
+extension \eqref{eq:moving-norm} is unramified at this nonzero finite
+point. Every abelian quotient of $W$ unramified away from $0,\infty$
+therefore kills the sign factor in \eqref{eq:abelianization}. It factors
+through the sum map. Consequently every cyclic subextension of $M$
+ramified only at $0,\infty$ lies in $\C(t^{1/r})$.
+
+The intersection with $\C(T)=\C(t^{1/s})$ is therefore exactly
+\[
+ M\cap\C(T)=\C(t^{1/\gcd(r,s)}).
+\tag{2.7}\label{eq:intersection}
+\]
+The Galois group after base change is the preimage of
+$\gcd(r,s)C_r$, namely $W_{r,n}(\gcd(r,s))$.
+
+This order-of-operations point is essential. After $t=T^s$, the elementary
+zero and pole valuations can all be divisible by $s$; those valuations
+alone would not determine the Kummer relation module.
+
+Finally $W_{r,n}(h)$ is transitive on its $nr$ letters for every $n\ge2$.
+The group $S_n$ moves between blocks, and within any one block arbitrary
+rotation is possible by compensating with the opposite rotation in a
+second block. This proves irreducibility and completes the proof of
+Theorem~\ref{thm:general}.
+
+\subsection{Proof of the arithmetic statement}
+
+Let $E/k(T)$ be the arithmetic splitting field. Ratios of the $r$ roots in
+one block show that $\zeta_r\in E$ (the assertion is tautological for
+$r=1$). In the constant-norm case, $\prod_i z_i$ is an $r$th root of $c$.
+In the moving-norm case with $h=\gcd(r,s)$,
+\[
+ \eta=\frac{(\prod_i z_i)^{r/h}}{T^{s/h}}
+ \quad\text{satisfies}\quad\eta^h=c.
+\tag{2.8}\label{eq:eta}
+\]
+Thus in all cases the field $K$ of \eqref{eq:constants} lies in $E$ and
+consists of constants.
+
+Over $K(T)$, any automorphism has the root action
+\eqref{eq:root-action} with $u=1$. The product relations force
+$\sum_i v_i=0\pmod h$ in the two norm cases, and impose no restriction
+in the first case. Hence
+\[
+ [E:K(T)]\le\frac{r^n n!}{h}.
+\]
+The geometric group proved above has precisely this order, so equality
+holds. Moreover equality shows that $E/K(T)$ has no further algebraic
+constants. Therefore $E\cap\overline{k}=K$.
+
+Restriction onto the normal constant extension $K/k$ is surjective.
+For a fixed $\sigma\in\Gal(K/k)$, the product relation is exactly
+\eqref{eq:arithmetic-action}. There are $r^n n!/h$ triples satisfying it,
+which equals the size of the corresponding fiber of the restriction map.
+Thus every displayed triple occurs. This proves
+Theorem~\ref{thm:arithmetic}, including the entire permutation action.
+
+\section{Adjacent Hermite, Laguerre, and Jacobi polynomials}
+
+We next verify every hypothesis of Theorem~\ref{thm:general} uniformly.
+Use the following monic normalizations:
+\begin{itemize}
+\item $H_n(Y)=\operatorname{He}_n(Y)$, the probabilists' Hermite polynomial;
+\item $L_n^{[\alpha]}(Y)=(-1)^n n!L_n^{(\alpha)}(Y)$, where $\alpha>-1$;
+\item $J_n^{[\alpha,\beta]}(Y)=P_n^{(\alpha,\beta)}(Y)/\ell_n$, where
+ $\alpha,\beta>-1$ and $\ell_n=2^{-n}\binom{2n+\alpha+\beta}{n}$.
+\end{itemize}
+Classical orthogonality implies that each polynomial has simple real roots
+and that consecutive polynomials are coprime. These facts also follow from
+the usual symmetric tridiagonal realization with positive off-diagonal
+entries. The formulas and normalizations are standard; see
+\cite{DLMF,SawaUchida}.
+
+\begin{lemma}[The complete adjacent seed groups]\label{lem:seeds}
+For each of these three families, each allowed fixed real shape, and each
+$n\ge2$, the polynomial
+\[
+ P_n(Y)-tP_{n-1}(Y)
+\]
+has arithmetic and geometric Galois group $S_n$ over its coefficient field
+and over $\C(t)$ respectively. Its rational map has $2n-2$ distinct finite
+branch values, each containing one double root and otherwise simple roots.
+Neither $0$ nor infinity is a branch value.
+\end{lemma}
+
+\begin{proof}
+Write $f=P_n$, $g=P_{n-1}$ and $R=f-tg$. Coprimality gives irreducibility
+over $\C(t)$ by the linear-parameter form. The simple roots of $f,g$ and
+the difference of one in their degrees make $0$ and infinity unramified.
+We prove the assertion about every other fiber using exact differential
+identities; interlacing by itself would not imply it.
+
+For Hermite,
+\[
+ f'=ng,\qquad g'=Yg-f,
+\]
+and therefore
+\[
+ R'=tR+(n+t^2-tY)g.
+\tag{3.1}\label{eq:hermite-critical}
+\]
+A multiple root cannot occur at $t=0$, since $f$ is simple. For $t\ne0$
+its coordinate is uniquely determined by $n+t^2-tY=0$. Differentiating
+\eqref{eq:hermite-critical} at a multiple root gives $R''=-tg\ne0$.
+Thus there is at most one multiple root and it is double.
+
+For monic Laguerre,
+\[
+ Yf'=nf+n(n+\alpha)g,\qquad
+ Yg'=(Y-n-\alpha)g-f,
+\]
+so
+\[
+ YR'=(n+t)R+
+ \bigl((t+n)(t+n+\alpha)-tY\bigr)g.
+\tag{3.2}\label{eq:laguerre-critical}
+\]
+At $Y=0$ a root occurs only at $t=-(n+\alpha)$. It is simple, since
+\[
+ \frac{f'(0)}{f(0)}-\frac{g'(0)}{g(0)}
+ =-\frac1{\alpha+1}\ne0.
+\tag{3.3}
+\]
+Away from $Y=0$, the critical coordinate for $t\ne0$ is unique, and
+differentiation of \eqref{eq:laguerre-critical} gives
+$YR''=-tg\ne0$. Again $t=0$ gives the simple polynomial $f$.
+
+For monic Jacobi, put $q=\alpha+\beta$, $d=\alpha-\beta$ and
+\[
+ C_n=\frac{4n(n+q)(n+\alpha)(n+\beta)}
+ {(2n+q)^2(2n+q-1)}>0.
+\]
+For $n\ge2$ all denominators are nonzero in the stated range. The paired
+identities are
+\begin{align*}
+ (1-Y^2)f'&=
+ \left(-nY+\frac{nd}{2n+q}\right)f+C_ng,\\
+ (1-Y^2)g'&=
+ \left((n+q)Y+\frac{(n+q)d}{2n+q}\right)g-(2n+q-1)f.
+\end{align*}
+Consequently
+\begin{align}
+ (1-Y^2)R'={}&
+ \left(-nY+\frac{nd}{2n+q}+(2n+q-1)t\right)R
+ \nonumber\\
+ &+\left(-(2n+q)tY+(2n+q-1)t^2
+             -\frac{qd}{2n+q}t+C_n\right)g.
+\tag{3.4}\label{eq:jacobi-critical}
+\end{align}
+At the two endpoints the logarithmic-derivative differences are
+\[
+ \frac{f'(1)}{f(1)}-\frac{g'(1)}{g(1)}
+   =\frac{2n+q}{2(\alpha+1)},\qquad
+ \frac{f'(-1)}{f(-1)}-\frac{g'(-1)}{g(-1)}
+   =-\frac{2n+q}{2(\beta+1)}.
+\tag{3.5}
+\]
+They are nonzero, and the endpoint values of $f,g$ are nonzero. Thus a
+root at either endpoint is always simple. Away from the endpoints,
+\eqref{eq:jacobi-critical} determines the critical coordinate uniquely
+for every $t\ne0$, because its coefficient of $Y$ is $-(2n+q)t\ne0$.
+At that root, differentiation gives
+\[
+ (1-Y^2)R''=-(2n+q)t g\ne0.
+\]
+For $t=0$, $f$ is simple. This includes all exceptional possibilities
+where the coordinate-linear coefficient could vanish.
+
+In all three cases a branch fiber therefore contains exactly one simple
+ramification point. Its inertia permutation is a transposition. The
+connected cover is generated by its finite inertia groups, since the
+projective line has no nontrivial unramified cover. A transitive group
+generated by transpositions is $S_n$. Riemann--Hurwitz counts $2n-2$
+simple branch values. The arithmetic group is contained in $S_n$ and
+contains the geometric $S_n$, so it is also $S_n$.
+\end{proof}
+
+\begin{corollary}[Complete classical families]\label{cor:classical}
+Fix any allowed real shape for one of the three monic classical families.
+For every $n\ge2$, every $a\in\C$, and every $r,s\ge1$, the polynomial
+\[
+ P_n(a+X^r)-T^sP_{n-1}(a+X^r)
+\]
+is irreducible over $\C(T)$ and has the exact group
+$W_{r,n}(h)$ of \eqref{eq:trichotomy}. Over any coefficient field
+$k\subseteq\C$ containing the shapes and $a$, its exact constant field
+and arithmetic group are those of Theorem~\ref{thm:arithmetic}.
+\end{corollary}
+
+For example, $a=0$ is not a root of either Laguerre polynomial when
+$\alpha>-1$. Thus every unshifted adjacent Laguerre family has
+$C_r\wr S_n$ for all $r,s$. For rational $\alpha>-1$, its arithmetic
+group over $\Q(T)$ is
+\[
+ C_r^n\rtimes\bigl(S_n\times(\Z/r\Z)^\times\bigr),
+\]
+where the unit group acts diagonally on $C_r^n$. There is no restriction
+on the two positive exponents.
+
+For probabilists' Hermite at $a=0$, the norm-index is $r$ for even $n$
+and $\gcd(r,s)$ for odd $n$. The respective constants are
+\[
+ c=(-1)^{n/2}(n-1)!!,\qquad
+ c=(-1)^{(n-1)/2}(n-2)!!.
+\]
+These constants must be retained for the arithmetic action.
+
+\section{The four Chebyshev families}
+
+Define $D,E,V,W$ by $P_{j+1}=YP_j-P_{j-1}$, with
+\[
+\begin{array}{c|rrrr}
+ P&D&E&V&W\\ \hline
+ P_0&2&1&1&1\\
+ P_1&Y&Y&Y-1&Y+1.
+\end{array}
+\]
+Thus $D_n(Y)=2T_n(Y/2)$, $E_n(Y)=U_n(Y/2)$, and the last two are the
+standard third and fourth Chebyshev kinds at $Y/2$.
+For $n\ge2$ these are precisely the corresponding monic Jacobi systems
+after rescaling the spectral variable; consequently their adjacent seeds
+have group $S_n$. The generic seed statement is also already proved in
+the Atlas's adjacent-Chebyshev note, Section 5.1 \cite{AtlasAdjacent}.
+The additions here concern all shifts and both powers, not the seed claim.
+
+\begin{corollary}[Every shift and both powers for four Chebyshev kinds]
+For $P\in\{D,E,V,W\}$, every $n\ge2$, $a\in\C$ and $r,s\ge1$, the
+polynomial
+\[
+ P_n(a+X^r)-T^sP_{n-1}(a+X^r)
+\]
+is irreducible and has the complete geometric and arithmetic actions of
+Theorems~\ref{thm:general} and \ref{thm:arithmetic}.
+\end{corollary}
+
+At $a=0$ the complete geometric answer is especially short:
+\[
+\boxed{
+\begin{array}{c|c|c}
+ P&\text{degree parity}&G_{\rm geom}\\ \hline
+ V,W&\text{all }n&C_r\wr S_n\\
+ D,E&n\text{ even}&W_{r,n}(r)\\
+ D,E&n\text{ odd}&W_{r,n}(\gcd(r,s)).
+\end{array}}
+\tag{4.1}
+\]
+The constants $c$ in the two lower rows are respectively
+\[
+\begin{array}{c|cc}
+ &n\text{ even}&n\text{ odd}\\ \hline
+ D&2(-1)^{n/2}&2(-1)^{(n-1)/2}\\
+ E&(-1)^{n/2}&(-1)^{(n-1)/2}.
+\end{array}
+\tag{4.2}\label{eq:cheb-constants}
+\]
+
+\section{Explicit arithmetic Chebyshev groups}\label{sec:explicit}
+
+Here the base is $\Q(T)$ and $a=0$. For $V,W$, the constant field is
+$\Q(\zeta_r)$ and the group is always
+\[
+ C_r^n\rtimes\bigl(S_n\times(\Z/r\Z)^\times\bigr).
+\tag{5.1}
+\]
+For $D,E$, set $h=r$ if $n$ is even and $h=\gcd(r,s)$ if $n$ is odd.
+Take $c$ from \eqref{eq:cheb-constants}.
+
+\subsection{The second kind: $c=1$ or $c=-1$}
+
+If $c=1$, the constant field is $\Q(\zeta_r)$. The arithmetic group is
+\[
+\boxed{\{(v,\pi,u):v\in C_r^n,\ \pi\in S_n,
+ u\in(\Z/r\Z)^\times,\ \sum v_i\equiv0\pmod h\}.}
+\tag{5.2}
+\]
+If $c=-1$, put $m=\lcm(r,2h)$. The constant field is $\Q(\zeta_m)$.
+The arithmetic group is the following explicit group of permutations:
+\[
+\boxed{\left\{(v,\pi,u):
+ v\in C_r^n,\ \pi\in S_n,\ u\in(\Z/m\Z)^\times,
+ \ \sum v_i\equiv\frac{u-1}{2}\pmod h\right\}.}
+\tag{5.3}\label{eq:cminusone}
+\]
+Its root action is $(i,j)\mapsto(\pi(i),uj+v_i)$, reducing $u$ modulo
+$r$ there. The integer $(u-1)/2$ is well defined modulo $h$ because
+$2h\mid m$ and every unit modulo $m$ is odd. For $h=1$ this expression
+is interpreted modulo one and is vacuous. Formula
+\eqref{eq:cminusone} is faithful even if $m=2r$: whenever two units
+modulo $m$ lift the same multiplier modulo $r$, they are distinguished
+by the sum condition. These formulas follow by choosing $\eta=1$ when $c=1$ and
+$\eta=\zeta_{2h}$ when $c=-1$ in Theorem~\ref{thm:arithmetic}.
+
+\subsection{The first kind: $c=2$ or $c=-2$}
+
+For odd $u$ define
+\[
+ \chi_2(u)=(-1)^{(u^2-1)/8},\qquad
+ \chi_{-2}(u)=(-1)^{(u^2-1)/8+(u-1)/2}.
+\]
+These are the quadratic characters for $\Q(\sqrt2)$ and
+$\Q(\sqrt{-2})$, both of conductor eight.
+
+\begin{proposition}[Explicit first-kind arithmetic action]\label{prop:first}
+For $c=\pm2$, the arithmetic group consists of all
+\[
+ (v,\pi,u)\in C_r^n\times S_n\times(\Z/r\Z)^\times,
+\]
+except that when $8\mid r$ and $2\mid h$ one imposes the single condition
+\[
+\boxed{(-1)^{\sum_i v_i}=\chi_c(u).}
+\tag{5.4}\label{eq:conductor8}
+\]
+The action is again $(i,j)\mapsto(\pi(i),uj+v_i)$. The constant field
+is $\Q(\zeta_r,c^{1/h})$ and its degree is
+\[
+ [K:\Q]=
+ \begin{cases}
+  h\varphi(r)/2,&8\mid r\text{ and }2\mid h,\\
+  h\varphi(r),&\text{otherwise}.
+ \end{cases}
+\tag{5.5}
+\]
+\end{proposition}
+
+\begin{proof}
+Put $K_0=\Q(\zeta_r)$. If $d\mid r$ and $2$ has a $d$th root in
+$K_0$, then its positive real $d$th root lies there, since $\mu_d\subset
+K_0$. Its field is an abelian, hence normal, extension of $\Q$. But
+$X^d-2$ is Eisenstein at two. For $d>2$ its real root has a nonreal
+conjugate, contradicting normality of that real field. Thus $d\le2$.
+
+The same conclusion holds for $-2$. An odd prime divisor of $d$ would
+give an odd prime root of $2$ in $K_0$ by changing sign. If $4\mid d$,
+a fourth root $\delta$ of $-2$ lies in $K_0$. Then $i\in K_0$ and
+$\delta^2=\pm\sqrt{-2}$ imply $\sqrt2\in K_0$, and hence
+$\zeta_8=(1+i)/\sqrt2\in K_0$. Multiplying $\delta$ by a suitable
+power of $\zeta_8$ gives the positive fourth root of $2$ in $K_0$, a
+contradiction. Therefore again $d\le2$.
+
+For a field containing $\mu_h$, Kummer theory says that the degree of
+$K_0(c^{1/h})/K_0$ is $h/d$, where $d$ is the largest divisor of $h$
+for which $c$ is a $d$th power in $K_0$. Indeed, if that extension has
+degree $e$, its cyclic Galois action fixes $(c^{1/h})^e$, so $c$ is an
+$(h/e)$th power in $K_0$; the converse degree inequality follows by
+factoring $X^h-c$ after extracting a $d$th root in $K_0$.
+Here $d=2$ exactly when $h$
+is even and $\sqrt c\in K_0$, equivalently $8\mid r$; otherwise $d=1$.
+The last equivalence is the usual conductor criterion for these two
+quadratic cyclotomic fields, or follows from their displayed primitive
+characters modulo eight.
+
+In the exceptional case choose $\eta$ so that
+$\eta^{h/2}=\sqrt c$. A map
+\[
+ \zeta_r\mapsto\zeta_r^u,\qquad
+ \eta\mapsto\zeta_h^b\eta
+\]
+preserves that relation precisely when $(-1)^b=\chi_c(u)$. This gives
+all automorphisms by the degree calculation. Outside that case every
+$b\in\Z/h\Z$ is possible. Substituting $b=\sum v_i\pmod h$ in
+\eqref{eq:arithmetic-action} proves the proposition.
+\end{proof}
+
+\section{Boundaries, examples, and scope}
+
+\subsection{The degree-one boundary}
+
+For a monic linear seed $f(Y)=Y-b$ and nonzero constant $g(Y)=d$, the
+same formulas remain valid as group formulas, with $S_1$ trivial. If
+$a\ne b$, $X^r+a-b-dT^s$ is geometrically irreducible with group $C_r$.
+If $a=b$ and $h=\gcd(r,s)$, then over $\C(T)$
+\[
+ X^r-dT^s=\prod_{\gamma^h=d}
+ \bigl(X^{r/h}-\gamma T^{s/h}\bigr),
+\tag{6.1}\label{eq:linear-factorization}
+\]
+and each factor is irreducible, since $r/h$ and $s/h$ are coprime.
+The geometric group is $C_{r/h}$ in its action on these $h$ orbits.
+The arithmetic constant field is $k(\zeta_r,d^{1/h})$, and the action
+is exactly \eqref{eq:arithmetic-action} with $n=1$.
+
+For the unshifted Chebyshev boundary, $D$ gives $X^r-2T^s$, which is
+irreducible over $\Q(T)$ because $X^h-2$ is Eisenstein and the factors
+in \eqref{eq:linear-factorization} form one constant-field orbit.
+For $E$ one has the complete rational factorization
+\[
+ X^r-T^s=
+ \prod_{d\mid h}T^{(s/h)\varphi(d)}
+ \Phi_d\!\left(\frac{X^{r/h}}{T^{s/h}}\right).
+\tag{6.2}
+\]
+Every displayed factor is irreducible over $\Q(T)$. For $V,W$ one gets
+$X^r-1-T^s$ and $X^r+1-T^s$, respectively, both geometrically irreducible
+with group $C_r$ and arithmetic group $C_r\rtimes(\Z/r\Z)^\times$.
+
+\subsection{Small examples that distinguish geometry from arithmetic}
+
+The second-kind example $n=2$, $r=2$ is
+\[
+ E_2(X^2)-T^sE_1(X^2)=X^4-T^sX^2-1.
+\]
+For every $s\ge1$ its geometric group is $C_2\times C_2$, whereas its
+arithmetic group over $\Q(T)$ is the dihedral group of order eight.
+Its exact constant field is $\Q(i)$.
+
+For $n=3$, $r=s=2$, the second-kind polynomial is
+\[
+ X^6-T^2X^4-2X^2+T^2.
+\]
+Its geometric group is $C_2^2\rtimes S_3\cong S_4$ in its six-point
+action, while its arithmetic group has order $48$ and constant field
+$\Q(i)$. For the first kind at the same parameters,
+\[
+ X^6-T^2X^4-3X^2+2T^2,
+\]
+the geometric group is again $S_4$ in degree six and the constant field
+is $\Q(\sqrt{-2})$; the arithmetic group again has order $48$.
+
+In contrast, every unshifted adjacent Laguerre polynomial with a fixed
+rational shape $\alpha>-1$ has the full cyclic wreath group geometrically
+for all exponents. For example
+\[
+ L_3^{[0]}(X^r)-T^sL_2^{[0]}(X^r)
+ =X^{3r}-(9+T^s)X^{2r}+(18+4T^s)X^r-(6+2T^s)
+\]
+has geometric group $C_r\wr S_3$ for every $r,s\ge1$.
+
+\subsection{Provenance and exact scope}
+
+The classical differential identities and quasi-orthogonal discriminant
+methods have substantial precedents, notably Dilcher--Stolarsky and
+Sawa--Uchida \cite{DilcherStolarsky,SawaUchida}. The generic adjacent
+Chebyshev seed group was already proved in the Atlas
+\cite{AtlasAdjacent}. Linear-parameter irreducibility for one moving
+matrix potential and arbitrary rational composition was already in the
+Atlas \cite{AtlasMatrix}; this includes the adjacent Jacobi-matrix
+families used here. These facts are retained as earlier inputs rather
+than counted as new discoveries.
+
+The result established in this note is the uniform three-case Kummer
+calculation, its exact parameter-power intersection, and the resulting
+complete permutation actions for all shifts and both powers in the stated
+classical families. A literature search did not locate this exact combined
+classification; no historical-priority claim follows merely from that
+search. The proof is self-contained apart from the standard Kummer,
+orthogonality, and branched-cover facts explicitly identified above.
+
+The parameter $T$ is transcendental throughout. Substituting an arbitrary
+rational number for $T$ can lower the group or make the polynomial
+reducible. In particular this result does not resolve the unrestricted
+arithmetic classifications of fixed integral adjacent-Chebyshev
+coefficients or arbitrary one-vertex matrix potentials.
+
+\subsection{Exact diagnostics accompanying the proof}
+
+The accompanying \texttt{check\_adjacent\_classical.py} uses exact rational
+arithmetic and the independent finite binomial formula for Jacobi
+polynomials. It verifies 658 identities and conditions: 132 Jacobi
+differential identities and 132 endpoint identities; 110 Laguerre
+differential identities and 55 endpoint identities; 22 Hermite identities;
+116 Chebyshev zero-value checks; 72 parameter discriminants of exact
+degree $2n-2$, nonzero at zero and squarefree; 16 quartic discriminant and
+resolvent identities; and three displayed sextic or Laguerre examples.
+The shape tests include $\alpha+\beta=-1$, where careless recurrence
+normalization can create a spurious denominator. The record
+\texttt{adjacent\_classical\_checks.json} reports all checks passed using
+SymPy 1.14.0. These are diagnostics of formulas and boundaries; none is
+used to extrapolate the unbounded assertions.
+
+\begin{thebibliography}{9}
+\bibitem{Lenstra} H. W. Lenstra Jr.,
+\emph{Galois Groups of Radical Extensions}, lecture notes, Theorem 1.1,
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Chapter 18, especially Sections 18.3, 18.5, 18.9 and 18.16,
+\url{https://dlmf.nist.gov/18}.
+\bibitem{SawaUchida} M. Sawa and Y. Uchida,
+Discriminants of classical quasi-orthogonal polynomials with application to
+Diophantine equations, \emph{J. Math. Soc. Japan} \textbf{71} (2019),
+831--860, DOI \href{https://doi.org/10.2969/jmsj/79877987}{10.2969/jmsj/79877987}.
+\bibitem{DilcherStolarsky} K. Dilcher and K. B. Stolarsky,
+Resultants and discriminants of Chebyshev and related polynomials,
+\emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 965--981.
+\bibitem{AtlasAdjacent} K.-H. Nguyen-Dang,
+\emph{Adjacent Chebyshev actions}, Polynomial Arithmetic Atlas,
+Section 5.1, repository snapshot
+\texttt{d0451a76d08672ade120fcb4f8977d7051752f11},
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/adjacent-chebyshev-actions.html}.
+\bibitem{AtlasMatrix} K.-H. Nguyen-Dang,
+\emph{One moving diagonal potential: a complete factorization for every graph},
+Polynomial Arithmetic Atlas,
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/one-moving-graph-potential.html}.
+\end{thebibliography}
+\end{document}

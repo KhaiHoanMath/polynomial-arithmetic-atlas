@@ -5,13 +5,20 @@ Report chronology belongs in the source correspondence and review history.
 
 ## Browsing hierarchy
 
-The catalogue opens with compact mathematical subject blocks. Within a subject,
-a reader chooses a group of related families, then an exact scope. Each closed scope
-shows its title and the separate irreducibility and Galois statuses. Its full
-definition, statement, attribution and proof links remain inside the disclosure.
-The directory and highlights use the same subject structure. Related-family
-headings organize the highlights, and each expandable family shows its selected
-theorem titles before the detailed statements. Scope type is a secondary filter.
+The catalogue opens with a compact grid of mathematical subjects. An opened
+subject uses the full reading width. Within it, a reader chooses a group of
+related families, an individual polynomial family where the group has several
+members, and then an exact scope. Thus the Jacobi collection keeps Jacobi,
+Legendre, Gegenbauer, Chebyshev and the other specializations under their own
+headings. Each closed scope shows its title and the separate irreducibility and
+Galois statuses. Its full definition, statement, attribution and proof links
+remain inside the disclosure.
+
+The directory and highlights use the same subject structure. Highlighted
+families are grouped under the same related-family collections as the catalogue;
+closed family rows preview their selected theorem titles. Result scope remains
+a secondary filter. Clearing a search restores the reader's previous disclosure
+state, and empty subjects, collections and member families disappear together.
 
 Native `details` and `summary` elements keep the hierarchy usable without
 JavaScript. Search and filters expose matching ancestors. A direct scope or
@@ -55,6 +62,8 @@ on its family page. A broad, fully determined subfamily can be selected when
 its restriction is visible in the title and scope; for example, all prime
 degrees do not imply an all-degree classification. Each card states
 factorization and Galois conclusions separately.
+Each card retains the coefficient field, exceptional cases and separate
+factorization and group statements.
 
 Small finite examples, isolated certificates, narrow exceptional subfamilies,
 partial bounds, and provisional claims stay on their family pages. Being
@@ -100,8 +109,9 @@ lists dependencies and exceptions.
 `family-organization-ii.json`, `family-organization-20261213.json`,
 `family-organization-galois-completion.json`,
 `family-organization-omitted-20261213.json`,
-`family-organization-galois-continuation.json` and
-`family-organization-classical-omissions-20261213.json`, define family ownership and shared
+`family-organization-galois-continuation.json`,
+`family-organization-classical-omissions-20261213.json` and
+`family-organization-completions-20261213.json`, define family ownership and shared
 methods.
 Records with the same family ID are merged. Each family may declare:
 
@@ -120,6 +130,16 @@ Records with the same family ID are merged. Each family may declare:
 - `applicationNotes`, each with `slug`, `title`, and `bodyHtml`, when a common
   theorem needs separate exact family statements and deductions. The generator
   owns these new notes automatically; their slugs do not belong in `primary`.
+
+An edition can also declare `retiredHighlights`, with `id`, `family`,
+`entryId` (or `entryIds`) and optional `aliases`. These records are excluded from
+the result selection while their former catalogue, contributions and family
+result anchors lead to the retained family scope. The original guide ownership
+is preserved. Existing aliases transferred to a current highlight take priority.
+Family-level `formerHighlights` use the same fields except `family`, which is
+inherited from their containing guide. The two formats are merged by family and
+result ID, with their scope IDs and aliases combined. Repeated retirement records
+therefore create one compatibility route per former URL.
 
 The `formerSections` map preserves section URLs when a previously combined
 chapter is divided again. Directory searches cover definitions, identifiers

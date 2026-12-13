@@ -1,0 +1,4154 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{amsmath,amssymb,mathtools,xurl,etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Polynomial Arithmetic Atlas}
+\fancyhead[R]{\small Complete Galois classifications}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Six complete Galois-group classifications},
+  pdfauthor={Prepared for Khai-Hoan Nguyen-Dang},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Six complete Galois-group classifications}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Perron, Laguerre, big q-Hermite, and central path potentials}
+\author{Prepared for Khai-Hoan Nguyen-Dang}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\chapter*{Overview}\label{overview}
+\addcontentsline{toc}{chapter}{Overview}
+
+Research and review dated 13 December 2026; baseline commit
+\texttt{d0451a7}.
+
+\section*{Baseline and selection}\label{baseline-and-selection}
+\addcontentsline{toc}{section}{Baseline and selection}
+
+The baseline catalogue had 714 scoped records. Filtering for proved
+irreducibility/factorization and an incomplete Galois status yielded 76
+records, preserved in the
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/baseline_candidate_inventory.json}{candidate
+inventory}. These are scoped records, not 76 distinct irreducible
+families: some entries state a factorization criterion or retain a fixed
+factor.
+
+The arithmetic candidates included Perron trinomials, Mignotte
+root-separation polynomials, Schur falling-factorial perturbations,
+logarithmic Taylor polynomials and third derivatives of geometric sums.
+The function-field candidates included Laguerre compositions,
+exceptional fixed bases of big q-Hermite polynomials and one moving
+graph potential. Six complete scoped classifications are added below.
+
+\section*{1. Perron coefficient valuation
+three}\label{perron-coefficient-valuation-three}
+\addcontentsline{toc}{section}{1. Perron coefficient valuation three}
+
+For every integer \(n\ge2\) and odd integer \(a\) with \(\gcd(n,a)=1\),
+both \[
+ X^n+8aX+1,\qquad X^n+8aX^{n-1}+1
+\] are irreducible with group \(S_n\). The principal additional range
+has common divisor eight and allows arbitrary odd multipliers. The
+smaller dyadic degree valuations are also proved directly.
+
+The mathematical review checked the transposition subgroup and block
+field; the dyadic Eisenstein clusters; every root-distance polygon; the
+passage from invariant balls to intermediate fields; all relative
+different exponents; the tame normal closure of the deepest cluster; its
+wild uniformizer break; and both conjugate-compositum Herbrand steps.
+Jones's slope convention is explicitly distinguished from the standard
+upper-break convention.
+
+Harbater's degree-272 theorem and the three unconditional
+root-discriminant thresholds were checked in primary sources. A
+polynomial norm identity modulo 16 excludes the only possible real
+quadratic block field. No finite Galois-group list is needed for the
+unbounded theorem. Six Frobenius certificates provide independent
+examples.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/classical/perron_common_eight.md}{coefficient
+valuation three}.
+
+\subsection{Additional complete Perron scope: coefficient
+sixteen}\label{additional-complete-perron-scope-coefficient-sixteen}
+
+For every \(n\ge2\) with \(v_2(n)\ne4\), the polynomials \(X^n\pm16X+1\)
+and their reciprocals have group \(S_n\). This excludes precisely the
+residue class \(n\equiv16\pmod{32}\); no conclusion is claimed there by
+this theorem.
+
+The low dyadic degree valuations give last upper break at most three.
+For \(v_2(n)\ge6\), the deepest cluster and three quadratic descents
+give last upper break at most \(22/7\). The resulting root-discriminant
+bounds put the transposition quotient below Harbater's threshold. At
+\(v_2(n)=5\), the last upper break is at most \(10/3\) and tame inertia
+divides three. Unconditional Odlyzko bounds leave only the non-2 orders
+288 and 384; Burnside's theorem and a faithful Sylow action exclude
+both. The remaining real quadratic field is excluded by a complete
+integer coefficient tree for all even \(n>26\), and five modular
+certificates handle the finite bridge. The tree has exactly
+\(4,7,16,17,25,38,50,8,4,3,2,1,0\) surviving prefixes through level 13.
+An independent enumeration using the other coefficient variable
+reproduced every count and the unique level-12 prefix. All 27 modular
+factors in the finite bridge were independently replayed.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/classical/perron_sixteen.md}{coefficient
+sixteen}.
+
+\section*{2. Laguerre and every normalized rational branch
+pair}\label{laguerre-and-every-normalized-rational-branch-pair}
+\addcontentsline{toc}{section}{2. Laguerre and every normalized rational
+branch pair}
+
+Let \(\mathcal L_n(Y;s)=(-1)^nn!L_n^{(s)}(Y)\). The normalized cyclic
+parameter covers \[
+ s=\lambda+t^b,
+ \qquad s=\frac{\lambda-\mu t^b}{1-t^b}
+\] treat every pair of distinct rational branch points. The group of
+\(\mathcal L_n(X^d;s)\) is the full cyclic wreath product for every
+\(n\ge6\). A seven-row exception table determines every smaller degree,
+all arithmetic actions and every constant field. The degree-one binomial
+boundary is fully factored.
+
+The proof derives the complete finite branch set from Schur's classical
+discriminant, including its monic resultant derivation. It evaluates
+every character of \(C_d^n\rtimes S_n\), including inertia at infinity,
+and classifies those supported in two points. Explicit eigenvectors
+identify every common quadratic or quartic subfield. Arithmetic degree
+bounds exclude additional constants. The displayed normalization fixes
+the scalar multiplier; arbitrary rational twists are not silently
+included.
+
+For every \(m\ge1\), the polynomial \[
+ (1-t^{4m})^2X^8-2(1-t^{4m})X^4+t^{4m}
+\] is irreducible over \(\mathbb C(t)\), with geometric group \(Q_8\),
+arithmetic order 16 and exact constants \(\mathbb Q(i)\). The proof
+displays the full root permutations and quaternion relations.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/geometric/laguerre_cyclic_covers.md}{normalized
+cyclic covers}.
+
+\section*{3. Zero-base big q-Hermite: every shift and both
+powers}\label{zero-base-big-q-hermite-every-shift-and-both-powers}
+\addcontentsline{toc}{section}{3. Zero-base big q-Hermite: every shift
+and both powers}
+
+For \(R_j(Y)=U_j(Y/2)\), every \[
+ R_n(B+X^d)-t^bR_{n-1}(B+X^d),\qquad n\ge2,
+\] is geometrically irreducible. Its exact group is the \(S_n\) block
+action with rotation sum zero modulo \(h\), where \(h=d\) at a
+denominator zero, \(h=\gcd(d,b)\) at a numerator zero and \(h=1\)
+otherwise. At every rational shift the arithmetic action and cyclotomic
+constants are explicit; only \(0,1,-1\) can require exceptional rows.
+
+The consecutive-degree rational-pencil lemma evaluates every
+multiplicative relation from singleton or paired valuations at infinity.
+Cyclic eigenspace descent proves necessity and sufficiency after the
+parameter power. No unknown Kummer rank is left. The seed critical-point
+calculation and separate binomial boundary were also checked.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/geometric/zero_base_shifted_powers.md}{all
+shifts and powers}.
+
+\section*{4. Central potentials on every even
+path}\label{central-potentials-on-every-even-path}
+\addcontentsline{toc}{section}{4. Central potentials on every even path}
+
+For \(P_j(Z)=U_j(Z/2)\), every \[
+ P_{2r}(X^a)-T^mP_r(X^a)P_{r-1}(X^a),\qquad r,a,m\ge1,
+\] is irreducible over \(\mathbb C(T)\). The seed group is
+\((S_r\times S_r)\rtimes C_2\). Exactly one rotation-sum relation occurs
+when \(r\) is odd, and one in each block when \(r\) is even. Every
+arithmetic action and cyclotomic constant field is explicit.
+
+A strict circle inequality separates the critical values of the inner
+Chebyshev quotient from their negative reciprocals. The two splitting
+fields are then disjoint, by their disjoint branch sets. Infinity
+valuations give the complete radical relation module. The zero fiber is
+unramified, proving preservation under every parameter power.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/combinatorial/central_path_power_groups.md}{even
+paths and powers}.
+
+\section*{5. Central odd-path moving
+factors}\label{central-odd-path-moving-factors}
+\addcontentsline{toc}{section}{5. Central odd-path moving factors}
+
+Put \(D_n(Z)=2T_n(Z/2)=P_n(Z)-P_{n-2}(Z)\). Every \[
+ D_n(B+X^d)-T^mP_{n-1}(B+X^d),\qquad n\ge2,
+\] is irreducible over \(\mathbb C(T)\), for every complex shift and
+both positive powers. The full odd-path characteristic polynomial also
+has a fixed Chebyshev factor, separately identified in the statement.
+
+A positive-residue expansion puts each critical point and its value in
+the same half-plane. A quadratic critical-point relation then proves
+that all critical points are simple and have distinct values, giving
+seed group \(S_n\). The complete valuation and cyclic-eigenvector
+argument gives every shifted power group.
+
+All rational exceptional shifts and signs are explicit. At denominator
+zeros the exact constants are \(\mathbb Q(\zeta_d,(\pm2)^{1/d})\), of
+degree \(d\varphi(d)/\kappa_d\), where \(\kappa_d=2\) exactly when
+\(8\mid d\). The proof excludes fourth roots of \(\pm2\) from abelian
+fields and evaluates the remaining quadratic characters.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/combinatorial/central_odd_path_power_groups.md}{odd-path
+moving factors}.
+
+\section*{Shared half-plane
+criterion}\label{shared-half-plane-criterion}
+\addcontentsline{toc}{section}{Shared half-plane criterion}
+
+For every \(n\ge2\), \(m\ge1\), and real \(0\le c\le(2n+1)/(2n-1)\), the
+pencil \(P_n(Z)-cP_{n-2}(Z)-T^mP_{n-1}(Z)\) has geometric group \(S_n\);
+at rational \(c\), the arithmetic group is also \(S_n\). The proof
+includes the endpoints and verifies the two unramified fibers. The same
+appendix classifies the cubic for every complex \(c\): at \(c=-1\) it
+splits as \((Z^2-1)(Z-T^m)\); at \(c=7\) it is irreducible with group
+\(C_3\); all other parameters give \(S_3\). The cyclic example is a
+moving factor for a tree with eight two-edge arms. It obstructs
+extending the symmetric conclusion to arbitrary one-potential trees.
+This is a shared proof method and boundary example, not an additional
+catalogue-family claim.
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/combinatorial/half_plane_criterion.md}{half-plane
+criterion}.
+
+\section*{Rational cyclic-cover
+supplement}\label{rational-cyclic-cover-supplement}
+\addcontentsline{toc}{section}{Rational cyclic-cover supplement}
+
+The zero-base theorem also extends to every rational coordinate shift
+and every normalized cyclic cover with two rational branch points. A
+finite branch pair gives the full semilinear wreath group unless the
+shift is a denominator zero. The exceptional affine pair is exactly
+\(\{P(B)/Q(B),\infty\}\). The proof evaluates the full geometric kernel
+and the constants \(K=\mathbb Q(\zeta_d,\epsilon^{1/h})\) for arbitrary
+nonzero rational \(\epsilon\), using a complete
+valuation-and-quadratic-conductor table. The corresponding
+Kronecker-character congruence gives every arithmetic permutation,
+including the negative half-power cancellation \((-4)^{1/4}=1+i\).
+
+Full proof:
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/geometric/zero_base_cyclic_cover_appendix.md}{rational
+cyclic-cover supplement}.
+
+\section*{Primary sources and
+attribution}\label{primary-sources-and-attribution}
+\addcontentsline{toc}{section}{Primary sources and attribution}
+
+The individual proofs and their source-comparison notes record the
+precise inputs. Primary sources inspected include:
+
+\begin{itemize}
+\tightlist
+\item
+  Osada, \emph{The Galois groups of the polynomials
+  x\textsuperscript{n+ax}s+b, II}, Tohoku Mathematical Journal 39
+  (1987), 437-445: Lemmas 6-7 and the transposition subgroup method.
+  \href{https://www.jstage.jst.go.jp/article/tmj1949/39/3/39_3_437/_pdf/-char/en}{Primary
+  PDF}.
+\item
+  Harbater, \emph{Galois groups with prescribed ramification},
+  Contemporary Mathematics 174 (1994), 35-60, Theorem 2.25, preprint
+  page 23.
+  \href{https://www2.math.upenn.edu/~harbater/amsppre.pdf}{Author's
+  preprint}.
+\item
+  Jones, \emph{Number fields unramified away from 2}, Journal of Number
+  Theory 130 (2010), 1282-1291: Proposition 1.2, Section 2 fact (3) and
+  Table 1.
+  \href{https://hobbes.la.asu.edu/papers/awayfrom2.pdf}{Author's PDF}.
+\item
+  Odlyzko, \emph{Discriminant bounds}, unconditional Table 2 and its
+  description (ii): all-signature bounds at degrees 200, 260, 300, 360,
+  400, 480 and 600.
+  \href{https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.table2}{Primary
+  table}.
+\item
+  Conrad, \emph{Quadratic characters associated to quadratic fields},
+  Lemma 1.1 and Theorems 3.3--3.4: quadratic conductors and character
+  actions.
+  \href{https://math.stanford.edu/~conrad/676Page/handouts/quadchar.pdf}{Author's
+  notes}.
+\item
+  Hajir, \emph{On the Galois group of generalized Laguerre polynomials},
+  JTNB 17 (2005), 517-525: equation (1.1), printed page 518, attributing
+  the monic discriminant to Schur.
+  \href{https://ftp5.gwdg.de/pub/EMIS/journals/JTNB/2005-2/article6.pdf}{Primary
+  PDF}.
+\item
+  Koekoek and Swarttouw, \emph{The Askey-scheme of hypergeometric
+  orthogonal polynomials and its q-analogue}: equation (3.18.4), printed
+  page 104.
+  \href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{Authors'
+  report}.
+\item
+  Kempton, Lippner and Yau, \emph{Perfect state transfer on graphs with
+  a potential}, Quantum Information and Computation 17 (2017), 303-327:
+  Lemma 3.2 and the path factorization.
+  \href{https://arxiv.org/pdf/1611.02093}{Primary preprint}.
+\item
+  NIST DLMF, Sections 18.2, 18.5, 18.8 and 18.9: classical identities
+  and simple orthogonal-polynomial zeros.
+  \href{https://dlmf.nist.gov/18}{DLMF}.
+\item
+  Lenstra, \emph{Galois Groups of Radical Extensions}, Theorem 1.1:
+  Kummer duality.
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{Author's
+  text}.
+\end{itemize}
+
+The added deductions are proved Atlas results in the stated scopes. No
+claim of historical priority, external refereeing or Lean formalization
+is made.
+
+\section*{Verification and
+publication}\label{verification-and-publication}
+\addcontentsline{toc}{section}{Verification and publication}
+
+The
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/blob/main/scripts/galois_completion_20261213/README.md}{reproduction
+guide} lists all exact checks. Every proof received additional
+independent mathematical readings of its critical steps. The original
+five suites passed locally: 8,128 Perron binomial valuations, 96 dyadic
+polygons, six separate modular certificates; 346,112 Laguerre
+character-intersection cases; 160 big-q-Hermite arithmetic actions; and
+174 central-path group cases, alongside the symbolic identities,
+constant-field characters and exceptional-boundary checks.
+
+Six new scoped entries and eight full proof chapters (including a shared
+method and the cyclic-cover supplement) are added, giving 720 catalogue
+records and 871 proof chapters at this baseline. Existing proofs and
+anchors are retained. The two base fields, parameter transcendence and
+every low-degree exception appear in the catalogue and family summaries.
+Site build, link and mathematical-markup checks, catalogue interactions
+and lossless family organization are validated separately. The
+coefficient-sixteen suite additionally verifies its complete coefficient
+tree and all five finite bridge certificates. The cyclic-cover
+supplement checks 28 binomial factorizations, 10,234 arithmetic cases
+and 1,311,586 cocycle identities. Both CI workflows retain their
+previous gates and add the new exact suites.
+
+\section*{Remaining scope}\label{remaining-scope}
+\addcontentsline{toc}{section}{Remaining scope}
+
+No completion is claimed for all logarithmic Taylor polynomials, all
+Schur falling-factorial perturbations, all third derivatives of
+geometric sums or all Mignotte integral parameters. The unrestricted
+Perron problem, arbitrary noncyclic Laguerre parameter maps, arbitrary
+fixed nonzero q-bases and arbitrary graph vertices remain outside the
+additions. Numerical specialization can lower a function-field group or
+cause reducibility.
+
+\textbf{Acknowledgement.} Khai-Hoan Nguyen-Dang acknowledges support
+from the Morningside Center of Mathematics, Chinese Academy of Sciences.
+
+\chapter{Perron trinomials with coefficient valuation
+three}\label{perron-trinomials-with-coefficient-valuation-three}
+
+\section{Statement and the previous
+scope}\label{statement-and-the-previous-scope}
+
+Let \(n\ge 8\) and \(c\in\mathbb Z\) satisfy
+
+\[
+\gcd(n,c)=8,\qquad v_2(c)=3.
+\tag{1}
+\]
+
+Then
+
+\[
+f(X)=X^n+cX+1
+\]
+
+is irreducible over \(\mathbb Q\), and its Galois group on the \(n\)
+roots is \(S_n\). There are no exceptions in (1).
+
+The same argument in the smaller dyadic degrees gives the following
+all-degree formulation, proved in Section 5:
+
+\textbf{All-degree theorem.} For every integer \(n\ge2\) and every odd
+integer \(a\) such that \(\gcd(n,a)=1\), both \[
+ X^n+8aX+1,\qquad X^n+8aX^{n-1}+1
+\] are irreducible over \(\mathbb Q\) with Galois group \(S_n\). There
+is no degree or coefficient-height bound and no exception.
+
+The common-eight statement (1) says equivalently that, for every
+positive integer \(m\) and odd integer \(a\) with \(\gcd(m,a)=1\), both
+
+\[
+X^{8m}+8aX+1,
+\qquad X^{8m}+8aX^{8m-1}+1
+\tag{2}
+\]
+
+have group \(S_{8m}\). The existing Atlas common-eight minus-sign
+theorem already proves the corresponding assertions with constant
+coefficient \(-1\), even without the coefficient-valuation restriction
+in (1). Thus combining the two results gives every constant sign in the
+scope (1).
+
+The earlier common-four theorem concerns \(\gcd(n,c)=4\), while the
+coefficient-eight theorem covers only \(c=\pm8\). Neither supplies the
+plus-sign statement above for arbitrary odd \(c/8\). For example,
+\(X^8+24X+1\), \(X^{40}+24X+1\), and \(X^{24}+40X+1\) fall in (1). This
+is a completion of the explicitly stated common-eight slice, not of the
+unrestricted two-parameter Perron family.
+
+The proof uses Perron's classical irreducibility argument, Osada's
+normal subgroup generated by transpositions {[}O{]}, local ramification,
+and the primary number-field results recalled in Jones {[}J{]}. The
+additional work is the plus-sign local calculation and its combination
+with the elementary quadratic obstruction below. No historical priority
+claim is made.
+
+\section{Irreducibility and the transposition
+quotient}\label{irreducibility-and-the-transposition-quotient}
+
+The reciprocal polynomial is \(R=X^n+cX^{n-1}+1\). On \(|X|=1\), the
+middle term has modulus \(|c|\ge8>2\). Rouché's theorem gives \(n-1\)
+roots strictly inside the unit disk and exactly one outside. A proper
+monic integral factor omitting the outside root would have a nonzero
+integral constant coefficient of absolute value less than one. This is
+impossible. Thus \(R\), and hence \(f\), is irreducible.
+
+Write \(L\) for the splitting field,
+\(G=\operatorname{Gal}(L/\mathbb Q)\), and \(T\triangleleft G\) for the
+subgroup generated by all transpositions in \(G\). The graph whose edges
+are those transpositions shows that \(T\) is the product of the full
+symmetric groups on its orbits. These orbits are equally sized blocks
+because \(G\) is transitive. The quotient \(G/T\) acts faithfully on the
+blocks.
+
+For every odd prime \(\ell\), inertia is trivial or a single
+transposition. Indeed, if \(\ell\mid c\), then \(\ell\nmid n\) by (1),
+and \(f\equiv X^n+1\pmod\ell\) is separable. If \(\ell\nmid c\) and
+\(\ell\mid n\), the derivative is a nonzero constant. In the remaining
+case, a common root of \(f\) and \(f'\) must satisfy
+
+\[
+n f-Xf'=(n-1)cX+n=0.
+\]
+
+If \(\ell\mid n-1\) there is no such root. Otherwise it is unique,
+nonzero, and \(f''\) does not vanish there. Thus the reduction has at
+most one double root, with every other root simple. Over the maximal
+unramified local extension all simple roots lift, and the remaining
+factor has degree two; its inertia is trivial or exchanges those two
+roots.
+
+Consequently
+
+\[
+F=L^T
+\tag{3}
+\]
+
+is Galois and unramified at every finite prime other than two. If its
+group is a 2-group and \(T\ne G\), the block field inside
+\(\mathbb Q(\alpha)\) contains a quadratic extension of \(\mathbb Q\): a
+proper subgroup of a finite 2-group is contained in a maximal subgroup,
+which has index two. The root field has a real embedding, since
+\(f(-\operatorname{sgn}c)=2-|c|<0<f(0)\). Its quadratic subfield is
+therefore real. The only real quadratic field unramified outside two is
+\(\mathbb Q(\sqrt2)\). We will prove that
+\(\operatorname{Gal}(F/\mathbb Q)\) is a 2-group and then exclude this
+subfield.
+
+\section{A precise global ramification
+lemma}\label{a-precise-global-ramification-lemma}
+
+We use upper numbering with a tame break at zero. Let \(M/\mathbb Q\) be
+a finite Galois extension unramified outside two, with inertia order
+\(h\) and last upper break at most \(u\). The upper-filtration formula
+gives
+
+\[
+\operatorname{rd}(M)
+\le 2^{(1+u)(1-1/h)}<2^{1+u}
+\quad(h>1).
+\tag{4}
+\]
+
+The unramified case is trivial by Minkowski's theorem. For (4), the tame
+contribution is \(1-1/h\), and the integrand over the wild interval is
+\(1-1/|I^v|\le1-1/h\).
+
+We need the following two consequences.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If inertia is a 2-group and \(u\le13/4\), then
+  \(\operatorname{Gal}(M/\mathbb Q)\) is a 2-group.
+\item
+  If \(u\le7/3\), the same conclusion holds without an assumption on
+  inertia.
+\end{enumerate}
+
+Here are all the numerical and group inputs. Harbater {[}H{]}, Theorem
+2.25 (also recalled in Jones {[}J{]}, Section 2, preliminary fact (3)),
+proves that a Galois extension unramified outside two of degree less
+than \(272\) has a 2-group as its Galois group. Jones's Table 1 gives
+the unconditional bounds
+
+\[
+\begin{array}{c|ccc}
+[K:\mathbb Q]\text{ at least}&88&240&400\\\hline
+\operatorname{rd}(K)\text{ at least}&16.032&18.788&19.742.
+\end{array}
+\tag{5}
+\]
+
+For the first consequence, (4) and \(2^{17/4}<19.742\) give
+\([M:\mathbb Q]<400\). If that degree is not a power of two, its largest
+power-of-two divisor, and hence \(h\), is at most \(128\). Then
+
+\[
+\operatorname{rd}(M)
+\le 2^{(17/4)(127/128)}=2^{2159/512}<18.788,
+\]
+
+so \([M:\mathbb Q]<240<272\), a contradiction to the recalled theorem.
+For the second consequence, \(\operatorname{rd}(M)<2^{10/3}<16.032\)
+gives \([M:\mathbb Q]<88<272\). All three comparisons are strict
+rational-power inequalities, independently checked by the accompanying
+script.
+
+\section{The dyadic residue clusters}\label{the-dyadic-residue-clusters}
+
+Write
+
+\[
+n=2^e m,\qquad c=8a,\qquad e\ge3,\quad m,a\text{ odd},
+\qquad D=2^e.
+\]
+
+For the local calculations make an unramified extension large enough to
+split \(X^m-1\) in the residue field. The different and ramification
+calculations are unchanged by unramified base extension. One can also
+work over the maximal unramified extension throughout and then descend
+to a sufficiently large finite unramified extension.
+
+Choose the odd-order lift \(\zeta\) of a residue root, so \(\zeta^m=1\).
+The cluster of roots reducing to \(\zeta\) has size \(D\). Its factor,
+translated by \(\zeta\), is Eisenstein: all nonleading coefficients
+reduce to zero, and its constant coefficient has valuation one, because
+
+\[
+f(\zeta)=2+8a\zeta
+\]
+
+has valuation one and all other cluster factors are units at \(\zeta\).
+If \(\alpha\) is a root in the cluster, \(\alpha-\zeta\) is therefore a
+uniformizer of the totally ramified degree-\(D\) root field \(E/K\).
+Normalize its valuation by \(w(\alpha-\zeta)=1\), so \(w(2)=D\).
+
+For \(1\le j<D\), the binary digits of \(n-1\) give
+
+\[
+v_2\binom nj=e-v_2(j),\qquad v_2\binom nD=0.
+\tag{6}
+\]
+
+In the root-difference polynomial
+
+\[
+\frac{f(\alpha+Z)-f(\alpha)}Z
+=f'(\alpha)+\sum_{j=2}^n\binom nj\alpha^{n-j}Z^{j-1},
+\tag{7}
+\]
+
+the valuations of all nonconstant coefficients up to degree \(D-1\) are
+therefore specified by (6). Coefficients beyond that point have
+nonnegative valuation. The constant coefficient is treated separately
+below. The Newton polygon of (7) counts the differences from \(\alpha\)
+to all the other roots; roots outside its residue cluster have valuation
+zero and do not affect the positive-distance part.
+
+Whenever a distance threshold partitions a cluster, that partition is
+Galois invariant. The block containing \(\alpha\) corresponds, by the
+Galois correspondence, to an intermediate field of \(E/K\). If the block
+has size \(b\), that intermediate field has index \(b\) in \(E\).
+Moreover \(\alpha-\zeta\) remains a uniformizer and generates the ring
+of integers over any such intermediate field. The relative different
+exponent is consequently the sum of its distances to the other roots in
+that block. These observations justify each different in the following
+two cases.
+
+\subsection{\texorpdfstring{The degree valuation
+\(e=3\)}{The degree valuation e=3}}\label{the-degree-valuation-e3}
+
+Here \(D=8\). The derivative has valuation
+
+\[
+w(f'(\alpha))=24+\delta,\qquad
+\delta=\begin{cases}1,&\zeta=1,\\0,&\zeta\ne1.\end{cases}
+\tag{8}
+\]
+
+Indeed \(f'(\alpha)=8(m\alpha^{n-1}+a)\). Its bracket has nonzero
+residue unless \(\zeta=1\). At \(\zeta=1\), its constant term is even
+and its linear term in \(\alpha-1\) has odd coefficient, so its
+valuation is exactly \(1/8\) in the base normalization.
+
+By (6)--(8), the positive-distance polygon has vertices
+
+\[
+(0,24+\delta),\ (1,16),\ (3,8),\ (7,0).
+\tag{9}
+\]
+
+Thus there is one root at distance \(8+\delta\), two at distance \(4\),
+and four at distance \(2\), in the normalization \(w\). The closest
+pairs and then the closest quadruples give a tower
+
+\[
+K\subset E_2\subset E_4\subset E,
+\qquad [E_j:K]=j.
+\]
+
+The relative different exponent for \(E/E_4\) is \(8+\delta\). For
+\(E/E_2\) it is \(16+\delta\). The full different exponent is
+\(24+\delta\), since the Eisenstein generator's derivative is (8). The
+tower formula therefore gives
+
+\[
+d(E_2/K)=2,\quad d(E_4/E_2)=4,\quad
+d(E/E_4)=8+\delta.
+\tag{10}
+\]
+
+Each step is quadratic. Its normal closure is therefore a 2-extension:
+successively adjoin all conjugates of each quadratic step. The relative
+upper breaks in (10) are \(1,3,7+\delta\), respectively. For a ramified
+quadratic extension of break \(b\), its Herbrand function is
+\(\varphi_b(t)=t\) for \(t\le b\) and \(\varphi_b(t)=b+(t-b)/2\) for
+\(t\ge b\). For precision about normal closure, first take the
+compositum of the conjugates of \(E/E_4\) under \(E_4/E_2\); these are
+Galois over the same base \(E_4\), so their compositum retains the
+upper-break bound \(7+\delta\). It is Galois over \(E_2\); Herbrand's
+theorem passes the bound down through the quadratic quotient
+\(E_4/E_2\). Then take its conjugates under \(E_2/K\) over the common
+base \(E_2\) and repeat. Passing down the two quadratic bases therefore
+gives
+
+\[
+u(E^{\mathrm{nor}}/K)
+\le\varphi_1\bigl(\varphi_3(8)\bigr)
+=1+\frac{3+(8-3)/2-1}{2}=\frac{13}{4}.
+\tag{11}
+\]
+
+This calculation includes the breaks of the intermediate fields, which
+are smaller than the displayed bound. The compositum of all the cluster
+closures still has 2-group inertia and last upper break at most
+\(13/4\). The same is true of its quotient defining \(F\). Section 2
+proves that \(\operatorname{Gal}(F/\mathbb Q)\) is a 2-group in this
+case.
+
+\subsection{\texorpdfstring{The higher degree valuations
+\(e>3\)}{The higher degree valuations e\textgreater3}}\label{the-higher-degree-valuations-e3}
+
+Put \(q=2^{e-2}\ge4\), so \(D=4q\). The two terms of \(f'(\alpha)\) have
+distinct valuations \(e>3\) and \(3\), whence \(w(f'(\alpha))=12q\). The
+positive-distance polygon is
+
+\[
+(0,12q),\ (q-1,8q),\ (2q-1,4q),\ (4q-1,0).
+\tag{12}
+\]
+
+Its slopes give \(q-1\) nearest differences of valuation \(4q/(q-1)\),
+then \(q\) differences of valuation \(4\), and then \(2q\) of valuation
+\(2\). Thus the two invariant block partitions give
+\(K\subset E_2\subset E_4\subset E\), with \([E_j:K]=j\) and
+\([E:E_4]=q\). Summing the distances in each block and using the tower
+formula gives
+
+\[
+d(E/E_4)=4q,\quad d(E/E_2)=8q,\quad d(E/K)=12q,
+\]
+
+and hence
+
+\[
+d(E_2/K)=2,\qquad d(E_4/E_2)=4.
+\tag{13}
+\]
+
+We now give the normal-closure calculation for \(E/E_4\), rather than
+assuming that the root-distance polygon alone specifies its group. Its
+nonzero root differences all lie on the first edge of (12). That edge
+has length \(q-1\), with relatively prime height \(4q\). After adjoining
+a \((q-1)\)-st root of a uniformizer of \(E\), its residual polynomial
+is a binomial of degree \(q-1\). The interior terms are strictly above
+the edge, since its slope has denominator \(q-1\), and \(q-1\) is odd.
+Over the algebraically closed residue field this binomial has \(q-1\)
+distinct roots, all of which lift by Hensel's lemma. Thus the normal
+closure \(M\) of \(E/E_4\) is contained in this tame degree-\((q-1)\)
+extension of \(E\). Conversely, the valuation \(4q/(q-1)\) of any root
+difference forces its ramification index over \(E\) to be divisible by
+\(q-1\). Therefore
+
+\[
+[M:E]=q-1,\qquad [M:E_4]=q(q-1).
+\tag{14}
+\]
+
+Its wild inertia \(P\) has order \(q\), acts regularly on the \(q\)
+roots, and has a single lower break. To check that last assertion
+explicitly, choose a uniformizer of \(M\). The uniformizer
+\(\alpha-\zeta\) of \(E\) has valuation \(q-1\) in \(M\), prime to two.
+For a nonidentity element \(g\in P\), expansion in a uniformizer of
+\(M\) therefore gives
+
+\[
+i_M(g)=v_M\bigl(g(\alpha)-\alpha\bigr)-(q-2)
+=4q-q+2=3q+2.
+\]
+
+Indeed, expand \(\alpha-\zeta\) in a uniformizer \(\pi\) of \(M\), using
+residue representatives from the unramified base, all fixed by \(g\).
+The first nonzero term has exponent \(q-1\), which is odd. For wild
+\(g\), writing \(g(\pi)=\pi(1+\varepsilon)\) with
+\(v_M(\varepsilon)=i_M(g)-1\ge1\), that term has difference valuation
+\((q-2)+i_M(g)\). Every higher term has strictly larger difference
+valuation. Thus the unique lower break is \(3q+1\). Equivalently, the
+different tower calculation in (14) gives the same value:
+
+\[
+d(M/E_4)=(q-2)+(q-1)4q
+=[q(q-1)-1]+(3q+1)(q-1).
+\]
+
+The upper break over \(E_4\) is consequently
+
+\[
+\frac{3q+1}{q-1}=3+\frac4{q-1}.
+\]
+
+Passing down the quadratic extensions in (13), of breaks three and one,
+gives for the full cluster closure
+
+\[
+u\le\varphi_1\!\left(\varphi_3\left(3+\frac4{q-1}\right)\right)
+=2+\frac1{q-1}\le\frac73.
+\tag{15}
+\]
+
+When taking a normal closure over each quadratic base, first take the
+compositum of the conjugates over that base; its last upper break is
+bounded by the maximum of the bounds on those conjugates. Herbrand's
+quotient/subgroup compatibility then gives exactly the two functions in
+(15). Thus no normality of \(E_4/K\) has been assumed.
+
+The compositum over all residue clusters retains the bound (15), as does
+its quotient \(F\). The second consequence in Section 2 proves that
+\(\operatorname{Gal}(F/\mathbb Q)\) is again a 2-group.
+
+\section{The quadratic obstruction is
+impossible}\label{the-quadratic-obstruction-is-impossible}
+
+It remains to rule out \(\mathbb Q(\sqrt2)\subset\mathbb Q(\alpha)\). If
+this containment held, writing \(n=2h\), the monic minimal polynomial
+over \(\mathbb Q(\sqrt2)\) and its conjugate would give
+
+\[
+X^{2h}+cX+1=P(X)^2-2Q(X)^2,
+\quad P,Q\in\mathbb Z[X],\quad
+P\text{ monic of degree }h,\quad\deg Q<h.
+\tag{16}
+\]
+
+The coefficients are integral because the factors are monic divisors of
+an integral polynomial and
+\(\mathcal O_{\mathbb Q(\sqrt2)}=\mathbb Z[\sqrt2]\). Here \(h\) is
+even. Modulo two, (16) gives \(P\equiv X^h+1\). Write \(P=X^h+1+2R\),
+with \(\deg R<h\). Modulo four, since \(4\mid c\), it then gives
+\(Q^2\equiv X^h\pmod2\). Thus \(Q=X^{h/2}+2S\). Substitution into (16)
+and division by four yield
+
+\[
+\frac c4 X
+=R^2+(X^h+1)R-2X^{h/2}S-2S^2.
+\]
+
+As \(8\mid c\), reduction modulo two yields \(R(R+X^h+1)=0\) in
+\(\mathbb F_2[X]\). The degree bound on \(R\) forces \(R\equiv0\pmod2\).
+Consequently
+
+\[
+P(1)\equiv2\pmod4,\qquad Q(1)\equiv1\pmod2.
+\]
+
+Every odd square is one modulo eight. Evaluating (16) at one therefore
+gives
+
+\[
+c+2=P(1)^2-2Q(1)^2\equiv4-2=2\pmod{16},
+\]
+
+so \(16\mid c\), contrary to \(v_2(c)=3\).
+
+By Section 1, the block field must therefore be trivial. The subgroup
+\(T\) is transitive, so its transposition graph is connected and
+\(T=S_n\). Hence \(G=S_n\), proving the theorem.
+
+\section{Every degree when the coefficient has valuation
+three}\label{every-degree-when-the-coefficient-has-valuation-three}
+
+Let \(n\ge2\), \(c=8a\), \(a\) odd, and \(\gcd(n,a)=1\). Irreducibility
+and the odd-prime argument in Section 1 still apply: there is no common
+odd prime divisor of \(n\) and \(c\). The case \(8\mid n\) is precisely
+(1). We supply all the smaller dyadic cases so that the all-degree
+conclusion does not depend on a finite bridge.
+
+If \(n\) is odd, the reduction \(X^n+1\) is separable at two. Thus
+\(F=L^T\) is unramified at every finite prime, and Minkowski's theorem
+makes \(F=\mathbb Q\). The transposition graph is connected.
+
+For even \(n\), write \(n=2^e m\), \(m\) odd, with \(e=1\) or \(2\). The
+translated residue clusters in Section 3 remain Eisenstein of degree
+\(D=2^e\). Since \(v_2(c)=3>e\), the derivative has normalized valuation
+\(w(f'(\alpha))=eD\). For \(e=1\) the root-difference polygon is \[
+ (0,2),\quad(1,0).
+\] Every cluster is therefore quadratic, of different exponent two and
+upper break one. For \(e=2\) the polygon is \[
+ (0,8),\quad(1,4),\quad(3,0).
+\] The closest pair gives a quadratic intermediate field \(E_2\); the
+relative different exponents in the tower \(K\subset E_2\subset E\) are
+two and four. Taking the two conjugates over \(E_2\), then using
+\(\varphi_1(3)=2\), bounds the last upper break of its normal closure by
+two. All these normal closures are 2-extensions. Their compositum and
+the quotient defining \(F\) retain those bounds. Section 2 therefore
+proves that \(\operatorname{Gal}(F/\mathbb Q)\) is a 2-group.
+
+As in Section 1, a nontrivial block field would put
+\(\mathbb Q(\sqrt2)\) inside the root field and yield (16), now with
+\(h=n/2\). Reduction modulo four, after \(P=X^h+1+2R\), forces \[
+ Q(X)^2\equiv X^h\pmod2.
+\] If \(e=1\), then \(h\) is odd, while every exponent in a polynomial
+square over \(\mathbb F_2\) is even. This is impossible. If \(e=2\),
+then \(h\) is even and the remaining argument of Section 4 forces
+\(16\mid c\), again impossible. Hence \(T\) is transitive in every case,
+proving the all-degree theorem.
+
+The corresponding constant-minus-one assertion follows by combining the
+existing coprime, common-two, common-four, and common-eight theorems:
+here \(\gcd(n,c)\) belongs to \(\{1,2,4,8\}\), and the sole common-four
+exceptions \(n=4,c=\pm4\) do not have \(v_2(c)=3\). This minus-sign
+consequence is retained predecessor work, while the plus-sign proof
+above is supplied in full.
+
+\section{Sources and verification}\label{sources-and-verification}
+
+{[}O{]} Hiroyuki Osada, \emph{The Galois groups of the polynomials
+\(x^n+ax^s+b\), II}, Tohoku Mathematical Journal \textbf{39} (1987),
+437--445. Lemmas 6--7 and the proof of Theorem 1, p.~440, use the
+transposition subgroup and its equally sized root orbits. Publisher's
+full text:
+\url{https://www.jstage.jst.go.jp/article/tmj1949/39/3/39_3_437/_pdf/-char/en}.
+The present note reproduces the group and odd-prime arguments, while its
+noncoprime parameters require the additional dyadic calculation.
+
+{[}H{]} David Harbater, \emph{Galois groups with prescribed
+ramification}, in \emph{Arithmetic Geometry} (Tempe, AZ, 1993),
+Contemporary Mathematics \textbf{174} (1994), 35--60. Theorem 2.25, on
+page 23 of the author's preprint, proves that the smallest non-2-group
+Galois extension unramified outside two has degree 272. Author's full
+text: \url{https://www2.math.upenn.edu/~harbater/amsppre.pdf}.
+
+{[}J{]} John W. Jones, \emph{Number fields unramified away from 2},
+Journal of Number Theory \textbf{130} (2010), 1282--1291, DOI
+\url{https://doi.org/10.1016/j.jnt.2010.02.005}. Author's full text:
+\url{https://hobbes.la.asu.edu/papers/awayfrom2.pdf}. Section 2,
+preliminary fact (3), recalls Harbater's degree-below-272 theorem. Table
+1 gives precisely the unconditional bounds (5). Proposition 1.2 gives
+the behavior of upper slopes under composita. Jones shifts upper slopes
+by one from the standard break convention used here; all numerical
+exponents above use the standard convention.
+
+{[}S{]} Jean-Pierre Serre, \emph{Local Fields}, Chapter III, Section 6
+(the different of a monogenic extension and the tower formula), and
+Chapter IV (ramification groups, Herbrand functions, and quotient
+compatibility). Springer, Graduate Texts in Mathematics \textbf{67}
+(1979), \url{https://doi.org/10.1007/978-1-4757-5673-9}. The particular
+Newton polygons, intermediate fields, and different calculations needed
+here have been derived explicitly above.
+
+The existing Atlas comparison points are
+\path{content/named-updates/2026-12-08-seventh/sparse-perron-four.html},
+\path{content/named-updates/2026-12-08-seventh/sparse-perron-eight-sixteen.html},
+and
+\path{content/named-updates/2026-12-13-galois-iii/perron-coefficient-eight.html}.
+Their old scopes remain valid. The ordinary common-eight plus-sign scope
+with \(v_2(n)=3<v_2(c)\) is not settled by the new theorem.
+
+\path{verify_perron_common_eight.py} checks the binomial valuations
+and all displayed polygons for bounded exact input ranges, the two
+different towers and Herbrand calculations as rational identities, the
+strict global inequalities, and the modulo-sixteen obstruction. These
+are diagnostics for the written unbounded proof; the theorem is not
+inferred from a finite list of computed Galois groups.
+
+For independently replayable small examples, the accompanying
+\path{perron_common_eight_examples.json} gives complete
+finite-field factorizations. The standard-library verifier checks
+primality, distinctness, exact multiplication, and the Rabin
+irreducibility test for every listed factor. The two factor-degree
+patterns below give an \((n-1)\)-cycle and, after an odd power, a
+transposition. Irreducibility makes the group transitive; the
+\((n-1)\)-cycle makes it 2-transitive, hence primitive; a primitive
+group containing a transposition is \(S_n\). Thus these are separate
+finite certificates for the displayed examples, in addition to the
+unbounded theorem.
+
+\begin{longtable}[]{@{}rrll@{}}
+\toprule\noalign{}
+\(n\) & \(c\) & Prime and factor degrees & Prime and factor degrees \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+8 & 24 & \(83:\ 1,7\) & \(5:\ 1,2,5\) \\
+16 & 24 & \(5:\ 1,15\) & \(13:\ 1,1,2,3,9\) \\
+24 & 40 & \(3:\ 1,23\) & \(137:\ 1,1,2,3,17\) \\
+40 & 24 & \(5:\ 1,39\) & \(157:\ 1,2,5,15,17\) \\
+56 & 24 & \(521:\ 1,55\) & \(29:\ 1,2,53\) \\
+64 & 40 & \(17:\ 1,63\) & \(43:\ 2,3,59\) \\
+\end{longtable}
+
+\chapter{Perron coefficient sixteen in the proved degree
+ranges}\label{perron-coefficient-sixteen-in-the-proved-degree-ranges}
+
+Research proof, 13 December 2026. This is a complete theorem for the
+explicit degree scope below. It does not make a statement about the
+remaining degree valuation four.
+
+\section{Complete statement}\label{complete-statement}
+
+\textbf{Theorem.} Let \(n\ge2\) be an integer satisfying \(v_2(n)\ne4\),
+equivalently \(n\not\equiv16\pmod{32}\). For each \(c\in\{-16,16\}\),
+the polynomial \[
+ f_{n,c}(X)=X^n+cX+1
+ \tag{1}
+\] is irreducible over \(\mathbb Q\) and has Galois group \(S_n\). Its
+reciprocal \(X^n+cX^{n-1}+1\) has the same conclusion. There are no
+exceptions in this scope.
+
+The retained Atlas common-divisor theorems already give \(S_n\) for
+\(X^n\pm16X-1\) in every degree. The present proof adds the stated
+plus-constant range. It combines explicit dyadic ramification with a
+complete integer coefficient obstruction and a five-case finite bridge.
+No historical priority claim is made.
+
+\section{The only possible obstruction is a real quadratic
+subfield}\label{the-only-possible-obstruction-is-a-real-quadratic-subfield}
+
+Irreducibility follows from the reciprocal Perron argument: on the unit
+circle, \(16X^{n-1}\) dominates \(X^n+1\), so the reciprocal has exactly
+one root outside the unit circle. A proper monic integral factor
+omitting that root would have nonzero constant coefficient of absolute
+value less than one.
+
+Let \(L\) be the splitting field, \(G=\operatorname{Gal}(L/\mathbb Q)\),
+and \(T\triangleleft G\) the subgroup generated by all transpositions in
+\(G\). Its root orbits are equally sized blocks, and it is the product
+of the full symmetric groups on those blocks. Put \(F=L^T\).
+
+At every odd prime, reduction of (1) is separable or has exactly one
+double root and no further repeated root. Indeed, no odd prime divides
+\(c\); if it divides \(n\), the derivative is constant. Otherwise use \[
+ n f-Xf'=(n-1)cX+n
+\] and \(f''=n(n-1)X^{n-2}\), as in the accompanying
+coefficient-valuation three proof. Thus odd inertia is trivial or a
+transposition, and \(F/\mathbb Q\) is unramified outside two.
+
+We give all the dyadic bounds used here. Write \(n=2^e m\), with \(m\)
+odd. If \(e=0\), the reduction \(X^n+1\) is separable at two as well.
+Then \(F\) is unramified at every finite prime and \(F=\mathbb Q\) by
+Minkowski's theorem, already giving \(G=S_n\).
+
+Suppose \(1\le e\le3\). Over a sufficiently large unramified dyadic
+extension \(K\), every residue cluster is centered at an odd-order root
+\(\zeta\) with \(\zeta^m=1\). It is an Eisenstein factor of degree
+\(D=2^e\), because \(f(\zeta)=2+c\zeta\) has valuation one. For a root
+\(\alpha\), the uniformizer \(\alpha-\zeta\) of its degree-\(D\) root
+field \(E\) defines a normalized valuation \(w\), with \(w(2)=D\).
+
+Since \(v_2(c)=4>e\), one has \(w(f'(\alpha))=eD\). The identity \[
+ v_2\binom nj=e-v_2(j)\quad(1\le j<D),
+ \qquad v_2\binom nD=0
+\] therefore gives the following complete positive-distance Newton
+polygons of \((f(\alpha+Z)-f(\alpha))/Z\): \[
+\begin{array}{c|c|c|c}
+e&\text{vertices}&\text{successive quadratic differents}
+  &\text{last upper break}\\ \hline
+1&(0,2),(1,0)&2&1\\
+2&(0,8),(1,4),(3,0)&2,4&2\\
+3&(0,24),(1,16),(3,8),(7,0)&2,4,8&3.
+\end{array}
+\tag{2}
+\] Here invariant distance partitions give the intermediate fields of
+degrees \(2,4,8\). Summing the distances to conjugates in a block
+computes the relative different; the different tower formula gives the
+displayed successive values. Thus each root field is a tower of
+quadratic extensions, and its normal closure has a 2-group as inertia.
+
+For the last column, a quadratic extension with different exponent
+\(d_0\) has upper break \(d_0-1\). Take the conjugate compositum over
+each common intermediate base before descending that base. The last
+upper break of a compositum is bounded by the largest of the bounds over
+that same base. For \[
+ \varphi_b(u)=
+ \begin{cases}u,&u\le b,\\ b+(u-b)/2,&u\ge b,\end{cases}
+\] Herbrand's theorem gives respectively \(1\), \(\varphi_1(3)=2\), and
+\(\varphi_1(\varphi_3(7))=3\). This is the same explicit normal-closure
+construction used in the coefficient-valuation-three proof.
+
+The compositum over all clusters retains 2-group inertia and last upper
+break at most three, as does the quotient defining \(F\). The
+upper-filtration discriminant integral gives
+\(\operatorname{rd}(F)<2^{1+3}=16\) unless \(F\) is trivial. Jones's
+unconditional Table 1 gives \(\operatorname{rd}(F)\ge16.032\) whenever
+\([F:\mathbb Q]\ge88\). Thus \([F:\mathbb Q]<88<272\), and Harbater's
+Theorem 2.25 makes \(\operatorname{Gal}(F/\mathbb Q)\) a 2-group.
+
+\subsection{Degrees divisible by
+thirty-two}\label{degrees-divisible-by-thirty-two}
+
+Now assume \(e\ge5\), and put \(q=2^{e-3}\ge4\), so \(D=8q\). The same
+Eisenstein cluster construction applies, while the derivative has
+valuation \(w(f'(\alpha))=4D=32q\), because \(e>v_2(c)=4\). The
+positive-distance Newton polygon is \[
+ (0,32q),\ (q-1,24q),\ (2q-1,16q),\
+ (4q-1,8q),\ (8q-1,0).
+ \tag{2a}
+\] There are \(q-1\) nearest differences of valuation \(8q/(q-1)\), then
+\(q\) of valuation eight, \(2q\) of valuation four, and \(4q\) of
+valuation two. The invariant distance blocks give \[
+ K\subset E_2\subset E_4\subset E_8\subset E,\qquad
+ [E_j:K]=j,\quad [E:E_8]=q.
+\] Summing distances gives relative different exponents \[
+ d(E/E_8)=8q,\quad d(E/E_4)=16q,\quad
+ d(E/E_2)=24q,\quad d(E/K)=32q.
+\] The tower formula therefore gives respectively two, four and eight
+for the three successive quadratic different exponents below \(E_8\).
+
+We include the normal-closure calculation for the last step. The first
+edge of (2a) has relatively prime length \(q-1\) and height \(8q\). Its
+interior coefficients lie strictly above the edge. After adjoining a
+\((q-1)\)-st root of a uniformizer of \(E\), its residual binomial has
+odd degree \(q-1\), hence is separable. After an unramified extension
+all these residues lift. The normal closure \(M/E_8\) is thus tame of
+degree at most \(q-1\) over \(E\); the denominator \(q-1\) of a
+root-difference valuation forces equality. It follows that
+\([M:E_8]=q(q-1)\).
+
+The wild inertia \(P\), of order \(q\), acts regularly on these \(q\)
+roots. In \(M\), the uniformizer \(\alpha-\zeta\) of \(E\) has valuation
+\(q-1\), which is odd. Expanding in a uniformizer of \(M\) with fixed
+residue representatives, as in the accompanying
+coefficient-valuation-three proof, gives for every nonidentity
+\(g\in P\) \[
+ i_M(g)=v_M(g(\alpha)-\alpha)-(q-2)
+       =8q-q+2=7q+2.
+\] Thus the unique lower wild break is \(7q+1\), and the upper break
+over \(E_8\) is \[
+ \frac{7q+1}{q-1}=7+\frac8{q-1}.
+\] Take conjugate composita over each common quadratic base before
+descending. Herbrand's theorem then bounds the last upper break over
+\(K\) by \[
+ \varphi_1\!\left(\varphi_3\!\left(
+       \varphi_7\!\left(7+\frac8{q-1}\right)\right)\right)
+ =3+\frac1{q-1}.
+ \tag{2b}
+\] All intermediate breaks are below this bound. The compositum of all
+clusters, and the quotient defining \(F\), retain it.
+
+For \(e\ge6\), one has \(q\ge8\), so (2b) is at most \(22/7\).
+Consequently \[
+ \operatorname{rd}(F)<2^{29/7}<18.788.
+\] The strict numerical inequality is checked exactly by raising to the
+seventh power. Jones's Table 1 now gives \([F:\mathbb Q]<240<272\), and
+Harbater's theorem again makes \(\operatorname{Gal}(F/\mathbb Q)\) a
+2-group. This argument does not require the dyadic inertia itself to be
+a 2-group.
+
+\subsection{The degree-valuation-five
+quotient}\label{the-degree-valuation-five-quotient}
+
+\textbf{Dyadic quotient lemma.} Let \(M/\mathbb Q\) be a finite Galois
+extension unramified at every finite prime except two. Suppose its last
+upper break at two is at most \(10/3\), and its tame inertia order
+divides three. Then \(\operatorname{Gal}(M/\mathbb Q)\) is a 2-group.
+
+\textbf{Proof.} Write \(N=[M:\mathbb Q]\) and \(h\) for its inertia
+order. If \(h=1\), Minkowski gives \(M=\mathbb Q\). Otherwise \(h=2^a\)
+or \(h=3\cdot2^a\), and the upper-filtration integral gives \[
+ \operatorname{rd}(M)
+ \le 2^{(13/3)(1-1/h)}<2^{13/3}<20.329.
+ \tag{2c}
+\] The rightmost column of Odlyzko's unconditional Table 2, row 600,
+therefore gives \(N<600\). The description (ii) of those tables says
+explicitly that the rightmost bound applies to all signatures and all
+degrees at least the displayed degree.
+
+Assume \(N\) is not a power of two. Harbater's Theorem 2.25 gives
+\(N\ge272\). Since \(h\mid N\), the remaining possibilities are narrowed
+as follows; every numerical comparison is a strict rational-power
+inequality, checked exactly by raising to its denominator.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Inertia \(h\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bound for exponent in (2c)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Odlyzko row and bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Residual non-2 degree \(N\ge272\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(2^a\le32\) & \(403/96\) & \(200:\ 18.379\) & None \\
+\(64\) & \(273/64\) & \(300:\ 19.237\) & None: the only non-2 multiple
+below 300 is 192 \\
+\(128\) & \(1651/384\) & \(400:\ 19.742\) & 384 \\
+\(2^a\ge256\) & Initial \(N<600\) & Divisibility & None: allowed
+multiples 256, 512 are powers of two \\
+\(3\cdot2^a\le48\) & \(611/144\) & \(260:\ 18.955\) & None \\
+\(96\) & \(1235/288\) & \(360:\ 19.567\) & 288 \\
+\(192\) or \(384\) & \(4979/1152\) & \(480:\ 20.023\) & 384 \\
+\end{longtable}
+
+This table exhausts \(h<600\). Thus \(N\) would be 288 or 384.
+
+Both orders involve only the primes two and three, so Burnside's
+\(p^a q^b\) theorem makes \(G=\operatorname{Gal}(M/\mathbb Q)\)
+solvable. Every proper quotient of \(G\) has order at most \(N/2<272\).
+It too occurs as a Galois group unramified outside two, so Harbater
+makes every proper quotient a 2-group.
+
+Choose a minimal nontrivial normal subgroup \(A\) of the solvable group
+\(G\). It is elementary abelian of prime-power order. As \(G/A\) is a
+2-group while \(G\) is not, that prime must be three, and \(A\) must
+contain the entire three-part of \(G\). Therefore \[
+ (|A|,|G/A|)=(9,32)\quad\hbox{or}\quad(3,128).
+\] Let \(P\) be a Sylow 2-subgroup of \(G\). Since \(A\) is the full
+normal three-part, \(G=AP\) and \(A\cap P=1\).
+
+The action of \(P\) on \(A\) must be faithful. Indeed its kernel
+\(C_P(A)\) is normal in \(P\) and commutes with \(A\), hence is normal
+in \(G=AP\). If nontrivial, quotienting by it would give a proper
+quotient in which the nontrivial odd group \(A\) still injects, contrary
+to the preceding paragraph. Thus \[
+ P\hookrightarrow\operatorname{Aut}(A).
+\] For \(A=C_3^2\), the automorphism group is
+\(\operatorname{GL}_2(\mathbb F_3)\), of order \((3^2-1)(3^2-3)=48\),
+whose two-part is 16; it cannot contain \(|P|=32\). For \(A=C_3\), its
+automorphism group has order two and cannot contain \(|P|=128\). Both
+remaining degrees are impossible.
+
+This proves the lemma.
+
+In the local calculation above, \(q=2^{5-3}=4\). The top q-root normal
+closure has tame degree \(q-1=3\); the intermediate bases are three
+quadratic extensions. After passing to a common maximal unramified base,
+the tame cubic extension is unique. Conjugate composita and descending
+those wild quadratic bases therefore preserve tame inertia dividing
+three.
+
+The exact upper bound is \[
+ \varphi_1(\varphi_3(\varphi_7(29/3)))=10/3.
+\] The lemma applies to the transposition quotient. Since \(n\ge32>26\),
+the complete coefficient-budget obstruction proved in Sections 4 and 5
+below excludes \(\mathbb Q(\sqrt2)\) from the root field. The
+transposition subgroup is therefore transitive, and the group is
+\(S_n\).
+
+If \(T\) were not transitive, the block field inside
+\(\mathbb Q(\alpha)\) would be a nontrivial subfield of a Galois
+2-extension. It would contain a quadratic field. The polynomial has a
+real root, since \[
+ f(-\operatorname{sgn}c)=2-16<0<f(0).
+\] The quadratic field must therefore be real and unramified outside
+two, hence must be \(\mathbb Q(\sqrt2)\). We will exclude precisely this
+remaining possibility.
+
+\section{\texorpdfstring{The quadratic obstruction when
+\(n\equiv2\pmod4\)}{The quadratic obstruction when n\textbackslash equiv2\textbackslash pmod4}}\label{the-quadratic-obstruction-when-nequiv2pmod4}
+
+Put \(n=2h\). If \(\mathbb Q(\sqrt2)\subset\mathbb Q(\alpha)\), the
+monic factors over that field yield \[
+ X^{2h}+cX+1=P(X)^2-2Q(X)^2,
+ \quad P,Q\in\mathbb Z[X],\quad
+ P\text{ monic of degree }h,\quad\deg Q<h.
+ \tag{3}
+\] Modulo two, \(P\equiv X^h+1\). Writing \(P=X^h+1+2R\) and reducing
+(3) modulo four gives \(Q^2\equiv X^h\pmod2\). When \(h\) is odd this is
+impossible, since every exponent in a polynomial square over
+\(\mathbb F_2\) is even. Thus all \(n\equiv2\pmod4\) are already
+settled.
+
+For the remaining even degrees, replacing \(X\) by \(-X\) interchanges
+\(c=16\) and \(c=-16\), without changing the splitting field. We may
+therefore assume \(c=16\) for the coefficient argument below.
+
+\section{\texorpdfstring{A complete coefficient obstruction for all even
+\(n>26\)}{A complete coefficient obstruction for all even n\textgreater26}}\label{a-complete-coefficient-obstruction-for-all-even-n26}
+
+Suppose the quadratic containment still holds. Write \[
+ f=g\bar g,\qquad g\in\mathbb Z[\sqrt2][X]
+ \text{ monic of degree }n/2,
+\] where the bar denotes the nontrivial automorphism of
+\(\mathbb Q(\sqrt2)\). For a polynomial \(A\) of degree \(r\), write
+\(A^*(X)=X^rA(1/X)\), and put \(H=g\bar g^*\). Then \[
+ H\bar H=ff^*,\qquad H^*=\bar H.
+\] If \(H=\sum_{j=0}^n h_jX^j\), these identities give \[
+ h_{n-j}=\bar h_j,\qquad
+ h_0\bar h_0=1,\qquad
+ \sum_{j=0}^n h_j^2=16^2+2=258.
+ \tag{4}
+\]
+
+We now justify the endpoint normalization completely. The original
+polynomial \(f\) has exactly one root inside the unit circle and \(n-1\)
+roots outside it, by reciprocation of the Perron argument. One of
+\(g,\bar g\) omits the inside root, so its constant coefficient has
+absolute value greater than one. Interchanging \(H,\bar H\), and then
+replacing \(H\) by \(-H\) if necessary, allows \(h_0>1\) and
+\(0<\bar h_0<1\). These changes preserve (4).
+
+Write \(h_0=u+v\sqrt2\), with \(u,v\in\mathbb Z\). The norm equation and
+the nonnegative endpoint cost in (4) give \[
+ u^2-2v^2=1,\qquad
+ 2u^2+4v^2\le258,\qquad |v|\le5.
+\] Checking the eleven integers \(-5\le v\le5\) leaves only
+\(h_0=3+2\sqrt2\) under the chosen inequalities. Indeed \(v=0\) would
+give an excluded endpoint of absolute value one, and the only other
+square \(1+2v^2\) in that range is nine at \(v=\pm2\). The endpoints
+consequently cost 34, leaving a budget of 224.
+
+For \(1\le j<n/2\), write \(h_j=u_j+v_j\sqrt2\). The combined cost of
+\(h_j,h_{n-j}\) is \[
+ \operatorname{cost}(h_j)=2u_j^2+4v_j^2.
+\] If \(n>26\), the first thirteen pairs are distinct. For these indices
+the coefficient of \(X^j\) in \(ff^*\) is \(16\) for \(j=1\), and zero
+otherwise. The coefficient equations are therefore exactly \[
+ 6u_j-8v_j
+ =16\mathbf1_{j=1}
+  -\sum_{i=1}^{j-1}(u_i u_{j-i}-2v_i v_{j-i}),
+ \qquad
+ \sum_{j=1}^{13}(2u_j^2+4v_j^2)\le224.
+ \tag{5}
+\] The irrational terms in the convolution cancel in pairs, explaining
+the integer right side.
+
+Here is a complete finite proof that (5) has no solution. At a step with
+remaining budget \(B\ge0\) and required trace \(t\), every possible
+coefficient, with no omission, is obtained by \[
+ -\lfloor\sqrt{B/4}\rfloor\le v\le
+       \lfloor\sqrt{B/4}\rfloor,\qquad
+ u=(t+8v)/6\in\mathbb Z,\qquad 2u^2+4v^2\le B.
+ \tag{6}
+\] Starting with budget 224, this exact integer recursion has the
+following numbers of surviving prefixes at depths \(1,\ldots,13\): \[
+ 4,\ 7,\ 16,\ 17,\ 25,\ 38,\ 50,\ 8,\ 4,\ 3,\ 2,\ 1,\ 0.
+ \tag{7}
+\] For a compact check of its endpoint, the unique surviving
+depth-twelve prefix, expressed as pairs \((u_j,v_j)\), is \[
+\begin{split}
+ &(0,-2),(4,2),(0,2),(0,3),(0,1),(4,0),\\
+ &(4,-1),(-1,-1),(-2,1),(-1,1),(-2,-1),(0,0).
+\end{split}
+\tag{8}
+\] Its remaining budget is zero, and its required thirteenth trace is
+\(-8\). Thus it cannot be extended: the only coefficient of cost zero is
+\((0,0)\), whose trace is zero.
+
+The accompanying standard-library program evaluates every branch of (6),
+asserts the exact counts (7), checks (8) and its last trace, and
+verifies the endpoint enumeration. This is a bounded exhaustive proof,
+not a numerical approximation or an extrapolation from examples. It
+excludes (3), and hence the quadratic subfield, for every even \(n>26\).
+
+\section{The five remaining degrees}\label{the-five-remaining-degrees}
+
+Odd degrees were settled directly in Section 2, and degrees congruent to
+two modulo four in Section 3. Every degree divisible by thirty-two is
+greater than 26. Among even \(n\le26\) in the stated scope, the only
+degrees left are \(4,8,12,20,24\). Here are exact modular certificates
+for each.
+
+\begin{longtable}[]{@{}rll@{}}
+\toprule\noalign{}
+\(n\) & Prime and factor degrees & Prime and factor degrees \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & \(3:\ 1,3\) & \(7:\ 1,1,2\) \\
+8 & \(7:\ 1,7\) & \(5:\ 1,2,5\) \\
+12 & \(3:\ 1,11\) & \(41:\ 2,3,7\) \\
+20 & \(101:\ 1,19\) & \(13:\ 1,2,3,3,11\) \\
+24 & \(3:\ 1,23\) & \(47:\ 2,5,17\) \\
+\end{longtable}
+
+The full factors, with increasing coefficient order, are recorded in
+perron\_sixteen\_certificates.json. The verifier checks primality,
+factor distinctness, exact multiplication, and the finite-field Rabin
+irreducibility test for every factor. Thus each first reduction gives an
+\((n-1)\)-cycle, and each second reduction gives a transposition after
+an odd power. Irreducibility makes the group transitive; the
+\((n-1)\)-cycle makes it doubly transitive. Conjugating the
+transposition then gives every transposition, so the group is \(S_n\).
+
+This settles every remaining degree in the theorem. With the quadratic
+obstruction excluded, the transposition graph of Section 2 is connected,
+and \(G=S_n\) in all the unbounded cases as well.
+
+\section{Provenance and exact replay}\label{provenance-and-exact-replay}
+
+The dyadic and global ingredients are proved in the accompanying
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/perron-coefficient-valuation-three.html}{Perron
+coefficient valuation three} note. The external inputs retain their
+primary references:
+
+\begin{itemize}
+\item
+  H. Osada, \emph{The Galois groups of the polynomials \(x^n+ax^s+b\),
+  II}, Tohoku Math. J. 39 (1987), 437--445, Lemmas 6--7 and the proof of
+  Theorem 1, p.~440:
+  \url{https://www.jstage.jst.go.jp/article/tmj1949/39/3/39_3_437/_pdf/-char/en}.
+\item
+  D. Harbater, \emph{Galois groups with prescribed ramification},
+  Contemporary Mathematics 174 (1994), 35--60, Theorem 2.25, p.~23 of
+  the preprint: \url{https://www2.math.upenn.edu/~harbater/amsppre.pdf}.
+\item
+  J. W. Jones, \emph{Number fields unramified away from 2}, J. Number
+  Theory 130 (2010), 1282--1291, Proposition 1.2 and Section 2,
+  especially Table 1:
+  \url{https://hobbes.la.asu.edu/papers/awayfrom2.pdf}.
+\item
+  A. M. Odlyzko, \emph{Discriminant bounds}, unconditional Table 2, 29
+  November 1976, rightmost column, rows 200, 260, 300, 360, 400, 480 and
+  600:
+  \url{https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.table2}.
+  Its all-signature, all-larger-degree interpretation is stated in
+  description (ii):
+  \url{https://www-users.cse.umn.edu/~odlyzko/unpublished/discr.bound.tables.txt}.
+  Both original files were directly inspected.
+\item
+  W. Burnside, \emph{On groups of order \(p^\alpha q^\beta\)}, Proc.
+  London Math. Soc. (2) 1 (1904), 388--392. The proof used here was
+  directly checked in A. Putman, \emph{Burnside's \(p^a q^b\)-theorem},
+  Theorem A:
+  \url{https://academicweb.nd.edu/~andyp/notes/BurnsidePQ.pdf}.
+  Attribution remains with Burnside; the historical paper itself was not
+  inspected.
+\end{itemize}
+
+The coefficient-pair budget method is already used by the Atlas proof
+for coefficient eight, in its constant-minus-one calculation:
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/perron-coefficient-eight.html}.
+The present note evaluates the different endpoint, budget and complete
+tree needed for coefficient sixteen and constant plus one.
+
+The common-eight/common-sixteen predecessor explicitly states that its
+theorem concerns constant minus one; it supplies no unrestricted
+plus-sign assertion. The earlier fixed-coefficient proof concerns only
+three, four, five and eight. Thus this theorem extends the recorded
+scope, while leaving degree valuation four unclaimed.
+
+The precise limitation can be read from the same local calculation. At
+\(e=4\), the distinguished residue cluster has a quadratic tower with
+successive different exponents \(2,4,8,17\), giving last upper break at
+most \[
+ \varphi_1(\varphi_3(\varphi_7(16)))=\frac{33}{8}.
+\] The resulting root-discriminant bound \(2^{41/8}\) does not yield the
+needed global degree cutoff from the cited table. This limitation is not
+an assertion that a polynomial in that stratum has a smaller group.
+Degree valuation five is settled by the exact tame-three quotient lemma
+above.
+
+Run from the repository root:
+
+\begin{verbatim}
+python scripts/galois_completion_20261213/classical/verify_perron_sixteen.py
+\end{verbatim}
+
+The finite tree, five exact modular certificates, and seven exact
+Odlyzko inequalities are genuine proof inputs. The standalone quotient
+certificate can also be replayed with:
+
+\begin{verbatim}
+python scripts/galois_completion_20261213/classical/verify_dyadic_tame_three.py
+\end{verbatim}
+
+It exhausts every inertia/degree pair in the displayed table. Other
+bounded polygon checks only diagnose the displayed unbounded local
+calculations.
+
+\chapter{Laguerre groups under normalized cyclic parameter
+covers}\label{laguerre-groups-under-normalized-cyclic-parameter-covers}
+
+Every pair of rational branch points, every degree, and both positive
+powers.
+
+Research proof prepared 13 December 2026. This extends translated
+parameter powers to every cyclic parameter cover in the explicitly
+normalized family below. All fields are function fields; no claim about
+every numerical specialization or historical priority is made.
+
+\section{The family and the complete group
+table}\label{the-family-and-the-complete-group-table}
+
+Write
+
+\[
+ \mathcal L_n(Y;s)=(-1)^n n!L_n^{(s)}(Y)
+ =\sum_{k=0}^n(-1)^{n+k}\frac{n!}{k!}
+       \binom{n+s}{n-k}Y^k.
+\tag{1}
+\]
+
+Fix distinct points \(\lambda,\mu\in\mathbb Q\cup\{\infty\}\), integers
+\(n,d,b\ge1\), and an indeterminate \(t\). If one point is infinity,
+label it \(\mu\). Define
+
+\[
+ s(t)=
+ \begin{cases}
+ \lambda+t^b,&\mu=\infty,\\
+ \displaystyle\frac{\lambda-\mu t^b}{1-t^b},&\lambda,\mu\in\mathbb Q.
+ \end{cases}
+\tag{2}
+\]
+
+In the finite case, \((s-\lambda)/(s-\mu)=t^b\). Reversing the two
+finite branch points is equivalent to replacing \(t\) by \(1/t\), so the
+classification depends only on the unordered pair
+\(\mathcal B=\{\lambda,\mu\}\).
+
+The polynomial under study is \(\mathcal L_n(X^d;s(t))\) over
+\(\mathbb Q(t)\) or \(\mathbb C(t)\). If a polynomial in two variables
+is desired, in the finite case multiply it by \((1-t^b)^n\). This does
+not change its roots or Galois group. The resulting polynomial is
+primitive in \(X\), since its constant coefficient at \(t^b=1\) is
+\((-1)^n(\lambda-\mu)^n\ne0\).
+
+Let
+
+\[
+ W_{n,d}=(\mathbb Z/d\mathbb Z)^n\rtimes S_n,
+ \qquad
+ (v,\sigma):(i,j)\longmapsto(\sigma(i),j+v_i).
+\tag{3}
+\]
+
+Write \(p(\sigma)\in\{0,1\}\) for permutation parity. For even \(d\),
+define
+
+\[
+ \chi_{\mathrm{tw}}(v,\sigma)
+       =(-1)^{\sum_i v_i}\operatorname{sgn}(\sigma).
+\tag{4}
+\]
+
+\textbf{Theorem 1.} For every \(n\ge2\), the geometric Galois group is
+\(W_{n,d}\) except for exactly the following rows. The column \(D\) will
+also specify the arithmetic constant field.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Degree
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Branch pair \(\mathcal B\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Extra condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact geometric group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(D\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n=5\) & \(\{-2,-4\}\) & \(2\mid b\) & \(\ker(\operatorname{sgn})\) &
+\(15\) \\
+\(n=4\) & \(\{-2,-4\}\) & \(2\mid b\) & \(\ker(\operatorname{sgn})\) &
+\(3\) \\
+\(n=4\) or \(3\) & \(\{-1,-3\}\) & \(2\mid d\) and \(2\mid b\) &
+\(\ker\chi_{\mathrm{tw}}\) & \(3\) \\
+\(n=3\) & \(\{-2,\infty\}\) & \(2\mid b\) & \(\ker(\operatorname{sgn})\)
+& \(3\) \\
+\(n=2\) & \(\{-2,\infty\}\) & \(2\mid b\) & \((\mathbb Z/d\mathbb Z)^2\)
+& \(1\) \\
+\(n=2\) & \(\{-1,\infty\}\) & \(2\mid d\) and \(2\mid b\) &
+\(\ker\chi_{\mathrm{tw}}\) & \(1\) \\
+\(n=2\) & \(\{-1,-2\}\) & \(h=\gcd(d,b,4)>1\) & \(J_{d,h}\), defined
+below & \(1\) \\
+\end{longtable}
+
+Here \(\operatorname{sgn}\) means the sign of the block permutation
+\(\sigma\), and
+
+\[
+ J_{d,2}=
+ \{(v_1,v_2,\sigma):v_1+v_2\equiv0\pmod2\},
+\tag{5}
+\]
+
+\[
+ J_{d,4}=
+ \{(v_1,v_2,\sigma):v_1+v_2+2p(\sigma)\equiv0\pmod4\}.
+\tag{6}
+\]
+
+The order of \(J_{d,h}\) is \(2d^2/h\). Every quadratic-kernel row has
+order \(n!d^n/2\); all full-wreath rows have order \(n!d^n\). In
+particular, \textbf{every \(n\ge6\) has the full wreath product for
+every pair of distinct rational branch points and every positive
+\(d,b\)}.
+
+Every polynomial in Theorem 1 is geometrically irreducible except the
+row \(n=2,\mathcal B=\{-2,\infty\},2\mid b\). In that row, writing
+\(b=2m\), its two exact irreducible factors are
+
+\[
+ \bigl(X^d-t^{2m}-t^m\bigr)
+ \bigl(X^d-t^{2m}+t^m\bigr).
+\tag{7}
+\]
+
+\subsection{Complete arithmetic
+action}\label{complete-arithmetic-action}
+
+In a full-wreath row the exact constant field is \(\mathbb Q(\zeta_d)\),
+and the group consists of all
+
+\[
+ (i,j)\longmapsto(\sigma(i),u j+v_i),
+ \qquad
+ u\in(\mathbb Z/d\mathbb Z)^\times,
+ \quad(v,\sigma)\in W_{n,d}.
+\tag{8}
+\]
+
+In a quadratic-kernel row of the table, let \(\chi\) be the indicated
+sign or twisted character and put
+
+\[
+ K=\mathbb Q(\zeta_d,\sqrt D).
+\tag{9}
+\]
+
+The exact arithmetic group consists of all permutations (8) for which
+there is \(\tau\in\operatorname{Gal}(K/\mathbb Q)\) such that
+
+\[
+ \tau(\zeta_d)=\zeta_d^u,
+ \qquad
+ \chi(v,\sigma)=\tau(\sqrt D)/\sqrt D.
+\tag{10}
+\]
+
+This gives order \((n!d^n/2)[K:\mathbb Q]\), including the case
+\(\sqrt D\in\mathbb Q(\zeta_d)\); no quadratic constant is counted
+twice. The row with two fixed quadratic blocks uses the sign character,
+so \(D=1\) forces \(\sigma=1\).
+
+For the rows \(J_{d,h}\), the exact constants are
+\(\mathbb Q(\zeta_d)\). All permutations (8) satisfying (5) or (6),
+respectively, occur; the order is \(2d^2\varphi(d)/h\).
+
+\section{Classical identities and the full group before base
+change}\label{classical-identities-and-the-full-group-before-base-change}
+
+Two identities following coefficient by coefficient from (1) are
+
+\[
+ \mathcal L_n(Y;-j)=Y^j\mathcal L_{n-j}(Y;j),
+ \qquad
+ \mathcal L_n(0;s)=(-1)^n\prod_{j=1}^n(s+j).
+\tag{11}
+\]
+
+For \(1\le j\le n\), the polynomial \(\mathcal L_{n-j}(Y;j)\) has
+distinct positive roots by Laguerre orthogonality, and has nonzero
+constant coefficient. At \(s=-j\), the first \(j\) roots therefore
+approach zero while the others remain distinct nonzero roots. Writing
+\(z=s+j\), the constant coefficient has valuation one, the coefficients
+below \(Y^j\) vanish modulo \(z\), and the \(Y^j\) coefficient is a
+unit. After \(z=w^j,Y=wZ\), the limiting equation is \(aZ^j+a_0=0\),
+with \(aa_0\ne0\). Hensel lifting gives exactly one \(j\)-cycle on the
+spectral roots. After \(Y=X^d\), positive local inertia is one
+\(jd\)-cycle and its wreath coordinates satisfy
+
+\[
+ \sum_i v_i=1\pmod d,
+ \qquad p(\sigma)=j-1\pmod2.
+\tag{12}
+\]
+
+The spectral \(n\)-cycle proves transitivity. For \(n\ge3\), the
+\((n-1)\)-cycle makes one point stabilizer transitive on the other
+points, hence the group is doubly transitive. The transposition at
+\(s=-2\) and its conjugates then give \(S_n\). The case \(n=2\) is
+immediate.
+
+At \(s=-1\), exactly one spectral root has a simple zero, and all others
+are nonzero units. The spectral field is unramified there. Taking its
+conjugate valuations shows that the spectral roots are independent
+modulo \(d\)-th powers. Kummer duality therefore proves that the full
+splitting group of \(\mathcal L_n(X^d;s)\) over \(\mathbb C(s)\) is
+\(W_{n,d}\).
+
+For clarity, the classical discriminant formula used to determine the
+complete branch set is
+
+\[
+ \Delta_n(s)=\operatorname{disc}_Y\mathcal L_n(Y;s)
+       =C_n\prod_{j=2}^n(s+j)^{j-1},
+ \qquad C_n=\prod_{j=2}^n j^j.
+\tag{13}
+\]
+
+This is Schur's formula; see Hajir (2005), equation (1.1). Here is a
+short derivation, so its normalization is explicit. The monic recurrence
+and derivative identity are
+
+\[
+ \mathcal L_n=(Y-2n-s+1)\mathcal L_{n-1}
+       -(n-1)(n+s-1)\mathcal L_{n-2},
+\tag{14}
+\]
+
+\[
+ Y\mathcal L_n'=n\mathcal L_n+n(n+s)\mathcal L_{n-1}.
+\tag{15}
+\]
+
+All polynomials in (14)--(15) have the same shape \(s\); these
+identities also follow by comparing coefficients in (1). If
+\(A_n=\operatorname{Res}(\mathcal L_n,\mathcal L_{n-1})\), (14) gives
+
+\[
+ A_n=(-1)^{n-1}[(n-1)(n+s-1)]^{n-1}A_{n-1},\quad A_1=1.
+\]
+
+Taking (15) over all roots of \(\mathcal L_n\), whose product is
+\(N_n(s)=\prod_{j=1}^n(s+j)\), gives
+
+\[
+ N_n(s)\operatorname{Res}(\mathcal L_n,\mathcal L_n')
+       =[n(n+s)]^nA_n.
+\]
+
+Inserting the recurrence for \(A_n\), and using
+\(\Delta_n=(-1)^{n(n-1)/2}\operatorname{Res}(\mathcal L_n,\mathcal L_n')\),
+proves (13). The identities are first read away from their finitely many
+vanishing factors and then extended as polynomial identities.
+
+Thus every finite branch point of the powered polynomial is among
+\(-1,\ldots,-n\): outside them the spectral roots are nonzero and
+distinct, and taking \(d\)-th roots is unramified. The abelianized
+inertia at infinity is the inverse product of the finite inertias.
+
+\section{All cyclic intersections: no omitted orders or branch
+pairs}\label{all-cyclic-intersections-no-omitted-orders-or-branch-pairs}
+
+The abelianization of \(W_{n,d}\), for \(n\ge2\), is \(C_d\times C_2\).
+Indeed, a character has the same value on every coordinate rotation,
+because \(S_n\) conjugates those rotations, and its restriction to
+\(S_n\) factors through sign. Thus every character is
+
+\[
+ \chi_{a,e}(v,\sigma)
+     =q^{\sum_i v_i}\operatorname{sgn}(\sigma)^e,
+ \qquad q=\zeta_d^a,\quad e\in\{0,1\}.
+\tag{16}
+\]
+
+By (12), its local values are
+
+\[
+ q(-1)^{e(j-1)}\quad\text{at }s=-j,
+ \qquad
+ q^{-n}(-1)^{e n(n-1)/2}\quad\text{at infinity}.
+\tag{17}
+\]
+
+Let \(L/\mathbb C(s)\) be the full powered splitting field and
+\(E=\mathbb C(t)\), using (2). The extension \(E/\mathbb C(s)\) is
+cyclic of degree \(b\), branched only at \(\mathcal B\), and every
+nontrivial intermediate extension has exactly that branch pair.
+Consequently \(I=L\cap E\) is cyclic and all its characters have
+ramification support contained in \(\mathcal B\). Conversely, once a
+cyclic subfield with those branch points is identified explicitly, its
+intersection with (2) is determined by its degree and \(b\).
+
+We now enumerate every character in (16) whose support can fit in two
+points.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(e=0,q\ne1\), every finite point \(-1,\ldots,-n\) lies in the
+  support. Thus \(n\le2\). At \(n=2\), infinity is unramified exactly
+  when \(q^2=1\), yielding the order-two rotation character at the pair
+  \(\{-1,-2\}\).
+\item
+  If \(e=1,q=1\), the support consists of the even-indexed finite
+  points, together with infinity exactly when \(n(n-1)/2\) is odd. For
+  \(n=5,4\) the support is \(\{-2,-4\}\); for \(n=3,2\) it is
+  \(\{-2,\infty\}\). At \(n\ge6\) it contains at least three finite
+  points.
+\item
+  If \(e=1,q=-1\), which requires even \(d\), the support consists of
+  the odd-indexed finite points, with infinity present exactly when
+  \(n(n+1)/2\) is odd. It is \(\{-1,-3\}\) for \(n=4,3\), and
+  \(\{-1,\infty\}\) for \(n=2\). At \(n\ge5\) there are at least three
+  finite points.
+\item
+  If \(e=1,q\notin\{1,-1\}\), every finite point is ramified, so again
+  \(n\le2\). At \(n=2\), infinity is unramified exactly when \(q^2=-1\).
+  This requires \(4\mid d\), gives \(q=\pm i\), and produces an
+  order-four character supported at \(\{-1,-2\}\).
+\end{itemize}
+
+The trivial character is omitted from this list. At the pair
+\(\{-1,-2\}\), the two order-four characters are inverses and their
+square is the listed order-two rotation character. The allowable
+characters therefore form a cyclic group of order \(\gcd(d,4)\). At
+every other exceptional pair they form just the specified group of order
+two. This proves that there is no additional cyclic quotient of prime or
+composite order to consider.
+
+\subsection{The cyclic subfields actually
+occur}\label{the-cyclic-subfields-actually-occur}
+
+For sign, the quadratic subfield is generated by \(\sqrt{\Delta_n(s)}\).
+Formula (13) gives its rational square classes in the relevant degrees:
+
+\[
+ \begin{array}{c|c}
+ n&\Delta_n(s)\text{ modulo rational squares}\\\hline
+ 2&s+2\\
+ 3&3(s+2)\\
+ 4&3(s+2)(s+4)\\
+ 5&15(s+2)(s+4).
+ \end{array}
+\tag{18}
+\]
+
+Let \(y_i\) be the spectral roots and choose \(\beta_i^d=y_i\). For even
+\(d\), the product \((\prod_i\beta_i)^{d/2}\) transforms by
+\((-1)^{\sum_i v_i}\) and has square \(N_n(s)\). Multiplication by the
+spectral Vandermonde therefore gives the \(\chi_{\mathrm{tw}}\)-field,
+with square class \(N_n(s)\Delta_n(s)\). In the relevant degrees this is
+
+\[
+ \begin{array}{c|c}
+ n&N_n(s)\Delta_n(s)\text{ modulo rational squares}\\\hline
+ 2&s+1\\
+ 3,4&3(s+1)(s+3).
+ \end{array}
+\tag{19}
+\]
+
+Over \(\mathbb C(s)\), every quadratic field in (18)--(19) is the unique
+quadratic cover with its displayed branch pair. It lies in \(E\) exactly
+when \(b\) is even.
+
+For the final pair \(\{-1,-2\}\), label
+
+\[
+ r=\sqrt{s+2},\quad y_1=r^2+r,\quad y_2=r^2-r.
+\]
+
+If \(4\mid d\), set
+
+\[
+ z=\frac{(\beta_1\beta_2)^{d/4}}r.
+ \quad\text{Then}\quad
+ z^4=\frac{s+1}{s+2}.
+\tag{20}
+\]
+
+It transforms by \(i^{v_1+v_2}\operatorname{sgn}(\sigma)\), precisely
+the order-four character above. For even \(d\), its quadratic analogue
+is
+
+\[
+ z_2=\frac{(\beta_1\beta_2)^{d/2}}{s+2},
+ \qquad z_2^2=\frac{s+1}{s+2}.
+\tag{21}
+\]
+
+When \(4\mid d\), \(z_2=z^2\). In the normalized cover with
+\(\lambda=-1,\mu=-2\), the right-hand side of (20)--(21) is \(t^b\). Its
+common subfield with \(E\) has degree \(h=\gcd(d,b,4)\). The kernels of
+the corresponding characters are exactly (5)--(6). Reversing the finite
+pair replaces this rational function by its inverse and leaves the
+kernels unchanged.
+
+For a Galois splitting field, the group after base change is
+\(\operatorname{Gal}(L/I)\). This proves the entire geometric table.
+
+Every group there is transitive except the sign kernel at \(n=2\). For
+the sign kernel with \(n\ge3\), \(A_n\) is transitive on blocks and all
+rotations occur. For a twisted kernel, the rotations \(e_i-e_j\) move
+throughout each block, and every block permutation has a compatible
+lift. For \(J_{d,h}\), \((1,-1)\) moves throughout both blocks and a
+block swap has a compatible rotation vector. Thus all these polynomials
+are irreducible. The factors in (7) each have a radicand with a simple
+nonzero zero; their irreducibility follows by a valuation and Kummer
+theory.
+
+\section{Exact arithmetic constants and compatible
+lifts}\label{exact-arithmetic-constants-and-compatible-lifts}
+
+Every splitting field contains \(\mu_d\), from quotients of roots within
+one block. In a full-wreath case, over \(\mathbb Q(\zeta_d)(t)\) the
+arithmetic upper bound is \(W_{n,d}\), equal to the geometric group.
+Thus no other constants occur and every action (8) is realized.
+
+For a quadratic exception with two finite branch points \(-j,-k\), the
+relevant square class in (18) or (19) is \(D(s+j)(s+k)\). Under the
+cover (2),
+
+\[
+ (s+j)(s+k)=
+ \frac{(k-j)^2t^b}{(1-t^b)^2}.
+\tag{22}
+\]
+
+For even \(b\), this is a rational square. Consequently the normalized
+sign or twisted eigenvector is a square root of \(D\), which belongs to
+the constant field. For a branch pair \(\{-j,\infty\}\), the
+corresponding assertion follows from \(s+j=t^b\). This proves
+containment of \(K\) in (9) and the restriction (10).
+
+Over \(K(t)\), that character condition gives the same upper bound as
+the geometric group. Equality proves that \(K\) is the entire constant
+field. Surjectivity on the constants and the full geometric kernel then
+give every compatible action in (10).
+
+For \(J_{d,2}\), normalize (21) to \(z_2=t^{b/2}\); for \(J_{d,4}\),
+normalize (20) to \(z=t^{b/4}\). Such normalization is possible by
+multiplying one \(\beta_i\) by a suitable \(\zeta_d\)-power. The
+normalized element is rational, so arithmetic automorphisms must fix it.
+Its transformation gives (5) or (6), independently of the cyclotomic
+multiplier \(u\). Odd units preserve these congruences. The arithmetic
+upper bound over \(\mathbb Q(\zeta_d)(t)\) is therefore the geometric
+group itself. No extra constants occur, and all the permitted semilinear
+actions are realized. This proves every arithmetic assertion.
+
+\section{Degree one and an explicit quaternionic
+octic}\label{degree-one-and-an-explicit-quaternionic-octic}
+
+At \(n=1\), the equation is \(X^d=s(t)+1\). If the branch pair is not
+\(\{-1,\infty\}\), this radicand has a simple zero or a simple pole. In
+the finite-pair case its poles at \(t^b=1\) are simple because
+\(\lambda\ne\mu\); in the affine case it has simple nonzero zeros. It
+therefore has order exactly \(d\) modulo \(d\)-th powers. The geometric
+group is \(C_d\), the arithmetic group is
+\(C_d\rtimes(\mathbb Z/d\mathbb Z)^\times\), and the exact constants are
+\(\mathbb Q(\zeta_d)\).
+
+At the pair \(\{-1,\infty\}\), put \(g=\gcd(d,b)\), \(D_0=d/g\),
+\(B_0=b/g\). The equation is \(X^d=t^b\), with geometric group
+\(C_{D_0}\), \(g\) geometric factors, and arithmetic splitting field
+\(\mathbb Q(\zeta_d,t^{1/D_0})\). Its exact irreducible factorization
+over \(\mathbb Q(t)\) is
+
+\[
+ X^d-t^b=\prod_{e\mid g}
+       t^{B_0\varphi(e)}\Phi_e(X^{D_0}/t^{B_0}).
+\tag{23}
+\]
+
+A root of a displayed factor recovers its primitive \(e\)-th root of
+unity by taking \(X^{D_0}/t^{B_0}\). Over that cyclotomic constant
+field, the valuation \(B_0\) is coprime to \(D_0\), so the remaining
+binomial has degree \(D_0\). This proves that each displayed factor is
+irreducible of degree \(D_0\varphi(e)\).
+
+\textbf{Corollary 2 (quaternionic octics).} For every positive integer
+\(m\), the polynomial
+
+\[
+ (1-t^{4m})^2X^8-2(1-t^{4m})X^4+t^{4m}
+\tag{24}
+\]
+
+is irreducible over \(\mathbb C(t)\). Its geometric Galois group is the
+quaternion group \(Q_8\), in its regular action on eight roots. Its
+arithmetic group over \(\mathbb Q(t)\) has order 16, with exact constant
+field \(\mathbb Q(i)\), and is given completely by
+
+\[
+ (k,j)\longmapsto(\sigma(k),u j+v_k),\qquad
+ u\in\{1,3\}\pmod4,
+ \quad v_1+v_2+2p(\sigma)\equiv0\pmod4.
+\tag{25}
+\]
+
+Indeed, take \(n=2,d=4,b=4m\) and \(s=(-1+2t^{4m})/(1-t^{4m})\). Formula
+(24) is the denominator-cleared Laguerre polynomial. In the group
+\(J_{4,4}\), let \(r=((1,-1),1)\) and \(q=((2,0),(12))\). They satisfy
+
+\[
+ r^4=1,\qquad r^2=q^2\ne1,\qquad qrq^{-1}=r^{-1}.
+\]
+
+They generate the order-eight group, proving \(J_{4,4}\cong Q_8\). The
+arithmetic unit \(u=3\) doubles the order and gives (25). No assertion
+about every rational numerical value of \(t\) is required for, or
+inferred from, this function-field conclusion.
+
+\section{Attribution, comparison and
+verification}\label{attribution-comparison-and-verification}
+
+The Laguerre normalization, orthogonality, recurrence, and discriminant
+are classical inputs. The argument above reproduces the local inertia
+calculation and Schur discriminant derivation to make every
+normalization and branch point explicit. The added conclusion is the
+complete cyclic intersection classification and its arithmetic descent
+for all stated branch pairs and all exponents.
+
+The earlier Atlas note \emph{Charlier and Laguerre affine powers} treats
+a shape of the form \(\eta t^b\). The companion note in this
+investigation first treats \(c+t^b\). The present theorem includes that
+translated family and also the rational shapes in (2), retaining every
+low-degree exception and identifying the quaternionic octics. It does
+not classify every rational parameter map, which need not be cyclic, or
+every fixed numerical Laguerre shape.
+
+Sources:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  NIST DLMF, \href{https://dlmf.nist.gov/18.5.E12}{18.5.12} for the
+  finite Laguerre sum; \href{https://dlmf.nist.gov/18.3}{18.3} and
+  \href{https://dlmf.nist.gov/18.2\#vi}{18.2(vi)} for orthogonality and
+  simple positive zeros in the parameter range used in (11).
+\item
+  F. Hajir, \emph{On the Galois group of generalized Laguerre
+  polynomials}, J. Théor. Nombres Bordeaux 17 (2005), 517--525,
+  \href{https://ftp5.gwdg.de/pub/EMIS/journals/JTNB/2005-2/article6.pdf}{equation
+  (1.1), printed page 518},
+  \href{https://jtnb.centre-mersenne.org/item/JTNB_2005__17_2_517_0/}{journal
+  record}. It attributes the monic discriminant formula to Schur. This
+  note preserves that attribution and supplies the short resultant
+  derivation above; it does not claim that Schur's original paper was
+  inspected.
+\item
+  H. W. Lenstra Jr., \emph{Galois Groups of Radical Extensions},
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{Theorem
+  1.1}, for Kummer duality. The required relation subgroup is proved by
+  the single-zero valuations at \(s=-1\).
+\item
+  \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/charlier-laguerre-affine-actions.html}{Earlier
+  Atlas Charlier and Laguerre affine-power theorem}, for comparison of
+  the existing and added parameter scopes.
+\end{enumerate}
+
+The finite checker independently verifies the recurrence and
+discriminant identities, all character-support cases in stated finite
+ranges, the rational square-class identities, and the quaternionic root
+action. These checks are diagnostics; the exhaustive all-index
+classification follows from (16)--(21).
+
+\chapter{Zero-base big q-Hermite: every shift and both
+powers}\label{zero-base-big-q-hermite-every-shift-and-both-powers-1}
+
+Research note prepared 13 December 2026. This result completes a precise
+scope of the continuous big q-Hermite entry. It does not determine all
+nonzero exceptional bases or arbitrary rational spectral substitutions.
+No historical-priority claim is made.
+
+\section{Definitions and complete geometric
+statement}\label{definitions-and-complete-geometric-statement}
+
+Define the monic Chebyshev polynomials of the second kind by
+
+\[
+ R_0(Y)=1,\qquad R_1(Y)=Y,\qquad
+ R_{j+1}(Y)=YR_j(Y)-R_{j-1}(Y).
+\]
+
+Thus \(R_j(Y)=U_j(Y/2)\). In the monic spectral coordinate \(Y=2x\), the
+continuous big q-Hermite recurrence is
+
+\[
+ P_0=1,\quad P_1=Y-a,\quad
+ P_{j+1}=(Y-aq^j)P_j-(1-q^j)P_{j-1}.
+\]
+
+At \(q=0\), this gives, for every \(n\ge1\),
+
+\[
+ P_n(Y;a,0)=R_n(Y)-aR_{n-1}(Y).
+\tag{1}
+\]
+
+The recurrence is classical; see Koekoek--Swarttouw, equation (3.18.4),
+printed page 104, or Floreanini--LeTourneux--Vinet, equation (13). The
+specialization (1) follows directly from the recurrence, so no singular
+basic-hypergeometric expression at \(q=0\) is being used.
+
+For integers \(n,d,b\ge1\), a fixed complex number \(B\), and an
+indeterminate \(t\), put
+
+\[
+ F_{n,d,b,B}(X,t)
+ =R_n(B+X^d)-t^bR_{n-1}(B+X^d).
+\tag{2}
+\]
+
+The polynomial has degree \(nd\) in \(X\). Define
+
+\[
+ h=
+ \begin{cases}
+ d,&R_{n-1}(B)=0,\\
+ \gcd(d,b),&R_n(B)=0,\\
+ 1,&R_n(B)R_{n-1}(B)\ne0.
+ \end{cases}
+\tag{3}
+\]
+
+Consecutive \(R_j\) have no common zero, so these cases are disjoint and
+exhaustive. For \(n=1\), the first case cannot occur.
+
+\textbf{Theorem 1 (all shifts and both powers).} Over \(\mathbb C(t)\),
+the Galois group of (2), in its natural action on the \(nd\) roots, is
+
+\[
+ G_{n,d,h}=
+ \left\{v=(v_1,\ldots,v_n)\in(\mathbb Z/d\mathbb Z)^n:
+       \sum_{i=1}^n v_i\equiv0\pmod h\right\}\rtimes S_n.
+\tag{4}
+\]
+
+Here \(S_n\) permutes the coordinates. On labels
+\((i,j)\in\{1,\ldots,n\}\times\mathbb Z/d\mathbb Z\), an element
+\((v,\pi)\) acts by
+
+\[
+ (i,j)\longmapsto(\pi(i),j+v_i).
+\tag{5}
+\]
+
+The order is \(n!d^n/h\). Every polynomial (2) with \(n\ge2\) is
+irreducible. If \(n=1\) and \(B\ne0\), it is irreducible with group
+\(C_d\). If \(n=1\) and \(B=0\), it has exactly \(h=\gcd(d,b)\)
+irreducible factors over \(\mathbb C(t)\), each of degree \(d/h\).
+
+In particular, at the native shift \(B=0\), every even \(n\ge2\) has the
+rotation-sum-zero group \(G_{n,d,d}\), while every odd \(n\ge3\) has
+\(G_{n,d,\gcd(d,b)}\). Every shift avoiding the zeros of \(R_nR_{n-1}\)
+gives the full wreath product \(C_d\wr S_n\), independently of \(b\).
+
+\section{An applicable criterion for rational
+pencils}\label{an-applicable-criterion-for-rational-pencils}
+
+The mechanism is not specific to a Chebyshev recurrence.
+
+\textbf{Lemma 2 (a rational pencil of consecutive degrees).} Let
+\(P,Q\in\mathbb C[Y]\) be coprime monic polynomials of degrees
+\(n,n-1\), respectively. Suppose both are squarefree and the splitting
+group of \(P(Y)-TQ(Y)\) over \(\mathbb C(T)\) is \(S_n\). For any
+\(B\in\mathbb C\) and \(d,b\ge1\), the group of
+
+\[
+ P(B+X^d)-t^bQ(B+X^d)
+\]
+
+is (4), with the cases in (3) replaced by \(Q(B)=0\), \(P(B)=0\), and
+\(P(B)Q(B)\ne0\), respectively.
+
+This is a criterion with explicit hypotheses, not an assertion that
+every rank-one matrix pencil has symmetric monodromy. Its proof computes
+the entire Kummer relation subgroup, including relations that can appear
+after the cyclic parameter substitution.
+
+\subsection{Proof of Lemma 2}\label{proof-of-lemma-2}
+
+Write \(M\) for the splitting field over \(\mathbb C(T)\), and label the
+roots of \(P(Y)-TQ(Y)\) by \(y_1,\ldots,y_n\). Put \(w_i=y_i-B\). The
+roots of the composed polynomial before parameter substitution are
+\(\zeta_d^j\beta_i\), where \(\beta_i^d=w_i\).
+
+\textbf{The two unramified fibers.} At \(T=0\), the spectral polynomial
+is \(P\), which is squarefree. Hence \(M/\mathbb C(T)\) is unramified
+there. At infinity put \(s=T^{-1}\). The equation is
+
+\[
+ sP(Y)-Q(Y)=0.
+\]
+
+Each of the \(n-1\) simple roots of \(Q\) lifts to a distinct power
+series in \(s\); the remaining root has a simple pole, with leading term
+\(s^{-1}\). Thus the spectral splitting field is also unramified at
+infinity. Every local expansion has integral exponents.
+
+\textbf{The relation subgroup before substituting the parameter.} A
+vector \(u\in(\mathbb Z/d\mathbb Z)^n\) is a relation if
+\(\prod_iw_i^{u_i}\) is a \(d\)-th power in \(M\).
+
+If \(Q(B)\ne0\), at a place over infinity precisely one \(w_i\) has
+valuation \(-1\), and all the others have valuation zero. Transitivity
+of \(S_n\) supplies such a place with any prescribed pole label. Taking
+valuations of a relation therefore gives \(u_i=0\) modulo \(d\) for
+every \(i\). The \(w_i\) are independent in \(M^\times/M^{\times d}\).
+
+If \(Q(B)=0\), precisely one \(w_i\) has a simple pole and one other
+\(w_j\) has a simple zero at a place over infinity. The zero is simple
+because \(Q'(B)\ne0\), \(P(B)\ne0\), and its expansion begins
+\(sP(B)/Q'(B)\). Every ordered pair of distinct labels occurs, since
+\(S_n\) is transitive on such pairs. Consequently every relation
+satisfies \(u_i=u_j\pmod d\) for all \(i,j\). Conversely
+
+\[
+ \prod_iw_i=(-1)^n\bigl(P(B)-TQ(B)\bigr)=(-1)^nP(B)
+\tag{6}
+\]
+
+is a nonzero constant, hence a \(d\)-th power in \(\mathbb C\). The
+complete relation subgroup is therefore generated by \((1,\ldots,1)\).
+Kummer theory gives precisely the kernel \(\sum_i v_i=0\pmod d\). This
+is equality of relation subgroups, not only a lower bound from
+valuations.
+
+\textbf{The cyclic parameter substitution when \(P(B)\ne0\).} In both
+cases with \(P(B)\ne0\), all the \(w_i\) are nonzero units above
+\(T=0\). Adjoining their \(d\)-th roots is unramified there: over a
+complete characteristic-zero local ring with algebraically closed
+residue field, a unit has a \(d\)-th root by Hensel's lemma. The entire
+splitting field of the composed polynomial is thus unramified at zero.
+Every nontrivial subextension of \(\mathbb C(t)/\mathbb C(T)\),
+\(T=t^b\), is ramified at zero, because this cyclic extension is totally
+ramified there. The two fields are linearly disjoint. Substituting
+\(T=t^b\) therefore does not alter the group.
+
+\textbf{The complete descent calculation when \(P(B)=0\).} Here
+\(Q(B)\ne0\), so the \(w_i\) are independent over \(M\). Put
+\(\epsilon=(-1)^{n+1}Q(B)\); then
+
+\[
+ \prod_iw_i=\epsilon T.
+\tag{7}
+\]
+
+The spectral field is unramified at zero, so \(M\) and \(\mathbb C(t)\)
+are linearly disjoint and \(M(t)/M\) is cyclic of degree \(b\). Suppose
+\(\prod_iw_i^{u_i}=z^d\) for \(z\in M(t)\). If \(\tau(t)=\zeta_b t\),
+then \(\tau(z)/z\in\mu_d\). Thus \(z\) is an eigenvector for this cyclic
+action. The eigenspaces of
+
+\[
+ M(t)=M\oplus Mt\oplus\cdots\oplus Mt^{b-1}
+\]
+
+show that \(z=w t^j\) for some \(w\in M\) and \(0\le j<b\). Necessarily
+\(b\mid jd\), and
+
+\[
+ \prod_iw_i^{u_i}=w^dT^{jd/b}.
+\]
+
+Using (7), and absorbing a constant into a \(d\)-th power, independence
+over \(M\) forces
+
+\[
+ u_i\equiv jd/b\pmod d\qquad\text{for every }i.
+\tag{8}
+\]
+
+Let \(h=\gcd(d,b)\). The integers \(jd/b\) with \(b\mid jd\), taken
+modulo \(d\), are precisely the multiples of \(d/h\). Conversely (7)
+supplies all these relations after \(T=t^b\). The exact relation
+subgroup is generated by \((d/h)(1,\ldots,1)\), and its annihilator is
+precisely \(\sum_i v_i=0\pmod h\). This proves that no further relations
+arise from the parameter power, even when \(b\) and \(d\) share prime
+factors.
+
+\textbf{The full permutation action.} The spectral projection is still
+\(S_n\). In the constant-product case choose the radicals so that
+\(\prod_i\beta_i\) is one fixed complex \(d\)-th root of (6). In the
+numerator-root case normalize them so that
+
+\[
+ \left(\prod_i\beta_i\right)^{d/h}
+   =\delta t^{b/h},\qquad \delta^h=\epsilon.
+\tag{9}
+\]
+
+Multiplying one radical by a \(d\)-th root of unity permits this
+normalization. Every lift of a spectral permutation preserves the
+appropriate relation, so its rotation vector has sum zero modulo \(h\).
+Above each permutation, the full Kummer kernel already has \(d^n/h\)
+elements. Hence all the compatible lifts occur, proving (4). In the case
+without a relation, the same counting gives the full wreath product.
+
+For \(n\ge2\), the kernel contains \(e_i-e_j\) for distinct labels. It
+can therefore move between every pair of roots in a fixed block; \(S_n\)
+moves between blocks. The action is transitive, proving irreducibility.
+For \(n=1\), the cyclic action has the factor counts stated in Theorem
+1. This completes the proof. \(\square\)
+
+\section{Symmetric monodromy for the adjacent Chebyshev
+pencil}\label{symmetric-monodromy-for-the-adjacent-chebyshev-pencil}
+
+For completeness, the base group is proved here; it also appears in the
+Atlas's earlier zero-base argument. Set
+
+\[
+ f_n(Y)=R_n(Y)/R_{n-1}(Y).
+\]
+
+The formula
+
+\[
+ R_j(2\cos\theta)=\frac{\sin((j+1)\theta)}{\sin\theta}
+\tag{10}
+\]
+
+follows from the recurrence. Hence \(R_j\) has \(j\) distinct real roots
+and consecutive polynomials are coprime. The rational map \(f_n\) has
+degree \(n\), so its polynomial \(R_n(Y)-TR_{n-1}(Y)\) is irreducible
+over \(\mathbb C(T)\). Equivalently,
+\([\mathbb C(Y):\mathbb C(f_n(Y))]=n\).
+
+At the poles \(a_k=2\cos(k\pi/n)\), \(1\le k<n\), the residue of
+\(R_{n-2}/R_{n-1}\) equals
+
+\[
+ \frac{R_{n-2}(a_k)}{R'_{n-1}(a_k)}
+ =\frac{2\sin^2(k\pi/n)}{n}>0.
+\]
+
+Thus
+
+\[
+ f_n(Y)=Y-\sum_{k=1}^{n-1}
+       \frac{2\sin^2(k\pi/n)/n}{Y-a_k},
+\]
+
+and \(f_n'(Y)>0\) at every real point other than a pole. All poles,
+including infinity, are simple; none is ramified. In particular neither
+\(2\) nor \(-2\) is critical.
+
+The recurrence, or differentiation of (10), gives
+
+\[
+ (4-Y^2)R_n'(Y)=-nYR_n(Y)+2(n+1)R_{n-1}(Y).
+\]
+
+Consequently
+
+\[
+ (4-Y^2)f_n'(Y)
+ =2n f_n(Y)^2-(2n+1)Yf_n(Y)+2(n+1).
+\tag{11}
+\]
+
+If \(c\) is critical and \(v=f_n(c)\), then \(v\ne0\) and
+
+\[
+ c=\frac{2nv^2+2(n+1)}{(2n+1)v}.
+\tag{12}
+\]
+
+Thus a critical value determines its critical point uniquely.
+Differentiating (11) at \(c\) gives
+
+\[
+ (4-c^2)f_n''(c)=-(2n+1)v\ne0.
+\]
+
+Every critical point is simple and distinct critical points have
+distinct values. The local inertia at every branch value is therefore a
+single transposition. The transitive monodromy group is generated by
+these transpositions, hence is \(S_n\): the graph whose edges are the
+generating transpositions is connected, and the edge transpositions of a
+connected graph generate the full symmetric group. For \(n=1\), the map
+is the identity and \(S_1\) is trivial. Lemma 2 now proves Theorem 1.
+
+\section{Complete arithmetic action at every rational
+shift}\label{complete-arithmetic-action-at-every-rational-shift}
+
+Assume \(B\in\mathbb Q\). There are no rational roots of any \(R_j\)
+outside \(\{-1,0,1\}\). Indeed a rational root is an integer because
+\(R_j\) is monic integral, while all its roots lie strictly between
+\(-2\) and \(2\) by (10). Their occurrence and the necessary signs are
+given explicitly below.
+
+For the two exceptional cases define
+
+\[
+ \epsilon=
+ \begin{cases}
+ (-1)^nR_n(B),&R_{n-1}(B)=0,\\
+ (-1)^{n+1}R_{n-1}(B),&R_n(B)=0.
+ \end{cases}
+\tag{13}
+\]
+
+At a rational exceptional shift, \(\epsilon\) is always \(1\) or \(-1\).
+For the third case set \(\epsilon=1\). Retain \(h\) from (3) and put
+
+\[
+ \ell=
+ \begin{cases}
+ d,&\epsilon=1,\\
+ \operatorname{lcm}(d,2h),&\epsilon=-1.
+ \end{cases}
+\tag{14}
+\]
+
+\textbf{Theorem 3 (arithmetic group and exact constants).} The algebraic
+constant field of the splitting field of (2) over \(\mathbb Q(t)\) is
+exactly \(\mathbb Q(\zeta_\ell)\). Its Galois group consists of
+precisely the permutations
+
+\[
+ (i,j)\longmapsto\bigl(\pi(i),a j+v_i\bigr),
+\tag{15}
+\]
+
+where \(\pi\in S_n\), \(v\in(\mathbb Z/d\mathbb Z)^n\), and
+\(a\in(\mathbb Z/\ell\mathbb Z)^\times\), subject to
+
+\[
+ \sum_i v_i\equiv
+ \begin{cases}
+ 0\pmod h,&\epsilon=1,\\
+ (a-1)/2\pmod h,&\epsilon=-1.
+ \end{cases}
+\tag{16}
+\]
+
+In (15), \(a\) is reduced modulo \(d\). In the second line of (16),
+\(\ell\) is even, every representative \(a\) is odd, and \(2h\mid\ell\),
+so the expression is well defined modulo \(h\). The group has order
+
+\[
+ \frac{n!d^n\varphi(\ell)}h.
+\tag{17}
+\]
+
+For a nonexceptional rational shift this is the full group
+
+\[
+ (\mathbb Z/d\mathbb Z)^n\rtimes
+ \bigl(S_n\times(\mathbb Z/d\mathbb Z)^\times\bigr),
+\]
+
+where units multiply every rotation coordinate. The description
+(15)--(16) is retained in the negative-sign cases; replacing it by an
+unspecified semidirect product can lose the arithmetic twist.
+
+\subsection{Proof}\label{proof}
+
+The spectral splitting group after \(T=t^b\) is geometrically \(S_n\),
+hence also arithmetically \(S_n\); it has constant field \(\mathbb Q\).
+Call this field \(M_0\). The full splitting field contains \(\mu_d\), as
+the quotient of two roots in a single block.
+
+In the denominator-root case normalize \(\prod_i\beta_i=\delta\), with
+\(\delta=1\) if \(\epsilon=1\) and \(\delta=\zeta_{2d}\) if
+\(\epsilon=-1\). In the numerator-root case use (9), taking \(\delta=1\)
+or \(\zeta_{2h}\), respectively. In both cases the chosen normalization
+can be obtained by multiplying one \(\beta_i\) by a suitable
+\(\zeta_d\)-power. Thus the splitting field contains the asserted
+cyclotomic field as a subfield of constants.
+
+To prove there are no further constants, first extend \(M_0\) by
+\(\mathbb Q(\zeta_\ell)\). In the generic case, adjoining the \(n\)
+radicals has degree at most \(d^n\). In an exceptional case, adjoin the
+first \(n-1\) radicals, costing at most \(d^{n-1}\); the normalized
+product relation then gives an equation of degree \(d/h\) for the last
+radical. The degree over \(\mathbb Q(\zeta_\ell)(t)\) is at most
+\(n!d^n/h\). Theorem 1 gives exactly that geometric degree. Equality
+follows, and the constant field is exactly \(\mathbb Q(\zeta_\ell)\).
+
+Let an automorphism act by \(\zeta_\ell\mapsto\zeta_\ell^a\) and by
+\(\beta_i\mapsto\zeta_d^{v_i}\beta_{\pi(i)}\). If \(\epsilon=1\),
+preservation of the normalized product relation gives the first
+congruence in (16). If \(\epsilon=-1\), then
+
+\[
+ \frac{\delta^a}{\delta}=\zeta_h^{(a-1)/2},
+\]
+
+which gives the second congruence. The number of permitted rotations
+over each \(a,\pi\) is \(d^n/h\). The degree just established shows that
+all these permitted permutations occur. This proves the theorem.
+\(\square\)
+
+\subsection{The rational exceptional shifts without any root
+tests}\label{the-rational-exceptional-shifts-without-any-root-tests}
+
+All entries below are valid for \(n\ge1\) when the displayed condition
+makes sense. The denominator row \(B=0\) necessarily has \(n\ge2\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Shift
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(h\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\epsilon\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(B=0\) & \(n=2k\) & denominator root & \(d\) & \((-1)^k\) \\
+\(B=0\) & \(n=2k+1\) & numerator root & \(\gcd(d,b)\) & \((-1)^k\) \\
+\(B=1\) & \(n=3k\) & denominator root & \(d\) & \(1\) \\
+\(B=1\) & \(n=3k+2\) & numerator root & \(\gcd(d,b)\) & \(-1\) \\
+\(B=-1\) & \(n=3k\) & denominator root & \(d\) & \((-1)^k\) \\
+\(B=-1\) & \(n=3k+2\) & numerator root & \(\gcd(d,b)\) & \((-1)^k\) \\
+\(B=\pm1\) & \(n\equiv1\pmod3\) & generic & \(1\) & \(1\) \\
+\(B\in\mathbb Q\setminus\{-1,0,1\}\) & every \(n\) & generic & \(1\) &
+\(1\) \\
+\end{longtable}
+
+The table follows from \(R_{2k}(0)=(-1)^k\), \(R_{2k+1}(0)=0\), the
+period-six values of \(R_j(1)\), and \(R_j(-1)=(-1)^jR_j(1)\).
+
+\section{Boundary factors and instructive
+examples}\label{boundary-factors-and-instructive-examples}
+
+For \(n=1\) and \(B=0\), write \(h=\gcd(d,b)\), \(d=hd_0\), \(b=hb_0\).
+Over \(\mathbb Q(t)\) the exact irreducible factorization is
+
+\[
+ X^d-t^b=
+ \prod_{e\mid h}t^{b_0\varphi(e)}
+       \Phi_e\!\left(X^{d_0}/t^{b_0}\right).
+\tag{18}
+\]
+
+Each factor has degree \(d_0\varphi(e)\). To see its irreducibility,
+Theorem 3 gives the root action \(j\mapsto aj+v\) with
+\(v\equiv0\pmod h\). Reduction modulo \(h\) has exactly the orbits of
+units on residues, classified by the order of \(\zeta_h^j\). They are
+precisely the factors in (18). The reduction
+\((\mathbb Z/d\mathbb Z)^\times\to(\mathbb Z/h\mathbb Z)^\times\) is
+surjective because \(h\mid d\). This also verifies the degree-one edge
+cases of the arithmetic formula.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(n=2,d=2,B=0\), every \(b\ge1\) gives \(X^4-t^bX^2-1\). Its
+  geometric group is the Klein four group; its arithmetic group is the
+  dihedral group of order eight; and its exact constant field is
+  \(\mathbb Q(i)\).
+\item
+  For \(n=3,d=b=2,B=0\), the polynomial is \(X^6-t^2X^4-2X^2+t^2\). Its
+  geometric group is \(C_2^2\rtimes S_3\cong S_4\) in the six-point
+  action, its arithmetic group has order 48, and the constants are
+  \(\mathbb Q(i)\).
+\item
+  For \(n=4,d=2,B=0\), every \(b\ge1\) gives
+  \(X^8-t^bX^6-3X^4+2t^bX^2+1\). Both groups are \(C_2^3\rtimes S_4\),
+  of order 192, and the constant field is \(\mathbb Q\).
+\item
+  Every rational shift \(B=2\), every \(n\ge2\), and all \(d,b\ge1\)
+  give the full geometric wreath product \(C_d\wr S_n\), with arithmetic
+  constants \(\mathbb Q(\zeta_d)\) and group order \(n!d^n\varphi(d)\).
+\end{enumerate}
+
+These are function-field conclusions with independent parameter \(t\).
+They do not assert that every numerical specialization
+\(t=t_0\in\mathbb Q\) has the same group.
+
+\section{Sources, antecedents, and verification
+scope}\label{sources-antecedents-and-verification-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of
+  hypergeometric orthogonal polynomials and its q-analogue}, §3.18,
+  equation (3.18.4), printed p.~104.
+  \href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{Author-hosted
+  report}. The recurrence was checked directly; its classical
+  normalization is the only external polynomial-family input used here.
+\item
+  R. Floreanini, J. LeTourneux and L. Vinet, \emph{An algebraic
+  interpretation of the continuous big q-Hermite polynomials}, J. Math.
+  Phys. 36 (1995), 5091--5097, equation (13).
+  \href{https://arxiv.org/pdf/math/9504217v1}{Versioned preprint},
+  \href{https://doi.org/10.1063/1.531216}{DOI}. The recurrence agrees
+  with the normalization used above.
+\item
+  H. W. Lenstra Jr., \emph{Galois Groups of Radical Extensions}, Theorem
+  1.1.
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{Author-hosted
+  notes}. This is the standard Kummer-theoretic input identifying the
+  radical group with the annihilator of the multiplicative relation
+  subgroup. The relation subgroup itself is proved in this note.
+\item
+  The earlier Atlas note \emph{Continuous big q-Hermite: exceptional
+  bases} already proves \(\operatorname{Mon}(R_n/R_{n-1})=S_n\) and
+  describes arbitrary compositions as
+  \(\operatorname{Mon}((R_n/R_{n-1})\circ G)\).
+  \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/continuous-big-q-hermite-exceptional-bases.html}{Existing
+  proof}. The additional determination here is the complete relation
+  lattice, all shifted input powers and all parameter powers, and the
+  exact arithmetic action and constants at every rational shift.
+\end{itemize}
+
+The proof is unbounded and does not depend on a finite group
+computation. The accompanying exact checks verify polynomial identities,
+sign tables, small-degree boundary polynomials and the proposed
+permutation groups; they are diagnostics, not a replacement for the
+argument above.
+
+\chapter{Central potentials on even
+paths}\label{central-potentials-on-even-paths}
+
+Research proof, 13 December 2026. Exposition and deductions for the
+Polynomial Arithmetic Atlas. No claim of historical priority is made.
+
+\section{Polynomial, coefficient fields and complete
+answer}\label{polynomial-coefficient-fields-and-complete-answer}
+
+Define the monic Chebyshev polynomials of the second kind by \[
+ P_0(Z)=1,\qquad P_1(Z)=Z,\qquad
+ P_{j+1}(Z)=ZP_j(Z)-P_{j-1}(Z).
+\] Thus \(P_j(Z)=U_j(Z/2)\). Let \(r,a,m\) be arbitrary positive
+integers, let \(T\) be an indeterminate, and put \[
+ F_{r,a,m}(X,T)=P_{2r}(X^a)-T^mP_r(X^a)P_{r-1}(X^a).
+ \tag{1.1}
+\] For \(a=m=1\), this is the characteristic polynomial of the
+unweighted path on \(2r\) vertices after adding the diagonal potential
+\(T\) at either central vertex. All the statements below concern
+\(\mathbb C(T)\) and \(\mathbb Q(T)\), with \(T\) transcendental. They
+make no assertion that every rational specialization of \(T\) is
+irreducible.
+
+Write \[
+ W_r=S_r\wr C_2=(S_r\times S_r)\rtimes C_2
+\] in its action on the two blocks \(\Omega_+=\{(+,1),\ldots,(+,r)\}\)
+and \(\Omega_-=\{(-,1),\ldots,(-,r)\}\). In particular, \(W_1=C_2\).
+Label the \(2ra\) roots by \[
+ (\delta,i,j),\qquad \delta\in\{+,-\},\quad 1\le i\le r,
+ \quad j\in\mathbb Z/a\mathbb Z.
+\]
+
+\textbf{Theorem.} The polynomial (1.1) is irreducible of degree \(2ra\)
+over \(\mathbb C(T)\), hence also over \(\mathbb Q(T)\), for every
+\(r,a,m\ge1\). Its exact geometric group consists of the permutations \[
+ (\delta,i,j)\longmapsto
+ \bigl(\sigma(\delta,i),j+e_{\delta,i}\bigr),
+ \qquad \sigma\in W_r,
+ \tag{1.2}
+\] where \(e\in(\mathbb Z/a\mathbb Z)^{2r}\) satisfies precisely: \[
+ \begin{cases}
+ \displaystyle\sum_{\delta,i}e_{\delta,i}=0\pmod a,
+       &r\text{ odd},\\[4pt]
+ \displaystyle\sum_i e_{+,i}=\sum_i e_{-,i}=0\pmod a,
+       &r\text{ even}.
+ \end{cases}
+ \tag{1.3}
+\] Thus, putting \(s_r=1\) for odd \(r\), and \(s_r=2\) for even \(r\),
+\[
+ G^{\mathrm{geom}}_{r,a,m}
+ \cong (\mathbb Z/a\mathbb Z)^{2r-s_r}\rtimes W_r,
+ \qquad
+ |G^{\mathrm{geom}}_{r,a,m}|=2(r!)^2a^{2r-s_r}.
+ \tag{1.4}
+\] The action in (1.2) specifies the semidirect product; for even \(r\),
+the two block sums vanish separately.
+
+Here is the entire arithmetic action, including its constant field. Set
+\[
+ M=\begin{cases}a,&4\mid r,\\2a,&4\nmid r.\end{cases}
+ \tag{1.5}
+\] Choose \(c\in(\mathbb Z/M\mathbb Z)^\times\), reducing \(c\) modulo
+\(a\) in the action on \(j\). The arithmetic group consists of all \[
+ (\delta,i,j)\longmapsto
+ \bigl(\sigma(\delta,i),cj+e_{\delta,i}\bigr),
+ \qquad \sigma\in W_r,
+ \tag{1.6}
+\] with precisely the following conditions: \[
+ \begin{array}{c|c}
+ r\bmod4&\text{conditions on }e\\\hline
+ 1,3&\displaystyle\sum_{\delta,i}e_{\delta,i}
+                         \equiv(c-1)/2\pmod a\\[3pt]
+ 2&\displaystyle\sum_i e_{+,i}\equiv\sum_i e_{-,i}
+                         \equiv(c-1)/2\pmod a\\[3pt]
+ 0&\displaystyle\sum_i e_{+,i}\equiv\sum_i e_{-,i}
+                         \equiv0\pmod a.
+ \end{array}
+ \tag{1.7}
+\] In the first two rows, \(c\) is a unit modulo \(2a\), so it is odd
+and \((c-1)/2\pmod a\) is well defined. The constant field of the
+splitting field is exactly \(\mathbb Q(\zeta_M)\), and \[
+ |G^{\mathrm{arith}}_{r,a,m}|=
+           2(r!)^2a^{2r-s_r}\varphi(M).
+ \tag{1.8}
+\] For odd \(a\), of course, \(\mathbb Q(\zeta_{2a})=
+\mathbb Q(\zeta_a)\). The formulas deliberately retain \(2a\) in order
+to describe the action on a chosen \(a\)-th root of \(-1\) without an
+extra convention. For \(a=1\), both arithmetic and geometric groups are
+exactly \(W_r\), in every degree \(2r\).
+
+The parameter exponent \(m\) does not occur in (1.2)--(1.8):
+\textbf{every positive parameter power preserves the entire group and
+constant field}.
+
+\section{Graph identity and the two
+blocks}\label{graph-identity-and-the-two-blocks}
+
+The recurrence defining \(P_j\) is also the determinant recurrence for
+the adjacency matrix of a path on \(j\) vertices. Deleting a central
+vertex of the path on \(2r\) vertices leaves paths on \(r-1\) and \(r\)
+vertices. Expansion in the changed diagonal entry therefore gives \[
+ \det(ZI-A_{2r}-tE_{rr})
+       =P_{2r}(Z)-tP_r(Z)P_{r-1}(Z).
+ \tag{2.1}
+\] The elementary Chebyshev identity \[
+ P_{2r}=P_r^2-P_{r-1}^2
+ \tag{2.2}
+\] follows by induction or from the sine formula. Consequently, writing
+\(R_r=P_r/P_{r-1}\), the spectral map is the composition \[
+ \frac{P_{2r}}{P_rP_{r-1}}
+        =R_r-\frac1{R_r}.
+ \tag{2.3}
+\] The two block parameters are the roots \(y_+,y_-\) of \[
+ y^2-ty-1=0,\qquad y_-=-1/y_+.
+ \tag{2.4}
+\] Over \(\mathbb C(y_+)\), the two degree-\(r\) factors are \[
+ P_r(Z)-y_+P_{r-1}(Z),\qquad
+ P_r(Z)+y_+^{-1}P_{r-1}(Z).
+ \tag{2.5}
+\] Neither the graph identity nor (2.3) by itself proves that the full
+wreath product occurs. The branch-separation argument below supplies
+precisely that missing step.
+
+\section{Every branch of the endpoint ratio is a
+transposition}\label{every-branch-of-the-endpoint-ratio-is-a-transposition}
+
+Consecutive \(P_j\)'s are coprime. Each \(P_j\) has the simple real
+roots \(2\cos(k\pi/(j+1))\), \(1\le k\le j\). Thus the rational map
+\(R_r=P_r/P_{r-1}\) has degree \(r\), is unramified over zero and
+infinity, and gives an irreducible generic equation
+\(P_r(Z)-yP_{r-1}(Z)\) over \(\mathbb C(y)\). The irreducibility also
+follows directly from coprimality and its being linear in \(y\).
+
+Put \(H_r(Z,y)=P_r(Z)-yP_{r-1}(Z)\). The recurrence gives \[
+ (4-Z^2)P_r'=2(r+1)P_{r-1}-rZP_r.
+\] Combining it with the same formula at index \(r-1\) gives the exact
+identity \[
+ (4-Z^2)\frac{\partial H_r}{\partial Z}
+ =r(2y-Z)H_r+
+   \bigl(2(r+1)+2ry^2-(2r+1)yZ\bigr)P_{r-1}.
+ \tag{3.1}
+\] A multiple root has \(y\ne0\), since \(P_r\) is squarefree. It cannot
+be \(Z=2\): there \(y=(r+1)/r\), while \[
+ H_{r,Z}\bigl(2,(r+1)/r\bigr)=(r+1)(2r+1)/6\ne0.
+\] Parity gives the same conclusion at \(Z=-2\). Every multiple root
+therefore satisfies \[
+ Z=\frac{2ry+2(r+1)y^{-1}}{2r+1}.
+ \tag{3.2}
+\] For a given branch value \(y\), this permits only one multiple root.
+Differentiating (3.1) at such a root yields \[
+ (4-Z^2)H_{r,ZZ}=-(2r+1)yP_{r-1}(Z)\ne0.
+ \tag{3.3}
+\] Thus that root is exactly double. Each branch value has one
+transposition as its inertia generator. The monodromy is transitive and
+generated by these transpositions; it is consequently \(S_r\). This
+includes the trivial \(S_1\) when \(r=1\).
+
+\section{A strict annulus bound separates the two branch
+sets}\label{a-strict-annulus-bound-separates-the-two-branch-sets}
+
+For \(r\ge2\), the real Jacobi-matrix resolvent, or direct partial
+fractions using the sine formula, gives \[
+ R_r(Z)=Z-\sum_{k=1}^{r-1}\frac{w_k}{Z-\lambda_k},\qquad
+ \lambda_k=2\cos(k\pi/r),\quad
+ w_k=\frac2r\sin^2(k\pi/r)>0.
+ \tag{4.1}
+\] In particular, \[
+ \operatorname{Im}R_r(Z)=\operatorname{Im}Z
+       \left(1+\sum_k\frac{w_k}{|Z-\lambda_k|^2}\right).
+ \tag{4.2}
+\] On the real axis away from its poles, \(R_r'(Z)=
+1+\sum_kw_k/(Z-\lambda_k)^2>0\). A critical point is therefore nonreal.
+By (4.2), its critical value \(b\) is nonreal as well, and
+\(\operatorname{Im}Z\) and \(\operatorname{Im}b\) have the same sign.
+Taking imaginary parts in (3.2), evaluated at \(y=b\), gives \[
+ \operatorname{Im}Z=
+ \frac{2r-2(r+1)/|b|^2}{2r+1}\operatorname{Im}b.
+\] It follows that every critical value satisfies the strict bound \[
+ \boxed{|b|^2>\frac{r+1}{r}>1.}
+ \tag{4.3}
+\]
+
+Let \(B_r\) denote the finite branch set of \(R_r\). The splitting field
+of the first polynomial in (2.5), over \(\mathbb C(y_+)\), is ramified
+only at \(B_r\). The splitting field of the second is ramified only at
+\(-1/B_r\). Both are unramified at zero and infinity. The two branch
+sets are disjoint by (4.3). Their intersection is consequently
+unramified at every point of the projective line. Riemann--Hurwitz
+implies that this intersection is just \(\mathbb C(y_+)\). Thus their
+compositum has group \(S_r\times S_r\) over \(\mathbb C(y_+)\).
+
+For any seed root \(\alpha\), the rational expression \(y=R_r(\alpha)\)
+belongs to the seed splitting field and satisfies (2.4). Thus the outer
+quadratic field is contained in that splitting field, and its nontrivial
+automorphism swaps the two factors. The full group over \(\mathbb C(t)\)
+is exactly \(W_r\). The same block decomposition gives the arithmetic
+upper bound \(W_r\) over \(\mathbb Q(t)\); equality with the geometric
+subgroup proves that the seed splitting field is regular over
+\(\mathbb Q\).
+
+The case \(r=1\) is immediate from \(Z^2-tZ-1\); the branch-set argument
+uses the empty branch set for its inner degree-one map.
+
+\section{Every multiplicative relation among the
+roots}\label{every-multiplicative-relation-among-the-roots}
+
+Work over \(\mathbb C(t)\), and let \(L\) be the seed splitting field.
+Write its roots as \(\alpha_{+,1},\ldots,\alpha_{+,r}\) and
+\(\alpha_{-,1},\ldots,\alpha_{-,r}\), according to (2.5). The seed map
+has only simple poles: the roots of \(P_rP_{r-1}\) are simple and
+disjoint, and infinity is a pole of order one. Therefore \(L\) is
+unramified above \(t=\infty\). At a place above infinity normalize the
+valuation by \(v(t)=-1\).
+
+Exactly one root has valuation \(-1\), namely the root tending to
+infinity. Exactly one root has valuation \(+1\), namely the root tending
+to zero, which is a simple zero of the denominator \(P_rP_{r-1}\). All
+the other roots have valuation zero. The two block locations are
+decisive:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(r\) is odd, \(P_r(0)=0\) and \(P_{r-1}(0)\ne0\). The pole root
+  lies in the block with \(y_+\sim t\), and the zero root in the other
+  block, where \(y_-\sim-t^{-1}\). Thus the two nonzero valuation
+  entries lie in different blocks.
+\item
+  If \(r\) is even, \(P_{r-1}(0)=0\) and \(P_r(0)\ne0\). Both the pole
+  root and the zero root lie in the block with large parameter
+  \(y_+\sim t\). Thus the two nonzero entries lie in one block.
+\end{itemize}
+
+For an arbitrary positive integer \(a\), suppose \[
+ \prod_{\delta,i}\alpha_{\delta,i}^{u_{\delta,i}}
+                    \in L^{\times a}.
+ \tag{5.1}
+\] Apply every \(W_r\)-conjugate of the valuation just described. If
+\(r\) is odd, these include a valuation difference between every element
+of one block and every element of the other. Hence all \(u_{\delta,i}\)
+are equal modulo \(a\). If \(r\) is even, they include every difference
+of two entries within either block. Hence the exponents are constant on
+each block modulo \(a\).
+
+These necessary conditions are also sufficient. The total seed root
+product is \[
+ \prod_{\delta,i}\alpha_{\delta,i}=P_{2r}(0)=(-1)^r.
+ \tag{5.2}
+\] For odd \(r\), it is \(-1\), so every constant exponent vector is an
+\(a\)-th-power relation over the algebraically closed constants. For
+even \(r\), each separate block has product \[
+ \prod_i\alpha_{+,i}=\prod_i\alpha_{-,i}
+                  =P_r(0)=(-1)^{r/2}.
+ \tag{5.3}
+\] Consequently the relation module in \((\mathbb Z/a\mathbb Z)^{2r}\)
+is exactly the constant vectors if \(r\) is odd, and the vectors
+constant on each block if \(r\) is even. There is no unevaluated Kummer
+rank or square-class question in this assertion.
+
+Kummer duality now gives precisely the rotation subgroup (1.3), of order
+\(a^{2r-s_r}\). Every seed permutation lifts subject only to those
+relations. Equivalently, the Galois group embeds in the permutations
+(1.2)--(1.3), and its degree is equal to the order of that upper bound.
+This proves equality, including the indicated split geometric action.
+
+The action is transitive. For odd \(r\), a rotation in any chosen
+coordinate can be balanced in a different coordinate. For even \(r\), it
+can be balanced in the same block, which has size \(r\ge2\). Together
+with transitivity of \(W_r\), this proves irreducibility of
+\(F_{r,a,1}\) over \(\mathbb C(t)\).
+
+\section{Arithmetic constants and the complete
+action}\label{arithmetic-constants-and-the-complete-action}
+
+Let \(\beta_{\delta,i}^a=\alpha_{\delta,i}\). The roots of the powered
+polynomial are \(\zeta_a^j\beta_{\delta,i}\). Its splitting field
+contains \(\zeta_a\).
+
+If \(r\) is odd, choose the roots so that \[
+ \prod_{\delta,i}\beta_{\delta,i}=\zeta_{2a}.
+ \tag{6.1}
+\] This is possible because the \(a\)-th power of the product is \(-1\);
+one selected root can be multiplied by a power of \(\zeta_a\). Thus
+\(\mathbb Q(\zeta_{2a})\) is contained in the constant field. An
+automorphism acting on \(\zeta_{2a}\) by exponent \(c\) changes the
+product in (6.1) by \(\zeta_a^{(c-1)/2}\). This is exactly the first row
+of (1.7).
+
+If \(r\) is even, choose the product in each block to be the same
+constant \(\lambda\), where \[
+ \lambda=\begin{cases}1,&4\mid r,\\\zeta_{2a},&r\equiv2\pmod4.
+ \end{cases}
+ \tag{6.2}
+\] This is possible separately in the two blocks by (5.3). Applying an
+automorphism to these two products gives exactly the last two rows of
+(1.7), including for automorphisms that swap the blocks.
+
+These are all arithmetic restrictions. Indeed, the seed field is regular
+with group \(W_r\). Over \(\mathbb Q(\zeta_M)\) the displayed norm
+relations bound the radical degree by \(a^{2r-s_r}\). The already proved
+geometric degree is equal to that bound. Hence there are no further
+constants or further restrictions on \(e\), \(\sigma\) or \(c\). This
+proves (1.5)--(1.8).
+
+\section{Every positive power of the
+parameter}\label{every-positive-power-of-the-parameter}
+
+At \(t=0\), the coordinate-power polynomial is \(P_{2r}(X^a)\). The
+roots of \(P_{2r}\) are simple and nonzero, so this polynomial is
+squarefree. Its splitting field over \(\mathbb C(t)\) is therefore
+unramified at zero.
+
+The extension \(\mathbb C(T)/\mathbb C(t)\), \(t=T^m\), is cyclic, and
+every nontrivial intermediate extension is ramified at zero. Thus its
+intersection with the coordinate-power splitting field is trivial.
+Geometric base change preserves the complete group. Over rational
+constants, the same formulas give the same arithmetic upper bound, and
+the geometric degree and already present constants attain that bound.
+Therefore both arithmetic group and constant field are preserved for
+every \(m\ge1\). This completes the proof of every assertion in Section
+1.
+
+\section{Small cases and the scope of
+specialization}\label{small-cases-and-the-scope-of-specialization}
+
+For every positive \(m\):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\((r,a)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Polynomial
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Geometric group order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Arithmetic group order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Constant field
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((1,1)\) & \(X^2-T^mX-1\) & 2 & 2 & \(\mathbb Q\) \\
+\((1,2)\) & \(X^4-T^mX^2-1\) & 4 & 8 & \(\mathbb Q(i)\) \\
+\((2,1)\) & \(X^4-T^mX^3-3X^2+T^mX+1\) & 8 & 8 & \(\mathbb Q\) \\
+\((2,2)\) & \(X^8-T^mX^6-3X^4+T^mX^2+1\) & 32 & 64 & \(\mathbb Q(i)\) \\
+\((3,1)\) & \(P_6-T^mP_3P_2\) & 72 & 72 & \(\mathbb Q\) \\
+\((3,2)\) & \(P_6(X^2)-T^mP_3(X^2)P_2(X^2)\) & 2304 & 4608 &
+\(\mathbb Q(i)\) \\
+\((4,2)\) & \(P_8(X^2)-T^mP_4(X^2)P_3(X^2)\) & 73728 & 73728 &
+\(\mathbb Q\) \\
+\end{longtable}
+
+At \((r,a)=(1,2)\), the geometric group is the transitive Klein four
+group and the arithmetic group is the dihedral group of order eight. At
+\((r,a)=(2,1)\), both groups are the dihedral group of order eight.
+
+The transcendental parameter is essential. For example, \[
+ P_6(X)-P_3(X)P_2(X)
+ =(X^2+X-1)(X^4-2X^3-2X^2+3X+1).
+\] This specialization at \(T=1\) is reducible, even though the generic
+degree-six polynomial has exactly \(S_3\wr C_2\).
+
+\section{Sources and comparison}\label{sources-and-comparison}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  NIST Digital Library of Mathematical Functions,
+  \href{https://dlmf.nist.gov/18.9}{§18.9, recurrence relations and
+  derivatives}, especially Table 18.9.1 for the \(U_n\) recurrence; the
+  identities used above are reproduced in the monic normalization.
+\item
+  M. Sawa and Y. Uchida, \emph{Discriminants of classical
+  quasi-orthogonal polynomials with application to Diophantine
+  equations}, J. Math. Soc. Japan \textbf{71} (2019), 831--860,
+  \href{https://doi.org/10.2969/jmsj/79877987}{DOI
+  10.2969/jmsj/79877987}. This is related predecessor work on adjacent
+  orthogonal-polynomial discriminants. The present proof derives its
+  branch statement directly; no uninspected statement about these
+  central-path groups is attributed to that paper.
+\item
+  H. W. Lenstra, \emph{Galois Groups of Radical Extensions},
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{Theorem
+  1.1}, for Kummer duality.
+\item
+  The Atlas note \emph{One moving diagonal potential: a complete
+  factorization for every graph}, source
+  \path{content/named-updates/2026-12-11-uniform-families/one-moving-graph-potential.html},
+  supplies the earlier general linear-pencil irreducibility framework.
+  The present note determines the complete root action for the central
+  potentials on all even paths, including every coordinate and parameter
+  power. It does not promote the arbitrary-graph group record to
+  complete.
+\item
+  R. Bacher, \emph{Counting Invertible Schrödinger Operators over Finite
+  Fields for Trees, Cycles and Complete Graphs}, Electron. J. Combin.
+  \textbf{22}(4) (2015), P4.40, \href{https://doi.org/10.37236/5183}{DOI
+  10.37236/5183}. The introduction defines graph Schrödinger operators
+  as adjacency matrices with diagonal potentials. It provides
+  terminology and graph context, not the Galois groups proved here.
+  Formula (2.1) above is proved directly by a cofactor expansion and
+  needs no external graph theorem.
+\end{enumerate}
+
+The finite verification script checks polynomial and derivative
+identities, small discriminants and branch-set disjointness, and
+selected explicit permutation-group orders. Those checks supplement the
+all-degree proof; none is used to extrapolate an infinite statement.
+
+The exact replay \path{verify_central_path.py} passed: 25
+independent central-path determinants, 25 doubling identities, 25
+differential identities, 50 endpoint derivative checks, 25 simple-fiber
+checks, 25 block norms, 11 squarefree discriminants and inverse-branch
+comparisons, and 36 geometric/arithmetic permutation-group calculations
+for \(1\le r,a\le6\). The structured output is
+\path{central_path_verification.json}. A second independent
+mathematical review checked the branch separation, valuation lattice,
+arithmetic constants and parameter-power argument without finding a
+substantive gap.
+
+\chapter{Central odd-path moving
+factors}\label{central-odd-path-moving-factors-1}
+
+Research proof, 13 December 2026. The graph factorization is classical;
+the group calculations below are proved explicitly. No claim of
+historical priority is made.
+
+\section{The family and every geometric
+group}\label{the-family-and-every-geometric-group}
+
+Define \[
+ \begin{gathered} P_0(Z)=1,\quad P_1(Z)=Z,\quad P_{j+1}(Z)=ZP_j(Z)-P_{j-1}(Z),\\ D_n(Z)=P_n(Z)-P_{n-2}(Z)=2T_n(Z/2).\end{gathered}
+ \tag{1.1}
+\] Here \(n\ge2\), so every index is nonnegative. For \(d,m\ge1\), a
+fixed \(B\in\mathbb C\), and an indeterminate \(T\), put \[
+ F_{n,d,m,B}(X,T)=D_n(B+X^d)-T^mP_{n-1}(B+X^d).
+ \tag{1.2}
+\] At \(d=m=1,B=0\), this is the moving factor for a central potential
+on the path with \(2n-1\) vertices. The full graph characteristic
+polynomial has the fixed factor \(P_{n-1}\); the theorem concerns the
+irreducible moving factor (1.2), not that reducible full polynomial.
+
+Define the explicit integer \[
+ h=\begin{cases}
+ d,&P_{n-1}(B)=0,\\
+ \gcd(d,m),&D_n(B)=0,\\
+ 1,&D_n(B)P_{n-1}(B)\ne0.
+ \end{cases}
+ \tag{1.3}
+\] The two polynomials in (1.3) are coprime, so these cases are
+disjoint.
+
+\textbf{Theorem 1.} For every \(n\ge2,d,m\ge1\) and \(B\in\mathbb C\),
+(1.2) is irreducible over \(\mathbb C(T)\) of degree \(nd\). Label its
+roots by \((i,j)\), with \(1\le i\le n\) and
+\(j\in\mathbb Z/d\mathbb Z\). Its geometric group consists exactly of \[
+ (i,j)\longmapsto(\pi(i),j+e_i),\qquad
+ \pi\in S_n,\quad e\in(\mathbb Z/d\mathbb Z)^n,
+ \quad \sum_i e_i\equiv0\pmod h.
+ \tag{1.4}
+\] Thus \[
+ G^{\rm geom}_{n,d,m,B}
+ =\ker\left((\mathbb Z/d\mathbb Z)^n
+       \xrightarrow{\sum}\mathbb Z/h\mathbb Z\right)\rtimes S_n,
+ \qquad |G^{\rm geom}_{n,d,m,B}|=\frac{n!d^n}{h}.
+ \tag{1.5}
+\] In particular every unpowered moving factor has group \(S_n\). The
+conditions in (1.3) evaluate the entire relation module; they do not
+leave a square-class rank or a further group computation unresolved.
+
+\section{Every arithmetic group for rational
+shifts}\label{every-arithmetic-group-for-rational-shifts}
+
+Assume \(B\in\mathbb Q\). The following three cases give the complete
+root action over \(\mathbb Q(T)\), its order, and the exact constant
+field of the splitting field.
+
+\subsection{Ordinary rational shifts}\label{ordinary-rational-shifts}
+
+If \(D_n(B)P_{n-1}(B)\ne0\), the arithmetic group consists of all \[
+ (i,j)\longmapsto(\pi(i),cj+e_i),\qquad
+ \pi\in S_n,\quad c\in(\mathbb Z/d\mathbb Z)^\times,
+ \quad e\in(\mathbb Z/d\mathbb Z)^n.
+ \tag{2.1}
+\] Its order is \(n!d^n\varphi(d)\), and its constant field is exactly
+\(\mathbb Q(\zeta_d)\).
+
+\subsection{Rational zeros of the
+numerator}\label{rational-zeros-of-the-numerator}
+
+These occur exactly when \(B=0\) and \(n=2k+1\) is odd. Put \[
+ \epsilon=(-1)^k,\quad h=\gcd(d,m),\qquad
+ \ell=\begin{cases}d,&\epsilon=1,\\
+                    \operatorname{lcm}(d,2h),&\epsilon=-1.
+       \end{cases}
+ \tag{2.2}
+\] The arithmetic group consists precisely of \[
+ (i,j)\longmapsto(\pi(i),cj+e_i),\qquad
+ \pi\in S_n,\quad c\in(\mathbb Z/\ell\mathbb Z)^\times,
+ \tag{2.3}
+\] where \(c\) is reduced modulo \(d\) in the action, and \[
+ \sum_i e_i\equiv
+ \begin{cases}0,&\epsilon=1,\\(c-1)/2,&\epsilon=-1
+ \end{cases}\pmod h.
+ \tag{2.4}
+\] The quotient \((c-1)/2\) is well defined modulo \(h\), since
+\(2h\mid\ell\) in the second case. The constant field is exactly
+\(\mathbb Q(\zeta_\ell)\), and the order is \[
+ \frac{n!d^n}{h}\varphi(\ell).
+ \tag{2.5}
+\]
+
+\subsection{Rational zeros of the
+denominator}\label{rational-zeros-of-the-denominator}
+
+These and their constant root products are exactly \[
+\begin{array}{c|c|c}
+ B&\text{degree condition}&\epsilon=(-1)^nD_n(B)\\\hline
+ 0&n=2k&2(-1)^k\\
+ 1&n=3k&2\\
+ -1&n=3k&2(-1)^k.
+\end{array}
+ \tag{2.6}
+\] Here \(h=d\). Choose \(\lambda\) with \(\lambda^d=\epsilon\), and put
+\[
+ K=\mathbb Q(\zeta_d,\lambda),\qquad
+ \kappa_d=\begin{cases}2,&8\mid d,\\1,&8\nmid d.
+                    \end{cases}
+ \tag{2.7}
+\] The constant field is exactly \(K\), with explicitly evaluated degree
+\[
+ [K:\mathbb Q]=\frac{d\varphi(d)}{\kappa_d}.
+ \tag{2.8}
+\] To give the full arithmetic root action, take \(\pi\in S_n\),
+\(c\in(\mathbb Z/d\mathbb Z)^\times\), and
+\(e\in(\mathbb Z/d\mathbb Z)^n\). The permutation is again
+\((i,j)\mapsto(\pi(i),cj+e_i)\). If \(8\nmid d\), there is no
+restriction on \(e\). If \(8\mid d\), its one restriction is \[
+ (-1)^{\sum_i e_i}=\chi_\epsilon(c),\qquad
+ \chi_2(c)=(-1)^{(c^2-1)/8},\quad
+ \chi_{-2}(c)=(-1)^{(c-1)/2+(c^2-1)/8}.
+ \tag{2.9}
+\] These expressions depend only on \(c\bmod8\). The arithmetic order is
+\[
+ |G^{\rm arith}_{n,d,m,B}|=
+            \frac{n!d^n\varphi(d)}{\kappa_d}.
+ \tag{2.10}
+\] This completes the statement, including the radical constant fields
+that occur at these shifts. In particular, the only rational shifts
+requiring an exceptional row are \(0,1,-1\), with the degree conditions
+explicitly listed above. All statements retain the independent parameter
+\(T\); numerical specializations need not retain the group.
+
+\section{The classical graph
+factorization}\label{the-classical-graph-factorization}
+
+Let \(A_{2n-1}\) be the adjacency matrix of the unweighted path on
+\(2n-1\) vertices, numbered in order. Expansion in its central diagonal
+entry gives \[
+ \det(ZI-A_{2n-1}-tE_{nn})
+ =P_{2n-1}(Z)-tP_{n-1}(Z)^2.
+ \tag{3.1}
+\] The sine formula for Chebyshev polynomials gives \[
+ P_{2n-1}=P_{n-1}(P_n-P_{n-2})=P_{n-1}D_n.
+\] Thus (3.1) factors exactly as \[
+ P_{n-1}(Z)\bigl(D_n(Z)-tP_{n-1}(Z)\bigr).
+ \tag{3.2}
+\] The fixed and moving factors are coprime for every value of \(t\),
+because \(D_n\) and \(P_{n-1}\) are coprime. This is also the
+central-only specialization of Kempton--Lippner--Yau, Lemma 3.2,
+equations (3) and (5), where symmetric potentials on odd paths are
+factored according to the reflection eigenspaces. The determinant
+identity is reproduced here to fix the sign and normalization.
+
+\section{A half-plane argument proves every base group is
+symmetric}\label{a-half-plane-argument-proves-every-base-group-is-symmetric}
+
+Put \[
+ f_n(Z)=\frac{D_n(Z)}{P_{n-1}(Z)}
+       =Z-2\frac{P_{n-2}(Z)}{P_{n-1}(Z)}.
+ \tag{4.1}
+\] The roots of \(D_n\) are \(2\cos((2j-1)\pi/(2n))\), \(1\le j\le n\);
+those of \(P_{n-1}\) are \(2\cos(j\pi/n)\), \(1\le j<n\). These sets are
+simple and disjoint. Thus the map has degree \(n\), all its poles are
+simple, and it is unramified over both zero and infinity.
+
+The partial fraction formula is \[
+ f_n(Z)=Z-\sum_{j=1}^{n-1}\frac{w_j}{Z-\lambda_j},\qquad
+ \lambda_j=2\cos(j\pi/n),\quad
+ w_j=\frac4n\sin^2(j\pi/n)>0.
+ \tag{4.2}
+\] Consequently \(\operatorname{Im}f_n(Z)\) has the same sign as
+\(\operatorname{Im}Z\), and \(f_n'(Z)>0\) on the real axis away from its
+poles. Every critical point and its value are nonreal and lie in the
+same open half-plane.
+
+The elementary Chebyshev differential identities \[
+ D_n'=nP_{n-1},\qquad
+ (4-Z^2)D_n''-ZD_n'+n^2D_n=0
+\] give the exact rational identity \[
+ (4-Z^2)f_n'=n(4-Z^2)+nf_n^2-Zf_n.
+ \tag{4.3}
+\] If \(Z\) is critical with critical value \(t\), then \[
+ nZ^2+tZ-nt^2-4n=0.
+ \tag{4.4}
+\] If two distinct critical points had this same value, their sum would
+be \(-t/n\). Their imaginary parts both have the sign of
+\(\operatorname{Im}t\), whereas \(-t/n\) has the opposite sign. This is
+impossible. Each branch value therefore has at most one critical
+preimage.
+
+Differentiating (4.3) and imposing \(f_n'=0\) gives \[
+ (4-Z^2)f_n''=-2nZ-t.
+ \tag{4.5}
+\] The right side cannot vanish, because \(Z=-t/(2n)\) again violates
+the common half-plane condition. The real points \(Z=\pm2\) are not
+critical, by (4.2). Hence every critical point is simple, and every
+branch value has exactly one double preimage and no other ramification.
+The branch cycles are single transpositions.
+
+The generic equation \(D_n(Z)-tP_{n-1}(Z)\) is irreducible over
+\(\mathbb C(t)\): it is linear in \(t\) with coprime coefficients, or
+equivalently it is the degree-\(n\) equation of the rational map (4.1).
+Its monodromy is transitive and generated by transpositions, therefore
+equals \(S_n\). Over \(\mathbb Q(t)\), its arithmetic group lies in
+\(S_n\) and contains this geometric group. Equality shows that the seed
+splitting field is regular over \(\mathbb Q\).
+
+\section{All coordinate and parameter
+powers}\label{all-coordinate-and-parameter-powers}
+
+Here is the complete relation calculation, also recorded in the rational
+pencil lemma in the companion zero-base big-q-Hermite note. It is
+included so that the present group calculation is independently
+readable.
+
+Let \(L\) be the spectral splitting field over \(\mathbb C(t)\), with
+roots \(y_1,\ldots,y_n\), and put \(w_i=y_i-B\). At a place above
+infinity normalized by \(v(t)=-1\), exactly one spectral root has a
+simple pole; every other root tends to a distinct simple root of
+\(P_{n-1}\). The field \(L\) is unramified there.
+
+If \(P_{n-1}(B)\ne0\), the valuation vector of the \(w_i\) has one entry
+\(-1\) and all other entries zero. Transitivity of \(S_n\) supplies
+every location of that entry. Thus \(\prod_iw_i^{u_i}\in L^{\times d}\)
+implies \(u_i=0\pmod d\) for every \(i\). These root differences are
+fully independent modulo \(d\)-th powers.
+
+If \(P_{n-1}(B)=0\), the valuation vector has one entry \(-1\), one
+entry \(+1\), and all other entries zero. The simple zero follows from
+the expansion at that simple denominator root. Double transitivity of
+\(S_n\) supplies every ordered pair of distinct positions. Consequently
+every relation has all \(u_i\) equal modulo \(d\). Conversely \[
+ \prod_iw_i=(-1)^n\bigl(D_n(B)-tP_{n-1}(B)\bigr)
+            =(-1)^nD_n(B)
+ \tag{5.1}
+\] is a nonzero constant. The exact relation subgroup is therefore the
+constant vectors, and Kummer duality gives the kernel
+\(\sum e_i=0\pmod d\).
+
+When \(D_n(B)\ne0\), the full coordinate-power splitting field is
+unramified above \(t=0\): there the spectral roots are simple and the
+\(w_i\) are nonzero units. Every nontrivial intermediate extension of
+\(\mathbb C(T)/\mathbb C(t)\), \(t=T^m\), is ramified at zero. The two
+fields are linearly disjoint, so parameter powers preserve the complete
+group in these cases.
+
+It remains to consider \(D_n(B)=0\). Now \[
+ \prod_iw_i=\epsilon t,\qquad
+ \epsilon=(-1)^{n+1}P_{n-1}(B)\ne0.
+ \tag{5.2}
+\] The \(w_i\) are independent modulo \(d\)-th powers before the
+parameter change, and the spectral field remains disjoint from the
+cyclic parameter extension. If a relation after that extension is
+\(\prod_iw_i^{u_i}=z^d\), the generator \(\tau(T)=\zeta_mT\) satisfies
+\(\tau(z)/z\in\mu_d\). Thus \(z\) is a cyclic eigenvector, and the
+eigenspace decomposition \(L(T)=\bigoplus_{j=0}^{m-1}LT^j\) gives
+\(z=vT^j\), with \(v\in L\), \(0\le j<m\), and \(m\mid jd\). Equation
+(5.2) and the earlier independence imply \[
+ u_i\equiv jd/m\pmod d\qquad\text{for every }i.
+\] The permitted residues \(jd/m\) are exactly the multiples of \(d/h\),
+with \(h=\gcd(d,m)\). Conversely (5.2) supplies every such relation. The
+exact relation subgroup is generated by \((d/h)(1,\ldots,1)\), whose
+annihilator is \(\sum_i e_i=0\pmod h\).
+
+Choose radicals \(\beta_i^d=w_i\). In the denominator-root case,
+normalize their product to one chosen constant \(d\)-th root of (5.1).
+In the numerator-root case, normalize them so that \[
+ (\prod_i\beta_i)^{d/h}=\delta T^{m/h},\qquad
+ \delta^h=\epsilon.
+ \tag{5.3}
+\] Over complex constants every spectral permutation has lifts only
+subject to the displayed sum condition. The full Kummer kernel already
+has \(d^n/h\) elements, so the upper permutation bound has exactly the
+extension degree. Equality gives (1.4) and (1.5), including the stated
+split action. It is transitive: any desired change in one coordinate can
+be balanced in another, since \(n\ge2\). This proves all the
+irreducibility assertions.
+
+\section{Every rational exceptional
+shift}\label{every-rational-exceptional-shift}
+
+The polynomials in (1.1) are monic with integer coefficients. Every
+rational root is therefore an integer. All roots lie strictly between
+\(-2\) and \(2\), so only \(-1,0,1\) need be considered. The
+trigonometric formulas give \[
+ D_n(0)=2\cos(n\pi/2),\quad
+ D_n(1)=2\cos(n\pi/3),\quad
+ D_n(-1)=2\cos(2n\pi/3).
+\] The last two never vanish; the first vanishes exactly for odd \(n\).
+For \(n=2k+1\), \(P_{n-1}(0)=(-1)^k\), yielding (2.2). The denominator
+values vanish at zero exactly for even \(n\), and at \(\pm1\) exactly
+when \(3\mid n\). Substitution in the cosine formulas gives exactly the
+signs and magnitudes in (2.6). This proves that the arithmetic case list
+is exhaustive.
+
+\section{The explicit radical constant
+fields}\label{the-explicit-radical-constant-fields}
+
+We prove the number-field calculation needed for (2.7)--(2.9).
+
+\textbf{Lemma.} For \(d\ge1\), \(\epsilon\in\{2,-2\}\),
+\(E=\mathbb Q(\zeta_d)\), and \(\lambda^d=\epsilon\), \[
+ [E(\lambda):E]=d/\kappa_d.
+ \tag{7.1}
+\] The group over \(\mathbb Q\) acts by \(\zeta_d\mapsto\zeta_d^c\),
+\(\lambda\mapsto\zeta_d^k\lambda\). Every pair \((k,c)\) occurs if
+\(8\nmid d\); otherwise the pairs are exactly those with
+\((-1)^k=\chi_\epsilon(c)\).
+
+\textbf{Proof.} The ramification index of two in \(E\) is a power of
+two. Thus an odd prime \(p\) cannot satisfy
+\(\epsilon\in E^{\times p}\): the valuation of \(\epsilon\) at a prime
+above two is that ramification index, which is not divisible by \(p\).
+Furthermore no fourth root of \(2\) or \(-2\) lies in an abelian
+extension of \(\mathbb Q\).
+
+For \(2\), choose the positive fourth root. Its degree-four field is
+real, by Eisenstein's criterion, and lacks its nonreal conjugates, so it
+is not Galois. For \(-2\), if a fourth root \(\alpha\) generated a
+Galois field of degree four, that field would contain \(i\), as the
+ratio of two roots, and \(\alpha^2=\sqrt{-2}\). It would therefore be
+\(\mathbb Q(i,\sqrt2)\). But the automorphism of this biquadratic field
+fixing \(i\) and negating \(\sqrt2\) would send \(\alpha\) to
+\(\pm i\alpha\); its square would then send \(\alpha\) to \(-\alpha\),
+contradicting its order two. Every subfield of a finite abelian
+extension is Galois, so neither quartic root field can be contained in
+\(E\). If a nonpositive fourth root of \(2\) were contained in \(E\),
+its rational conjugate field would also be a Galois subfield, giving the
+same contradiction.
+
+The only possible nontrivial power extraction of \(\epsilon\) inside
+\(E\), with exponent dividing \(d\), is therefore a square root. Both
+\(\mathbb Q(\sqrt2)\) and \(\mathbb Q(\sqrt{-2})\) are the quadratic
+conductor-eight subfields of \(\mathbb Q(\zeta_8)\). The intersection
+formula for cyclotomic fields shows that either is contained in \(E\)
+exactly when \(8\mid d\). This also follows by comparing
+\(\mathbb Q(\zeta_8)\cap E\) with \(\mathbb Q(\zeta_{\gcd(8,d)})\),
+which is respectively \(\mathbb Q\), \(\mathbb Q(i)\), or
+\(\mathbb Q(\zeta_8)\).
+
+For completeness, the degree conclusion does not need an irreducibility
+criterion for general binomials. Since \(\mu_d\subset E\),
+\(E(\lambda)/E\) is cyclic, with group a subgroup of \(\mu_d\). If its
+order is \(q\mid d\), then \(\lambda^q\in E\), so
+\(\epsilon\in E^{\times(d/q)}\). Conversely an extraction of an \(e\)-th
+root in \(E\), where \(e\mid d\), bounds the degree by \(d/e\). The
+preceding paragraph therefore gives exactly (7.1).
+
+When \(8\mid d\), choose \(\lambda\) so that
+\(\lambda^{d/2}=\sqrt\epsilon\). The cyclotomic automorphism \(c\) acts
+on this square root by the character \(\chi_\epsilon(c)\) in (2.9), as
+follows directly from \(\sqrt2=\zeta_8+\zeta_8^{-1}\) and
+\(\sqrt{-2}=i\sqrt2\). Thus its permitted image \(\zeta_d^k\lambda\) has
+exactly the parity condition claimed. The number of pairs is
+\(d\varphi(d)/\kappa_d\), equal to the field degree already proved, so
+no further restriction is possible. This proves the lemma.
+
+\section{Arithmetic descent and absence of additional
+constants}\label{arithmetic-descent-and-absence-of-additional-constants}
+
+In the ordinary case, the splitting field contains \(\zeta_d\), while
+the arithmetic action is contained in (2.1). The geometric subgroup has
+order \(n!d^n\), and the visible constants have degree \(\varphi(d)\).
+Their product attains the upper permutation bound. This proves equality
+and excludes all additional constants.
+
+At a numerator zero, (5.3) can be normalized with \(\delta=1\) when
+\(\epsilon=1\), and with \(\delta=\zeta_{2h}\) when \(\epsilon=-1\).
+Thus the splitting field contains exactly the candidate constants of
+(2.2). Applying an arithmetic automorphism to (5.3) gives (2.4). The
+upper bound has order (2.5); the geometric degree times the degree of
+these visible constants attains it. There are consequently no additional
+constants or permutation restrictions.
+
+At a denominator zero, normalize \(\prod_i\beta_i=\lambda\), where
+\(\lambda^d=\epsilon\). The splitting field contains the full field
+\(K\) in (2.7). An arithmetic automorphism sends the product to
+\(\zeta_d^{\sum e_i}\lambda\), so the lemma imposes exactly (2.9). The
+upper permutation bound is (2.10). The geometric degree is
+\(n!d^{n-1}\), and multiplying it by the explicitly evaluated degree of
+\(K\) again attains that bound. This proves both the full action and the
+exact constant field for every \(d,m\), completing the proof.
+
+\section{Examples and explicit native-shift
+formulas}\label{examples-and-explicit-native-shift-formulas}
+
+At \(B=0\), all even \(n=2k\) have geometric group
+\(\{\sum e_i=0\pmod d\}\rtimes S_n\). Their constants are
+\(\mathbb Q(\zeta_d,[2(-1)^k]^{1/d})\), and their arithmetic orders are
+\(n!d^n\varphi(d)/\kappa_d\), independently of \(m\). All odd \(n=2k+1\)
+have (1.5) with \(h=\gcd(d,m)\), and their arithmetic constants and
+actions are exactly (2.2)--(2.5).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2353}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1765}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameters
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Polynomial
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Geometric order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Arithmetic order
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Constants
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n=2,d=1,B=0\), any \(m\) & \(X^2-T^mX-2\) & 2 & 2 & \(\mathbb Q\) \\
+\(n=2,d=2,B=0\), any \(m\) & \(X^4-T^mX^2-2\) & 4 & 8 &
+\(\mathbb Q(\sqrt{-2})\) \\
+\(n=2,d=4,B=0\), any \(m\) & \(X^8-T^mX^4-2\) & 8 & 64 &
+\(\mathbb Q(i,\sqrt[4]{-2})\) \\
+\(n=2,d=8,B=0\), any \(m\) & \(X^{16}-T^mX^8-2\) & 16 & 256 &
+\(\mathbb Q(\zeta_8,\sqrt[8]{-2})\) \\
+\(n=3,d=2,m=1,B=0\) & \(X^6-TX^4-3X^2+T\) & 48 & 48 & \(\mathbb Q\) \\
+\(n=3,d=2,m=2,B=0\) & \(X^6-T^2X^4-3X^2+T^2\) & 24 & 48 &
+\(\mathbb Q(i)\) \\
+\end{longtable}
+
+The first row has a reducible specialization at \(T=1,m=1\), namely
+\(X^2-X-2=(X-2)(X+1)\). This illustrates why the parameter's
+transcendence is part of the theorem.
+
+\section{Sources and verification
+scope}\label{sources-and-verification-scope}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  M. Kempton, G. Lippner, and S.-T. Yau, \emph{Perfect state transfer on
+  graphs with a potential}, Quantum Information and Computation
+  \textbf{17} (2017), 303--327,
+  \href{https://doi.org/10.26421/QIC17.3-4-7}{DOI 10.26421/QIC17.3-4-7},
+  \href{https://arxiv.org/abs/1611.02093}{arXiv:1611.02093v2}. Lemma 3.2
+  supplies the established path recurrence and reflection factorization.
+  The paper is not cited for the Galois groups above.
+\item
+  NIST DLMF \href{https://dlmf.nist.gov/18.8}{§18.8} and
+  \href{https://dlmf.nist.gov/18.9}{§18.9}, for the classical Chebyshev
+  differential equation, recurrence and derivatives. The identities
+  needed here are displayed and derived in the monic normalization.
+\item
+  H. W. Lenstra, \emph{Galois Groups of Radical Extensions},
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{Theorem
+  1.1}, for Kummer duality after the entire relation subgroup is
+  evaluated.
+\item
+  The companion Atlas proof \emph{Continuous big q-Hermite at zero base:
+  all shifts and both coordinate powers}, Lemma 2, records the general
+  consecutive-degree rational-pencil criterion. Section 5 above
+  reproduces its valuation and cyclic-eigenvector argument for this
+  family. The present additional seed computation is the half-plane
+  critical-point proof in Section 4; the additional arithmetic input is
+  the completely evaluated radical constant field in Section 7.
+\end{enumerate}
+
+No finite computation is used to infer an all-degree statement. The
+exact replay \path{verify_central_odd_path.py} passed: 24
+independent graph determinants, 24 fixed/moving factorizations, 24
+derivative identities, 24 Chebyshev differential equations, 24 rational
+critical-point identities, 24 squarefree/coprime fiber checks, all 72
+rational shift evaluations in degrees 2 through 25, 11 squarefree
+discriminants through degree 12, 138 explicit geometric/arithmetic
+permutation-group cases, and 12 cyclotomic character checks at exponents
+8, 16, 24, 32, 40 and 48. The output is
+\path{central_odd_path_verification.json}. Independent mathematical
+review checked the seed branch argument, the full relation calculation,
+the rational shift list and the radical constant fields, without finding
+a substantive gap.
+
+\appendix
+
+\chapter{A half-plane criterion for Jacobi boundary
+pencils}\label{a-half-plane-criterion-for-jacobi-boundary-pencils}
+
+Methodological appendix, 13 December 2026. This records a uniform
+extension of the critical-point argument in the central odd-path proof.
+It is not a claim of historical priority. It is not used to extrapolate
+the unresolved general interior-vertex path problem.
+
+\section{A complete interval theorem}\label{a-complete-interval-theorem}
+
+Let \(P_j(Z)=U_j(Z/2)\), normalized by
+\(P_0=1,P_1=Z,P_{j+1}=ZP_j-P_{j-1}\). Fix an integer \(n\ge2\), a real
+number \[
+ 0\le c\le\frac{2n+1}{2n-1},
+ \tag{1}
+\] and an integer \(m\ge1\). For an indeterminate \(T\), put \[
+ H_{n,c,m}(Z,T)=P_n(Z)-cP_{n-2}(Z)-T^mP_{n-1}(Z).
+ \tag{2}
+\]
+
+\textbf{Theorem.} Every polynomial (2) is irreducible over
+\(\mathbb C(T)\) and has Galois group \(S_n\). If \(c\in\mathbb Q\), its
+arithmetic group over \(\mathbb Q(T)\) is also exactly \(S_n\), and its
+splitting field has constant field \(\mathbb Q\).
+
+Thus every fixed \(0\le c\le1\) works in every degree \(n\ge2\). For a
+fixed degree, the endpoint in (1) is included. No optimality of this
+sufficient interval is asserted. The cases \(c=0\) and \(c=1\) are
+respectively the endpoint Chebyshev pencil and the central odd-path
+moving factor.
+
+\section{Positivity and the two unramified
+fibers}\label{positivity-and-the-two-unramified-fibers}
+
+Set \(A=P_n-cP_{n-2}\), \(Q=P_{n-1}\), and \[
+ f(Z)=\frac{A(Z)}{Q(Z)}
+     =Z-(1+c)\frac{P_{n-2}(Z)}{P_{n-1}(Z)}.
+ \tag{3}
+\] Consecutive \(P_j\)'s are coprime; at a root of \(Q\), the numerator
+is \(-(1+c)P_{n-2}\ne0\). Thus \(A,Q\) are coprime, monic of degrees
+\(n,n-1\), respectively.
+
+The zeros \(\lambda_j=2\cos(j\pi/n)\) of \(Q\) are simple, and \[
+ f(Z)=Z-\sum_{j=1}^{n-1}\frac{w_j}{Z-\lambda_j},\qquad
+ w_j=\frac{2(1+c)}n\sin^2(j\pi/n)>0.
+ \tag{4}
+\] Hence \(\operatorname{Im}f(Z)\) and \(\operatorname{Im}Z\) have the
+same sign. On every real interval between consecutive poles,
+\(f'(Z)=1+\sum_jw_j/(Z-\lambda_j)^2>0\), and \(f\) runs from \(-\infty\)
+to \(+\infty\). The same statement holds on both exterior intervals,
+with the obvious endpoint limits. It follows that \(A\) has exactly one
+simple real zero on each of these \(n\) intervals. This proves
+squarefreeness directly; equivalently, \(A\) is the characteristic
+polynomial of the Jacobi matrix whose final off-diagonal pair has
+positive square \(1+c\).
+
+Every pole of \(f\), including infinity, is simple. Consequently the
+spectral splitting field is unramified above both target values zero and
+infinity. Every critical point is nonreal, and its value lies in the
+same open half-plane.
+
+\section{The critical-point identity}\label{the-critical-point-identity}
+
+Write \[
+ a=(2n+1)-(2n-1)c\ge0.
+\] The Chebyshev derivative identity gives \[
+ (1+c)(Z^2-4)f'
+ =2ncZ^2+aZf-2nf^2
+       -2(1+c)\bigl((n+1)+(n-1)c\bigr).
+ \tag{5}
+\] For example, (5) follows immediately by substituting \(f=(1+c)R-cZ\)
+into \[
+ (4-Z^2)R'=2nR^2-(2n+1)ZR+2(n+1),
+ \qquad R=P_n/P_{n-1}.
+\] The last identity follows by differentiating the two consecutive
+Chebyshev polynomials and applying their recurrence.
+
+Assume first \(c>0\). If \(f'(Z)=0\) and \(t=f(Z)\), equation (5) is a
+quadratic equation in \(Z\). If two distinct critical points had the
+same value \(t\), their sum would be \[
+ -\frac{a}{2nc}t.
+ \tag{6}
+\] Each critical point has imaginary part with the same sign as
+\(\operatorname{Im}t\). Their sum has that same nonzero sign, while (6)
+has the opposite sign when \(a>0\), and is zero when \(a=0\). Both
+possibilities are impossible. Thus each branch value has only one
+critical preimage.
+
+Differentiating (5) at a critical point gives \[
+ (1+c)(Z^2-4)f''=4ncZ+at.
+ \tag{7}
+\] If \(f''=0\), then \(Z=-at/(4nc)\), which again contradicts the
+common half-plane condition, including the endpoint \(a=0\). The points
+\(Z=\pm2\) are real and therefore not critical. Every critical point is
+consequently simple.
+
+If \(c=0\), equation (5) at a critical point is linear in \(Z\), with
+nonzero coefficient \((2n+1)t\). Indeed \(t\) is nonreal and in
+particular nonzero. It again permits only one critical point above each
+branch value. Equation (7), now with right side \((2n+1)t\), proves that
+this critical point is simple.
+
+The generic equation \(A-tQ\) is irreducible because its coefficients in
+\(t\) are coprime. Its monodromy is transitive and generated by the
+single transpositions at the branch points. The group is \(S_n\).
+
+\section{Parameter powers and arithmetic
+descent}\label{parameter-powers-and-arithmetic-descent}
+
+At \(t=0\), the polynomial is \(A\), which was proved squarefree in
+Section 2. Its splitting field is unramified there. Every nontrivial
+intermediate field of the cyclic extension
+\(\mathbb C(T)/\mathbb C(t)\), \(t=T^m\), is ramified at zero. The
+fields are linearly disjoint. Thus every positive parameter power
+preserves \(S_n\) and transitivity, proving the geometric theorem.
+
+If \(c\) is rational, the arithmetic group is a subgroup of \(S_n\)
+containing this geometric \(S_n\). It is therefore \(S_n\), with no
+extension of the constant field. This proves all the assertions.
+
+\section{Complete cubic classification, including every complex
+parameter}\label{complete-cubic-classification-including-every-complex-parameter}
+
+For every \(c\in\mathbb C\) and \(m\ge1\), the cubic \[
+ F_{c,m}(Z,T)=Z^3-T^mZ^2-(c+2)Z+T^m
+\] has the following complete classification over \(\mathbb C(T)\): at
+\(c=-1\) it factors as \((Z-1)(Z+1)(Z-T^m)\), with trivial group; at
+\(c=7\) it is irreducible with group \(C_3\); for every other \(c\), it
+is irreducible with group \(S_3\). For rational \(c\), the arithmetic
+group over \(\mathbb Q(T)\) is the same, and its splitting field has
+constant field \(\mathbb Q\).
+
+First use the independent parameter \(t\). The numerator \(Z^3-(c+2)Z\)
+and denominator \(Z^2-1\) are coprime unless \(c=-1\). Thus the seed
+cubic is irreducible for every other \(c\). Its discriminant is \[
+ \Delta_c(t)=4t^4+(c^2+22c+13)t^2+4(c+2)^3.
+ \tag{8}
+\] As a quadratic in \(t^2\), this has discriminant \[
+ (c^2+22c+13)^2-64(c+2)^3=(c-7)^3(c+1).
+ \tag{9}
+\] A square quartic of the displayed even shape must be \((at^2+b)^2\).
+Hence for \(c\ne-1\), \(\Delta_c\) is a square exactly when \(c=7\). The
+transitive cubic group is \(C_3\) in that case and \(S_3\) otherwise.
+
+To justify every positive parameter power, including \(c=-2\) where the
+zero fiber is not squarefree, intersect the seed splitting field \(L\)
+with the cyclic extension \(\mathbb C(T)/\mathbb C(t)\), \(t=T^m\). If
+the seed group is \(S_3\), its only nontrivial cyclic subextension is
+the sign field \(\mathbb C(t)(\sqrt{\Delta_c})\). For
+\(c\notin\{-2,-1,7\}\), (8)--(9) give four distinct nonzero discriminant
+roots. At \(c=-2\), the discriminant is \(t^2(4t^2-27)\), whose square
+class still ramifies at two distinct nonzero points. This sign field
+cannot lie in a cyclic parameter extension branched only at zero and
+infinity. The intersection is therefore trivial, and the group remains
+\(S_3\). For \(c=7\), the simple zero fiber proves disjointness as in
+Section 4. The case \(c=-1\) retains its three explicit linear factors.
+
+For rational \(c\), the geometric \(S_3\) already fills the arithmetic
+upper bound, and at \(c=7\) the displayed discriminant is a rational
+square. Thus the arithmetic groups equal the geometric ones and have no
+extra constants. This proves the full cubic classification.
+
+\subsection{The cyclic cubic and its complete root
+action}\label{the-cyclic-cubic-and-its-complete-root-action}
+
+The criterion supplies a sufficient interval, not a classification for
+all positive \(c\). Genuine smaller groups occur outside it. For
+example, at \(n=3,c=7\), \[
+ P_3-7P_1-tP_2=Z^3-tZ^2-9Z+t,
+ \qquad
+ \operatorname{disc}_Z=4(t^2+27)^2.
+ \tag{10}
+\] The pencil is irreducible, since its two coefficients in \(t\) are
+coprime. Its discriminant is a square in \(\mathbb Q(t)\), so its
+arithmetic and geometric groups are both the transitive group \(C_3\).
+One can see its complete root action directly: if \(\alpha\) is one
+root, the others are \[
+ \frac{\alpha-3}{\alpha+1},\qquad
+ -\frac{\alpha+3}{\alpha-1}.
+\] The Möbius transformation \(g(Z)=(Z-3)/(Z+1)\) has order three and
+preserves \(Z(Z^2-9)/(Z^2-1)\). None of the denominators vanishes at a
+generic root. Thus these formulas already display the whole splitting
+field and its cyclic action. At zero the roots are \(0,3,-3\), all
+simple, so replacing \(t\) by \(T^m\) preserves this exact answer for
+every \(m\ge1\).
+
+This is also a graph moving factor: a central vertex joined to eight
+identical arms, each of two edges, has characteristic polynomial
+\((Z^2-1)^7(Z^3-tZ^2-9Z+t)\) when the central diagonal potential is
+\(t\). The arm-permutation factorization follows by taking the seven arm
+differences and the one symmetric arm subspace. Thus a general claim
+that every one-potential tree moving factor has symmetric monodromy
+would be false.
+
+The same derivative identity underlies the completed central odd-path
+theorem; Section 5 is a complete cubic illustration, not an additional
+catalogue completion. The standard Chebyshev inputs are recorded in NIST
+DLMF \href{https://dlmf.nist.gov/18.8}{§18.8} and
+\href{https://dlmf.nist.gov/18.9}{§18.9}. The proof of the interval
+theorem uses no finite-degree extrapolation.
+
+\chapter{Zero-base big q-Hermite under rational cyclic
+covers}\label{zero-base-big-q-hermite-under-rational-cyclic-covers}
+
+Research appendix, 13 December 2026. This extends the separately proved
+zero-base shifted-power theorem to every rational coordinate shift and
+every normalized cyclic parameter cover with two rational branch points.
+The geometric group, arithmetic action, constant field and its degree
+are all evaluated explicitly. No historical priority claim is made.
+
+\section{Family and geometric group}\label{family-and-geometric-group}
+
+Let \(R_0(Y)=1\), \(R_1(Y)=Y\), and \(R_{j+1}(Y)=YR_j(Y)-R_{j-1}(Y)\),
+so \(R_j(Y)=U_j(Y/2)\). The zero-base monic continuous big q-Hermite
+polynomial is \(R_n(Y)-aR_{n-1}(Y)\).
+
+Fix \(n,d,b\ge1\), \(B\in\mathbb Q\), and distinct
+\(\lambda,\mu\in\mathbb Q\cup\{\infty\}\). Put the infinite point second
+when it occurs, and define the \textbf{normalized cover} \[
+ T(t)=\begin{cases}
+ \lambda+t^b,&\mu=\infty,\\[2mm]
+ (\lambda-\mu t^b)/(1-t^b),&\lambda,\mu\in\mathbb Q.
+ \end{cases}
+ \tag{1}
+\] For a finite pair, exchanging its points replaces \(t\) by \(1/t\).
+Consider \[
+ F(X,t)=R_n(B+X^d)-T(t)R_{n-1}(B+X^d).
+ \tag{2}
+\] For a finite pair, multiplication by \(1-t^b\) gives the primitive
+polynomial model: at \(t^b=1\), its value is
+\((\mu-\lambda)R_{n-1}(B+X^d)\ne0\).
+
+Write \(P=R_n\), \(Q=R_{n-1}\). Define \(h\mid d\) and
+\(\epsilon\in\mathbb Q^*\) by this exhaustive table:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(h\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\epsilon\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(Q(B)=0\) & \(d\) & \((-1)^nP(B)\) \\
+\(Q(B)\ne0\), \(\mu=\infty\), \(\lambda=P(B)/Q(B)\) & \(\gcd(d,b)\) &
+\((-1)^{n+1}Q(B)\) \\
+Every other case & \(1\) & \(1\) \\
+\end{longtable}
+
+\textbf{Theorem 1.} For \(n\ge2\), (2) is irreducible over
+\(\mathbb C(t)\) and \(\mathbb Q(t)\). Its exact geometric group is \[
+ G_{n,d,h}=\left\{(v,\sigma)\in(\mathbb Z/d)^n\rtimes S_n:
+          \sum_i v_i=0\pmod h\right\},
+ \qquad |G_{n,d,h}|=n!d^n/h.
+ \tag{3}
+\] On root labels \((i,j)\), \(1\le i\le n\), \(j\in\mathbb Z/d\), the
+action is \((i,j)\mapsto(\sigma(i),j+v_i)\). Its exact field of
+constants is \[
+ K=\mathbb Q(\zeta_d,\delta),\qquad \delta^h=\epsilon.
+ \tag{4}
+\] Sections 2--3 evaluate both the degree of (4) and the entire
+arithmetic permutation group by integer valuations and a quadratic
+character.
+
+For \(n=1\) the same group formulas hold. Reducibility occurs exactly
+when \(\mu=\infty\), \(\lambda=B\), and \(\gcd(d,b)>1\). In that
+parameter boundary (2) is \(X^d-t^b\), with complete irreducible
+factorization over \(\mathbb Q(t)\) \[
+ X^d-t^b=\prod_{e\mid h}t^{(b/h)\varphi(e)}
+ \Phi_e(X^{d/h}/t^{b/h}),\qquad h=\gcd(d,b).
+ \tag{5}
+\]
+
+\section{Completely evaluated cyclotomic radical
+constants}\label{completely-evaluated-cyclotomic-radical-constants}
+
+For this section, \(h\mid d\) and \(\epsilon\in\mathbb Q^*\) are
+arbitrary. Put \(F_d=\mathbb Q(\zeta_d)\), and choose \[
+ \delta=\begin{cases}
+ \epsilon^{1/h}>0,&\epsilon>0,\\
+ |\epsilon|^{1/h}\zeta_{2h},&\epsilon<0.
+ \end{cases}
+ \qquad k=[F_d(\delta):F_d],\qquad s=h/k.
+ \tag{6}
+\]
+
+\subsection{The two unit cases}\label{the-two-unit-cases}
+
+If \(\epsilon=1\), then \(k=1\), \(s=h\). If \(\epsilon=-1\), then
+\(k=2\) exactly when \(h\) is even and \(d/h\) is odd; otherwise
+\(k=1\). This follows from
+\(K=\mathbb Q(\zeta_{\operatorname{lcm}(d,2h)})\).
+
+\subsection{All other rational
+constants}\label{all-other-rational-constants}
+
+Suppose \(|\epsilon|\ne1\), and compute \[
+ g=\gcd\{|v_p(|\epsilon|)|:v_p(|\epsilon|)\ne0\},\qquad
+ q=|\epsilon|^{1/g}\in\mathbb Q_{>0},
+ \tag{7}
+\] \[
+ a=\gcd(g,h),\qquad m=h/a,\qquad r=g/a.
+ \tag{8}
+\] Let \(D>1\) be the squarefree positive integer representing the
+square class of \(q\), and let \(\Delta=D\) if \(D\equiv1\pmod4\),
+\(\Delta=4D\) otherwise. For example \(q=2/3\) gives \(D=6\),
+\(\Delta=24\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sign and parity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact relative degree \(k\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\epsilon>0\), \(m\) odd & \(m\) \\
+\(\epsilon>0\), \(m\) even & \(m/2\) if \(\Delta\mid d\); otherwise
+\(m\) \\
+\(\epsilon<0\), \(m\) odd & \(2m\) if \(h\) is even and \(d/h\) is odd;
+otherwise \(m\) \\
+\(\epsilon<0\), \(m\) even, and either \(4\mid m\) or \(d/h\) is even &
+\(m/2\) if \(\Delta\mid d\); otherwise \(m\) \\
+\(\epsilon<0\), \(m\equiv2\pmod4\), and \(d/h\) odd & \(m/2\) if
+\(\Delta\mid2d\) and \(\Delta\nmid d\); otherwise \(m\) \\
+\end{longtable}
+
+In every case \(k\mid h\), and \[
+ [K:\mathbb Q]=k\varphi(d).
+ \tag{9}
+\] The last line includes the cancellation
+\((-4)^{1/4}=1+i\in\mathbb Q(i)\).
+
+\section{Exact arithmetic permutation
+group}\label{exact-arithmetic-permutation-group}
+
+For \(u\in(\mathbb Z/d)^*\), choose any odd integer lift. When \(d\) is
+odd, add \(d\) if needed. Define \(J(u)\in\mathbb Z/s\). If
+\(\epsilon=1\), put \(J(u)=0\); if \(\epsilon=-1\), put
+\(J(u)=(u-1)/2\pmod s\). For \(|\epsilon|\ne1\), put \[
+ J(u)=\begin{cases}
+ 0,&\epsilon>0,\ k\ne m/2,\\
+ a(1-\chi_\Delta(u))/2,&\epsilon>0,\ k=m/2,\\
+ (u-1)/2,&\epsilon<0,\ k\ne m/2,\\
+ (u-1)/2+a(1-\chi_\Delta(u))/2,&\epsilon<0,\ k=m/2,
+ \end{cases}
+ \tag{10}
+\] where \(\chi_\Delta(u)=(\Delta/u)\) is the Kronecker symbol. The case
+\(k=m/2\) occurs only for even \(m\), with \(s=2a\); each occurrence of
+the character has \(\Delta\mid2d\).
+
+\textbf{Theorem 2.} The exact arithmetic group consists of all
+permutations \[
+ (i,j)\longmapsto(\sigma(i),u j+v_i),\qquad
+ \sum_i v_i\equiv J(u)\pmod s,
+ \tag{11}
+\] where \(\sigma\in S_n\), \(v\in(\mathbb Z/d)^n\), and
+\(u\in(\mathbb Z/d)^*\). Its order is \[
+ n!d^n\varphi(d)/s=(n!d^n/h)[K:\mathbb Q].
+ \tag{12}
+\] All finite branch pairs, unless \(Q(B)=0\), therefore give the full
+semilinear wreath product: then \(h=s=1\).
+
+Formula (10) is independent of the odd lift of \(u\). The only subtle
+case is the last line of the degree table with \(k=m/2\). Replacing
+\(u\) by \(u+d\) changes \((u-1)/2\) by \(a\) modulo \(2a\), and changes
+the quadratic character's sign; the two changes cancel.
+
+\section{Proof of the geometric
+theorem}\label{proof-of-the-geometric-theorem}
+
+We recall the precise seed facts proved in the
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/continuous-big-q-hermite-zero-base-shifted-powers.html}{companion
+zero-base theorem}. The polynomials \(P,Q\) are monic, coprime and
+squarefree, of degrees \(n,n-1\). The rational map \(f=P/Q\) has
+spectral group \(S_n\). Every branch value of \(f\) is nonreal, and
+infinity is unramified. To see the assertion about real values directly,
+the partial fraction expansion is \[
+ f(Y)=Y-\sum_\nu\frac{c_\nu}{Y-a_\nu},\qquad c_\nu>0,
+ \tag{13}
+\] where the poles \(a_\nu\) are real and simple. Thus \(f\) maps each
+open half-plane into itself and has strictly positive derivative on its
+real regular locus. A critical point cannot be real; its value cannot be
+real either. The seed \(S_n\) statement follows from the Riccati
+identity in the companion proof: every critical point is simple and no
+two have the same critical value.
+
+Let \(M/\mathbb C(T)\) be the spectral splitting field and \(y_i\) its
+roots. Since every rational finite point and infinity are unramified in
+\(M\), this field is linearly disjoint from the cyclic extension
+\(\mathbb C(t)/\mathbb C(T)\) in (1). Indeed every nontrivial
+subextension of the latter is ramified at both \(\lambda\) and \(\mu\).
+The spectral group after the cover is still \(S_n\).
+
+Set \(w_i=y_i-B\) and choose \(\beta_i^d=w_i\). Their product satisfies
+\[
+ \prod_iw_i=(-1)^n(P(B)-TQ(B)).
+ \tag{14}
+\] Before any parameter cover, if \(Q(B)\ne0\), a place over infinity
+has valuation \(-1\) on one \(w_i\) and zero on all the others.
+Conjugating by \(S_n\) gives every singleton valuation; thus the classes
+\(w_i\) are independent modulo \(d\)-th powers in \(M\).
+
+For a finite branch pair, infinity remains unramified after the cover,
+so these singleton valuations persist and the Kummer kernel is the full
+\((\mathbb Z/d)^n\). For \(T=\lambda+t^b\) with
+\(\lambda\ne T_0:=P(B)/Q(B)\), use instead a point satisfying
+\(t^b=T_0-\lambda\). It is simple and nonzero. Since \(T_0\) is real and
+unramified in the spectral map, one \(w_i\) has valuation one and all
+the others have valuation zero. This again gives full independence.
+
+It remains, with \(Q(B)\ne0\), to treat \(T=T_0+t^b\). The cyclic
+eigenvector descent of Lemma 2 in the companion proof applies unchanged
+after translating \(T_0\) to zero. For completeness, put \(U=T-T_0\);
+\(M/\mathbb C(U)\) is unramified at zero, and \(M(t)/M\) has degree
+\(b\), with \(t^b=U\). If \(z^d=\prod w_i^{e_i}\) in \(M(t)\), cyclic
+invariance makes \(z=z_0t^j\) for an eigenvector, with \(z_0\in M\) and
+\(b\mid jd\). The original independence, together with
+\(\prod w_i=\epsilon U\), then forces every \(e_i\equiv jd/b\pmod d\).
+Conversely the norm supplies precisely these relations. The relation
+group is therefore generated by \((d/h)(1,\ldots,1)\), where
+\(h=\gcd(d,b)\).
+
+If \(Q(B)=0\), at infinity one \(w_i\) has a simple pole and a different
+one has a simple zero. All other valuations are zero. Double
+transitivity gives every difference of coordinate vectors, so every
+Kummer relation is a constant vector. The constant norm (14) supplies
+all constant vectors over \(\mathbb C\). Thus the seed kernel is
+\(\sum v_i=0\pmod d\). Its complete radical splitting field is
+unramified at every finite real parameter: the spectral fiber is simple
+and none of the \(w_i\) is zero there. Consequently it is linearly
+disjoint from every cyclic cover (1), using either finite rational
+branch point. Its group is unchanged.
+
+In all cases, the displayed norm constraint gives the upper permutation
+bound (3), while the exact Kummer degree and spectral quotient have its
+order. Equality follows, including the indicated splitting. If
+\(n\ge2\), the kernel can add one to any selected coordinate and
+subtract one from a different coordinate. Together with \(S_n\), this
+makes (3) transitive on all \(nd\) roots and proves irreducibility. When
+\(n=1\), the same valuation argument proves all nonboundary cases; the
+binomial boundary is the usual homogenized cyclotomic factorization (5).
+
+\section{Proof of the radical degree and character
+formulas}\label{proof-of-the-radical-degree-and-character-formulas}
+
+We use two classical facts about quadratic cyclotomic subfields: \[
+ \mathbb Q(\sqrt D)\subseteq\mathbb Q(\zeta_N)
+ \quad\Longleftrightarrow\quad \Delta\mid N,
+ \qquad
+ \sigma_u(\sqrt D)=\chi_\Delta(u)\sqrt D.
+ \tag{15}
+\] They follow from quadratic Gauss sums and the primitivity of the
+quadratic character of fundamental discriminant \(\Delta\). A primary
+author reference with proofs is Brian Conrad's \emph{Quadratic
+characters associated to quadratic fields}, Lemma 1.1, Theorem 3.3 and
+Theorem 3.4:
+\url{https://math.stanford.edu/~conrad/676Page/handouts/quadchar.pdf}.
+
+Here is the elementary reason that no higher pure-radical obstruction
+has been missed. If a positive real number \(\gamma\) satisfies
+\(\gamma^N\in\mathbb Q\) and belongs to an abelian extension of
+\(\mathbb Q\), then \(\mathbb Q(\gamma)/\mathbb Q\) is Galois and
+contained in \(\mathbb R\). Its conjugates are real members of
+\(\{\gamma\zeta_N^j\}\), hence are contained in \(\{\gamma,-\gamma\}\).
+Thus \(\gamma^2\in\mathbb Q\).
+
+Since \(F_d\) contains \(\mu_h\), Kummer theory makes
+\(F_d(\delta)/F_d\) cyclic. Its degree \(k\) is the least positive
+integer for which \(\delta^k\in F_d\), and \(k\mid h\). If
+\(\delta^j\in F_d\), then its positive absolute-value factor
+\(q^{gj/h}\) lies in an abelian extension: divide by the appropriate
+root of unity in a cyclotomic extension. The preceding observation and
+the valuation gcd-one property of \(q\) imply \[
+ h\mid2gj,\qquad\text{equivalently }m\mid2j.
+ \tag{16}
+\]
+
+For positive \(\epsilon\), \(\delta^m=q^r\) is rational. If \(m\) is
+odd, (16) forces \(k=m\). If \(m\) is even, only \(m/2\) and \(m\) can
+occur; \(r\) is then odd and \(\delta^{m/2}=q^{r/2}\) is a nonzero
+rational multiple of \(\sqrt D\). Criterion (15) proves both positive
+lines of the degree table.
+
+For negative \(\epsilon\), \[
+ \delta^m=q^r\zeta_{2a},\qquad
+ \delta^{m/2}=q^{r/2}\zeta_{4a}\quad(m\text{ even}).
+ \tag{17}
+\] If \(m\) is odd, (16) and (17) leave only \(k=m\) or \(2m\). The root
+\(\zeta_{2a}\) belongs to \(F_d\) except exactly when \(h\) is even and
+\(d/h\) is odd. This proves the odd line.
+
+If \(m\) is even, \(2a\mid h\mid d\), so \(\delta^m\in F_d\), and only
+\(m/2,m\) remain. When \(4\mid m\) or \(d/h\) is even, \(4a\mid d\), and
+(17) is in \(F_d\) precisely when \(\sqrt D\) is. In the remaining case,
+\(m\equiv2\pmod4\) and \(d/h\) odd, \[
+ F_d(\zeta_{4a})=\mathbb Q(\zeta_{2d}),\qquad
+ [\mathbb Q(\zeta_{2d}):F_d]=2.
+\] Its nonidentity automorphism sends \(\zeta_{4a}\) to its negative.
+The product \(\sqrt D\zeta_{4a}\) is in \(F_d\) if and only if
+\(\sqrt D\) lies in this quadratic extension but not in \(F_d\). By
+(15), that is exactly \(\Delta\mid2d\), \(\Delta\nmid d\). The degree
+table is complete.
+
+To compute automorphisms, any extension of \(\sigma_u\) sends \(\delta\)
+to \(\zeta_h^j\delta\). Writing \(s=h/k\), the sole condition is \[
+ \zeta_s^j=\sigma_u(\delta^k)/\delta^k.
+ \tag{18}
+\] Indeed \(X^k-\delta^k\) is the minimal polynomial over \(F_d\). For
+positive \(\epsilon\) with \(k=m\), the right side is one. For
+\(k=m/2\), it is \(\chi_\Delta(u)\), giving
+\(j\equiv a(1-\chi_\Delta(u))/2\pmod{2a}\).
+
+For negative \(\epsilon\) without the half-degree case, \(\delta^k\) is
+a rational multiple of \(\zeta_{2s}\), so (18) gives
+\(j\equiv(u-1)/2\pmod s\). In the half-degree case it is a rational
+multiple of \(\sqrt D\zeta_{2s}\), and the two contributions add, giving
+the last line of (10). When neither factor lies in \(F_d\), compute in
+\(\mathbb Q(\zeta_{2d})\); the two possible lifts of \(u\) change both
+factors' signs, so the answer is independent of the lift. The unit cases
+follow directly from roots of unity. This proves (10) and evaluates the
+full constant-field Galois action.
+
+\section{Proof that the constants and arithmetic group are
+exact}\label{proof-that-the-constants-and-arithmetic-group-are-exact}
+
+Let \(\beta_i^d=w_i\). If \(Q(B)=0\), choose the radicals so that
+\(\prod\beta_i=\delta\); here \(h=d\). In the exceptional affine case,
+normalize them so that \[
+ (\prod_i\beta_i)^{d/h}=\delta\,t^{b/h}.
+ \tag{19}
+\] Both normalizations are possible because the product changes by any
+\(d\)-th root of unity when one radical is changed. Thus \(K\) is
+visibly contained in the splitting field. For \(h=1\) only the already
+visible \(\mu_d\) is needed.
+
+An arithmetic automorphism permutes the \(y_i\), acts on \(\mu_d\) by a
+unit \(u\), and sends \(\beta_i\mapsto\zeta_d^{v_i}\beta_{\sigma(i)}\).
+Equation (19), or the constant product when \(h=d\), forces
+\(\delta\mapsto\zeta_h^{\sum v_i}\delta\). Section 5 says this is an
+automorphism of the known constant field precisely when
+\(\sum v_i\equiv J(u)\pmod s\). This proves the upper bound (11).
+
+The upper bound has order \(n!d^n\varphi(d)/s\). The already proved
+geometric group and visible constants give the matching lower bound
+\((n!d^n/h)[K:\mathbb Q]\). Equality proves (11), and also excludes any
+larger field of constants. This argument applies unchanged to \(n=1\),
+including the reducible binomial boundary.
+
+\section{Explicit nonunit-norm
+examples}\label{explicit-nonunit-norm-examples}
+
+Take \(n=2\), so \(P(Y)=Y^2-1\), \(Q(Y)=Y\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Let \(B=4\), \(d=b=4\), \(T=15/4+t^4\). Then \(h=4\), \(\epsilon=-4\).
+  The negative half-degree cancellation gives \(k=1\), \(s=4\), and
+  constants \(\mathbb Q(i)\). The geometric group is dihedral of order
+  eight; the arithmetic group has order sixteen, with
+  \(\sum v_i\equiv0\pmod4\) for \(u=1\), and \(\sum v_i\equiv3\pmod4\)
+  for \(u=3\).
+\item
+  Let \(B=2\), \(d=b=4\), \(T=3/2+t^4\). Then \(\epsilon=-2\), \(k=4\),
+  \(s=1\). The same geometric dihedral group has order eight, while the
+  arithmetic group is the full semilinear wreath group of order
+  sixty-four. Its constants are \(\mathbb Q(i,(-2)^{1/4})\), of degree
+  eight.
+\item
+  Let \(B=-2\), \(d=b=8\), \(T=-3/2+t^8\). Then \(\epsilon=2\), \(k=4\),
+  \(s=2\). The constants have degree sixteen; the geometric group has
+  order sixteen and the arithmetic group order 256. The exact constraint
+  is \(\sum v_i\equiv(1-(2/u))/2\pmod2\).
+\end{enumerate}
+
+The companion zero-base theorem is recovered by setting \(\lambda=0\),
+\(\mu=\infty\). This appendix also applies, with the identical proof, to
+any monic coprime real polynomials of degrees \(n,n-1\) having
+squarefree fibers over every real parameter and at infinity, spectral
+group \(S_n\), and the singleton/difference valuations used in Section
+4. No such broader family is claimed without checking those hypotheses.
+
+\end{document}

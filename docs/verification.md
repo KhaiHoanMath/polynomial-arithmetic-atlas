@@ -30,6 +30,7 @@ root unless a guide says otherwise.
 
 | Edition | Reproduction guide |
 | --- | --- |
+| Chebyshev, adjacent pencils, Meixner and Yamamura completions | [Eleven exact suites, source hashes and independent formula comparison](../scripts/galois_completions_20261213/README.md) |
 | Six further Galois classifications, 13 December | [Full proofs and exact diagnostic checks](../scripts/galois_completion_20261213/README.md) |
 | Complete families, 13 December | [Arguments, certificates and source fidelity](../scripts/complete_families_20261213/README.md) |
 | Galois Volume III | [Exact actions and classifiers](../scripts/galois_iii/README.md) |

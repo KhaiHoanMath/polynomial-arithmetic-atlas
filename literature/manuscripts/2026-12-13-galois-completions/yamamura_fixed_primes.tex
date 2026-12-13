@@ -1,0 +1,971 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,longtable,array,calc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Fixed-prime discriminant obstructions for Yamamura polynomials}
+\author{Research proof and complete finite certificates}
+\date{13 December 2026}
+\begin{document}\maketitle
+\section{Results at a glance}\label{results-at-a-glance}
+
+For \(F_n(X)=1+\sum_{j=1}^nX^j/j\), each of the following conditions
+implies \(\operatorname{Gal}_{\mathbb Q}(F_n)=S_n\).
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Prime \(p\) & Sufficient condition \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(3,5,7\) & \(v_p(n)\) is odd \\
+\(13,17\) & \(v_p(n)\) is odd and \(3\nmid n\) \\
+\(23\) & \(v_{23}(n)\) is odd and \(11\nmid n\) \\
+\(41\) & \(v_{41}(n)\) is odd and \(5\nmid n\) \\
+\end{longtable}
+
+The proof is complete for every degree in these classes. It combines
+published irreducibility and alternating containment with exact
+critical-value identities and finite certificates for closed harmonic
+trees and partial logarithms over finite fields. All certificate code is
+printed in the appendices. There is no degree cutoff in the theorem; the
+all-degree Yamamura conjecture is not asserted.
+
+The only exception to the uniform local formula is \((p,n)=(3,21)\),
+where the exact valuation is \(-34\). Its global symmetric-group
+conclusion follows from the odd valuation \(-19\) at seven.
+
+\section{Part I. Three fixed primes in Yamamura's logarithmic Galois
+problem}\label{part-i.-three-fixed-primes-in-yamamuras-logarithmic-galois-problem}
+
+Research note, 13 December 2026. This note supplies a complete proof for
+the stated infinite degree classes. It does not settle Yamamura's
+all-degree conjecture. The harmonic sets below are classical; the
+discriminant application and explicit degree classes are the deduction
+developed here. Priority beyond the sources and current Atlas searched
+has not been established.
+
+Let
+
+\[
+ F_n(X)=1+\sum_{j=1}^n\frac{X^j}{j},\qquad
+ D_n=\operatorname{disc}(F_n),\qquad H_n=\sum_{j=1}^n\frac1j.
+\]
+
+\subsection{1. Complete theorem and its exact
+scope}\label{complete-theorem-and-its-exact-scope}
+
+\textbf{Theorem.} If at least one of \(v_3(n),v_5(n),v_7(n)\) is odd,
+then
+
+\[
+ \operatorname{Gal}_{\mathbb Q}(F_n)=S_n.
+\]
+
+There is no residual square test, bound on the number of prime divisors,
+or bound on their exponents. For example the theorem covers every
+\(n=3^{2a+1}m\) with \(3\nmid m\), every \(n=5^{2a+1}m\) with
+\(5\nmid m\), and every \(n=7^{2a+1}m\) with \(7\nmid m\), for all
+\(a\ge0\) and \(m\ge1\).
+
+The established results used here are that each \(F_n\) is irreducible,
+its group contains \(A_n\), and it has group \(S_n\) for
+\(n\not\equiv1\pmod4\). Cullinan--Gajek-Leonard {[}1, Section 1 and
+Theorem 1{]} record these results, attributing the first two to
+Shokri--Shaffaf--Taleb {[}2{]}. Thus it is enough to consider odd \(n\)
+and to prove that \(D_n\) has an odd valuation at one prime.
+
+Here is a stronger exact local statement.
+
+\textbf{Valuation theorem.} Let \(n\) be odd, let \(p\in\{3,5,7\}\)
+divide \(n\), and put
+
+\[
+ a=\lfloor\log_p n\rfloor,\qquad b=v_p(n),\qquad
+ c=v_p(1+H_n).
+\]
+
+Except for \((p,n)=(3,21)\),
+
+\[
+ \boxed{\quad v_p(D_n)=b-a(n-p^b)+(p^b-1)c.\quad}                 \tag{1}
+\]
+
+In particular \(v_p(D_n)\equiv b\pmod2\). The isolated degree \(n=21\)
+has \(v_7(D_{21})=-19\), so it also has group \(S_{21}\). The formula
+concerns the rational discriminant of the displayed normalization;
+negative valuations cause no problem.
+
+\subsection{2. Critical values and reduction at a fixed
+prime}\label{critical-values-and-reduction-at-a-fixed-prime}
+
+The derivative and discriminant identities are
+
+\[
+ F_n'(X)=\frac{X^n-1}{X-1},\qquad
+ D_n=(-1)^{n(n-1)/2}n\prod_{\substack{\zeta^n=1\\\zeta\ne1}}F_n(\zeta).
+                                                               \tag{2}
+\]
+
+These follow immediately from the resultant definition of the
+discriminant, since the leading coefficient of \(F_n\) is \(1/n\) and
+\(F_n'\) is monic. They also appear in {[}1, equations (1)--(2){]}.
+
+For any odd prime \(p\) dividing \(n\), write \(n=p^b m\), \(p\nmid m\), and put
+\(a=\lfloor\log_p n\rfloor\), \(h=\lfloor n/p^a\rfloor\). Thus
+\(1\le h<p\). The polynomial \(p^aF_n\) is integral over
+\(\mathbb Z_p\), and
+
+\[
+ p^aF_n(X)\equiv S_h(X^{p^a})\pmod p,
+ \qquad S_h(X)=\sum_{j=1}^h\frac{X^j}{j}\in\mathbb F_p[X].       \tag{3}
+\]
+
+Indeed the only coefficients surviving reduction are those with indices
+\(jp^a\), \(1\le j\le h\). In a finite extension of \(\mathbb Q_p\)
+containing all \(n\)-th roots of unity, reduction maps \(\mu_n\) onto
+\(\mu_m\), and its kernel is \(\mu_{p^b}\). The order of the reduction
+of \(\zeta\) is its prime-to-\(p\) order. Since \(n\) is odd, every
+reduction has odd order.
+
+The following finite-field fact is the reason the three small primes are
+especially useful.
+
+\textbf{Lemma 1.} For \(p=3,5,7\), \(1\le h<p\), the only possible
+nonzero root of \(S_h\) having odd multiplicative order is \(1\).
+
+\textbf{Proof.} Up to a nonzero scalar, the complete factorizations of
+\(S_h(X)/X\) are as follows. A blank factor means the constant 1.
+
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+\(p\) & \(h\) & Monic polynomial proportional to \(S_h(X)/X\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 1 & \(1\) \\
+3 & 2 & \(X-1\) \\
+5 & 1 & \(1\) \\
+5 & 2 & \(X+2\) \\
+5 & 3 & \((X+1)(X-2)\) \\
+5 & 4 & \((X-1)(X^2-X+1)\) \\
+7 & 1 & \(1\) \\
+7 & 2 & \(X+2\) \\
+7 & 3 & \(X^2-2X+3\) \\
+7 & 4 & \((X-3)(X+1)^2\) \\
+7 & 5 & \(Q(X)=X^4+3X^3+4X^2+6X+5\) \\
+7 & 6 & \((X-1)(X+2)^2(X-3)^2\) \\
+\end{longtable}
+
+Over \(\mathbb F_5\), the roots \(-2,2\) have order 4, \(-1\) has order
+2, and the roots of \(X^2-X+1\) have order 6. Over \(\mathbb F_7\),
+\(-2,3\) have order 6 and \(-1\) has order 2. The remaining quadratic
+has nonsquare discriminant 6 and norm 3, of order 6, so its roots have
+even order.
+
+The quartic \(Q\) is irreducible over \(\mathbb F_7\). This can be
+checked by \(X^{7^4}\equiv X\pmod Q\) and \(\gcd(Q,X^{7^2}-X)=1\), which
+is the usual irreducibility criterion in degree four. Explicitly, the
+remainder of \(X^{49}-X\) is \(R=3X^3+4X^2+2X+2\), and \[
+ (X^2+4X)Q+(2X^3+2X^2+4)R=1
+ \quad\text{in }\mathbb F_7[X].
+\] The companion checker verifies the power remainder, the identity, and
+the irreducibility criterion for every listed factor. Its roots have
+norm 5 in \(\mathbb F_7\), again of order 6, so they have even order.
+This proves the lemma. \(\square\)
+
+It follows from (3) and Lemma 1 that
+
+\[
+ v_p(F_n(\zeta))=-a
+ \quad\text{if }\zeta^n=1\text{ and }\zeta\notin\mu_{p^b}.     \tag{4}
+\]
+
+There are exactly \(n-p^b\) roots in (4). It remains to calculate the
+values on \(\mu_{p^b}\setminus\{1\}\).
+
+\subsection{3. A uniform comparison at prime-power
+roots}\label{a-uniform-comparison-at-prime-power-roots}
+
+\textbf{Lemma 2.} If \(\zeta\) has exact order \(p^k\), \(k\ge1\), then
+
+\[
+ v_p\bigl(F_n(\zeta)-F_n(1)\bigr)
+ \ge 1-k+\frac1{p-1}>1-k.                                    \tag{5}
+\]
+
+\textbf{Proof.} The terms with \(p^k\mid j\) vanish in
+\(\sum_{j=1}^n(\zeta^j-1)/j\). If \(r=v_p(j)<k\), the standard
+cyclotomic valuation gives
+
+\[
+ v_p\left(\frac{\zeta^j-1}{j}\right)
+ =\frac1{p^{k-r-1}(p-1)}-r.
+\]
+
+As \(r\) ranges from 0 to \(k-1\), the minimum is \(1/(p-1)-(k-1)\),
+attained at \(r=k-1\). The ultrametric inequality proves (5). The
+cyclotomic formula follows, for example, by applying \(\Phi_{p^t}(1)=p\)
+to the conjugates of a primitive \(p^t\)-th root minus 1; all conjugates
+have the same valuation. \(\square\)
+
+Consequently, if \(c=v_p(1+H_n)\le1-b\), then for every nontrivial
+\(\zeta\in\mu_{p^b}\), of exact order \(p^k\), we have
+\(c\le1-b\le1-k\), and Lemma 2 shows that
+
+\[
+ v_p(F_n(\zeta))=c.                                           \tag{6}
+\]
+
+Together, (2), (4), and (6) give (1). Thus the remaining issue is the
+following entirely rational estimate:
+
+\[
+ v_p(1+H_n)\le1-v_p(n)
+ \quad(p\in\{3,5,7\},\ n\text{ odd},\ p\mid n),               \tag{7}
+\]
+
+with the single exception \((p,n)=(3,21)\).
+
+\subsection{4. The classical harmonic trees, with finite
+certificates}\label{the-classical-harmonic-trees-with-finite-certificates}
+
+Put \(H_0=0\), and define
+
+\[
+ J_p=\{u\ge1:v_p(H_u)>0\}.
+\]
+
+The elementary identity
+
+\[
+ H_{pu+r}=\frac{H_u}{p}
+   +\sum_{\substack{1\le j\le pu+r\\p\nmid j}}\frac1j,
+ \qquad0\le r<p,                                             \tag{8}
+\]
+
+shows that if \(u\ge1\) and \(u\notin J_p\), then
+\(v_p(H_{pu+r})=v_p(H_u)-1<0\). Hence every element of \(J_p\) is either
+less than \(p\), or is a child \(pu+r\) of an element \(u\in J_p\). The
+smaller parent forces any putative extra element to lead backwards to an
+extra child of a displayed element. Thus a finite table closed under all
+children proves the whole set, without an unbounded search.
+
+The exact sets, originally determined by Eswarathasan--Levine {[}3{]}
+and recalled by Boyd {[}4{]}, are
+
+\[
+\begin{split}
+J_3&=\{2,7,22\},\\
+J_5&=\{4,20,24\},\\
+J_7&=\{6,42,48,295,299,337,341,2096,2390,\\
+&\hspace{28mm}14675,16731,16735,102728\}.
+\end{split}                                                   \tag{9}
+\]
+
+For self-contained verification, the following table gives every child
+that remains in \(J_p\); \textbf{all other children have valuation
+zero}. Parent 0 denotes the initial interval \(1\le r<p\). The companion
+JSON certificate additionally lists every child value modulo \(p^3\),
+not just the successful children.
+
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+\(p\) & Parent \(u\) & Positive-valuation children \(pu+r\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 0 & 2 \\
+3 & 2 & 7 \\
+3 & 7 & 22 \\
+3 & 22 & none \\
+5 & 0 & 4 \\
+5 & 4 & 20, 24 \\
+5 & 20, 24 & none \\
+7 & 0 & 6 \\
+7 & 6 & 42, 48 \\
+7 & 42 & 295, 299 \\
+7 & 48 & 337, 341 \\
+7 & 295 & none \\
+7 & 299 & 2096 \\
+7 & 337 & none \\
+7 & 341 & 2390 \\
+7 & 2096 & 14675 \\
+7 & 2390 & 16731, 16735 \\
+7 & 14675 & 102728 \\
+7 & 16731, 16735, 102728 & none \\
+\end{longtable}
+
+Every element of \(J_3\) has valuation 1. The valuation of \(H_4\) at 5
+is 2; the other two elements of \(J_5\) have valuation 1. The valuation
+of \(H_6\) at 7 is 2; every other element of \(J_7\) has valuation 1.
+
+Here is an exact bounded computation of the table. Let \(B\) be the
+largest candidate child, put \(A=\lfloor\log_pB\rfloor\), and set
+\(M=p^{A+3}\). Compute prefix sums
+
+\[
+ T_n=\sum_{j=1}^n p^{A-v_p(j)}(j/p^{v_p(j)})^{-1}\pmod M.
+                                                               \tag{10}
+\]
+
+The inverses are ordinary integer inverses modulo \(M\). The quantity in
+(10) is exactly \(p^A H_n\pmod M\). Every candidate child is
+\(p\)-integral by (8), so its representative \(T_n\) is divisible by
+\(p^A\); dividing gives \(H_n\pmod{p^3}\). No candidate vanishes modulo
+\(p^3\), so these residues determine all valuations and the unit
+residues used below. For \(p=3,5,7\) the largest children are
+respectively 68, 124, and 719102. This finite computation verifies the
+complete tree, not merely a search up to those bounds. The verifier uses
+only integer modular arithmetic for (10).
+
+\subsection{5. Proof of the harmonic
+estimate}\label{proof-of-the-harmonic-estimate}
+
+Let \(n=p^b m\), where \(m\) is odd and \(p\nmid m\). If
+\(m\notin J_p\), repeated application of (8) gives
+
+\[
+ v_p(H_n)=v_p(H_m)-b\le-b<0.
+\]
+
+Therefore \(v_p(1+H_n)=v_p(H_n)\le-b\), which proves (7). We need only
+treat the odd members of (9).
+
+For \(p=5\) there are no odd members, so nothing remains.
+
+For \(p=3\), the only odd member is \(m=7\). Exact values are
+
+\[
+ H_7=\frac{363}{140},\qquad
+ H_{21}=\frac{18858053}{5173168}.
+\]
+
+Thus \(v_3(H_{21})=0\), and for \(b\ge2\), \(v_3(H_{3^b7})=1-b<0\). This
+proves (7) when \(b\ge2\). The remaining value is \(n=21\), the
+exception specified in (1).
+
+For \(p=7\), the odd members and their exact leading unit residues are
+
+\begin{longtable}[]{@{}lrrrrrrr@{}}
+\toprule\noalign{}
+\(m\) & 295 & 299 & 337 & 341 & 14675 & 16731 & 16735 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(v_7(H_m)\) & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\(H_m/7\pmod7\) & 3 & 4 & 5 & 4 & 4 & 5 & 5 \\
+\end{longtable}
+
+When \(r=0\), the last sum in (8) is divisible by \(p\): each complete
+block of \(p\) consecutive integers contributes, modulo \(p\), the sum
+of all nonzero residues' inverses, which is zero. Hence
+\(H_{7m}\equiv H_m/7\pmod7\). All the displayed residues are nonzero and
+different from \(-1\). It follows that \(v_7(H_{7m})=0\) and
+\(v_7(1+H_{7m})=0\), proving (7) for \(b=1\). For \(b\ge2\), (8) gives
+\(v_7(1+H_{7^bm})=v_7(H_{7^bm})=1-b\). This proves (7) in every
+remaining case and hence proves (1).
+
+\subsection{6. The isolated degree 21 and the group
+conclusion}\label{the-isolated-degree-21-and-the-group-conclusion}
+
+For \(n=21\), work at \(p=7\), with \(a=b=1\) and \(h=3\). The
+polynomial \(S_3/X\) over \(\mathbb F_7\) is proportional to
+\(X^2-2X+3\); its roots have even order, whereas all reduced 21st roots
+have odd order. Thus all 20 critical values satisfy
+\(v_7(F_{21}(\zeta))=-1\), and (2) gives \(v_7(D_{21})=1-20=-19\).
+
+For every other odd \(n\) in the theorem, choose \(p\in\{3,5,7\}\) with
+\(b=v_p(n)\) odd. Both \(n-p^b\) and \(p^b-1\) in (1) are even, so
+\(v_p(D_n)\) is odd. The rational discriminant is nonsquare. The
+established alternating containment therefore forces \(S_n\). Even \(n\)
+follow from the published theorem recalled in Section 1. This completes
+the proof. \(\square\)
+
+\subsubsection{The exceptional local valuation at
+three}\label{the-exceptional-local-valuation-at-three}
+
+The excluded local pair is also exactly decidable: \[
+                         v_3(D_{21})=-34.
+\] Indeed, write \(F_{21}(\zeta)=A+B\zeta\) at a primitive cube root,
+using \(\zeta^2=-1-\zeta\). If
+\(C=\sum_{1\le j\le21,\ j\equiv2\ (3)}1/j\), then \[
+ B=\sum_{\substack{1\le j\le21\\j\equiv1\ (3)}}1/j-C\equiv7(1-2)\equiv2\pmod3,
+ \qquad A+B=F_{21}(1)-3C\equiv0\pmod3.
+\] The displayed exact value of \(H_{21}\) gives \(v_3(F_{21}(1))=1\).
+Therefore \(F_{21}(\zeta)=(A+B)+B(\zeta-1)\) has valuation \(1/2\). The
+same holds for the other primitive cube root. The other eighteen
+critical values have valuation \(-2\) by (3)--(4), so (2) gives
+\(1+2(1/2)+18(-2)=-34\). This explains exactly why the uniform parity
+statement at three has this one exception; the valuation at seven above
+still proves \(S_{21}\).
+
+\subsection{7. What is new relative to the supplied Atlas
+snapshot}\label{what-is-new-relative-to-the-supplied-atlas-snapshot}
+
+The current snapshot already records the cofactor-three result
+\(n=3q^e\), \(q\ne3\) prime, and {[}1{]} proves the cofactor \(3,5,7\)
+cases with a single prime factor. The theorem here allows completely
+arbitrary remaining prime support and completes, for instance,
+
+\[
+ n=3^{2a+1}u^2,\qquad
+ n=5^{2a+1}u^2,\qquad
+ n=7^{2a+1}u^2
+ \quad(p\nmid u\text{ in the corresponding family}),
+\]
+
+as well as all degrees with an odd valuation at one of these primes.
+Square degrees are outside this argument; no assertion about them is
+inferred from a finite computation.
+
+The elementary union of this theorem with \(n\not\equiv1\pmod4\) has
+natural density \(221/256\). Indeed, the complementary explicit set has
+\(n\equiv1\pmod4\) and even valuations at all three primes, so its
+density is
+
+\[
+ \frac14\prod_{p\in\{3,5,7\}}\frac p{p+1}
+ =\frac{35}{256}.
+\]
+
+This density computation is only a description of the explicit classes
+settled by the short local argument. The Atlas already contains a
+stronger density-one result in its earlier \texttt{watch} note, so it
+must not be described as a new best density estimate.
+
+\subsection{8. Reproduction and source
+attribution}\label{reproduction-and-source-attribution}
+
+Run
+
+\begin{verbatim}
+python verify_yamamura_small_primes.py
+python verify_yamamura_small_primes.py --discriminants-through 201
+\end{verbatim}
+
+The first command proves the finite harmonic tables and the twelve
+finite-field factorizations and odd-order exclusions. The second adds
+independent full rational-polynomial discriminants in a finite range;
+these latter checks are diagnostics and do not prove the unbounded
+theorem. \texttt{python-flint} is used for finite fields and
+discriminants; the harmonic-tree calculation uses Python's standard
+library only.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  J. Cullinan and R. Gajek-Leonard, \emph{On the Discriminants of
+  Truncated Logarithmic Polynomials}, Integers \textbf{25} (2025), A39.
+  DOI: 10.5281/zenodo.15283716.
+  https://math.colgate.edu/\textasciitilde integers/z39/z39.pdf
+\item
+  M. K. Shokri, J. Shaffaf and R. Taleb, \emph{Galois groups of Taylor
+  polynomials of some elementary functions}, International Journal of
+  Number Theory \textbf{15} (2019), 1127--1141.
+\item
+  A. Eswarathasan and E. Levine, \emph{p-integral harmonic sums},
+  Discrete Mathematics \textbf{91} (1991), 249--257. DOI:
+  10.1016/0012-365X(90)90234-9.
+\item
+  D. W. Boyd, \emph{A p-adic study of the partial sums of the harmonic
+  series}, Experimental Mathematics \textbf{3} (1994), 287--302. DOI:
+  10.1080/10586458.1994.10504298. https://emis.de/ft/52006 The
+  introduction credits {[}3{]} for the sets at 3,5,7; Section 3 explains
+  the harmonic-tree method. Our short proof of (8) and complete finite
+  certificates avoid dependence on unprovided tables.
+\end{enumerate}
+
+\section{Part II. Four harmonic primes in Yamamura's
+problem}\label{part-ii.-four-harmonic-primes-in-yamamuras-problem}
+
+This part supplements Part I, using its notation and proofs of the
+critical-value and harmonic-recursion lemmas.
+
+\subsection{Complete additional
+classes}\label{complete-additional-classes}
+
+\textbf{Theorem.} Let \(F_n(X)=1+\sum_{j=1}^nX^j/j\). Each row of the
+following table implies \(\operatorname{Gal}_{\mathbb Q}(F_n)=S_n\):
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Prime \(p\) & Condition on \(n\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+13 & \(v_{13}(n)\) odd and \(3\nmid n\) \\
+17 & \(v_{17}(n)\) odd and \(3\nmid n\) \\
+23 & \(v_{23}(n)\) odd and \(11\nmid n\) \\
+41 & \(v_{41}(n)\) odd and \(5\nmid n\) \\
+\end{longtable}
+
+As in the main note, even \(n\) follow from the published
+\(n\not\equiv1\pmod4\) theorem. The proof below concerns odd \(n\). The
+exclusion in each row is part of the scope, not an unproved exception to
+an otherwise asserted theorem.
+
+\subsection{1. A general finite
+criterion}\label{a-general-finite-criterion}
+
+\textbf{Proposition.} Let \(p\) and \(r\) be distinct odd primes.
+Suppose:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(m\in J_p=\{m\ge1:v_p(H_m)>0\}\) is even.
+\item
+  For every \(1\le h<p\), each nonidentity root of odd multiplicative
+  order of \(S_h(X)=\sum_{j=1}^h X^j/j\in\mathbb F_p[X]\) has order
+  divisible by \(r\).
+\end{enumerate}
+
+If \(n\) is odd, \(p\mid n\), and \(r\nmid n\), then with
+\(a=\lfloor\log_p n\rfloor\), \(b=v_p(n)\), and \(c=v_p(1+H_n)\),
+
+\[
+ v_p(\operatorname{disc}F_n)
+ =b-a(n-p^b)+(p^b-1)c\equiv b\pmod2.                         \tag{S1}
+\]
+
+\textbf{Proof.} Write \(n=p^bm\) with \(p\nmid m\). Since \(m\) is odd,
+the first hypothesis gives \(v_p(H_m)\le0\). Repeated use of the exact
+harmonic decomposition \(H_{pu}=H_u/p+\sum_{p\nmid j\le pu}1/j\) gives
+\(c=v_p(H_n)=v_p(H_m)-b\le-b\). Hence the prime-power-root comparison
+lemma in the main note shows that all
+\(\zeta\in\mu_{p^b}\setminus\{1\}\) have \(v_p(F_n(\zeta))=c\).
+
+For the other \(n\)-th roots, the reduction has a nontrivial odd order
+dividing \(m\), and that order is not divisible by \(r\). The second
+hypothesis and \(p^aF_n\equiv S_h(X^{p^a})\pmod p\) therefore give
+\(v_p(F_n(\zeta))=-a\). Multiplying the critical values in the
+discriminant formula proves (S1). \(\square\)
+
+\subsection{2. Exact harmonic
+certificates}\label{exact-harmonic-certificates}
+
+For each \(p=13,17,23,41\), the full harmonic set is
+
+\[
+ J_p=\{p-1,p(p-1),p^2-1\}.                                  \tag{S2}
+\]
+
+Thus every member is even. These are examples of the classical
+\emph{harmonic primes} of Eswarathasan--Levine and Boyd, but no
+conjecture about harmonic primes is used here.
+
+The complete finite verification of (S2) uses the same parent criterion
+as Section 4 of the main note. Starting from parent 0, the only child in
+\(J_p\) is \(p-1\). The only children of \(p-1\) in \(J_p\) are
+\(p(p-1)\) and \(p^2-1\). Neither of those parents has a child in
+\(J_p\). The companion certificate supplies every candidate child's
+residue modulo \(p^3\), calculated by the exact scaled harmonic sum (10)
+of the main note.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+\(p\) & Candidate children tested & Largest child \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+13 & 51 & 2196 \\
+17 & 67 & 4912 \\
+23 & 91 & 12166 \\
+41 & 163 & 68920 \\
+\end{longtable}
+
+There are 372 finite candidates in total. Completeness follows from the
+strictly decreasing parent map and closure of the table, not from the
+magnitude of the largest child.
+
+\subsection{3. Exact finite-field
+certificates}\label{exact-finite-field-certificates}
+
+For \(p=13\), the only factors of \(S_h/X\) having nonidentity odd-order
+roots occur at the leading digits listed below. The orders are constant
+on the roots of each irreducible factor.
+
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+\(p\) & Leading digit \(h\) & Odd orders of nonidentity roots \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+13 & 3 & 3 \\
+13 & 4 & 549 \\
+13 & 7 & 3 \\
+13 & 8 & 21 \\
+13 & 10 & 549 \\
+13 & 11 & 603351 \\
+17 & 7 & 9 \\
+17 & 11 & 19341 \\
+17 & 12 & 921 \\
+\end{longtable}
+
+All these orders are divisible by 3. At \(p=23\), the possible
+nonidentity odd orders are
+
+\[
+ 11,\quad6083,\quad3218171,\quad1702412723,
+ \quad476404878956963,
+\]
+
+all divisible by 11. At \(p=41\), every nonidentity odd order is
+divisible by 5; the accompanying machine-readable certificate lists the
+irreducible factors and the modular-power tests for all 40 leading
+digits.
+
+For transparency, the finite verification does not need to factor any
+large number \(p^d-1\). For an irreducible factor \(g\) of degree \(d\),
+put \(U=(p^d-1)_{\rm odd}\). Then:
+
+\begin{itemize}
+\tightlist
+\item
+  its roots have odd order exactly when \(X^U\equiv1\pmod g\);
+\item
+  among such roots, their orders are divisible by \(r\) exactly when
+  \(X^{U/r^{v_r(U)}}\not\equiv1\pmod g\).
+\end{itemize}
+
+Both statements follow because the multiplicative order divides
+\(p^d-1\). The certificate records the polynomial remainder in the
+second test for every factor. It also reconstructs each \(S_h/X\) from
+its factors and checks the irreducibility of each factor using
+
+\[
+ X^{p^d}\equiv X\pmod g,\qquad
+ \gcd\bigl(g,X^{p^{d/q}}-X\bigr)=1
+ \quad\text{for every prime }q\mid d.
+\]
+
+Thus no unverified assumption about the factorization output is needed.
+These checks establish the second hypothesis of the proposition, which
+proves all four displayed classes completely.
+
+\subsection{Reproduction}\label{reproduction}
+
+\begin{verbatim}
+python verify_yamamura_harmonic_primes.py
+python verify_yamamura_harmonic_primes.py --discriminants-through 301
+\end{verbatim}
+
+The first command verifies 372 harmonic candidate children and all 90
+finite-field partial logarithms at 13,17,23,41. The second adds full
+exact rational discriminants in a finite diagnostic range. The theorem
+is the unbounded valuation argument; the diagnostic range imposes no
+restriction on its degree or exponent.
+
+For source attribution and the irreducibility/alternating-containment
+input, see references {[}1{]}--{[}4{]} in the main note. The general
+harmonic prime terminology and tree method are classical. The specific
+application of the finite-field spectra to the displayed Galois classes
+is the deduction proved in this supplement.
+
+\newgeometry{margin=12mm}
+\section{Appendix A. Complete small-prime certificate program}\label{complete-certificate-program-verify_yamamura_small_primes.py}
+
+\begingroup
+
+\begin{verbatim}
+#!/usr/bin/env python3
+"""Exact finite ingredients and diagnostic discriminants for the small-prime theorem.
+
+The proof is in yamamura_small_primes.md.  The harmonic trees are exhaustive
+finite proof inputs.  Optional discriminants are independent diagnostics.
+The standard-library part proves all harmonic tables; python-flint is used
+for finite-field identities and optional exact rational discriminants.
+"""
+from __future__ import annotations
+import argparse
+import json
+from fractions import Fraction
+from pathlib import Path
+
+SETS = {
+    3: [2, 7, 22],
+    5: [4, 20, 24],
+    7: [6, 42, 48, 295, 299, 337, 341, 2096, 2390,
+        14675, 16731, 16735, 102728],
+}
+
+def vp_int(a: int, p: int) -> int:
+    if a == 0:
+        raise ValueError("valuation of zero")
+    e = 0
+    while a % p == 0:
+        a //= p
+        e += 1
+    return e
+
+def vp_rat(x: Fraction, p: int) -> int:
+    return vp_int(x.numerator, p) - vp_int(x.denominator, p)
+
+def leading(n: int, p: int) -> tuple[int, int]:
+    a, P = 0, 1
+    while P*p <= n:
+        a, P = a+1, P*p
+    return a, n//P
+
+def harmonic_tree(p: int) -> dict:
+    """One integer-modulus prefix pass; no rational reconstruction assumptions.
+
+    Let A=floor(log_p(max candidate)).  All p^A/j are p-integral.
+    Their sum modulo p^(A+3), divided exactly by p^A, gives H_n mod p^3
+    when H_n is p-integral.  Every candidate below is integral, either
+    directly (n<p) or by H_(pu+r)=H_u/p+sum_{p not|j}1/j.
+    """
+    parents = [0] + SETS[p]
+    candidates = {p*u+r for u in parents for r in range(p)} - {0}
+    stop = max(candidates)
+    A, _ = leading(stop, p)
+    modulus = p**(A+3)
+    scale = p**A
+    h = 0
+    residues = {}
+    for n in range(1, stop+1):
+        u, e = n, 0
+        while u % p == 0:
+            u //= p
+            e += 1
+        h = (h + p**(A-e)*pow(u, -1, modulus)) % modulus
+        if n in candidates:
+            assert h % scale == 0, (p, n, "not integral")
+            residues[n] = h//scale
+    assert {n for n,r in residues.items() if r % p == 0} == set(SETS[p])
+    assert all(residues[n] != 0 for n in candidates), "need more precision"
+    rows = []
+    for u in parents:
+        row = [None if p*u+r == 0 else residues[p*u+r] for r in range(p)]
+        rows.append({"parent":u, "H_children_mod_p3":row,
+                     "valuations":[None if x is None else vp_int(x,p) for x in row]})
+    positive = []
+    for n in SETS[p]:
+        e = vp_int(residues[n], p)
+        positive.append({"n":n,"valuation":e,"unit_mod_p":residues[n]//p**e % p})
+    return {"p":p,"scale_exponent":A,"modulus":modulus,
+            "tested_children":len(candidates),"last_child":stop,
+            "J":SETS[p],"rows":rows,"positive":positive}
+
+def finite_field_tables() -> list[dict]:
+    from flint import nmod_poly
+    out=[]
+    for p in SETS:
+        X=nmod_poly([0,1],p)
+        if p == 7:
+            # The two explicit identities printed in the proof.
+            Q=X**4+3*X**3+4*X**2+6*X+5
+            R=3*X**3+4*X**2+2*X+2
+            assert X.pow_mod(49,Q)-X%Q == R
+            assert (X**2+4*X)*Q+(2*X**3+2*X**2+4)*R == 1
+        for h in range(1,p):
+            f=nmod_poly([pow(j,-1,p) for j in range(1,h+1)],p)
+            lc,factors=f.factor()
+            rebuilt=nmod_poly([int(lc)],p)
+            rows=[]
+            for factor,mult in factors:
+                rebuilt *= factor**mult
+                degree=factor.degree()
+                # Verify irreducibility directly, without trusting factor().
+                assert X.pow_mod(p**degree,factor) == X % factor
+                primes=[]
+                dd=degree
+                q=2
+                while q*q<=dd:
+                    if dd%q==0:
+                        primes.append(q)
+                        while dd%q==0:dd//=q
+                    q+=1
+                if dd>1:primes.append(dd)
+                for q in primes:
+                    assert factor.gcd(X.pow_mod(p**(degree//q),factor)-X)==1
+                odd=p**degree-1
+                while odd%2==0:odd//=2
+                odd_root=(X.pow_mod(odd,factor)==1)
+                is_one=(factor == X-1)
+                assert odd_root == is_one, (p,h,factor,odd)
+                rows.append({"factor":str(factor),"multiplicity":mult,
+                             "degree":degree,"odd_part_field_order":odd,
+                             "X_to_odd_mod_factor":str(X.pow_mod(odd,factor)),
+                             "odd_order_roots":odd_root})
+            assert rebuilt == f
+            out.append({"p":p,"leading_digit":h,"partial_log_over_X":str(f),
+                        "leading_coefficient":int(lc),"factors":rows})
+    return out
+
+def discriminant_diagnostics(bound: int) -> list[dict]:
+    from flint import fmpq_poly, fmpq
+    out=[]
+    H=Fraction(0)
+    for n in range(1,bound+1):
+        H += Fraction(1,n)
+        ps=[p for p in SETS if n%p==0] if n%2 else []
+        if not ps:continue
+        f=fmpq_poly([1]+[fmpq(1,j) for j in range(1,n+1)])
+        disc=f.discriminant()
+        d=Fraction(int(disc.numerator),int(disc.denominator))
+        checks=[]
+        for p in ps:
+            b=vp_int(n,p)
+            actual=vp_rat(d,p)
+            if (p,n)==(3,21):
+                assert actual == -34
+                checks.append({"p":p,"actual":actual,"exception":True})
+                continue
+            a,_=leading(n,p)
+            c=vp_rat(1+H,p)
+            predicted=b-a*(n-p**b)+(p**b-1)*c
+            assert actual==predicted, (n,p,actual,predicted)
+            assert actual%2==b%2
+            checks.append({"p":p,"b":b,"a":a,"c":c,
+                           "actual":actual,"predicted":predicted})
+        out.append({"n":n,"checks":checks})
+    return out
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--discriminants-through",type=int,default=0)
+    parser.add_argument(
+        "--output", type=Path,
+        default=Path(__file__).with_name("yamamura_small_primes_certificate.json"))
+    args=parser.parse_args()
+    result={"harmonic_trees":[harmonic_tree(p) for p in SETS],
+            "finite_field_tables":finite_field_tables()}
+    if args.discriminants_through:
+        result["discriminant_diagnostics"] = discriminant_diagnostics(
+            args.discriminants_through)
+    args.output.write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps({
+        "harmonic_candidates": sum(
+            x["tested_children"] for x in result["harmonic_trees"]),
+                      "finite_field_polynomials":len(result["finite_field_tables"]),
+                      "discriminants":len(result.get("discriminant_diagnostics",[])),
+                      "output":str(args.output)}))
+
+if __name__ == "__main__":
+    main()
+\end{verbatim}
+
+\endgroup
+
+\clearpage
+\section{Appendix B. Complete harmonic-prime certificate program}\label{complete-certificate-program-verify_yamamura_harmonic_primes.py}
+
+\begingroup
+
+\begin{verbatim}
+#!/usr/bin/env python3
+"""Exact certificates for the p=13,17,23,41 supplement."""
+from pathlib import Path
+import argparse
+import json
+from fractions import Fraction
+from flint import nmod_poly, fmpq, fmpq_poly
+from verify_yamamura_small_primes import SETS, harmonic_tree, leading, vp_int, vp_rat
+
+EXCLUSIONS={13:3,17:3,23:11,41:5}
+
+def prime_divisors(n):
+    out=[]
+    q=2
+    while q*q<=n:
+        if n%q==0:
+            out.append(q)
+            while n%q==0:n//=q
+        q+=1
+    if n>1:out.append(n)
+    return out
+
+def fields():
+    rows=[]
+    for p,r in EXCLUSIONS.items():
+        X=nmod_poly([0,1],p)
+        for h in range(1,p):
+            f=nmod_poly([pow(j,-1,p) for j in range(1,h+1)],p)
+            lc,factors=f.factor()
+            rebuilt=nmod_poly([int(lc)],p)
+            factors_out=[]
+            for g,e in factors:
+                d=g.degree()
+                rebuilt*=g**e
+                assert X.pow_mod(p**d,g)==X%g
+                for q in prime_divisors(d):
+                    assert g.gcd(X.pow_mod(p**(d//q),g)-X)==1
+                odd=p**d-1
+                while odd%2==0:odd//=2
+                odd_root=X.pow_mod(odd,g)==1
+                is_one=g==X-1
+                without=odd
+                while without%r==0:without//=r
+                test=X.pow_mod(without,g)
+                if odd_root and not is_one:
+                    assert test!=1, (p,r,h,str(g),odd,without)
+                factors_out.append({"factor":str(g),"degree":d,"multiplicity":e,
+                                    "odd_order":odd_root,"root_is_one":is_one,
+                                    "odd_part_p_power_minus_one":odd,
+                                    "r_free_part":without,
+                                    "X_to_r_free_part_mod_factor":str(test)})
+            assert rebuilt==f
+            rows.append({"p":p,"forbidden_divisor":r,"h":h,
+                         "partial_log_over_X":str(f),"leading_coefficient":int(lc),
+                         "factors":factors_out})
+    return rows
+
+def diagnostics(bound):
+    H=Fraction(0)
+    rows=[]
+    for n in range(1,bound+1):
+        H+=Fraction(1,n)
+        ps=[p for p,r in EXCLUSIONS.items() if n%p==0 and n%r!=0] if n%2 else []
+        if not ps:continue
+        D=fmpq_poly([1]+[fmpq(1,j) for j in range(1,n+1)]).discriminant()
+        D=Fraction(int(D.numerator),int(D.denominator))
+        checks=[]
+        for p in ps:
+            a,_=leading(n,p);b=vp_int(n,p);c=vp_rat(H+1,p)
+            actual=vp_rat(D,p)
+            prediction=b-a*(n-p**b)+(p**b-1)*c
+            assert actual==prediction and actual%2==b%2
+            checks.append({"p":p,"a":a,"b":b,"c":c,"valuation":actual})
+        rows.append({"n":n,"checks":checks})
+    return rows
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--discriminants-through",type=int,default=0)
+    parser.add_argument(
+        "--output", type=Path,
+        default=Path(__file__).with_name("yamamura_harmonic_primes_certificate.json"))
+    args=parser.parse_args()
+    for p in EXCLUSIONS:
+        SETS[p]=[p-1,p*(p-1),p*p-1]
+    result={"harmonic_trees":[harmonic_tree(p) for p in EXCLUSIONS],
+            "finite_field_tables":fields()}
+    if args.discriminants_through:
+        result["discriminant_diagnostics"]=diagnostics(args.discriminants_through)
+    args.output.write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps({
+        "harmonic_candidates": sum(
+            t["tested_children"] for t in result["harmonic_trees"]),
+                      "finite_field_polynomials":len(result["finite_field_tables"]),
+                      "discriminants":len(result.get("discriminant_diagnostics",[])),
+                      "output":str(args.output)}))
+
+if __name__=="__main__":main()
+\end{verbatim}
+
+\endgroup
+
+\end{document}

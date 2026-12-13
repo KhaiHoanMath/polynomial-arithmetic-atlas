@@ -27,6 +27,28 @@ jobs:
       - name: Replay exact diagnostics for all continuation proofs
         run: python -B scripts/galois_continuation_20261213/run_checks.py
 
+  galois-completions-20261213:
+    name: Galois completions · Chebyshev, classical pencils, Meixner and logarithms
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned exact arithmetic dependencies
+        run: python -m pip install -r scripts/galois_completions_20261213/requirements.txt
+      - name: Replay finite proof inputs and separate exact diagnostics
+        run: python -B scripts/galois_completions_20261213/run_checks.py
+      - name: Check the mixed quadratic character on the actual root action
+        run: python -B scripts/galois_completions_20261213/check_mixed_character_example.py
+
   galois-completion-20261213:
     name: Galois completion · exact identities and group actions
     runs-on: ubuntu-latest
@@ -397,16 +419,23 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - run: npm ci
+      - name: Install the manuscript converter
+        run: bash scripts/galois_completions_20261213/install-pandoc.sh
+      - name: Check complete-family source rendering and formula fidelity
+        run: |
+          python -B scripts/galois_completions_20261213/render_sources.py --check
+          python -B scripts/galois_completions_20261213/render_adjacent.py --check
+          python -B scripts/galois_completions_20261213/verify_rendered_source_fidelity.py
       - name: Check comments, content, and diagrams
         run: node --test scripts/comments.test.mjs scripts/content-validation.test.mjs scripts/subject-guides.test.mjs scripts/site-filters.test.mjs scripts/diagram-validation.test.mjs scripts/diagrams.test.mjs
       - run: npm run build
       - run: npm run check
       - name: Check catalogue interactions and preservation of family proofs
-        run: node --max-old-space-size=2048 --test --test-concurrency=1 scripts/named-polynomials.test.mjs scripts/family-organization.test.mjs
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
+        run: node --max-old-space-size=2048 --test --test-concurrency=1 scripts/named-polynomials.test.mjs scripts/family-organization.test.mjs scripts/galois-completions-edition.test.mjs
       - run: python -m pip install sympy==1.14.0 python-flint==0.9.0
       - name: Check publication pacing and retry behavior
         run: python -B scripts/test_verify_live.py
@@ -512,7 +541,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [galois-continuation-20261213, galois-completion-20261213, complete-families-20261213, galois-iii, galois-actions, family-classifications, family-groups, family-groups-hahn, build, complete-families, five-families, selected-families, continuation-families, completed-families, whole-families, further-families, uniform-families]
+    needs: [galois-continuation-20261213, galois-completions-20261213, galois-completion-20261213, complete-families-20261213, galois-iii, galois-actions, family-classifications, family-groups, family-groups-hahn, build, complete-families, five-families, selected-families, continuation-families, completed-families, whole-families, further-families, uniform-families]
     permissions:
       contents: read
       pages: write

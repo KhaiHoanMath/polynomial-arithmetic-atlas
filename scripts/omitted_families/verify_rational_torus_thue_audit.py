@@ -1,7 +1,18 @@
 """Exact finite normalization checks; not replacements for the written proofs."""
+import argparse
 from collections import Counter
 from math import gcd
 import json
+from pathlib import Path
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    '--output', type=Path,
+    default=Path(__file__).with_name('rational_torus_thue_audit_verification.json'),
+    help='write the exact diagnostic report here (default: beside this script)',
+)
+args = parser.parse_args()
 
 
 def divisors(n):
@@ -79,4 +90,6 @@ for base in range(2, 8):
                 counts['thue_positive_characteristic_multiplicity_cases'] += 1
 
 output = {'status': 'passed', 'scope': 'Exact finite checks of formulas only; general proofs audited separately.', **counts}
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(output, indent=2)+'\n', encoding='utf-8')
 print(json.dumps(output, indent=2))

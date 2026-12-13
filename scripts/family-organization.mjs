@@ -154,7 +154,7 @@ const groupDescriptions={
 };
 
 const scopeExplanations={
-  'whole-family':'Complete irreducibility or factorization and Galois groups throughout the stated family.',
+  'whole-family':'Complete factorization or irreducibility and a determined Galois action throughout the stated family.',
   'finite-exceptions':'A uniform theorem with an explicit finite exceptional set.',
   'uniform-classification':'A classification throughout a specified parameter range, with every case accounted for.',
   'major-subfamily':'A substantial subfamily with a common theorem in all stated degrees.'
@@ -194,7 +194,7 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false,
       <span class="result-scope-label" title="${esc(scopeExplanations[h.category])}">${scopeLabels[h.category]}</span>
     </article>`;
   };
-  const familyPanel=({family,items:results})=>`<details class="result-family-group" data-result-family="${family.id}" id="results-family-${family.id}"><summary><span>${typesetLegacy(esc(family.title),math)}</span><span class="browse-counts"><span data-result-family-total>${results.length}</span> result${results.length===1?'':'s'}</span><span class="result-family-preview">${results.slice(0,2).map(h=>esc(h.title)).join(' · ')}${results.length>2?' · '+(results.length-2)+' more':''}</span></summary><p class="browse-family-link"><a href="${base}named-polynomials/families/${family.id}.html">Family guide, all scopes and proofs</a></p><div class="family-result-list">${results.map(card).join('')}</div></details>`;
+  const familyPanel=({family,items:results})=>`<details class="result-family-group" data-result-family="${family.id}" id="results-family-${family.id}"><summary><span class="result-family-name">${typesetLegacy(esc(family.title),math)}</span><span class="browse-counts"><span data-result-family-total>${results.length}</span> result${results.length===1?'':'s'}</span><span class="result-family-preview">${results.slice(0,2).map(h=>esc(h.title)).join(' · ')}${results.length>2?' · '+(results.length-2)+' more':''}</span></summary><p class="browse-family-link"><a href="${base}named-polynomials/families/${family.id}.html">Family guide, all scopes and proofs</a></p><div class="family-result-list">${results.map(card).join('')}</div></details>`;
   const sections=groups.map(({id,items,families:members})=>{
     const related=new Map();
     for(const member of members){
@@ -204,7 +204,10 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false,
       related.get(key).members.push(member);
     }
     const clusters=[...related].sort(([,a],[,b])=>(a.collection?.title??a.members[0].family.title).localeCompare(b.collection?.title??b.members[0].family.title,'en'));
-    const headings=clusters.map(([key,{collection,members:children}])=>`<section class="result-collection" data-result-collection="${key}">${collection?`<header class="result-collection-heading"><h3><a href="${base}named-polynomials/collections/${collection.id}.html">${esc(collection.title)}</a></h3><span class="browse-counts"><span data-result-collection-count>${children.length}</span> ${children.length===1?'family':'families'}</span></header>`:''}<div class="result-family-grid">${children.map(familyPanel).join('')}</div></section>`).join('');
+    const headings=clusters.map(([key,{collection,members:children}])=>{
+      if(collection)children.sort((a,b)=>collection.members.indexOf(a.family.id)-collection.members.indexOf(b.family.id));
+      return `<section class="result-collection" data-result-collection="${key}">${collection?`<header class="result-collection-heading"><h3><a href="${base}named-polynomials/collections/${collection.id}.html">${esc(collection.title)}</a></h3><span class="browse-counts"><span data-result-collection-count>${children.length}</span> ${children.length===1?'family':'families'}</span></header>`:''}<div class="result-family-grid">${children.map(familyPanel).join('')}</div></section>`;
+    }).join('');
     return `<details class="named-result-group browse-topic" id="results-${id}" data-result-topic="${id}">
     <summary><span class="browse-topic-heading">${groupTitles[id]}</span><span class="browse-counts"><span data-result-family-count>${members.length}</span> families · <span class="named-group-count">${items.length}</span> results</span><span class="browse-topic-preview">${esc(groupDescriptions[id]??'')}</span></summary>
     <div class="result-family-groups">${headings}</div>
@@ -215,7 +218,7 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false,
       <label for="results-query">Find a result by family or scope</label>
       <input id="results-query" type="search" autocomplete="off" placeholder="For example, Hahn or Taylor">
       <label class="result-category-label" for="results-category">Result scope</label><select id="results-category" name="category"><option value="">All substantial results</option>${Object.entries(scopeLabels).map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select>
-      <p data-result-count role="status" aria-live="polite">${highlights.length} results in ${grouped.size} mathematical groups</p>
+      <div class="result-search-footer"><p data-result-count role="status" aria-live="polite">${highlights.length} results in ${grouped.size} mathematical groups</p><button type="reset" class="browse-clear">Clear search</button></div>
     </form>`;
   const legacy=Object.keys(scopeLabels).map(category=>`<span id="results-${category}" data-result-category-link="${category}"></span><span id="results-${category}-title" data-result-category-link="${category}"></span>`).join('');
   const controls='<div class="browse-controls" data-result-controls hidden><button type="button" data-result-action="expand">Show family headings</button><button type="button" data-result-action="collapse">Collapse all</button></div>';
@@ -225,11 +228,26 @@ function highlightMarkup(highlights,{base='',compact=false,math,asDetails=false,
 
 export async function organizeFamilies(context){
   const {root,pages,titles,math}=context;
-  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q','family-organization-groups','family-organization-classifications','family-organization-actions','family-organization-ii','family-organization-20261213','family-organization-galois-completion','family-organization-omitted-20261213','family-organization-galois-continuation','family-organization-classical-omissions-20261213'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
+  const configurations=await Promise.all(['family-organization','family-organization-classical','family-organization-q','family-organization-groups','family-organization-classifications','family-organization-actions','family-organization-ii','family-organization-20261213','family-organization-galois-completion','family-organization-omitted-20261213','family-organization-galois-continuation','family-organization-classical-omissions-20261213','family-organization-completions-20261213'].map(async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'))));
   const highlightsData=JSON.parse(await readFile(new URL('content/family-highlights.json',root),'utf8'));
   const highlights=Array.isArray(highlightsData)?highlightsData:highlightsData.highlights;
   const families=new Map(),noteOwners=new Map(),routes=new Map(),defaults=new Map(),audit=[];
   for(const c of configurations)for(const f of [...(c.families??[]),...(c.shared??[]).map(f=>({...f,group:'methods',kind:'method'}))])mergeFamily(families,f);
+  // Both editorial formats describe the same historical URLs. Merge them before
+  // assigning ownership or emitting aliases, with an explicit edition scope first.
+  const retiredByFamily=new Map();
+  for(const retired of [
+    ...configurations.flatMap(config=>config.retiredHighlights??[]),
+    ...[...families.values()].flatMap(family=>family.formerHighlights.map(result=>({...result,family:family.id})))
+  ]){
+    const key=retired.family+':'+retired.id,previous=retiredByFamily.get(key);
+    const entryIds=retired.entryIds??[retired.entryId];
+    if(previous){
+      previous.entryIds=[...new Set([...previous.entryIds,...entryIds])];
+      previous.aliases=[...new Set([...previous.aliases,...(retired.aliases??[])])];
+    }else retiredByFamily.set(key,{...retired,entryIds:[...entryIds],aliases:[...(retired.aliases??[])]});
+  }
+  const retiredHighlights=[...retiredByFamily.values()];
   const collections=JSON.parse(await readFile(new URL('content/family-collections.json',root),'utf8'));
   const byMember=new Map();
   for(const c of collections){
@@ -245,13 +263,16 @@ export async function organizeFamilies(context){
   };
   if(new Set(highlights.map(h=>h.id)).size!==highlights.length)throw Error('Duplicate highlight ID');
   // Normalize older source typography before computing any migration offsets.
-  for(const [page,render] of Object.entries(pages)){
-    const html=typesetLegacy(render(),math);
+  // A snapshot of all renderers would retain every old page while its replacement
+  // is built. Keep only the page names, and release each replaced renderer.
+  for(const page of Object.keys(pages)){
+    const html=typesetLegacy(pages[page](),math);
     pages[page]=finished(html);
   }
   const records=catalogueRecords(pages['named-polynomials.html']());
   const recordsById=new Map(records.map(r=>[r.id,r]));
   const originalNotes=new Map(Object.entries(pages).filter(([p])=>/^named-polynomials\/notes\/[^/]+\.html$/.test(p)).map(([p,render])=>[p,{title:titles[p],html:render()}]));
+  const originalNoteCount=originalNotes.size;
   const sourceRanges=new Map();
   for(const f of families.values()){
     f.primary=[...new Set(f.primary)];
@@ -343,11 +364,26 @@ export async function organizeFamilies(context){
       const sorted=[...counts].sort((a,b)=>b[1]-a[1]);if(sorted.length&&(!sorted[1]||sorted[0][1]>sorted[1][1]))recordOwners.set(r.id,[sorted[0][0]]);
     }
   }
+  // Removing a scope from the selection does not remove it from its family
+  // guide or invalidate an older public result link.
+  for(const retired of retiredHighlights){
+    const entryIds=retired.entryIds??[retired.entryId];
+    if(!families.has(retired.family)||!retired.id||!entryIds.length)throw Error('Invalid retired result '+retired.id);
+    for(const id of entryIds){
+      if(!recordsById.has(id))throw Error('Unknown retired result record '+id);
+      recordOwners.set(id,[...new Set([retired.family,...(recordOwners.get(id)??[])])]);
+    }
+  }
   for(const h of highlights){
     if(!families.has(h.family))throw Error('Unknown highlighted family '+h.family);
     if(!Object.hasOwn(scopeLabels,h.category))throw Error('Invalid highlight scope '+h.id);
     if(!h.reason||!h.scope||!h.irreducibility||!h.galois)throw Error('Incomplete highlight '+h.id);
-    for(const id of h.entryIds){if(!recordsById.has(id))throw Error('Unknown highlight record '+id);if(recordsById.get(id).review==='Source checked'&&recordsById.get(id).irr==='Claimed')throw Error('Unproved manuscript in highlights: '+id);const owners=recordOwners.get(id)??[];recordOwners.set(id,[...new Set([h.family,...owners])]);}
+    for(const id of h.entryIds){
+      const record=recordsById.get(id);
+      if(!record)throw Error('Unknown highlight record '+id);
+      if(record.irr!=='Proved'||record.gal!=='Proved')throw Error('Incomplete factorization or Galois action in selected highlight '+h.id+': '+id);
+      const owners=recordOwners.get(id)??[];recordOwners.set(id,[...new Set([h.family,...owners])]);
+    }
     for(const p of h.proofs){
       if(!pages[notePath(p.slug)])throw Error('Missing highlight proof '+p.slug);
       const route=p.anchor?routes.get(notePath(p.slug)+'#'+p.anchor):null;
@@ -543,12 +579,18 @@ export async function organizeFamilies(context){
     const path=f.method?'proofs.html#shared-methods':(f.members?'collections/':'families/')+f.id+'.html';
     const sectionId='catalogue-'+f.id;
     headingOptions.push(`<option value="${f.id}">${esc(f.title)} (${bucket.length})</option>`);
-    const header=`<summary><span class="catalogue-family-title">${formatTitle(f)}</span><span class="browse-counts"><span class="named-group-count">${bucket.length}</span> scoped record${bucket.length===1?'':'s'}</span></summary>`;
-    const scopedRows=bucket.map(row=>{
+    const actualMembers=[...new Set(bucket.map(row=>row.guide))];
+    const memberPreview=f.members?`<span class="catalogue-family-preview">${actualMembers.slice(0,5).map(id=>typesetLegacy(esc(families.get(id).title),math)).join(' · ')}${actualMembers.length>5?' · '+(actualMembers.length-5)+' more':''}</span>`:'';
+    const header=`<summary><span class="catalogue-family-title">${formatTitle(f)}</span><span class="browse-counts">${f.members?`<span data-catalogue-member-total>${actualMembers.length}</span> families · `:''}<span class="named-group-count">${bucket.length}</span> scoped record${bucket.length===1?'':'s'}</span>${memberPreview}</summary>`;
+    const scopeRow=row=>{
       const record=recordsById.get(row.id);
       return `<details class="catalogue-record" data-catalogue-record="${row.id}"><summary><span class="catalogue-record-title">${record.titleHtml}</span><span class="catalogue-record-status"><span class="named-status status-${record.irr.toLowerCase().replaceAll(' ','-')}">Factors: ${esc(record.irr)}</span><span class="named-status status-${record.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(record.gal)}</span></span></summary>${row.article}</details>`;
-    }).join('');
-    catalogueTopics.get(f.topic).push({f,count:bucket.length,html:`<details id="${sectionId}" class="catalogue-family" data-catalogue-group="${f.id}">${header}<p class="browse-family-link"><a href="named-polynomials/${path}">${f.method?'Shared method guides':'Family overview and proofs'}</a></p>${f.description?`<p class="catalogue-family-description">${esc(f.description)}</p>`:''}<div class="catalogue-records">${scopedRows}</div></details>`});
+    };
+    const scopedRows=f.members&&actualMembers.length>1?`<div class="catalogue-members">${actualMembers.map(id=>{
+      const member=families.get(id),rows=bucket.filter(row=>row.guide===id);
+      return `<details class="catalogue-member" data-catalogue-member="${id}" id="catalogue-member-${id}"><summary><span class="catalogue-member-title">${formatTitle(member)}</span><span class="browse-counts"><span data-catalogue-member-count>${rows.length}</span> record${rows.length===1?'':'s'}</span></summary><p class="browse-family-link"><a href="named-polynomials/families/${id}.html">${formatTitle(member)}: statements and proofs</a></p><div class="catalogue-records">${rows.map(scopeRow).join('')}</div></details>`;
+    }).join('')}</div>`:`<div class="catalogue-records">${bucket.map(scopeRow).join('')}</div>`;
+    catalogueTopics.get(f.topic).push({f,count:bucket.length,html:`<details id="${sectionId}" class="catalogue-family" data-catalogue-group="${f.id}">${header}<p class="browse-family-link"><a href="named-polynomials/${path}">${f.method?'Shared method guides':'Family overview and proofs'}</a></p>${f.description?`<p class="catalogue-family-description">${esc(f.description)}</p>`:''}${scopedRows}</details>`});
   }
   const activeCatalogueTopics=[...catalogueTopics].filter(([,fs])=>fs.length);
   const catalogueJumps=activeCatalogueTopics.map(([id,fs])=>`<a href="#catalogue-topic-${id}" data-catalogue-jump="${id}">${esc(groupTitles[id]??id)} <span>${fs.length}</span></a>`).join('');
@@ -644,10 +686,13 @@ export async function organizeFamilies(context){
     pages[page]=finished(html);
   }
   for(const [page,source] of originalNotes){if(sourceRanges.has(posix.basename(page,'.html'))||sourceSlugs.has(posix.basename(page,'.html')))continue;const owners=noteOwners.get(page)??[];if(!owners.length)continue;let html=pages[page]();const links=owners.map(id=>`<a href="../families/${id}.html">${typesetLegacy(esc(families.get(id).title),math)}</a>`).join(' · ');html=html.replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)">)/,`$1<nav class="family-breadcrumb" aria-label="Family guide">${links} · <a href="../proofs.html">All families</a></nav>`);html=html.replace(/<p class="eyebrow">Proof notes · [^<]+<\/p>/,'<p class="eyebrow">Family proof note</p>');pages[page]=finished(html);}
+  // Every source interval has been audited and all original-note links resolved.
+  // Release source pages before the final rewrite creates the published strings.
+  originalNotes.clear();
   // Put current destinations outside preserved proof intervals. Earlier proofs
   // retain their original mathematics and anchors without competing as the
   // current statement of a theorem that has since been completed.
-  for(const [page,render] of Object.entries(pages)){
+  for(const page of Object.keys(pages)){
     if(!page.startsWith('named-polynomials/notes/'))continue;
     const slug=posix.basename(page,'.html');
     const sources=splitTargets.get(page)?.parts.map(part=>part.source)??[slug];
@@ -658,44 +703,63 @@ export async function organizeFamilies(context){
     if(!replacements.length)continue;
     const links=replacements.map(replacement=>`<a href="${replacement}.html">${typesetLegacy(esc(titles[notePath(replacement)]),math)}</a>`).join(' · ');
     const notice=`<aside class="named-reader family-current-proof-notice"><p><strong>Current proofs.</strong> ${links}. The earlier argument below retains its original scope.</p></aside>`;
-    const html=render().replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)[^"]*">)/,opening=>opening+notice);
+    const html=pages[page]().replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)[^"]*">)/,opening=>opening+notice);
     pages[page]=finished(html);
   }
+  // Current-proof notices are the last consumer of the large source fragments.
+  const splitNoteCount=splitTargets.size;
+  splitTargets.clear();
   // A second split can also move anchors from a previously split page.
   // Keep those aliases outside the exact source intervals.
-  const formerRoutes=[];
+  const formerRoutes=new Set(),pendingAliases=new Map(),anchorCache=new Map();
+  const pageAnchors=page=>{
+    if(!anchorCache.has(page))anchorCache.set(page,new Set(ids(pages[page]())));
+    return anchorCache.get(page);
+  };
   function oldFragment(from,anchor,page,newAnchor=anchor){
     const route={source:from+'#'+anchor,page,anchor:newAnchor};
-    if(!pages[from]||!pages[page]||!ids(pages[page]()).includes(newAnchor))
+    if(!pages[from]||!pages[page]||!pageAnchors(page).has(newAnchor))
       throw Error('Invalid former section '+route.source);
     const href=posix.relative(posix.dirname(from),page)+'#'+newAnchor;
-    const alias=`<span id="${esc(anchor)}" data-moved-proof="${esc(href)}"></span>`;
-    const original=pages[from]();
-    if(ids(original).includes(anchor)){
-      if(!original.includes(`id="${esc(anchor)}" data-moved-proof="${esc(href)}"`))
+    if(pageAnchors(from).has(anchor)){
+      const pending=pendingAliases.get(from)?.get(anchor);
+      if(pending!==undefined?pending!==href:!pages[from]().includes(`id="${esc(anchor)}" data-moved-proof="${esc(href)}"`))
         throw Error('Conflicting former section '+route.source);
-    }else pages[from]=finished(original.replace('</main>',alias+'</main>'));
+    }else{
+      if(!pendingAliases.has(from))pendingAliases.set(from,new Map());
+      pendingAliases.get(from).set(anchor,href);
+      pageAnchors(from).add(anchor);
+    }
     routes.set(route.source,{page,anchor:newAnchor});
-    formerRoutes.push(route.source);
+    formerRoutes.add(route.source);
+  }
+  const currentResultIds=new Map(highlights.flatMap(result=>[result.id,...(result.aliases??[])].map(id=>[id,result])));
+  for(const retired of retiredHighlights){
+    const scope=retired.entryId??retired.entryIds[0],destination=familyPath(retired.family);
+    for(const id of [retired.id,...(retired.aliases??[])]){
+      const current=currentResultIds.get(id);
+      if(current){
+        if(current.family!==retired.family)oldFragment(destination,'result-'+id,familyPath(current.family),'result-'+current.id);
+        continue;
+      }
+      for(const from of ['named-polynomials.html','named-polynomials/contributions.html',destination])oldFragment(from,'result-'+id,destination,'scope-'+scope);
+    }
   }
   for(const c of configurations)for(const [source,fragments] of Object.entries(c.formerSections??{})){
     for(const [anchor,target] of Object.entries(fragments))oldFragment(notePath(source),anchor,notePath(target));
   }
-  // Removed first-glance cards retain their old URLs. They lead to the exact
-  // family scope without becoming visible selected results again.
-  for(const f of families.values())for(const h of f.formerHighlights){
-    const entry=h.entryIds.find(id=>f.records.some(record=>record.id===id));
-    if(!entry)throw Error('Missing family scope for former result '+h.id);
-    for(const id of [h.id,...(h.aliases??[])]){
-      const anchor='result-'+id,target=familyPath(f.id);
-      for(const from of [target,'named-polynomials.html','named-polynomials/contributions.html'])oldFragment(from,anchor,target,'scope-'+entry);
-    }
-  }
   oldFragment(familyPath('zernike'),'scope-legendre-parity',familyPath('legendre'));
   oldFragment(familyPath('q-bateman-fourier'),'scope-q-bateman-and-q-pasternack-polynomials-multiplicative-fourier-coordinate',
     familyPath('q-pasternack'));
-  for(const [page,render] of Object.entries(pages))pages[page]=finished(rebase(render(),page,page,routes,defaults));
-  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes,archives:[...archives].sort(),date:'2026-12-13',originalNotes:originalNotes.size,splitSources:sourceRanges.size,splitNotes:splitTargets.size,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
+  // Append once per page. Repeatedly scanning and rewriting the large catalogue
+  // can retain a full intermediate string for every compatibility fragment.
+  for(const [page,aliases] of pendingAliases){
+    const markup=[...aliases].map(([anchor,href])=>`<span id="${esc(anchor)}" data-moved-proof="${esc(href)}"></span>`).join('');
+    pages[page]=finished(pages[page]().replace('</main>',markup+'</main>'));
+  }
+  pendingAliases.clear();anchorCache.clear();
+  for(const page of Object.keys(pages))pages[page]=finished(rebase(pages[page](),page,page,routes,defaults));
+  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes:[...formerRoutes],archives:[...archives].sort(),date:'2026-12-13',originalNotes:originalNoteCount,splitSources:sourceRanges.size,splitNotes:splitNoteCount,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
   pages['named-polynomials.html']=finished(pages['named-polynomials.html']().replace(/\b\d+ proof chapters\b/,`${report.families} family guides · ${report.proofNotes} proof chapters`));
   await mkdir(new URL('.build/',root),{recursive:true});await writeFile(new URL('.build/family-organization-audit.json',root),JSON.stringify(report,null,2)+'\n');
   console.log(`Organized ${report.families} families; split ${report.splitSources} composite notes into ${report.splitNotes} family notes; curated ${report.highlights} results.`);
