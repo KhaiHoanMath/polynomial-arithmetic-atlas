@@ -1,0 +1,61 @@
+<h2 id="alpha-permanents-and-fermionants">Alpha-permanents, alpha-determinants, and fermionants</h2>
+<p>For an \(n\times n\) matrix \(A=(a_{ij})\), let \(\kappa(\sigma)\) denote the number of cycles, including fixed points. The alpha-permanent is
+\[
+ \operatorname{per}_{\alpha}(A)
+ =\sum_{\sigma\in S_n}\alpha^{\kappa(\sigma)}
+       \prod_i a_{i,\sigma(i)}.
+\]
+It belongs to the family introduced by Vere-Jones in probability theory. Two related normalizations are
+\[
+ \det_{\alpha}(A)=\sum_{\sigma\in S_n}\alpha^{n-\kappa(\sigma)}
+       \prod_i a_{i,\sigma(i)},\qquad
+ \operatorname{Ferm}_{N}(A)=(-1)^n\operatorname{per}_{-N}(A).
+\]
+Thus \(\det_{-1}\) is the determinant, \(\det_1\) is the permanent, and \(\operatorname{Ferm}_1\) is the determinant. The two uses of alpha have been distinguished explicitly. Fermionants were introduced for partition functions of strongly correlated fermion systems; the arithmetic below concerns independent matrix entries, not the constrained matrices of an individual physical model.</p>
+
+<h3 id="alpha-permanent-fixed-parameter">Every fixed parameter and matrix spectral variable</h3>
+<p><strong>Theorem.</strong> Let \(n\ge1\), let \(k\) have characteristic zero, and let all matrix entries be independent over \(k\). For every nonzero \(\alpha\in k\), the polynomials \(\operatorname{per}_\alpha(A)\) and \(\det_\alpha(A)\) are absolutely irreducible. Their characteristic polynomials, obtained by replacing \(A\) with \(TI-A\), are irreducible of degree \(n\), with arithmetic and geometric group \(S_n\) and exact constants \(k\). The same holds for every nonzero \(N\in k\) in the fermionant normalization. It includes algebraically independent alpha or \(N\) by adjoining that parameter to the coefficient field.</p>
+<p>For \(n\ge1\), \(\operatorname{per}_0(A)=\operatorname{Ferm}_0(A)=0\), whereas \(\det_0(A)=\prod_i a_{ii}\), whose characteristic polynomial splits into \(\prod_i(T-a_{ii})\). The empty-matrix value is one. For \(n=1\), the nonzero cases are linear and the group is \(S_1=1\).</p>
+<p><strong>Proof.</strong> Apply the <a href="immanantal-polynomial-groups.html#central-immanant-complete-theorem">central-immanant theorem</a> with \(c(\sigma)=\alpha^{\kappa(\sigma)}\), with \(c(\sigma)=\alpha^{n-\kappa(\sigma)}\), or with \(c(\sigma)=(-1)^n(-N)^{\kappa(\sigma)}\). At a nonzero parameter both the identity coefficient and every transposition coefficient are nonzero. The zero cases follow directly from the definitions. Every rational spectral substitution has the exact common-constant wreath group proved in that theorem.</p>
+
+<h3 id="alpha-permanent-cycle-count-variable">The cycle-count variable: a different degree and symmetric group</h3>
+<p>Let \(U\) now be the variable whose roots are being studied, while the matrix entries remain independent. For \(n\ge2\), define
+\[
+ C_A(U)=\frac{\operatorname{per}_U(A)}{U}
+ =\sum_{\sigma\in S_n}U^{\kappa(\sigma)-1}\prod_i a_{i,\sigma(i)}.
+\]</p>
+<p><strong>Theorem.</strong> The displayed polynomial is irreducible of degree \(n-1\) over \(k(a_{ij})\), with arithmetic and geometric group \(S_{n-1}\), over every field \(k\). In the full polynomial ring \(k[U,a_{ij}]\), the complete factorization of \(\operatorname{per}_U(A)\) is \(U C_A(U)\), with both factors irreducible and no repetition. The full polynomial has the additional rational root zero and the same splitting field. For \(n=1\), \(\operatorname{per}_U(A)=Ua_{11}\); its residual is a coefficient-field unit. For \(n=0\), the polynomial is one.</p>
+<p><strong>Proof.</strong> Specialize the matrix by setting \(a_{ii}=1\) for \(i&lt;n\), \(a_{i,i+1}=1\), retaining independent last-row entries \(a_{nj}=b_j\), and setting every other entry to zero. A supported permutation is either the identity or the cycle \(j\to j+1\to\cdots\to n\to j\), with all earlier letters fixed. It has exactly \(j\) cycles and monomial \(b_j\). Thus
+\[
+ \operatorname{per}_U(A)=\sum_{j=1}^n b_jU^j,
+ \qquad C_A(U)=\sum_{j=1}^n b_jU^{j-1}.
+\]
+This is the fully generic polynomial of degree \(n-1\). Its group is \(S_{n-1}\) over every field. The monic specialization also proves generic irreducibility: a monic factorization descends to the normal coefficient ring with the leading coefficient inverted and would specialize to a nontrivial factorization of this generic polynomial. After dividing by the leading coefficient, the degree-preserving separable specialization embeds this group in the generic group, so equality and irreducibility follow. The leading coefficient of \(C_A\) is \(\prod_i a_{ii}\), and its constant coefficient is the nonzero sum of the monomials of all \(n\)-cycles, which uses no diagonal variable. Their gcd is one for \(n\ge2\). Hence the polynomial is primitive in the entries, proving irreducibility in the full polynomial ring by Gauss's lemma. Its nonzero constant coefficient excludes a second factor \(U\).</p>
+<p>The alpha-determinant in its own parameter satisfies \(\det_U(A)=U^{n-1}C_A(1/U)\). Thus it is irreducible of degree \(n-1\) over \(k(a_{ij})\), with group \(S_{n-1}\), over every field, and has no forced zero factor. For \(n=1\) it is the coefficient-field unit \(a_{11}\). The fermionant as a polynomial in the species variable \(N\), after removing its forced factor \(N\), has exactly the same degree, irreducibility, and group by \(U=-N\). For \(n\ge2\), characteristic zero, and every nonconstant rational substitution \(U=R(X)\), the residual has geometric group \(H_R\wr S_{n-1}\) and the exact common-constant arithmetic group. This follows from the <a href="immanantal-polynomial-groups.html#immanant-rational-pullbacks">generic-coefficient section and ordered-root argument for immanants</a>. For completeness, for \(n\ge2\) the unreduced rational pullback factors exactly as \(B_0^n\operatorname{per}_{A_0/B_0}(A)=A_0\,[B_0^{n-1}C_A(A_0/B_0)]\), with coprime displayed factors. If \(C_0/k\) is the splitting field of the squarefree part of the fixed numerator \(A_0\), the joint splitting field has exact constants \(C_RC_0\). Its arithmetic group is the fiber product of the residual arithmetic group and \(\operatorname{Gal}(C_0/k)\) over \(\operatorname{Gal}(C_R\cap C_0/k)\). Indeed the intersection with a constant extension is exactly the extension of the intersection of constant fields. Repeated zeros of \(A_0\) retain their original multiplicities; they do not change the splitting field. For \(n=1\), the unreduced pullback is \(a_{11}A_0\) and has only the constant splitting field \(C_0\); for \(n=0\) it is one. The fermionant version uses the linear change \(U=-N\).</p>
+
+<h3 id="cycle-weighted-digraph-polynomials">All directed supports and all fixed cycle weights</h3>
+<p>There is a complete sparse version. Let \(D\) be a finite loopless directed graph on \([n]\). Put an independent diagonal variable \(a_i\) at each vertex and an independent entry \(a_{ij}\) on each permitted arc; all other off-diagonal entries are zero. Fix cycle weights \(\gamma_1=1,\gamma_2,\ldots,\gamma_n\in k\), and define
+\[
+ I_\gamma(A)=\sum_{\sigma\in S_n}
+       \left(\prod_{C\text{ cycle of }\sigma}\gamma_{|C|}\right)
+       \prod_i a_{i,\sigma(i)}.
+\]
+Call a simple directed cycle active if its length \(\ell\ge2\) satisfies \(\gamma_\ell\ne0\). Form a hypergraph on the vertices whose hyperedges are the vertex sets of all active directed cycles, retaining vertices that occur in no such cycle as singleton components.</p>
+<p><strong>Theorem.</strong> Over any characteristic-zero field, the components \(V_1,\ldots,V_s\) of this hypergraph give the complete factorization
+\[
+ I_\gamma(A)=\prod_j I_\gamma(A[V_j]),\qquad
+ I_\gamma(TI-A)=\prod_j I_\gamma(TI-A[V_j]).
+\]
+The matrix factors are absolutely irreducible. The spectral factors have degrees \(|V_j|\), arithmetic and geometric group \(S_{|V_j|}\), and exact constants \(k\). Their joint group is the direct product. Entries on arcs that occur in no active cycle are unused variables.</p>
+<p><strong>Proof.</strong> Every nonzero supported permutation is a disjoint union of active cycles and fixed points, and its weight is the product of its cycle weights. This proves the displayed factorization. In any further factorization, separate row and column degrees partition the row and column variables. The nonzero diagonal monomial forces the two vertex partitions to agree. Every active cycle has a nonzero supported monomial, so all vertices of that cycle must lie in a single factor. Connectedness of the active-cycle hypergraph therefore forces each component factor to be irreducible.</p>
+<p>For the group, retain only the off-diagonal arcs of one active cycle of length \(\ell\). The normalized characteristic polynomial specializes to
+\[
+ \prod_{v\notin C}(T-a_v)
+ \left[\prod_{v\in C}(T-a_v)+(-1)^\ell\gamma_\ell u\right]
+\]
+after setting all but one cycle arc to one. The Morse-polynomial argument gives \(S_\ell\) on those vertex labels. All labels are coherent at the common diagonal stratum: keep one cycle arc zero while moving the other arcs, so the polynomial remains the diagonal product. The symmetric groups on active-cycle vertex sets generate the full symmetric group on each hypergraph component, because their transpositions connect that component. Independent vertex and arc variables make the resulting regular component covers linearly disjoint.</p>
+<p>For a fixed nonzero alpha-permanent, normalize by \(\alpha^n\); then \(\gamma_\ell=\alpha^{1-\ell}\). For a fixed nonzero alpha-determinant, \(\gamma_\ell=\alpha^{\ell-1}\). All directed cycles are active. Their hypergraph components are exactly the strongly connected components of the digraph: every arc in a strongly connected component lies on a directed simple cycle, while every directed cycle lies within one strongly connected component. Thus the complete sparse alpha-permanental and fermionantal spectral groups are \(\prod_C S_{|C|}\), over the strongly connected components, including the linear factors at isolated or acyclic vertices.</p>
+<p>Every rational spectral pullback has geometric group \(\prod_j(H_R\wr S_{|V_j|})\). Its arithmetic group is the common-constant subgroup of \(G_R^n\rtimes\prod_jS_{|V_j|}\): the constant restriction of all \(n\) inner coordinates must agree. This follows from the fully split diagonal stratum and the same block-field argument as for central immanants. The empty graph gives one and has constant field \(k\).</p>
+
+<h3 id="alpha-permanent-sources">Sources and attribution</h3>
+<p>D. Vere-Jones, <a href="https://doi.org/10.1016/0024-3795(88)90053-5"><em>A Generalization of Permanents and Determinants</em></a>, <em>Linear Algebra and its Applications</em> 111 (1988), 119–124, supplies the historical probability-theory construction. P. E. Frenkel, <a href="https://arxiv.org/abs/0912.1018v1"><em>Remarks on the alpha-permanent</em></a>, <em>Mathematical Research Letters</em> 17(4) (2010), 795–802, records the alpha-permanent normalization and its relation to the hafnian. S. Chandrasekharan and U.-J. Wiese, <a href="https://arxiv.org/pdf/1108.2461v1"><em>Partition Functions of Strongly Correlated Electron Systems as Fermionants</em></a> (2011), equation (1), supplies the fermionant definition and applications. The generic factorization and Galois statements are proved above; no historical-priority claim is made.</p>

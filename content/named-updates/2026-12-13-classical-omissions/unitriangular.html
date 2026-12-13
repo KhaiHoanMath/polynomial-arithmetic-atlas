@@ -1,0 +1,54 @@
+<p class="named-proof-overview">Recursive polynomials for the unitriangular groups. The constructions are classical invariant theory in the explicit form of Kemper–Mattig; the proofs below identify every irreducible factor, every stated permutation group, and the exact constant field.</p>
+
+<h2 id="unitriangular-scope">Notation and a root-space identity</h2>
+<p>Let \(q=p^e\) and let \(k\) be any field of characteristic \(p\). All parameters \(t_i\) are algebraically independent over \(k\). Put \(C=k\mathbb F_q\) and \(\Gamma=\operatorname{Gal}(C/k)\), acting on matrices through its restriction to \(\mathbb F_q\). Write \(U_n(q)\) for the upper-triangular matrices with every diagonal entry one, and \(B_n(q)\) for all invertible upper-triangular matrices. Geometric groups mean that the constant field \(k\) is replaced by its algebraic closure.</p>
+<p>For a finite \(\mathbb F_q\)-subspace \(V\) of a field, write \(H_V(X)=\prod_{v\in V}(X-v)\). Starting with \(H_{\{0\}}=X\), the identity</p>
+\[
+ H_{V\oplus\mathbb F_qx}(X)
+     =H_V(X)^q-H_V(x)^{q-1}H_V(X)
+\]
+<p>follows by multiplying \(H_V(X)-aH_V(x)\) over \(a\in\mathbb F_q\). It proves inductively that \(H_V\) is \(q\)-linearized.</p>
+
+<h2 id="unitriangular-main">Unitriangular and Heisenberg polynomials</h2>
+<p>Define, for \(n\ge2\),</p>
+\[
+ g_2(X)=X^q-X-t_1,\qquad
+ g_{n+1}(X)=g_n(X)^q-t_{n-1}^{q-1}g_n(X)-t_n.
+\]
+<div class="theorem math-block">
+<p><strong>Theorem 1.</strong> Over \(K_n=k(t_1,\ldots,t_{n-1})\), the polynomial \(g_n\) is separable and geometrically irreducible of degree \(q^{n-1}\). Its geometric and arithmetic groups are exactly</p>
+\[
+                   U_n(q),\qquad U_n(q)\rtimes\Gamma.
+\]
+<p>The first group acts on the affine set of \(q^{n-1}\) roots described below, and the second acts semilinearly on that set. The arithmetic splitting field has exact constant field \(C\), and the arithmetic group order is \(q^{n(n-1)/2}|\Gamma|\). Every rank and prime power is included.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take independent variables \(x_2,\ldots,x_n\) over \(C\), and set \(x_1=1\), \(V_i=\langle x_1,\ldots,x_i\rangle_{\mathbb F_q}\),</p>
+\[
+ \tau_i=H_{V_i}(x_{i+1})\quad(1\le i<n),\qquad E=C(x_2,\ldots,x_n).
+\]
+<p>Each \(x_{i+1}\) is algebraic over \(C(x_2,\ldots,x_i,\tau_i)\), because \(H_{V_i}(X)-\tau_i\) is monic of degree \(q^i\). Thus \(E/C(\tau_1,\ldots,\tau_{n-1})\) is finite of degree at most \(q^{1+2+\cdots+(n-1)}\). The \(\tau_i\) are independent, since their number equals the transcendence degree of \(E/C\).</p>
+<p>The substitutions</p>
+\[
+ x_j\longmapsto x_j+\sum_{i<j}a_{ij}x_i,
+                      \qquad a_{ij}\in\mathbb F_q,
+\]
+<p>give a faithful action of \(U_n(q)\) on \(E\), preserve every \(V_i\), and fix every \(\tau_i\). A translation of \(x_{i+1}\) by \(V_i\) leaves \(H_{V_i}(x_{i+1})\) unchanged. The group has exactly the degree bound just obtained. Hence the bound is an equality and \(E^{U_n(q)}=C(\tau_1,\ldots,\tau_{n-1})\).</p>
+<p>The root-space recursion gives</p>
+\[
+ \prod_{v\in V_{n-1}}(X-x_n-v)=H_{V_{n-1}}(X)-\tau_{n-1}
+                         =g_n(X)|_{t_i=\tau_i}.
+\]
+<p>Indeed \(H_{V_1}=X^q-X\), and replacing \(H_{V_{n-2}}\) by \(g_{n-1}+\tau_{n-2}\) cancels the extra constant terms. The roots are distinct because the \(x_i\) are linearly independent over \(\mathbb F_q\). They generate \(E\): one root is \(x_n\), while their differences include every \(x_i\), \(i<n\), and every constant in \(\mathbb F_q\). Thus \(E\) is exactly the splitting field over \(K_n\).</p>
+<p>The last column of \(U_n(q)\) permits every translation in \(V_{n-1}\), so its action on \(x_n+V_{n-1}\) is transitive. This proves irreducibility. Repeating the construction over algebraically closed constants proves geometric irreducibility. Since \(E/C\) is purely transcendental, its constants are exactly \(C\).</p>
+<p>Every \(\gamma\in\Gamma\) extends by fixing all \(x_i\). It preserves the \(\tau_i\), because it merely permutes their \(\mathbb F_q\)-coefficient labels. This gives the semidirect product \(U_n(q)\rtimes\Gamma\). Restriction to \(C\) has kernel exactly \(U_n(q)\), so there are no additional arithmetic automorphisms. &#9633;</p>
+</div>
+<p>The first nonabelian case is</p>
+\[
+ g_3(X)=X^{q^2}-(1+t_1^{q-1})X^q+t_1^{q-1}X-t_2.
+\]
+<p>For \(q=p\), its group is the order-\(p^3\) unitriangular Heisenberg group. At \(p=2\), this is the dihedral group of order eight on four roots. For odd \(p\), it is the nonabelian exponent-\(p\) group of order \(p^3\), acting on \(p^2\) roots.</p>
+<p>Kemper–Mattig's Theorem 12 proves the stronger generic-polynomial property: suitable specializations realize every Galois extension whose group embeds in \(U_n(q)\), over an infinite field containing \(\mathbb F_q\). This universality is their literature theorem. The independent-parameter irreducibility and exact arithmetic statements above have been proved directly.</p>
+
+<h3 id="unitriangular-source">Primary literature</h3>
+<p>G. Kemper and E. Mattig, <em>Generic Polynomials with Few Parameters</em>, Journal of Symbolic Computation <strong>30</strong> (2000), 843–857. <a href="https://doi.org/10.1006/jsco.1999.0385">DOI 10.1006/jsco.1999.0385</a>; <a href="https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kem.generic_few.pdf">author manuscript</a>, Theorem 12 and Example 13 for \(U_n(q)\), Proposition 14 for \(B_n(q)\). The source derives these recursions from orbit products of modular invariant theory. The proofs here explicitly normalize \(x_1=1\) in the unitriangular case and retain every irreducible factor in the upper-triangular case. These are distinct from the already listed full-linear and Ore scalar-pencil families.</p>

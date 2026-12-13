@@ -1,0 +1,115 @@
+<p>The classical \(Q\)-transform of a monic polynomial \(f\in\mathbb F_q[X]\) of degree \(n\) is
+\[
+ Q(f)(X)=X^n f(X+X^{-1}),\qquad f_j=Q^{\circ j}(f).
+\]
+It is monic of degree \(n2^j\), has constant term one for \(j\ge1\), and preserves products and powers. The map used here is \(\rho(X)=X+X^{-1}\); Cohen's \(R\)-transform uses \((X+X^{-1})/2\) in odd characteristic. In characteristic two, \(\rho\) is separable and cannot be conjugate to the inseparable square map.</p>
+<p>Except when explicitly discussing factorization of a general input, the seed \(f\) below is monic irreducible of degree \(n\ge1\). The construction and its classical irreducible towers precede this note. The proofs give complete criteria at every height, together with exact factors and groups when irreducibility fails; no priority claim is made.</p>
+
+<h2 id="q-transform-one-step">Every one-step factorization</h2>
+<p>Choose a root \(\alpha\in\mathbb F_{q^n}\) of \(f\). A root \(\beta\) of \(Q(f)\) satisfies
+\[
+ \beta^2-\alpha\beta+1=0,\qquad
+ \alpha=\beta+\beta^{-1}.
+\]
+For odd \(q\), let \(\chi_q\) be the quadratic character, with \(\chi_q(0)=0\). Then:</p>
+<ul>
+<li>If \(\chi_q(f(2)f(-2))=-1\), \(Q(f)\) is irreducible of degree \(2n\).</li>
+<li>If the product is a nonzero square, \(Q(f)\) is the product of two distinct irreducible polynomials of degree \(n\).</li>
+<li>If the product is zero, the seed is \(X-2\) or \(X+2\), giving respectively \((X-1)^2\) or \((X+1)^2\).</li>
+</ul>
+<p>For even \(q\) and \(f\ne X\), \(Q(f)\) is irreducible exactly when
+\[
+ \operatorname{Tr}_{\mathbb F_{q^n}/\mathbb F_2}(\alpha^{-1})=1.
+\]
+Trace zero gives two distinct irreducible degree-\(n\) factors. The seed \(X\) gives \((X+1)^2\). The exact splitting fields and groups are \(\mathbb F_{q^{2n}},C_{2n}\) in the irreducible case; \(\mathbb F_{q^n},C_n\) in the distinct-factor case; and \(\mathbb F_q,1\) in the repeated-linear cases.</p>
+<p><em>Proof.</em> The tower law reduces irreducibility to the displayed quadratic over \(\mathbb F_{q^n}\). In odd characteristic its discriminant is \(\alpha^2-4\), whose norm is \(f(2)f(-2)\). A finite-field norm preserves the square/nonsquare distinction. In characteristic two, division by \(\alpha^2\) gives \(y^2+y=\alpha^{-2}\). Solvability is decided by absolute trace, which is unchanged by squaring.</p>
+<p>If the quadratic splits distinctly, each root generates \(\mathbb F_{q^n}\), since it recovers \(\alpha\). The two roots cannot be \(\mathbb F_q\)-conjugate: a Frobenius power exchanging them would fix \(\alpha\), so its exponent would be divisible by \(n\), but both roots already lie in \(\mathbb F_{q^n}\). Their norm polynomials are therefore distinct irreducible polynomials of degree \(n\). The repeated cases follow by direct substitution.</p>
+
+<h2 id="q-transform-characteristic-two">A two-trace criterion at every height in characteristic two</h2>
+<p>Assume \(q\) is even and \(f(0)\ne0\). Put
+\[
+ a=\operatorname{Tr}_{\mathbb F_{q^n}/\mathbb F_2}(\alpha),\qquad
+ b=\operatorname{Tr}_{\mathbb F_{q^n}/\mathbb F_2}(\alpha^{-1}).
+\]
+Then \(f_1\) is irreducible exactly when \(b=1\). For every \(j\ge2\), \(f_j\) is irreducible exactly when \(a=b=1\). In that case its splitting field is \(\mathbb F_{q^{n2^j}}\) and its exact group is \(C_{n2^j}\). The seed \(X\) has no irreducible positive-height member.</p>
+<p>For
+\[
+ f=X^n+c_{n-1}X^{n-1}+\cdots+c_1X+c_0,
+\]
+these two bits can be read from its coefficients:
+\[
+ a=\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}(c_{n-1}),\qquad
+ b=\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}(c_1/c_0).
+\]
+For \(n=1\), the symbol \(c_1\) in the latter formula means the leading coefficient \(1\).</p>
+<p><em>Proof.</em> If \(f_1\) is irreducible, the \(q^n\)-Frobenius exchanges \(\beta\) and \(\beta^{-1}\), whose sum is \(\alpha\). The absolute trace of either root is therefore \(a\); the second step is irreducible precisely when \(a=1\). Furthermore \(Q(f)\) is reciprocal, and its coefficients of \(X\) and \(X^{2n-1}\) both equal \(c_{n-1}\). In the expansion of \(X^nf(X+X^{-1})\), only the degree-\((n-1)\) input term contributes to these two degrees. This coefficient is preserved at every later step, proving sufficiency by induction. If either of the first two steps factors, multiplicativity preserves a nontrivial factorization at every later height, proving necessity. The formulas for \(a,b\) are the trace formulas for roots and reciprocal roots.</p>
+
+<h2 id="q-transform-odd-stability">A finite all-height criterion in odd characteristic</h2>
+<p>Suppose \(q\) is odd. Define the forward orbit on \(\mathbb P^1(\mathbb F_q)\) by
+\[
+ t_0=2,\qquad t_{j+1}=t_j+t_j^{-1},
+\qquad \rho(0)=\infty,\quad \rho(\infty)=\infty.
+\]
+Attach the values
+\[
+ \delta_0=\chi_q(f(2)f(-2)),\qquad
+ \delta_j=\chi_q\bigl((-1)^nf(t_j)f(-t_j)\bigr)\quad
+     (j\ge1,\ t_j\ne\infty),
+\]
+and \(\delta_j=1\) if \(j\ge1\) and \(t_j=\infty\).</p>
+<p><strong>Theorem.</strong> For every \(k\ge1\),
+\[
+ f_k\text{ is irreducible}\quad\Longleftrightarrow\quad
+ \delta_0=\delta_1=\cdots=\delta_{k-1}=-1.
+\]
+When irreducible, its exact group is \(C_{n2^k}\). Every positive-height member is irreducible exactly when \(\delta_0=-1\) and the value attached to each state in the forward orbit \(\{t_j:j\ge1\}\) is \(-1\). This is a finite test with at most \(q+1\) projective states. Reaching infinity prevents a stable irreducible tower.</p>
+<p><em>Proof.</em> Normalize \(\rho^{\circ j}=A_j/B_j\) by
+\[
+ A_0=X,\quad B_0=1,\qquad
+ A_{j+1}=A_j^2+B_j^2,\quad B_{j+1}=A_jB_j.
+\]
+These pairs remain coprime, and
+\[
+ f_j=B_j^n f(A_j/B_j).
+\]
+For \(j\ge1\), \(A_j\) is even and \(B_j\) is odd. If \(B_j(2)\ne0\), it follows that
+\[
+ f_j(2)f_j(-2)=(-1)^nB_j(2)^{2n}f(t_j)f(-t_j).
+\]
+Its character is exactly \(\delta_j\). If \(B_j(2)=0\), coprimality gives \(A_j(2)\ne0\), and the product is the nonzero square \(A_j(2)^{2n}\). Applying the one-step theorem successively proves the equivalence. An earlier factorization persists, so the argument does not assume any unverified intermediate irreducibility. Finiteness of the projective orbit proves the stability criterion.</p>
+
+<h3 id="q-transform-f3-example">An explicit irreducible tower over \(\mathbb F_3\)</h3>
+<p>The polynomial \(f_0=X^2+X+2\) is irreducible. The orbit of \(2\) alternates between \(2\) and \(1=-2\), and \(f_0(2)f_0(1)=2\) is a nonsquare. Since the seed degree is even, every \(\delta_j=-1\). Thus every \(f_j\) is irreducible of degree \(2^{j+1}\), with group \(C_{2^{j+1}}\) and splitting field \(\mathbb F_{3^{2^{j+1}}}\). The first transform is
+\[
+ f_1=X^4+X^3+X^2+X+1.
+\]
+This is an irreducibility assertion, not a claim that the roots are multiplicatively primitive.</p>
+
+<h2 id="q-transform-characteristic-five">A complete obstruction in characteristic five</h2>
+<p>Over every finite field of characteristic five, the second Q-transform of every monic polynomial of positive degree is reducible. Indeed, a reducible seed stays reducible under Q. For an irreducible seed, either the first transform is already reducible, or the second-step test applies. Here \(t_1=2+2^{-1}=0\), so
+\[
+ \delta_1=\chi_q\!\left((-1)^n f(0)^2\right)\in\{0,1\},
+\]
+because \(-1=2^2\) in characteristic five. It can never be \(-1\). Thus no infinite irreducible Q-tower exists in characteristic five, in contrast to the explicit characteristic-three tower above. This conclusion is uniform in the extension degree of the finite field and in the seed degree.</p>
+
+<h2 id="q-transform-all-factors">Every reducible member: exact factors and groups</h2>
+<p>Maintain the complete irreducible-factor list with multiplicities. For a factor \(h\) of degree \(d\), choose its root \(\alpha\in\mathbb F_{q^d}\) and solve \(\beta^2-\alpha\beta+1=0\).</p>
+<ul>
+<li>In an irreducible quadratic step, replace \(h\) by the irreducible \(Q(h)\) of degree \(2d\), with unchanged multiplicity.</li>
+<li>In a split nonbranch step, the two roots lie in \(\mathbb F_{q^d}\). Replace \(h\) by the two norm polynomials
+\[
+ \prod_{i=0}^{d-1}(X-\beta^{q^i}),\qquad
+ \prod_{i=0}^{d-1}(X-\beta^{-q^i}),
+\]
+retaining the old multiplicity.</li>
+<li>In a repeated-linear step, use the branch formulas above and double the multiplicity.</li>
+</ul>
+<p>The decisions are precisely the quadratic-character or absolute-trace tests already proved. The split quadratic or Artin–Schreier equation is solved in the known field \(\mathbb F_{q^d}\); no factorization of a large-degree transform is an undecided input. The one-step theorem and multiplicativity prove this complete factor list at every prescribed height.</p>
+<p>Starting from a degree-\(n\) irreducible seed, every new root field contains the old root field and has relative degree one or two. Hence all factor degrees are \(n\) times powers of two. If \(D\) is the largest degree in the resulting list, their least common multiple is \(D\), and the exact splitting field and group are
+\[
+ \mathbb F_{q^D},\qquad C_D.
+\]
+Repeated roots do not enlarge the splitting field. This completes the group computation also when irreducibility fails.</p>
+
+<h2 id="q-transform-sources">Classical sources</h2>
+<p>Cohen, <a href="https://doi.org/10.1007/BF00124895"><em>The explicit construction of irreducible polynomials over finite fields</em></a>, Designs, Codes and Cryptography 2 (1992), 169–174, Theorem 1, gives the Wiedemann–Meyn antecedent. Ugolini's <a href="https://dml.cz/bitstream/handle/10338.dmlcz/144889/CzechMathJ_66-2016-1_21.pdf">primary paper in Czechoslovak Mathematical Journal 66 (2016)</a>, introduction and Theorem 1.1, records related transform constructions. The present proof keeps the \(Q\)- and \(R\)-normalizations separate and states all hypotheses for actual finite-field seeds.</p>

@@ -1,0 +1,43 @@
+<p class="named-proof-overview">Recursive polynomials for the upper-triangular groups. The constructions are classical invariant theory in the explicit form of Kemper–Mattig; the proofs below identify every irreducible factor, every stated permutation group, and the exact constant field.</p>
+
+<h2 id="borel-scope">Notation and a root-space identity</h2>
+<p>Let \(q=p^e\) and let \(k\) be any field of characteristic \(p\). All parameters \(t_i\) are algebraically independent over \(k\). Put \(C=k\mathbb F_q\) and \(\Gamma=\operatorname{Gal}(C/k)\), acting on matrices through its restriction to \(\mathbb F_q\). Write \(U_n(q)\) for the upper-triangular matrices with every diagonal entry one, and \(B_n(q)\) for all invertible upper-triangular matrices. Geometric groups mean that the constant field \(k\) is replaced by its algebraic closure.</p>
+<p>For a finite \(\mathbb F_q\)-subspace \(V\) of a field, write \(H_V(X)=\prod_{v\in V}(X-v)\). Starting with \(H_{\{0\}}=X\), the identity</p>
+\[
+ H_{V\oplus\mathbb F_qx}(X)
+     =H_V(X)^q-H_V(x)^{q-1}H_V(X)
+\]
+<p>follows by multiplying \(H_V(X)-aH_V(x)\) over \(a\in\mathbb F_q\). It proves inductively that \(H_V\) is \(q\)-linearized.</p>
+
+<h2 id="borel-main">Upper-triangular flag polynomials and their complete factorization</h2>
+<p>Define</p>
+\[
+ H_0(X)=X,\qquad H_i(X)=H_{i-1}(X)^q-t_iH_{i-1}(X)
+                       \quad(1\le i\le n),
+ \qquad F_i(X)=H_{i-1}(X)^{q-1}-t_i.
+\]
+<div class="theorem math-block">
+<p><strong>Theorem 1.</strong> Over \(K_n=k(t_1,\ldots,t_n)\), the complete irreducible factorization, without repeated factors, is</p>
+\[
+                            H_n(X)=X\prod_{i=1}^nF_i(X).
+\]
+<p>Every \(F_i\) is geometrically irreducible of degree \((q-1)q^{i-1}\). Its splitting field over \(K_n\) has geometric group \(B_i(q)\), arithmetic group \(B_i(q)\rtimes\Gamma\), and exact constant field \(C\). The simultaneous splitting field of \(H_n\) has geometric and arithmetic groups</p>
+\[
+                         B_n(q),\qquad B_n(q)\rtimes\Gamma,
+\]
+<p>of orders \((q-1)^nq^{n(n-1)/2}\) and \((q-1)^nq^{n(n-1)/2}|\Gamma|\), respectively. Their action preserves the nested flag of root subspaces. The whole \(H_n\) is reducible; its group is not a claim of irreducibility.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take independent \(x_1,\ldots,x_n\) over \(C\), put \(V_i=\langle x_1,\ldots,x_i\rangle_{\mathbb F_q}\), and set \(\tau_i=H_{V_{i-1}}(x_i)^{q-1}\). The recursion identifies \(H_i\), after \(t_i=\tau_i\), with \(H_{V_i}\). The field \(E=C(x_1,\ldots,x_n)\) is finite over \(C(\tau_1,\ldots,\tau_n)\), with degree at most</p>
+\[
+                  \prod_{i=1}^n(q-1)q^{i-1}=|B_n(q)|.
+\]
+<p>The upper-triangular substitutions \(x_j\mapsto\sum_{i\le j}a_{ij}x_i\), with \(a_{jj}\ne0\), act faithfully and fix each \(\tau_i\). The top coefficient scales \(H_{V_{i-1}}(x_i)\) by \(a_{ii}\in\mathbb F_q^\times\), whose \((q-1)\)st power is one. The degree bound is exact, the \(\tau_i\) are independent, and \(E^{B_n(q)}=C(\tau_1,\ldots,\tau_n)\).</p>
+<p>The factorization follows from \(H_i=H_{i-1}F_i\). Its roots partition as follows: \(F_i\) has exactly the vectors \(V_i\setminus V_{i-1}\), and \(X\) gives zero. Each set \(V_i\setminus V_{i-1}\) is one \(B_i(q)\)-orbit of the claimed size, proving irreducibility. Alternatively, \(F_i\) is a nonconstant polynomial in \(X\) minus the independent parameter \(t_i\), so is irreducible over the earlier parameter field. The later parameters are purely transcendental and preserve irreducibility. These arguments remain valid after extending the constants.</p>
+<p>The roots of \(F_i\) generate \(C(x_1,\ldots,x_i)\) over \(k(\tau_1,\ldots,\tau_i)\). They contain \(x_i\); differences contain \(x_1,\ldots,x_{i-1}\); and ratios of nonzero scalar multiples recover \(\mathbb F_q\). Thus the action is faithful, giving precisely \(B_i(q)\). The remaining parameters \(\tau_{i+1},\ldots,\tau_n\) are independent over \(C(x_1,\ldots,x_i)\), so adjoining them leaves the splitting group unchanged. All roots of \(H_n\) generate \(C(x_1,\ldots,x_n)\), whose simultaneous group is \(B_n(q)\).</p>
+<p>Finally, every element of \(\Gamma\) extends by fixing the coordinates, preserving the \(\tau_i\). This gives the semilinear arithmetic groups. All these splitting fields are rational function fields over \(C\), so have no additional constants. Separability also follows from \(H_n'=(-1)^nt_1\cdots t_n\ne0\). &#9633;</p>
+</div>
+<p>For \(q=2\), one has \(B_n(2)=U_n(2)\), and the factor degrees are \(1,2,4,\ldots,2^{n-1}\), together with the separate root zero. In all characteristics \(F_1=X^{q-1}-t_1\) is the expected Kummer equation. The factor splitting fields are nested: their compositum has \(B_n(q)\), not the direct product of the \(B_i(q)\).</p>
+
+<h3 id="borel-source">Primary literature</h3>
+<p>G. Kemper and E. Mattig, <em>Generic Polynomials with Few Parameters</em>, Journal of Symbolic Computation <strong>30</strong> (2000), 843–857. <a href="https://doi.org/10.1006/jsco.1999.0385">DOI 10.1006/jsco.1999.0385</a>; <a href="https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kem.generic_few.pdf">author manuscript</a>, Theorem 12 and Example 13 for \(U_n(q)\), Proposition 14 for \(B_n(q)\). The source derives these recursions from orbit products of modular invariant theory. The proofs here explicitly normalize \(x_1=1\) in the unitriangular case and retain every irreducible factor in the upper-triangular case. These are distinct from the already listed full-linear and Ore scalar-pencil families.</p>

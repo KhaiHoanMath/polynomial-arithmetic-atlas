@@ -16,6 +16,7 @@ const volumeIII=JSON.parse(await readFile(new URL('./galois_iii/chapters.json',i
 const completeFamilies20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-complete-families/chapters.json',import.meta.url),'utf8'));
 const galoisCompletion20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-completion/chapters.json',import.meta.url),'utf8'));
 const omittedFamilies20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-omitted-families/chapters.json',import.meta.url),'utf8'));
+const classicalOmissions20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-classical-omissions/chapters.json',import.meta.url),'utf8'));
 
 const galoisContinuation20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-continuation/chapters.json',import.meta.url),'utf8'));
 
@@ -480,7 +481,8 @@ const editions=[
   ...completeFamilies20261213.chapters,
   ...galoisCompletion20261213.chapters,
   ...omittedFamilies20261213.chapters,
-  ...galoisContinuation20261213.chapters
+  ...galoisContinuation20261213.chapters,
+  ...classicalOmissions20261213.chapters
 ];
 
 export async function applyNamedUpdates(context){

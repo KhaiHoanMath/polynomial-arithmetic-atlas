@@ -70,6 +70,25 @@ and [seven exact certificate suites](scripts/omitted_families/) retain the full
 arguments and finite checks. The all-degree Daubechies Galois question remains
 explicitly partial; generic coefficient-field results keep their stated scope.
 
+## Classical omissions and transform towers · 13 December 2026
+
+The [continuation review](literature/reviews/2026-12-13-classical-omissions.md)
+adds 20 scoped records and 15 complete proof chapters: Witt eliminants,
+fixed-determinant Dickson equations, triangular, unitary and orthogonal equations, Weyl
+folding, affine Coxeter polynomials, Rédei and Q-transform towers, order ideals,
+immanants and alpha-permanents. The matroid theorem extends an existing family
+in its natural independent-set, forest-component and reliability variables.
+The existing Frobenius group-determinant record now covers every field,
+including modular characteristic and exact constant-field descent.
+
+The catalogue now has 778 records, 283 family guides and 920 proof chapters.
+The [scope manifest](content/named-updates/2026-12-13-classical-omissions/scope-manifest.json)
+separates coefficient fields and boundary cases. The
+[nine new exact suites](scripts/classical_omissions/) supplement the complete
+written proofs and run in both validation and publication workflows. The
+preceding omitted-family checker was also repaired to remove a local output
+path; all seven preceding suites remain required.
+
 ## Repository organization
 
 | Location | Purpose |

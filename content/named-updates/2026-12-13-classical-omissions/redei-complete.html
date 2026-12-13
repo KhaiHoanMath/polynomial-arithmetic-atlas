@@ -1,0 +1,190 @@
+<p>Rédei rational functions are quadratic twists of power maps. This note treats every degree, the exact arithmetic constants of generic levels, and the full factorization of every irreducible finite-field seed under every power pullback. The conjugacy and classical irreducible constructions are credited to their predecessors; no historical priority claim is made. Rikuna's already catalogued specially normalized covers are related subfamilies, rather than an omitted construction.</p>
+
+<h2 id="redei-normalization">Classical normalization</h2>
+<p>Let \(a,b\) be distinct elements of a quadratic étale extension of a field \(k\), either both in \(k\), or interchanged by its nonidentity automorphism. Define
+\[
+ \phi(X)=\frac{X-b}{X-a},\qquad
+ A_N(X)=\frac{a(X-b)^N-b(X-a)^N}{a-b},\qquad
+ B_N(X)=\frac{(X-b)^N-(X-a)^N}{a-b},
+\]
+\[
+ R_N=\frac{A_N}{B_N}=\phi^{-1}\circ(X\mapsto X^N)\circ\phi.
+\]
+The coefficients of \(A_N,B_N\) lie in \(k\), \(A_N\) is monic of degree \(N\), and the two polynomials are coprime. Indeed
+\[
+ A_N-aB_N=(X-a)^N,\qquad A_N-bB_N=(X-b)^N.
+\]
+The function has degree \(N\), fixes infinity, and satisfies \(R_M\circ R_N=R_{MN}\). Its separable degree is the part of \(N\) prime to the characteristic.</p>
+<p>In characteristic zero, the usual centred form takes \(a=\delta,b=-\delta\), with \(\delta^2=d\in k^\times\). Then
+\[
+ A_N=\sum_j\binom N{2j}d^jX^{N-2j},\qquad
+ B_N=\sum_j\binom N{2j+1}d^jX^{N-2j-1},
+\]
+\[
+ A_N^2-dB_N^2=(X^2-d)^N.
+\]
+These are the classical Rédei numerator and denominator polynomials. At \(d=0\), the unreduced level equation is \(X^{N-1}(X-NT)\); after cancellation the rational function has degree one. This degeneration is excluded from the degree-\(N\) covering statement.</p>
+
+<h2 id="redei-generic-groups">Every separable generic level and its exact constants</h2>
+<p>Assume \(\operatorname{char}k\nmid N\). Put
+\[
+ E=k(a,b,\mu_N),\quad \Gamma=\operatorname{Gal}(E/k),\quad
+ \lambda(g)=\epsilon(g)\chi_N(g)\in(\mathbb Z/N\mathbb Z)^\times,
+\]
+where \(\epsilon(g)=1\) if \(g\) fixes the pair individually, \(\epsilon(g)=-1\) if it exchanges them, and \(\chi_N\) is the cyclotomic character. Define \(C=E^{\ker\lambda}\) and \(H=\operatorname{im}\lambda\).</p>
+<p><strong>Theorem.</strong> The monic polynomial \(A_N(X)-TB_N(X)\) over \(k(T)\) is separable and geometrically irreducible of degree \(N\). Its exact splitting field, groups and constants are
+\[
+ L=C(x),\quad T=R_N(x),\qquad
+ G_{\mathrm{geom}}=C_N,\qquad
+ G_{\mathrm{arith}}=C_N\rtimes H,\qquad
+ k_{\mathrm{const}}=C.
+\]
+On root labels \(j\in\mathbb Z/N\mathbb Z\), the action is \(j\mapsto v+hj\). Its order is \(N|H|\). The arithmetic complement fixes \(x\) and acts on \(C\). For \(N=1\), the polynomial is linear and both group and constant extension are trivial.</p>
+<p><em>Proof.</em> The extension \(k(x)/k(R_N(x))\) has degree \(N\), proving irreducibility; the same degree after extending constants proves geometric irreducibility. Over \(E\), all roots are
+\[
+ d_j(x)=\phi^{-1}\bigl(\zeta_N^j\phi(x)\bigr).
+\]
+These distinct Möbius transformations form the cyclic geometric deck group. Conjugating their coefficients by \(g\in\Gamma\) sends \(d_j\) to \(d_{\lambda(g)j}\): exchanging \(a,b\) replaces \(\phi\) by its reciprocal and contributes the factor \(\epsilon(g)\).</p>
+<p>The subgroup of \(\operatorname{Gal}(E(x)/k(x))=\Gamma\) fixing every root is exactly \(\ker\lambda\), since distinct Möbius transformations cannot agree at the transcendental \(x\). Hence the splitting field is \(E(x)^{\ker\lambda}=C(x)\). Rationality proves its exact constants. The cyclic deck transformations and the constant automorphisms fixing \(x\) give the semidirect product and its root action. No disjointness of the quadratic and cyclotomic fields has been assumed.</p>
+
+<h3 id="redei-rational-constants">Complete evaluation over \(\mathbb Q\)</h3>
+<p>For the centred form, take \(d\in\mathbb Q^\times\), \(N\ge3\), \(K=\mathbb Q(\sqrt d)\) and \(F=\mathbb Q(\zeta_N)\).</p>
+<ul>
+<li>If \(d\) is a square, then \(C=F\) and \(H=(\mathbb Z/N\mathbb Z)^\times\).</li>
+<li>If \(K\not\subseteq F\), let \(\tau\) act by \(\zeta_N\mapsto\zeta_N^{-1}\) and \(\sqrt d\mapsto-\sqrt d\). Then
+\[
+ C=(FK)^{\langle\tau\rangle}
+  =\mathbb Q\bigl(\zeta_N+\zeta_N^{-1},
+           \sqrt d(\zeta_N-\zeta_N^{-1})\bigr),
+\]
+and \(H=(\mathbb Z/N\mathbb Z)^\times\), with \([C:\mathbb Q]=\varphi(N)\).</li>
+<li>If \(K\subseteq F\) and \(d&gt;0\), then \(C=F\) and \(H=(\mathbb Z/N\mathbb Z)^\times\).</li>
+<li>If \(K\subseteq F\) and \(d&lt;0\), then
+\[
+ C=F^+,\qquad H=\{\chi_K(u)u:u\in(\mathbb Z/N\mathbb Z)^\times\},
+\qquad |H|=\varphi(N)/2.
+\]
+Here \(\chi_K\) is the quadratic character of \(K\).</li>
+</ul>
+<p>The containment \(K\subseteq F\) is the explicit condition that the quadratic Dirichlet character of \(K\) factors modulo \(N\). Equivalently its fundamental discriminant conductor divides the conductor of \(F\). For \(N=2\), the group is always \(C_2\) and constants are \(\mathbb Q\); \(N=1\) is trivial.</p>
+<p><em>Proof of the table.</em> If \(K\not\subseteq F\), the two characters are independent and the kernel of \(\lambda\) consists of the identity and \(\tau\). If \(K\subseteq F\), a kernel element has cyclotomic value \(u=1\) or \(u=-1\). The latter belongs to the kernel exactly when \(\chi_K(-1)=-1\), equivalently when \(K\) is imaginary. These observations give every field and group in the table.</p>
+<p>For example, \(d=-1,N=4\) gives \(C_4\) over \(\mathbb Q(T)\). The cases \(d=-1,N=8\) and \(d=-2,N=8\) have the same constants \(\mathbb Q(\sqrt2)\), but arithmetic groups \(C_8\rtimes_5C_2\) and \(C_8\rtimes_3C_2\), respectively; the subscript specifies the multiplier. For \(d=2,N=3\), the arithmetic group is \(S_3\) with constants \(\mathbb Q(\sqrt{-6})\), while the geometric group is \(C_3\). Thus identical cyclic geometric groups can have different arithmetic forms.</p>
+
+<h3 id="redei-finite-generic">Generic levels over finite fields and all separable iterates</h3>
+<p>Let \(k=\mathbb F_q\), and set \(\epsilon_0=1\) for a split pair \(a,b\in\mathbb F_q\), or \(\epsilon_0=-1\) for a nonsplit conjugate pair in \(\mathbb F_{q^2}\). For \(N\) prime to \(q\), put
+\[
+ h=\operatorname{ord}_N(\epsilon_0q),\qquad \operatorname{ord}_1=1.
+\]
+The generic level has geometric group \(C_N\), arithmetic group \(C_N\rtimes C_h\) with multiplier \(\epsilon_0q\), and exact constants \(\mathbb F_{q^h}\). This is the preceding character calculation applied to arithmetic Frobenius. It includes characteristic two through the noncentred formulas. Since \(R_m^{\circ j}=R_{m^j}\), it gives every separable iterate as well.</p>
+
+<h3 id="redei-inseparable-generic">Every generic index, including inseparable characteristic</h3>
+<p>Let \(\operatorname{char}k=p&gt;0\), and write \(N=p^sM\), with \(p\nmid M\). The polynomial \(A_N-TB_N\) is geometrically irreducible of degree \(N\) for every index, has inseparability degree \(p^s\), and has \(M\) distinct roots. Put
+\[
+ E=k(a,b,\mu_M),\quad \Gamma=\operatorname{Gal}(E/k),\quad
+ \lambda=\epsilon\chi_M,\quad C=E^{\ker\lambda},\quad
+ H=\operatorname{im}\lambda.
+\]
+The full splitting field is \(C(x)\), with \(T=R_N(x)\), and its constants are exactly \(C\). Its maximal separable subextension is \(C(x^{p^s})\), with a purely inseparable extension of degree \(p^s\) above it. The automorphism group of the full splitting field, equivalently the Galois group of its maximal separable subextension, is
+\[
+ C_M\rtimes H.
+\]
+If \(s&gt;0\), the full extension is not a separable Galois extension. For \(M=1\), \(C=k\) and the automorphism group is trivial. The case \(N=1\) is linear.</p>
+<p><em>Proof.</em> Coprimality makes \(A_N-TB_N\) primitive and irreducible as a polynomial linear in \(T\) over \(k[X]\). Gauss's lemma, then passage to \(k(T)\), proves irreducibility of degree \(N\); the same argument after extending constants proves geometric irreducibility. Since
+\[
+ (X-a)^N=(X^{p^s}-a^{p^s})^M,
+\]
+both numerator and denominator belong to \(k[X^{p^s}]\). With \(y=x^{p^s}\), the map \(y\mapsto T\) is, over \(E\), a composition of two Möbius transformations with the separable power map of degree \(M\). Thus \(k(y)/k(T)\) is separable of degree \(M\), proving the exact inseparability degree.</p>
+<p>The distinct roots are \(d_j(x)=\phi^{-1}(\zeta_M^j\phi(x))\), \(j\in\mathbb Z/M\mathbb Z\). The constant-descent argument applies unchanged to the Galois extension \(E(x)/k(x)\): the subgroup fixing every root is \(\ker\lambda\). Hence the full splitting field is \(C(x)\). Its subfield \(C(y)\) is separable over \(k(T)\), while \(C(x)/C(y)\) is purely inseparable of degree \(p^s\), so \(C(y)\) is the maximal separable subextension. The \(M\) deck transformations and the constant automorphisms give \(M|H|\) automorphisms, equal to \([C(y):k(T)]\). Their restrictions give the full Galois group of \(C(y)/k(T)\), with unique lifts through the purely inseparable extension. The field \(C(x)\) is rational over \(C\), proving the constant-field assertion.</p>
+<p>Replacing \(N\) by \(m^j\) therefore gives every generic iterate in every characteristic. The finite-field seed theorem below separately describes all distinct factors and multiplicities of numerical seeds.</p>
+
+<h2 id="redei-seed-factorization">Every finite-field irreducible seed: all factors and groups</h2>
+<p>Let \(f\in\mathbb F_q[X]\) be monic irreducible of degree \(n\ge1\). For every \(N\ge1\), set
+\[
+ F_{f,N}(X)=B_N(X)^n f\bigl(A_N(X)/B_N(X)\bigr).
+\]
+This is monic of degree \(nN\). Iterating the \(R_m\) transform gives exactly \(F_{f,m^j}\), with this normalization and no scalar ambiguity.</p>
+<p>The branch seeds have complete immediate factorizations. For a split pair, the seeds \(X-a,X-b\) give \((X-a)^N,(X-b)^N\), with trivial group. For a nonsplit pair, the seed \(f=(X-a)(X-b)\) gives \(f^N\), with splitting field \(\mathbb F_{q^2}\) and group \(C_2\). These are all branch seeds. The constant polynomial \(1\) stays \(1\).</p>
+<p>For a nonbranch seed, choose a root \(\alpha\), and define
+\[
+ z=\phi(\alpha),\qquad e=\operatorname{ord}(z),\qquad
+ v=\epsilon_0q,\quad u=v^n,\quad Q=|u-1|.
+\]
+Then \(e&gt;1\), \(e\mid Q\), and \(\operatorname{ord}_e(v)=n\). The value \(e\) is independent of the chosen seed root. Write \(N=p^sM\), where \(p=\operatorname{char}\mathbb F_q\) and \(p\nmid M\), and put
+\[
+ \mathcal H(e,M)=
+ \{h:h\mid eM,\ h/\gcd(h,M)=e\}.
+\]</p>
+<p><strong>Complete factor theorem.</strong> For each \(h\in\mathcal H(e,M)\), the pullback has exactly
+\[
+ \frac{n\varphi(h)}{\varphi(e)\operatorname{ord}_h(v)}
+\]
+distinct irreducible factors of degree \(\operatorname{ord}_h(v)\). Every factor has multiplicity \(p^s\). Equivalently the factor count is
+\[
+ \frac{\varphi(h)}{\varphi(e)\operatorname{ord}_h(u)},
+\]
+and the degree is \(n\operatorname{ord}_h(u)\). The exact splitting field and group are
+\[
+ \mathbb F_{q^L},\qquad C_L,\qquad
+ L=\operatorname{lcm}_{h\in\mathcal H(e,M)}
+                 \operatorname{ord}_h(v).
+\]</p>
+<p>The individual factors are explicit orbit products: choose the unique \(z'\) with \((z')^{p^s}=z\), take the roots \(\beta^M=z'\), send them to \(x=\phi^{-1}(\beta)\), and form the products over their \(q\)-Frobenius orbits, including the conjugate seed fibres. Factoring the degree-\(nN\) polynomial is not an input to this description.</p>
+<p><em>Proof.</em> Coefficient Frobenius fixes \(\phi\) in the split case and sends it to its reciprocal in the nonsplit case. Consequently
+\[
+ \phi(x^q)=\phi(x)^v.
+\]
+The orbit length of \(z\) under exponentiation by \(v\) is exactly \(n\), proving \(\operatorname{ord}_e(v)=n\). A finite nonbranch \(\alpha\) cannot have \(\phi(\alpha)=0,\infty,1\), so \(e&gt;1\).</p>
+<p>Over a fixed seed root, \(\beta^N=z\) has multiplicity \(p^s\), and its distinct roots satisfy \(\beta^M=z'\). Such a root has order \(h\) exactly when \(h/\gcd(h,M)=e\). Among primitive \(h\)-th roots, the map \(\beta\mapsto\beta^M\) has \(\varphi(h)/\varphi(e)\) preimages of every specified primitive \(e\)-th root: \(e\mid h\), reduction of units from modulus \(h\) to modulus \(e\) is surjective, and \(M/\gcd(h,M)\) is a unit modulo \(e\). There are \(n\) seed conjugates. Each resulting \(x\)-orbit has length \(\operatorname{ord}_h(v)\), giving the factor count by division. Since \(n\mid\operatorname{ord}_h(v)\), the alternative formula follows. The least finite field containing all the orbits has degree \(L\), proving the splitting-field statement and the integrality of the displayed counts.</p>
+
+<h2 id="redei-irreducibility-criterion">Exact irreducibility criterion</h2>
+<p>For a nonbranch seed, \(F_{f,N}\) is irreducible if and only if all four conditions hold:</p>
+<ol>
+<li>\(p\nmid N\);</li>
+<li>every prime divisor of \(N\) divides \(e\);</li>
+<li>\(\gcd(N,Q/e)=1\);</li>
+<li>if \(4\mid N\), then \(u\equiv1\pmod4\).</li>
+</ol>
+<p>The conditions include \(N=1\) vacuously. When irreducible, its exact group is \(C_{nN}\). The signed integer \(u=(-q)^n\) is used without change for nonsplit odd-degree seeds.</p>
+<p><em>Proof.</em> The case \(p\mid N\) has the repeated factors already proved. Otherwise label the \(N\) roots over a fixed seed root by \(\beta_0\zeta_N^j\). The \(n\)-th Frobenius acts on these labels as
+\[
+ j\longmapsto uj+c\pmod N.
+\]
+This affine permutation is an \(N\)-cycle precisely when \(c\) is a unit modulo every prime dividing \(N\), \(u\equiv1\) modulo every such prime, and \(u\equiv1\pmod4\) if \(4\mid N\).</p>
+<p>Necessity follows by reduction modulo each prime and modulo four: for \(u\not\equiv1\) modulo a prime, the affine permutation has a fixed point; for \(u\equiv-1\pmod4\), an odd \(c\) gives period two modulo four. For sufficiency at an odd prime \(\ell\), lifting the exponent gives
+\[
+ v_\ell(1+u+\cdots+u^{k-1})=v_\ell(k)
+\]
+when \(u\equiv1\pmod\ell\). The same identity holds at \(\ell=2\) when \(u\equiv1\pmod4\). Modulo two alone, an odd \(c\) gives the two-cycle directly. Hence the orbit of zero has the full period at every prime-power divisor of \(N\); the Chinese remainder theorem gives period \(N\). These arguments also apply to negative \(u\).</p>
+<p>It remains to express the translation condition arithmetically. Fix \(\ell\mid N\), after imposing the necessary \(u\equiv1\pmod\ell\). Write \(a_0=v_\ell(N)&gt;0\), \(b_0=v_\ell(e)\), and \(t_0=v_\ell(Q)&gt;0\). If \(b_0&gt;0\), the \(\ell\)-part of the order of \(\beta_0\) is exactly \(\ell^{a_0+b_0}\), because \(\beta_0^N=z\). Thus the \(\ell\)-part of the order of
+\[
+ \beta_0^{u-1}=\zeta_N^c
+\]
+is \(\ell^{\max(a_0+b_0-t_0,0)}\). It equals \(\ell^{a_0}\), equivalently \(\ell\nmid c\), exactly when \(b_0=t_0&gt;0\). If \(b_0=0\), the order of \(\beta_0\) has \(\ell\)-part at most \(\ell^{a_0}\), and exponentiation by \(u-1\) makes that part smaller, so \(\ell\mid c\). Therefore the full-cycle conditions are exactly conditions 2 and 3, together with condition 4. This proves the criterion.</p>
+
+<h3 id="redei-stable-towers">A finite criterion for every iterate</h3>
+<p>Fix \(m\ge2\). Every \(F_{f,m^j}\), \(j\ge1\), is irreducible precisely when
+\[
+ p\nmid m,\qquad \operatorname{rad}(m)\mid e,\qquad
+ \gcd(m,Q/e)=1,\qquad
+ u\equiv1\pmod4\ \text{if }2\mid m.
+\]
+At a specified height, use the preceding criterion with \(N=m^j\). The only distinction between first-height and stable irreducibility is the possible modulus-four obstruction when \(v_2(m)=1\). There is no unspecified starting height or sufficiently-large-degree exception.</p>
+<p>For odd \(q\), \(a=1,b=-1,m=2\) gives Cohen's \(R\)-transform with rational map \((X^2+1)/(2X)\). The criterion recovers the nonsquare endpoint condition and the even-degree requirement when \(q\equiv3\pmod4\). Nonsplit pairs include the classical McNay-type constructions.</p>
+
+<h2 id="redei-binary-cubic-tower">An explicit cubic tower over \(\mathbb F_2\)</h2>
+<p>Over \(\mathbb F_2\), take \(a,b\) to be the roots of \(X^2+X+1\). Then
+\[
+ R_3(X)=\frac{X^3+X+1}{X^2+X}.
+\]
+For the seed \(f=X\), the value \(\phi(0)\) has order \(3\), with \(v=-2,n=1,Q=3\). Every numerator of \(R_{3^j}\), \(j\ge0\), is consequently irreducible of degree \(3^j\), with exact group \(C_{3^j}\) and splitting field \(\mathbb F_{2^{3^j}}\).</p>
+<p>An explicit recurrence over \(\mathbb F_2\) is
+\[
+ A_0=X,\quad B_0=1,\qquad
+ A_{j+1}=A_j^3+A_jB_j^2+B_j^3,\qquad
+ B_{j+1}=A_j^2B_j+A_jB_j^2.
+\]
+In particular \(A_1=X^3+X+1\), and the theorem proves irreducibility of every later \(A_j\) without factoring it. This is a family over one fixed finite field, rather than an inference about numerical specializations from a generic theorem.</p>
+
+<h2 id="redei-sources">Attribution and boundaries</h2>
+<p>Ding–Zieve, <a href="https://arxiv.org/pdf/2010.15657v2"><em>Low-degree permutation rational functions over finite fields</em>, arXiv:2010.15657v2</a>, Definition 3.1 and Lemma 3.2, gives the Rédei construction and its power-map description. Bassa–Menares, <a href="https://arxiv.org/pdf/1909.02608v2"><em>The \(R\)-transform as power map and its generalisations to higher degree</em>, arXiv:1909.02608v2</a>, Sections 1, 2 and 5, credits Cohen's 1992 construction and the earlier conjugacy observations. The present proof organizes the twisted root actions, exact constants, full factor counts and all-height criteria in one statement; it claims no priority over those antecedents.</p>
+<p>The arithmetic-level theorem over \(\mathbb Q\) concerns transcendental \(T\) and does not assert irreducibility at every rational value of \(T\). The finite-field seed theorem does concern every actual irreducible seed and includes all characteristic-dividing-degree multiplicities.</p>

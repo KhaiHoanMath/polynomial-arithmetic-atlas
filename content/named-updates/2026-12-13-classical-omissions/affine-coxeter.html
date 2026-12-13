@@ -1,0 +1,155 @@
+<p>The characteristic polynomials of affine Coxeter transformations are fundamental in affine Lie theory and the representation theory of quivers. They differ from the finite-Coxeter polynomials already catalogued. Their factorization is classical. The following complete proof records all untwisted and twisted affine types, all Coxeter-element choices, exact splitting fields and every finite-characteristic factor multiplicity.</p>
+
+<h2 id="affine-coxeter-factorization">Complete cyclotomic tables</h2>
+<p>Let \(C\) be an indecomposable affine generalized Cartan matrix, of untwisted or twisted type, on \(N\) simple roots. In the integral reflection representation put \(S_i=I-e_i\,\operatorname{row}_i(C)\), and let \(f(X)\) be the characteristic polynomial of a product using each \(S_i\) once. Transposing the Cartan convention gives the dual representation and the same table. Write \(\Phi_d\) for the \(d\)-th cyclotomic polynomial.</p>
+<table>
+<thead><tr><th>Untwisted affine type</th><th>Characteristic polynomial</th><th>Splitting-field conductor \(M\)</th></tr></thead>
+<tbody>
+<tr><td>\(A_n^{(1)}\), \(n\ge1\)</td><td>\((X^a-1)(X^{n+1-a}-1)\), \(1\le a\le\lfloor(n+1)/2\rfloor\)</td><td>\(\operatorname{lcm}(a,n+1-a)\)</td></tr>
+<tr><td>\(B_n^{(1)}\), \(n\ge3\)</td><td>\((X^{n-1}-1)(X^2-1)\)</td><td>\(\operatorname{lcm}(n-1,2)\)</td></tr>
+<tr><td>\(C_n^{(1)}\), \(n\ge2\)</td><td>\((X^n-1)(X-1)\)</td><td>\(n\)</td></tr>
+<tr><td>\(D_n^{(1)}\), \(n\ge4\)</td><td>\((X^{n-2}-1)(X-1)(X+1)^2\)</td><td>\(\operatorname{lcm}(n-2,2)\)</td></tr>
+<tr><td>\(E_6^{(1)}\)</td><td>\(\Phi_1^2\Phi_2\Phi_3^2\)</td><td>\(6\)</td></tr>
+<tr><td>\(E_7^{(1)}\)</td><td>\(\Phi_1^2\Phi_2^2\Phi_3\Phi_4\)</td><td>\(12\)</td></tr>
+<tr><td>\(E_8^{(1)}\)</td><td>\(\Phi_1^2\Phi_2\Phi_3\Phi_5\)</td><td>\(30\)</td></tr>
+<tr><td>\(F_4^{(1)}\)</td><td>\(\Phi_1^2\Phi_2\Phi_3\)</td><td>\(6\)</td></tr>
+<tr><td>\(G_2^{(1)}\)</td><td>\(\Phi_1^2\Phi_2\)</td><td>\(2\)</td></tr>
+</tbody>
+</table>
+<p>The twisted types have the following complete table. The superscript denotes the affine Cartan type; the Coxeter transformation is still the product of its simple reflections, each used once.</p>
+<table>
+<thead><tr><th>Twisted affine type</th><th>Characteristic polynomial</th><th>Splitting-field parameter \(M\)</th></tr></thead>
+<tbody>
+<tr><td>\(A_{2n-1}^{(2)}\), \(n\ge3\)</td><td>\((X^{n-1}-1)(X^2-1)\)</td><td>\(\operatorname{lcm}(n-1,2)\)</td></tr>
+<tr><td>\(D_{n+1}^{(2)}\), \(n\ge2\)</td><td>\((X^n-1)(X-1)\)</td><td>\(n\)</td></tr>
+<tr><td>\(A_{2n}^{(2)}\), \(n\ge1\)</td><td>\((X^n-1)(X-1)\)</td><td>\(n\)</td></tr>
+<tr><td>\(E_6^{(2)}\)</td><td>\(\Phi_1^2\Phi_2\Phi_3\)</td><td>\(6\)</td></tr>
+<tr><td>\(D_4^{(3)}\)</td><td>\(\Phi_1^2\Phi_2\)</td><td>\(2\)</td></tr>
+</tbody>
+</table>
+<p>The low-rank alias \(A_3^{(2)}=D_3^{(2)}\) is included by \(n=2\) in the \(D_{n+1}^{(2)}\) row; it has polynomial \((X-1)^2(X+1)\). The rank-one twisted type \(A_2^{(2)}\) has \((X-1)^2\).</p>
+<p><strong>Theorem.</strong> The two tables contain all possibilities. Every polynomial is reducible, with \(X-1\) of multiplicity exactly two in characteristic zero. Expanding \(X^b-1=\prod_{d\mid b}\Phi_d(X)\) gives its complete irreducible factorization over \(\mathbb Q\). Its splitting field is exactly \(\mathbb Q(\zeta_M)\), and its exact Galois group is
+\[
+ (\mathbb Z/M\mathbb Z)^\times,
+\]
+acting on each cyclotomic factor by \(\zeta_d^u\mapsto\zeta_d^{au}\). For \(M=1,2\), this group is trivial. The listed \(M\) need not be the smallest conductor of the same cyclotomic field; the field and group formulas remain exact.</p>
+
+<h2 id="affine-coxeter-matrix-proof">An elementary matrix proof</h2>
+<p>First order the vertices according to the chosen Coxeter product. Write \(C=U+L\), where \(U\) is upper triangular, \(L\) is lower triangular, and both have diagonal entries one. Multiplying the elementary reflection matrices, or induction by elimination of successive rows, gives
+\[
+ S_1S_2\cdots S_N=-U^{-1}L,\qquad
+ f(X)=\det(XU+L).
+\]
+Suppose the underlying Dynkin graph is a tree. In this determinant, a nonzero permutation term can have only fixed points and transpositions along edges: a longer cycle would be a graph cycle. Thus
+\[
+ f(X)=\sum_{\mathcal M}(-1)^{|\mathcal M|}
+     X^{|\mathcal M|}(X+1)^{N-2|\mathcal M|}
+       \prod_{\{i,j\}\in\mathcal M}C_{ij}C_{ji},
+\]
+where \(\mathcal M\) runs over graph matchings. This proves directly that the polynomial is independent of the order of the reflections for every tree in the table.</p>
+<p>Let \(A=2I-C\), and \(a_N(Y)=\det(YI-A)\). The same matching expansion gives
+\[
+ f(u^2)=u^N a_N(u+u^{-1}).
+\]
+Thus it remains to evaluate ordinary weighted-tree determinants. Let \(V_j(Y)=U_j(Y/2)\), where \(U_j\) is the usual Chebyshev polynomial of the second kind. Equivalently
+\[
+ V_0=1,\quad V_1=Y,\quad V_j=YV_{j-1}-V_{j-2},\quad V_{-1}=0.
+\]
+This is the determinant of a path on \(j\) vertices with all edge products one. Deleting a leaf \(v\), with neighbour \(w\) and edge product \(b\), gives
+\[
+ a_T(Y)=Y a_{T-v}(Y)-b\,a_{T-\{v,w\}}(Y).
+\]</p>
+<p>For \(C_n^{(1)}\), the graph is a path with edge products two at both ends and one elsewhere. A path with just one terminal edge product two has determinant \(V_j-V_{j-2}\). Applying the leaf recurrence at the other end gives \((Y^2-4)V_{n-1}\). For \(B_n^{(1)}\), delete one of the two leaves at the fork; the remaining paths have a terminal edge product two. Their difference gives \(Y(Y^2-4)V_{n-2}\). For \(D_n^{(1)}\), delete one leaf at each fork. For \(N=n+1\ge6\), this gives
+\[
+ Y^2\bigl(V_{N-2}-2V_{N-4}+V_{N-6}\bigr)
+      =Y^2(Y^2-4)V_{N-4}.
+\]
+The four-armed star \(D_4^{(1)}\) gives \(Y^3(Y^2-4)\) directly. Consequently
+\[
+ a_{B_n^{(1)}}=Y(Y^2-4)V_{n-2},\quad
+ a_{C_n^{(1)}}=(Y^2-4)V_{n-1},\quad
+ a_{D_n^{(1)}}=Y^2(Y^2-4)V_{n-3}.
+\]
+Substitution of
+\[
+ V_j(u+u^{-1})=\frac{u^{j+1}-u^{-j-1}}{u-u^{-1}}
+\]
+in \(f(u^2)=u^{n+1}a_N(u+u^{-1})\) gives exactly the three classical rows.</p>
+<p>The exceptional simply laced affine graphs are stars with three arms, having respectively \( (2,2,2)\), \( (1,3,3)\) and \( (1,2,5)\) vertices beyond the central vertex. For arm lengths \(b_1,b_2,b_3\), expansion at the centre gives
+\[
+ a_T(Y)=Y\prod_iV_{b_i}(Y)
+      -\sum_i V_{b_i-1}(Y)\prod_{j\ne i}V_{b_j}(Y).
+\]
+The graphs \(F_4^{(1)}\) and \(G_2^{(1)}\) are paths with edge products \(1,2,1,1\) and \(1,3\), respectively. The same recurrence gives the following exact factors:</p>
+<table>
+<thead><tr><th>Type</th><th>Adjacency characteristic polynomial \(a_N(Y)\)</th></tr></thead>
+<tbody>
+<tr><td>\(E_6^{(1)}\)</td><td>\(Y(Y^2-1)^2(Y^2-4)\)</td></tr>
+<tr><td>\(E_7^{(1)}\)</td><td>\(Y^2(Y^2-1)(Y^2-2)(Y^2-4)\)</td></tr>
+<tr><td>\(E_8^{(1)}\)</td><td>\(Y(Y^2-1)(Y^2-4)(Y^4-3Y^2+1)\)</td></tr>
+<tr><td>\(F_4^{(1)}\)</td><td>\(Y(Y^2-1)(Y^2-4)\)</td></tr>
+<tr><td>\(G_2^{(1)}\)</td><td>\(Y(Y^2-4)\)</td></tr>
+</tbody>
+</table>
+<p>The substitution identity now proves every exceptional Coxeter row by direct multiplication. No numerical root approximation is used.</p>
+
+<h3 id="affine-coxeter-twisted">Why the same proof covers every twisted type</h3>
+<p>The matching formula depends only on the undirected tree and its edge products \(C_{ij}C_{ji}\). It is unchanged by transposing the Cartan matrix, or by reversing any individual multiple-edge orientation while retaining those products. The twisted matrices have the following weighted trees:</p>
+<ul>
+<li>\(A_{2n-1}^{(2)}\) has the same fork and terminal edge product two as \(B_n^{(1)}\).</li>
+<li>\(D_{n+1}^{(2)}\) is a path with edge products two at both ends and one elsewhere, as for \(C_n^{(1)}\).</li>
+<li>\(E_6^{(2)}\) and \(D_4^{(3)}\) have the same edge products as \(F_4^{(1)}\) and \(G_2^{(1)}\), respectively.</li>
+<li>For \(n\ge2\), \(A_{2n}^{(2)}\) is also a path with endpoint edge products two and all intermediate products one. Its two multiple edges have different root-length orientation data from some of the preceding types, but the matching determinant is identical.</li>
+</ul>
+<p>The first four transpose correspondences are \((B_n^{(1)})^{\mathsf T}=A_{2n-1}^{(2)}\), \((C_n^{(1)})^{\mathsf T}=D_{n+1}^{(2)}\), \((F_4^{(1)})^{\mathsf T}=E_6^{(2)}\), and \((G_2^{(1)})^{\mathsf T}=D_4^{(3)}\), up to numbering and Cartan convention. The weighted-tree information can also be read directly from the primary matrices and diagrams cited below. Thus the preceding all-rank continuant proof proves every twisted row, for every order of its reflections.</p>
+<p>At \(n=1\), the \(A_2^{(2)}\) Cartan matrix can be taken as \(\left(\begin{smallmatrix}2&amp;-4\\-1&amp;2\end{smallmatrix}\right)\). Its sole edge product is four, so the matching formula gives \((X+1)^2-4X=(X-1)^2\). The low-rank \(D_3^{(2)}\) path has its two edge products equal to two; the same determinant gives \((X-1)^2(X+1)\). These calculations retain the small cases without applying an out-of-range generic diagram.</p>
+<p>For a block-diagonal sum of affine Cartan matrices, the component reflections commute across blocks, so the full polynomial is the product of the component polynomials. The exact splitting field is obtained by taking the least common multiple of their displayed \(M\)'s. Thus reducible sums introduce no additional exceptions.</p>
+
+<h3 id="affine-a-all-orders">All orders of the affine \(A\) reflections</h3>
+<p>For \(A_n^{(1)}\), put \(N=n+1\). When \(N\ge3\), the quotient of the reflection representation by its fixed null-root line is the usual sum-zero permutation representation on \(N\) letters. Its simple reflections act as the cyclic adjacent transpositions
+\[
+ s_i=(i,i+1)\ (1\le i&lt;N),\qquad s_N=(N,1).
+\]
+A product using the \(N-1\) edges of a tree once is an \(N\)-cycle. To prove this, remove a leaf, cyclically move its unique transposition to an end of the word, and use induction: multiplication joins the isolated leaf to the remaining cycle. Now remove one edge from the cycle graph. Cyclically moving that transposition to an end writes an arbitrary affine-\(A\) Coxeter permutation as an \(N\)-cycle times a transposition. It therefore has exactly two cycles, of lengths \(a\) and \(N-a\).</p>
+<p>The full permutation representation has characteristic polynomial \((X^a-1)(X^{N-a}-1)\). Passing to its sum-zero subspace removes one factor \(X-1\), while adjoining the fixed null-root line restores that factor. This proves the required formula in the affine reflection representation. Every \(1\le a\le N-1\) occurs: the word
+\[
+ s_1s_2\cdots s_a\,s_Ns_{N-1}\cdots s_{a+1}
+\]
+has cycles \((2,3,\ldots,a+1)\) and \((1,N,N-1,\ldots,a+2)\), of lengths \(a,N-a\). Interchanging these lengths leaves the polynomial unchanged, giving exactly the stated range. For \(A_1^{(1)}\), multiplication of the two reflections of the matrix \(\left(\begin{smallmatrix}2&amp;-2\\-2&amp;2\end{smallmatrix}\right)\) gives \((X-1)^2\), the same formula.</p>
+
+<h2 id="affine-coxeter-fields">Exact fields and finite-characteristic factors</h2>
+<p>Every factor in the table is a cyclotomic polynomial, irreducible over \(\mathbb Q\). The roots include primitive roots of all orders whose least common multiple is \(M\). The compositum of their cyclotomic fields is \(\mathbb Q(\zeta_M)\), proving the exact splitting field and group. The double factor \(X-1\) proves reducibility in every row.</p>
+<p>For a complete finite-field version, write the characteristic-zero factorization as \(f=\prod_d\Phi_d^{e_d}\), and fix \(k=\mathbb F_q\), with \(q\) a power of \(p\). For \(p\nmid b\), define
+\[
+ E_b=\sum_{j\ge0}e_{p^jb}\varphi(p^j).
+\]
+Then
+\[
+ \overline f(X)=
+ \prod_{\substack{b\ge1\\p\nmid b}}
+ \prod_{\mathcal O\subset(\mathbb Z/b\mathbb Z)^\times/\langle q\rangle}
+ \left(\prod_{u\in\mathcal O}(X-\zeta_b^u)\right)^{E_b}.
+\]
+Each inner orbit product is a distinct monic irreducible polynomial over \(\mathbb F_q\), of degree \(\operatorname{ord}_b(q)\); for \(b=1\), use the factor \(X-1\) and degree one. This is the full factorization, with all multiplicities.</p>
+<p><em>Proof.</em> The identity \(X^{p^jb}-1=(X^b-1)^{p^j}\), together with cyclotomic factorization, gives
+\[
+ \overline{\Phi_{p^jb}}=
+ \overline{\Phi_b}^{\,\varphi(p^j)}
+ \quad(p\nmid b).
+\]
+Frobenius \(u\mapsto qu\) gives precisely the irreducible-factor orbits on primitive \(b\)-th roots. Distinct prime-to-\(p\) orders have disjoint root sets, so the displayed multiplicities add exactly as claimed. If \(M_0=M/p^{v_p(M)}\), the splitting field is exactly
+\[
+ \mathbb F_{q^{\,\operatorname{ord}_{M_0}(q)}},
+\]
+with cyclic Galois group of that order; take \(\operatorname{ord}_1(q)=1\). Over an arbitrary field \(k\) of characteristic \(p\), the exact splitting field is \(k(\mu_{M_0})\). No separability assumption is made on the polynomial itself; the repeated factors have been explicitly retained.</p>
+
+<h2 id="affine-coxeter-sources">Source comparison and a corrected printed factor</h2>
+<p>Damianou–Evripidou, <a href="https://arxiv.org/pdf/1409.3956v1"><em>Characteristic and Coxeter polynomials for affine Lie algebras</em>, arXiv:1409.3956v1</a>, Table 2 and Sections 5–7, gives the classical formulas and cites earlier work of Berman–Lee–Moody and Steinberg. The determinant proof here verifies the table independently and the finite-field conclusions are elementary cyclotomic consequences.</p>
+<p><strong>Version-specific correction.</strong> Table 2 and Section 6.2 of that version print an extra exponent two on \(\Phi_4\) in the \(E_7^{(1)}\) row. The accompanying degree-eight polynomial is
+\[
+ X^8+X^7-X^5-2X^4-X^3+X+1
+    =\Phi_1^2\Phi_2^2\Phi_3\Phi_4.
+\]
+Thus \(\Phi_4\) occurs once. The corrected degree and factorization follow both from the displayed polynomial and from the matrix proof above. This correction concerns the inspected version; it makes no claim about an uninspected later version.</p>
+<p>The twisted matrix data were checked in primary research sources: N. Jing and K. C. Misra, <a href="https://arxiv.org/pdf/q-alg/9701034"><em>Vertex Operators for Twisted Quantum Affine Algebras</em></a>, Section 2, printed p.4, explicitly lists the classical twisted Cartan matrices. M. Reeder, P. Levy, J.-K. Yu and B. H. Gross, <a href="https://people.math.harvard.edu/~gross/preprints/PosRank.pdf"><em>Gradings of positive rank on simple Lie algebras</em></a>, Section 2.1 and Table 1, gives all twisted affine diagrams, including \(E_6^{(2)}\). T. Kojima, <a href="https://sigma-journal.com/2022/072/sigma22-072.pdf"><em>Quadratic Relations of the Deformed W-Algebra for the Twisted Affine Lie Algebra of Type \(A_{2N}^{(2)}\)</em></a>, SIGMA 18 (2022), 072, Section 2.2, gives the explicit \(A_{2N}^{(2)}\) matrices for \(N\ge2\) and the separate \(\left(\begin{smallmatrix}2&amp;-4\\-1&amp;2\end{smallmatrix}\right)\) matrix for \(N=1\). Their edge products, not a potentially differing arrow convention, are exactly the data used in the proof.</p>
+<p>The low-rank identification \(D_3^{(2)}=A_3^{(2)}\), dual to \(B_2^{(1)}=C_2^{(1)}\), is also explicitly recorded in E. Frenkel and D. Hernandez, <a href="https://arxiv.org/pdf/0902.0447"><em>Langlands duality for finite-dimensional representations of quantum affine algebras</em></a>, Section 3.5, printed p.11; the introduction identifies Langlands duality with transpose of the affine Cartan matrix.</p>

@@ -1,0 +1,125 @@
+<p>Generalized Chebyshev maps associated with root systems connect Lie theory, approximation, finite-field polynomial maps and algebraic dynamics. Their polynomial-map construction is due independently to Veselov and Hoffman–Withers; Bowman proves that their complex iterated monodromy groups are affine Weyl groups. The following argument supplies complete finite-level polynomial statements, including complete factorizations, exact arithmetic constants and every index in every characteristic. It makes no historical priority claim.</p>
+
+<h2 id="weyl-folding-construction">Integral normalization and the inverse-fibre polynomial</h2>
+<p>Let \(P\) be the weight lattice of a reduced root system of rank \(r\ge1\), let \(W\) be its Weyl group, and let \(\omega_1,\ldots,\omega_r\) be the fundamental weights. For a dominant weight \(\lambda\), define the Laurent orbit sum
+\[
+ q_\lambda(z)=\sum_{\mu\in W\lambda}z^\mu,
+\]
+with each distinct weight appearing once. Put \(q_i=q_{\omega_i}\). We use these integral orbit sums, rather than sums over all group elements with stabilizer multiplicities.</p>
+<p><strong>Invariant-ring lemma.</strong> Over \(\mathbb Z\), and after base change to every field,
+\[
+ \mathbb Z[P]^W=\mathbb Z[q_1,\ldots,q_r],
+\]
+and the \(q_i\) are algebraically independent.</p>
+<p><em>Proof.</em> The orbit sums \(q_\lambda\), indexed by dominant weights, form an integral basis because \(W\) permutes the Laurent monomial basis. The product \(q_\lambda q_\mu\) has highest dominant weight \(\lambda+\mu\) with coefficient one, and all other dominant weights are smaller in dominance order. Indeed \(\lambda-w\lambda\) and \(\mu-v\mu\) are nonnegative combinations of simple roots; their sum vanishes only when both vanish. Induction on dominance therefore expresses every \(q_\lambda\) integrally in the fundamental orbit sums. Different monomials in those generators have different highest weights, proving algebraic independence. All coefficients at the triangular leading terms are one, so the argument remains valid in every characteristic.</p>
+<p>For \(m\ge1\), define \(D_m=(D_{m,1},\ldots,D_{m,r})\) by
+\[
+ q_i(z^m)=D_{m,i}\bigl(q_1(z),\ldots,q_r(z)\bigr).
+\]
+The lemma gives \(D_{m,i}\in\mathbb Z[S_1,\ldots,S_r]\), and \(D_m\circ D_n=D_{mn}\). These are the Weyl folding maps, also called generalized Chebyshev maps.</p>
+<p>Fix \(m\ge2\), a field \(k\) with \(\operatorname{char}k\nmid m\), and independent variables \(\mathbf h=(h_1,\ldots,h_r)\). In the torus function field set \(c_i=q_i(z^m)\) and
+\[
+ A_m=\operatorname{Hom}(P,\mu_m),\qquad
+ \ell(z)=\sum_{i=1}^r h_iq_i(z),\qquad
+ \mathcal P_{W,m}(X;\mathbf c,\mathbf h)
+   =\prod_{a\in A_m}\bigl(X-\ell(az)\bigr).
+\]
+Here \(az\) is torus translation. The coordinates \(c_1,\ldots,c_r\) are algebraically independent. The auxiliary \(h_i\) specify a primitive scalar coordinate of the inverse fibre.</p>
+
+<h2 id="weyl-folding-groups">Exact arithmetic and geometric groups</h2>
+<p><strong>Theorem.</strong> The polynomial \(\mathcal P_{W,m}\) is monic in \(\mathbb Z[\mathbf c,\mathbf h][X]\), has degree \(m^r\), and is irreducible and separable over \(k(\mathbf c,\mathbf h)\). It stays irreducible after extending \(k\) to an algebraic closure. Let
+\[
+ \Gamma_m=\operatorname{Gal}(k(\mu_m)/k)
+       \le(\mathbb Z/m\mathbb Z)^\times,
+\]
+let \(\overline W_m\) be the image of \(W\) on \(A_m\), and put
+\[
+ J_m=\langle\overline W_m,\Gamma_m I\rangle,\qquad
+ \Delta_m=\{a\in\Gamma_m:aI\in\overline W_m\}.
+\]
+In their degree-\(m^r\) affine actions, the exact groups and exact algebraic constant field are
+\[
+ G_{\mathrm{geom}}=A_m\rtimes\overline W_m,\qquad
+ G_{\mathrm{arith}}=A_m\rtimes J_m,\qquad
+ k_{\mathrm{const}}=k(\mu_m)^{\Delta_m}.
+\]
+These formulas include \(m=2\), where the integral Weyl representation can have a nontrivial reduction kernel. They are explicit finite matrix descriptions: reduce the contragredient simple-reflection matrices modulo \(m\), then adjoin the cyclotomic scalar matrices.</p>
+<p><em>Proof.</em> Let
+\[
+ F=k(\mu_m)(P)(\mathbf h),\qquad K=k(\mathbf c,\mathbf h).
+\]
+The torus isogeny gives an extension of degree \(m^r\) over \(k(\mu_m)(mP)(\mathbf h)\): a Laurent-coordinate basis reduces this to \(r\) independent equations \(z_i^m=y_i\). The finite group \(W\) acts faithfully on that latter field, whose fixed field is \(k(\mu_m)(\mathbf c,\mathbf h)\). The fixed-field theorem therefore gives degree \(|W|\), including when \(\operatorname{char}k\) divides \(|W|\). The independent constants contribute \([k(\mu_m):k]\). Thus
+\[
+ \operatorname{Gal}(F/K)=A_m\rtimes(W\times\Gamma_m).
+\]
+The action of \(W\) permutes characters; \(\Gamma_m\) fixes torus variables and acts on roots of unity. These two factors commute.</p>
+<p>The stabilizer of \(\ell\) is exactly \(H=W\times\Gamma_m\). Independence of the \(h_i\) implies that a translation fixing \(\ell\) fixes every \(q_i\). It must consequently be an automorphism of the torus function field over its \(W\)-fixed field, hence an element of \(W\). A translation that is also a lattice automorphism is the identity: on each Laurent character, equality of the two actions forces both the exponent and its scalar coefficient to be unchanged. The orbit has size \(m^r\), proving irreducibility and separability. The same argument over an algebraic closure proves geometric irreducibility.</p>
+<p>For the integral coefficient claim, first form the orbit product over \(\mathbb Z[\zeta_m]\). Translation invariance forces all Laurent exponents in its coefficients to belong to \(mP\). Weyl invariance then expresses them as polynomials in \(q_i(z^m)\) by the integral invariant-ring lemma. Cyclotomic invariance makes each numerical coefficient rational and integral, hence an integer.</p>
+<p>The splitting field is \(F^N\), where \(N\) is the core of \(H\). For an abelian semidirect product \(A\rtimes H\), this core equals \(\ker(H\to\operatorname{Aut}A)\). Indeed normality under translations forces every element of the core to centralize \(A\), and that action kernel is itself normal in the full semidirect product. Quotienting therefore gives \(A_m\rtimes J_m\). Over algebraically closed constants it gives \(A_m\rtimes\overline W_m\). Finally \(F\) is rational over \(k(\mu_m)\), so its constants are exactly that field. The projection of \(N\) to \(\Gamma_m\) is \(\Delta_m\), proving the constant-field formula.</p>
+
+<h2 id="weyl-folding-scalar-kernels">The scalar kernel for indices at least three</h2>
+<p><strong>Integral finite-group lemma.</strong> If \(m\ge3\), reduction modulo \(m\) is injective on every finite subgroup of \(\operatorname{GL}_r(\mathbb Z)\). Its scalar reductions come only from \(I\) and, if present, \(-I\).</p>
+<p><em>Proof of injectivity.</em> A nonidentity finite-order element congruent to \(I\) has a nonidentity power \(B\) of prime order \(\lambda\). Choose an odd prime \(p\mid m\), or \(p=2\) with \(4\mid m\). Write \(B=I+p^vC\), where \(C\not\equiv0\pmod p\), with \(v\ge1\), and \(v\ge2\) if \(p=2\). For \(\lambda\ne p\), the binomial expansion of \(B^\lambda\) differs from \(I\) modulo \(p^{v+1}\). For \(\lambda=p\), it differs from \(I\) modulo \(p^{v+2}\), because the leading nonzero term is \(p^{v+1}C\) and all later terms have higher valuation. Both contradict its order.</p>
+<p><em>Proof of the scalar assertion.</em> If \(w\equiv aI\pmod m\), choose the integer representative with \(|a|\le m/2\). The integer \(\det(w-aI)\) is divisible by \(m^r\). Every complex eigenvalue of the finite-order matrix \(w\) has absolute value one, whereas
+\[
+ |\det(w-aI)|\le(|a|+1)^r&lt;m^r.
+\]
+The determinant vanishes, so the integer \(a\) is a root of unity and equals \(1\) or \(-1\). Apply injectivity to \(w\) or \(-w\).</p>
+<p>Consequently, when \(m\ge3\), the geometric group is \(A_m\rtimes W\). If \(-I\notin W\), then
+\[
+ G_{\mathrm{arith}}=A_m\rtimes(W\times\Gamma_m),\qquad
+ k_{\mathrm{const}}=k(\mu_m).
+\]
+If \(-I\in W\), the complement is \((W\times\Gamma_m)/N\), where \(N\) is trivial unless \(-1\in\Gamma_m\), in which case
+\[
+ N=\langle(-I,-1)\rangle,\qquad
+ k_{\mathrm{const}}=k(\zeta_m+\zeta_m^{-1}).
+\]
+This quotient is the actual faithful permutation action; omitting it would give an incorrect arithmetic group.</p>
+
+<h2 id="weyl-folding-iterations">Every iterate</h2>
+<p>Since \(D_m^{\circ j}=D_{m^j}\), the theorem gives the irreducible inverse-fibre polynomial, exact groups and constants at every level \(j\ge1\), by replacing \(m\) with \(m^j\). These finite affine groups agree with the finite quotients arising from Bowman's affine-Weyl iterated-monodromy theorem. The arithmetic constant-field computation above is an independent field argument; it is not inferred from a theorem over \(\mathbb C\). The case \(m=1\) is linear, with trivial group. The explicit type-\(A\) and type-\(C\) trace families below need no auxiliary \(h_i\); they give additional rational splitting-field models and exact purely inseparable splitting-field degrees.</p>
+
+<h2 id="weyl-folding-inseparable-indices">Every index in positive characteristic</h2>
+<p>The integral polynomial \(\mathcal P_{W,m}\) can be reduced in every characteristic, even when that characteristic divides \(m\). This gives a complete factorization and exact distinct-root automorphism groups for every reduced root system. Let \(\operatorname{char}k=p>0\), write \(m=p^e h\) with \(p\nmid h\), and put \(\mathbf b=(b_1,\ldots,b_r)\) for the auxiliary linear-form parameters in this section. This notation distinguishes them from the prime-to-\(p\) integer \(h\). Then</p>
+\[
+ \overline{\mathcal P}_{W,m}(X;\mathbf c,\mathbf b)
+ =\mathcal P_{W,h}(X^{p^e};\mathbf c,\mathbf b^{p^e})^{p^{e(r-1)}},
+ \qquad
+ \mathbf b^{p^e}=(b_1^{p^e},\ldots,b_r^{p^e}).
+\]
+<p>The displayed base factor is geometrically irreducible of degree \(p^e h^r\), with inseparability degree \(p^e\). It is the only irreducible factor, and its multiplicity is exactly \(p^{e(r-1)}\). When \(e=0\), this is the earlier separable theorem. The convention at \(h=1\) is</p>
+\[
+ \mathcal P_{W,1}(Y;\mathbf c,\mathbf b^{p^e})
+       =Y-\sum_i b_i^{p^e}c_i.
+\]
+<p>For \(h\ge2\), the exact geometric and arithmetic automorphism groups on the distinct roots, and the exact algebraic constant field, are respectively</p>
+\[
+ A_h\rtimes\overline W_h,\qquad
+ A_h\rtimes\langle\overline W_h,\Gamma_h I\rangle,\qquad
+ k(\mu_h)^{\Delta_h},
+\]
+<p>with the same definitions as in the separable theorem, using \(h\) in place of \(m\). At \(h=1\), both automorphism groups are trivial and the constants are \(k\). When \(e&gt;0\), these are automorphism groups of an inseparable splitting extension; they are also the Galois groups of its maximal separable subextension.</p>
+
+<div class="proof"><p><em>Proof.</em> The integral orbit product is the norm of \(X-\sum_i b_iq_i(z)\) under the finite free torus isogeny with character-lattice inclusion \(mP\subseteq P\). Its rank is \(m^r\). In characteristic \(p\), the geometric fibre of this isogeny has \(h^r\) points, each of local length \(p^{er}\): after choosing Laurent coordinates, each coordinate equation is an \(h\)-th power equation followed by a \(p^e\)-th power equation. Thus its norm is</p>
+\[
+ \prod_{a\in A_h}
+       \left(X-\sum_i b_iq_i(az)\right)^{p^{er}}.
+\]
+<p>Set \(w=z^{p^e}\). Raising each distinct root to its \(p^e\)-th power gives \(\sum_i b_i^{p^e}q_i(a^{p^e}w)\). The map \(a\mapsto a^{p^e}\) permutes \(A_h\), and the target coordinates satisfy \(c_i=q_i(w^h)\). The displayed factorization follows.</p>
+<p>The earlier stabilizer proof applies unchanged with the coefficients \(b_i^{p^e}\) in place of \(b_i\): these monomials are still linearly independent over the torus function field. Hence the separable polynomial \(\mathcal P_{W,h}(Y;\mathbf c,\mathbf b^{p^e})\) has degree \(h^r\), the same exact groups and constants as before, and a root</p>
+\[
+ \beta=\sum_i b_i^{p^e}s_i,\qquad s_i=q_i(w),
+\]
+<p>whose field over \(K=k(\mathbf c,\mathbf b)\) is exactly \(k(\mathbf s,\mathbf b)\). Indeed this is the fixed field of the root stabilizer \(W\times\Gamma_h\). For \(h=1\), it is simply \(K\). The derivative of \(\beta\) with respect to the independent coordinate \(s_1\) is \(b_1^{p^e}\ne0\). Every \(p\)-th power has derivative zero, so \(\beta\) is not a \(p\)-th power in that root field. Therefore \(X^{p^e}-\beta\) is irreducible over it. The tower law proves irreducibility and the degree \(p^e h^r\) of the displayed base factor. The same reasoning works after algebraically extending constants.</p>
+<p>For the splitting fields, let \(S/K\) be the separable splitting extension just computed. Its explicit model is the fixed field of the same core \(N_h\) in \(k(\mu_h)(w)(\mathbf b)\). Let \(\beta_a\) be the roots of its degree-\(h^r\) polynomial and put</p>
+\[
+ L=S\bigl(\beta_a^{1/p^e}:a\in A_h\bigr)
+ \subseteq k(\mu_h)(z)(\mathbf b).
+\]
+<p>Every indicated root is unique, so this is exactly the splitting field of the original polynomial. The extension \(L/S\) is purely inseparable, and \(S\) is the maximal separable subextension of \(L/K\). Every automorphism of \(S/K\) uniquely extends to \(L\) by permuting these unique roots; conversely every automorphism of \(L/K\) restricts to \(S\). Hence the automorphism groups agree exactly.</p>
+<p>Finally, the ambient torus field is rational over \(k(\mu_h)\), so every algebraic constant of \(L\) lies in that finite separable constant extension. Such a constant necessarily lies in the maximal separable subfield \(S\). Therefore the constant field stays exactly \(k(\mu_h)^{\Delta_h}\). At \(h=1\), the field is the single purely inseparable extension \(K((\sum_i b_i^{p^e}c_i)^{1/p^e})\), of degree \(p^e\), with trivial automorphism group and constants \(k\). &#9633;</p></div>
+<p>This extension makes the irreducible-factor and group classification complete for every index, rather than only indices prime to the characteristic. The type-A and type-C sections give additional explicit rational models and the exact purely inseparable splitting-field degrees in their scopes.</p>
+
+<h2 id="weyl-folding-sources">Sources and scope</h2>
+<p>Bowman, <em>Iterated monodromy groups of Chebyshev-like maps on \(\mathbb C^n\)</em>, <a href="https://ems.press/content/serial-article-files/30029">Groups Geom. Dyn. 15 (2021), 639–653, DOI 10.4171/GGD/609</a>, Definition 1.5, equation (1), and Theorem 4.1, supplies the distinct-orbit normalization, construction and affine-Weyl iterated monodromy. His introduction and references supply the historical attribution to Veselov and Hoffman–Withers. Hubert–Singer, <a href="https://doi.org/10.1007/s10208-021-09535-7"><em>Sparse Interpolation in Terms of Multivariate Chebyshev Polynomials</em></a>, Sections 2.3–2.4, explains the invariant Laurent-polynomial and representation-theoretic setting. Küçüksakallı, <a href="https://blog.metu.edu.tr/komer/files/2019/03/kucuksakalli-folding.pdf"><em>Value sets of folding polynomials over finite fields</em></a>, Theorem 1 and introduction, gives the integral-map construction and finite-field context. The present results concern independent target coordinates. They do not assert irreducibility of every numerical specialization.</p>

@@ -1,0 +1,104 @@
+<p class="named-proof-overview">Classical finite-field invariant theory, with an explicit proof for every fixed determinant coefficient and an exact calculation of the arithmetic constants.</p>
+
+<h2 id="fixed-dickson-scope">Dickson equations with fixed determinant coefficient</h2>
+<p>Let \(q=p^e\), let \(k\) be any field of characteristic \(p\), and let \(n\ge2\). The parameters \(a_1,\ldots,a_{n-1}\) are algebraically independent over \(k\). Set \(K=k(a_1,\ldots,a_{n-1})\). For a fixed \(c\in k^\times\), put</p>
+\[
+ L_c(X)=X^{q^n}+\sum_{i=1}^{n-1}a_iX^{q^i}+cX,
+ \qquad f_c(X)=L_c(X)/X,
+\]
+\[
+ P_c(Y)=Y^{(q^n-1)/(q-1)}+
+       \sum_{i=1}^{n-1}a_iY^{(q^i-1)/(q-1)}+c.
+\]
+<p>Thus \(P_c(X^{q-1})=f_c(X)\). Fix \(\delta\) in an algebraic closure of \(k\) with \(\delta^{q-1}=(-1)^n c\), and write</p>
+\[
+ C=k\mathbb F_q(\delta),\quad \Gamma=\operatorname{Gal}(C/k),
+ \quad \sigma_\gamma=\gamma|_{\mathbb F_q},\quad
+ \chi_\gamma=\gamma(\delta)/\delta\in\mathbb F_q^\times.
+\]
+<p>The extension \(C/k\) is finite Galois: it contains all roots of \(Z^{q-1}-(-1)^n c\), whose derivative is nonzero at every root. Its cocycle satisfies \(\chi_{\gamma\eta}=\chi_\gamma\sigma_\gamma(\chi_\eta)\).</p>
+
+<div id="fixed-dickson-main" class="theorem math-block">
+<p><strong>Theorem.</strong> Both \(f_c\) and \(P_c\) are geometrically irreducible over \(K\). Their degrees are \(q^n-1\) and \((q^n-1)/(q-1)\), respectively. The geometric group of \(f_c\), on the nonzero vectors of \(\mathbb F_q^n\), is \(\mathrm{SL}_n(q)\). Its arithmetic group is the following explicit semilinear group:</p>
+\[
+ \mathcal G_c=\{(A,\gamma)\in\mathrm{GL}_n(q)\times\Gamma:
+                          \det A=\chi_\gamma\},
+\]
+\[
+ (A,\gamma)(B,\eta)=(A\sigma_\gamma(B),\gamma\eta),
+ \qquad v\longmapsto A\sigma_\gamma(v).
+\]
+<p>Its splitting field has exact constant field \(C\). The geometric group of \(P_c\) is \(\mathrm{PSL}_n(q)\), in its natural action on projective points. Its arithmetic group is \(\mathcal G_c/\mathcal N_c\), where</p>
+\[
+ \mathcal N_c=\{(\lambda I,\gamma):\sigma_\gamma=1,
+                            \lambda^n=\chi_\gamma\}.
+\]
+<p>The projective splitting field has exact constant field \(C^J\), where</p>
+\[
+ J=\{\gamma\in\operatorname{Gal}(C/k\mathbb F_q):
+                       \chi_\gamma\in(\mathbb F_q^\times)^n\}.
+\]
+<p>These formulas include all prime powers, all ranks \(n\ge2\), and all nonzero constant twists \(c\). There are no excluded small finite groups.</p>
+</div>
+
+<h3 id="fixed-dickson-constants">More concrete constant-field formulas</h3>
+<p>Put \(h=[C:k\mathbb F_q]\), \(d=\gcd(n,q-1)\), and \(j=\gcd(h,(q-1)/d)\). Then \(|J|=j\) and</p>
+\[
+                         C^J=k\mathbb F_q(\delta^j).
+\]
+<p>If \(k\supseteq\mathbb F_q\), identify \(H=\operatorname{Gal}(C/k)\) with its cyclic multiplier subgroup \(\{\gamma(\delta)/\delta\}\le\mathbb F_q^\times\). The two arithmetic groups become</p>
+\[
+ \det^{-1}(H)\le\mathrm{GL}_n(q),\qquad
+ \det^{-1}(H)/\{\lambda I:\lambda^n\in H\}.
+\]
+<p>The projective arithmetic group has order \(|\mathrm{PSL}_n(q)|h/j\). In particular, choosing \(c=(-1)^n\) gives regular realizations of \(\mathrm{SL}_n(q)\) and \(\mathrm{PSL}_n(q)\) over every \(k\supseteq\mathbb F_q\). For \(k=\mathbb F_q\), one has \(h=\operatorname{ord}_{\mathbb F_q^\times}((-1)^n c)\); the vector and projective constant fields are \(\mathbb F_{q^h}\) and \(\mathbb F_{q^{h/j}}\).</p>
+
+<h3 id="fixed-dickson-moore">The elementary geometric input</h3>
+<p>For independent variables \(x_1,\ldots,x_n\), write</p>
+\[
+ D_n(\boldsymbol x)=\det(x_j^{q^i})_{0\le i<n,\,1\le j\le n}.
+\]
+<div class="lemma math-block"><p><strong>Lemma.</strong> For every nonzero constant \(\delta\), the affine hypersurface \(D_n=\delta\) is geometrically integral.</p></div>
+<div class="proof"><p><em>Proof.</em> Work over an algebraic closure of the constant field and regard \(D_n\) as a polynomial in \(x_n\). Its degree is \(N=q^{n-1}\), and its leading coefficient is \(D_{n-1}(x_1,\ldots,x_{n-1})\). Every coefficient is divisible by \(x_1\). Moreover \(D_{n-1}\) is divisible by \(x_1\) exactly once: in its expansion in \(x_1\), the coefficient of \(x_1\) is a nonzero Moore determinant with all exponents multiplied by \(q\). Thus the reciprocal polynomial</p>
+\[
+                   X^N(D_n(x_1,\ldots,x_{n-1},X^{-1})-\delta)
+\]
+<p>is Eisenstein at the prime \(x_1\) in the unique factorization domain \(\overline{k}[x_1,\ldots,x_{n-1}]\). Its leading coefficient is \(-\delta\); its constant coefficient has \(x_1\)-valuation one. The original polynomial is primitive and has nonzero constant coefficient, so reciprocal transformation and Gauss's lemma prove absolute irreducibility. Its coordinate ring is therefore geometrically integral. &#9633;</p></div>
+
+<h3 id="fixed-dickson-proof">Proof of the theorem</h3>
+<div class="proof">
+<p><em>Proof.</em> Let \(E\) be the function field over \(C\) of \(D_n=\delta\). This is a regular function field over \(C\), by the lemma. Write \(x_1,\ldots,x_n\) for its coordinate functions. They are linearly independent over \(\mathbb F_q\), since their Moore determinant is nonzero. The \(q\)-linearized root-space polynomial</p>
+\[
+ \prod_{v\in\mathbb F_q^n}(X-v^{\mathsf T}\boldsymbol x)
+       =X^{q^n}+\sum_{i=1}^{n-1}A_iX^{q^i}+(-1)^nD_n^{q-1}X
+\]
+<p>has coefficient of \(X\) equal to \(c\). To verify the displayed shape and sign, append the column \((X,X^q,\ldots,X^{q^n})^{\mathsf T}\) to the Moore matrix with rows through exponent \(q^n\), and divide its determinant by \(D_n\). It is monic, has all \(q^n\) indicated roots, and its \(X\)-cofactor is \((-1)^nD_n^q\).</p>
+<p>Every \(x_i\) is algebraic over \(C(A_1,\ldots,A_{n-1})\). Since \(E\) has transcendence degree \(n-1\), these \(n-1\) coefficients are algebraically independent. Hence we may identify \(A_i\) with \(a_i\). The field \(E\) is the splitting field of \(L_c\) over \(K\): it contains all roots, the coordinates themselves are roots, ratios of the nonzero scalar multiples of any coordinate recover \(\mathbb F_q\), and their Moore determinant recovers \(\delta\). Separability follows from \(L_c'=c\ne0\).</p>
+<p>Every \(K\)-automorphism of \(E\) acts semilinearly on its root space. If its constant-field action is \(\gamma\), write its action on coefficient labels as \(v\mapsto A\sigma_\gamma(v)\). Its action on the coordinate column is \(\boldsymbol x\mapsto A^{\mathsf T}\boldsymbol x\). Applying it to the equation \(D_n=\delta\) forces \(\det A=\chi_\gamma\). Conversely, for every such pair, the assignments on constants and coordinates preserve that defining equation and give an automorphism of \(E\). They also preserve every root-space coefficient. This proves precisely the group \(\mathcal G_c\), without a containment-only step. Its action on nonzero vectors is faithful.</p>
+<p>The elements fixing \(C\) are exactly \(\mathrm{SL}_n(q)\). After algebraically extending the constants, the same construction has that group. It is transitive on nonzero vectors for every \(n\ge2\): extend any chosen nonzero vector to a basis, and adjust a second basis vector to make the determinant of a prescribed change of basis equal to one. Consequently \(f_c\) is geometrically irreducible. The exact constant field is \(C\), because \(E/C\) is regular.</p>
+<p>The roots of \(P_c\) are \((v^{\mathsf T}\boldsymbol x)^{q-1}\), indexed by the one-dimensional \(\mathbb F_q\)-subspaces. Two values coincide exactly when the corresponding vectors are scalar multiples: a ratio with \((q-1)\)st power one belongs to \(\mathbb F_q^\times\). The projective action is transitive. A semilinear transformation fixing every line is scalar with trivial field automorphism. Indeed the coordinate lines force a diagonal matrix, the lines through \(e_i+e_j\) make its diagonal entries equal, and the lines through \(e_i+ae_j\), \(a\in\mathbb F_q\), force the scalar-field automorphism to be trivial. Its kernel in \(\mathcal G_c\) is therefore exactly \(\mathcal N_c\). Intersecting with \(\mathrm{SL}_n(q)\) gives its scalar center, so the geometric quotient is \(\mathrm{PSL}_n(q)\).</p>
+<p>The projective splitting field is \(E^{\mathcal N_c}\). Its algebraic constants are \(C\cap E^{\mathcal N_c}=C^J\), since the projection of \(\mathcal N_c\) to \(\Gamma\) is exactly \(J\). Finally, \(\operatorname{Gal}(C/k\mathbb F_q)\) is a cyclic multiplier subgroup of order \(h\). Its intersection with the subgroup of \(n\)th powers in \(\mathbb F_q^\times\) has order \(\gcd(h,(q-1)/d)=j\). The fixed field of that subgroup is \(k\mathbb F_q(\delta^j)\). All the claimed arithmetic formulas follow. &#9633;</p>
+</div>
+
+<h3 id="fixed-dickson-examples">Small examples distinguishing geometric and arithmetic groups</h3>
+<ul>
+<li>Over \(\mathbb F_3(t)\), \(Y^4+tY+1\) has group \(\mathrm{PSL}_2(3)=A_4\) and constant field \(\mathbb F_3\). Replacing \(+1\) by \(-1\) gives arithmetic \(\mathrm{PGL}_2(3)=S_4\), geometric \(A_4\), and exact constant field \(\mathbb F_9\). Their discriminants are respectively \(1\) and \(-1\).</li>
+<li>Over \(\mathbb F_2(t)\), \(Y^5+tY+1\) has arithmetic \(\mathrm{PSL}_2(4)\rtimes C_2=S_5\), geometric \(\mathrm{PSL}_2(4)=A_5\), and exact constant field \(\mathbb F_4\).</li>
+<li>Over \(\mathbb F_5(t)\), \(X^{24}+tX^4+1\) has \(\mathrm{SL}_2(5)\) on 24 roots. Its projective polynomial \(Y^6+tY+1\) has \(\mathrm{PSL}_2(5)=A_5\) in its transitive six-point action.</li>
+</ul>
+
+<h3 id="fixed-dickson-zero">The zero coefficient, stated separately</h3>
+<p>If \(c=0\), the complete factorization over \(K\) is</p>
+\[
+ f_0(X)=X^{q-1}\left(X^{q^n-q}+\sum_{i=1}^{n-1}a_iX^{q^i-q}\right),
+\]
+<p>where the second factor is irreducible, of degree \(q^n-q\), and is inseparable of inseparability degree \(q\). It is a nonconstant polynomial in \(X\) minus the independent parameter \(-a_1\), which proves irreducibility directly. With the unique \(q\)th roots \(b_i=a_i^{1/q}\), it becomes</p>
+\[
+ \left(X^{q^{n-1}-1}+\sum_{i=1}^{n-1}b_iX^{q^{i-1}-1}\right)^q.
+\]
+<p>The factor inside parentheses is the already classical generic nonzero-root linearized polynomial of rank \(n-1\). Thus the automorphism group of the splitting field, acting on the distinct nonzero roots, is \(\mathrm{GL}_{n-1}(q)\rtimes\operatorname{Gal}(k\mathbb F_q/k)\), with constants \(k\mathbb F_q\). The splitting extension over \(K\) itself is not separable, so this is an automorphism-group statement, not a claim that it is a Galois extension. The independent-parameter proof uses the same rational root-space model after writing the invariant coefficients as \(b_i\) and their \(q\)th powers as \(a_i\).</p>
+<p>Similarly \(P_0(Y)=Y R(Y)\), where \(R\) is irreducible of degree \(q(q^{n-1}-1)/(q-1)\) and inseparability degree \(q\). For \(n\ge3\), its action on distinct roots is the relative semilinear projective group \(\mathrm{PGL}_{n-1}(q)\rtimes\operatorname{Gal}(k\mathbb F_q/k)\), with constants \(k\mathbb F_q\). At \(n=2\), one simply has \(R=Y^q+a_1\), with one distinct root, trivial automorphism group, and constants \(k\).</p>
+
+<h3 id="fixed-dickson-literature">Literature and relationship to existing records</h3>
+<p>The independent-coefficient \(\mathrm{GL}_n(q)\) construction is classical Dickson invariant theory and is already catalogued. Kemper–Mattig, §2.2, equations (2)–(3), also record generic polynomials for all intermediate determinant subgroups between \(\mathrm{SL}\) and \(\mathrm{GL}\), using a free determinant parameter. The present proof treats every fixed nonzero determinant coefficient, including its possible nontrivial constant extension, and the precise projective constant field. The Moore-level Eisenstein argument and the semilinear descent are supplied in full; no historical novelty claim is made.</p>
+<p>G. Kemper and E. Mattig, <em>Generic Polynomials with Few Parameters</em>, Journal of Symbolic Computation <strong>30</strong> (2000), 843–857, §2.2. DOI <a href="https://doi.org/10.1006/jsco.1999.0385">10.1006/jsco.1999.0385</a>; <a href="https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kem.generic_few.pdf">author manuscript</a>. L. E. Dickson, <em>A Fundamental System of Invariants of the General Modular Linear Group with a Solution of the Form Problem</em>, Transactions AMS <strong>12</strong> (1911), 75–98, <a href="https://doi.org/10.2307/1988736">10.2307/1988736</a>.</p>

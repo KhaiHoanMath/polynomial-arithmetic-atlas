@@ -1,0 +1,83 @@
+<p class="named-proof-overview">The Frobenius group determinant is already catalogued, including its rational characteristic-zero arithmetic group. This note extends that existing family to every coefficient field, including modular characteristic. It is not counted as an omitted construction.</p>
+<h2 id="group-determinant-all-fields-definition">Generic group-algebra determinants</h2>
+<p>Let \(G\) have order \(N\), let \(k\) be any field, and let \(x_g\), \(g\in G\), be independent. Left multiplication by \(a=\sum_gx_gg\) on the regular module has matrix \(M_G=(x_{gh^{-1}})_{g,h\in G}\). Define
+\[
+ \Theta_G(\mathbf x)=\det M_G,\qquad D_G(T)=\det(TI_N-M_G).
+\]
+Over \(\overline k\), index the distinct simple group modules by \(i\in I\), and put
+\[
+ d_i=\dim S_i,\quad m_i=[\overline k[G]:S_i],\quad
+ \chi_i(g)=\operatorname{tr}(g\mid S_i).
+\]
+Here \(m_i\) is a composition multiplicity, which need not equal \(d_i\) in modular characteristic.</p>
+<h2 id="group-determinant-all-fields-theorem">Complete factors and exact arithmetic groups</h2>
+<p><strong>Theorem.</strong> The field
+\[
+ C=k(\chi_i(g):i\in I,g\in G),\qquad\Gamma=\operatorname{Gal}(C/k)
+\]
+is finite Galois, even for imperfect \(k\). Its group acts faithfully on \(I\), preserving \(d_i,m_i\). Choose representations \(\rho_i\) over a finite Galois splitting field and define
+\[
+ \Phi_i=\det(\sum_gx_g\rho_i(g)),\qquad
+ P_i(T)=\det(TI_{d_i}-\sum_gx_g\rho_i(g)).
+\]
+These polynomials have coefficients in \(C\), even if the representations cannot be defined over \(C\). They are pairwise distinct and absolutely irreducible as multivariate polynomials, and are monic of degree \(d_i\) in the identity or spectral variable. Every \(P_i\) is separable. The complete factorizations over \(C\) are
+\[
+ \Theta_G=\prod_i\Phi_i^{m_i},\qquad D_G=\prod_iP_i^{m_i}.
+\tag{GD1}
+\]
+Over \(k\), one irreducible factor is \(\prod_{i\in\mathcal O}\Phi_i\), or \(\prod_{i\in\mathcal O}P_i\), for each \(\Gamma\)-orbit \(\mathcal O\). Its degree is \(|\mathcal O|d_i\), and its multiplicity is \(m_i\).</p>
+<p>The exact constant field of the splitting field over \(k(\mathbf x)\) is \(C\). On the distinct roots, the groups are
+\[
+ G_{\rm geom}=\prod_iS_{d_i},\qquad
+ G_{\rm arith}=(\prod_iS_{d_i})\rtimes\Gamma,
+\tag{GD2}
+\]
+with \(\Gamma\) permuting the simple-module blocks. The same groups and constants apply to \(\Theta_G\) as a polynomial in \(x_1\) over \(k(x_g:g\ne1)\). Over a splitting field, \(C=k\). In characteristic zero, \(C\) is precisely the field of ordinary character values, and \(m_i=d_i\); a larger field realizing the matrices is unnecessary.</p>
+<p>Both whole polynomials are irreducible if and only if \(G\) is trivial. Indeed the trivial representation gives the proper linear factors \(\sum_gx_g\) and \(T-\sum_gx_g\) whenever \(N&gt;1\). Repeated modular factors do not enlarge the splitting field.</p>
+<h3 id="group-determinant-split-proof">Radical filtration and projective multiplicities</h3>
+<p><em>Proof over a splitting field \(F\).</em> For \(A=F[G]\) with radical \(J\),
+\[
+ A/J\cong\prod_iM_{d_i}(F).
+\]
+The quotient map is surjective and linear. An invertible linear change of the variables turns the images of \(a\) into independent generic matrices \(Y_i\), with additional independent radical coordinates. A composition series of the regular module is preserved by \(a\). In an adapted basis, multiplication by \(a\) is block triangular, with \(\rho_i(a)\) repeated \(m_i\) times. This proves (GD1).</p>
+<p>The generic determinant is absolutely irreducible over every field: its zero set is the closure of products of a \(d\times(d-1)\) matrix and a \((d-1)\times d\) matrix, hence is irreducible; a rank-\(d-1\) diagonal matrix is a simple zero, excluding a repeated equation. For \(d=1\) the assertion is linear. The generic matrix characteristic polynomial has group \(S_d\) over every field. A companion specialization gives the generic monic polynomial with independent coefficients, whose splitting field is the ordered-root rational field with fixed group \(S_d\). Monic separable specialization gives the lower bound, and the permutation action gives the upper bound. The same proof over algebraically closed constants proves regularity. Independent matrix blocks give independent regular splitting covers: over algebraically closed constants their irreducible covers are geometrically integral, so their products remain integral and have degree equal to the product of their degrees. This establishes the geometric product in (GD2).</p>
+<p>In every characteristic,
+\[
+ m_i=\dim_F Q_i,
+\tag{GD3}
+\]
+where \(Q_i\) is the projective cover of \(S_i\). Choose a primitive idempotent \(e_i\) lifting one matrix unit in the \(i\)-th quotient block. The exact functor \(V\mapsto e_iV\) has dimension one on \(S_i\) and zero on other simples. Applying it to a composition series of \(A\) gives \(m_i=\dim e_iA\). The projective cover is \(Ae_i\). The nondegenerate symmetric associative form \((u,v)\mapsto[1](uv)\), taking the coefficient of the identity, pairs \(e_iA\) and \(Ae_i\) perfectly: for \(u=e_iu\), a nonzero-pairing witness \(v\) can be replaced by \(ve_i\), since \([1](uv)=[1](uve_i)\); the other side is analogous. Thus \(\dim e_iA=\dim Ae_i\), proving (GD3). Maschke's theorem gives \(m_i=d_i\) when the characteristic does not divide \(N\).</p>
+<h3 id="group-determinant-descent-proof">Descent over every field and exact constants</h3>
+<p>First a finite Galois splitting field exists. In characteristic zero the group algebra is separable. In characteristic \(p\), write \(A_0=\mathbb F_p[G]\), with radical \(J_0\). Its semisimple quotient is a product of matrix algebras over finite fields, by the finite-division-ring theorem. After base change to \(k\), the ideal \(k\otimes J_0\) is nilpotent and the quotient remains semisimple, because each finite field extension is separable. Consequently \(\operatorname{rad}(k[G])=k\otimes J_0\); the quotient has separable centers and splits after a finite Galois extension \(F/k\). This argument covers imperfect \(k\).</p>
+<p>The functions \(\chi_i\) are linearly independent over \(F\), in every characteristic. Indeed their linear extensions to \(F[G]\) are the matrix-trace functionals on separate quotient blocks. Each is nonzero, since a matrix unit has trace one, and the quotient map is surjective. Restriction to the group basis preserves linear independence. Thus an automorphism of \(F/k\) fixes all \(\chi_i(g)\) if and only if it fixes each simple-module label. Its kernel on these labels is a normal subgroup, whose fixed field is exactly \(C\). This proves that \(C/k\) is finite Galois and that \(\Gamma\) acts faithfully. An automorphism fixing a label carries its representation to an isomorphic representation, so it fixes both determinant polynomials \(\Phi_i,P_i\). Hence their coefficients lie in \(C\). This uses no division by integers and no assumption that a representation is realizable over its character field.</p>
+<p>Let \(K=k(\mathbf x)\) and let \(L\) be the splitting field of \(D_G\). Each \(P_i\) is the product of a subset of the distinct roots, so its coefficients belong to \(L\). In particular
+\[
+ \ell_i=\sum_g\chi_i(g)x_g\in L\cap C(\mathbf x).
+\]
+An element of \(\Gamma=\operatorname{Gal}(C(\mathbf x)/K)\) fixes all \(\ell_i\) exactly when it fixes every coefficient \(\chi_i(g)\): the variables are algebraically independent. The joint stabilizer is trivial. Galois correspondence therefore gives \(K(\ell_i:i\in I)=C(\mathbf x)\), so \(C\subseteq L\).</p>
+<p>Over \(C(\mathbf x)\), each factor is defined individually, giving an upper bound \(\prod_iS_{d_i}\). The geometric group already equals this full product by the independent-block argument. Thus the arithmetic group over \(C(\mathbf x)\) is that product and its constant field is \(C\). Over \(K\), any automorphism permutes the blocks according to its action in \(\Gamma\), giving an upper bound \((\prod_iS_{d_i})\rtimes\Gamma\). The kernel is the full product and the quotient is the full \(\Gamma\), since \(C\subseteq L\). The upper bound has precisely the resulting order, so equality holds. This proves the arithmetic statement without assuming an abstract exact sequence splits: equality occurs inside the full permutation preimage.</p>
+<p>Each orbit product is irreducible because this group acts transitively on its roots; the multivariate statement also follows from unique factorization and the transitive action on the absolute factors. Finally,
+\[
+ D_G(T;\mathbf x)=\Theta_G\bigl(x'_1=T-x_1,\ x'_g=-x_g\ (g\ne1)\bigr).
+\]
+Adjoining or removing the independent translation parameter \(x_1\) preserves the splitting group and constants. This establishes the identity-variable statement. Every distinct factor is separable, although the whole modular polynomial may have repeated factors.</p>
+<h2 id="group-determinant-boundaries">Modular boundaries and nonsplit examples</h2>
+<p>If \(G\) is a \(p\)-group in characteristic \(p\), its only simple module is trivial. Thus
+\[
+ \Theta_G=(\sum_gx_g)^{N},\qquad D_G=(T-\sum_gx_g)^{N};
+\]
+the splitting group is trivial. For \(S_3\) in characteristic two, the two absolute simples have dimensions \(1,2\), both projective multiplicities two, so \(D_G=P_1^2P_2^2\) and the splitting group is \(S_2\). In characteristic three its two simple modules are trivial and sign, both with multiplicity three: \(D_G=P_+^3P_-^3\) and the splitting group is trivial.</p>
+<p>In positive characteristic the absolute-simple representations can be realized over a finite field, so \(C/k\) is cyclic; its action is induced by a power of Frobenius. For \(C_3\) over \(\mathbb F_2\), all three absolute factors are linear, while \(C=\mathbb F_4\). Thus the geometric group is trivial and the arithmetic group is \(C_2\), entirely from constants. With \(s=x_0+x_1+x_2\), \(a=x_0+x_2\), \(b=x_1+x_2\), the exact factorization is
+\[
+ D_{C_3}=(T+s)(T^2+bT+a^2+ab+b^2).
+\]
+A root \(r=a+b\omega\) of the quadratic yields \(\omega=(r+a)/b\), where \(\omega^2+\omega+1=0\). This illustrates why the constant quotient cannot be omitted.</p>
+<p>For the quaternion group \(Q_8\) over \(\mathbb Q\), every character value is rational, despite the quaternionic two-dimensional representation having Schur index two. There are four linear factors and one quadratic factor repeated twice. Put \(u_0=x_1-x_{-1}\), \(u_1=x_i-x_{-i}\), \(u_2=x_j-x_{-j}\), \(u_3=x_k-x_{-k}\). The quadratic is
+\[
+ P_2(T)=T^2-2u_0T+u_0^2+u_1^2+u_2^2+u_3^2.
+\]
+Its discriminant \(-4(u_1^2+u_2^2+u_3^2)\) is not a square even over algebraically closed constants, since the displayed rank-three quadratic form is irreducible. Thus the generic splitting group is \(S_2\), with constant field \(\mathbb Q\), not a larger representation field.</p>
+<p>The result classifies the full generic family, not arbitrary numerical substitutions of its variables. The coefficient field, all modular multiplicities, all orbit factors, and the splitting group on distinct roots are specified, including the trivial-group case.</p>
+<h2 id="group-determinant-sources">Sources and relation to the catalogue</h2>
+<p>The existing catalogue entry <code>frobenius-group-determinant</code> already states the rational characteristic-zero factorization and arithmetic semidirect product. This note is an extension of its coefficient-field and modular scope. Frobenius's original primary source is <a href="https://www.e-rara.ch/zut/doi/10.3931/e-rara-18882">Über die Primfactoren der Gruppendeterminante</a>, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin (1896), 1343–1382. Dickson treated modular group matrices in <a href="https://doi.org/10.2307/1988782">Modular theory of group-matrices</a>, Transactions of the American Mathematical Society 8 (1907), 389–398. These historical results are not claimed as new.</p>
+<p>Keith Conrad's author manuscript <a href="https://kconrad.math.uconn.edu/articles/groupdet.pdf">The Origin of Representation Theory</a>, published in L'Enseignement Mathématique 44 (1998), 361–392, Sections 5–6, gives the Frobenius factorization and its modular version using composition series, including the two modular \(S_3\) examples. The proof above supplies the complete radical-filtration multiplicities and arbitrary-field constant descent explicitly; no historical priority claim is made for these deductions. The accompanying small symbolic certificate checks the examples and the regular-matrix convention. It is supplementary to the all-group proof.</p>

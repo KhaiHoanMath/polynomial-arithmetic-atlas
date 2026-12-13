@@ -1,0 +1,89 @@
+<h2 id="matroid-independence-native-groups">Matroid independence, spanning-set, and reliability-odds polynomials</h2>
+<p>Let \(M\) be a finite matroid on \(E\), with rank \(r\), and let \(z_e\) be independent variables over a field \(k\). Write \(z_A=\prod_{e\in A}z_e\). Its independent-set polynomial is
+\[
+ I_M(T;\mathbf z)=\sum_{A\text{ independent in }M}z_AT^{|A|}.
+\]
+For a graphic matroid this enumerates all unrooted forests with one weight per edge. Unlike the rooted-forest determinant, it does not weight each forest by its product of component sizes. This family is already contained in the <a href="simplicial-face-factorization.html#simplicial-face-factorization-theorem">general simplicial-face construction</a>; the theorem below extends that entry by determining its natural spectral groups.</p>
+
+<h3 id="matroid-independence-complete-factorization">Complete factorization and natural groups over every field</h3>
+<p><strong>Theorem.</strong> Let \(M_1,\ldots,M_s\) be the connected components of positive rank, with ranks \(r_1,\ldots,r_s\). Then
+\[
+ I_M(T;\mathbf z)=\prod_{j=1}^s I_{M_j}(T;\mathbf z_{E_j})
+\]
+is its complete factorization over \(k(\mathbf z)\). Every displayed factor is geometrically irreducible, separable, and has arithmetic and geometric group \(S_{r_j}\). The joint group is \(\prod_jS_{r_j}\), and the exact constant field is \(k\). Loops contribute the unit polynomial and their activities do not occur. A coloop is a singleton component and contributes \(1+z_eT\). Graphic factorization follows cycle-matroid components: bridges give singleton factors, and articulation can give several nontrivial factors within one connected graph. Rank zero gives the unit polynomial.</p>
+<p><em>Irreducibility.</em> The polynomial \(F_M(\mathbf z)=I_M(1;\mathbf z)\) is multiaffine with constant term one. In any factorization with both constant terms normalized to one, the variables partition into disjoint sets \(U,W\), and the factors are the restrictions obtained by setting the other set to zero. If a circuit meets both sets, its two proper parts are independent. Their monomials occur in the factors, so their product predicts the circuit monomial with coefficient one. That monomial is absent, a contradiction. Thus no circuit crosses a factor partition, precisely the direct-sum component condition. Conversely, independent sets in a direct sum are independent choices in its components. This proves complete absolute multivariate factorization. The Laurent substitution \(z_e\mapsto z_eT\), constant term one, and Gauss's lemma give the same factorization over \(k(\mathbf z)[T]\). For a positive-rank connected component the coefficient of \(T\) is the nonzero sum of its nonloop activities, proving separability in every characteristic.</p>
+<p><em>Exact group.</em> We use Tutte's connected-minor lemma: for every element of a connected matroid with more than one element, at least one of \(M\setminus e\) and \(M/e\) is connected. There are no loops or coloops, and their ranks are \(r\) and \(r-1\). This is the classical input used by Bohn–Cameron–Müller for the multivariate Tutte polynomial; the following adapts their specialization method to independent sets.</p>
+<p>Induct on \(|E|\), with rank one immediate. Write \(A=I_{M\setminus e}\), \(B=I_{M/e}\). Deletion–contraction gives
+\[
+ I_M=A+z_eTB.
+\tag{MI1}
+\]
+Let \(b_N\) be the basis-generating polynomial, the leading coefficient of \(I_N\). If deletion is connected, normalizing by \(b_M=b_{M\setminus e}+z_eb_{M/e}\) and reducing at \(z_e=0\) gives the degree-preserving separable specialization \(A/b_{M\setminus e}\). Its group \(S_r\) embeds in the generic group, proving equality. Otherwise contraction is connected. With \(s=1/z_e\), the monic normalization specializes to
+\[
+ \frac{sA+TB}{s b_{M\setminus e}+b_{M/e}}
+ \longmapsto \frac{TB}{b_{M/e}}.
+\]
+This is separable of degree \(r\), with a simple zero and \(r-1\) other roots carrying \(S_{r-1}\). Irreducibility makes the generic group transitive, so its point stabilizer has order at least \((r-1)!\), forcing \(S_r\). Apply the proof over both \(k\) and \(\overline k\). Disjoint component activities give independent regular splitting covers and the asserted direct product.</p>
+
+<h3 id="matroid-independence-rational-groups">Every separable rational substitution</h3>
+<p><strong>Theorem.</strong> Suppose first that \(M\) is connected of positive rank \(r\). Let \(R=A_0/B_0\in k(X)\) be a nonconstant separable rational map of degree \(d\), written in coprime form. Let \(G,H,C\), and \(\chi:G\twoheadrightarrow\Gamma=\operatorname{Gal}(C/k)\), be the arithmetic group, geometric group, exact constant field, and constant restriction for the splitting cover of \(A_0(X)-tB_0(X)\). Then
+\[
+ B_0(X)^r I_M(R(X);\mathbf z)
+\]
+is geometrically irreducible and separable of degree \(dr\), with geometric group \(H\wr S_r\), exact constants \(C\), and arithmetic group
+\[
+ \{((g_1,\ldots,g_r),\sigma)\in G^r\rtimes S_r:
+ \chi(g_1)=\cdots=\chi(g_r)\}.
+\tag{MI2}
+\]
+For arbitrary positive-rank \(M\), replace the outer \(S_r\) by \(\prod_jS_{r_j}\), keeping one common constant restriction across all \(r\) inner blocks; the geometric group is \(\prod_j(H\wr S_{r_j})\). Rank zero stays the unit polynomial with constants \(k\).</p>
+<p>Here are details covering zero, infinity, and wild characteristic. Equation (MI1) is linear in \(z_e\), and at a single outer root gives
+\[
+ k(\mathbf z,\beta)=k(\beta)(z_f:f\ne e),\qquad
+ z_e=-\frac{I_{M\setminus e}(\beta)}{\beta I_{M/e}(\beta)}.
+\]
+The denominator is nonzero because \(\beta\ne0\) and \(I_{M/e}\) has degree \(r-1\); the right-hand variables are independent. Thus the block stabilizer surjects onto \(G\), and geometrically onto \(H\). For fixed \(c\ne0\), the divisor \(I_M(c;\mathbf z)=0\) is prime by absolute irreducibility and activity scaling. These divisors are distinct, by the constant term one and linear coefficients \(cz_e\). The basis polynomial is homogeneous of degree \(r\), and the nonzero outer discriminant is homogeneous of degree \(r(r-1)\). Neither is divisible by this nonhomogeneous prime. The outer splitting extension is therefore unramified there, exactly one root approaches \(c\) to order one, and the other roots avoid all prescribed branch values.</p>
+<p>For branch value zero, take a nonloop \(e\) and \(s=1/z_e\). The monic normalization reduces to \(T I_{M/e}/b_{M/e}\). The contraction polynomial is separable even when disconnected, since its separable component factors use disjoint activities and have no common roots. Its roots are nonzero. Exactly one outer root therefore has valuation one, and the others are units. The simple order follows from the constant coefficient \(s/(s b_{M\setminus e}+b_{M/e})\). Every other root avoids each fixed nonzero branch value by independence of the remaining activities.</p>
+<p><em>Controlled infinity divisor.</em> The basis polynomial \(b_M\) of connected positive-rank \(M\) is absolutely irreducible. A multiaffine homogeneous factorization partitions its variables into \(U,W\), and homogeneity makes every basis meet them in fixed sizes \(a,b\). Every independent set extends to a basis, so \(r(U)=a\), \(r(W)=b\), and \(r(E)=a+b\), contradicting connectedness. A singleton gives \(b_M=z_e\). At its prime divisor the degree of \(I_M\) drops exactly one, because the coefficient of \(T^{r-1}\) has smaller activity degree and cannot be divisible by \(b_M\).</p>
+<p>We show that this remaining polynomial is separable. Rank one is immediate. Otherwise choose a basis \(B\), an element \(e\notin B\), and its fundamental circuit \(C\subset B\cup\{e\}\), of size \(q\ge2\). Set activities outside \(B\cup\{e\}\) to zero. That restriction has only the circuit \(C\), and
+\[
+ I_M(T)=\prod_{f\in B\setminus C}(1+z_fT)
+ \left[\prod_{i\in C}(1+z_iT)-z_CT^q\right].
+\tag{MI3}
+\]
+Put \(w_i=1/z_i\), impose \(\sum_iw_i=0\), and keep all \(w_i\ne0\). Then \(b_M=0\), and the bracket becomes \(z_C[\prod_i(T+w_i)-T^q]\), of degree \(q-2\). Its coefficients \(e_2(w),\ldots,e_q(w)\) are algebraically independent on \(e_1(w)=0\): every monic polynomial with next coefficient zero splits over an algebraically closed field, so this coefficient map is surjective in every characteristic. The residual is consequently generically separable with nonzero constant coefficient; for \(q=2\) it is a nonzero constant. Choose the other activities so that the remaining linear factors have distinct roots avoiding these roots.</p>
+<p>This is a point of \(b_M=0\) with degree \(r-1\) and distinct nonzero roots. It is smooth: on the restriction, \(b_M\) is a nonzero monomial times \(\sum_iw_i\), and a partial derivative with respect to any \(z_i\) is nonzero there. Thus the reciprocal monic polynomial \(X^rI_M(1/X)\) has separable reduction at the generic basis divisor, with exactly one simple zero. Its constant coefficient \(b_M\) has order one, so exactly one original root has a pole of order one. All others avoid fixed finite branch values, since \(b_M\) cannot divide \(I_M(c;\mathbf z)\), whose constant coefficient is one.</p>
+<p>Every branch value of the inner map is now isolated on a divisor where the outer cover is unramified and precisely one root is a uniformizer at that value. Passing to algebraically closed residue field and completing gives the original inner local extension with larger coefficient field. In equal characteristic it has the form \(\overline k((u))/\overline k((h(u)))\); extending the coefficient field preserves its degree \(\operatorname{ord}_u h\) and all inertia automorphisms, including wild inertia. The entire inner inertia group thus acts on one block only. The supported subgroup is normal in \(H\), because the block stabilizer surjects onto \(H\). All branch inertia groups normally generate \(H\): a remaining quotient would be an everywhere unramified finite cover of \(\mathbb P^1\), excluded by Riemann–Hurwitz. This gives \(H^r\), and the outer quotient \(S_r\) gives the full wreath group. Its transitivity proves geometric irreducibility.</p>
+<p>The single-root field preserves \(C\), and the common-constant upper bound has order \(|H|^r r![C:k]\). The attained geometric order and contained constants attain this bound, proving (MI2) and exactness of \(C\). Clearing denominators has degree \(dr\) by the three degree comparisons; at a zero of \(B_0\) the surviving term is \(b_MA_0^r\), so there is no denominator factor. Independent component activity sets give the disconnected assertion with one shared constant quotient.</p>
+
+<h3 id="unrooted-forest-component-polynomials">Unrooted forests in the component-count variable</h3>
+<p>For a graph \(G=(V,E)\), including loops and parallel edges, the unrooted-forest component polynomial is
+\[
+ U_G(T;\mathbf z)=\sum_{F\text{ spanning forest}}T^{k(F)}z_F
+ =T^{|V|}I_{M(G)}(1/T;\mathbf z).
+\]
+Here isolated vertices count as forest components and loops never belong to a forest. If \(c(G)\) is the number of graph components, the forced factor is exactly \(T^{c(G)}\). The remaining factors are the monic reciprocals of the positive-rank cycle-matroid component polynomials, of degrees their matroid ranks, with joint group the product of the corresponding symmetric groups over every field. This includes graphs with articulation vertices and bridges without additional assumptions. For a connected graph whose cycle matroid is connected, the nonzero residual is irreducible of degree \(|V|-1\), with arithmetic and geometric group \(S_{|V|-1}\). The empty graph gives one; an edgeless graph on \(v\) vertices gives \(T^v\).</p>
+<p>The unweighted version of \(U_G(T)/T\) for connected graphs appears explicitly in C. J. Liu and Y. Chow's 1981 Corollary (14), obtained through their annihilation-operator enumeration of unrooted forests. The weighted polynomial and its Grassmann representation appear in Sokal's equations (2.14) and (8.11). These constructions explain why the component-count variable is natural; the preceding matroid proof supplies its full independent-edge factorization and group.</p>
+
+<h3 id="matroid-spanning-and-reliability">Spanning sets and reliability in the failure-odds parameter</h3>
+<p>Define \(S_M(T;\mathbf z)=\sum_{A\text{ spanning}}z_AT^{|A|}\). Complementation and duality give
+\[
+ S_M(T;\mathbf z)=z_ET^{|E|}I_{M^*}(1/T;\mathbf z^{-1}).
+\tag{MI4}
+\]
+Thus \(T^{r(M)}\) is the exact forced zero factor. The nonzero residual has degree \(|E|-r(M)\), and factors completely into reciprocals of the independent-set factors of the positive-rank components of \(M^*\). Its group is the product of the symmetric groups of those ranks, with exact constants \(k\). Connected matroids with at least two elements therefore have an irreducible nonzero spanning residual of degree the corank, with its full symmetric group. The rational-pullback theorem for that residual follows by replacing the inner map by \(1/R\).</p>
+<p>For the matroid reliability polynomial
+\[
+ \mathcal R_M(\mathbf p)=\sum_{A\text{ spanning}}
+ \prod_{e\in A}p_e\prod_{e\notin A}(1-p_e),
+\]
+put \(p_e=1/(1+z_eT)\), so \(z_eT\) is the failure-to-success odds. Then
+\[
+ \mathcal R_M\!\left(\frac1{1+z_eT}:e\in E\right)
+ =\frac{I_{M^*}(T;\mathbf z)}{\prod_{e\in E}(1+z_eT)}.
+\tag{MI5}
+\]
+Cancellation occurs exactly for loops of \(M\), the singleton coloop components of \(M^*\). After cancellation the numerator has precisely the dual-component factorization and groups just proved. For connected graphs this is all-terminal reliability under independent failure odds. For disconnected graphs the matroid notion requires spanning each original connected component; the probability that the entire disconnected graph becomes connected is instead zero. No claim is made about the conventional equal-probability specialization.</p>
+
+<h3 id="matroid-independence-sources">Sources and attribution</h3>
+<p>C. J. Liu and Yutze Chow, <a href="https://doi.org/10.2307/2044142"><em>Enumeration of Forests in a Graph</em></a>, <em>Proceedings of the American Mathematical Society</em> 83(3) (1981), 659–662, Theorem I and Corollary (14), is an earlier operator-enumeration source for the component-count forest polynomial. A. D. Sokal, <a href="https://arxiv.org/pdf/math/0503607"><em>The multivariate Tutte polynomial (alias Potts model) for graphs and matroids</em></a>, in <em>Surveys in Combinatorics, 2005</em>, Cambridge University Press, 2005, pp. 173–226, DOI <a href="https://doi.org/10.1017/CBO9780511734885.009">10.1017/CBO9780511734885.009</a>, equations (2.14), (3.11), (3.13), (7.1)–(7.3), and Proposition 8.1, provides the independent-set, spanning-set, forest and reliability constructions. A. Bohn, P. J. Cameron, and P. Müller, <a href="https://arxiv.org/pdf/1006.3869"><em>Galois groups of multivariate Tutte polynomials</em></a>, <em>Journal of Algebraic Combinatorics</em> 36 (2012), 223–230, DOI <a href="https://doi.org/10.1007/s10801-011-0332-2">10.1007/s10801-011-0332-2</a>, Theorem 1, Proposition 4, Lemma 6, and the cited Tutte connectivity theorem, are the explicit methodological predecessor. Their theorem concerns the rank variable of the multivariate Tutte polynomial; (MI1) supplies the independent-set assertion in its different spectral variable. No historical-priority claim is made.</p>

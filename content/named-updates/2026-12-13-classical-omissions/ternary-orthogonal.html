@@ -1,0 +1,117 @@
+<p class="named-proof-overview">The ternary orthogonal polynomial of Kemper–Mattig, with a direct proof for every odd prime power and every fixed quadratic level, including zero. Its projective quotient and the zero orbit-product boundary have exact arithmetic groups and constant fields.</p>
+
+<h2 id="orthogonal-definition">The polynomial and its natural projective quotient</h2>
+<p>Let \(q=p^e\) be odd, let \(k\) be any field of characteristic \(p\), and fix \(s\in k\). The parameters \(u,v\) are independent over \(k\). Put \(r=(q-1)/2\), \(m=(q+1)/2\), and</p>
+\[
+ F_s(Y,Z)=\bigl(sZ^2-2(Y+s^m)Z+s^q\bigr)^m,
+\]
+\[
+ P_{s,u,v}(Z)=Z^{q+1}-vZ+u^{q-1}
+                 -\frac{F_s(u,Z)-F_s(0,Z)}u,
+ \qquad G_{s,u,v}(X)=P_{s,u,v}(X^{q-1}).
+\]
+<p>The divided difference is a polynomial, so these expressions belong to \(k[u,v,Z]\) and \(k[u,v,X]\), including at \(u=0\). They are monic of degrees \(q+1\) and \(q^2-1\). Write \(\mathrm O_3(q)\) for the isometry group of \(Q=x_1^2-x_2^2+x_3^2\), over \(\mathbb F_q\). Kemper–Mattig denote this isometry group by \(\mathrm{GO}_3(q)\); arbitrary similitudes are not included.</p>
+
+<div id="orthogonal-main" class="theorem math-block">
+<p><strong>Theorem.</strong> For every fixed \(s\in k\), including \(s=0\), the polynomial \(G_{s,u,v}\) is separable and geometrically irreducible over \(k(u,v)\). Its geometric group is \(\mathrm O_3(q)\), of order \(2q(q^2-1)\), on the nonzero isotropic vectors. Its arithmetic group and exact constant field are</p>
+\[
+ \mathrm O_3(q)\rtimes\operatorname{Gal}(k\mathbb F_q/k),
+ \qquad k\mathbb F_q.
+\]
+<p>The projective polynomial \(P_{s,u,v}\) is likewise separable and geometrically irreducible. Its geometric and arithmetic groups, in degree \(q+1\), are</p>
+\[
+ \mathrm{PGL}_2(q),\qquad
+ \mathrm{PGL}_2(q)\rtimes\operatorname{Gal}(k\mathbb F_q/k).
+\]
+<p>Its exact constants remain \(k\mathbb F_q\). Abstractly \(\mathrm O_3(q)\cong C_2\times\mathrm{PGL}_2(q)\). All three independent source parameters are included by taking \(k=k_0(s)\). The fixed-level assertion here holds for every \(s\); it does not assert that every further numerical specialization of \(u,v\) preserves the group.</p>
+</div>
+
+<h3 id="orthogonal-orbits">The finite orthogonal orbit, proved directly</h3>
+<p>Let \(B(a,b)=a_1b_1-a_2b_2+a_3b_3\). The change \(U=x_1+x_2\), \(V=x_1-x_2\), \(W=x_3\) gives \(Q=UV+W^2\). Counting solutions shows that there are \(q^2-1\) nonzero isotropic vectors: for \(W=0\) there are \(2q-1\) choices of \((U,V)\), and for \(W\ne0\) there are \((q-1)^2\) choices, followed by removal of the zero vector.</p>
+<p>The isometry group is transitive on these vectors. Given an isotropic \(a\ne0\), choose \(b\) with \(B(a,b)=1\) and replace it by \(b-Q(b)a/2\), making it isotropic. The orthogonal complement of this hyperbolic pair has dimension one and square nonzero norm: comparison of Gram determinants with \(\det\operatorname{diag}(1,-1,1)=-1\) proves this. It can therefore be scaled to norm one. All resulting bases have the same Gram matrix, so an isometry carries any specified first vector to any other.</p>
+<p>The stabilizer of the first vector has order \(2q\). In a basis \((a,b,c)\) with \(B(a,b)=1\), \(Q(c)=1\), an isometry fixing \(a\) has</p>
+\[
+ c\longmapsto t a+\epsilon c,\qquad
+ b\longmapsto-\frac{t^2}{2}a+b-\epsilon t c,
+ \quad t\in\mathbb F_q,\quad\epsilon\in\{1,-1\}.
+\]
+<p>These are all possibilities by the Gram equations. Hence the full group has order \(2q(q^2-1)\). The isotropic vectors span the three-dimensional space, as witnessed by \((1,1,0),(1,-1,0),(0,1,1)\).</p>
+
+<h3 id="orthogonal-orbit-identity">The explicit orbit-product identity</h3>
+<p>In independent coordinates put</p>
+\[
+ H_i=x_1^{q^i+1}-x_2^{q^i+1}+x_3^{q^i+1},\qquad
+ D=H_1-Q^m,
+ \qquad V_0=\frac{H_2-Q^{(q^2+1)/2}}D.
+\]
+<p>The polynomial \(D\) is, up to a nonzero scalar, the product of one linear form \(B(a,x)\) for each isotropic line. Indeed \(x_1-x_2\) divides \(D\); orthogonal transitivity then supplies all \(q+1\) distinct linear divisors. The polynomial is nonzero and has degree \(q+1\): for example its mixed term \(x_1^{q-1}x_2^2\) has nonzero coefficient \(m\). Thus those divisors exhaust its degree.</p>
+<p>Set \(Z=X^{q-1}\), and apply the \(\mathbb F_q\)-algebra homomorphism \(\Phi(x_i)=x_iZ-x_i^q\). Grouping scalar multiples of each isotropic linear form gives</p>
+\[
+ \prod_{\substack{a\in\mathbb F_q^3\setminus\{0\}\\Q(a)=0}}
+                  (X-B(a,x))=\frac{\Phi(D)}D.
+\]
+<p>The scalar multiplying the product for \(D\) cancels from this quotient. Direct expansion gives</p>
+\[
+ \Phi(Q)=QZ^2-2H_1Z+Q^q,
+ \qquad
+ \Phi(H_1)=H_1Z^{q+1}-Q^qZ^q-H_2Z+H_1^q.
+\]
+<p>Also</p>
+\[
+ F_s(0,Z)=s^m(Z-s^r)^{q+1}
+ =s^mZ^{q+1}-s^qZ^q-s^{(q^2+1)/2}Z+s^{qm}.
+\]
+<p>Substituting \(Q=s\), \(D=u\), and \(V_0=v\) into \(\Phi(D)=\Phi(H_1)-\Phi(Q)^m\) now yields exactly</p>
+\[
+                       \frac{\Phi(D)}D=G_{s,u,v}(X).
+\]
+
+<h3 id="orthogonal-fixed-level-proof">The splitting field at every fixed quadratic level</h3>
+<div class="proof"><p><em>Proof of the theorem.</em> Put \(C=k\mathbb F_q\), and let \(E\) be the function field of \(Q=s\) over \(C\). This quadric is geometrically integral for every \(s\): a nontrivial factorization would express its rank-three homogeneous quadratic part as a product of two linear forms, whose rank is at most two. In fact \(E=C(U,W)\), since \(V=(s-W^2)/U\), so it is a rational and regular function field. The product of distinct linear forms \(D\) does not vanish identically on this quadric, since the irreducible quadratic \(Q-s\) cannot divide that product.</p>
+<p>The orbit identity shows that the \(q^2-1\) linear forms \(B(a,x)\) are roots of a monic polynomial over \(C(D,V_0)\). They are distinct in \(E\), since a nonzero linear polynomial cannot vanish on \(Q=s\). They span the coordinate functions, so \(E/C(D,V_0)\) is finite. Since \(E\) has transcendence degree two, \(D,V_0\) are independent. We can identify them with \(u,v\).</p>
+<p>These roots generate \(E\) over \(k(u,v)\): they recover the three coordinates, and ratios of the scalar multiples of any nonzero root recover \(\mathbb F_q\). Thus \(E\) is precisely the splitting field, and the polynomial is separable.</p>
+<p>Every \(C(u,v)\)-automorphism preserves the \(\mathbb F_q\)-span of the roots, so acts by an invertible matrix \(A\) over \(\mathbb F_q\) on the coordinates. For \(s\ne0\), the polynomial \(Q(Ax)-Q(x)\) vanishes on \(Q-s\). Degree comparison and then comparison of constant terms make it zero, so \(A\) is an isometry. For \(s=0\), one initially obtains only \(Q(Ax)=\lambda Q(x)\), with \(\lambda\in\mathbb F_q^\times\). But on this cone \(D=H_1\), and the same matrix equation gives \(H_1(Ax)=\lambda H_1(x)\). Since \(D\ne0\) and is fixed, \(\lambda=1\). This step excludes extra similitudes at the zero quadratic level.</p>
+<p>Conversely, every orthogonal matrix fixes \(Q,H_1,H_2\), since its entries lie in \(\mathbb F_q\), and hence fixes \(D,V_0\). The exact group over \(C(u,v)\) is therefore \(\mathrm O_3(q)\). Its transitive action on the roots proves irreducibility, and the same argument over algebraically closed constants proves geometric irreducibility. Every constant automorphism extends by fixing the coordinate functions, giving the claimed semidirect product. Regularity of \(E/C\) proves the exact constant field.</p>
+<p>The roots of \(P\) are the \((q-1)\)st powers of these linear forms, indexed by the \(q+1\) isotropic lines. The projective kernel is \(\{I,-I\}\). One can verify both this and the projective group without a classification theorem: in the coordinates \(Q=UV+W^2\), the conic parametrization is \([a:b]\mapsto[a^2:-b^2:ab]\). The symmetric-square action of a matrix in \(\mathrm{GL}_2(q)\), divided by its determinant, preserves this quadratic form. Its scalar kernel gives a faithful \(\mathrm{PGL}_2(q)\) action, of order \(q(q^2-1)\). The two scalar isometries already give an upper bound of that same order for the projective image. The embedded subgroup attains this bound, proving simultaneously that it is the full image and that the kernel consists exactly of those two scalars.</p>
+<p>The parametrization is defined over \(\mathbb F_p\), so constant descent gives the usual relative semilinear action on \(\mathbb P^1(\mathbb F_q)\). That action is faithful: fixing \(0,1,\infty\) removes the projective-linear part, and then fixing every element of \(\mathbb F_q\) removes the field automorphism. Thus the entire arithmetic projective kernel remains \(\{I,-I\}\), and the projective constant field is still \(C\). The central decomposition \(\mathrm O_3(q)=\{I,-I\}\times\mathrm{SO}_3(q)\), with the preceding symmetric-square realization of \(\mathrm{SO}_3(q)\), gives the stated abstract direct product. &#9633;</p></div>
+
+<h3 id="orthogonal-zero-product-boundary">The complete zero orbit-product boundary</h3>
+<p>Now specialize \(u=0\), keep \(v\) transcendental, and retain every fixed \(s\in k\). Put \(b=s^{(q-1)/2}\) and \(w=v-b^q\). Differentiating the divided difference at zero, using \(2m=q+1=1\) in characteristic \(p\), gives the exact factorizations</p>
+\[
+ P_{s,0,v}(Z)=Z\bigl(Z(Z-b)^{q-1}-w\bigr),
+\]
+\[
+ G_{s,0,v}(X)=X^{q-1}
+                     \bigl((X^q-bX)^{q-1}-w\bigr).
+\]
+<p>The two residual factors are irreducible, of degrees \(q\) and \(q(q-1)\), because they are nonconstant polynomials minus an independent parameter. These are the complete factorizations, with the displayed zero-root multiplicities.</p>
+<p>If \(s\ne0\), both residual factors are separable. Let \(\delta^2=s\), \(C_0=k\mathbb F_q\), and \(C_1=C_0(\delta)\). The vector residual has splitting field</p>
+\[
+ C_1(Y),\qquad w=b^q(Y^q-Y)^{q-1},
+\]
+<p>with roots \(\delta(aY+c)\), \(a\in\mathbb F_q^\times\), \(c\in\mathbb F_q\). The affine transformations of \(Y\) give the full geometric group \(\mathrm{AGL}_1(q)\), acting regularly on these \(q(q-1)\) roots. They attain the rational-map degree \(q(q-1)\). Root differences recover \(\delta\), ratios recover \(\mathbb F_q\), and one root recovers \(Y\), so the displayed field is exact. Its arithmetic group and constants are</p>
+\[
+ \mathrm{AGL}_1(q)\rtimes\operatorname{Gal}(C_1/k),
+                       \qquad C_1.
+\]
+<p>Here the constant group acts on affine matrices through its restriction to \(\mathbb F_q\), using the lift fixing \(Y\). If \(\gamma(\delta)=\chi_\gamma\delta\), its root-label action is \((a,c)\mapsto(\chi_\gamma\gamma(a),\chi_\gamma\gamma(c))\), so the possible quadratic constant action has not been omitted.</p>
+<p>The projective residual has roots \(b(Y+c)^{q-1}\), \(c\in\mathbb F_q\). The affine group acts faithfully on this set. Its exact splitting field is \(C_0(Y)\), with geometric and arithmetic groups</p>
+\[
+ \mathrm{AGL}_1(q),\qquad
+ \mathrm{AGL}_1(q)\rtimes\operatorname{Gal}(C_0/k),
+\]
+<p>and exact constants \(C_0\). Indeed raising to the \((q-1)\)st power removes the sign of \(\delta\); the only additional arithmetic kernel is \(\operatorname{Gal}(C_1/C_0)\). Thus the boundary, unlike the independent-\(u\) family, can lose a quadratic constant extension on projectivizing.</p>
+<p>If \(s=0\), the residual factors are \(Z^q-v\) and \(X^{q(q-1)}-v\), irreducible with inseparability degree \(q\). The projective residual has one distinct root, trivial automorphism group, and constants \(k\). The vector residual has \(q-1\) distinct roots, automorphism group \(\mathbb F_q^\times\rtimes\operatorname{Gal}(k\mathbb F_q/k)\), and constants \(k\mathbb F_q\), using the rational splitting field \(k\mathbb F_q(z)\) with \(v=z^{q(q-1)}\). These last splitting extensions are inseparable, so the statements concern automorphisms on distinct roots.</p>
+
+<h3 id="orthogonal-small-example">The first example</h3>
+<p>In characteristic three the formulas reduce to</p>
+\[
+ P_{s,u,v}(Z)=Z^4+sZ^3+(s^2-u)Z^2+(s^3-v)Z+u^2,
+\]
+\[
+ G_{s,u,v}(X)=X^8+sX^6+(s^2-u)X^4+(s^3-v)X^2+u^2.
+\]
+<p>For every fixed \(s\), their geometric groups are \(S_4\) and \(C_2\times S_4\). Over any characteristic-three coefficient field these are also the arithmetic groups, with no constant extension. At \(u=0,s\ne0\), both residual geometric groups are \(S_3\). The projective arithmetic group is \(S_3\), whereas the vector arithmetic group is \(S_3\times\operatorname{Gal}(k(\sqrt{s})/k)\), with constants \(k(\sqrt{s})\).</p>
+
+<h3 id="orthogonal-source">Primary source and attribution</h3>
+<p>G. Kemper and E. Mattig, <em>Generic Polynomials with Few Parameters</em>, Journal of Symbolic Computation <strong>30</strong> (2000), 843–857, Proposition 16; <a href="https://doi.org/10.1006/jsco.1999.0385">DOI 10.1006/jsco.1999.0385</a>, <a href="https://www.math.cit.tum.de/fileadmin/w00ccg/algebra/people/kemper/kem.generic_few.pdf">author manuscript</a>, printed pp.11–12. The explicit polynomial and its invariant-theoretic origin are from that proposition. The fixed-quadratic-level proof, zero-level similitude check, semilinear constant fields, projective quotient, and zero orbit-product boundary are supplied above as complete deductions. No historical-priority claim is made.</p>

@@ -1,0 +1,87 @@
+<h2 id="order-ideal-partition-polynomials">Order-ideal partition polynomials</h2>
+<p>Let \(P\) be a finite poset, let \(\mathcal J(P)\) be its order ideals, and give every element an independent activity \(z_v\). Define
+\[
+ J_P(T;\mathbf z)=\sum_{I\in\mathcal J(P)}z_I T^{|I|},
+ \qquad z_I=\prod_{v\in I}z_v.
+\]
+At equal activities this is the rank-generating polynomial of the distributive lattice \(\mathcal J(P)\). The multivariate polynomial also enumerates the vertices of the order polytope of the dual poset: Stanley's Corollary 1.3 identifies those vertices with characteristic functions of order ideals. This polynomial is different from the order polynomial that counts order-preserving maps to a chain.</p>
+
+<h3 id="order-ideal-complete-factorization">Complete factorization and symmetric groups over every field</h3>
+<p><strong>Theorem.</strong> Let \(k\) be any field. If \(P\) has connected components \(P_1,\ldots,P_s\), where connectedness means connectedness of its undirected Hasse diagram, then
+\[
+ J_P(T;\mathbf z)=\prod_{j=1}^s J_{P_j}(T;\mathbf z_{P_j})
+\]
+is its complete irreducible factorization over \(k(\mathbf z)\). Each nonempty connected component of size \(n_j\) contributes a separable factor of degree \(n_j\), with arithmetic and geometric Galois group \(S_{n_j}\). The joint splitting group is \(\prod_jS_{n_j}\), and the exact constant field is \(k\). The empty poset gives the unit polynomial; a one-element component gives \(1+z_vT\).</p>
+
+<p><em>Multivariate irreducibility.</em> Put \(F_P(\mathbf z)=J_P(1;\mathbf z)\). Its constant coefficient and the coefficient of \(z_P\) are both one, and it is multiaffine. If \(F_P=AB\), normalize \(A(0)=B(0)=1\). Degree in each individual variable shows that the variables split into disjoint sets \(U,W\), used respectively by \(A,B\). Specialization to zero in the other set gives
+\[
+ A=F_P(\mathbf z_U,0),\qquad B=F_P(0,\mathbf z_W).
+\]
+The monomial \(z_P\) forces both \(z_U\) and \(z_W\) to occur. Thus both \(U\) and \(W\) are order ideals. Complementary order ideals have no comparable pair crossing the partition, so a nontrivial factorization disconnects \(P\). Conversely, ideals in a disjoint union are arbitrary unions of component ideals. This proves the complete multivariate factorization over every field and over its algebraic closure.</p>
+<p>The substitution \(z_v\mapsto z_vT\) is an automorphism after inverting \(T\). Consequently a connected \(F_P\) remains irreducible in \(k[T,T^{-1},\mathbf z]\). Since \(J_P(0;\mathbf z)=1\), there is no missing factor supported on \(T=0\). Gauss's lemma proves the asserted irreducibility over \(k(\mathbf z)\). The coefficient of \(T\) is \(\sum_{v\text{ minimal}}z_v\ne0\), so this irreducible polynomial is separable in every characteristic.</p>
+
+<p><em>An extremal deletion lemma.</em> Every connected finite poset with at least two elements has a minimal or maximal element whose deletion leaves the poset connected. To prove this, orient its Hasse diagram upward. If its underlying graph has no cut vertex, any source or sink works. Otherwise choose an end block of the block-cut tree. It has only one possible cut vertex \(a\). The acyclic orientation on this block has a source and a sink, and they cannot both consist only of \(a\). Choose an extremal vertex \(v\ne a\). It has no neighbor outside the block, so it is a global source or sink; it is not a cut vertex. Deleting it leaves the Hasse graph connected. Any cover edges added on passing to the induced subposet preserve that connectedness.</p>
+
+<p><em>Group induction.</em> We induct on \(n=|P|\). The case \(n=1\) is immediate. Choose \(v\) from the lemma. If \(v\) is maximal, setting \(z_v=0\) deletes precisely those ideals that contain \(v\), giving \(J_{P-v}\). The monic reciprocal polynomial has the degree-preserving specialization
+\[
+ X^nJ_P(1/X;\mathbf z)\big|_{z_v=0}
+ =X\,X^{n-1}J_{P-v}(1/X;\mathbf z).
+\]
+It is separable: its residual roots are distinct and nonzero, and its added root is zero. Thus specialization embeds \(S_{n-1}\) fixing one root into the generic group.</p>
+<p>If \(v\) is minimal, an ideal containing \(v\) is uniquely \(\{v\}\cup I\) for an ideal \(I\) of \(P-v\). Hence
+\[
+ J_P=A+z_vT J_{P-v},\qquad
+ A=J_{P\setminus\uparrow v}.
+\]
+Write \(s=1/z_v\) and \(z_{P-v}=\prod_{w\ne v}z_w\). The monic normalization has integral coefficients at \(s=0\) and specializes as
+\[
+ \frac{J_P}{z_P}
+ =\frac{sA+T J_{P-v}}{z_{P-v}}
+ \longmapsto \frac{T J_{P-v}}{z_{P-v}}.
+\]
+This is again separable of degree \(n\), and supplies \(S_{n-1}\) fixing one root. Irreducibility makes the generic group transitive. Its point stabilizer contains \(S_{n-1}\), so its order is at least \(n(n-1)!=n!\); therefore it is \(S_n\). The proof applies over \(k\) and over \(\overline k\), proving equality of arithmetic and geometric groups and regularity. Components use disjoint independent activities, so their regular splitting covers are linearly disjoint and give the displayed direct product.</p>
+
+<h3 id="order-ideal-all-rational-substitutions">Every separable rational substitution, including wild characteristic</h3>
+<p><strong>Theorem.</strong> Let \(P\) be nonempty and connected with \(n\) elements, let \(k\) be any field, and let \(R=A/B\in k(X)\) be a nonconstant separable rational function, written with coprime numerator and denominator. Put \(d=\max(\deg A,\deg B)\). Let \(\Omega/k(t)\) be the splitting field of \(A(X)-tB(X)\), and write
+\[
+ G=\operatorname{Gal}(\Omega/k(t)),\quad
+ C=\Omega\cap\overline k,\quad
+ H=\operatorname{Gal}(\Omega/C(t)),\quad
+ \chi:G\twoheadrightarrow\Gamma=\operatorname{Gal}(C/k).
+\]
+Then
+\[
+ Q_{P,R}(X)=B(X)^nJ_P(R(X);\mathbf z)
+\]
+is geometrically irreducible and separable of degree \(nd\). Its geometric group is \(H\wr S_n\), its exact constant field is \(C\), and its arithmetic group is
+\[
+ \left\{((g_1,\ldots,g_n),\sigma)\in G^n\rtimes S_n:
+       \chi(g_1)=\cdots=\chi(g_n)\right\}.
+\tag{OI1}
+\]
+No splitting of \(G\to\Gamma\) is assumed. For disconnected \(P\), take the product of the connected geometric wreath groups; in (OI1) restrict \(\sigma\) to the product of the component symmetric groups and retain a single common constant restriction across all \(|P|\) blocks.</p>
+
+<p><em>Degree and the block stabilizer.</em> The top coefficient of \(Q_{P,R}\) is a nonzero scalar times \(z_P\), \(1\), or \(J_P(c;\mathbf z)\), according as \(\deg A&gt;\deg B\), \(\deg A&lt;\deg B\), or their degrees agree with ratio of leading coefficients \(c\). Thus the degree is \(nd\). At a zero of \(B\), the surviving expression is \(z_PA^n\), so there is no denominator factor. For one outer root \(\beta\), the formula linear in a minimal activity gives
+\[
+ k(\mathbf z,\beta)\cong k(\beta)(z_w:w\ne v),
+ \qquad z_v=-\frac{J_{P\setminus\uparrow v}(\beta)}{\beta J_{P-v}(\beta)}.
+\]
+The denominator is nonzero at the generic point, by irreducibility. The variables on the right are independent. This purely transcendental base change preserves the entire inner splitting extension. Consequently the stabilizer of one block of roots maps onto \(G\), and geometrically onto \(H\).</p>
+
+<p><em>Finite nonzero branch values.</em> Work first over algebraically closed constants. For every \(c\ne0\), the divisor
+\[
+ D_c:\quad J_P(c;\mathbf z)=0
+\]
+is prime by the variable scaling \(z_v\mapsto cz_v\). Distinct \(c\)'s give distinct divisors: the constant term is one and the coefficient of every minimal-element activity is \(c\). The leading coefficient \(z_P\) is a unit at \(D_c\). The outer discriminant is nonzero and homogeneous of total degree \(n(n-1)\) in the activities, because scaling all activities scales every root inversely. A nonhomogeneous irreducible polynomial with constant term one cannot divide a homogeneous polynomial. Therefore the discriminant is also a unit at \(D_c\). In the unramified outer splitting extension, exactly one root satisfies \(v(\beta_i-c)=1\), and all other roots are distinct and avoid the finite branch values of \(R\). No root approaches infinity.</p>
+
+<p><em>The branch values zero and infinity.</em> Choose any minimal element \(v\). At \(s=1/z_v=0\), the monic polynomial above has reduction \(T J_{P-v}/z_{P-v}\). The polynomial for \(P-v\), whether connected or not, is separable, and all its roots are nonzero. Its factors have disjoint generic root sets since they use disjoint activities. The simple root zero therefore lifts to exactly one outer root with valuation one; the others are units. The valuation is exactly one because the constant term is \(s/z_{P-v}\).</p>
+<p>Likewise, choose any maximal element \(w\) and set \(z_w=0\) in the monic reciprocal polynomial. Its reduction is \(XJ_{P-w}^*(X)\), separable with a simple zero. Its constant coefficient \(z_P\) vanishes to order one, so exactly one reciprocal root has valuation one, or equivalently exactly one original root has valuation minus one. All remaining roots are units. At either boundary, every other root avoids all prescribed finite branch values: evaluation of the residual order-ideal polynomial at a fixed nonzero constant is a nonzero polynomial in the remaining independent activities.</p>
+
+<p><em>Why wild inertia is preserved.</em> Each preceding divisor is unramified in the outer splitting extension and makes \(\beta_i-c\), or \(1/\beta_i\) at infinity, a uniformizer. Pass to an algebraically closed residue field \(\overline\kappa\) and complete. A uniformizer of valuation one identifies the completed field with \(\overline\kappa((t-c))\), or with \(\overline\kappa((1/t))\). The original local Galois extension over algebraically closed constants has the form \(\overline k((u))/\overline k((h(u)))\). Extending its coefficient field to \(\overline\kappa\) preserves its degree, equal to \(\operatorname{ord}_u h\), and all of its inertia automorphisms. This works for tame and wild extensions. Hence the full inertia group at the corresponding branch value of \(R\) acts on one block and fixes all others.</p>
+
+<p><em>Completion of the group proof.</em> The compositional action gives the upper bound \(H\wr S_n\), with quotient \(S_n\). In the full group, let \(N_i\) be the subgroup supported only on block \(i\), viewed inside \(H\). Surjectivity of its block stabilizer makes \(N_i\) normal in \(H\). Moving the isolated inertia groups to block \(i\) shows that \(N_i\) contains the normal closure of all branch inertia groups of \(R\), including infinity. Their quotient would be an everywhere unramified finite cover of \(\mathbb P^1\). Riemann–Hurwitz rules out any such cover of degree greater than one, in every characteristic. Thus \(N_i=H\), so the whole base group \(H^n\) is present and the geometric group is exactly \(H\wr S_n\). It is transitive and the inner map is separable, proving geometric irreducibility and separability.</p>
+<p>The single-root field identity preserves the arithmetic inner extension and its constants \(C\). Choose block identifications agreeing on \(C\). Every arithmetic automorphism has the same restriction to these common constants, giving the upper bound (OI1). The already attained geometric order \(|H|^n n!\), together with the embedded constant field \(C\), attains the order \(|H|^n n![C:k]\) of that upper bound. This proves the arithmetic formula and excludes further constants. The same independent-variable argument gives the disconnected statement, with one shared constant quotient.</p>
+
+<h3 id="order-ideal-powers-and-limits">Powers, examples, and precise limits</h3>
+<p>For \(R=X^d\), with \(d\) prime to the characteristic, the geometric group is \(C_d\wr S_n\) and the exact constants are \(k(\mu_d)\). Its arithmetic action uses one common cyclotomic multiplier in every block and every component. For a chain, the polynomial is \(1+z_1T+z_1z_2T^2+\cdots+z_1\cdots z_nT^n\); its coefficients are independent monomial coordinates, visibly giving the generic symmetric group. For an antichain it is \(\prod_v(1+z_vT)\), agreeing with the component theorem. Equal-activity numerical specializations are not covered by the generic group assertion: a chain with all activities one has cyclotomic roots.</p>
+<p><strong>Source and attribution.</strong> R. P. Stanley, <a href="https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf"><em>Two Poset Polytopes</em></a>, <em>Discrete &amp; Computational Geometry</em> 1 (1986), 9–23, Definition 1.1 and Corollary 1.3, DOI <a href="https://doi.org/10.1007/BF02187680">10.1007/BF02187680</a>, supplies the order-polytope construction and its vertex interpretation. The independent-activity arithmetic theorems are proved here. Their derivation uses the standard specialization theorem for a monic polynomial with separable reduction and the standard compositional wreath embedding. No historical-priority claim is made.</p>
