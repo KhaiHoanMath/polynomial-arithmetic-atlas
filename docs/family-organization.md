@@ -5,12 +5,13 @@ Report chronology belongs in the source correspondence and review history.
 
 ## Browsing hierarchy
 
-The catalogue opens with mathematical subjects. Within a subject, a reader
-chooses a group of related families, then an exact scope. Each closed scope
+The catalogue opens with compact mathematical subject blocks. Within a subject,
+a reader chooses a group of related families, then an exact scope. Each closed scope
 shows its title and the separate irreducibility and Galois statuses. Its full
 definition, statement, attribution and proof links remain inside the disclosure.
-The directory and highlights use the same subject structure; highlights are
-grouped by their actual polynomial family, with scope type as a secondary filter.
+The directory and highlights use the same subject structure. Related-family
+headings organize the highlights, and each expandable family shows its selected
+theorem titles before the detailed statements. Scope type is a secondary filter.
 
 Native `details` and `summary` elements keep the hierarchy usable without
 JavaScript. Search and filters expose matching ancestors. A direct scope or
@@ -42,14 +43,18 @@ The highlight registry accepts exactly four categories:
 
 | Category | Requirement |
 |---|---|
-| `whole-family` | The stated question is settled throughout the specified family. |
+| `whole-family` | Irreducibility or factorization and the exact Galois group are settled throughout the specified family. |
 | `finite-exceptions` | The theorem is uniform outside an explicitly described finite exceptional set, whose factorization or status is supplied. |
 | `uniform-classification` | The whole stated coefficient region or parameter class has an exact classification, including reducible, degenerate, and unit cases. |
 | `major-subfamily` | The scope is a substantial uniform subfamily with a clear mathematical reason for separate treatment. |
 
-Eligibility concerns the question actually settled. Complete irreducibility
-does not require a complete Galois theorem, and does not promote the Galois
-status. Each card states those conclusions separately.
+Selection requires a complete irreducibility or factorization classification
+and an exact Galois-group answer throughout the scope displayed on the card.
+An irreducibility theorem whose group classification remains partial belongs
+on its family page. A broad, fully determined subfamily can be selected when
+its restriction is visible in the title and scope; for example, all prime
+degrees do not imply an all-degree classification. Each card states
+factorization and Galois conclusions separately.
 
 Small finite examples, isolated certificates, narrow exceptional subfamilies,
 partial bounds, and provisional claims stay on their family pages. Being
@@ -60,8 +65,9 @@ selection rule. The list does not establish historical priority.
 ## Overviews and proof editions
 
 `content/family-collections.json` gives the topic, descriptive heading and
-ordered members of each overview. A guide outside these lists remains directly
-accessible in the directory. The builder rejects unknown or repeated members.
+ordered members of each overview. Every polynomial family must have exactly
+one collection home; shared methods and source guides are separate. The builder
+rejects missing, unknown or repeated members.
 Search includes the names and record titles of all members. The family page
 returns to its section of the overview.
 
@@ -91,7 +97,11 @@ lists dependencies and exceptions.
 `family-organization-q.json`, `family-organization-groups.json`,
 `family-organization-classifications.json` and
 `family-organization-actions.json`, together with
-`family-organization-ii.json` and `family-organization-20261213.json`, define family ownership and shared
+`family-organization-ii.json`, `family-organization-20261213.json`,
+`family-organization-galois-completion.json`,
+`family-organization-omitted-20261213.json`,
+`family-organization-galois-continuation.json` and
+`family-organization-classical-omissions-20261213.json`, define family ownership and shared
 methods.
 Records with the same family ID are merged. Each family may declare:
 

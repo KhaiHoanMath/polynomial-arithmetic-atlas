@@ -18,6 +18,9 @@ their coefficient fields, exceptional cases and source attribution.
 | [Galois review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/group-audit.html) | The historical unresolved-group inventory compared with the current catalogue. |
 | [Methods](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html) | Proof techniques, dependencies and attributed constructions. |
 
+The directory starts with compact subject blocks. Related-family groups lead
+to individual guides and exact scopes. The results overview follows the same
+organization and shows theorem titles before the detailed statements.
 Search opens the matching subject and family. Direct links to a scope open its
 containing sections. Native disclosure controls also work without JavaScript.
 Family guides remain the canonical place for full statements, smaller cases
@@ -49,10 +52,12 @@ and [Galois Volume III](literature/reviews/2026-12-13-galois-iii.md).
 | [Tutte](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/tutte.html) | Uniform-matroid coordinate powers, including corank-one compatibility and rank-one factorization. Earlier seed theorems and the stronger all-thickness cycle theorem retain their attribution and scope. |
 | Jones, Stern, Perron, Carlitz and Yamamura | Further exact actions and factorizations. Small fixed indices and finite seed lists stay on their family guides. |
 
-The highlight list selects complete answers to a stated question. Complete
-irreducibility alone does not promote an undetermined Galois group. A finite
-calculation, partial bound or small seed list is not selected merely because
-it has a `Proved` label. The list makes no claim of historical priority.
+The highlight list selects complete irreducibility or factorization and exact
+Galois-group answers in their displayed scopes. Partial group results and
+irreducibility-only results remain on family pages. Substantial fully solved
+subfamilies may be selected with their restrictions visible; isolated examples,
+bounded calculations and small seed lists do not qualify. The list makes no
+claim of historical priority.
 
 ## Omitted-family review · 13 December 2026
 
@@ -70,6 +75,12 @@ and [seven exact certificate suites](scripts/omitted_families/) retain the full
 arguments and finite checks. The all-degree Daubechies Galois question remains
 explicitly partial; generic coefficient-field results keep their stated scope.
 
+The [family curation review](literature/reviews/2026-12-13-family-curation.md)
+records the subject groups, highlight selection and separation of the remaining
+mixed-family chapters. The [mathematical scope review](literature/reviews/2026-12-13-family-reorganization-math.md)
+checks the attached addition's proof dependencies, makes the standalone notes'
+definitions and hypotheses explicit, and records the verification evidence.
+
 ## Classical omissions and transform towers · 13 December 2026
 
 The [continuation review](literature/reviews/2026-12-13-classical-omissions.md)
@@ -81,7 +92,7 @@ in its natural independent-set, forest-component and reliability variables.
 The existing Frobenius group-determinant record now covers every field,
 including modular characteristic and exact constant-field descent.
 
-The catalogue now has 778 records, 283 family guides and 920 proof chapters.
+The family directory integrates these additions with the existing catalogue.
 The [scope manifest](content/named-updates/2026-12-13-classical-omissions/scope-manifest.json)
 separates coefficient fields and boundary cases. The
 [nine new exact suites](scripts/classical_omissions/) supplement the complete

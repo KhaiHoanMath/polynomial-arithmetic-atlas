@@ -45,6 +45,24 @@ function sourceText(cell){
  return copy.textContent;
 }
 
+test('shared status-filter URLs expose their controls while ordinary family searches stay compact',()=>{
+ const advanced=form.querySelector('.named-more-filters');
+ for(const name of ['irr','gal'])assert.equal(form.elements.namedItem(name).closest('.named-more-filters'),advanced);
+ assert.equal(advanced.open,true,'initial irreducibility and Galois filters from the URL are visible');
+ const previous=w.location.href;
+ advanced.open=false;
+ w.history.replaceState(null,'','named-polynomials.html?q=Hahn&family=hahn');
+ w.dispatchEvent(new w.PopStateEvent('popstate'));
+ assert.equal(form.elements.namedItem('q').value,'Hahn');
+ assert.equal(form.elements.namedItem('family').value,'hahn');
+ assert.equal(advanced.open,false,'a family/name search needs no hidden status controls');
+ w.history.replaceState(null,'',previous);
+ w.dispatchEvent(new w.PopStateEvent('popstate'));
+ assert.equal(form.elements.namedItem('irr').value,'Proved');
+ assert.equal(form.elements.namedItem('gal').value,'Open');
+ assert.equal(advanced.open,true,'returning to a shared status query reveals both selectors');
+});
+
 test('both result indexes filter by family and retain independent catalogue filters',async()=>{
  const page=new JSDOM(await readFile(new URL('dist/named-polynomials/contributions.html',base),'utf8'),{runScripts:'outside-only'});
  try{
@@ -54,8 +72,8 @@ test('both result indexes filter by family and retain independent catalogue filt
    const input=index.querySelector('[data-highlight-search] input');
    const find=value=>{input.value=value;input.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));};
    const ids=()=>[...index.querySelectorAll('[data-highlight-id]:not([hidden])')].map(a=>a.dataset.highlightId);
-   find('Iliev Xu');
-   assert.ok(ids().includes('iliev-xu-hahn-all-triples'));
+   find('Daubechies');
+   assert.ok(ids().includes('omitted-daubechies-prime-degrees-20261213'));
    assert.ok(ids().length<highlights.length);
    find('empty lookup 12345');
    assert.equal(ids().length,0);
@@ -67,6 +85,15 @@ test('both result indexes filter by family and retain independent catalogue filt
   }
   assert.equal(form.elements.namedItem('gal').value,'Open');
  }finally{page.window.close();}
+});
+
+test('a retired first-glance result keeps a direct route to its retained family scope',()=>{
+ const retired=d.getElementById('result-iliev-xu-hahn-all-triples');
+ assert.ok(retired,'the old public result anchor survives curation');
+ assert.equal(retired.hasAttribute('data-highlight-id'),false,'the unresolved broader claim is not a selected result');
+ const target=new URL(retired.dataset.movedProof,w.location.href);
+ assert.ok(target.pathname.endsWith('/named-polynomials/families/hahn.html'));
+ assert.equal(target.hash,'#scope-iliev-xu-hahn-all-parameters');
 });
 
 test('Borisov quotient is a display fraction and the indices are mathematical subscripts',()=>{
@@ -131,22 +158,14 @@ test('new results group the curated registry by mathematics and then by family',
  assert.equal(rendered.size,highlights.length);
 });
 
-test('highlight eligibility is independent of a complete Galois determination',()=>{
+test('the first-glance selection excludes partial classifications while retaining their family records',()=>{
  const selected=new Map(highlights.map(h=>[h.id,h]));
- for(const [highlight,entry] of [
-  ['factorial-multisections-all-coefficients','factorial-multisections-all-residues'],
-  ['ihara-whole-polynomial-classification','ihara-zeta-reciprocal-and-hashimoto-polynomial']
- ]){
-  assert.equal(selected.get(highlight)?.category,'whole-family',highlight+' is a complete irreducibility theorem');
-  assert.equal(d.getElementById('item-'+entry).dataset.irr,'Proved');
-  assert.equal(d.getElementById('item-'+entry).dataset.gal,'Partial',entry+' keeps the independently partial group determination');
- }
- assert.equal(selected.get('gould-hopper-unrestricted-irreducibility')?.category,'whole-family');
- assert.equal(selected.get('laguerre-integral-uniform-band')?.category,'uniform-classification');
- assert.equal(selected.get('gegenbauer-half-integral-band')?.category,'uniform-classification');
- assert.equal(selected.get('shifted-factorial-finite-exceptions')?.category,'finite-exceptions');
- assert.equal(selected.get('lommel-three-classical-orders')?.category,'major-subfamily');
  const entryIds=new Set(highlights.flatMap(h=>h.entryIds));
+ for(const id of ['factorial-multisections-all-residues','ihara-zeta-reciprocal-and-hashimoto-polynomial']){
+  assert.ok(!entryIds.has(id),'an undetermined general Galois action stays outside the first-glance selection: '+id);
+  assert.equal(d.getElementById('item-'+id).dataset.irr,'Proved',id+' retains its proved irreducibility/factorization');
+  assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id+' retains its independently partial group determination');
+ }
  for(const id of ['prime-degree-misiurewicz-uniform','gould-hopper-expanded-regions','gould-hopper-folded-three-four','factorial-trinomials-prime-index','truncated-binomial-sextic-arithmetic']){
   assert.ok(!entryIds.has(id),'provisional or superseded narrow record is not a separate highlight: '+id);
  }
@@ -172,6 +191,22 @@ test('the contributions page uses the same curated scopes and separate mathemati
 });
 
 test('catalogue and review status tables agree with every final scoped entry',async()=>{
+ const audit=JSON.parse(await readFile(new URL('.build/family-organization-audit.json',base),'utf8'));
+ const routes=new Map(audit.routes.map(route=>[route.source,route]));
+ const proofAnchors=new Map();
+ const assertProof=async(entry,chapter,section,selector,message)=>{
+  const source='named-polynomials/notes/'+chapter.slug+'.html';
+  const destination=routes.get(source+'#'+section.id)??{page:source,anchor:section.id};
+  const expected=new URL(destination.page+'#'+destination.anchor,new URL('.',w.location.href)).href;
+  assert.ok([...entry.querySelectorAll(selector)].some(link=>link.href===expected),message+' at its canonical destination');
+  if(!proofAnchors.has(destination.page)){
+   const page=await readFile(new URL('dist/'+destination.page,base),'utf8');
+   const counts=new Map();
+   for(const [,id] of page.matchAll(/\bid="([^"]+)"/g))counts.set(id,(counts.get(id)??0)+1);
+   proofAnchors.set(destination.page,counts);
+  }
+  assert.equal(proofAnchors.get(destination.page).get(destination.anchor),1,message+' reaches one existing proof anchor');
+ };
  const originalCatalogue=await readFile(new URL('publication/named-polynomials/012.html',base),'utf8');
  const originalIds=new Set([...originalCatalogue.matchAll(/id="item-([^"]+)"/g)].map(match=>match[1]));
  const latest=new Map(), additions=[];
@@ -184,7 +219,7 @@ test('catalogue and review status tables agree with every final scoped entry',as
     if(row.insertBefore&&!originalIds.has(row.id))additions.push(row.id);
     const entry=d.getElementById('item-'+row.id);
     assert.ok(entry,row.id+' is present');
-    for(const section of row.sections)assert.ok(entry.querySelector(`a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' retains the proof in '+chapter.slug);
+    for(const section of row.sections)await assertProof(entry,chapter,section,'a',row.id+' retains the proof in '+chapter.slug);
     latest.set(row.id,{chapter,row});
    }
   }
@@ -193,7 +228,7 @@ test('catalogue and review status tables agree with every final scoped entry',as
   const entry=d.getElementById('item-'+row.id);
   if(row.galoisStatus)assert.equal(entry.dataset.gal,row.galoisStatus,row.id);
   if(row.irreducibilityStatus)assert.equal(entry.dataset.irr,row.irreducibilityStatus,row.id);
-  for(const section of row.sections)assert.ok(entry.querySelector(`.named-proof-links a[href$="/${chapter.slug}.html#${section.id}"]`),row.id+' links its current proof');
+  for(const section of row.sections)await assertProof(entry,chapter,section,'.named-proof-links a',row.id+' links its current proof');
  }
  assert.equal(new Set(additions).size,additions.length);
  assert.equal(rows.length,650+additions.length,'the edition keeps all previous scopes and adds only new records');
@@ -427,7 +462,7 @@ test('power and signed-action theorems leave the unrestricted ranges distinct',(
  for(const id of ['wronskian-hermite-two-row-partitions','generalized-hermite-polynomials-painleve-iv-rectangles','jacobi-integral','zernike-radial-polynomials-at-integral-azimuthal-order','matching-polynomial-of-a-complete-bipartite-graph','rectangular-rook-polynomial','trinomial-odd-degree-level-exponent-criterion','necklace-integral-levels']){
   assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id);
  }
- assert.match(highlights.find(h=>h.id==='odd-degree-trinomial-powers').galois,/composite.*A_n/i);
+ assert.equal(highlights.some(h=>h.id==='odd-degree-trinomial-powers'),false,'a partial generic trinomial group result is retained only in the family catalogue');
  assert.equal(highlights.filter(h=>h.id==='ternary-necklace-smooth-classification').length,0);
  assert.equal(d.getElementById('result-ternary-necklace-smooth-classification').dataset.movedProof,'#result-necklace-odd-prime-power-groups');
 });
@@ -533,6 +568,29 @@ test('catalogue expansion, filtered counts and deep links work through every dis
  topic.open=false;jump.click();await tick();
  assert.equal(topic.open,true,'clicking the same hash opens a topic again');
  form.reset();await tick();
+});
+
+test('related result families share one visible collection and empty groups disappear from search',async()=>{
+ const data=JSON.parse(await readFile(new URL('content/family-collections.json',base),'utf8'));
+ const membership=new Map(data.flatMap(collection=>collection.members.map(id=>[id,collection.id])));
+ const area=d.getElementById('new-results');
+ assert.ok(area.querySelector('.family-subject-grid'));
+ for(const family of area.querySelectorAll('[data-result-family]')){
+  const collection=family.closest('[data-result-collection]');
+  assert.ok(collection,family.dataset.resultFamily+' is discoverable in a related-family group');
+  assert.equal(collection.dataset.resultCollection,membership.get(family.dataset.resultFamily)??family.dataset.resultFamily);
+  assert.ok(family.querySelector(':scope > summary .result-family-preview').textContent.trim());
+ }
+ const input=area.querySelector('[data-highlight-search] input');
+ input.value='Hahn';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ for(const collection of area.querySelectorAll('[data-result-collection]')){
+  const visible=collection.querySelectorAll('[data-result-family]:not([hidden])').length;
+  assert.equal(collection.hidden,visible===0);
+  const counter=collection.querySelector('[data-result-collection-count]');
+  if(counter)assert.equal(Number(counter.textContent),visible);
+ }
+ input.value='';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.ok([...area.querySelectorAll('[data-result-collection]')].every(collection=>!collection.hidden));
 });
 
 test('highlight scope filters expand matching families and preserve mathematical grouping',()=>{

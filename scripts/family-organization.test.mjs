@@ -153,11 +153,29 @@ test('every ordered TeX expression and original anchor survives in its owning in
   }
 });
 
-test('every moved anchor has one destination and one working legacy alias', () => {
+test('every moved anchor has one destination and one working legacy alias', async () => {
+  const collections=JSON.parse(await readFile(new URL('content/family-collections.json',root),'utf8'));
+  const collectionRoutes=new Set(),collectionRoots=new Map();
+  for(const collection of collections)for(const alias of collection.aliases??[]){
+    const former='named-polynomials/collections/'+alias+'.html';
+    const target='named-polynomials/collections/'+collection.id+'.html';
+    collectionRoots.set(former+'#',{page:target,href:collection.id+'.html'});
+    collectionRoutes.add(former+'#');
+    for(const id of collection.members)collectionRoutes.add(former+'#guide-'+id);
+  }
   const routes = new Map();
   for (const route of migration.audit.routes) {
     assert.ok(!routes.has(route.source), `Ambiguous old anchor ${route.source}`);
     routes.set(route.source, route);
+    if(route.anchor===''){
+      const rootRoute=collectionRoots.get(route.source);
+      assert.ok(rootRoute,'an empty fragment is a declared overview-page alias: '+route.source);
+      assert.equal(route.page,rootRoute.page);
+      assert.ok(migration.pageAnchors.has(route.page),'the canonical overview exists');
+      const former=await readFile(new URL(route.source.slice(0,-1),dist),'utf8');
+      assert.ok(former.includes('href="'+rootRoute.href+'"'),'the compatibility overview has a direct canonical link');
+      continue;
+    }
     assert.equal(migration.pageAnchors.get(route.page)?.get(route.anchor), 1, `Destination anchor is missing or duplicated: ${route.page}#${route.anchor}`);
     assert.equal(migration.aliases.get(route.source)?.length, 1, `Legacy alias is missing or duplicated: ${route.source}`);
     const target = new URL(migration.aliases.get(route.source)[0], origin + route.source.split('#')[0]);
@@ -177,7 +195,7 @@ test('every moved anchor has one destination and one working legacy alias', () =
   }
   const splitSources = new Set(migration.audit.sources.map(source => sourcePage(source.source)));
   const splitAliases = [...migration.aliases.keys()].filter(key => splitSources.has(key.split('#')[0]));
-  assert.equal(splitAliases.length + migration.audit.formerRoutes.length, routes.size, 'An untracked legacy alias was emitted for a split proof source');
+  assert.deepEqual(new Set(routes.keys()),new Set([...splitAliases,...migration.audit.formerRoutes,...collectionRoutes]),'every route belongs to a preserved proof, an explicitly retired result or a declared overview alias');
 });
 
 test('generated internal links go directly to moved proof sections', () => {
@@ -243,11 +261,41 @@ test('every family guide has one directory home and a return link to its overvie
     .flatMap(m=>[...m[0].matchAll(/href="families\/([^"]+)\.html"/g)].map(a=>a[1]));
   assert.equal(new Set(guides).size,guides.length);
   assert.equal(guides.length,migration.audit.families);
-  assert.equal(migration.audit.directoryItems,grouped.length+guides.length-members.size);
+  assert.equal(members.size,migration.audit.families,'every actual polynomial family belongs to one related-family collection');
+  assert.equal(migration.audit.directoryItems,grouped.length,'the directory contains related-family collections without loose family headings');
   assert.equal(migration.audit.collections,grouped.length);
   for(const id of members)assert.ok(guides.includes(id),id);
   const sitemap=await readFile(new URL('sitemap.xml',dist),'utf8');
   for(const c of grouped)assert.ok(sitemap.includes('/named-polynomials/collections/'+c.id+'.html</loc>'));
+});
+
+test('merged overview and retired highlight URLs still reach their canonical family scopes',async()=>{
+  const routeMap=new Map(migration.audit.routes.map(route=>[route.source,route]));
+  const collections=JSON.parse(await readFile(new URL('content/family-collections.json',root),'utf8'));
+  for(const collection of collections)for(const alias of collection.aliases??[]){
+    const former='named-polynomials/collections/'+alias+'.html';
+    const page=await readFile(new URL(former,dist),'utf8');
+    assert.ok(migration.audit.archives.includes(former));
+    for(const id of collection.members){
+      const anchor='guide-'+id;
+      assert.equal(routeMap.get(former+'#'+anchor)?.page,'named-polynomials/collections/'+collection.id+'.html');
+      assert.ok(page.includes('id="'+anchor+'" data-moved-proof="'+collection.id+'.html#'+anchor+'"'));
+    }
+  }
+  const catalogue=await readFile(new URL('named-polynomials.html',dist),'utf8');
+  const contribution=await readFile(new URL('named-polynomials/contributions.html',dist),'utf8');
+  for(const file of (await readdir(new URL('content/',root))).filter(name=>/^family-organization.*\.json$/.test(name))){
+    const configuration=JSON.parse(await readFile(new URL('content/'+file,root),'utf8'));
+    for(const family of configuration.families??[])for(const former of family.formerHighlights??[]){
+      const target='named-polynomials/families/'+family.id+'.html';
+      for(const id of [former.id,...(former.aliases??[])])for(const from of [target,'named-polynomials.html','named-polynomials/contributions.html']){
+        const route=routeMap.get(from+'#result-'+id);
+        assert.equal(route?.page,target,'older result link keeps its owning family: '+id);
+        assert.ok(former.entryIds.includes(route?.anchor.replace(/^scope-/,'')),'older result link reaches its exact scope: '+id);
+      }
+      for(const page of [catalogue,contribution])assert.ok(!page.includes('data-highlight-id="'+former.id+'"'),'removed result is not advertised as a selected classification');
+    }
+  }
 });
 
 for(const [manifestFile,recordCount,chapterCount] of [
@@ -268,12 +316,21 @@ for(const [manifestFile,recordCount,chapterCount] of [
     assert.doesNotMatch(html,/katex-error|⟦\d+⟧|href="[^"]*[\s–][^"]*"/);
     const count=[...original.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g)].length;
     assert.ok(count>0,chapter.slug);
-    assert.equal(expressions(html).length,count,chapter.slug+' formula count');
-    assert.equal(new Set(anchors(html)).size,anchors(html).length,chapter.slug);
+    const partition=migration.audit.sources.find(source=>source.source===chapter.slug);
+    const preserved=partition?.parts.map(part=>migration.chunks.get(partKey(chapter.slug,part.start))?.[0]);
+    if(preserved)assert.ok(preserved.every(Boolean),chapter.slug+' retains every published source interval');
+    const actualCount=preserved?preserved.reduce((total,part)=>total+part.expressions,0):expressions(html).length;
+    const actualAnchors=preserved?preserved.flatMap(part=>part.anchors):anchors(html);
+    assert.equal(actualCount,count,chapter.slug+' formula count across its canonical source intervals');
+    assert.equal(new Set(actualAnchors).size,actualAnchors.length,chapter.slug+' has no repeated original source anchor');
     for(const row of data.entries){
       assert.ok(!entries.has(row.id),row.id);
       entries.add(row.id);
-      for(const target of row.sections)assert.equal(migration.pageAnchors.get(page)?.get(target.id),1,chapter.slug+'#'+target.id);
+      for(const target of row.sections){
+        const moved=migration.audit.routes.find(route=>route.source===page+'#'+target.id);
+        assert.equal(migration.pageAnchors.get(moved?.page??page)?.get(moved?.anchor??target.id),1,chapter.slug+'#'+target.id+' reaches its owning proof');
+        assert.equal(migration.pageAnchors.get(page)?.get(target.id),1,chapter.slug+'#'+target.id+' preserves its original URL');
+      }
     }
   }
   assert.equal(entries.size,recordCount);

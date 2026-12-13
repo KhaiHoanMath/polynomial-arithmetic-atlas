@@ -26,6 +26,27 @@ Record the ground field, polynomial normalization, parameters, quantifiers, assu
 
 For asymptotic results, specify what tends to infinity and what remains fixed. Fixed-degree height counting, growing-degree random coefficients, finite-field limits, and random characteristic polynomials are different models. A conditional result retains its hypothesis wherever it is summarized.
 
+## Family directory and selected results
+
+Organize the catalogue by mathematical subject, related-family group, individual
+family, and exact parameter scope. A complete collection of scoped records
+belongs behind the compact subject overview. Preserve search, native disclosure
+controls, and direct links to individual statements and proof sections.
+
+“New results at a glance” selects complete irreducibility or factorization and
+exact Galois-group classifications in substantial stated scopes. A complete
+irreducibility theorem with a partial group classification remains on its family
+page. An important fully determined subfamily may be selected, provided that
+the restriction is explicit in its title and statement. Small fixed-degree
+cases, finite seed lists, bounded diagnostic checks, provisional claims and
+partial group bounds are not first-glance highlights.
+
+Every standalone proof note defines its own polynomial, coefficient field,
+parameter range, and notation. Split distinct families into separate notes;
+keep reusable arguments together as shared methods with explicit dependency
+links. The dated family curation and mathematical scope reviews record the
+selection decisions and corrections for each edition.
+
 ## Attribution and source checks
 
 1. Prefer the original paper or an authoritative exposition. Give a theorem, proposition, section, or page locator only after checking it.

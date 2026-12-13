@@ -158,6 +158,7 @@
     }));
     const families=[...area.querySelectorAll('[data-result-family]')];
     const familyRows=families.map(family=>({family,cards:cards.filter(({card})=>card.closest('[data-result-family]')===family),counter:family.querySelector('[data-result-family-total]')}));
+    const collections=[...area.querySelectorAll('[data-result-collection]')].map(section=>({section,families:familyRows.filter(({family})=>family.closest('[data-result-collection]')===section),counter:section.querySelector('[data-result-collection-count]')}));
     const groups=[...area.querySelectorAll('.named-result-group')].map(section=>({
       section,link:area.querySelector(`.named-group-nav a[href="#${section.id}"]`),
       families:familyRows.filter(({family})=>family.closest('[data-result-topic]')===section),
@@ -178,6 +179,11 @@
         item.visible=item.cards.reduce((count,{card})=>count+Number(!card.hidden),0);
         item.family.hidden=item.visible===0;
         item.counter.textContent=item.visible;
+      }
+      for(const {section,families:members,counter} of collections){
+        const visible=members.filter(item=>item.visible>0).length;
+        section.hidden=visible===0;
+        if(counter){counter.textContent=visible;counter.nextSibling.textContent=visible===1?' family':' families';}
       }
       for(const {section,link,families:members,counter,familyCounter} of groups){
         const count=members.reduce((total,family)=>total+family.visible,0);
@@ -294,7 +300,7 @@
       const field=form.elements.namedItem(name),value=params.get(name)??'';
       field.value=value;if(field.value!==value)field.value='';
     }
-    if(names.slice(3,-1).some(n=>form.elements.namedItem(n).value))form.querySelector('details').open=true;
+    if(names.slice(1,-1).some(n=>form.elements.namedItem(n).value))form.querySelector('details').open=true;
     update(false);
     revealHash();
   }
