@@ -126,6 +126,25 @@ remains an explicit source correction. This edition does not present that
 already-recorded correction as a new discovery. Kummer citations distinguish
 Sharifi's Proposition 2.5.10 from Theorem 2.5.13 and Remark 2.5.14.
 
+## Follow-up review of all 150 highlights
+
+The follow-up review compared every highlight with its linked theorem's
+parameter range, coefficient field, exceptions and stated Galois conclusion.
+The even–odd q-Lommel, free-shape Gegenbauer and free-order Lommel summaries now
+state their characteristic-zero function fields explicitly. Their proofs and
+group formulas are unchanged.
+
+Additional reading concentrated on the uniform Fano and Heron arguments, the
+all-coefficient geometric-sum classification, the all-level elliptic image
+argument, and the positive-shape and coordinate-power extensions. The review
+distinguishes a complete factorization theorem from a complete group formula;
+explicit square-class, cube-class and trace tests are not described as universal
+maximal-group theorems. Generic function-field statements are not asserted for
+every numerical specialization. Kaneko–Zagier, the base Legendre results and
+period-three multiplier irreducibility retain their cited preprint or published
+attribution. This is a statement-and-proof review, not a formal verification of
+every argument in the Atlas or a historical-priority certification.
+
 ## Verification and limits
 
 The complete-family audit replayed thirteen targets, including all thirteen
