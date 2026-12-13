@@ -8,7 +8,7 @@ and selected results. The starting catalogue had 745 scoped records, 270
 family guides, 62 related-family collections and 167 selected results.
 A parameter scope is not a separate polynomial family.
 
-The final merged build contains **787 scoped records, 283 family guides,
+The reviewed completion build at `8a672bd` contains **787 scoped records, 283 family guides,
 69 related-family collections, 65 shared methods, 945 proof chapters and
 161 selected classifications**. Every record and proof note has an assigned
 home; each family appears in exactly one related-family collection. The
@@ -515,7 +515,7 @@ theorem is not allowed to borrow the status of a broader partial record.
 Full-page generation, canonical proof links, preservation checks and
 deployment remain separate release checks.
 
-## Final local release checks
+## Local release checks at `8a672bd`
 
 The merged edition builds successfully. Its generated organization audit
 assigns all **787 records** and all proof notes, with no unassigned items.
@@ -538,3 +538,46 @@ mixed-character example also pass. The release workflow retains its separate
 mathematical certificate jobs and exact-example gate; deployment additionally
 checks the public pages against the built edition. The workflow's recorded
 outcome, rather than a local build alone, determines publication success.
+
+
+## Fourth concurrent integration: native algebra-norm classifications
+
+The direct descendant `e6763039562a8a76bdee99dd7a38de41d0fa3c81`
+retains the completion edition and adds three generic algebra-norm families,
+four proof notes, and an all-characteristic extension of the central-immanant
+and cycle-weighted spectral arguments. The separable associative-algebra
+classification has unbounded algebra degrees and remains eligible for the
+selection. The fixed native Albert cubic and octonion quadratic remain on
+their family pages. The selected registry now contains **162 scopes**.
+
+Three incoming summaries also included general rational-pullback formulas
+whose inner arithmetic and geometric groups are input data. The first-glance
+scope is restricted again to the explicit native classifications: central
+immanants and their actual spectral degrees; fixed and variable cycle/species
+parameters and sparse active-cycle components; and generic associative norms
+and principal polynomials with their center-embedding root action. All
+rational-transfer statements and their proof links remain on the family
+pages. No source theorem or catalogue record was removed.
+
+The immanant review checks the positive-characteristic argument separately
+from the ordinary-character corollaries, which still require characteristic
+zero. Generic polynomial indecomposability follows from the proper dimension
+of every normalized composition locus. The critical-point incidence bounds
+are taken in the full coefficient space before restricting to monic
+polynomials. At a unique ordinary double root, Hensel factorization gives a
+separable Eisenstein quadratic and hence transposition inertia, including
+characteristic two. Primitive monodromy then gives the symmetric group.
+This argument also handles degrees divisible by the characteristic.
+
+The primary Geyer appendix in
+[Jarden–Razon](https://www.cs.tau.ac.il/~jarden/Articles/paper74.pdf),
+Definition 4.1 and Proposition 4.2, was checked directly: its global Morse
+theorem requires tame poles. The supplied indecomposability argument is
+therefore needed for the additional generic polynomial range. The native
+spectral summaries keep algebraically independent matrix entries and use the
+actual nonzero class-function support in positive characteristic.
+
+The 162-card registry passes **2,520 strict KaTeX expression checks**. The
+three revised scopes contain no unevaluated inner-map group as their selected
+conclusion. The complete descendant build and publication remain covered by
+the unchanged release workflow.
