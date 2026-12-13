@@ -2,7 +2,6 @@
 from collections import Counter
 from math import gcd
 import json
-from pathlib import Path
 
 
 def divisors(n):
@@ -80,5 +79,4 @@ for base in range(2, 8):
                 counts['thue_positive_characteristic_multiplicity_cases'] += 1
 
 output = {'status': 'passed', 'scope': 'Exact finite checks of formulas only; general proofs audited separately.', **counts}
-Path('/workspace/scratch/c722de5f9572/rational_torus_thue_audit_verification.json').write_text(json.dumps(output, indent=2)+'\n')
 print(json.dumps(output, indent=2))
