@@ -7,10 +7,11 @@ and their attribution are preserved. This edition adds ten complete proof
 chapters and thirteen separately scoped catalogue records.
 
 The resulting catalogue has 758 scoped records. Its current inventory contains
-82 records with proved irreducibility or factorization and an incomplete
-Galois status. These records are retained in the JSON and CSV candidate
-inventories beside the proofs; some are factorization criteria, not irreducible
-families. Broad parent records remain partial when their scope is wider than
+77 records with proved irreducibility or factorization and Galois status
+Partial, Not determined, or Open: 32 are irreducible scopes and 45 are
+factorization scopes. Records marked Not applicable are excluded. These
+records are retained in the JSON and CSV candidate inventories beside the
+proofs. Broad parent records remain partial when their scope is wider than
 the completed subfamilies.
 
 ## What is completed
