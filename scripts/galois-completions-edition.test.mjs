@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
+import {readCompleteCatalogueRecords} from './test-support/catalogue-records.mjs';
 
 const root=new URL('../',import.meta.url);
 const folder='content/named-updates/2026-12-13-galois-completions/';
@@ -29,11 +30,7 @@ const tex=html=>[...html.matchAll(/<annotation encoding="application\/x-tex">([\
 let catalogueRecords;
 async function records(){
   if(!catalogueRecords){
-    const html=await read('dist/named-polynomials.html');
-    catalogueRecords=new Map([...html.matchAll(/<article\b[^>]*\bdata-named-entry\b[\s\S]*?<\/article>/g)].map(([body])=>{
-      const id=body.match(/\bid="item-([^"]+)"/)?.[1];
-      return [id,{body,irr:body.match(/\bdata-irr="([^"]+)"/)?.[1],gal:body.match(/\bdata-gal="([^"]+)"/)?.[1]}];
-    }));
+    catalogueRecords=await readCompleteCatalogueRecords(root);
   }
   return catalogueRecords;
 }

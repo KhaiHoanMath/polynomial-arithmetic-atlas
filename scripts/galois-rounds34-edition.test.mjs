@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {elementRange} from './family-organization.mjs';
+import {readCompleteCatalogueRecords} from './test-support/catalogue-records.mjs';
 
 const root = new URL('../', import.meta.url);
 const folder = 'content/named-updates/2026-12-13-rounds34/';
@@ -99,12 +100,9 @@ async function pageInfo(path) {
 let recordsPromise;
 function records() {
   if (!recordsPromise) recordsPromise = (async () => {
-    const html = await read('dist/named-polynomials.html'), rows = new Map();
-    for (const [body] of html.matchAll(/<article\b[^>]*\bdata-named-entry\b[\s\S]*?<\/article>/g)) {
-      const id = body.match(/\bid="item-([^"]+)"/)?.[1];
-      assert.ok(id, 'Every catalogue article has its stable record ID');
-      assert.equal(rows.has(id), false, 'One catalogue record per ID: ' + id);
-      rows.set(id, {irr:attribute(body, 'data-irr'), gal:attribute(body, 'data-gal'), tex:tex(body), text:prose(body)});
+    const complete = await readCompleteCatalogueRecords(root), rows = new Map();
+    for (const [id, record] of complete) {
+      rows.set(id, {irr:record.irr, gal:record.gal, tex:tex(record.body), text:prose(record.body)});
     }
     return rows;
   })();

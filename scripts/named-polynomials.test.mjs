@@ -4,12 +4,15 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {test} from 'node:test';
 import {JSDOM} from 'jsdom';
+import {elementRange} from './family-organization.mjs';
+import {readCompleteCatalogueRecords,completeRecordLinks} from './test-support/catalogue-records.mjs';
 
 const base=new URL('../',import.meta.url);
-const [html,script,highlightSource]=await Promise.all([
+const [html,script,highlightSource,completeRecords]=await Promise.all([
  readFile(new URL('dist/named-polynomials.html',base),'utf8'),
  readFile(new URL('dist/assets/named-polynomials.js',base),'utf8'),
- readFile(new URL('content/family-highlights.json',base),'utf8')
+ readFile(new URL('content/family-highlights.json',base),'utf8'),
+ readCompleteCatalogueRecords(base)
 ]);
 const highlightData=JSON.parse(highlightSource);
 const highlights=Array.isArray(highlightData)?highlightData:highlightData.highlights;
@@ -27,6 +30,20 @@ const form=d.getElementById('named-filters');
 const visible=()=>[...d.querySelectorAll('[data-named-entry]')].filter(e=>!e.hidden).map(e=>e.id.slice(5)).sort();
 const set=(name,value)=>{form.elements.namedItem(name).value=value;form.dispatchEvent(new w.Event('change',{bubbles:true}));};
 const tick=()=>new Promise(resolve=>w.setTimeout(resolve,5));
+
+// Full proofs and references live on family pages. Parse only the individual
+// record needed by a mathematical assertion; the interactive DOM stays small.
+function fullRecord(id){
+ const record=completeRecords.get(id);
+ assert.ok(record,id+' has an authoritative complete record');
+ const template=d.createElement('template');
+ template.innerHTML=record.body;
+ const entry=template.content.querySelector('article[data-named-entry]');
+ assert.ok(entry,id+' retains its full original article');
+ const page=new URL(record.page,new URL('./',w.location.href));
+ for(const link of entry.querySelectorAll('a[href]'))link.setAttribute('href',new URL(link.getAttribute('href'),page).href);
+ return entry;
+}
 
 // textContent contains both the accessibility tree and painted glyphs. Read
 // each original TeX annotation once, reconstruct its exact delimiters, and
@@ -207,8 +224,9 @@ test('catalogue and review status tables agree with every final scoped entry',as
  const assertProof=async(entry,chapter,section,selector,message)=>{
   const source='named-polynomials/notes/'+chapter.slug+'.html';
   const destination=routes.get(source+'#'+section.id)??{page:source,anchor:section.id};
-  const expected=new URL(destination.page+'#'+destination.anchor,new URL('.',w.location.href)).href;
-  assert.ok([...entry.querySelectorAll(selector)].some(link=>link.href===expected),message+' at its canonical destination');
+  const expected='/'+destination.page+'#'+destination.anchor;
+  const complete=completeRecords.get(entry.id.slice(5));
+  assert.ok(completeRecordLinks(complete,selector==='.named-proof-links a').includes(expected),message+' at its canonical destination');
   if(!proofAnchors.has(destination.page)){
    const page=await readFile(new URL('dist/'+destination.page,base),'utf8');
    const counts=new Map();
@@ -305,7 +323,7 @@ test('further composition records keep expanded root actions separate from base 
  for(const id of ['jacobi-independent-parameters','q-hahn','continuous-big-q-hermite']){
   const entry=d.getElementById('item-'+id);
   assert.equal(entry.dataset.gal,'Proved',id+' retains its established base group');
-  assert.match(entry.querySelector('.named-note').textContent,/original|earlier/i);
+  assert.match(fullRecord(id).querySelector('.named-note').textContent,/original|earlier/i);
  }
  for(const id of ['krawtchouk-fixed-cutoff-polynomial-compositions']){
   const entry=d.getElementById('item-'+id);
@@ -323,12 +341,12 @@ test('uniform families retain scoped groups and unpublished portrait labels',()=
   assert.equal(entry.dataset.irr,'Proved',id);
   assert.equal(entry.dataset.gal,id==='necklace-prime-power-level-uniform'?'Partial':'Proved',id+' retains the exact group scope');
  }
- const eventual=d.getElementById('item-generalized-laguerre-fixed-parameter');
+ const eventual=fullRecord('generalized-laguerre-fixed-parameter');
  assert.equal(eventual.dataset.irr,'Proved','the published eventual theorem retains its stated scope');
  assert.match(eventual.textContent,/sufficiently large/);
  assert.match(eventual.textContent,/do not provide a complete initial-degree classification for every rational parameter/);
  assert.equal(d.getElementById('item-hajir-laguerre').dataset.irr,'Open','the unrestricted negative family remains open');
- const portrait=d.getElementById('item-prime-degree-misiurewicz-uniform');
+ const portrait=fullRecord('prime-degree-misiurewicz-uniform');
  assert.equal(portrait.dataset.irr,'Claimed');
  assert.equal(portrait.dataset.review,'Source checked');
  assert.deepEqual(JSON.parse(portrait.dataset.contribution),['Proposed theorem']);
@@ -362,7 +380,7 @@ test('native-coordinate completions do not promote broader substitutions or nume
   assert.equal(item.dataset.irr,'Proved',id);
   assert.equal(item.dataset.gal,'Proved',id+' has a family-specific group test at all parameters');
  }
- assert.match(d.getElementById('item-rook-independent-activity-power-groups').querySelector('.named-note').textContent,/unsigned norm|sign/);
+ assert.match(fullRecord('rook-independent-activity-power-groups').querySelector('.named-note').textContent,/unsigned norm|sign/);
 });
 
 test('Gegenbauer and Laguerre parameter ranges keep their own group determinations',()=>{
@@ -375,17 +393,17 @@ test('Gegenbauer and Laguerre parameter ranges keep their own group determinatio
 
 test('complete power records retain the unit boundaries and full group scopes',()=>{
  for(const id of ['rogers-szego-residual-all-input-powers','stieltjes-wigert-residual-all-input-powers']){
-  const entry=d.getElementById('item-'+id);
+  const entry=fullRecord(id);
   assert.equal(entry.dataset.gal,'Proved');
   const result=[...entry.querySelectorAll('.named-result')].find(e=>e.querySelector('h3')?.textContent==='Galois group');
   assert.match(result.textContent,/unit[s]? and have trivial groups/,'a unit residual is not assigned a nontrivial power group');
   const tex=[...result.querySelectorAll('annotation[encoding="application/x-tex"]')].map(e=>e.textContent);
   assert.ok(tex.some(t=>/n=2m\+\\delta\\ge2/.test(t)),'the nonconstant residual formula retains n≥2');
  }
- const carlitz=d.getElementById('item-carlitz-native-coordinate-power-groups');
+ const carlitz=fullRecord('carlitz-native-coordinate-power-groups');
  assert.match(carlitz.querySelector('.named-definition').textContent,/R0|R_0/);
  assert.match(carlitz.textContent,/unit residuals.*trivial groups/);
- const hahn=d.getElementById('item-hahn-fixed-edge-shapes-all-powers');
+ const hahn=fullRecord('hahn-fixed-edge-shapes-all-powers');
  assert.equal(hahn.dataset.gal,'Proved');
  assert.match(hahn.querySelector('.named-note').textContent,/eighteen ordered shapes/);
 });
@@ -444,15 +462,38 @@ test('catalogue filters, provenance and deep links work on generated records',as
  assert.deepEqual(visible(),rows.filter(r=>r.gStatus==='Claimed').map(r=>r.id).sort());
 });
 
+test('compact catalogue search still finds full statements, notes, references and aliases',async()=>{
+ form.reset();await tick();
+ const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
+ const legacy=[...completeRecords.values()].map(record=>({id:record.id,
+  text:normalize(record.fullAttributes['data-search']+' '+record.attributes['data-search-text'])}));
+ let bodyOnlyMatches=0;
+ for(const query of ['unsigned norm','eighteen ordered shapes','complete initial-degree classification','Delannoy','Meixner','Schur','sufficiently large','→']){
+  const words=normalize(query).trim().split(/\s+/).filter(Boolean);
+  const expected=legacy.filter(record=>words.every(word=>record.text.includes(word))).map(record=>record.id).sort();
+  if(query!=='→')assert.ok(expected.length,'the legacy full records contain '+query);
+  bodyOnlyMatches+=expected.filter(id=>{
+   const compact=d.getElementById('item-'+id);
+   const text=normalize(compact.dataset.search+' '+compact.textContent);
+   return !words.every(word=>text.includes(word));
+  }).length;
+  set('q',query);
+  assert.deepEqual(visible(),expected,query+' searches the original full corpus, without adding new row labels');
+ }
+ assert.ok(bodyOnlyMatches>0,'these queries exercise information absent from the compact rows');
+ form.reset();await tick();
+});
+
 test('Borisov links distinguish the complete classification from the earlier offset proofs',()=>{
- const entry=d.getElementById('item-borisov-abc-polynomials');
+ const entry=fullRecord('borisov-abc-polynomials');
  assert.ok(entry.querySelector('.named-definition .katex-display math mfrac'));
  assert.equal(entry.dataset.irr,'Proved');
  assert.equal(entry.dataset.gal,'Proved');
  assert.doesNotMatch(entry.dataset.search,/unresolved|remain open/i);
  const current=[...entry.querySelectorAll('.named-proof-links a')].map(a=>a.getAttribute('href'));
  for(const key of ['irreducibility.html#bor-irr-thm-main','galois-groups.html#bor-gal-thm-main','galois-groups.html#bor-gal-thm-joint']){
-   assert.ok(current.includes('named-polynomials/notes/borisov-complete-'+key),key);
+   const expected=new URL('named-polynomials/notes/borisov-complete-'+key,new URL('./',w.location.href)).href;
+   assert.ok(current.includes(expected),key);
  }
  assert.ok(entry.querySelector('details a[href*="borisov-powerful-offsets.html"]'));
  assert.ok(current.every(h=>h.includes('/borisov-complete-')));
@@ -468,7 +509,16 @@ test('every highlighted scope and conclusion survives browser HTML parsing', asy
   add('named-polynomials/notes/uniform-families-scope-index.html',h,'tbody tr');
  }
  for(const [path,items] of pages){
-  const page=new JSDOM(await readFile(new URL('dist/'+path,base),'utf8'));
+  let content=await readFile(new URL('dist/'+path,base),'utf8');
+  if(path.startsWith('named-polynomials/families/')){
+   // This assertion concerns the selected-result cards. The complete records
+   // below them have a separate all-record content and mathematics audit.
+   const opening=/<section\b[^>]*\bclass="[^"]*\bfamily-current\b[^"]*"[^>]*>/.exec(content);
+   assert.ok(opening,path+' has its current result section');
+   const range=elementRange(content,opening.index);
+   content=content.slice(range.start,range.end);
+  }
+  const page=new JSDOM(content);
   try{
    for(const {highlight:h,selector} of items){
     const card=[...page.window.document.querySelectorAll(selector)].find(el=>el.querySelector('h3, th a')?.textContent===h.title);
@@ -488,7 +538,7 @@ test('power and signed-action theorems leave the unrestricted ranges distinct',(
   const entry=d.getElementById('item-'+id);
   assert.equal(entry.dataset.irr,'Proved',id);
   assert.equal(entry.dataset.gal,'Proved',id);
-  assert.ok(entry.querySelector('.named-proof-links a'),id);
+  assert.ok(completeRecordLinks(completeRecords.get(id),true).length,id+' retains its current proof on its family page');
  }
  for(const id of ['wronskian-hermite-two-row-partitions','generalized-hermite-polynomials-painleve-iv-rectangles','jacobi-integral','zernike-radial-polynomials-at-integral-azimuthal-order','matching-polynomial-of-a-complete-bipartite-graph','rectangular-rook-polynomial','trinomial-odd-degree-level-exponent-criterion','necklace-integral-levels']){
   assert.equal(d.getElementById('item-'+id).dataset.gal,'Partial',id);
@@ -543,7 +593,7 @@ test('the catalogue selector and overview headings use the same membership',asyn
  assert.ok(groups.every(group=>!group.hidden));
 });
 
-test('all catalogue records have compact native subject, family and scope disclosures',async()=>{
+test('catalogue subjects and families disclose compact links to every complete scope',async()=>{
  const css=await readFile(new URL('dist/assets/named-polynomials.css',base),'utf8');
  const stylesheet=new JSDOM('<style>'+css+'</style>');
  try{
@@ -561,13 +611,17 @@ test('all catalogue records have compact native subject, family and scope disclo
  for(const entry of d.querySelectorAll('[data-named-entry]')){
   const record=entry.closest('[data-catalogue-record]');
   assert.ok(record,entry.id+' has one compact scope row');
-  assert.equal(record.tagName,'DETAILS');
+  assert.equal(record,entry,'the index does not embed the complete family article');
+  assert.equal(record.tagName,'ARTICLE');
   assert.equal(record.dataset.catalogueRecord,entry.id.slice(5));
-  assert.equal(record.querySelectorAll('[data-named-entry]').length,1);
+  assert.equal(record.querySelectorAll('[data-named-entry]').length,0);
   assert.equal(record.closest('[data-catalogue-group]').tagName,'DETAILS');
   assert.ok(record.closest('[data-catalogue-topic]'));
-  const status=[...record.querySelectorAll(':scope > summary .named-status')].map(el=>el.textContent);
-  assert.deepEqual(status,['Factors: '+entry.dataset.irr,'Galois: '+entry.dataset.gal],entry.id+' states the two independent statuses in its closed row');
+  const status=[...record.querySelectorAll('.named-status')].map(el=>el.textContent);
+  assert.deepEqual(status,['Factors: '+entry.dataset.irr,'Galois: '+entry.dataset.gal],entry.id+' states the two independent statuses in its compact row');
+  const links=record.querySelectorAll('a[data-complete-record]');
+  assert.equal(links.length,1,entry.id+' has one complete statement destination');
+  assert.equal(links[0].getAttribute('href'),`named-polynomials/families/${entry.dataset.guide}.html#scope-${entry.id.slice(5)}`);
  }
 });
 
@@ -644,7 +698,10 @@ test('collections expose each actual family before its exact scope records',asyn
   assert.ok(records.length,id+' has actual owned records');
   assert.equal(Number(member.querySelector('[data-catalogue-member-count]').textContent),records.length);
   assert.ok(member.querySelector(`.browse-family-link a[href="named-polynomials/families/${id}.html"]`),id+' links directly to its guide');
-  for(const record of records)assert.ok(record.querySelector(`.named-family-guide a[href="named-polynomials/families/${id}.html"]`),record.id+' retains its guide ownership');
+  for(const record of records){
+   assert.equal(record.dataset.guide,id,record.id+' retains its guide ownership');
+   assert.ok(record.querySelector(`a[data-complete-record][href="named-polynomials/families/${id}.html#scope-${record.id.slice(5)}"]`));
+  }
  }
  d.querySelector('[data-catalogue-action="collapse"]').click();
  set('family','jacobi');set('q','Chebyshev');

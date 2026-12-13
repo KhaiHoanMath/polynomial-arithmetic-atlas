@@ -4,6 +4,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {posix} from 'node:path';
+import {parseFragment} from 'parse5';
 import {auditContent} from './galois-ii.mjs';
 import {typesetLegacy} from './family-typography.mjs';
 
@@ -19,6 +20,14 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const expressions=s=>[...s.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)].map(m=>m[1]);
 const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 export const proofFingerprint=s=>hash(s.replace(/\bhref="[^"]*"/g,'href=""').replace(/ data-original-proof-heading hidden aria-hidden="true"/g,'').replace(/<(\/?)(h)[2-6]\b/g,'<$1h'));
+
+// Preserve the former full record's searchable text, including examples,
+// references and TeX annotations, without retaining its rendered math on the
+// catalogue index. A short-lived HTML tree gives actual textContent semantics.
+export function catalogueSearchText(html){
+  const text=node=>node.nodeName==='#text'?node.value:(node.childNodes??[]).map(text).join('');
+  return text(parseFragment(html));
+}
 
 export function elementRange(html,start){
   const opening=html.slice(start).match(/^<([a-z][\w-]*)\b[^>]*>/i);
@@ -122,7 +131,7 @@ function catalogueRecords(html){
     const definitionStart=body.indexOf('<div class="named-definition">');
     const definitionRange=definitionStart>=0?elementRange(body,definitionStart):null;
     const definition=definitionRange?body.slice(definitionRange.openEnd,definitionRange.endStart):'';
-    return {id,title:plain(title),titleHtml:title,body,definition,results,topic:decode(body.match(/data-topic="([^"]*)"/)?.[1]??''),irr:body.match(/data-irr="([^"]+)"/)?.[1],gal:body.match(/data-gal="([^"]+)"/)?.[1],review:body.match(/data-review="([^"]+)"/)?.[1],proofs:[...body.matchAll(/href="(named-polynomials\/notes\/[^"#]+\.html)(?:#([^"]+))?"/g)].map(m=>({page:m[1],anchor:m[2]??''}))};
+    return {id,title:plain(title),titleHtml:title,body,definition,results,topic:decode(body.match(/data-topic="([^"]*)"/)?.[1]??''),irr:body.match(/data-irr="([^"]+)"/)?.[1],gal:body.match(/data-gal="([^"]+)"/)?.[1],outcome:decode(body.match(/data-outcome="([^"]*)"/)?.[1]??''),review:decode(body.match(/data-review="([^"]*)"/)?.[1]??''),proofs:[...body.matchAll(/href="(named-polynomials\/notes\/[^"#]+\.html)(?:#([^"]+))?"/g)].map(m=>({page:m[1],anchor:m[2]??''}))};
   });
 }
 function mergeFamily(map,f){
@@ -429,13 +438,12 @@ export async function organizeFamilies(context){
     const proofItem=p=>`<li><a href="../notes/${posix.basename(p)}">${typesetLegacy(esc(titles[p]),math)}</a></li>`;
     const proofList=visibleNotes.map(proofItem).join('');
     const earlierList=moreNotes.map(proofItem).join('');
-    const recordProofs=r=>{
-      const links=[...new Set(r.proofs.map(p=>p.page+(p.anchor?'#'+p.anchor:'')))];
-      const first=links.find(url=>currentNotes.includes(url.split('#')[0]))??
-        links.find(url=>noteOwners.get(url.split('#')[0])?.includes(f.id))??links[0];
-      return first?`<a href="${esc(first)}">Proof</a> · `:'';
-    };
-    const entries=f.records.map(r=>`<details class="family-scope-record" id="scope-${r.id}"><summary><span>${r.titleHtml}</span><span class="family-scope-badges"><span class="named-status status-${r.irr.toLowerCase().replaceAll(' ','-')}">Irreducibility: ${esc(r.irr)}</span><span class="named-status status-${r.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(r.gal)}</span></span></summary><div class="family-record-definition">${r.definition.replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/,'')}</div><div class="family-result-status">${r.results.map(result=>`<div class="named-result">${result}</div>`).join('')}</div><p>${recordProofs(r)}<a href="named-polynomials.html#item-${r.id}">Catalogue entry and references</a></p></details>`).join('');
+    // The guide is the complete record: retain definitions, both conclusions,
+    // examples, references, attribution and any interactive content together.
+    const entries=f.records.map(r=>{
+      const body=r.body.replace(`href="#item-${r.id}"`,`href="${familyPath(f.id)}#item-${r.id}"`);
+      return `<details class="family-scope-record" id="scope-${r.id}" data-source-record="${r.id}"><summary><span>${r.titleHtml}</span><span class="family-scope-badges"><span class="named-status status-${r.irr.toLowerCase().replaceAll(' ','-')}">Irreducibility: ${esc(r.irr)}</span><span class="named-status status-${r.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(r.gal)}</span></span></summary><div class="family-record-content">${body}</div><p class="family-record-links"><a data-catalogue-index href="named-polynomials.html#item-${r.id}">Catalogue index</a></p></details>`;
+    }).join('');
     const page=familyPath(f.id),summary=f.summary??`Irreducibility, factorization and Galois groups for ${f.title}, with the field and parameter range stated for each result.`;
     const sharedLinks=[...new Set(f.shared)].map(id=>{if(!families.has(id))throw Error('Missing shared method '+id);return `<li><a href="${id}.html">${typesetLegacy(esc(families.get(id).title),math)}</a></li>`}).join('');
     const content=`<div class="container narrow page-content family-page" data-family="${f.id}">${nav()}${parentLink(f.id)}${f.introHtml?`<div class="prose-page family-intro">${typesetLegacy(math(f.introHtml),math)}</div>`:''}${latest}${entries?`<section id="family-scopes"><h2>Results and exact scopes</h2><p>Open a record for its definition, base field, exceptional cases and separate conclusions.</p>${rebase(entries,'named-polynomials.html',page,routes,defaults)}</section>`:''}<section id="family-proofs"><h2>Proofs and supporting arguments</h2><ol class="family-proof-list">${proofList||'<li>See the catalogue records above for the cited sources.</li>'}</ol>${earlierList?`<details class="family-earlier-proofs"><summary>Further arguments, earlier proofs and smaller ranges (${moreNotes.length})</summary><ol class="family-proof-list">${earlierList}</ol></details>`:''}</section>${sharedLinks?`<section><h2>Shared methods used here</h2><ul>${sharedLinks}</ul></section>`:''}</div>`;
@@ -535,19 +543,8 @@ export async function organizeFamilies(context){
     catalogue=catalogue.slice(0,guidance.start)+catalogue.slice(guidance.end);
   }
   catalogue=catalogue.replace('<main id="main">','<main id="main" class="family-catalogue-main">');
-  // One pass also avoids interpreting any TeX dollar sign as a replacement token.
-  catalogue=catalogue.replace(/<article\b[^>]*\bdata-named-entry\b[\s\S]*?<\/article>/g,article=>{
-    const id=article.match(/\bid="item-([^"]+)"/)[1];
-    const owners=recordOwners.get(id)??[];
-    if(!owners.length)throw Error('Unassigned family record '+id);
-    const links=owners.map(owner=>{
-      const f=families.get(owner);
-      return `<a href="named-polynomials/families/${owner}.html">${typesetLegacy(esc(f.title),math)} · ${f.kind==='method'?'method':'family'} guide</a>`;
-    }).join(' · ');
-    return article.replace('<div class="named-entry-footer">',()=>`<div class="named-entry-footer"><p class="named-family-guide">${links}</p>`);
-  });
-  // Render a record once, even when two guides cite it. The selector and
-  // headings use the same list of families as the directory.
+  // The index contains one compact row per record. Complete records live in
+  // the family guides, while all previous hashes and search terms remain here.
   const views=activeTopics.flatMap(([topic,items])=>items
     .sort((a,b)=>a.title.localeCompare(b.title,'en')).map(f=>({...f,topic})));
   views.push({id:'methods',title:'Shared proof methods',method:true,topic:'methods'});
@@ -556,17 +553,28 @@ export async function organizeFamilies(context){
   const start=catalogue.indexOf(open);
   if(start<0)throw Error('Missing catalogue records');
   const range=elementRange(catalogue,start);
-  const articles=catalogue.slice(range.openEnd,range.endStart);
-  const seenIds=new Set();
-  for(const [article,id] of articles.matchAll(/<article\b[^>]*\bid="item-([^"]+)"[^>]*data-named-entry[\s\S]*?<\/article>/g)){
+  const seenIds=new Set(),catalogueRecordAudit=[];
+  for(const record of records){
+    const {id,body}=record;
     if(seenIds.has(id))throw Error('Duplicate scoped entry '+id);
     seenIds.add(id);
-    const owners=recordOwners.get(id);
+    const owners=recordOwners.get(id)??[];
+    if(!owners.length)throw Error('Unassigned family record '+id);
     const guide=owners.find(owner=>id.startsWith('trinomial-')&&owner==='prime-power-level-trinomials')
-      ??owners.find(owner=>families.get(owner).kind!=='method');
-    const section=byMember.get(guide)?.id??guide??'methods';
+      ??owners.find(owner=>families.get(owner).kind!=='method')??owners[0];
+    const section=families.get(guide).kind==='method'?'methods':byMember.get(guide)?.id??guide;
     if(!buckets.has(section))throw Error('Missing catalogue group for '+id);
-    buckets.get(section).push({id,guide,article:article.replace(' data-named-entry',` data-named-entry data-family="${section}"`)});
+    const legacyLinks=owners.map(owner=>{
+      const family=families.get(owner);
+      return `<a href="${familyPath(owner)}">${typesetLegacy(esc(family.title),math)} · ${family.kind==='method'?'method':'family'} guide</a>`;
+    }).join(' · ');
+    const legacyBody=body.replace('<div class="named-entry-footer">',()=>`<div class="named-entry-footer"><p class="named-family-guide">${legacyLinks}</p>`);
+    const searchText=catalogueSearchText(legacyBody);
+    const opening=body.match(/^<article\b[^>]*>/)[0];
+    const inner=body.slice(opening.length,body.lastIndexOf('</article>'));
+    const mathExpressions=expressions(inner);
+    catalogueRecordAudit.push({id,family:guide,page:familyPath(guide),anchor:'scope-'+id,fingerprint:proofFingerprint(inner),mathCount:mathExpressions.length,mathHash:hash(JSON.stringify(mathExpressions)),externalLinks:[...inner.matchAll(/\bhref="((?:[a-z]+:|\/\/)[^"]*)"/gi)].map(match=>match[1]),searchTextHash:hash(searchText)});
+    buckets.get(section).push({id,guide,record,opening,searchText});
   }
   if(seenIds.size!==records.length)throw Error('Incomplete catalogue grouping');
   const featured=new Set(highlights.flatMap(h=>h.entryIds));
@@ -585,8 +593,9 @@ export async function organizeFamilies(context){
     const memberPreview=f.members?`<span class="catalogue-family-preview">${actualMembers.slice(0,5).map(id=>typesetLegacy(esc(families.get(id).title),math)).join(' · ')}${actualMembers.length>5?' · '+(actualMembers.length-5)+' more':''}</span>`:'';
     const header=`<summary><span class="catalogue-family-title">${formatTitle(f)}</span><span class="browse-counts">${f.members?`${countMarkup(actualMembers.length,'data-catalogue-member-total','family','families')} · `:''}${countMarkup(bucket.length,'class="named-group-count"','scoped record')}</span>${memberPreview}</summary>`;
     const scopeRow=row=>{
-      const record=recordsById.get(row.id);
-      return `<details class="catalogue-record" data-catalogue-record="${row.id}"><summary><span class="catalogue-record-title">${record.titleHtml}</span><span class="catalogue-record-status"><span class="named-status status-${record.irr.toLowerCase().replaceAll(' ','-')}">Factors: ${esc(record.irr)}</span><span class="named-status status-${record.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(record.gal)}</span></span></summary>${row.article}</details>`;
+      const {record,guide,searchText}=row;
+      const opening=row.opening.replace(/\bclass="[^"]*"/,'class="catalogue-record catalogue-index-entry"').replace(/>$/,()=>` data-family="${f.id}" data-guide="${guide}" data-catalogue-record="${record.id}" data-search-text="${esc(searchText)}">`);
+      return `${opening}<div class="catalogue-index-heading"><h3 class="catalogue-record-title"><a data-complete-record href="${familyPath(guide)}#scope-${record.id}">${record.titleHtml}</a></h3><div class="catalogue-record-status"><span class="named-status status-${record.irr.toLowerCase().replaceAll(' ','-')}">Factors: ${esc(record.irr)}</span><span class="named-status status-${record.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(record.gal)}</span></div></div><p class="catalogue-index-meta"><span>${esc(record.outcome)}</span><span>Review: ${esc(record.review)}</span><span class="catalogue-index-hint">Full statement and proof →</span></p></article>`;
     };
     const scopedRows=f.members&&actualMembers.length>1?`<div class="catalogue-members">${actualMembers.map(id=>{
       const member=families.get(id),rows=bucket.filter(row=>row.guide===id);
@@ -596,7 +605,7 @@ export async function organizeFamilies(context){
   }
   const activeCatalogueTopics=[...catalogueTopics].filter(([,fs])=>fs.length);
   const catalogueJumps=activeCatalogueTopics.map(([id,fs])=>`<a href="#catalogue-topic-${id}" data-catalogue-jump="${id}">${esc(groupTitles[id]??id)} <span>${fs.length}</span></a>`).join('');
-  const browseIntro=`<div class="catalogue-browse-intro"><h2 id="browse-polynomial-families">Browse by subject</h2><p>Choose one of the subjects below, then a related family. Search above to go directly to a polynomial or theorem.</p><nav class="named-group-nav catalogue-topic-nav" aria-label="Catalogue subjects">${catalogueJumps}</nav><div class="browse-controls" data-catalogue-controls hidden><button type="button" data-catalogue-action="expand">Show family headings</button><button type="button" data-catalogue-action="collapse">Collapse all</button></div><noscript><p>All records and proofs are available below. Open a subject and a family to browse without JavaScript.</p></noscript></div>`;
+  const browseIntro=`<div class="catalogue-browse-intro"><h2 id="browse-polynomial-families">Browse by subject</h2><p>Choose a subject and a related family, or search above for a polynomial or theorem. Each scoped title opens its complete definition, base field, exceptional cases, Galois action and proof in the family guide.</p><nav class="named-group-nav catalogue-topic-nav" aria-label="Catalogue subjects">${catalogueJumps}</nav><div class="browse-controls" data-catalogue-controls hidden><button type="button" data-catalogue-action="expand">Show family headings</button><button type="button" data-catalogue-action="collapse">Collapse all</button></div><noscript><p>Open a subject and family, then follow a scoped title to its complete statement and proofs. Every record is available without JavaScript.</p></noscript></div>`;
   const sections=activeCatalogueTopics.map(([id,fs])=>`<details id="catalogue-topic-${id}" class="catalogue-topic browse-topic" data-catalogue-topic="${id}"><summary><span class="browse-topic-heading">${esc(groupTitles[id]??id)}</span><span class="browse-counts">${countMarkup(fs.length,'data-catalogue-family-count','family heading')} · ${countMarkup(fs.reduce((n,f)=>n+f.count,0),'data-catalogue-topic-count','record')}</span><span class="browse-topic-preview">${esc(groupDescriptions[id]??'')}</span></summary><div class="catalogue-families">${fs.map(f=>f.html).join('')}</div></details>`).join('');
   const selector=`<label class="family-picker">Family group<select name="family"><option value="">All families</option>${headingOptions.join('')}</select></label>`;
   catalogue=catalogue.slice(0,range.openEnd).replace('<label class="named-search">',selector+'<label class="named-search">')
@@ -761,7 +770,7 @@ export async function organizeFamilies(context){
   }
   pendingAliases.clear();anchorCache.clear();
   for(const page of Object.keys(pages))pages[page]=finished(rebase(pages[page](),page,page,routes,defaults));
-  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes:[...formerRoutes],archives:[...archives].sort(),date:'2026-12-13',originalNotes:originalNoteCount,splitSources:sourceRanges.size,splitNotes:splitNoteCount,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
+  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes:[...formerRoutes],archives:[...archives].sort(),date:'2026-12-13',originalNotes:originalNoteCount,splitSources:sourceRanges.size,splitNotes:splitNoteCount,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),catalogueRecords:catalogueRecordAudit,sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
   pages['named-polynomials.html']=finished(pages['named-polynomials.html']().replace(/\b\d+ proof chapters\b/,`${report.families} family guides · ${report.proofNotes} proof chapters`));
   await mkdir(new URL('.build/',root),{recursive:true});await writeFile(new URL('.build/family-organization-audit.json',root),JSON.stringify(report,null,2)+'\n');
   console.log(`Organized ${report.families} families; split ${report.splitSources} composite notes into ${report.splitNotes} family notes; curated ${report.highlights} results.`);

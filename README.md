@@ -24,8 +24,11 @@ The results overview uses the same organization and previews theorem titles
 before their detailed statements.
 Search opens the matching subject and family. Direct links to a scope open its
 containing sections. Native disclosure controls also work without JavaScript.
-Family guides remain the canonical place for full statements, smaller cases
-and unresolved questions.
+Family guides contain the complete records: definitions, separate
+irreducibility and Galois statements, examples, references, smaller cases and
+unresolved questions. The main catalogue keeps compact linked scope rows;
+its search still includes the full record text and references. Existing scope
+links remain available both in the index and in the family guides.
 
 ## Reviewed edition · 13 December 2026
 

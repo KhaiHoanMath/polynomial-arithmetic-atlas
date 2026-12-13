@@ -266,7 +266,9 @@
   const recordPanels=new Map(entries.map(entry=>[entry,entry.closest('[data-catalogue-record]')]));
   let beforeFilter=null;
   const normalized=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');
-  const searches=new Map(entries.map(e=>[e,normalized(e.dataset.search+' '+e.textContent)]));
+  // Index rows carry the complete record's former text. Use that corpus rather
+  // than the new navigation labels so compaction preserves every search query.
+  const searches=new Map(entries.map(e=>[e,normalized(e.dataset.search+' '+(e.dataset.searchText??e.textContent))]));
   const contributions=new Map(entries.map(e=>[e,JSON.parse(e.dataset.contribution)]));
   let debounce;
   function update(writeURL=true){
