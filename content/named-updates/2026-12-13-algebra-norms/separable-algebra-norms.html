@@ -1,0 +1,107 @@
+<p class="named-proof-overview">Generic norms and principal polynomials are classical constructions in the theory of algebras. This note covers every finite-dimensional separable associative algebra over every field, including nonsplit central simple algebras. It determines all irreducible factors, the exact permutation groups and the exact constant field. The split determinant and the separable group-algebra cases already in the Atlas are included as special cases. The separate modular group-determinant theorem permits nonseparable group algebras and has its own proof.</p>
+
+<h2 id="algebra-norm-definition">Reduced norms and the native characteristic variable</h2>
+<p>Let \(k\) be any field. Let \(A\ne0\) be a finite-dimensional separable associative \(k\)-algebra with identity. Thus</p>
+\[
+ A=\prod_{i=1}^s A_i,\qquad Z(A_i)=E_i,
+ \qquad [E_i:k]=e_i,\qquad \dim_{E_i}A_i=d_i^2,
+\]
+<p>where each \(E_i/k\) is finite separable and each \(A_i\) is central simple over \(E_i\). Equivalently, \(A\otimes_k\overline k\) is a product of full matrix algebras. Choose any \(k\)-basis \(v_1,\ldots,v_N\), introduce independent variables \(x_1,\ldots,x_N\), and put \(a=\sum_jx_jv_j\), \(K=k(\mathbf x)\). Write \(a_i\) for its component in \(A_i\). Define</p>
+\[
+ P_i(T)=N_{E_i/k}\!\left(\operatorname{rch}_{A_i/E_i}(T,a_i)\right),
+ \qquad P_A(T)=\prod_iP_i(T),
+\]
+\[
+ N_i(a_i)=N_{E_i/k}\!\left(\operatorname{Nrd}_{A_i/E_i}(a_i)\right),
+ \qquad N_A(a)=\prod_iN_i(a_i).
+\]
+<p>The norm of a polynomial here means the product over all embeddings of its coefficient field. Reduced characteristic polynomials and reduced norms are defined by the ordinary matrix characteristic polynomial and determinant after a splitting extension; their coefficients descend to the center. The displayed definitions are independent of the chosen basis up to an invertible linear substitution. Set \(D=\sum_i e_id_i\). Then \(P_A\) is monic of degree \(D\), and \(P_A(T)=N_A(T1-a)\).</p>
+
+<p>If a Galois group is requested for the norm itself, choose the first basis vector to be the identity and write \(a=x_0 1+b\). Then \(N_A(x_0 1+b)\), regarded as a polynomial in \(x_0\) over the field of the remaining coordinates, has the same root action and constant field as the principal polynomial. Indeed \(P_A(T)=P_b(T-x_0)\); changing all coordinates of \(b\) to their negatives identifies its principal polynomial with the norm in the identity variable. Adjoining the independent translation variable does not change a splitting group or its algebraic constants.</p>
+
+<h2 id="algebra-norm-main">Complete factors, groups and constants</h2>
+<p>Let \(C\subset\overline k\) be the compositum of the normal closures of the fields \(E_i/k\), let \(\Gamma=\operatorname{Gal}(C/k)\), and put \(\Omega_i=\operatorname{Hom}_k(E_i,C)\). For \(\sigma\in\Omega_i\), let \(P_{i,\sigma}\) and \(N_{i,\sigma}\) be the corresponding conjugates of the reduced characteristic polynomial and norm. The group \(\Gamma\) acts on \(\Omega_i\) by composition.</p>
+<div class="theorem math-block"><p><strong>Theorem.</strong> For every such algebra and coefficient field:</p>
+<ol>
+<li>Each \(N_{i,\sigma}\) is absolutely irreducible of total degree \(d_i\), and each \(P_{i,\sigma}\) is separable and geometrically irreducible of degree \(d_i\) in \(T\). Over \(k\), the complete irreducible factors are exactly \(N_i\) and \(P_i\), of degrees \(e_id_i\). Thus \(N_A\) and \(P_A\) are irreducible exactly when \(A\) is simple.</li>
+<li>The exact geometric and arithmetic groups of \(P_A\), on its \(D\) distinct roots, are</li>
+</ol>
+\[
+ G_{\mathrm{geom}}=\prod_{i=1}^s\prod_{\sigma\in\Omega_i}S_{d_i},
+ \qquad
+ G_{\mathrm{arith}}=
+ \left(\prod_{i=1}^s\prod_{\sigma\in\Omega_i}S_{d_i}\right)\rtimes\Gamma.
+\]
+<p>Here \(\Gamma\) permutes the indicated blocks through its action on the center embeddings. The exact algebraic constant field of the splitting extension is \(C\). The group of one irreducible factor \(P_i\) is obtained by using only \(i\) and the normal closure of \(E_i/k\).</p>
+<ol start="3">
+<li>In particular, for every central simple algebra of degree \(d\), its reduced norm is absolutely irreducible and its generic reduced characteristic polynomial is geometrically irreducible with regular exact group \(S_d\). No splitting field for the algebra needs to be added to the constants.</li>
+<li>The ordinary left-regular determinant and characteristic polynomial have the complete factorizations</li>
+</ol>
+\[
+ \det_k(L_a)=\prod_i N_i(a_i)^{d_i},\qquad
+ \det_k(TI-L_a)=\prod_iP_i(T)^{d_i}.
+\]
+<p>Their splitting groups on distinct roots are unchanged. These regular-representation polynomials are irreducible exactly when \(A\) is a field. The generic minimal polynomial of \(a\) is \(P_A\), with no repetitions.</p>
+</div>
+
+<h3 id="algebra-norm-split-proof">The split matrix blocks</h3>
+<div class="proof"><p><em>Proof.</em> After extending to \(\overline k\), an invertible linear change of the \(N\) independent coordinates identifies \(a\) with independent generic matrices, one of size \(d_i\) for each pair \((i,\sigma)\). The determinant of a generic \(d\times d\) matrix is absolutely irreducible. For \(d\ge2\), its zero set is the closure of the image of the product map from \(d\times(d-1)\) and \((d-1)\times d\) matrices, hence is irreducible; a rank-\(d-1\) diagonal matrix is a simple zero, excluding a repeated defining equation. The case \(d=1\) is linear.</p>
+<p>The characteristic polynomial of a generic matrix is irreducible and has group \(S_d\) in every characteristic. A companion-matrix specialization gives the generic monic polynomial of degree \(d\). Its splitting field is the rational field in \(d\) independent ordered roots, with fixed field generated by their elementary symmetric functions, so its exact group is \(S_d\). A monic degree-preserving separable specialization embeds that group into the generic group; the permutation upper bound is already \(S_d\). Applying this over algebraically closed constants proves geometric irreducibility and regularity. Alternatively, multivariate irreducibility follows directly from the determinant by the invertible substitution on the diagonal entries \(y_{jj}\mapsto T-y_{jj}\).</p>
+<p>Independent blocks yield independent regular splitting covers. Over algebraically closed constants, their integral varieties are geometrically integral; their product is integral and has covering degree equal to the product of the individual degrees. Thus the joint geometric group is precisely the displayed direct product. Each generic matrix also has minimal polynomial of full degree: the nonzero cyclic-vector determinant is witnessed by a companion matrix. Distinct independent blocks have coprime characteristic polynomials, so their least common multiple is their product. This proves the generic minimal-polynomial statement.</p>
+<p>The center-embedding action is transitive on each \(\Omega_i\). Unique factorization over \(\overline k\) shows that a \(k\)-factor must be a product of whole Galois orbits of the absolute factors. Hence \(P_i\) and \(N_i\) are precisely the irreducible factors over \(k\). Within a full matrix block, left multiplication acts on its \(d_i\) columns independently, so its determinant and characteristic polynomial repeat the reduced factor \(d_i\) times. Descent proves the displayed regular-representation identities.</p></div>
+
+<h3 id="algebra-norm-constant-proof">Why the constants are exactly the normal closures of the centers</h3>
+<div class="proof"><p>Let \(L/K\) be the splitting field of \(P_A\). All polynomials \(P_{i,\sigma}\) are defined over \(C\), even when \(A_i\) does not split over \(C\). Their root sets are pairwise disjoint. Since each is the monic product of a subset of the roots in \(L\), its coefficients lie in \(L\). In particular its reduced-trace coefficient is a linear form</p>
+\[
+ \ell_{i,\sigma}=\sum_j t_{i,\sigma,j}x_j\in L\cap C(\mathbf x).
+\]
+<p>After a further splitting extension, these trace functionals are the ordinary matrix traces on separate full matrix blocks, hence are linearly independent. Matrix trace is nonzero even when the characteristic divides \(d_i\), since a diagonal matrix unit has trace one. If \(\gamma\in\Gamma\) fixes all the \(\ell_{i,\sigma}\), it fixes every label \((i,\sigma)\), because their trace functionals are distinct. The action on all center embeddings is faithful: their images generate \(C\). Therefore the joint stabilizer is trivial. Galois correspondence gives</p>
+\[
+ K(\ell_{i,\sigma}:i,\sigma)=C(\mathbf x),
+ \qquad C\subseteq L.
+\]
+<p>Over \(C(\mathbf x)\), the arithmetic group is bounded by the product of the symmetric groups on the individual blocks. The geometric group already attains that product, so equality holds and there are no further constants. Over \(K\), the full group lies in the permutation preimage of \(\Gamma\), namely the stated semidirect product. Its kernel is the full geometric product and its quotient is all of \(\Gamma\), since \(C\subseteq L\). Its order therefore equals the upper bound, proving equality. This order argument proves the split permutation-group description; it does not assume that an arbitrary abstract group extension splits. All center extensions are separable, so the argument applies unchanged to imperfect \(k\). &#9633;</p></div>
+
+<h2 id="algebra-norm-examples">Two different sources of arithmetic behavior</h2>
+<p>For the Hamilton quaternion algebra over \(\mathbb Q\), write \(a=x_0+x_1i+x_2j+x_3k\). Then</p>
+\[
+ \operatorname{rch}(T,a)=T^2-2x_0T+x_0^2+x_1^2+x_2^2+x_3^2.
+\]
+<p>Its generic group is regular \(S_2\), with constants exactly \(\mathbb Q\), although the algebra itself is nonsplit. The division-algebra obstruction does not force a constant extension in the generic root cover.</p>
+<p>By contrast, if \(E=k(\sqrt d)\) is a separable quadratic field in characteristic different from two, the generic norm and characteristic polynomial are</p>
+\[
+ N(u+v\sqrt d)=u^2-dv^2,\qquad
+ P(T)=T^2-2uT+u^2-dv^2.
+\]
+<p>They are irreducible over the stated \(k\)-coefficient fields, but the geometric root group is trivial. The exact splitting field is \(E(u,v)\), so the arithmetic group \(C_2\) comes entirely from constants. For every finite separable field extension, the same statement uses its full normal closure and its natural action on the embeddings.</p>
+
+<h2 id="algebra-norm-rational-pullbacks">Every separable rational pullback</h2>
+<p>Let \(R=A_0/B_0\in k(X)\) be nonconstant and separable, with coprime numerator and denominator and degree \(m\). Let \(G_R\), \(H_R\), and \(D_R\) be the arithmetic group, geometric group, and exact constants of \(A_0(X)-TB_0(X)\), and let \(\chi:G_R\twoheadrightarrow\operatorname{Gal}(D_R/k)\) be restriction. For each simple algebra component define</p>
+\[
+ Q_i(X)=B_0(X)^{e_id_i}P_i(R(X)).
+\]
+<p><strong>Theorem.</strong> Each \(Q_i\) is separable and irreducible of degree \(me_id_i\). Its geometric factors are indexed by \(\Omega_i\), each of degree \(md_i\). For their joint splitting field the geometric group is</p>
+\[
+ H_R^D\rtimes\prod_{i,\sigma}S_{d_i}
+       =\prod_{i,\sigma}(H_R\wr S_{d_i}),
+\]
+<p>and the exact constants are \(CD_R\). To specify the arithmetic permutation group completely, label the \(D\) outer roots by their blocks, put \(B=(\prod_{i,\sigma}S_{d_i})\rtimes\Gamma\), and let \(\rho:B\to\Gamma\) be the quotient. The group is exactly</p>
+\[
+ \left\{((g_1,\ldots,g_D),b)\in G_R^D\rtimes B:
+ \begin{array}{l}
+ \chi(g_1)=\cdots=\chi(g_D)=\delta,\\
+ \delta|_{C\cap D_R}=\rho(b)|_{C\cap D_R}
+ \end{array}\right\}.
+\]
+<p>When \(A\) is central simple, \(C=k\), so this is the familiar common-constant subgroup of \(G_R^d\rtimes S_d\), with geometric group \(H_R\wr S_d\). The statements express the pullback exactly in terms of the given inner rational cover; they do not assert a uniform symmetric group for every rational map.</p>
+<div class="proof"><p><em>Proof.</em> Over algebraically closed constants, specialize all matrix blocks to diagonal matrices with independent diagonal entries. The pullback becomes a product of \(D\) independent copies of the inner cover. This is a degree-preserving separable specialization and gives the subgroup \(H_R^D\). The outer root group is the full product of the \(S_{d_i}\), as already proved. The standard block-action upper bound now gives equality with the stated geometric group. Generic finite values of \(R\) cannot be roots identically, and at a pole the cleared numerator is a power of \(A_0\), so the degree is exactly \(mD\) and no denominator factor has been introduced.</p>
+<p>The pullback splitting field contains every outer root as \(R\) of an inner root; it therefore contains \(C\). After adjoining \(C\), choose one outer root \(\beta\). Its root field is regular over \(C(\beta)\): translating the generic algebra element by \(\beta1\) identifies its equation with the reduced-norm hypersurface of one central simple component, with all other coordinates free. That hypersurface is geometrically integral and generically smooth, as the generic determinant is. Its function field is thus a regular extension of \(C(\beta)\). The inner cover remains linearly disjoint from that root field, so its exact constants after base change, namely \(CD_R\), are contained in the full splitting field.</p>
+<p>Every root permutation lies in the displayed arithmetic upper bound. The equal constant restrictions arise because all inner copies share \(D_R\); the compatibility condition arises from its intersection with \(C\). This upper bound has order</p>
+\[
+ |H_R|^D\left(\prod_{i,\sigma}d_i!\right)[CD_R:k].
+\]
+<p>The geometric group has the first two factors, and the contained constant field supplies the last. Equality follows, also proving that there are no further constants. Transitivity on the roots belonging to each \(i\) proves the stated irreducibility. Replacing the generic reduced characteristic polynomial by its ordinary regular version retains each corresponding factor with multiplicity \(d_i\). &#9633;</p></div>
+
+<h2 id="algebra-norm-sources">Classical sources and precise scope</h2>
+<p>N. Jacobson, <em>Generic norm of an algebra</em>, Osaka Mathematical Journal <strong>15</strong> (1963), 25–50, <a href="https://doi.org/10.18910/8311">DOI 10.18910/8311</a>, <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/8311/omj15_01_03.pdf">original journal scan</a>, Sections 1–2, explains the classical principal polynomial, generic norm, and irreducibility theory. In Section 2, printed page 33, Jacobson explicitly credits J. Dieudonné, <a href="https://doi.org/10.1007/BF01900429"><em>Sur le polynôme principal d’une algèbre</em></a>, <em>Archiv der Mathematik</em> <strong>8</strong> (1957), 81–84, for associative principal-polynomial irreducibility. This predecessor attribution is taken from Jacobson; it is not a claim to have inspected Dieudonné’s full paper. The definitions and historical irreducibility are not new. The independent matrix-block proof above supplies the exact arithmetic root groups, center constants and rational-cover transfer explicitly. No historical-priority claim is made for these deductions.</p>
+<p>The algebra is finite-dimensional, associative and separable; the entries of its generic element are independent. The theorem includes all division and nonsplit forms satisfying those hypotheses. It does not classify every numerical element of an algebra, nonseparable centers, or arbitrary inseparable rational substitutions. Those restrictions are part of the theorem, not omitted steps in its proof.</p>

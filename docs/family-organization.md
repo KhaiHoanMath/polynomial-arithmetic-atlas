@@ -111,7 +111,8 @@ lists dependencies and exceptions.
 `family-organization-omitted-20261213.json`,
 `family-organization-galois-continuation.json`,
 `family-organization-classical-omissions-20261213.json` and
-`family-organization-completions-20261213.json`, define family ownership and shared
+`family-organization-completions-20261213.json` and
+`family-organization-algebra-norms-20261213.json`, define family ownership and shared
 methods.
 Records with the same family ID are merged. Each family may declare:
 

@@ -113,6 +113,28 @@ written proofs and run in both validation and publication workflows. The
 preceding omitted-family checker was also repaired to remove a local output
 path; all seven preceding suites remain required.
 
+## Generic algebra norms · 13 December 2026
+
+The [algebra-norm review](literature/reviews/2026-12-13-algebra-norms.md)
+adds complete classifications for every finite-dimensional separable
+associative algebra, every Albert algebra and every octonion algebra over
+every field. Three separate family proofs determine norm irreducibility,
+principal-polynomial factors, exact groups and arithmetic constants, including
+nonsplit forms and characteristics two and three. The shared rational-pullback
+proof is kept once and covers every separable inner map.
+
+The [proof edition](content/named-updates/2026-12-13-algebra-norms/)
+retains all generic coordinates and states the excluded specialization scopes.
+The exact norm identities add a tenth suite to the classical-omissions runner.
+The historical comparison credits Dieudonné (1957), Jacobson (1963), and the
+all-characteristic constructions of Garibaldi–Petersson–Racine (2023).
+The central class-function, fixed-alpha, fixed-species and sparse cycle-weight
+proofs now also cover every field, using generic indecomposability and Hasse
+derivatives. Their rational substitutions are separable; a forced inseparable
+numerator has its maximal separable field and exact automorphism group stated
+separately. Ordinary and monomial character corollaries retain characteristic
+zero.
+
 ## Repository organization
 
 | Location | Purpose |

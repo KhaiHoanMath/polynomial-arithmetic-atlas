@@ -6,7 +6,7 @@ Run from the repository root with Python 3 and SymPy 1.14:
 python scripts/classical_omissions/run_checks.py
 ```
 
-The runner executes all nine suites, copies each script into its own isolated temporary directory, and checks
+The runner executes all ten suites, copies each script into its own isolated temporary directory, and checks
 its independently computed report. It needs no network access or local
 workspace paths. The same command is required by the validation and publication
 workflows.
@@ -28,3 +28,5 @@ a substitute for a proof of an infinite theorem, formal verification, or externa
 peer review. The full arguments are in
 [`content/named-updates/2026-12-13-classical-omissions`](../../content/named-updates/2026-12-13-classical-omissions/).
 The adjacent JSON files preserve the finite reports.
+
+The algebra-norm continuation adds `check_norm_algebras.py`: 23 exact integer and characteristic-two checks of Zorn multiplicativity, trace reassociation, Albert and octonion characteristic identities, a transposition section, discriminants and smoothness witnesses. Its infinite all-form theorems are proved in `content/named-updates/2026-12-13-algebra-norms/`.

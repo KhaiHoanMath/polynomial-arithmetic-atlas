@@ -1,5 +1,7 @@
 # Classical polynomial omissions: complete scoped classifications
 
+The [algebra-norm continuation](2026-12-13-algebra-norms.md) subsequently extends the central-immanant, fixed-alpha, fixed-species and sparse cycle-weight results below to every characteristic, with complete separable-pullback and inseparable forced-numerator proofs. Ordinary and monomial character corollaries retain characteristic zero. The current records and proof notes incorporate that strengthening.
+
 13 December 2026. Baseline: commit
 `009b90e82a175f1e10605b3131c2d43a8aee1153`, containing 745 catalogue records.
 

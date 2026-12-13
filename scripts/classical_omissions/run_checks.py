@@ -23,6 +23,7 @@ SUITES = [
     ('check_redei_q_examples.py', 'redei_q_examples.json'),
     ('check_orthogonal.py', 'orthogonal_certificate.json'),
     ('check_group_determinants.py', 'check_group_determinants.json'),
+    ('check_norm_algebras.py', 'norm_algebra_certificate.json'),
 ]
 
 def main():
