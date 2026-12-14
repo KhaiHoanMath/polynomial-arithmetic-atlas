@@ -1,0 +1,103 @@
+<p class="named-proof-overview"><a href="random-factor-transfer.html">Whole-family factorization probabilities</a> · Reviewed 14 December 2026.</p>
+<div class="named-proof-provenance">
+<p><strong>Input provenance and catalogue status.</strong>
+The implication proved here is complete from
+\((\mathrm{ZF}_{1/32})\): every number-field Dedekind zeta function is
+zero-free in \(\operatorname{Re}s&gt;31/32\), apart from its pole at one.
+The proposed unconditional conclusion depends on the external
+<a href="https://hexagonmath.org/pdf/2610.00200v2">Cureton–Thorner v2 preprint</a>
+together with the separately posted Tang repair of Lemma 8.1.
+The repair is not an upstream formal-proof revision, and the complete Lean
+dependency graph was not independently rebuilt. The catalogue status is
+<strong>Claimed</strong>, the review status is <strong>Source checked</strong>,
+and the contribution status is <strong>Proposed theorem</strong>.
+See the <a href="random-factor-transfer.html#analytic-provenance">common analytic provenance and repair review</a>.
+The mathematical deduction below does not assume Dedekind RH in addition to
+\((\mathrm{ZF}_{1/32})\).</p>
+</div>
+<h2 id="littlewood-all-degrees-theorem">Littlewood polynomials in every degree</h2>
+<p>This chapter covers the entire original family of independent fair-sign
+polynomials over \(\mathbb Q\), with no restriction on the degree. Its
+full-law input is the <a href="kac-whole-laws.html#kac-whole-laws-statement">finite cyclotomic obstruction theorem</a>.
+The <a href="kac-whole-laws.html#kac-whole-laws-analytic-input">exact Breuillard–Varjú hypotheses</a>,
+<a href="kac-whole-laws.html#kac-whole-laws-concentration">uniform concentration lemma</a>,
+and <a href="kac-whole-laws.html#kac-whole-laws-cyclotomic-tail">all-degree cyclotomic tail</a>
+are proved in the companion chapter. The remaining arithmetic and all
+leading constants are proved below. The original Galois-group column is
+unchanged.</p>
+<h2 id="littlewood-all-degrees-statement">Exact Littlewood parity obstructions</h2>
+<p>Let \[L_n(X)=\sum_{j=0}^n\varepsilon_jX^j,
+ \qquad
+ \mathbb P(\varepsilon_j=1)=\mathbb P(\varepsilon_j=-1)=\tfrac12,\] with all signs independent. Multiplication by the leading sign identifies this model with the monic fair-sign model in <a href="kac-whole-laws.html#kac-whole-laws-statement">Corollary S2</a>: the signs \(\varepsilon_n\varepsilon_0,\ldots,
+\varepsilon_n\varepsilon_{n-1}\) are independent fair signs. Factorization is unchanged.</p>
+<p>The linear-factor count and its parity distinction are classical; see Borst, Boyd, Brekken, Solberg, M. M. Wood and P. M. Wood <a href="https://people.math.harvard.edu/~pmwood/Publications/RandPoly5.pdf">Borst et al., Lemma 5.2 and Proposition 5.3</a>. Their paper formulates the odd-degree conditional-dominance assertion as Conjecture 2.1. We reproduce the count to keep the parity normalization explicit and then deduce its dominance from the all-orders theorem.</p>
+<p><strong>Theorem S6 (odd and even Littlewood degrees).</strong> For odd \(n=2m-1\), the probability of a root at \(1\) or \(-1\) is exactly <span id="littlewood-all-degrees-eq-1"></span>\[b_n=2\frac{\binom{2m}{m}}{2^{2m}}
+       -\mathbf1_{2\mid m}
+          \left(\frac{\binom m{m/2}}{2^m}\right)^2.
+ \tag{L1}\] As \(n\to\infty\) through odd degrees, <span id="littlewood-all-degrees-eq-2"></span>\[\mathbb P(L_n\text{ reducible})
+       =b_n+O(n^{-1})
+       =2\sqrt{\frac{2}{\pi(n+1)}}+O(n^{-1}).
+ \tag{L2}\] For even degrees, <span id="littlewood-all-degrees-eq-3"></span>\[\mathbb P(L_n\text{ reducible})=
+ \begin{cases}
+  \displaystyle\frac{4\sqrt3}{\pi(n+1)}+O(n^{-2}),
+                   &amp;n\equiv2\pmod6,\\[5pt]
+  O(n^{-2}),       &amp;n\equiv0,4\pmod6.
+ \end{cases}
+ \tag{L3}\] If \(n\equiv2\pmod6\) and \(q=(n+1)/3\), the exact probability of the degree-two cyclotomic obstruction is <span id="littlewood-all-degrees-eq-4"></span>\[\frac{2}{8^q}\sum_{j=0}^{q}\binom qj^3.
+ \tag{L4}\] For \(n\ge8\) in this congruence class, reducibility differs from <a href="#littlewood-all-degrees-eq-4">(L4)</a> by a nonnegative \(O(n^{-2})\) term. All degree-two Littlewood polynomials are irreducible; in that exceptional initial degree a cyclotomic quadratic is the whole polynomial, not a proper factor.</p>
+<p><em>Proof of the odd-degree assertion.</em> Write \(U\) and \(V\) for the sums of the even- and odd-indexed signs. They are independent sums of \(m\) fair signs, and \(L_n(1)=U+V\), \(L_n(-1)=U-V\). Each zero event has probability \(\binom{2m}{m}/2^{2m}\). Their intersection is \(U=V=0\), of probability zero if \(m\) is odd and \([\binom m{m/2}/2^m]^2\) if \(m\) is even. Inclusion–exclusion proves <a href="#littlewood-all-degrees-eq-1">(L1)</a>. Equation <a href="kac-whole-laws.html#kac-whole-laws-eq-4">(K4)</a> and Stirling’s estimate prove <a href="#littlewood-all-degrees-eq-2">(L2)</a>. The formula for the root event is exact also at \(n=1\); the asymptotic reducibility statement concerns increasing odd degrees. \(\square\)</p>
+<h2 id="littlewood-all-degrees-mod-two">The complete characteristic-two restriction</h2>
+<p>For even \(n\) both \(L_n(1)\) and \(L_n(-1)\) are sums of the odd number \(n+1\) of odd integers, so neither can vanish. A stronger restriction follows from reduction modulo two.</p>
+<p><strong>Lemma S7 (all admissible cyclotomic orders in even degree).</strong> If \(n\) is even, set \(t=n+1\). Then <span id="littlewood-all-degrees-eq-5"></span>\[\Phi_m\mid L_n\quad\Longrightarrow\quad
+ m=d\text{ or }2d,\qquad d&gt;1\text{ odd},\quad d\mid t.
+ \tag{L5}\] Every cyclotomic factor has multiplicity one, and the partner factors \(\Phi_d\) and \(\Phi_{2d}\) cannot both divide \(L_n\).</p>
+<p><em>Proof.</em> In \(\mathbb F_2[X]\), \[\overline L_n=1+X+\cdots+X^{t-1}=\frac{X^t-1}{X-1}.\] Since \(t\) is odd, \(X^t-1\) has derivative \(X^{t-1}\) and is squarefree; the simple factor \(X-1\) has been removed. For \(m=2^ad\) with \(d\) odd, the standard cyclotomic identities reduce to \[\overline\Phi_m=
+ \begin{cases}
+  \overline\Phi_d,&amp;a=0,1,\\
+  (\overline\Phi_d)^{2^{a-1}},&amp;a\ge2.
+ \end{cases}\] For odd \(d\), the roots of \(\overline\Phi_d\) have exact multiplicative order \(d\). Indeed the factors \(\overline\Phi_e\), \(e\mid d\), have squarefree product \(X^d-1\), so their roots are separated by their orders. Thus a factor can occur in \(\overline L_n\) only when \(d\mid t\) and \(d&gt;1\), and squarefreeness forces \(a\le1\). The same squarefreeness excludes a repeated cyclotomic factor and excludes simultaneous partners, whose reductions are identical. \(\square\)</p>
+<h2 id="littlewood-all-degrees-quadratic-obstruction">The exact quadratic obstruction</h2>
+<p>The only cyclotomic polynomials of degree two are \(\Phi_3,\Phi_4,\Phi_6\), and there are none of degree three. Lemma S7 excludes \(\Phi_4\) and permits \(\Phi_3,\Phi_6\) only when \(3\mid t\). Formula <a href="kac-whole-laws.html#kac-whole-laws-eq-3">(K3)</a> with \(R=4\) therefore proves the \(O(n^{-2})\) assertion when \(3\nmid t\).</p>
+<p>Suppose now \(t=3q\) is odd. The sums \(S_0,S_1,S_2\) of signs in the three residue classes modulo three are independent sums of exactly \(q\) signs. For a primitive cube root \(\zeta\), the equality \(L_n(\zeta)=0\) is equivalent to \(S_0=S_1=S_2\). Hence \[a_q:=\mathbb P(\Phi_3\mid L_n)
+       =8^{-q}\sum_{j=0}^{q}\binom qj^3.\] The sign change \(\varepsilon_j\mapsto(-1)^j\varepsilon_j\) preserves the joint law and exchanges \(\Phi_3\) and \(\Phi_6\). Their probabilities are equal and their events are disjoint by Lemma S7. This proves <a href="#littlewood-all-degrees-eq-4">(L4)</a>; the \(R=4\) formula gives its stated error for \(n\ge8\).</p>
+<h2 id="littlewood-all-degrees-leading-constants">A lattice calculation for the leading constants</h2>
+<p>For a fixed integer \(p\ge2\), let \(B_1,\ldots,B_p\) be independent fair bits and form the \((p-1)\)-dimensional integer-valued random vector \[Z=(B_1-B_p,\ldots,B_{p-1}-B_p).\] For \(q\) independent copies of this vector, their sum is zero precisely when \(p\) independent binomial variables of parameters \((q,1/2)\) are equal. Its return probability is therefore \[a_{p,q}=2^{-pq}\sum_{j=0}^{q}\binom qj^p.\] The distribution of \(Z\) is symmetric, and its support contains zero and every standard basis vector. It is aperiodic. Its covariance matrix is \[\Sigma_p=\frac{I_{p-1}+J_{p-1}}4,
+ \qquad \det\Sigma_p=\frac{p}{4^{p-1}},\] where \(J_{p-1}\) is the all-ones matrix. These facts give, for each fixed \(p\), <span id="littlewood-all-degrees-eq-6"></span>\[a_{p,q}=\frac1{\sqrt p}
+             \left(\frac2{\pi q}\right)^{(p-1)/2}
+          +O_p(q^{-(p+1)/2}).
+ \tag{L6}\]</p>
+<p>For clarity, the error term follows directly from Fourier inversion. Let \(r=p-1\) and let \(\psi_p\) be the characteristic function of \(Z\). Since its support contains zero and every basis vector, \(|\psi_p(\theta)|&lt;1\) away from zero on the torus. Symmetry and the finite step support give, in a fixed neighborhood of zero, \[\log\psi_p(\theta)
+       =-\tfrac12\theta^T\Sigma_p\theta+O_p(\|\theta\|^4).\] The function is positive in a sufficiently small such neighborhood, so this logarithm is well defined. Outside that neighborhood the integral of \(\psi_p(\theta)^q\) is exponentially small. Inside it, the difference from \(\exp(-q\theta^T\Sigma_p\theta/2)\) is at most \[C_pq\|\theta\|^4 e^{-c_pq\|\theta\|^2}.\] Its integral in \(r\) dimensions is \(O_p(q^{-r/2-1})\). The full Gaussian integral, divided by \((2\pi)^r\), equals \[(2\pi q)^{-r/2}(\det\Sigma_p)^{-1/2}
+       =\frac1{\sqrt p}\left(\frac2{\pi q}\right)^{r/2},\] which proves <a href="#littlewood-all-degrees-eq-6">(L6)</a>.</p>
+<p>For \(p=3\) this gives \[a_q=\frac2{\pi\sqrt3\,q}+O(q^{-2}).\] In particular \(2a_q=4\sqrt3/(\pi(n+1))+O(n^{-2})\) when \(n+1=3q\), completing the proof of <a href="#littlewood-all-degrees-eq-3">(L3)</a>. The covariance here is explicitly \(\left(\begin{smallmatrix}1/2&amp;1/4\\1/4&amp;1/2\end{smallmatrix}\right)\), of determinant \(3/16\), so no lattice-span multiplier is omitted.</p>
+<h2 id="littlewood-all-degrees-prime-hierarchy">The fixed-prime hierarchy in even degrees</h2>
+<p><strong>Corollary S8.</strong> Fix an odd prime \(p\). Along even degrees for which the least prime divisor of \(n+1\) is \(p\), <span id="littlewood-all-degrees-eq-7"></span>\[\mathbb P(L_n\text{ reducible})
+  =\frac2{\sqrt p}
+        \left(\frac{2p}{\pi(n+1)}\right)^{(p-1)/2}
+       +O_p(n^{-(p+1)/2}).
+ \tag{L7}\] For every fixed \(R\ge1\), if the least prime divisor of the odd integer \(n+1\) is at least \(R+1\), then <span id="littlewood-all-degrees-eq-8"></span>\[\mathbb P(L_n\text{ reducible})\ll_R n^{-R/2}.
+ \tag{L8}\]</p>
+<p><em>Proof.</em> Every odd divisor \(d&gt;1\) of \(n+1\) has prime factors at least \(p\). If \(d\) is a prime different from \(p\), then \(\varphi(d)=d-1\ge p+1\). If \(d\) is composite, its totient is at least \(p(p-1)\) when a prime is repeated, or at least \((p-1)^2\) when distinct prime factors occur; in either case it is at least \(p+1\). It follows from Lemma S7 that the only possible cyclotomic factors of degree less than \(p+1\) are \(\Phi_p\) and \(\Phi_{2p}\).</p>
+<p>Let \(q=(n+1)/p\). Grouping signs into the \(p\) residue classes shows that \(\Phi_p\mid L_n\) if and only if their sums are all equal. Its probability is exactly \(a_{p,q}\); the partner factor has the same probability by the sign substitution, and the two events are disjoint. Taking \(R=p+1\) in <a href="kac-whole-laws.html#kac-whole-laws-eq-3">(K3)</a>, followed by <a href="#littlewood-all-degrees-eq-6">(L6)</a>, proves <a href="#littlewood-all-degrees-eq-7">(L7)</a>. The assertion is asymptotic for fixed \(p\); the initial degree \(n=p-1\), where such a cyclotomic polynomial could occupy the whole degree, is not interpreted as a proper-factor event.</p>
+<p>For the second assertion, any admissible \(d&gt;1\) has \(\varphi(d)\ge p-1\ge R\), where \(p\) is the least prime divisor of \(n+1\). There are therefore no cyclotomic obstructions of degree less than \(R\). Formula <a href="kac-whole-laws.html#kac-whole-laws-eq-3">(K3)</a> proves <a href="#littlewood-all-degrees-eq-8">(L8)</a>. \(\square\)</p>
+<p>The constants in <a href="#littlewood-all-degrees-eq-7">(L7)</a> depend on the fixed prime \(p\), and those in <a href="#littlewood-all-degrees-eq-8">(L8)</a> depend on the fixed threshold \(R\). They are not asserted to be uniform when either parameter grows with \(n\). For example, along even degrees with \(n+1\) prime, the reducibility probability is smaller than every fixed inverse power of \(n\), with a separate constant for each power. No historical-priority claim is needed for these consequences of the two cited analytic inputs and the explicit cyclotomic calculation.</p>
+<h2 id="littlewood-all-degrees-conditional-dominance">Conditional dominance of the smallest possible factors</h2>
+<p><strong>Corollary S9.</strong> Under the same zero-free input, as \(n\to\infty\) through odd degrees, <span id="littlewood-all-degrees-eq-9"></span>\[\mathbb P\bigl(L_n(1)L_n(-1)=0\mid L_n\text{ reducible}\bigr)
+        =1-O(n^{-1/2}).
+ \tag{L9}\] This proves the conclusion of <a href="https://people.math.harvard.edu/~pmwood/Publications/RandPoly5.pdf">Borst et al., Conjecture 2.1</a> from \(\mathrm{ZF}_{1/32}\). For each fixed odd prime \(p\), along even degrees whose least prime divisor of \(n+1\) is \(p\), <span id="littlewood-all-degrees-eq-10"></span>\[\mathbb P\bigl(\Phi_p\mid L_n\text{ or }\Phi_{2p}\mid L_n
+                    \mid L_n\text{ reducible}\bigr)
+        =1-O_p(n^{-1}).
+ \tag{L10}\]</p>
+<p><em>Proof.</em> For sufficiently large \(n\), the indicated low-degree-factor event \(E_n\) implies reducibility \(\mathcal R_n\). In odd degree, \(\mathbb P(E_n)\asymp n^{-1/2}\) by <a href="#littlewood-all-degrees-eq-1">(L1)</a>, while \(0\le\mathbb P(\mathcal R_n)-\mathbb P(E_n)=O(n^{-1})\). Since \[1-\mathbb P(E_n\mid\mathcal R_n)
+   =\frac{\mathbb P(\mathcal R_n)-\mathbb P(E_n)}
+          {\mathbb P(\mathcal R_n)},\] division proves <a href="#littlewood-all-degrees-eq-9">(L9)</a>. In the fixed-\(p\) even case, \(\mathbb P(E_n)=2a_{p,(n+1)/p}\asymp_p n^{-(p-1)/2}\), and the \(R=p+1\) instance of <a href="kac-whole-laws.html#kac-whole-laws-eq-3">(K3)</a> bounds the nonnegative difference by \(O_p(n^{-(p+1)/2})\). The same division proves <a href="#littlewood-all-degrees-eq-10">(L10)</a>. Both conditioning events have positive probability for sufficiently large \(n\) by their displayed positive leading terms. \(\square\)</p>
+<h2 id="littlewood-all-degrees-sources">Primary sources and exact review scope</h2>
+<ol>
+<li><a href="https://doi.org/10.4310/ACTA.2019.v223.n2.a1">Emmanuel Breuillard and Peter P. Varjú, Irreducibility of random polynomials of large degree, Acta Mathematica 223 (2019), 195–249</a>. Published Theorem 5: a polynomial coefficient-height bound, a common interior law with a uniform l2 gap, arbitrary independent endpoint laws, and a shrinking zero-free disk for every root field imply one irreducible core plus cyclotomic factors. No Galois-group conclusion is imported from this theorem.</li>
+<li><a href="https://arxiv.org/pdf/1810.13360">Breuillard–Varjú, author version arXiv:1810.13360v2 (16 October 2019)</a>. Theorem 5 on author-PDF page 5; Lemma 45 and Section 9.2 on pages 44–45. The present chapter independently proves uniform concentration and the complete cyclotomic tail, including the changed constant-term law after conditioning.</li>
+<li><a href="https://hexagonmath.org/pdf/2610.00200v2">Dean Cureton and Jesse Thorner, Report: A quasi-Riemann hypothesis for Dedekind zeta functions, Hexagon 2610.00200v2</a>. External October 2026 preprint, Theorem 1.1 on page 3: every number-field Dedekind zeta function is zero-free in Re(s)&gt;31/32 away from its pole at 1. The catalogue retains Claimed status for deductions that depend on this external input.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.tex">Tang review repository: separate repair of Cureton–Thorner Lemma 8.1</a>. A separately posted local revision replaces the compact-integral justification in Lemma 8.1 by an invariant-form argument. It is not an upstream revision of the original authors&#x27; Lean proof. The common analytic-provenance chapter records the review scope.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.provenance.json">Provenance record for the separate Lemma 8.1 repair</a>. Identifies the official and revised source hashes and the specific replaced lines. The complete Lean dependency graph was not independently rebuilt for this Atlas deduction.</li>
+<li><a href="https://doi.org/10.1080/10586458.2017.1325790">Christian Borst, Evan Boyd, Claire Brekken, Samantha Solberg, Melanie Matchett Wood and Philip Matchett Wood, Irreducibility of Random Polynomials, Experimental Mathematics 27(4) (2018), 498–506</a>. Published predecessor for the linear-factor count and conditional dominance conjecture; online publication 30 May 2017. The odd-degree event count is not claimed as new here.</li>
+<li><a href="https://people.math.harvard.edu/~pmwood/Publications/RandPoly5.pdf">Borst–Boyd–Brekken–Solberg–Wood–Wood, author PDF</a>. Lemma 5.2 and Proposition 5.3 give the parity and linear-factor count; Conjecture 2.1 asks for asymptotic conditional dominance of linear factors in odd degree. The present all-orders theorem proves that conclusion from ZF_1/32, with an explicit error.</li>
+</ol>

@@ -74,7 +74,7 @@ test('the ten new scopes have explicit complete statuses and substantive publish
   }
 });
 
-test('all 114 original Partial records retain both original statuses and stay outside selected results', async () => {
+test('the 114 original Partial records retain their scope; only the independently completed Littlewood model is promoted', async () => {
   const rows = await records(), baseline = scopeAudit.rows;
   assert.equal(baseline.length, 114);
   assert.equal(new Set(baseline.map(row => row.id)).size, baseline.length);
@@ -82,6 +82,15 @@ test('all 114 original Partial records retain both original statuses and stay ou
     assert.equal(old.original_galois_status, 'Partial');
     const current = rows.get(old.id);
     assert.ok(current, 'Original scope is retained: ' + old.id);
+    if (old.id === 'littlewood-polynomials-independent-fair-signs') {
+      // The subsequent all-degree factor-reversal and Galois proof treats
+      // this exact probability ensemble. It is independent of the earlier
+      // conditional factorization deductions and the partial-completion bundle.
+      assert.equal(current.irr, 'Proved');
+      assert.equal(current.gal, 'Proved');
+      assert.equal(selected.has(old.id), true);
+      continue;
+    }
     assert.equal(current.irr, old.original_irreducibility_status, old.id + ' preserves its irreducibility status');
     assert.equal(current.gal, old.original_galois_status, old.id + ' preserves its Galois status');
     assert.equal(selected.has(old.id), false, old.id + ' is not promoted by a smaller completed scope');

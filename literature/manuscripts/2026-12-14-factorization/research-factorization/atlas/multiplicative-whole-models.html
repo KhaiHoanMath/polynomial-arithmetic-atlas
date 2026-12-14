@@ -1,0 +1,50 @@
+<p class="named-proof-overview">Whole-family probability deductions · 14 December 2026 ·
+<a href="random-factor-transfer.html">Common transfer</a> ·
+<a href="multiplicative-whole-models.html">Multiplicative signs</a> ·
+<a href="iid-matrix-whole-laws.html">Full iid matrices</a> ·
+<a href="kac-whole-laws.html">Kac laws</a> ·
+<a href="littlewood-all-degrees.html">Littlewood degrees</a>.</p>
+<div class="named-proof-provenance"><p><strong>Mathematical status.</strong>
+The implication from the displayed uniform zero-free hypothesis is proved
+completely below. In the applications, \((\mathrm{ZF}_{1/32})\) means
+\(\zeta_K(s)\ne0\) for every number field \(K\),
+\(\operatorname{Re}s&gt;31/32\), and \(s\ne1\).
+The proposed unconditional conclusion depends on the external
+Cureton–Thorner v2 preprint and the separate Tang repair of Lemma 8.1.
+The catalogue records <strong>Claimed</strong>, <strong>Source checked</strong>,
+and <strong>Proposed theorem</strong>. The targeted repair and final descent
+were checked, but the entire theta/Poisson argument and Lean dependency graph
+were not independently rebuilt. See the
+<a href="random-factor-transfer.html#analytic-provenance">analytic provenance and precise verification limits</a>.</p></div>
+<p>The root-count notation and uniform error function used below are defined in the <a href="random-factor-transfer.html#random-factor-transfer-discriminant">squarefree discriminant comparison</a>. The deduction uses the <a href="random-factor-transfer.html#transfer-criterion">complete first-moment criterion</a>.</p>
+<h2 id="multiplicative-whole-models-theorem">The full multiplicative Rademacher models</h2>
+<p>Choose independent fair signs \(f(p)\) at the rational primes and set \(f(1)=1\). Consider either of the following two extensions: \(f\) is completely multiplicative; or \(f\) is multiplicative on squarefree integers and is zero on nonsquarefree integers. Put \[P_N(X)=\sum_{j=1}^N f(j)X^j,\qquad R_N(X)=P_N(X)/X.\] At \(N=1\) the exact factorization is \(P_1=X\), and \(R_1=1\) is a unit. The residual irreducibility assertion therefore starts at \(N=2\).</p>
+<h2 id="multiplicative-whole-models-statement">Complete statement</h2>
+<div id="multiplicative-probability-theorem">
+
+</div>
+<p><strong>Theorem M1 (both complete multiplicative models).</strong></p>
+<p>Assume \(\mathrm{ZF}_{1/32}\). For both models and every \(\varepsilon&gt;0\) there is \(C_\varepsilon\) such that, for all \(N\ge2\), \[\Pr(R_N\text{ reducible over }\mathbb Q)
+ \le C_\varepsilon N^{-1/2+\varepsilon}.\] Thus, with the stated probability, the full factorization of \(P_N\) is \(X\) times one irreducible factor. The factor \(X\) occurs exactly once.</p>
+<h2 id="multiplicative-whole-models-proof">Complete proof</h2>
+<div class="proof">
+<p><em>Proof.</em> Set \(d=N-1\), choose \(0&lt;\varepsilon_0&lt;\min(\varepsilon,1/10)\), and take \(x=d^{256}\). Varjú–Xu’s unconditional finite-field estimate <a href="https://arxiv.org/pdf/2511.04240v2">Varjú–Xu, Proposition 4.1</a> applies, for every fixed positive integer \(\ell\), once \(d\) is sufficiently large and an odd prime \(p&gt;d\) satisfies \(\ell\ge\varepsilon_0^{-1}\log p/\log d\). It gives \[|\mathbb E r_{R_N}(p)-1|&lt;d^{-1/2+\varepsilon_0},\qquad
+ \mathbb E b_{R_N}(p)&lt;d^{-1/2+\varepsilon_0}.\] Choose the fixed integer \(\ell\ge256/\varepsilon_0\). These inequalities then hold for every prime in \([x/2,x]\) once \(d\) is sufficiently large. The freedom to choose \(\ell\) permits the larger polynomial prime scale.</p>
+<p>For each realization the nonzero leading coefficient of \(R_N\) is a sign; multiply by it to make the polynomial monic. Its degree is at most \(d\), its roots have absolute value at most \(2\) by Cauchy’s bound, and it is nonconstant since \(f(2)\) is a sign. This includes the squarefree-supported model, in which the actual degree can be smaller than \(d\). Scalar normalization changes neither root counts nor reducibility.</p>
+<p>With \(\delta=1/32\), the error in Theorem <a href="random-factor-transfer.html#transfer-criterion">T3</a> is \[E_{1/32}(d,2,d^{256})
+ \ll d^2d^{-4}+d\,d^{-128}\log d+d^3d^{-256}
+ \ll d^{-2}.\] Apply that theorem with \(\eta=\eta&#39;=d^{-1/2+\varepsilon_0}\). This proves the estimate for large \(d\), and enlarging \(C_\varepsilon\) covers all remaining \(N\ge2\). Finally \(R_N(0)=1\), so \(X^2\nmid P_N\). ◻</p>
+</div>
+<p>Varjú–Xu already proved this probability bound under Dedekind RH. The contribution here is the explicit replacement of that analytic input by the fixed strip, with a compatible prime scale and a uniform treatment of repeated factors. It is not a new proof of their local mixing theorem.</p>
+<h2 id="multiplicative-whole-models-sources">Primary sources and exact scope</h2>
+<ol>
+<li><a href="https://hexagonmath.org/pdf/2610.00200v2">Dean Cureton and Jesse Thorner, A quasi-Riemann hypothesis for Dedekind zeta functions, Hexagon 2610.00200v2</a>. External zero-free preprint, Theorem 1.1. Version history dates v2 to 14 October 2026, while the landing header retains 12 October. The full-scope unconditional deductions retain Claimed status because this external input was not completely reconstructed here.</li>
+<li><a href="https://hexagonmath.org/pdf/2611.00927v1">T. Hu and Q. Tang, Unconditional irreducibility of characteristic polynomials of symmetric Rademacher matrices, Hexagon 2611.00927v1</a>. Lemma 3.2 states the same uniform smoothed prime-ideal estimate. The common chapter proves it independently from ZF_delta using the classical completed-zeta Hadamard product, Mellin inversion and an explicit prime-power bound. No additional analytic assumption or ensemble-specific theorem is imported from this preprint.</li>
+<li><a href="https://hexagonmath.org/pdf/2611.00135v3">Qiyue Tang, Deterministic polynomial-time factorization over finite fields, Hexagon 2611.00135v3</a>. Remark 1.3 identifies the written-proof issue and links the separate Cureton–Thorner revision. The remark was checked in version 3; the polynomial-factorization theorem of Tang&#x27;s paper is not used in the present irreducibility arguments.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.tex">Separate revised source repairing Cureton–Thorner Lemma 8.1</a>. Replaces the residual-norm paragraph by an invariant-form comparison. The targeted repair and the final Mellin/abelian descent were reviewed; the entire preceding theta-function and Poisson argument was not independently reconstructed. This is not an upstream Lean revision.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.provenance.json">Exact provenance of the separate Lemma 8.1 repair</a>. Records the official and revised source hashes and the specific lines replaced. Its stated provenance is kept distinct from that of the original authors&#x27; formal development.</li>
+<li><a href="https://www.numdam.org/article/PMIHES_1984__59__35_0.pdf">D. A. Kazhdan and S. J. Patterson, Metaplectic forms, Publications Mathématiques de l&#x27;IHÉS 59 (1984), 35–142</a>. Pages 104, 114 and 118: the classical local irreducibility, residual realization and invariant-form inputs used in the targeted Lemma 8.1 repair review.</li>
+<li><a href="https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4">AxiomMath DedekindZetaZeroFree repository at the inspected commit</a>. Commit 15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4. The target declaration and a successful upstream compilation job were observed. No independent rebuild or complete local axiom replay is claimed, and these polynomial deductions have not been formalized in Lean.</li>
+<li><a href="https://doi.org/10.1093/imrn/rnag178">P. P. Varjú and M. W. Xu, A random polynomial with multiplicative coefficients is almost surely irreducible, IMRN 2026, no. 16, rnag178</a>. Published main theorem gives the two multiplicative-model probability bounds under Dedekind RH. The present deduction preserves both models and replaces the analytic input by the fixed zero-free strip.</li>
+<li><a href="https://arxiv.org/pdf/2511.04240v2">Varjú–Xu, author version arXiv:2511.04240v2</a>. Unconditional Proposition 4.1: one-prime root and double-root expectations for each fixed mixing parameter ell, permitting the explicit prime scale d^256 used here.</li>
+</ol>

@@ -24,6 +24,8 @@ const galoisFurther20261213=JSON.parse(await readFile(new URL('../content/named-
 const galoisRounds34=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-rounds34/chapters.json',import.meta.url),'utf8'));
 const partialCompletions20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-partial-completions/chapters.json',import.meta.url),'utf8'));
 const factoredAtlas20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-factored-atlas/chapters.json',import.meta.url),'utf8'));
+const factorization20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-factorization/chapters.json',import.meta.url),'utf8'));
+const littlewood20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-littlewood/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -493,7 +495,9 @@ const editions=[
   ...galoisFurther20261213.chapters,
   ...galoisRounds34.chapters,
   ...partialCompletions20261214.chapters,
-  ...factoredAtlas20261214.chapters
+  ...factoredAtlas20261214.chapters,
+  ...factorization20261214.chapters,
+  ...littlewood20261214.chapters
 ];
 
 export async function applyNamedUpdates(context){
@@ -654,7 +658,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
         }
       }
       if(row.outcome){
-        if(!['Irreducible in stated scope','Factored as specified','Factorization criterion','Partial or unresolved'].includes(row.outcome))throw Error('Invalid scoped outcome update: '+row.outcome);
+        if(!['Irreducible in stated scope','Factored as specified','Factorization criterion','Partial or unresolved','Probability or sampled field'].includes(row.outcome))throw Error('Invalid scoped outcome update: '+row.outcome);
         article=once(article,/data-outcome="[^"]*"/,`data-outcome="${esc(row.outcome)}"`,`${row.id} outcome`);
       }
       if(row.note){

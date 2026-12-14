@@ -1,0 +1,49 @@
+<p class="named-proof-overview">Whole-family probability deductions · 14 December 2026 ·
+<a href="random-factor-transfer.html">Common transfer</a> ·
+<a href="multiplicative-whole-models.html">Multiplicative signs</a> ·
+<a href="iid-matrix-whole-laws.html">Full iid matrices</a> ·
+<a href="kac-whole-laws.html">Kac laws</a> ·
+<a href="littlewood-all-degrees.html">Littlewood degrees</a>.</p>
+<div class="named-proof-provenance"><p><strong>Mathematical status.</strong>
+The implication from the displayed uniform zero-free hypothesis is proved
+completely below. In the applications, \((\mathrm{ZF}_{1/32})\) means
+\(\zeta_K(s)\ne0\) for every number field \(K\),
+\(\operatorname{Re}s&gt;31/32\), and \(s\ne1\).
+The proposed unconditional conclusion depends on the external
+Cureton–Thorner v2 preprint and the separate Tang repair of Lemma 8.1.
+The catalogue records <strong>Claimed</strong>, <strong>Source checked</strong>,
+and <strong>Proposed theorem</strong>. The targeted repair and final descent
+were checked, but the entire theta/Poisson argument and Lean dependency graph
+were not independently rebuilt. See the
+<a href="random-factor-transfer.html#analytic-provenance">analytic provenance and precise verification limits</a>.</p></div>
+<p>The root-count notation and uniform error function used below are defined in the <a href="random-factor-transfer.html#random-factor-transfer-discriminant">squarefree discriminant comparison</a>. The deduction uses the <a href="random-factor-transfer.html#transfer-criterion">complete first-moment criterion</a>.</p>
+<h2 id="iid-matrix-whole-laws-theorem">Characteristic polynomials of full iid integer matrices</h2>
+<h2 id="iid-matrix-whole-laws-statement">Complete statement</h2>
+<div id="iid-matrix-probability-theorem">
+
+</div>
+<p><strong>Theorem I1 (every fixed finite integer entry law).</strong></p>
+<p>Let \(\mu\) be a fixed nondegenerate finitely supported probability law on \(\mathbb Z\), and let every entry of the \(n\times n\) matrix \(M_n\) be independent with law \(\mu\). Assume \(\mathrm{ZF}_{1/32}\). There exist \(c,C&gt;0\), depending only on \(\mu\), such that for every \(n\ge1\), \[\Pr\bigl(\det(XI-M_n)\text{ reducible over }\mathbb Q\bigr)
+ \le Ce^{-cn}.\] There is no symmetry or mean-zero assumption.</p>
+<h2 id="iid-matrix-whole-laws-proof">Complete proof</h2>
+<div class="proof">
+<p><em>Proof.</em> Choose \(H\ge1\) bounding the support of \(\mu\), and put \(\alpha=1-\max_a\mu(a)&gt;0\). For \(p&gt;2H+1\) the reduced entry law and all its translates are \(\alpha\)-balanced. Eberhard’s uniform finite-field rank estimate <a href="https://arxiv.org/pdf/2008.01223v2">Eberhard, Theorem 1.4</a> gives, for each \(\lambda\in\mathbb F_p\), \[\Pr(\det(\lambda I-M_n)=0)
+ =p^{-1}+O_\mu(p^{-2}+e^{-c_0n}).\] The diagonal translation by \(\lambda\) is permitted by that theorem. Summing over \(\lambda\) gives \[\mathbb E r_{\chi_n}(p)
+ =1+O_\mu(p^{-1}+pe^{-c_0n}),\qquad \chi_n(X)=\det(XI-M_n).\] Every complex root of \(\chi_n\) has absolute value at most \(nH\) by the row-sum bound. Fix \(0&lt;a&lt;c_0/2\) and put \(x=e^{an}\). Then uniformly for \(p\in[x/2,x]\) the local error is exponentially small. Moreover, \[E_{1/32}(n,nH,e^{an})
+ \ll_H n^2\log(2nH)e^{-an/64}
+          +n^2e^{-an/2}+n^3\log(2nH)e^{-an},\] which is exponentially small after reducing the exponent constant.</p>
+<p>Eberhard’s Proposition 3.6 supplies \[\Pr(\chi_n\text{ has no simple complex root})\ll_\mu e^{-c_1n}.\] It applies to every fixed law under consideration. In the nonzero-mean case the rank-one mean matrix has an isolated eigenvalue of size \(n\mathbb E\mu\), while the centered perturbation has norm \(O_\mu(\sqrt n)\) outside an exponentially small event; continuation preserves the single eigenvalue in the isolated disk. In the mean-zero case Proposition 3.6 uses the corresponding published random-matrix input. A proper power of one irreducible polynomial has no simple root. The proper-power alternative in Theorem <a href="random-factor-transfer.html#transfer-criterion">T3</a> therefore proves the result. As usual, enlarging \(C\) includes the finitely many initial dimensions. ◻</p>
+</div>
+<p>The conclusion covers the original Babai–Vu–Wood row. It does not identify the exact Galois group. A proof of irreducibility supplies transitivity; it does not determine the discriminant square class or distinguish the alternating and symmetric groups.</p>
+<h2 id="iid-matrix-whole-laws-sources">Primary sources and exact scope</h2>
+<ol>
+<li><a href="https://hexagonmath.org/pdf/2610.00200v2">Dean Cureton and Jesse Thorner, A quasi-Riemann hypothesis for Dedekind zeta functions, Hexagon 2610.00200v2</a>. External zero-free preprint, Theorem 1.1. Version history dates v2 to 14 October 2026, while the landing header retains 12 October. The full-scope unconditional deductions retain Claimed status because this external input was not completely reconstructed here.</li>
+<li><a href="https://hexagonmath.org/pdf/2611.00927v1">T. Hu and Q. Tang, Unconditional irreducibility of characteristic polynomials of symmetric Rademacher matrices, Hexagon 2611.00927v1</a>. Lemma 3.2 states the same uniform smoothed prime-ideal estimate. The common chapter proves it independently from ZF_delta using the classical completed-zeta Hadamard product, Mellin inversion and an explicit prime-power bound. No additional analytic assumption or ensemble-specific theorem is imported from this preprint.</li>
+<li><a href="https://hexagonmath.org/pdf/2611.00135v3">Qiyue Tang, Deterministic polynomial-time factorization over finite fields, Hexagon 2611.00135v3</a>. Remark 1.3 identifies the written-proof issue and links the separate Cureton–Thorner revision. The remark was checked in version 3; the polynomial-factorization theorem of Tang&#x27;s paper is not used in the present irreducibility arguments.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.tex">Separate revised source repairing Cureton–Thorner Lemma 8.1</a>. Replaces the residual-norm paragraph by an invariant-form comparison. The targeted repair and the final Mellin/abelian descent were reviewed; the entire preceding theta-function and Poisson argument was not independently reconstructed. This is not an upstream Lean revision.</li>
+<li><a href="https://github.com/tqyqiqi1509/cureton-thorner-v2-review/blob/main/DedekindZeta-v2-local-revised.provenance.json">Exact provenance of the separate Lemma 8.1 repair</a>. Records the official and revised source hashes and the specific lines replaced. Its stated provenance is kept distinct from that of the original authors&#x27; formal development.</li>
+<li><a href="https://www.numdam.org/article/PMIHES_1984__59__35_0.pdf">D. A. Kazhdan and S. J. Patterson, Metaplectic forms, Publications Mathématiques de l&#x27;IHÉS 59 (1984), 35–142</a>. Pages 104, 114 and 118: the classical local irreducibility, residual realization and invariant-form inputs used in the targeted Lemma 8.1 repair review.</li>
+<li><a href="https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4">AxiomMath DedekindZetaZeroFree repository at the inspected commit</a>. Commit 15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4. The target declaration and a successful upstream compilation job were observed. No independent rebuild or complete local axiom replay is claimed, and these polynomial deductions have not been formalized in Lean.</li>
+<li><a href="https://doi.org/10.1007/s00493-020-4657-0">Sean Eberhard, The characteristic polynomial of a random matrix, Combinatorica 42 (2022), 491–527</a>. Published predecessor for every fixed nondegenerate finite integer entry law. Theorem 1.3 retains ERH; the unconditional finite-field and simple-eigenvalue inputs are used separately here.</li>
+<li><a href="https://arxiv.org/pdf/2008.01223v2">Eberhard, author version arXiv:2008.01223v2 (13 August 2021)</a>. Theorem 1.4 is uniform over translated balanced entry laws. Proposition 3.6 excludes a proper-power characteristic polynomial with exponentially high probability, for both zero-mean and nonzero-mean fixed laws.</li>
+</ol>

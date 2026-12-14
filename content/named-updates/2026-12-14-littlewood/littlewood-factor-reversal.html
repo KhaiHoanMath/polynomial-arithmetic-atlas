@@ -1,0 +1,197 @@
+<!-- Source-faithful chapter from littlewood-submitted.tex; original numbering retained. -->
+<aside class="named-scope-note"><p><strong>Exact scope.</strong> Independent fair signs, in every positive integer degree. The conclusion is \(\Pr(F_n\text{ reducible over }\mathbb Q)\le Cn^{-c}\). The degree is unrestricted, and the bound concerns probability over the coefficient signs.</p><p><strong>Author.</strong> Khai-Hoan Nguyen-Dang. The full proof is retained below. Its cited inputs and quantifier ranges were independently checked on 14 December 2026. The proof does not assume a common zero-free half-plane for Dedekind zeta functions.</p></aside>
+<span id="littlewood-factor-reversal-theorem"></span>
+<h2 id="littlewood-sign-model">The sign model</h2><p>Let \(F_n(X)=X^n+\sum_{j=0}^{n-1}\varepsilon_jX^j\), where the \(\varepsilon_j\) are independent fair signs. Write \(I_n\) for irreducibility over \(\mathbb Q\). The <a href="littlewood-full-symmetric-groups.html">family theorem</a> combines the proof below with the inertia and primitivity arguments to obtain \(\Pr(\operatorname{Gal}(F_n/\mathbb Q)=S_n)\to1\).</p>
+<p>For a polynomial \(A\) of degree \(d\), write \(A^*(X)=X^dA(X^{-1})\) for its reciprocal. When a formal degree is specified, use that degree in the reversal. Put \(\Sigma_n=1+X+\cdots+X^n\in\mathbb F_2[X]\). Bars denote coefficientwise reduction modulo the indicated prime.</p>
+<h2 id="sec-counting">2. Factor reversals and irreducibility</h2>
+<p>We first prove an exponential bound for factorizations in which both factors have degree proportional to \(n\). At the end of the section, we combine this estimate with the small-factor theorem to deduce irreducibility.</p>
+<div id="prop-balanced" class="proposition">
+<p><strong>Proposition 2.1</strong>.  <em>For every fixed \(0&lt;\theta&lt;1/2\), there are constants \(c_\theta,C_\theta&gt;0\) such that \[\mathbb P\left(\begin{array}{c}
+ F_n=AB\text{ for monic }A,B\in\mathbb Z[X],\\
+ \deg A\ge\theta n,\quad\deg B\ge\theta n
+ \end{array}\right)
+ \le C_\theta e^{-c_\theta n}.\]</em></p>
+</div>
+<p>The proof follows the factor-reversal strategy of [<a href="#ref-Kogler">Kogler</a>, Proposition 2.1]. For each fixed factorization of \(\Sigma_n\) over \(\mathbb F_2\), we count its lifts modulo \(4\). The main point is to control the coefficients of the reversed product, which need not be signs. The preserved coefficient norm provides this control.</p>
+<p>Put \(N=n+1\). If a monic Littlewood polynomial factors as \(F=AB\) with \(A,B\in\mathbb Z[X]\) monic, then \(A(0),B(0)\in\{\pm1\}\). Its normalized reversal \[Q=B(0)AB^*\] is monic of degree \(n\), has \(Q(0)=F(0)\), and satisfies <span id="eq-reversal-identities"></span>\[
+ QQ^*=FF^*,\qquad \sum_{i=0}^n Q_i^2=N.\]<span class="source-equation-number">(2.1)</span> The second identity is the coefficient of \(X^n\) in the first. The coefficients of \(Q\) need not be signs. For example, \[F=(X^3-X+1)(X^3+X^2+1)
+   =X^6+X^5-X^4+X^3+X^2-X+1\] has normalized reversal \(Q=X^6+2X^3-X^2+1\), whose squared coefficient norm is still \(7\).</p>
+<p>We use the same counting space throughout the section. Fix an ordered factorization \(\Sigma_n=ab\) in \(\mathbb F_2[X]\), with \(d=\deg a&gt;0\) and \(e=\deg b&gt;0\), and let \(a_0,b_0\in\mathbb Z[X]\) be their coefficientwise \(0,1\) lifts. Consider \[\widetilde A=a_0+2A_1,\qquad \widetilde B=b_0+2B_1,
+ \qquad \deg A_1&lt;d,\quad \deg B_1&lt;e,\] where the coefficients of \(A_1,B_1\) lie in \(\{0,1\}\). There are \(2^n\) such pairs. We give them the uniform measure, so the coefficients of \(A_1,B_1\) are independent fair bits. Since \(\widetilde A\widetilde B\equiv\Sigma_n\pmod2\), there is a unique monic Littlewood polynomial \(F\) congruent to this product modulo \(4\). For every pair, define also \[\widetilde Q=\widetilde B(0)\widetilde A\widetilde B^*
+       \quad\text{in }(\mathbb Z/4\mathbb Z)[X].\] This residue class has leading coefficient \(1\) and the same constant coefficient as \(F\). Every integer factorization \(F_n=AB\) reducing to \((a,b)\) gives one of these pairs, and its normalized reversal \(Q\) reduces to \(\widetilde Q\). Any necessary condition on the lift pair therefore gives a bound for the probability of such a factorization: the number of qualifying polynomials is at most the number of qualifying pairs. Dividing by \(2^n\), the number of equally likely values of \(F_n\), gives the desired bound by the fraction of pairs. This is a cardinality comparison; the product map need not preserve the uniform measure.</p>
+<p>Let \(\mathcal E_{a,b}\) be the event that \(F_n=AB\) for monic \(A,B\in\mathbb Z[X]\) with \(\overline A=a\) and \(\overline B=b\). Write \[q=ab^*,\qquad
+ E=\{i\in\{0,\ldots,n\}:[X^i]q=0\},\qquad z=|E|.\] Thus \(\widetilde Q\bmod2=q\), and \(E\) excludes both endpoints.</p>
+<p>We organize the two estimates according to \(z\). When \(z\) is large, the norm identity forces a low-weight event in a binary code. When \(z\) is small, it bounds the number and possible values of the coefficients outside \(\{\pm1\}\), allowing us to test successive autocorrelation equations.</p>
+<h3 id="a-binary-code-estimate">2.1. A binary-code estimate</h3>
+<p>The second binary digits at the even positions need not be independent. We will use the structure of their linear relations to obtain a tail bound. For \(v\in\mathbb F_2^z\), let \(\operatorname{wt}(v)\) be the number of its nonzero coordinates. A binary linear code is a vector subspace of \(\mathbb F_2^z\). Duality refers to the usual dot product over \(\mathbb F_2\); a linear code \(D\) is self-orthogonal if \(D\subseteq D^\perp\).</p>
+<div id="lem-code" class="lemma">
+<p><strong>Lemma 2.2</strong>.  <em>Let \(V\subseteq\mathbb F_2^z\) be a linear code whose dual \(V^\perp\) is self-orthogonal, and let \(Z\) be uniform in an affine coset of \(V\). For every \(0&lt;t&lt;1\), <span id="eq-code-moment"></span>\[
+ \mathbb Et^{\operatorname{wt}Z}\le\left(\frac{1+t^2}{2}\right)^{z/2}.\]<span class="source-equation-number">(2.2)</span> Consequently, for \(0\le a&lt;1/2\), <span id="eq-code-tail"></span>\[
+ \mathbb P(\operatorname{wt}Z\le az)
+ \le\exp\left(-\frac z2\bigl(\log2-h(a)\bigr)\right),
+ \qquad h(a)=-a\log a-(1-a)\log(1-a),\]<span class="source-equation-number">(2.3)</span> where \(h(0)=0\). In particular, \[\mathbb P(\operatorname{wt}Z\le z/4)\le e^{-\kappa z},\qquad
+ \kappa=\tfrac12\log(3/2)-\tfrac18\log3&gt;0.0654.\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Put \(D=V^\perp\), \(u=(1-t)/(1+t)\), and \(W_D(u)=\sum_{v\in D}u^{\operatorname{wt}v}\). If \(v_0\) is a representative of the coset containing \(Z\), character orthogonality, in the form of the MacWilliams transform [<a href="#ref-MacWilliams">MacWilliams</a>], gives \[\mathbb Et^{\operatorname{wt}Z}
+ =\left(\frac{1+t}{2}\right)^z
+       \sum_{v\in D}(-1)^{v_0\cdot v}u^{\operatorname{wt}v}
+ \le\left(\frac{1+t}{2}\right)^z W_D(u).\] Put \(k=\dim D\). After permuting coordinates, choose a systematic generator matrix \([I_k\mid A]\) of \(D\). Self-orthogonality gives \(AA^{\mathsf T}=I_k\); hence \(x\mapsto xA\) is injective. Cauchy–Schwarz yields \[\begin{aligned}
+ W_D(u)
+ &amp;=\sum_{x\in\mathbb F_2^k}u^{\operatorname{wt}x+\operatorname{wt}(xA)}\\
+ &amp;\le\left(\sum_xu^{2\operatorname{wt}x}\right)^{1/2}
+       \left(\sum_xu^{2\operatorname{wt}(xA)}\right)^{1/2}
+ \le(1+u^2)^{z/2}.
+\end{aligned}\] For the last inequality, enlarge the injective image of \(x\mapsto xA\) to all of \(\mathbb F_2^{z-k}\). Substituting for \(u\) proves <a href="#eq-code-moment">(2.2)</a>. Markov’s inequality, with \(t^2=a/(1-a)\), proves <a href="#eq-code-tail">(2.3)</a> for \(a&gt;0\); let \(t\downarrow0\) when \(a=0\). The stated value of \(\kappa\) is obtained at \(a=1/4\). ◻</p>
+</div>
+<p>The moment bound is sharp. If \(z\) is even, take \(V\) to consist of vectors with equal entries in each of \(z/2\) disjoint coordinate pairs. Then \(V=V^\perp\), and for the zero coset \(\operatorname{wt}Z\) has the law of twice a \(\operatorname{Bin}(z/2,1/2)\) variable. The case \(a=1/4\) is the one needed below.</p>
+<div id="prop-energy" class="proposition">
+<p><strong>Proposition 2.3</strong>.  <em>For every fixed reduction split \(\Sigma_n=ab\) as above, \[\mathbb P(\mathcal E_{a,b})
+ \le\exp(-\kappa z).\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> There is nothing to prove if \(z=0\), so assume \(z&gt;0\). For every lift pair and \(i\in E\), define \(Z_i\in\mathbb F_2\) by \(\widetilde Q_i=2Z_i\) in \(\mathbb Z/4\mathbb Z\). For an integer factorization, the \(N-z\) odd coefficients of \(Q\) contribute at least one each to the squared norm in <a href="#eq-reversal-identities">(2.1)</a>, and an even coefficient with \(Z_i=1\) contributes at least four. Thus \(\operatorname{wt}Z\le z/4\) is necessary.</p>
+<p>It remains to identify the code and verify the duality hypothesis of Lemma <a href="#lem-code">2.2</a>. The vector \(Z\) is an affine function of the lift bits. Its linear part is the projection onto \(E\) of the map \[L(A_1,B_1)=b^*A_1+aB_1^*.\] Here the bits are viewed in \(\mathbb F_2\), and \(B_1^*\) denotes reversal in formal degree \(e\), so its constant coefficient is zero. The normalization contributes \((B_1)_0q\), which vanishes on \(E\); the carry terms from \(a_0b_0^*\) give a fixed translation.</p>
+<p>Put \(H=\gcd(a,b^*)\) and \(h=\deg H\). Since \(\Sigma_n\) is reciprocal, we have \(ab=a^*b^*\). If \(h=0\), this implies \(a\mid a^*\), hence \(a=a^*\) and \(b=b^*\). This contradicts \(q\ne\Sigma_n\), so \(h\ge1\). The kernel of \(L\) consists exactly of \[A_1=(a/H)C,\quad B_1^*=(b^*/H)C,
+ \qquad\deg C&lt;h,\quad C(0)=0.\] The kernel has dimension \(h-1\), so the image has dimension \(N-h\). It is contained in the space of polynomials of degree less than \(N\) divisible by \(H\). Since this space also has dimension \(N-h\), it is exactly the image of \(L\).</p>
+<p>Identify this image with the cyclic code \(\mathcal C=(H)\) in \(\mathbb F_2[X]/(X^N-1)\). Since \(H\mid a\) and \(H^*=\gcd(a^*,b)\mid b\), we have \(HH^*\mid\Sigma_n\). Thus \[\mathcal C^\perp=\bigl((X^N-1)/H^*\bigr)\subseteq\mathcal C.\] This duality identity remains valid when \(X^N-1\) has repeated factors. Indeed, orthogonality to all cyclic shifts of \(H\) is equivalent to \(vH^*\equiv0\pmod{X^N-1}\), or equivalently to \((X^N-1)/H^*\mid v\).</p>
+<p>Let \(V\) be the projection of \(\mathcal C\) onto \(E\). Extending a vector of \(V^\perp\) by zero outside \(E\) gives a vector of \(\mathcal C^\perp\). Any two such extensions are orthogonal because \(\mathcal C^\perp\subseteq\mathcal C\). Hence \(V^\perp\) is self-orthogonal. For uniform lift pairs, \(Z\) is uniform in an affine coset of \(V\). Apply Lemma <a href="#lem-code">2.2</a> to the necessary event \(\operatorname{wt}Z\le z/4\), and then use the cardinality comparison above. ◻</p>
+</div>
+<h3 id="autocorrelations-with-exceptional-coefficients">2.2. Autocorrelations with exceptional coefficients</h3>
+<p>The second estimate uses the norm to control the coefficients that are not signs. When there are few even positions, all but a few odd coefficients must be signs. The following lemma bounds the number of exceptional coefficients and counts their possible positions and values.</p>
+<div id="lem-norm-budget" class="lemma">
+<p><strong>Lemma 2.4</strong>.  <em>Fix a parity vector in \(\mathbb F_2^N\), and let \(E\) be its zero set, of cardinality \(z\). Suppose that \(Q\in\mathbb Z^N\) has this parity vector and \(\sum_i Q_i^2=N\). Put \[J=\{i\notin E:|Q_i|\ge3\},\qquad \mathcal B=E\cup J.\] Then \(|J|\le z/8\) and \(|\mathcal B|\le9z/8\). Moreover, the number of possible data \[\bigl(J,(Q_i)_{i\in\mathcal B}\bigr)\] is at most <span id="eq-exceptional-data"></span>\[
+ \exp\left(2z+\frac z8\log\frac{8\mathrm e N}{z}\right),\]<span class="source-equation-number">(2.4)</span> with the expression interpreted as \(1\) when \(z=0\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Subtract the minimum contribution of the odd entries to obtain <span id="eq-norm-budget"></span>\[
+ \sum_{i\in E}Q_i^2+
+ \sum_{i\notin E}(Q_i^2-1)=z.\]<span class="source-equation-number">(2.5)</span> Each term is nonnegative, and each index of \(J\) contributes at least eight. This proves the two cardinality bounds.</p>
+<p>For fixed \(J\), we count the possible values on \(\mathcal B\). Exponential weighting bounds the number of assignments with excess at most \(z\) by \[\mathrm e^z
+ \left(\sum_{u\in2\mathbb Z}\mathrm e^{-u^2}\right)^z
+ \left(\sum_{\substack{u\text{ odd}\\|u|\ge3}}
+                  \mathrm e^{-(u^2-1)}\right)^{|J|}
+ \le\mathrm e^{2z}.\] Here the first sum is less than \(1+2/(\mathrm e^4-1)&lt;\mathrm e\), and the second is at most \(2/(\mathrm e^8-1)&lt;1\). For \(z&gt;0\), the number of choices of \(J\) is bounded by \[\sum_{j\le z/8}\binom Nj
+ \le\exp\left(\frac z8\log\frac{8\mathrm e N}{z}\right).\] Apply the usual binomial partial-sum bound with \(\lfloor z/8\rfloor\), then use that \(t\log(\mathrm e N/t)\) is increasing for \(0&lt;t&lt;N\). When \(\lfloor z/8\rfloor=0\), only the empty set occurs. Multiplication of these bounds proves <a href="#eq-exceptional-data">(2.4)</a>; the case \(z=0\) is immediate. ◻</p>
+</div>
+<p>We will sum over the exceptional data counted by this lemma. For each prescribed choice, we test the autocorrelation equations in the original uniform lift space, without conditioning on those data occurring. Continue with the same reduction split, and put \[m=\min\left(\left\lfloor\frac{d-1}{2}\right\rfloor,
+              \left\lfloor\frac{e-1}{2}\right\rfloor\right).\] Reveal the endpoint bits \((A_1)_0,(B_1)_0\) first. Let \(\alpha,\beta\) be the unique signs congruent to \(\widetilde A(0),\widetilde B(0)\) modulo \(4\), and put \(\delta=\alpha\beta=F(0)\). For any integer factorization represented by the pair, these signs are its constant coefficients. Let \(\mathcal F_0\) be generated by the endpoint bits, and let \(\mathcal F_k\) be generated by \(\mathcal F_0\) and the four bits revealed at each of the first \(k\) steps.</p>
+<div id="lem-fourbits" class="lemma">
+<p><strong>Lemma 2.5</strong>.  <em>At step \(1\le k\le m\), reveal \[x=(A_1)_k,\quad u=(A_1)_{d-k},\quad
+ y=(B_1)_k,\quad v=(B_1)_{e-k}.\] Conditional on \(\mathcal F_{k-1}\), the second binary digits of the residues \(F_k,F_{n-k},\widetilde Q_k,\widetilde Q_{n-k}\) modulo \(4\) have respective variable parts \[x+y,\qquad u+v,\qquad x+v,\qquad u+y.\] Their vector is uniform on an affine parity hyperplane in \(\mathbb F_2^4\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The product has the expansion \[F\equiv a_0b_0+2(bA_1+aB_1)\pmod4.\] In coefficient \(k\), the fresh bits are \(x,y\); in coefficient \(n-k\), they are \(u,v\). Each appears with coefficient one because the leading and constant coefficients of \(a,b\) are one. All other terms are determined by previously revealed outer coefficients.</p>
+<p>Writing \(\eta_B=(B_1)_0\), the reversed product satisfies \[\widetilde Q\equiv a_0b_0^*
+   +2\bigl(b^*A_1+aB_1^*+\eta_Bab^*\bigr)\pmod4.\] The normalization term is fixed after revealing the endpoint bits. The fresh combinations in its two outer coefficients are \(x+v\) and \(u+y\). The four input bits are distinct and unrevealed because \(2k&lt;d,e\). The map from these bits to the four displayed combinations has rank three: its only row relation is that the sum of the rows is zero. The input bits are independent and fair conditional on \(\mathcal F_{k-1}\). Adding the previously determined terms therefore gives a uniform vector on an affine parity hyperplane. ◻</p>
+</div>
+<div id="lem-badpattern" class="lemma">
+<p><strong>Lemma 2.6</strong>.  <em>Let \(J\) be a prescribed set of odd-parity positions of \(q\), excluding the endpoints, and prescribe integer values for \(Q_i\) at every position of \(\mathcal B=E\cup J\). The fraction of lift pairs that can arise from an integer factorization whose normalized reversal has these values and has \(Q_i\in\{\pm1\}\) outside \(\mathcal B\) is at most \[(3/4)^{m-|\mathcal B|}.\]</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If \(|\mathcal B|&gt;m\), the bound exceeds one and the assertion is immediate. Fix the endpoint bits. For every lift pair, form an integer polynomial \(T\) by using the prescribed values on \(\mathcal B\) and the unique signs congruent to \(\widetilde Q_i\) elsewhere. In particular, \(T_0=\delta\) and \(T_n=1\). We impose no residue condition at the prescribed positions. Every integer factorization counted in the lemma has \(Q=T\), so it must satisfy \(TT^*=FF^*\).</p>
+<p>The coefficient of \(X^k\) gives the necessary equation <span id="eq-edge"></span>\[
+ F_k+\delta F_{n-k}-T_k-\delta T_{n-k}
+ =\sum_{j=1}^{k-1}
+     \bigl(T_jT_{n-k+j}-F_jF_{n-k+j}\bigr).\]<span class="source-equation-number">(2.6)</span> At step \(k\), the right side is already determined: every coefficient in it is either prescribed or depends only on previously revealed outer bits. It is therefore \(\mathcal F_{k-1}\)-measurable. If \(k,n-k\notin\mathcal B\), all four coefficients on the left are signs. By Lemma <a href="#lem-fourbits">2.5</a>, their sign bits are uniform on an affine parity hyperplane. Multiplication coordinatewise by \((1,\delta,-1,-\delta)\) preserves their product. For a uniform sign vector with prescribed product, the sum takes any given value with probability at most \(3/4\). Indeed, when the product is \(+1\), the eight vectors give sums \(-4,0,4\) with counts \(1,6,1\); when it is \(-1\), they give sums \(-2,2\) with counts \(4,4\). Thus <a href="#eq-edge">(2.6)</a> holds with conditional probability at most \(3/4\).</p>
+<p>Reveal the four bits at every step, and test the equation only when \(k,n-k\notin\mathcal B\). The pairs \(\{k,n-k\}\) are disjoint, so at most \(|\mathcal B|\) steps are omitted. Every earlier test is \(\mathcal F_{k-1}\)-measurable, and iterated conditioning gives a factor of at most \(3/4\) for each tested step. The unrevealed middle bits are unrestricted. Averaging over the endpoint bits proves the bound. ◻</p>
+</div>
+<div id="prop-robust" class="proposition">
+<p><strong>Proposition 2.7</strong>.  <em>For every fixed reduction split as above, <span id="eq-robust"></span>\[
+ \mathbb P(\mathcal E_{a,b})
+ \le
+ \exp\left(2z+\frac z8\log\frac{8\mathrm e N}{z}\right)
+ (3/4)^{m-9z/8}.\]<span class="source-equation-number">(2.7)</span> At \(z=0\), the exponential prefactor is interpreted as one.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every normalized reversal arising from an integer factorization satisfies the hypotheses of Lemma <a href="#lem-norm-budget">2.4</a>. For each choice of its exceptional data, Lemma <a href="#lem-badpattern">2.6</a> bounds the fraction of lift pairs by \((3/4)^{m-|\mathcal B|}\). Use \(|\mathcal B|\le9z/8\) and sum over the data counted in <a href="#eq-exceptional-data">(2.4)</a>. When \(z=0\), the only data are empty and the bound is \((3/4)^m\). ◻</p>
+</div>
+<p>To sum these estimates over the reduction factorizations, we also need a bound for the number of divisors of \(\Sigma_n\).</p>
+<div id="lem-divisors" class="lemma">
+<p><strong>Lemma 2.8</strong>.  <em>There is an absolute constant \(C&gt;0\) such that, for every polynomial \(H\in\mathbb F_2[X]\) of degree \(n\ge2\), its number \(\tau(H)\) of monic divisors satisfies \[\tau(H)\le\exp(Cn/\log n).\] Repeated factors are allowed.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> It suffices to consider large \(n\). Put \(L=\lfloor\tfrac12\log_2 n\rfloor\). There are \(O(2^L)\) monic irreducible polynomials of degree at most \(L\), and their multiplicities contribute at most \(O(2^L\log n)\) to \(\log\tau(H)\). The sum of multiplicities of factors of degree greater than \(L\) is at most \(n/(L+1)\). Since \(\log(a+1)\le a\log2\), their contribution is \(O(n/\log n)\). The first contribution is smaller than this for large \(n\), and enlarging \(C\) covers the remaining degrees. ◻</p>
+</div>
+<h3 id="balanced-factors-and-irreducibility">2.3. Balanced factors and irreducibility</h3>
+<p>We now choose a threshold for \(z\) so that one of the two estimates is exponentially small for each balanced reduction split.</p>
+<div class="proof">
+<p><em>Proof of Proposition <a href="#prop-balanced">2.1</a>.</em> Fix \(0&lt;\theta&lt;1/2\) and suppose \(n\) is sufficiently large in terms of \(\theta\). For a factorization counted in the proposition, \(d,e\ge\theta n\), so \(m\ge\theta n/2-1\). Let \(\lambda=\log(4/3)&gt;0\). Choose a sufficiently small fixed \(\eta\in(0,1)\), depending only on \(\theta\), such that \[2\eta+\frac\eta8\log\frac{8\mathrm e}{\eta}
+            +\frac{9\eta}{8}\lambda&lt;\frac\theta4\lambda.\] This is possible because \(\eta\log(1/\eta)\to0\).</p>
+<p>Suppose first that \(z\le\eta N\). In the logarithm of the bound in Proposition <a href="#prop-robust">2.7</a>, the positive terms are increasing as a function of \(z/N\) on this range. Thus the logarithm is at most \[-\lambda(\theta n/2-1)
+  +N\left(2\eta+\frac\eta8\log\frac{8\mathrm e}{\eta}
+                    +\frac{9\eta}{8}\lambda\right).\] By the choice of \(\eta\), the probability is therefore at most \(\exp(-c_1n)\) for some \(c_1=c_1(\theta)&gt;0\). If \(z&gt;\eta N\), then \(q\ne\Sigma_n\), and Proposition <a href="#prop-energy">2.3</a> gives \(\exp(-\kappa\eta N)\). Thus each balanced reduction split has an exponentially small bound, with a positive exponent depending only on \(\theta\).</p>
+<p>By Lemma <a href="#lem-divisors">2.8</a>, there are at most \(\exp(O(n/\log n))\) reduction splits. A union bound gives \[\mathbb P(\text{a factorization with }d,e\ge\theta n)
+ \le\exp\bigl(O(n/\log n)-c_2n\bigr)
+ \le C_\theta e^{-c_\theta n}.\] Increasing \(C_\theta\) covers the finitely many remaining values of \(n\). ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Theorem <a href="littlewood-full-symmetric-groups.html#thm-main">1.1</a>: irreducibility.</em> The small-factor theorem of Bary-Soroker, Koukoulopoulos, and Kozma [<a href="#ref-BSKK">BSKK</a>, Theorem 2], applied with \(H=4\) and nonconcentration parameter \(1/2\), gives absolute constants \(\theta,c_0,C_0&gt;0\). After decreasing \(\theta\) if necessary, we have \(\theta&lt;1/2\) and <span id="eq-smallfactor"></span>\[
+ \mathbb P\bigl(F_n\text{ has a nonconstant rational factor of degree}
+                   \le\theta n\bigr)\le C_0n^{-c_0}.\]<span class="source-equation-number">(2.8)</span> Gauss’s lemma represents every rational factorization by monic integer factors. Outside the event in <a href="#eq-smallfactor">(2.8)</a>, every nontrivial factorization has both degrees greater than \(\theta n\). Proposition <a href="#prop-balanced">2.1</a> therefore gives \[\mathbb P(I_n^c)\le C_0n^{-c_0}+C_\theta e^{-c_\theta n}
+ \ll n^{-c_0}.\] Enlarging the constant covers every \(n\ge1\). ◻</p>
+</div>
+<h2 id="sec-phase">5.2. Integer signals with the same Fourier magnitude</h2>
+<p>For a real vector \((a_0,\ldots,a_n)\), put \[A(z)=\sum_{j=0}^{n}a_jz^j,
+ \qquad
+ C_k(A)=\sum_{j=0}^{n-k}a_ja_{j+k}\quad(0\le k\le n).\] The numbers \(C_k(A)\) are the aperiodic autocorrelations: they measure the correlation of the sequence with its shifts when it is extended by zero outside \(\{0,\ldots,n\}\). Expanding the squared modulus gives <span id="eq-fourier-autocorrelation"></span>\[
+ |A(e^{it})|^2=C_0(A)+2\sum_{k=1}^{n}C_k(A)\cos(kt).\]<span class="source-equation-number">(5.1)</span> Thus the squared Fourier magnitude and the autocorrelations determine each other. Parseval’s identity also gives <span id="eq-fourth-moment-correlation"></span>\[
+ \frac{1}{2\pi}\int_0^{2\pi}|A(e^{it})|^4\,dt
+ =C_0(A)^2+2\sum_{k=1}^{n}C_k(A)^2.\]<span class="source-equation-number">(5.2)</span> For a sign sequence, \(C_0(A)=n+1\), so minimizing the fourth moment is equivalent to minimizing the sum of the squared nonzero-shift autocorrelations. This is the connection with the merit factor problem; see [<a href="#ref-JKS">JKS</a>, Section 1, equation (1.1)] and [<a href="#ref-Montgomery2014">Montgomery2014</a>, Section 6.4].</p>
+<p>The reconstruction problem has a classical algebraic formulation. Rosenblatt and Seymour [<a href="#ref-RS">RS</a>] used polynomial factorization to study finite distributions with integer weights and equal autocorrelations, a property called homometry. For finite complex signals, Beinert and Plonka [<a href="#ref-BP">BP</a>, Theorem 2.3] describe all ambiguities by convolution and conjugate reflection of a factor, together with translation and a constant phase. Polynomial factorization is also used by Yuan and Wang [<a href="#ref-YW">YW</a>, Appendix] and by Wong, Lou, Marchesini, and Zeng [<a href="#ref-WLMZ">WLMZ</a>, Proposition 4.10 and Appendix C].</p>
+<p>For \(\{0,1\}\) sequences, the autocorrelations record multiplicities in the multiset of differences of the occupied positions; the corresponding reconstruction problem is discussed by Filaseta and Kalogirou [<a href="#ref-FK">FK</a>, Section 5]. In the periodic setting, Bendory, Edidin, and Gonzalez [<a href="#ref-BEG">BEG</a>, Proposition 4.2 and Theorem 4.3] relate equal autocorrelations to homometric partitions for generic alphabet values. Kogler [<a href="#ref-Kogler">Kogler</a>] gives a probabilistic application of irreducibility to \(\{0,1\}\) signals. Theorem <a href="littlewood-full-symmetric-groups.html#thm-main">1.1</a> yields the following conclusion for random sign sequences, with arbitrary integer competitors supported on \(\{0,\ldots,n\}\).</p>
+<div id="cor-phase" class="corollary">
+<p><strong>Corollary 5.2</strong>.  <em>With probability at least \(1-Cn^{-c}\), every \(Q\in\mathbb Z[X]\) of degree at most \(n\) satisfying \[|Q(\zeta)|=|F_n(\zeta)|\qquad(\zeta^{2n+1}=1)\] belongs to \(\{F_n,-F_n,F_n^*,-F_n^*\}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Take the reversal \(Q^{\dagger}(X)=X^nQ(X^{-1})\) in formal degree \(n\). On the unit circle, \(Q^{\dagger}(z)=z^n\overline{Q(z)}\). The polynomial \(QQ^{\dagger}-F_nF_n^*\) has degree at most \(2n\) and vanishes at all \(2n+1\) roots of \(X^{2n+1}-1\), so it is zero. Comparing constant terms gives \(Q_0Q_n=F_n(0)=\pm1\). Thus \(\deg Q=n\), its endpoint coefficients are units, and \(Q^{\dagger}=Q^*\). On \(I_n\), both \(F_n\) and \(F_n^*\) are irreducible. Unique factorization in \(\mathbb Z[X]\) and the degree of \(Q\) give the stated possibilities. Apply Theorem <a href="littlewood-full-symmetric-groups.html#thm-main">1.1</a>. ◻</p>
+</div>
+<p>This is an exact uniqueness statement; stability under perturbation of the measured magnitudes is a separate question.</p>
+<h2 id="references">References cited in this chapter</h2>
+<ol>
+<li><div id="ref-BSKK">
+
+</div>
+<p>L. Bary-Soroker, D. Koukoulopoulos, and G. Kozma, <em>Irreducibility of random polynomials: general measures</em>, Invent. Math. <strong>233</strong> (2023), 1041–1120. <a href="https://doi.org/10.1007/s00222-023-01193-6">doi:10.1007/s00222-023-01193-6</a>.</p></li>
+<li><div id="ref-BP">
+
+</div>
+<p>R. Beinert and G. Plonka, <em>Ambiguities in one-dimensional discrete phase retrieval from Fourier magnitudes</em>, J. Fourier Anal. Appl. <strong>21</strong> (2015), no. 6, 1169–1198. <a href="https://doi.org/10.1007/s00041-015-9405-2">doi:10.1007/s00041-015-9405-2</a>.</p></li>
+<li><div id="ref-BEG">
+
+</div>
+<p>T. Bendory, D. Edidin, and I. Gonzalez, <em>Finite alphabet phase retrieval</em>, Appl. Comput. Harmon. Anal. <strong>66</strong> (2023), 151–160. <a href="https://doi.org/10.1016/j.acha.2023.04.005">doi:10.1016/j.acha.2023.04.005</a>.</p></li>
+<li><div id="ref-FK">
+
+</div>
+<p>M. Filaseta and A. Kalogirou, <em>On the irreducibility of the non-cyclotomic part of most \(0,1\)-polynomials with few terms</em>, Integers <strong>26A</strong> (2026), A10. <a href="https://doi.org/10.5281/zenodo.23018015">doi:10.5281/zenodo.23018015</a>.</p></li>
+<li><div id="ref-JKS">
+
+</div>
+<p>J. Jedwab, D. J. Katz, and K.-U. Schmidt, <em>Advances in the merit factor problem for binary sequences</em>, J. Combin. Theory Ser. A <strong>120</strong> (2013), no. 4, 882–906. <a href="https://doi.org/10.1016/j.jcta.2013.01.010">doi:10.1016/j.jcta.2013.01.010</a>.</p></li>
+<li><div id="ref-Kogler">
+
+</div>
+<p>C. Kogler, <em>The Odlyzko–Poonen conjecture on irreducibility of random polynomials</em>, preprint (2026), <a href="https://arxiv.org/abs/2609.26771v2">arXiv:2609.26771v2</a>.</p></li>
+<li><div id="ref-MacWilliams">
+
+</div>
+<p>J. MacWilliams, <em>A theorem on the distribution of weights in a systematic code</em>, Bell System Tech. J. <strong>42</strong> (1963), 79–94. <a href="https://doi.org/10.1002/j.1538-7305.1963.tb04003.x">doi:10.1002/j.1538-7305.1963.tb04003.x</a>.</p></li>
+<li><div id="ref-Montgomery2014">
+
+</div>
+<p>H. L. Montgomery, <em>Early Fourier Analysis</em>, Pure and Applied Undergraduate Texts, vol. 22, American Mathematical Society, Providence, RI, 2014.</p></li>
+<li><div id="ref-RS">
+
+</div>
+<p>J. Rosenblatt and P. D. Seymour, <em>The structure of homometric sets</em>, SIAM J. Algebraic Discrete Methods <strong>3</strong> (1982), no. 3, 343–350. <a href="https://doi.org/10.1137/0603035">doi:10.1137/0603035</a>.</p></li>
+<li><div id="ref-WLMZ">
+
+</div>
+<p>W. H. Wong, Y. Lou, S. Marchesini, and T. Zeng, <em>One-dimensional phase retrieval: regularization, box relaxation and uniqueness</em>, Inverse Problems <strong>36</strong> (2020), no. 9, 095004. <a href="https://doi.org/10.1088/1361-6420/aba2bc">doi:10.1088/1361-6420/aba2bc</a>.</p></li>
+<li><div id="ref-YW">
+
+</div>
+<p>Z. Yuan and H. Wang, <em>Phase retrieval for sparse binary signal: uniqueness and algorithm</em>, Inverse Probl. Sci. Eng. <strong>26</strong> (2018), no. 5, 641–656. <a href="https://doi.org/10.1080/17415977.2017.1336551">doi:10.1080/17415977.2017.1336551</a>.</p></li>
+</ol>
+

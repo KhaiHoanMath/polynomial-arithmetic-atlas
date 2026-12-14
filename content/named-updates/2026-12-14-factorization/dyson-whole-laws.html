@@ -1,0 +1,50 @@
+<p class="named-proof-overview"><strong>External analytic input and status.</strong> The proof assumes \(\mathrm{ZF}_{1/32}\): \(\zeta_K(s)\ne0\) for every number field \(K\), \(\operatorname{Re}s&gt;31/32\), and \(s\ne1\). Cureton–Thorner, Hexagon 2610.00200v2, reports this assertion; the separately posted Tang repair of Lemma 8.1 has its own provenance. The conditional deduction is proved; the unrestricted original catalogue scope remains <strong>Partial</strong>. <a href="random-factor-transfer.html#analytic-provenance">Analytic provenance and the review boundary</a>. The full external analytic proof and its Lean dependency graph have not been independently rebuilt here.</p>
+<p class="named-proof-scope"><strong>Scope.</strong> Assuming \(\mathrm{ZF}_{1/32}\), the Dyson characteristic polynomial, after removing the parity-forced factor, has exponentially small reducibility probability for every fixed nonzero hopping law with nonconstant absolute value and the displayed logarithmic tail.</p>
+
+<h2 id="dyson-whole-law-theorem">Dyson characteristic polynomials: every original law and every dimension</h2>
+<p>Fix \(a\in\mathbb Z\). Let \(W_1,W_2,\ldots\) be independent identically distributed nonzero integer variables, with \(U_j=|W_j|\) nonconstant. The original Atlas scope assumes a bounded law of the absolute values. The stronger theorem permits every law satisfying \(\mathbb P(U_1\ge t)\le B(\log t)^{-\beta}\), \(t\ge3\), for some fixed \(B,\beta&gt;0\).</p>
+<p>Let \(J_n\) be the symmetric tridiagonal matrix with constant diagonal \(a\) and adjacent off-diagonal entries \(W_1,\ldots,W_{n-1}\). Define</p>
+<div class="named-equation">\[
+ P_n(X)=\det(XI-J_n),\qquad Q_n(Y)=P_n(a+Y),\qquad
+ F_n(Y)=Y^{-\epsilon_n}Q_n(Y),\quad\epsilon_n=n\bmod2\in\{0,1\}.
+\]</div>
+<div class="theorem math-block"><p><strong>Complete implication.</strong> Assume \(\mathrm{ZF}_{1/32}\). Then for every fixed law above there are \(c,C&gt;0\), independent of \(a\), such that for every \(n\ge2\),</p>
+<div class="named-equation">\[
+ \mathbb P(F_n\text{ is reducible over }\mathbb Q)\le Ce^{-cn}.
+\]</div>
+<p>The residual is monic, even, squarefree, has nonzero constant term, and has degree \(2\lfloor n/2\rfloor\).</p></div>
+<p>The resulting complete factorization has one irreducible factor in even dimension and the exact factor \(X-a\) followed by one irreducible factor in odd dimension \(n\ge3\), with the stated probability. This includes every original bounded law, all hopping signs, and all dimensions. It is a probability theorem for the whole family, and does not classify each exceptional realized matrix.</p>
+
+<h2 id="dyson-small-dimensions">Small dimensions and the forced factor</h2>
+<p>At \(n=1\), \(P_1(X)=X-a\) exactly and \(F_1=1\) is the unit residual. At \(n=2\),</p>
+<div class="named-equation">\[
+ P_2(X)=(X-a-|W_1|)(X-a+|W_1|).
+\]</div>
+<p>The probability estimate may therefore be vacuous in this initial dimension; its fixed prefactor \(C\) is enlarged to cover it. The recurrence</p>
+<div class="named-equation">\[
+ Q_0=1,\quad Q_1=Y,\quad
+ Q_n=YQ_{n-1}-W_{n-1}^2Q_{n-2}
+\]</div>
+<p>proves parity and \(Q_{2m}(0)=(-1)^m\prod_{j=1}^mW_{2j-1}^2\ne0\). The same simple-spectrum argument as for Anderson makes the odd zero simple and proves every residual assertion.</p>
+
+<h2 id="dyson-primewise-replacement">Primewise replacement for unbounded hopping</h2>
+<p>Choose two fixed distinct positive atoms \(u,v\) of \(U_1\), with masses bounded below by \(\alpha&gt;0\). For each sufficiently large prime \(p\), replace \(U_j\) by \(u\) whenever \(p\mid U_j\). For this fixed prime the replaced variables remain iid, all their values are invertible modulo \(p\), and the same two atoms retain mass at least \(\alpha\). The normalized transfer matrices therefore have the same uniform spectral gap on the good primes, even though the replacement law depends on \(p\).</p>
+<p>Let \(N_n(p)\) and \(N_n^{(p)}\) count the original and replaced nonzero roots modulo \(p\), and put \(a_p=\mathbb P(p\mid U_1)\). Coupling the two arrays gives</p>
+<div class="named-equation">\[
+ |\mathbb EN_n(p)-\mathbb EN_n^{(p)}|\le n(n-1)a_p.
+\]</div>
+<p>Writing \(W_x(p)=x^{-1}\log p\,w(p/x)\), the divisor-logarithm inequality gives, for every \(H\ge1\),</p>
+<div class="named-equation">\[
+ \sum_pW_x(p)a_p
+ \le\frac{3\log H}{x}
+       +\left(\sum_pW_x(p)\right)\mathbb P(U_1&gt;H).
+\]</div>
+<p>Indeed, for \(U_1\le H\) use \(\sum_{p\mid U_1}\log p\le\log U_1\); on the complementary event bound the prime sum by the total weight. Set \(x=e^{\epsilon n}\), \(\kappa=\epsilon/128\), and \(H=e^{e^{\kappa n}}\). Both terms, even after multiplication by \(n(n-1)\), are exponentially small. Only a first moment is used, so independence across primes is unnecessary.</p>
+
+<h2 id="dyson-discriminant-comparison">The residual comparison, including zero modulo a prime</h2>
+<p>On \(\max_{j&lt;n}U_j\le H\), all centered roots have modulus at most \(2H\). Use the discriminant of the full polynomial \(Q_n\). It is nonzero and has logarithm at most \(n(n-1)\log(4H)\). In odd dimension,</p>
+<div class="named-equation">\[
+ \operatorname{disc}(YF_n)=\operatorname{disc}(F_n)F_n(0)^2.
+\]</div>
+<p>This includes primes at which the residual acquires a zero root. In even dimension, zero would be a repeated root of the even polynomial modulo \(p\), so it is also excluded whenever \(p\) does not divide the full discriminant. Thus the nonzero-root count has the required prime-ideal interpretation at every good arithmetic prime. The uniform comparison error is exponentially small at the chosen scale, and the probability of exceeding the height threshold is \(O(n e^{-\beta\kappa n})\). Hence \(\mathbb E r(F_n)=1+O(e^{-cn})\), proving the theorem.</p>
+<p><a href="jacobi-prime-mixing.html#dyson-with-the-full-logarithmic-tail-hypothesis">Full primewise replacement and height proof</a>; <a href="jacobi-prime-mixing.html#direct-check-of-the-two-algebraic-generation-statements">independent algebraic-generation check</a>; <a href="jacobi-prime-mixing.html#arithmetic-meaning-of-the-average">uniform root-field comparison</a>. The exact Galois column is unchanged.</p>

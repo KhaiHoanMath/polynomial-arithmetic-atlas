@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,microtype,xcolor,enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,breaklinks=true]{hyperref}
+\usepackage{bookmark,xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\setcounter{tocdepth}{2}
+\hypersetup{pdftitle={Whole-family factorization probabilities for six Atlas ensembles},pdfauthor={Research report for Khai-Hoan Nguyen-Dang},pdfsubject={Rigorous deductions, external analytic provenance, and an audit of 56 partial factorization scopes}}
+\title{Whole-family factorization probabilities\par for six Atlas ensembles}
+\author{Research report for Khai-Hoan Nguyen-Dang\\\small Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the 56 original scopes marked \emph{Factors: Partial} in the
+Polynomial Arithmetic Atlas. Six are probability models. For all six we
+give complete deductions of full-sequence irreducibility estimates from a
+uniform zero-free half-plane for Dedekind zeta functions. The scalar result
+is uniform in varying integer laws of polynomially bounded support and
+identifies the cyclotomic obstruction to every fixed polynomial accuracy.
+It extends to each fixed law with a finite positive moment. For Littlewood
+polynomials we obtain exact leading terms depending on parity and on a
+fixed least prime divisor of the number of coefficients. A uniform
+prime-average criterion handles multiplicative coefficients and full iid
+matrices, including repeated factors. For Anderson and Dyson matrices we
+prove exponential error bounds for the full logarithmic-tail class;
+prime-averaged coupling handles hopping coefficients divisible by the
+averaging prime. The zero-free assertion is an external 2026 preprint
+theorem, with a separately posted local repair. Its provenance and our
+verification limits are explicit. No deterministic whole-scope completion
+is claimed for the other 50 rows.
+\end{abstract}
+
+\section{Results, exact scope, and mathematical status}\label{sec:overview}
+The baseline is repository commit
+\texttt{a56765ba3ac82ad14179f15a36c8af72f97e5ebf}: 839 catalogue records,
+including 56 with factorization status \emph{Partial}. An original record
+is the unit of the audit. Proving a proper parameter subfamily does not
+complete its parent record. The accompanying CSV and JSON retain every
+original ID, scope, status, reference link, and specific remaining question.
+
+All six completed deductions concern the full original \emph{probability
+models}. They do not classify every sampled polynomial. Their parameters
+are fixed laws, with degree or matrix dimension tending to infinity through
+the entire sequence. Estimates hold in every relevant positive dimension
+after increasing the leading constant, with explicit low-degree conventions.
+Every bound in the following table assumes $\mathrm{ZF}_{1/32}$.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.24\textwidth}p{.39\textwidth}p{.29\textwidth}@{}}
+\toprule
+Original family & Full original scope retained & Failure bound\\
+\midrule
+Monic Kac & Every fixed nondegenerate finite integer law; $A_0\ne0$
+ & $O_\mu(n^{-1/2})$, with all-orders refinement\\[3pt]
+Littlewood & Independent fair signs; every degree
+ & $O(n^{-1/2})$, with sharper parity formulas\\[3pt]
+Multiplicative Rademacher & Completely multiplicative and squarefree-supported signs; remove $X$
+ & $O_\varepsilon(N^{-1/2+\varepsilon})$\\[3pt]
+Full iid matrix & Every fixed nondegenerate bounded integer entry law
+ & $Ce^{-cn}$\\[3pt]
+Anderson tridiagonal & Every fixed nondegenerate bounded integer diagonal law
+ & $Ce^{-cn}$\\[3pt]
+Dyson hopping & Every fixed nondegenerate bounded law of nonzero absolute hoppings; remove the odd-dimensional central factor
+ & $Ce^{-cn}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Kac theorem is stronger than the original scope. It is uniform when
+$\max_a\mu_n(a)\le1-\eta$ and
+$\operatorname{supp}\mu_n\subseteq[-n^B,n^B]$, with fixed $\eta,B>0$,
+and covers every fixed nondegenerate integer law with
+$\mathbb E|A|^s<\infty$ for some $s>0$. Both tridiagonal theorems extend to
+\[
+ \Pr(|Z|\ge t)\le B_0(\log t)^{-\beta}\quad(t\ge3),
+ \qquad B_0,\beta>0.
+\]
+For Dyson, $Z$ is nonzero almost surely and $|Z|$ is nonconstant. A constant
+diagonal shift does not affect irreducibility.
+
+\paragraph{What is proved here.}
+The implications from the explicit analytic input
+$\mathrm{ZF}_{1/32}$ are proved below, including all polynomial-specific
+quantifiers and forced factors. Cureton--Thorner state that input without
+an RH assumption. Using their theorem therefore gives the displayed
+unconditional conclusions. The external result remains a preprint, and a
+separate repair concerns one step of its written proof. We checked that
+repair and the final analytic descent, but did not reconstruct the entire
+theta-function argument or rebuild its Lean dependency graph. Accordingly
+the proposed Atlas edit labels the full-scope unconditioned conclusions
+\emph{Claimed}, while recording the complete proofs of the implications.
+It does not promote the original rows to \emph{Proved} by suppressing this
+provenance qualification.
+
+\paragraph{Attribution.}
+The local inputs are due to Breuillard--Varj\'u, Varj\'u--Xu, Eberhard,
+and Bary-Soroker--Garzoni--Sodin. The uniform prime-ideal estimate also
+appears in Hu--Tang; we prove the needed version directly. This report gives
+an explicit common transfer, compatible prime
+scales, scalar refinements, and a coupling for unbounded hoppings. These
+are deductions and constructions supplied here; no historical priority is
+claimed without an exhaustive predecessor comparison. The odd-degree
+Littlewood linear-factor count is classical.
+
+\tableofcontents
+\clearpage
+\input{common_transfer.tex}
+\input{arithmetic/scalar_whole_family.tex}
+\input{combinatorial/jacobi_unconditional_factorization.tex}
+\input{provenance_and_boundaries.tex}
+\input{report_bibliography.tex}
+\end{document}

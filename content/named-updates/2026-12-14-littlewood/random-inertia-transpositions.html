@@ -1,0 +1,148 @@
+<!-- Source-faithful chapter from littlewood-submitted.tex; original numbering retained. -->
+<aside class="named-scope-note"><p><strong>Exact scope.</strong> Independent integer coefficients with \(|\xi_j|\le H\), nonzero constant term, and maximum atom at most \(1-\eta\) for every interior coefficient. Here \(H\ge1\) and \(0<\eta\le1/2\) are fixed; the interior laws may vary with both the index and the degree. The theorem supplies a prime with discriminant valuation one and an inertia transposition.</p><p><strong>Author.</strong> Khai-Hoan Nguyen-Dang. The full proof is retained below. Its cited inputs and quantifier ranges were independently checked on 14 December 2026. The proof does not assume a common zero-free half-plane for Dedekind zeta functions.</p></aside>
+<span id="random-inertia-transpositions-theorem"></span>
+<h2 id="inertia-main-statement">The uniform statement</h2>
+<div id="thm-inertia-intro" class="theorem">
+<p><strong>Theorem 1.4</strong>.  <em>Fix \(H\ge1\) and \(0&lt;\eta\le1/2\). Let \[P_n(X)=X^n+\sum_{j=0}^{n-1}\xi_jX^j\] have independent integer coefficients satisfying \[|\xi_j|\le H,\qquad \mathbb P(\xi_0=0)=0,\qquad
+ \max_{a\in\mathbb Z}\mathbb P(\xi_j=a)\le1-\eta\quad(1\le j&lt;n).\] Uniformly over these laws, \[\mathbb P\bigl(\nexists\text{ prime }p&gt;2H:
+                    v_p(\operatorname{disc}P_n)=1\bigr)
+ \ll_{H,\eta}\frac1{\log\log(n+3)}.\] In particular, except on an event of this probability, the polynomial is separable, its discriminant is not a square, and its Galois group contains a transposition arising from inertia.</em></p>
+</div>
+<h2 id="sec-ramification">3. Inertia transpositions</h2>
+<p>A prime that divides the discriminant exactly once gives an inertia transposition. We show that such a prime exists with high probability for bounded independent integer coefficients. We first establish a joint limiting law at any fixed finite set of primes, then use the explicit errors to let this set grow slowly with \(n\).</p>
+<p>Fix \(H\ge1\) and \(0&lt;\eta\le1/2\). Throughout this section, let <span id="eq-local-bounded-model"></span>\[
+ P_n(X)=X^n+\sum_{j=0}^{n-1}\xi_jX^j,\qquad
+ \Delta_n=\operatorname{disc}(P_n),\]<span class="source-equation-number">(3.1)</span> where the \(\xi_j\) are independent integer-valued random variables such that <span id="eq-local-bounded-laws"></span>\[
+ |\xi_j|\le H,\qquad \mathbb P(\xi_0=0)=0,\qquad
+ \max_{a\in\mathbb Z}\mathbb P(\xi_j=a)\le1-\eta\quad(1\le j&lt;n).\]<span class="source-equation-number">(3.2)</span> We keep \(H\) and \(\eta\) fixed, but allow the coefficient laws to vary with both the index and \(n\). All limits below are uniform over these laws. We set \(v_p(0)=\infty\).</p>
+<div id="prop-transposition" class="proposition">
+<p><strong>Proposition 3.1</strong>.  <em>Under <a href="#eq-local-bounded-laws">(3.2)</a>, uniformly over the coefficient laws, \[\mathbb P\bigl(\nexists\text{ prime }p&gt;2H:\ v_p(\Delta_n)=1\bigr)
+ \ll_{H,\eta}\frac1{\log\log(n+3)}\qquad(n\ge1).\] If such a prime exists, \(P_n\) is separable, its discriminant is not a square, and its Galois group contains a transposition arising from inertia. This proves Theorem <a href="#thm-inertia-intro">1.4</a>.</em></p>
+</div>
+<p>The Littlewood model is the case \(H=1\) and \(\eta=1/2\). The proposition also applies when the coefficients are initially iid with any fixed nondegenerate finitely supported law on \(\mathbb Z\), and the constant term is conditioned to be nonzero. This conditioning leaves the other coefficients independent with their original laws.</p>
+<h3 id="mixing-and-repeated-factors">3.1. Mixing and repeated factors</h3>
+<p>We use a joint mixing estimate to handle congruence conditions at several primes, and a pointwise estimate to sum over possible repeated factors. Both apply to polynomial quotients in which \(X\) is a unit; the moduli may have repeated factors. For quantitative universality results for low-degree factor counts, see [<a href="#ref-HPX">HPX</a>].</p>
+<div id="lem-mix" class="lemma">
+<p><strong>Lemma 3.2</strong>.  <em>Let \(p_1,\ldots,p_t&gt;2H\) be distinct primes. For each \(i\), let \(M_i\in(\mathbb Z/p_i^2\mathbb Z)[X]\) be monic of positive degree and have unit constant term. Put \[A_i=(\mathbb Z/p_i^2\mathbb Z)[X]/(M_i),\qquad
+ A=\prod_{i=1}^t A_i,\qquad
+ m=\max_i\deg M_i,\qquad q=\prod_{i=1}^t p_i^2.\] There is a constant \(c_\eta&gt;0\) such that \[\bigl\|\mathcal L(P_n\bmod A)-\operatorname{Unif}(A)\bigr\|_{\operatorname{TV}}
+ \le\frac12|A|^{1/2}
+       \exp\!\left(-\frac{c_\eta}{q^2}
+                         \left\lfloor\frac{n-1}{m}\right\rfloor\right).\] For a prime \(p&gt;2H\) and a monic \(M\in\mathbb F_p[X]\) of degree \(d\ge1\) with \(M(0)\ne0\), <span id="eq-pointmix"></span>\[
+ \max_{b\bmod M}
+ \left|\mathbb P(P_n\equiv b\bmod M)-p^{-d}\right|
+ \le\exp\!\left(-\frac{c_\eta}{p^2}
+                        \left\lfloor\frac{n-1}{d}\right\rfloor\right).\]<span class="source-equation-number">(3.3)</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Write \(u=(X\bmod M_i)_i\). In \(A_i\), any \(\deg M_i\) consecutive powers of \(X\) form a basis over \(\mathbb Z/p_i^2\mathbb Z\), because multiplication by \(X\) is invertible. Thus any \(m\) consecutive powers of \(u\) generate the additive group of \(A\): express a target element in each component, then use the Chinese remainder theorem for the integers to choose common coefficients.</p>
+<p>Let \(\chi\) be a nontrivial additive character of \(A\). Every block of \(m\) consecutive powers contains a \(j\) with \(\zeta=\chi(u^j)\ne1\). The order of \(\zeta\) divides \(q\). If \(a,b\in[-H,H]\cap\mathbb Z\) are distinct, then \(a-b\) is a unit modulo \(q\), so \(1-\Re(\zeta^{a-b})\ge2\sin^2(\pi/q)\). Writing \(\mu_j(a)=\mathbb P(\xi_j=a)\), we obtain, for \(1\le j&lt;n\), \[\begin{split}
+ 1-\bigl|\mathbb E\zeta^{\xi_j}\bigr|^2
+ &amp;=\sum_{a,b}\mu_j(a)\mu_j(b)
+                       \bigl(1-\Re(\zeta^{a-b})\bigr)\\
+ &amp;\ge2\sin^2(\pi/q)\left(1-\sum_a\mu_j(a)^2\right)
+ \ge2\eta\sin^2(\pi/q).
+ \end{split}\] There are \(\lfloor(n-1)/m\rfloor\) disjoint blocks among the interior indices \(1,\ldots,n-1\). Independence therefore bounds every nontrivial Fourier coefficient by \(\exp(-c_\eta\lfloor(n-1)/m\rfloor/q^2)\). The deterministic leading term changes only its phase, and the independent constant term contributes a factor of modulus at most one. Plancherel and Cauchy–Schwarz give the total variation estimate. Over \(\mathbb F_p[X]/(M)\), Fourier inversion gives <a href="#eq-pointmix">(3.3)</a> directly, without a factor \(p^{d/2}\). ◻</p>
+</div>
+<p>Congruences modulo polynomials of bounded degree do not detect every repeated factor. To control the omitted factors, we condition on the coefficients that determine the derivative modulo \(p\). Those at positive indices divisible by \(p\) remain independent. This is the one-variable version of the \(p\)th-power separation used by Poonen in the proof of [<a href="#ref-Poonen">Poonen</a>, Lemma 2.6]. For restricted coefficients, the same separation appears explicitly in Bazlov’s work [<a href="#ref-BazlovSlides">BazlovSlides</a>, slides 24, 33–34]; see also [<a href="#ref-Bazlov">Bazlov</a>]. Let \(T_{n,p}(L)\) be the event that \(\overline P_n\) has a repeated irreducible factor of degree greater than \(L\).</p>
+<div id="lem-repeated-tail" class="lemma">
+<p><strong>Lemma 3.3</strong>.  <em>For a prime \(p&gt;2H\) and an integer \(L\ge1\), <span id="eq-derivative-tail"></span>\[
+ \mathbb P(T_{n,p}(L))
+ \le(1-\eta)^{(n-1)/2}
+   +\frac{n}{L+1}
+      (1-\eta)^{\min\{L+1,\lfloor(n-1)/p\rfloor\}}.\]<span class="source-equation-number">(3.4)</span> Moreover, for every fixed prime \(p&gt;2H\) and integer \(K\ge1\), <span id="eq-fixed-repeated-tail"></span>\[
+ \limsup_{n\to\infty}\mathbb P(T_{n,p}(K))
+ \le\frac{p^{-K}}{p-1}.\]<span class="source-equation-number">(3.5)</span></em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If \(p\nmid n\), the leading term ensures that \(\overline P_n'\ne0\). If \(p\mid n\), a zero derivative forces \(\xi_j=0\) for every \(1\le j&lt;n\) not divisible by \(p\): reduction modulo \(p\) is injective on \([-H,H]\cap\mathbb Z\). There are at least \((n-1)/2\) such indices, so \[\mathbb P(\overline P_n'=0)\le(1-\eta)^{(n-1)/2}.\]</p>
+<p>Condition on \(\xi_0\) and the coefficients with \(p\nmid j\). The derivative is now fixed. If it is nonzero, every repeated irreducible factor divides it, leaving at most \(n/(L+1)\) candidates of degree greater than \(L\). The \(\ell=\lfloor(n-1)/p\rfloor\) coefficients at the remaining indices \(p,2p,\ldots,\ell p\) are still independent. The factor \(X\) can be discarded, since \(\xi_0\) is a unit modulo \(p\).</p>
+<p>For a candidate \(Q\) of degree \(d\), choose a root \(\alpha\in\mathbb F_{p^d}^{\times}\). The remaining random part of \(P_n(\alpha)\) is \[\sum_{j=1}^{\ell}\xi_{pj}(\alpha^p)^j.\] Frobenius preserves the degree of \(\alpha\). Thus the first \(\min(d,\ell)\) displayed powers are linearly independent over \(\mathbb F_p\): multiply the usual power basis by the nonzero element \(\alpha^p\). Condition on all but these \(\min(d,\ell)\) coefficients. The equation \(P_n(\alpha)=0\) then determines them modulo \(p\), if a solution exists. Reduction is injective on their supports, so the conditional probability is at most \((1-\eta)^{\min(d,\ell)}\). A union bound over the candidates, together with the zero-derivative event, proves <a href="#eq-derivative-tail">(3.4)</a>.</p>
+<p>For <a href="#eq-fixed-repeated-tail">(3.5)</a>, keep \(p\) and \(K\) fixed and let \(L=\lceil3\log n/(-\log(1-\eta))\rceil\). The bound just proved makes the contribution of degrees greater than \(L\) tend to zero. For \(K&lt;d\le L\), apply <a href="#eq-pointmix">(3.3)</a> to \(Q^2\) for each monic irreducible \(Q\) of degree \(d\). The factor \(X\) is absent because \(\xi_0\) is a unit modulo \(p\). There are at most \(p^d/d\) such irreducibles, so their total contribution is at most \[\sum_{d&gt;K}\frac{p^{-d}}d
+ +Lp^L\exp\!\left(-\frac{c_\eta}{p^2}
+                      \left\lfloor\frac{n-1}{2L}\right\rfloor\right).\] The second term tends to zero, while the first is at most \(p^{-K}/(p-1)\). Every bound is uniform over the coefficient laws. ◻</p>
+</div>
+<h3 id="a-local-criterion-and-its-density">3.2. A local criterion and its density</h3>
+<p>For a prime \(p&gt;2H\), let \(E_{n,p}\) be the event that \[\overline P_n=(X-a)^2R\] for some \(a\in\mathbb F_p^\times\), where \(R\) is squarefree and \(R(a)\ne0\), and that \(p^2\nmid P_n(a)\) for an integer lift of \(a\). The last condition does not depend on the lift, since \(P_n'(a)\equiv0\pmod p\).</p>
+<p>The following discriminant criterion is the local observation in [<a href="#ref-BBK">BBK</a>, Proposition 8.1]. We include its proof and record the inertia action.</p>
+<div id="lem-local" class="lemma">
+<p><strong>Lemma 3.4</strong>.  <em>The event \(E_{n,p}\) is equivalent to \(v_p(\Delta_n)=1\). On this event, inertia at \(p\) contains a transposition. The same criterion holds for every monic integer polynomial whose constant term is a unit at \(p\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Suppose first that the displayed factorization holds. Hensel factorization gives \(P_n=GV\) over \(\mathbb Z_p\), where \(G\) is monic quadratic, \(\overline G=(X-a)^2\), and \(\overline V=R\). Write \(G(a+Y)=Y^2+bY+c\), with \(b,c\in p\mathbb Z_p\). Both \(\operatorname{disc}V\) and \(\operatorname{Res}(G,V)\) are units, so \[\Delta_n=(b^2-4c)\operatorname{disc}V\,\operatorname{Res}(G,V)^2.\] Since \(p\) is odd and \(b\in p\mathbb Z_p\), the right side has valuation one precisely when \(v_p(c)=1\). As \(P_n(a)=cV(a)\) and \(V(a)\) is a unit, this is equivalent to \(p^2\nmid P_n(a)\).</p>
+<p>Conversely, multiplication by \(P_n'\) on \(\mathbb Z_p[X]/(P_n)\) has determinant \(\operatorname{Res}(P_n,P_n')\). Its reduction modulo \(p\) has corank \(\deg\gcd(\overline P_n,\overline P_n')\). The valuation of a determinant is at least the corank of its reduction. Since \(p\mid\Delta_n\) but \(p^2\nmid\Delta_n\), this gcd has degree one. There is therefore exactly one double linear factor and no other repeated factor. Indeed, a repeated irreducible factor of degree at least two contributes at least two to the gcd degree. So does a root of multiplicity at least three, including when the characteristic divides the multiplicity. The constant term excludes \(a=0\), and the preceding calculation gives \(p^2\nmid P_n(a)\).</p>
+<p>The discriminant of \(G\) has valuation one, so its splitting field is a ramified quadratic extension. The roots of \(V\) lie in an unramified extension because its reduction is squarefree. Inertia therefore contains an element that exchanges the two roots of \(G\) and fixes all the other roots. ◻</p>
+</div>
+<div id="lem-local-laws" class="lemma">
+<p><strong>Lemma 3.5</strong>.  <em>For each fixed prime \(p&gt;2H\), \[\mathbb P(E_{n,p})\longrightarrow
+ c_p:=\frac{(p-1)^2}{p(p+1)^2}.\] For every fixed finite set of primes greater than \(2H\), the indicators of these events converge jointly to independent Bernoulli variables with parameters \(c_p\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Fix a prime \(p&gt;2H\) and an integer \(K\ge1\). Let \(E_{n,p,K}\) impose the same double-root and modulo-\(p^2\) conditions as \(E_{n,p}\), while excluding other repeated irreducible factors only through degree \(K\). Thus, at the selected \(a\in\mathbb F_p^\times\), require \[(X-a)^2\mid\overline P_n,\qquad
+ (X-a)^3\nmid\overline P_n,\qquad p^2\nmid P_n(a),\] and require \(Q^2\nmid\overline P_n\) for every monic irreducible \(Q\notin\{X,X-a\}\) of degree at most \(K\). The truncated and full events agree unless a repeated factor of degree greater than \(K\) occurs. Lemma <a href="#lem-repeated-tail">3.3</a> therefore gives <span id="eq-truncation-error"></span>\[
+ \limsup_{n\to\infty}
+ \mathbb P(E_{n,p}\mathbin{\triangle}E_{n,p,K})
+ \le\frac{p^{-K}}{p-1}.\]<span class="source-equation-number">(3.6)</span></p>
+<p>Choose monic integer lifts of the irreducibles over \(\mathbb F_p\) and put \[M_{p,K}=
+ \prod_{a\in\mathbb F_p^\times}(X-a)^3
+ \prod_{\substack{Q\text{ monic irreducible over }\mathbb F_p\\
+                   2\le\deg Q\le K}}Q^2
+ \quad\text{in }(\mathbb Z/p^2\mathbb Z)[X].\] The constant term of \(M_{p,K}\) is a unit, and \(E_{n,p,K}\) is determined by the residue of \(P_n\) modulo this polynomial. Its defining factors are pairwise coprime. Under the uniform distribution on the quotient, the Chinese remainder theorem makes the corresponding components independent and uniform. In particular, the first three Taylor coefficients at a selected \(a\ne0\) are independent and uniform modulo \(p^2\). The probabilities that the constant coefficient has valuation one, the linear coefficient vanishes modulo \(p\), and the quadratic coefficient is nonzero modulo \(p\) are \[\frac{p-1}{p^2},\qquad\frac1p,\qquad\frac{p-1}{p}.\] Each other nonzero linear factor contributes \(1-p^{-2}\). An irreducible factor of degree \(d\ge2\) contributes \(1-p^{-2d}\). Since \(K\ge1\), the conditions permit only one double linear root. The \(p-1\) possible choices therefore give disjoint events. Writing \(I_p(d)\) for the number of monic irreducibles of degree \(d\), their total probability is \[g_{p,K}=\frac{(p-1)^3}{p^4}(1-p^{-2})^{p-2}
+                 \prod_{d=2}^K(1-p^{-2d})^{I_p(d)}.\] Unique factorization in \(\mathbb F_p[X]\) gives \(\prod_Q(1-u^{\deg Q})=1-pu\), with the product over all monic irreducibles. Consequently, \[\lim_{K\to\infty}g_{p,K}
+ =\frac{(p-1)^3}{p^4}
+       \frac{1-p^{-1}}{(1-p^{-2})^2}
+ =\frac{(p-1)^2}{p(p+1)^2}.\] The two removed factors in the Euler product correspond to \(X\) and the selected double root.</p>
+<p>For a fixed finite set of primes and fixed \(K\), Lemma <a href="#lem-mix">3.2</a> gives joint convergence, as \(n\to\infty\), of the truncated indicators to independent Bernoulli variables with parameters \(g_{p,K}\). We then sum <a href="#eq-truncation-error">(3.6)</a> over this fixed set and let \(K\to\infty\) to obtain both assertions. ◻</p>
+</div>
+<div class="proof">
+<p><em>Proof of Proposition <a href="#prop-transposition">3.1</a>.</em> We now let the prime cutoff and the two degree cutoffs grow with \(n\). Put \[a_\eta=-\log(1-\eta),\qquad
+ B=K=\left\lfloor\frac{\log n}{100\log\log n}\right\rfloor,
+ \qquad L=\left\lceil\frac{4\log n}{a_\eta}\right\rceil.\] We may assume that \(n\) is sufficiently large in terms of \(H\) and \(\eta\), so that \(B&gt;4H\), \(K\ge2\), and \(\lfloor(n-1)/B\rfloor\ge L+1\).</p>
+<p>To truncate repeated factors at degree \(K\), we split the omitted degrees at the larger cutoff \(L\). Uniformly for \(2H&lt;p\le B\), the first assertion of Lemma <a href="#lem-repeated-tail">3.3</a> gives \[\mathbb P(T_{n,p}(L))
+ \le e^{-a_\eta(n-1)/2}
+       +\frac{n}{L+1}e^{-a_\eta(L+1)}
+ \le 2n^{-3}.\] For the remaining degrees \(K&lt;d\le L\), apply <a href="#eq-pointmix">(3.3)</a> to the square of each monic irreducible of degree \(d\). There are at most \(p^d/d\) such irreducibles. Hence \[\mathbb P(T_{n,p}(K))
+ \le 2n^{-3}+\frac{p^{-K}}{p-1}
+ +Lp^L\exp\!\left(-\frac{c_\eta}{p^2}
+                  \left\lfloor\frac{n-1}{2L}\right\rfloor\right).\] The last term is at most \(n^{-3}\) for all sufficiently large \(n\), uniformly over \(p\le B\): its logarithm is at most \(O_\eta(\log n\log\log n)-c'_\eta n/(\log n)^3\). Summing over the primes gives <span id="eq-quantitative-repeated-tail"></span>\[
+ \sum_{2H&lt;p\le B}\mathbb P(T_{n,p}(K))
+ \ll Bn^{-3}+3^{-K}.\]<span class="source-equation-number">(3.7)</span> Here we used \(K\ge2\) and \(\sum_{m\ge3}m^{-K}\le4\cdot3^{-K}\).</p>
+<p>For the joint distribution, apply Lemma <a href="#lem-mix">3.2</a> to the moduli \(M_{p,K}\) defined in the proof of Lemma <a href="#lem-local-laws">3.5</a>, for \(2H&lt;p\le B\). Write \(d_p=\deg M_{p,K}\) and \(m=\max_{2H&lt;p\le B}d_p\). Since \(dI_p(d)\le p^d\), \[d_p=3(p-1)+2\sum_{d=2}^K dI_p(d)\le6p^K,
+ \qquad m\le6B^K\le6n^{1/100}.\] For \(q=\prod_{2H&lt;p\le B}p^2\) and the product quotient ring \(A\) of that lemma, we also have \[q^2\le e^{4B\log B}\le n^{1/25},\qquad
+ \log|A|=2\sum_{2H&lt;p\le B}d_p\log p
+       \le2mB\log B\ll n^{1/100}\log n.\] These bounds make the total variation error at most \(\exp(-c''_\eta n^{9/10})\) for all sufficiently large \(n\). Under the uniform law on \(A\), the truncated events \(E_{n,p,K}\) are independent and have probabilities \(g_{p,K}\ge c_p\). The inequality holds because the omitted Euler factors are at most one. Also, \(E_{n,p}\subseteq E_{n,p,K}\) and \(E_{n,p,K}\setminus E_{n,p}\subseteq T_{n,p}(K)\). Restricting the search to primes \(p\le B\) and combining the truncation and total variation errors, we obtain \[\begin{aligned}
+ \mathbb P\bigl(\nexists\text{ prime }p&gt;2H:
+                       v_p(\Delta_n)=1\bigr)
+ &amp;\le \prod_{2H&lt;p\le B}(1-c_p)
+       +O\!\left(Bn^{-3}+3^{-K}
+                         +e^{-c''_\eta n^{9/10}}\right).
+\end{aligned}\]</p>
+<p>Finally, \(c_p=1/p-4/(p+1)^2\), so \[\prod_{2H&lt;p\le B}(1-c_p)
+ \ll_H\prod_{p\le B}(1-p^{-1})
+ \le\left(\sum_{j=1}^{\lfloor B\rfloor}\frac1j\right)^{-1}
+ \ll\frac1{\log B}.\] For the middle inequality, expand the reciprocal of the finite Euler product. Its sum includes \(1/j\) for every \(1\le j\le B\), since all prime factors of such an integer are at most \(B\). The error terms are \(o(1/\log B)\), and \(\log B\asymp\log\log n\). This proves the bound for sufficiently large \(n\). Enlarging the constant gives the stated denominator \(\log\log(n+3)\) for every \(n\ge1\). Lemma <a href="#lem-local">3.4</a> supplies the inertia transposition; valuation one also ensures that the discriminant is nonzero and not a square. ◻</p>
+</div>
+<h2 id="references">References cited in this chapter</h2>
+<ol>
+<li><div id="ref-BazlovSlides">
+
+</div>
+<p>N. Bazlov, <em>Polynomials with restricted digits</em>, Aarhus Automorphic Forms Conference, lightning talk, 11 August 2025. <a href="https://conferences.au.dk/fileadmin/conferences/2025/aaf1/slides/short_talks/Naomi_Bazlov.pdf">Author’s slides</a>, especially pp. 24 and 30–34.</p></li>
+<li><div id="ref-Bazlov">
+
+</div>
+<p>N. Bazlov, <em>Squarefree polynomials with missing digits</em>, preprint (2026), <a href="https://arxiv.org/abs/2608.17892">arXiv:2608.17892</a>.</p></li>
+<li><div id="ref-BBK">
+
+</div>
+<p>G. Blachar, E. Breuillard, and G. Kozma, <em>Galois groups of random polynomials of large degree</em>, preprint (2026), <a href="https://arxiv.org/abs/2609.40123">arXiv:2609.40123</a>.</p></li>
+<li><div id="ref-HPX">
+
+</div>
+<p>J. He, H. T. Pham, and M. W. Xu, <em>Universality for low-degree factors of random polynomials over finite fields</em>, Int. Math. Res. Not. <strong>2023</strong>, no. 17, 14752–14794. <a href="https://doi.org/10.1093/imrn/rnac239">doi:10.1093/imrn/rnac239</a>.</p></li>
+<li><div id="ref-Poonen">
+
+</div>
+<p>B. Poonen, <em>Bertini theorems over finite fields</em>, Ann. of Math. (2) <strong>160</strong> (2004), 1099–1127. <a href="https://doi.org/10.4007/annals.2004.160.1099">doi:10.4007/annals.2004.160.1099</a>.</p></li>
+</ol>
+

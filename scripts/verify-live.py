@@ -93,6 +93,7 @@ REMOVED.extend(source.relative_to(ROOT).as_posix()
 REMOVED.append("scripts/continuation-editions.mjs")
 for directory in ("scripts/completed_families", "scripts/whole_families", "scripts/further_families", "scripts/uniform_families",
                   "scripts/family_groups", "scripts/family_classifications", "scripts/galois_actions", "scripts/galois_ii",
+                  "scripts/factorization_20261214", "scripts/littlewood_20261214",
                   "literature/manuscripts"):
     REMOVED.extend(source.relative_to(ROOT).as_posix()
                    for source in sorted((ROOT / directory).rglob("*"))
@@ -100,6 +101,7 @@ for directory in ("scripts/completed_families", "scripts/whole_families", "scrip
 REMOVED.extend(("scripts/galois-ii.mjs", "scripts/galois-ii-chapters.json", "content/galois-ii-audit.json",
                 "content/family-organization-ii.json", "content/family-highlights.json", "content/family-organization-classifications.json",
                 "content/family-collections.json", "scripts/render-galois-actions.py",
+                "content/family-organization-factorization-20261214.json",
                 "content/family-organization-actions.json", "scripts/galois-action-chapters.json",
                 "scripts/classification-chapters.json", "scripts/family-typography.mjs",
                 "content/family-typography.json", "scripts/check_taylor_extensions.py",

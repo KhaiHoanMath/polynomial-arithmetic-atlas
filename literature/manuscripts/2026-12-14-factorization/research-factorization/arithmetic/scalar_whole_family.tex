@@ -1,0 +1,665 @@
+% Standalone body fragment. Required packages: amsmath, amssymb.
+% Bibliography keys: BV2019, CT2026, BorstEtAl2018.
+% No custom theorem environments or macros are required.
+
+\section{The entire scalar Kac and Littlewood probability families}
+\label{scalar:section}
+
+This section treats all fixed nondegenerate finitely supported integer
+coefficient laws, and the complete sequence of degrees, in the original
+probabilistic Kac and Littlewood families.  It also proves a uniform version
+for degree-dependent laws and an extension to any fixed law having a finite
+positive moment.  The conclusion is a complete asymptotic description by
+finitely many cyclotomic obstructions to any prescribed polynomial accuracy.
+It does not assert that every realization is irreducible or classify the
+exceptional realized polynomials individually.
+
+Throughout this section we assume $\mathrm{ZF}_{1/32}$: for every number
+field $K$, the function $\zeta_K(s)$ has no zero in
+$\operatorname{Re}s>31/32$, with its pole at $s=1$ excluded.  Every theorem
+and corollary below is an implication from that explicit hypothesis.
+Its unconditional interpretation uses the external Cureton--Thorner
+preprint \cite[Theorem~1.1]{CT2026} and the separate repair reviewed in
+the common analytic-provenance section; that external input is not
+reproved here.  The transfer to scalar polynomials uses exactly
+\cite[Theorem~5]{BV2019}; no assertion about alternating or symmetric Galois
+groups is used or deduced.  The concentration, cyclotomic-tail, parity, and
+leading-constant arguments below are proved explicitly.
+
+\subsection{A uniform theorem and the original fixed-law consequence}
+\label{scalar:statements}
+
+For a positive integer $R$, define the finite set
+\[
+ \mathcal U_R=\{\zeta\in\mathbb C:\zeta\text{ is a root of unity and }
+                  [\mathbb Q(\zeta):\mathbb Q]<R\}.
+\]
+Its finiteness also follows from the elementary totient bound proved below.
+All reducibility statements in this section concern $\mathbb Q[X]$.
+
+\medskip\noindent
+\textbf{Theorem S1 (uniform scalar laws).}
+Assume $\mathrm{ZF}_{1/32}$: every number-field Dedekind zeta function is
+zero-free in $\operatorname{Re}s>31/32$, away from its pole at one.
+Fix $B>0$ and $0<\eta<1$.  For every $n\ge2$, let $\mu_n$ be a probability
+law on the integers such that
+\[
+ \operatorname{supp}(\mu_n)\subseteq[-n^B,n^B],
+ \qquad \sup_{a\in\mathbb Z}\mu_n(a)\le1-\eta.
+\]
+Let $A_1,\ldots,A_{n-1}$ be independent with common law $\mu_n$, and let
+$A_0$ be an independent integer random variable satisfying
+$0<|A_0|\le n^B$ almost surely.  Put
+\[
+ P_n(X)=X^n+\sum_{j=0}^{n-1}A_jX^j.
+\]
+There are positive constants $c,C$, depending only on $\eta,B$, such that,
+for all sufficiently large $n$, outside an event of probability at most
+$C\exp(-c(\log n)^2)$,
+\begin{equation}
+ P_n(X)=Q_n(X)\prod_{m\ge1}\Phi_m(X)^{e_m},
+ \qquad \sum_{m\ge1}e_m\varphi(m)\le C\sqrt n,
+ \label{scalar:core}
+\end{equation}
+where $e_m$ are nonnegative integers and $Q_n$ is a monic irreducible
+noncyclotomic polynomial.  In particular $Q_n$ occurs with multiplicity one.
+Moreover, for every fixed integer $R\ge1$ and every $n\ge\max(R,2)$,
+\begin{equation}
+ \begin{split}
+ 0\le{}&\mathbb P(P_n\text{ reducible})
+       -\mathbb P(\exists\zeta\in\mathcal U_R:P_n(\zeta)=0)\\
+ \le{}&C_{\eta,B,R}n^{-R/2}.
+ \end{split}
+ \label{scalar:uniform-obstructions}
+\end{equation}
+The constants are uniform over all the laws just specified, including the
+independent nonzero constant-term law.
+
+\medskip\noindent
+\textbf{Corollary S2 (the whole fixed finite-law Kac family).}
+Let $\mu$ be any fixed nondegenerate probability law of finite support in
+$\mathbb Z$.  Let $A_0,\ldots,A_{n-1}$ initially be independent with law
+$\mu$, and condition on $A_0\ne0$.  This conditioning is well defined since
+$\mu(0)<1$.  With $P_n=X^n+\sum_{j<n}A_jX^j$, for every fixed $R\ge1$,
+\begin{equation}
+ \mathbb P(P_n\text{ reducible})
+ =\mathbb P(\exists\zeta\in\mathcal U_R:P_n(\zeta)=0)
+      +O_{\mu,R}(n^{-R/2})
+ \quad(n\ge\max(R,2)).
+ \label{scalar:fixed-obstructions}
+\end{equation}
+In particular, for $n\ge2$,
+\begin{align}
+ \mathbb P(P_n\text{ reducible})
+   &=\mathbb P(P_n(1)P_n(-1)=0)+O_\mu(n^{-1}),
+       \label{scalar:fixed-linear}\\
+ \mathbb P(P_n\text{ irreducible})
+   &=1-O_\mu(n^{-1/2}).
+       \label{scalar:fixed-irred}
+\end{align}
+These assertions hold along the full sequence of degrees; degree one is
+irreducible directly.  The implicit constants may absorb the finitely many
+initial degrees before the uniform estimates apply.
+
+\subsection{The exact analytic input}
+\label{scalar:analytic-input}
+
+Cureton--Thorner's theorem gives
+\begin{equation}
+ \zeta_K(s)\ne0\qquad
+       (\operatorname{Re}s>31/32,\ s\ne1)
+ \label{scalar:zero-free}
+\end{equation}
+for every number field $K$ \cite[Theorem~1.1]{CT2026}.  The point $s=1$ is
+the pole, not a zero.
+
+Here is the precise part of Breuillard--Varj\'u needed.  Their Theorem~5
+allows independent integer coefficients with a common interior law $\mu$
+and different endpoint laws.  For fixed $\tau>0$ and $\alpha>\beta>3$, its
+hypotheses are the almost-sure coefficient bound $n^{1/\tau}$ and
+$\sum_a\mu(a)^2<1-\tau$.  If each root field's Dedekind zeta function has
+no zero in
+\[
+ |1-\rho|<(\log n)^\alpha/n,
+\]
+its conclusion, with failure probability at most
+$2\exp(-c(\log n)^{\beta-2})$, is a product of one irreducible factor and
+a factor of degree at most $C\sqrt n$ consisting of cyclotomic factors
+and a power of $X$; $c,C$ depend only on the fixed parameters
+\cite[Theorem~5]{BV2019}.
+
+In Theorem~S1 choose
+\[
+ \tau=\min\{\eta/2,1/(2B)\},\qquad \alpha=5,\quad\beta=4.
+\]
+Then
+\[
+ \sum_a\mu_n(a)^2\le\sup_a\mu_n(a)\le1-\eta<1-\tau,
+ \qquad n^B\le n^{1/\tau}.
+\]
+Since $(\log n)^5/n\to0$, the required disk is contained in
+$\operatorname{Re}s>31/32$ for all sufficiently large $n$.  The containment
+is independent of the possible root fields.  Thus
+\eqref{scalar:zero-free} supplies every required zeta hypothesis, uniformly
+over the laws in Theorem~S1.  The nonzero constant coefficient excludes the
+power of $X$.
+
+This already proves the asserted factorization with an irreducible factor
+of degree at least $n-C\sqrt n$.  Below we exclude the possibility that
+this large factor is itself cyclotomic by an elementary exponentially
+small bound.  This also proves its multiplicity-one assertion without
+requiring any additional Galois-theoretic statement.
+
+\subsection{A concentration estimate uniform in the law}
+\label{scalar:concentration}
+
+\noindent\textbf{Lemma S3.}
+Suppose a probability law $\nu$ on $\mathbb Z$ satisfies
+$\sup_a\nu(a)\le1-\eta$, where $\eta>0$.  If $Z_1,\ldots,Z_k$ are
+independent with law $\nu$, then
+\begin{equation}
+ \sup_{u\in\mathbb Z}
+ \mathbb P(Z_1+\cdots+Z_k=u)
+       \le \frac{C_\eta}{\sqrt{k+1}}.
+ \label{scalar:concentration-bound}
+\end{equation}
+No bound on the support or moment assumption is required for this lemma.
+
+\medskip\noindent\emph{Proof.}
+Let $Q$ be the nondecreasing quantile function of $\nu$.  If $U$ is uniform
+on $(0,1/2)$ and $E$ is an independent fair bit, then
+$Q(U+E/2)$ has law $\nu$.  The sampled pair
+$(Q(U),Q(U+1/2))$ is called active when its entries differ.  If
+$p_* =\sup_a\nu(a)$, its activity probability is exactly
+\[
+ \theta=\min\{1,2(1-p_*)\}\ge\theta_0:=\min\{1,2\eta\}>0.
+\]
+Indeed a single atom of mass $p>1/2$ contributes an interval of inactive
+values of $U$ of length $p-1/2$, and there can be at most one such atom;
+an atom of mass at most $1/2$ contributes none.  Quantile-interval endpoints
+have measure zero.
+
+Sample these pairs independently for the $k$ variables.  Their number
+$J$ of active pairs has distribution $\operatorname{Bin}(k,\theta)$.
+Conditional on the pairs, the random sum has the form
+\[
+ b+\sum_{i=1}^{J}w_iE_i,\qquad w_i\in\mathbb Z_{>0},
+\]
+where the $E_i$ are independent fair bits.  Subsets giving the same value
+of $\sum_iw_iE_i$ form an antichain, since strict inclusion strictly
+increases the sum.  Every maximal chain of subsets meets an antichain at
+most once.  Counting the $J!$ chains therefore gives
+\[
+ \sum_{S\text{ in the antichain}}\binom{J}{|S|}^{-1}\le1,
+ \qquad
+ |\text{antichain}|\le\binom{J}{\lfloor J/2\rfloor}.
+\]
+Consequently the conditional maximum atom is at most
+$C/\sqrt{J+1}$.  The elementary binomial lower-tail estimate gives
+\[
+ \mathbb P(J<\theta_0k/2)\le e^{-\theta_0k/8}.
+\]
+On the complementary event $(J+1)^{-1/2}\le C_\eta(k+1)^{-1/2}$.
+Averaging and adjusting the constant for small $k$ proves
+\eqref{scalar:concentration-bound}. \hfill$\square$
+
+Adding an independent random variable or a deterministic shift cannot
+increase a maximum atom.  Thus the lemma remains useful when a residue
+sum also contains an endpoint coefficient with a different distribution.
+
+\subsection{All cyclotomic degrees, including growing orders}
+\label{scalar:cyclotomic-tail}
+
+\noindent\textbf{Lemma S4.}
+For the polynomials in Theorem~S1 and every fixed integer $R\ge1$,
+\begin{equation}
+ \mathbb P(\exists m:\varphi(m)\ge R,\ \Phi_m\mid P_n)
+       \ll_{\eta,R}n^{-R/2}.
+ \label{scalar:tail}
+\end{equation}
+The coefficient height bound is unnecessary for this lemma.  The constant
+coefficient may have any independent law.
+
+\medskip\noindent\emph{Proof.}
+Write $r=\varphi(m)$.  Reducing modulo $X^m-1$ gives
+\[
+ P_n(X)\equiv\sum_{j=0}^{m-1}B_jX^j\pmod{X^m-1},
+ \qquad
+ B_j=\sum_{\substack{0\le i\le n\\i\equiv j\pmod m}} A_i,
+ \quad A_n=1.
+\]
+The $B_j$ are independent because they use disjoint coefficient sets.
+For $m\le n/4$, each residue class contains at least $n/(2m)$ interior
+coefficients.  Lemma~S3 consequently bounds each maximum atom by
+$C_\eta\sqrt{m/n}$.  Conditional on $B_r,\ldots,B_{m-1}$, divisibility
+by the monic polynomial $\Phi_m$ determines $B_0,\ldots,B_{r-1}$ uniquely,
+if there is any solution: the difference of two solutions would be a
+nonzero polynomial of degree less than $r$ divisible by $\Phi_m$.
+Independence gives
+\begin{equation}
+ \mathbb P(\Phi_m\mid P_n)
+       \le\bigl(C_\eta\sqrt{m/n}\bigr)^{\varphi(m)}
+       \qquad(m\le n/4).
+ \label{scalar:small-order}
+\end{equation}
+
+There is a second bound valid for every $r\le n$.  Conditional on the
+coefficients of degrees at least $r$, divisibility by $\Phi_m$ determines
+the lower $r$ coefficients uniquely.  Of these, $r-1$ are independent
+interior coefficients, so
+\begin{equation}
+ \mathbb P(\Phi_m\mid P_n)\le(1-\eta)^{r-1}.
+ \label{scalar:large-degree}
+\end{equation}
+No restriction on the maximum atom of the constant coefficient is needed.
+
+The elementary inequality
+\begin{equation}
+ \varphi(m)^2\ge m/2
+ \label{scalar:totient}
+\end{equation}
+will suffice to count possible orders.  In fact, for $m=\prod p^a$,
+\[
+ \frac{\varphi(m)^2}{m}=\prod_{p^a\parallel m}
+                           p^{a-2}(p-1)^2.
+\]
+Every local factor is at least one except possibly $p=2,a=1$, which
+contributes $1/2$.  Thus $r\le n$ permits at most $2n^2$ possible orders.
+
+Fix $K=42R+42$ and divide the orders into three ranges.  For
+$R\le r\le K$, \eqref{scalar:totient} leaves only finitely many orders
+depending on $R$, and \eqref{scalar:small-order} gives a total
+$O_{\eta,R}(n^{-R/2})$.  For $K<r<n^{1/3}$ one has
+$m\le2n^{2/3}\le n/4$ for large $n$.  The base in
+\eqref{scalar:small-order} is at most
+$\sqrt2 C_\eta n^{-1/6}\le n^{-1/7}$ once $n$ is sufficiently large.
+Each probability is at most $n^{-6R-6}$, whose sum over at most $2n^2$
+orders is negligible.  Finally, for $r\ge n^{1/3}$,
+\eqref{scalar:large-degree} gives the total bound
+\[
+ 2n^2(1-\eta)^{n^{1/3}-1},
+\]
+which is smaller than every prescribed inverse power of $n$.  Enlarging
+the constant for the remaining finite range proves
+\eqref{scalar:tail}. \hfill$\square$
+
+This proves directly, with uniform endpoint control, the cyclotomic-tail
+estimate used in \cite[Lemma~45 and Section~9.2]{BV2019}.  It also gives
+the promised verification of the noncyclotomic core.  The irreducible
+factor supplied by Theorem~5 has degree at least $n-C\sqrt n\ge n/2$
+for large $n$.  If it were cyclotomic, then
+\eqref{scalar:large-degree} and \eqref{scalar:totient} would give the
+exceptional probability at most
+\[
+ 2n^2(1-\eta)^{n/2-1}=O_\eta(e^{-c_\eta n}).
+\]
+Outside this additional event it is noncyclotomic, hence cannot also
+divide the cyclotomic part.  Its multiplicity is exactly one.  This proves
+\eqref{scalar:core} with the asserted failure probability.
+
+\subsection{Completion of the uniform and fixed-law results}
+\label{scalar:completion}
+
+For $n\ge\max(R,2)$, a cyclotomic factor of degree less than $R$ is
+proper.  The root-of-unity event in
+\eqref{scalar:uniform-obstructions} therefore implies reducibility.
+If that event does not occur, every reducible polynomial with the
+factorization \eqref{scalar:core} has a cyclotomic factor of degree at
+least $R$.  Its probability is bounded by Lemma~S4.  The exceptional
+probability $C\exp(-c(\log n)^2)$ is $O_{\eta,B,R}(n^{-R/2})$ for every
+fixed $R$.  This proves Theorem~S1, with uniform constants.  The finite
+initial range is absorbed uniformly because any difference of the two
+probabilities is at most one.
+
+For a fixed finitely supported nondegenerate law $\mu$, its largest atom
+is strictly less than one and its support is bounded by a fixed integer.
+Thus Theorem~S1 applies for all sufficiently large $n$, for example with
+$B=1$ and any fixed $0<\eta\le1-\max_a\mu(a)$.  Conditioning on
+$A_0\ne0$ preserves independence and leaves the interior law unchanged;
+only the independent endpoint law changes.  This is permitted both in
+Theorem~S1 and in the original Breuillard--Varj\'u theorem.  It proves
+\eqref{scalar:fixed-obstructions}.
+
+At $R=2$ the set $\mathcal U_2$ consists exactly of $1,-1$, giving
+\eqref{scalar:fixed-linear}.  Lemma~S3 bounds the event $P_n(1)=0$ by
+$O_\mu(n^{-1/2})$.  For $P_n(-1)=0$, condition on the odd-indexed
+coefficients and use the same lemma on the even-indexed interior
+coefficients.  This proves \eqref{scalar:fixed-irred}.  These arguments
+also give the uniform analogues with constants depending only on
+$\eta,B$.
+
+\subsection{Any fixed coefficient law with a positive moment}
+\label{scalar:moment-extension}
+
+\noindent\textbf{Corollary S5.}
+Corollary~S2, including its all-orders formula, remains valid if finite
+support is replaced by
+\[
+ \mathbb E_\mu|A|^s<\infty
+ \qquad\text{for some fixed }s>0.
+\]
+The constants may depend on $\mu,s,R$.  No assertion for arbitrary
+unbounded laws without a tail hypothesis is made.
+
+\medskip\noindent\emph{Proof.}
+Fix $R$.  Choose $B>0$ with $Bs>R/2+2$, and put $H_n=n^B$ and
+$\delta_n=\mathbb P_\mu(|A|>H_n)$.  Markov's inequality gives
+$\delta_n\le M_sn^{-Bs}$, where $M_s=\mathbb E_\mu|A|^s$.
+Truncate each interior law to
+\[
+ \mu_n=\mu(\,\cdot\mid |A|\le H_n),
+\]
+and truncate the original conditioned endpoint to
+\[
+ \nu_n=\mu(\,\cdot\mid 0<|A|\le H_n).
+\]
+Both are defined for all sufficiently large $n$.  Since
+$p_*:=\max_a\mu(a)<1$,
+\[
+ \max_a\mu_n(a)\le\frac{p_*}{1-\delta_n}
+                   \le\frac{1+p_*}{2}=1-\eta,
+ \qquad \eta:=\frac{1-p_*}{2}>0,
+\]
+for sufficiently large $n$.  Theorem~S1 applies uniformly to the truncated
+polynomials with these fixed $B,\eta$.
+
+Write $q_0=1-\mu(0)>0$.  An interior variable and its truncated law have
+total variation distance $\delta_n$.  The original nonzero-conditioned
+constant coefficient and $\nu_n$ have total variation distance
+$\delta_n/q_0$.  A product coupling therefore bounds the distance between
+the two complete coefficient vectors by
+\[
+ D_n\le\bigl(n-1+q_0^{-1}\bigr)\delta_n
+       \ll_{\mu,s} n^{1-Bs}.
+\]
+Each of the two probabilities in the all-orders formula changes by at
+most $D_n$.  Consequently its error after transferring back is bounded
+by $C_{\eta,B,R}n^{-R/2}+2D_n=O_{\mu,s,R}(n^{-R/2})$.
+The moment assumption may have $s<1$; no finite mean or variance is used.
+The choice of $B$ is made separately for each fixed $R$, so this argument
+does not assert uniform constants as $R$ grows. \hfill$\square$
+
+\subsection{Exact Littlewood parity obstructions}
+\label{scalar:littlewood-parity}
+
+Let
+\[
+ L_n(X)=\sum_{j=0}^n\varepsilon_jX^j,
+ \qquad
+ \mathbb P(\varepsilon_j=1)=\mathbb P(\varepsilon_j=-1)=\tfrac12,
+\]
+with all signs independent.  Multiplication by the leading sign identifies
+this model with the monic fair-sign model in Corollary~S2: the signs
+$\varepsilon_n\varepsilon_0,\ldots,
+\varepsilon_n\varepsilon_{n-1}$ are independent fair signs.  Factorization
+is unchanged.
+
+The linear-factor count and its parity distinction are classical; see
+Borst, Boyd, Brekken, Solberg, M.~M.~Wood and P.~M.~Wood
+\cite[Lemma~5.2 and Proposition~5.3]{BorstEtAl2018}.  Their paper formulates
+the odd-degree conditional-dominance assertion as Conjecture~2.1.
+We reproduce the count to keep the parity normalization explicit and then
+deduce its dominance from the all-orders theorem.
+
+\medskip\noindent
+\textbf{Theorem S6 (odd and even Littlewood degrees).}
+For odd $n=2m-1$, the probability of a root at $1$ or $-1$ is exactly
+\begin{equation}
+ b_n=2\frac{\binom{2m}{m}}{2^{2m}}
+       -\mathbf1_{2\mid m}
+          \left(\frac{\binom m{m/2}}{2^m}\right)^2.
+ \label{scalar:odd-exact}
+\end{equation}
+As $n\to\infty$ through odd degrees,
+\begin{equation}
+ \mathbb P(L_n\text{ reducible})
+       =b_n+O(n^{-1})
+       =2\sqrt{\frac{2}{\pi(n+1)}}+O(n^{-1}).
+ \label{scalar:odd-asymptotic}
+\end{equation}
+For even degrees,
+\begin{equation}
+ \mathbb P(L_n\text{ reducible})=
+ \begin{cases}
+  \displaystyle\frac{4\sqrt3}{\pi(n+1)}+O(n^{-2}),
+                   &n\equiv2\pmod6,\\[5pt]
+  O(n^{-2}),       &n\equiv0,4\pmod6.
+ \end{cases}
+ \label{scalar:even-asymptotic}
+\end{equation}
+If $n\equiv2\pmod6$ and $q=(n+1)/3$, the exact probability of the
+degree-two cyclotomic obstruction is
+\begin{equation}
+ \frac{2}{8^q}\sum_{j=0}^{q}\binom qj^3.
+ \label{scalar:franel-exact}
+\end{equation}
+For $n\ge8$ in this congruence class, reducibility differs from
+\eqref{scalar:franel-exact} by a nonnegative $O(n^{-2})$ term.
+All degree-two Littlewood polynomials are irreducible; in that exceptional
+initial degree a cyclotomic quadratic is the whole polynomial, not a
+proper factor.
+
+\medskip\noindent\emph{Proof of the odd-degree assertion.}
+Write $U$ and $V$ for the sums of the even- and odd-indexed signs.
+They are independent sums of $m$ fair signs, and
+$L_n(1)=U+V$, $L_n(-1)=U-V$.  Each zero event has probability
+$\binom{2m}{m}/2^{2m}$.  Their intersection is $U=V=0$, of probability
+zero if $m$ is odd and
+$[\binom m{m/2}/2^m]^2$ if $m$ is even.  Inclusion--exclusion proves
+\eqref{scalar:odd-exact}.  Equation~\eqref{scalar:fixed-linear} and
+Stirling's estimate prove \eqref{scalar:odd-asymptotic}.  The formula for
+the root event is exact also at $n=1$; the asymptotic reducibility
+statement concerns increasing odd degrees. \hfill$\square$
+
+For even $n$ both $L_n(1)$ and $L_n(-1)$ are sums of the odd number
+$n+1$ of odd integers, so neither can vanish.  A stronger restriction
+follows from reduction modulo two.
+
+\medskip\noindent\textbf{Lemma S7 (all admissible cyclotomic orders in
+even degree).}
+If $n$ is even, set $t=n+1$.  Then
+\begin{equation}
+ \Phi_m\mid L_n\quad\Longrightarrow\quad
+ m=d\text{ or }2d,\qquad d>1\text{ odd},\quad d\mid t.
+ \label{scalar:admissible-orders}
+\end{equation}
+Every cyclotomic factor has multiplicity one, and the partner factors
+$\Phi_d$ and $\Phi_{2d}$ cannot both divide $L_n$.
+
+\medskip\noindent\emph{Proof.}
+In $\mathbb F_2[X]$,
+\[
+ \overline L_n=1+X+\cdots+X^{t-1}=\frac{X^t-1}{X-1}.
+\]
+Since $t$ is odd, $X^t-1$ has derivative $X^{t-1}$ and is squarefree;
+the simple factor $X-1$ has been removed.  For $m=2^ad$ with $d$ odd,
+the standard cyclotomic identities reduce to
+\[
+ \overline\Phi_m=
+ \begin{cases}
+  \overline\Phi_d,&a=0,1,\\
+  (\overline\Phi_d)^{2^{a-1}},&a\ge2.
+ \end{cases}
+\]
+For odd $d$, the roots of $\overline\Phi_d$ have exact multiplicative
+order $d$.  Indeed the factors $\overline\Phi_e$, $e\mid d$, have
+squarefree product $X^d-1$, so their roots are separated by their orders.
+Thus a factor can occur in $\overline L_n$ only when $d\mid t$ and
+$d>1$, and squarefreeness forces $a\le1$.  The same squarefreeness
+excludes a repeated cyclotomic factor and excludes simultaneous partners,
+whose reductions are identical. \hfill$\square$
+
+The only cyclotomic polynomials of degree two are $\Phi_3,\Phi_4,\Phi_6$,
+and there are none of degree three.  Lemma~S7 excludes $\Phi_4$ and permits
+$\Phi_3,\Phi_6$ only when $3\mid t$.  Formula~\eqref{scalar:fixed-obstructions}
+with $R=4$ therefore proves the $O(n^{-2})$ assertion when $3\nmid t$.
+
+Suppose now $t=3q$ is odd.  The sums $S_0,S_1,S_2$ of signs in the three
+residue classes modulo three are independent sums of exactly $q$ signs.
+For a primitive cube root $\zeta$, the equality $L_n(\zeta)=0$ is equivalent
+to $S_0=S_1=S_2$.  Hence
+\[
+ a_q:=\mathbb P(\Phi_3\mid L_n)
+       =8^{-q}\sum_{j=0}^{q}\binom qj^3.
+\]
+The sign change $\varepsilon_j\mapsto(-1)^j\varepsilon_j$ preserves the
+joint law and exchanges $\Phi_3$ and $\Phi_6$.  Their probabilities are
+equal and their events are disjoint by Lemma~S7.  This proves
+\eqref{scalar:franel-exact}; the $R=4$ formula gives its stated error
+for $n\ge8$.
+
+\subsection{A lattice calculation for the leading constants}
+\label{scalar:fourier}
+
+For a fixed integer $p\ge2$, let $B_1,\ldots,B_p$ be independent fair
+bits and form the $(p-1)$-dimensional integer-valued random vector
+\[
+ Z=(B_1-B_p,\ldots,B_{p-1}-B_p).
+\]
+For $q$ independent copies of this vector, their sum is zero precisely
+when $p$ independent binomial variables of parameters $(q,1/2)$ are equal.
+Its return probability is therefore
+\[
+ a_{p,q}=2^{-pq}\sum_{j=0}^{q}\binom qj^p.
+\]
+The distribution of $Z$ is symmetric, and its support contains zero and
+every standard basis vector.  It is aperiodic.  Its covariance matrix is
+\[
+ \Sigma_p=\frac{I_{p-1}+J_{p-1}}4,
+ \qquad \det\Sigma_p=\frac{p}{4^{p-1}},
+\]
+where $J_{p-1}$ is the all-ones matrix.  These facts give, for each fixed
+$p$,
+\begin{equation}
+ a_{p,q}=\frac1{\sqrt p}
+             \left(\frac2{\pi q}\right)^{(p-1)/2}
+          +O_p(q^{-(p+1)/2}).
+ \label{scalar:return-probability}
+\end{equation}
+
+For clarity, the error term follows directly from Fourier inversion.
+Let $r=p-1$ and let $\psi_p$ be the characteristic function of $Z$.
+Since its support contains zero and every basis vector,
+$|\psi_p(\theta)|<1$ away from zero on the torus.  Symmetry and the
+finite step support give, in a fixed neighborhood of zero,
+\[
+ \log\psi_p(\theta)
+       =-\tfrac12\theta^T\Sigma_p\theta+O_p(\|\theta\|^4).
+\]
+The function is positive in a sufficiently small such neighborhood, so
+this logarithm is well defined.  Outside that neighborhood the integral
+of $\psi_p(\theta)^q$ is exponentially small.  Inside it, the difference
+from $\exp(-q\theta^T\Sigma_p\theta/2)$ is at most
+\[
+ C_pq\|\theta\|^4 e^{-c_pq\|\theta\|^2}.
+\]
+Its integral in $r$ dimensions is $O_p(q^{-r/2-1})$.  The full Gaussian
+integral, divided by $(2\pi)^r$, equals
+\[
+ (2\pi q)^{-r/2}(\det\Sigma_p)^{-1/2}
+       =\frac1{\sqrt p}\left(\frac2{\pi q}\right)^{r/2},
+\]
+which proves \eqref{scalar:return-probability}.
+
+For $p=3$ this gives
+\[
+ a_q=\frac2{\pi\sqrt3\,q}+O(q^{-2}).
+\]
+In particular $2a_q=4\sqrt3/(\pi(n+1))+O(n^{-2})$ when $n+1=3q$,
+completing the proof of \eqref{scalar:even-asymptotic}.  The covariance
+here is explicitly
+$\left(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\right)$,
+of determinant $3/16$, so no lattice-span multiplier is omitted.
+
+\subsection{The fixed-prime hierarchy in even degrees}
+\label{scalar:prime-hierarchy}
+
+\noindent\textbf{Corollary S8.}
+Fix an odd prime $p$.  Along even degrees for which the least prime
+divisor of $n+1$ is $p$,
+\begin{equation}
+ \mathbb P(L_n\text{ reducible})
+  =\frac2{\sqrt p}
+        \left(\frac{2p}{\pi(n+1)}\right)^{(p-1)/2}
+       +O_p(n^{-(p+1)/2}).
+ \label{scalar:prime-leading}
+\end{equation}
+For every fixed $R\ge1$, if the least prime divisor of the odd integer
+$n+1$ is at least $R+1$, then
+\begin{equation}
+ \mathbb P(L_n\text{ reducible})\ll_R n^{-R/2}.
+ \label{scalar:prime-threshold}
+\end{equation}
+
+\medskip\noindent\emph{Proof.}
+Every odd divisor $d>1$ of $n+1$ has prime factors at least $p$.
+If $d$ is a prime different from $p$, then
+$\varphi(d)=d-1\ge p+1$.  If $d$ is composite, its totient is at least
+$p(p-1)$ when a prime is repeated, or at least $(p-1)^2$ when distinct
+prime factors occur; in either case it is at least $p+1$.
+It follows from Lemma~S7 that the only possible cyclotomic factors of
+degree less than $p+1$ are $\Phi_p$ and $\Phi_{2p}$.
+
+Let $q=(n+1)/p$.  Grouping signs into the $p$ residue classes shows that
+$\Phi_p\mid L_n$ if and only if their sums are all equal.  Its probability
+is exactly $a_{p,q}$; the partner factor has the same probability by the
+sign substitution, and the two events are disjoint.  Taking $R=p+1$ in
+\eqref{scalar:fixed-obstructions}, followed by
+\eqref{scalar:return-probability}, proves
+\eqref{scalar:prime-leading}.  The assertion is asymptotic for fixed $p$;
+the initial degree $n=p-1$, where such a cyclotomic polynomial could
+occupy the whole degree, is not interpreted as a proper-factor event.
+
+For the second assertion, any admissible $d>1$ has
+$\varphi(d)\ge p-1\ge R$, where $p$ is the least prime divisor of $n+1$.
+There are therefore no cyclotomic obstructions of degree less than $R$.
+Formula~\eqref{scalar:fixed-obstructions} proves
+\eqref{scalar:prime-threshold}. \hfill$\square$
+
+The constants in \eqref{scalar:prime-leading} depend on the fixed prime
+$p$, and those in \eqref{scalar:prime-threshold} depend on the fixed
+threshold $R$.  They are not asserted to be uniform when either parameter
+grows with $n$.  For example, along even degrees with $n+1$ prime, the
+reducibility probability is smaller than every fixed inverse power of
+$n$, with a separate constant for each power.  No historical-priority
+claim is needed for these consequences of the two cited analytic inputs
+and the explicit cyclotomic calculation.
+
+\subsection{Conditional dominance of the smallest possible factors}
+\label{scalar:dominance}
+
+\noindent\textbf{Corollary S9.}
+Under the same zero-free input, as $n\to\infty$ through odd degrees,
+\begin{equation}
+ \mathbb P\bigl(L_n(1)L_n(-1)=0\mid L_n\text{ reducible}\bigr)
+        =1-O(n^{-1/2}).
+ \label{scalar:odd-dominance}
+\end{equation}
+This proves the conclusion of \cite[Conjecture~2.1]{BorstEtAl2018} from
+$\mathrm{ZF}_{1/32}$.  For each fixed odd prime $p$, along even degrees
+whose least prime divisor of $n+1$ is $p$,
+\begin{equation}
+ \mathbb P\bigl(\Phi_p\mid L_n\text{ or }\Phi_{2p}\mid L_n
+                    \mid L_n\text{ reducible}\bigr)
+        =1-O_p(n^{-1}).
+ \label{scalar:even-dominance}
+\end{equation}
+
+\medskip\noindent\emph{Proof.}
+For sufficiently large $n$, the indicated low-degree-factor event $E_n$
+implies reducibility $\mathcal R_n$.  In odd degree,
+$\mathbb P(E_n)\asymp n^{-1/2}$ by \eqref{scalar:odd-exact}, while
+$0\le\mathbb P(\mathcal R_n)-\mathbb P(E_n)=O(n^{-1})$.
+Since
+\[
+ 1-\mathbb P(E_n\mid\mathcal R_n)
+   =\frac{\mathbb P(\mathcal R_n)-\mathbb P(E_n)}
+          {\mathbb P(\mathcal R_n)},
+\]
+division proves \eqref{scalar:odd-dominance}.  In the fixed-$p$ even case,
+$\mathbb P(E_n)=2a_{p,(n+1)/p}\asymp_p n^{-(p-1)/2}$, and the
+$R=p+1$ instance of \eqref{scalar:fixed-obstructions} bounds the
+nonnegative difference by $O_p(n^{-(p+1)/2})$.  The same division proves
+\eqref{scalar:even-dominance}.  Both conditioning events have positive
+probability for sufficiently large $n$ by their displayed positive
+leading terms. \hfill$\square$
