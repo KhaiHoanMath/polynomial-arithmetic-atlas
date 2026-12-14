@@ -1,390 +1,209 @@
-This supplement records complete consequences of the all-level rational factorization theorem in the accompanying manuscript. It proves a larger class of irreducible input powers, exact decomposition of the prime two in every dyadic root-field tower, and the signatures of the residual fields. These are consequences for the same original catalogue family, not additional completed catalogue rows. The unrestricted Galois-group classification remains separate.
+This revised supplement determines the arithmetic of every monomial composition of the Rudin–Shapiro residuals. Both the level \(k\) and the input exponent \(r\) are unrestricted. It gives the complete decomposition of the prime two, an exact formula for the index of the generated order at two, two global principal-ideal identities, and the signatures of all the root fields.
 
-The core theorem and its full proof are available in the [Rudin–Shapiro chapter](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/rudin-shapiro-complete.html).
+The full factorization and the general Littlewood substitution theorem are proved in the accompanying [Rudin–Shapiro manuscript](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/rudin-shapiro-complete.html). The earlier restriction on odd primes with even order of two has been removed by its minimum-weight Hasse-derivative argument. This revision supersedes that restriction in the 14 December supplement.
 
-This work was prepared with the support of the Morningside Center of Mathematics, Chinese Academy of Sciences, with AI-assisted research and verification. The real-zero theorem is classical and is attributed explicitly below; its independent proof is included for completeness.
+These results concern the same already completed catalogue family. The other 53 original Partial records and the all-level Galois-group question are separate. This work was prepared with the support of the Morningside Center of Mathematics, Chinese Academy of Sciences, with AI-assisted research and verification.
 
-# Broader input powers of the Rudin–Shapiro residuals
-
-Research supplement, 14 December 2026. This file is separate from the stable
-all-level manuscript. It gives a rigorous extension of its dyadic corollary.
-No computation enters the proofs. It does **not** establish arbitrary input
-powers.
-
-## A finite-field criterion for lifting phase rigidity
-
-Write \(F^*(X)=X^{\deg F}F(1/X)\). An integer polynomial \(F\) is *phase rigid*
-if every integer polynomial \(G\) of the same degree with \(GG^*=FF^*\) is
-one of \(F,-F,F^*,-F^*\).
-
-**Proposition 1.** Suppose \(F\) is phase rigid and has precisely
-\(N=2^k\) coefficients, all equal to \(1\) or \(-1\), so
-\(D=\deg F=N-1\). Write \(r=2^a m\), with \(m\) odd. If every monic
-irreducible factor of \(X^m-1\) over \(\mathbb F_2\) is self-reciprocal,
-then \(F(X^r)\) is phase rigid.
-
-**Proof.** If \(GG^*=F(X^r)F^*(X^r)\), the constant coefficient forces
-both endpoints of \(G\) to be signs. Reduction modulo two therefore
-preserves degree, and
-\[
- \bar G\bar G^*
- =\left(\sum_{j=0}^{D}X^{rj}\right)^2
- =(X^m+1)^{2^{a+1}D}.
-\]
-Here \((1+Z)^{2^k-1}=\sum_{j=0}^{2^k-1}Z^j\) in characteristic two.
-The polynomial \(X^m+1\) is squarefree. If \(u\) is one of its irreducible
-factors, self-reciprocity says that its multiplicity in \(\bar G^*\)
-equals its multiplicity in \(\bar G\). Consequently the multiplicity in
-\(\bar G\) is exactly \(2^aD\). There are no other irreducible factors,
-and every nonzero scalar in \(\mathbb F_2\) is one. Thus
-\[
- \bar G=(X^m+1)^{2^aD}=\sum_{j=0}^{D}X^{rj}.
-\]
-The coefficient of \(X^{rD}\) in the original product identity gives
-\(\sum_i g_i^2=N\). Its \(N\) odd coefficients at \(0,r,\ldots,rD\)
-already contribute at least \(N\). Hence each is a sign and all other
-coefficients vanish. Write \(G=H(X^r)\); then \(HH^*=FF^*\), so phase
-rigidity of \(F\) gives the result. \(\square\)
-
-**Proposition 2.** For odd \(m>1\), the condition in Proposition 1 is
-equivalent to the existence of \(h\ge1\) with
-\[
-                         2^h\equiv-1\pmod m.                 \tag{B1}
-\]
-For \(m=1\), the condition is automatic.
-
-**Proof.** The roots of each irreducible factor of \(X^m-1\) form one
-Frobenius orbit \(\{\zeta^{2^j}\}\). Its reciprocal has the inverse orbit.
-If (B1) holds, every orbit is invariant under inversion. Conversely,
-a primitive \(m\)-th root belongs to a self-reciprocal factor only if its
-inverse is one of its Frobenius conjugates, giving (B1). \(\square\)
-
-There is a useful explicit version. Write
-\(m=\prod_{i=1}^s p_i^{e_i}\), and let
-\(t_i=\operatorname{ord}_{p_i}(2)\). Then (B1) holds if and only if all
-\(v_2(t_i)\) are the same positive integer. Indeed, the order modulo
-\(p_i^{e_i}\) is \(t_i\) times a power of the odd prime \(p_i\), so its
-2-adic valuation is unchanged. If the order is \(2^{b_i}u_i\), with
-\(u_i\) odd, the exponents yielding \(-1\) are precisely the odd
-multiples of \(2^{b_i-1}u_i\). A common exponent exists exactly when the
-positive \(b_i\) coincide; then
-\(2^{b_i-1}\operatorname{lcm}(u_1,\ldots,u_s)\) is one.
-
-For example, products of powers of 3 and 11 satisfy (B1), as do products
-of powers of 5 and 13. The integer 15 does not: the orders of 2 modulo
-3 and 5 have different 2-adic valuations. This failure does not imply
-reducibility of any Rudin–Shapiro composition.
-
-## Coprime gluing removes the common-order restriction
-
-The following elementary field-degree argument is stronger for the
-irreducibility application than applying Proposition 1 to a composite
-input power in one step.
-
-**Lemma 3 (coprime gluing).** Let \(A\in\mathbb Q[X]\) be irreducible,
-with \(A(0)\ne0\). Suppose that \(u_1,\ldots,u_s\) are pairwise coprime
-positive integers, and that every \(A(X^{u_i})\) is irreducible over
-\(\mathbb Q\). Then \(A(X^r)\) is irreducible for
-\(r=\prod_i u_i\).
-
-**Proof.** Choose a root \(\beta\) of \(A(X^r)\), put
-\(\alpha=\beta^r\), and let \(K=\mathbb Q(\alpha)\). Since \(A\) is
-irreducible, \([K:\mathbb Q]=d=\deg A\). For every \(i\), the element
-\(\beta^{r/u_i}\) is a root of the irreducible polynomial
-\(A(X^{u_i})\). Thus
-\[
- [K(\beta^{r/u_i}):K]=u_i.
-\]
-Each of these fields is contained in \(K(\beta)\), so every \(u_i\)
-divides \([K(\beta):K]\). Pairwise coprimality implies that \(r\)
-divides this degree. But \(\beta\) satisfies \(X^r-\alpha\), so the
-same degree is at most \(r\). It equals \(r\), and
-\([\mathbb Q(\beta):\mathbb Q]=rd\), proving irreducibility. \(\square\)
-
-This is the degree argument behind the usual Capelli composition theorem;
-no binomial irreducibility criterion or fourth-power exception is needed
-here, because every individual prime power is already handled.
-
-## Complete factorizations for a larger class of input powers
+# The complete family at every input power
 
 Define
-\[
- \mathcal P=\{2\}\cup
- \{p\text{ odd prime}:\operatorname{ord}_p(2)\text{ is even}\},
- \qquad
- \mathcal R=\{r\ge1: \text{every prime divisor of }r\text{ lies in }\mathcal P\}.
-                                                               \tag{B2}
-\]
-The orders appearing here are ordinary multiplicative orders in
-\((\mathbb Z/p\mathbb Z)^\times\).
-
-Let \(P_k,Q_k\) be the Rudin–Shapiro pair
-\[
- P_0=Q_0=1,\qquad P_{k+1}=P_k+X^{2^k}Q_k,
- \qquad Q_{k+1}=P_k-X^{2^k}Q_k.
-\]
-The main proof establishes phase rigidity of both sequences and
-\[
- \gcd(P_k,P_k^*)=\begin{cases}1&k\text{ even},\\X+1&k\text{ odd},\end{cases}
- \qquad
- \gcd(Q_k,Q_k^*)=\begin{cases}1&k\text{ even},\\X-1&k\text{ odd}.\end{cases}
-                                                               \tag{B3}
-\]
-At odd levels the indicated linear factors are simple. For every \(k\ge2\)
-define the nonreciprocal residuals
-\[
- A_{P,k}=\begin{cases}P_k&k\text{ even},\\P_k/(X+1)&k\text{ odd},\end{cases}
- \qquad
- A_{Q,k}=\begin{cases}Q_k&k\text{ even},\\Q_k/(X-1)&k\text{ odd}.\end{cases}
-\]
-They are irreducible over \(\mathbb Q\) by the main theorem.
-
-**Theorem 4.** For every \(r\in\mathcal R\) and every \(k\ge2\), both
-\(A_{P,k}(X^r)\) and \(A_{Q,k}(X^r)\) are irreducible over \(\mathbb Q\).
-
-**Proof.** First take \(r=p^e\), a prime power in \(\mathcal R\). The case
-\(p=2\) follows from the dyadic result. If \(p\) is odd, the order of 2
-modulo \(p^e\) is even. The cyclic group
-\((\mathbb Z/p^e\mathbb Z)^\times\) has a unique element of order two,
-namely \(-1\), so a power of 2 equals \(-1\) modulo \(p^e\).
-Propositions 1 and 2 imply phase rigidity of \(P_k(X^{p^e})\) and
-\(Q_k(X^{p^e})\), separately.
-
-The monic gcd commutes with substitution: a Bézout identity for the
-coprime quotients remains a Bézout identity after replacing \(X\) by
-\(X^{p^e}\). Reversal also commutes with this substitution. Thus (B3)
-identifies their entire reciprocal parts as 1 at even levels, and as
-\(X^{p^e}+1\) or \(X^{p^e}-1\) at odd levels. Every factor of the latter
-polynomials is cyclotomic and reciprocal. The main factor-reversal
-argument says that a nonreciprocal phase-rigid integer polynomial has
-exactly one nonreciprocal irreducible factor, occurring once. Hence the
-two residual compositions are irreducible for every such prime power.
-Finally write an arbitrary \(r\in\mathcal R\) as the product of its
-pairwise coprime prime-power factors and apply Lemma 3 to each residual.
-\(\square\)
-
-For explicit full factorizations write \(r=2^a m\), with \(m\) odd.
-
-* If \(k\ge2\) is even, \(P_k(X^r)\) and \(Q_k(X^r)\) themselves are
-  irreducible.
-* If \(k\ge3\) is odd, the complete factorizations, up to units, are
-  \[
-   P_k(X^r)=\left(\prod_{e\mid m}\Phi_{2^{a+1}e}(X)\right)A_{P,k}(X^r),
-   \qquad
-   Q_k(X^r)=\left(\prod_{d\mid r}\Phi_d(X)\right)A_{Q,k}(X^r).
-  \]
-* If \(k=1\), the same products are the whole polynomials, with an
-  overall minus sign in the \(Q\) formula.
-* If \(k=0\), both are 1.
-
-Every nonunit factor occurs once. The residual and forced factors are
-coprime because evaluating their arguments at \(-1\), respectively 1,
-gives the nonzero residual value at the corresponding simple base root.
-
-The theorem includes powers of 3, 5, 11, 13, 17, 19, 29, 41 and their
-arbitrary products. In particular it includes \(r=15\), even though the
-direct criterion (B1) fails for 15. Thus the coprime-gluing step is a
-strict extension, not just a reformulation of the finite-field criterion.
-
-## Exact remaining obstruction
-
-The theorem leaves open input powers divisible by an odd prime \(p\)
-for which \(\operatorname{ord}_p(2)\) is odd. Examples are
-\(p=7,23,31,47,71,73,79,89\). Failure of the criterion is only a failure
-of this proof method: it does not furnish a reducible composition.
-
-For such a prime, some irreducible factors of \(X^p-1\) over
-\(\mathbb F_2\) occur in distinct reciprocal pairs. In the reduction of
-\(GG^*=P_k(X^p)P_k^*(X^p)\), their multiplicities may then redistribute
-between the two members while preserving their sum. Unique factorization
-alone no longer fixes \(\bar G\). The Euclidean norm still forces
-\(\sum g_i^2=2^k\), but a uniform argument showing that every unbalanced
-reciprocal redistribution has too many nonzero binary coefficients has
-not been proved here.
-
-Equivalently, the remaining prime-power irreducibility problem can be
-expressed through Capelli's theorem in the root field of an irreducible
-residual: one must exclude the residual root being a \(p\)-th power
-there. The present proof supplies this exclusion for every prime in
-\(\mathcal P\); it supplies no such uniform exclusion for primes outside
-that set. The all-level Rudin–Shapiro completion and its dyadic corollary
-do not depend on settling this additional problem.
-
-## Primary source for the classical composition step
-
-Elizabeth Rowlinson, *New Proofs for two Theorems of Capelli*, Canadian
-Mathematical Bulletin **7** (1964), 431–433,
-[doi:10.4153/CMB-1964-042-9](https://doi.org/10.4153/CMB-1964-042-9).
-Theorem 1 is the irreducible-composition/root-field equivalence; the proof
-is the field-degree tower argument. The above coprime-gluing lemma is
-proved in full, so its use does not require consulting the source.
-
-[Primary journal PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A3DB2A793119E65992D19BC4D21B0828/S0008439500052322a.pdf/div-class-title-new-proofs-for-two-theorems-of-capelli-div.pdf).
-
-The phase-rigidity lifting and the application above were derived during
-this research session. No historical novelty claim is asserted.
-
-## Finite diagnostic, explicitly outside the proof
-
-`explore_binary_dilations.py` exhaustively enumerates the reductions that
-are permitted by unique factorization over \(\mathbb F_2\), for a finite
-list of parameters. For every self-reciprocal factor of \(X^r+1\) it fixes
-multiplicity \(D=2^k-1\); for each distinct reciprocal pair it assigns
-multiplicities \(e,2D-e\), with \(0\le e\le2D\). This is an exhaustive
-finite enumeration of the binary solutions of the displayed product
-identity, not an enumeration of integer phase mates.
-
-The saved run `binary_dilation_diagnostics.json` uses odd parts
-7, 15, 21, 23, 31, 35, 39, 45, 47, 49, 51, 55, 63, 73 and levels 2, 3, 4,
-with a limit of 200,000 candidates per pair. It completed 39 cases and
-explicitly skipped 3 above that limit. In every completed case, every
-unbalanced multiplicity assignment had Hamming weight greater than
-\(2^k\). This is consistent with a stronger parity-and-norm theorem, but
-neither proves such a theorem nor proves any of the skipped cases.
-
-Reproduce with
-
-```sh
-python research/round2/sparse/explore_binary_dilations.py \
-  --output research/round2/sparse/binary_dilation_diagnostics.json
-```
-
-A potentially useful exact reduction is available for every odd \(r\).
-The multiplicity of \(X+1\) in any binary solution \(G\) is exactly
-\(D=2^k-1\). Reducing modulo \(X^{2^k}+1=(X+1)^{2^k}\), its remainder
-must therefore be \((X+1)^D=\sum_{j=0}^{D}X^j\). Consequently any integer
-phase mate has at least \(2^k\) odd coefficients. The norm equality then
-forces precisely \(2^k\) nonzero coefficients, each a sign, with one
-exponent in each residue class modulo \(2^k\). The unresolved step is to
-show that their exponents are necessarily \(0,r,2r,\ldots,Dr\), or to
-find a genuine obstruction. The finite diagnostics do not resolve that
-step.
-
-# All power-of-two compositions of the Rudin–Shapiro residuals
-
-Research supplement prepared for MCM, 14 December 2026. This is a consequence of the completed original Rudin–Shapiro row and its already proved local Newton polygons. It is not counted as an additional catalogue-row completion.
-
-## A local criterion for all power-of-two compositions
-
-**Lemma.** Let \(f\in\mathbb Q[X]\) be irreducible. Suppose that one root \(\alpha\), embedded in a finite extension \(L=\mathbb Q_2(\alpha)\), satisfies
-\[
-\alpha\equiv1\pmod{\mathfrak m_L},\qquad v_L(\alpha-1)=1,
-\tag{T1}
-\]
-where \(v_L\) is the integer-valued normalized valuation. Then \(f(X^{2^r})\) is irreducible over \(\mathbb Q\) for every integer \(r\ge0\).
-
-**Proof.** Put \(n=2^r\). In the valuation ring of \(L\), the polynomial
-\[
-(Y+1)^n-\alpha
-\]
-is Eisenstein: its constant term \(1-\alpha\) has valuation one; every other coefficient below the leading coefficient is divisible by two, since \(n\) is a power of two. Therefore \(X^n-\alpha\) is irreducible over \(L\), and hence over the subfield \(K=\mathbb Q(\alpha)\) in this chosen embedding. If \(\beta^n=\alpha\), then
-\[
-[\mathbb Q(\beta):\mathbb Q]
-=[K(\beta):K][K:\mathbb Q]=n\deg f.
-\]
-Since \(\beta\) is a root of \(f(X^n)\), its minimal polynomial has the full degree of \(f(X^n)\). This proves the claim. The case \(r=0\) is immediate. \(\square\)
-
-**Newton-polygon version.** It suffices that \(f(1+Y)\) have a descending side of vertical drop one and width \(e\), with no other side of the same slope. The side supplies exactly \(e\) roots of valuation \(1/e\). For any such root \(\alpha-1\), the degree \([\mathbb Q_2(\alpha):\mathbb Q_2]\) is at least \(e\), by divisibility of its ramification index, and at most \(e\), because all its conjugates lie on this side. Hence its degree and ramification index are exactly \(e\). Thus \(v_L(\alpha-1)=1\), as required.
-
-## Application to the complete Rudin–Shapiro family
-
-Use the standard recurrence
 \[
 P_0=Q_0=1,\qquad
 P_{k+1}=P_k+X^{2^k}Q_k,\qquad
 Q_{k+1}=P_k-X^{2^k}Q_k.
-\tag{T2}
+\tag{A1}
 \]
-For \(k\ge2\), define the residuals
+For \(k\ge2\), put
 \[
 F_k=\begin{cases}P_k,&k\text{ even},\\P_k/(X+1),&k\text{ odd},\end{cases}
 \qquad
 G_k=\begin{cases}Q_k,&k\text{ even},\\Q_k/(X-1),&k\text{ odd}.\end{cases}
-\tag{T3}
+\tag{A2}
 \]
-The completed original theorem says that \(F_k,G_k\) are irreducible over \(\mathbb Q\).
+The accompanying manuscript proves that \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over \(\mathbb Q\) for every \(r\ge1\). Its ingredients are the all-level factorization theorem, followed by a general theorem: every nonreciprocal irreducible factor of a Littlewood polynomial of length \(2^k\) is strongly irreducible.
 
-Their shifted local Newton polygons have sides of height one, with widths
-\[
-3,12,\ldots,3\cdot4^{m-1}\quad(k=2m),
-\qquad
-6,24,\ldots,6\cdot4^{m-1}\quad(k=2m+1).
-\tag{T4}
-\]
-All slopes are distinct. These facts were proved independently of rational irreducibility in the original local analysis.
+Write \(r=2^a m\), where \(m\) is odd. The complete factorization is as follows.
 
-For clarity, the transfer from \(P_k\) to \(Q_k\) sends a root \(\alpha\) to \(-1/\alpha\). Since \(v_2(\alpha-1)=1/e<1\), the unequal-valuation rule gives \(v_2(\alpha+1)=1/e\) as well, so \(v_2(-1/\alpha-1)=1/e\). Thus the companion has the same shifted slopes and local degrees.
-
-It follows that, for **every \(k\ge2\) and every \(r\ge0\)**,
-\[
-F_k(X^{2^r})\quad\text{and}\quad G_k(X^{2^r})
-\tag{T5}
-\]
-are irreducible over \(\mathbb Q\). In fact, a root belonging to the first side in (T4) already supplies the Eisenstein place: the local field has ramification index \(3\) at even levels and \(6\) at odd levels.
-
-Consequently the following is the full factorization of the dilated families, up to a scalar sign. Write \(n=2^r\).
-
-- If \(k\ge2\) is even, both \(P_k(X^n)\) and \(Q_k(X^n)\) are irreducible.
-- If \(k\ge3\) is odd, then
+* For even \(k\ge2\), the polynomials \(P_k(X^r)\) and \(Q_k(X^r)\) are irreducible.
+* For odd \(k\ge3\),
   \[
-  P_k(X^n)=\Phi_{2^{r+1}}(X)\,F_k(X^n),
-  \tag{T6}
+  P_k(X^r)=\left(\prod_{t\mid m}\Phi_{2^{a+1}t}(X)\right)F_k(X^r),
+  \qquad
+  Q_k(X^r)=\left(\prod_{t\mid r}\Phi_t(X)\right)G_k(X^r).
+  \tag{A3}
   \]
-  and
-  \[
-  Q_k(X^n)=\left(\prod_{j=0}^{r}\Phi_{2^j}(X)\right)G_k(X^n),
-  \tag{T7}
-  \]
-  where \(\Phi_{2^0}=\Phi_1=X-1\). Every factor displayed is irreducible, and each occurs once.
-- At \(k=1\), the same formulas reduce to \(P_1(X^n)=X^n+1=\Phi_{2^{r+1}}\) and \(Q_1(X^n)=1-X^n=-\prod_{j=0}^{r}\Phi_{2^j}\). At \(k=0\) both are one.
+* For \(k=1\), the cyclotomic products in (A3) are the whole polynomials, with a minus sign in the \(Q\) formula.
+* For \(k=0\), both polynomials are the unit one.
 
-The residual factors in (T6) and (T7) do not meet the indicated cyclotomic factors, because the original removed factors \(X+1\) and \(X-1\) were simple. Moreover the original reciprocal-gcd theorem excludes all unit-circle roots of \(F_k,G_k\), so their compositions have no unit-circle roots either; the cyclotomic lists above are exact.
+Every displayed nonunit factor occurs once. The cyclotomic products are \(X^r+1\) and \(X^r-1\), and the residuals have no unit-circle roots. There is no restriction on the prime divisors of \(r\), and no finite calculation is a premise.
 
-This argument uses a single height-one local side and a shifted Eisenstein criterion. It needs no assumption that the complete polynomial is irreducible over \(\mathbb Q_2\), and no extrapolation from finite computations.
+# A local criterion and the base completions
 
-## Exact splitting of the prime two and the index of the generated order
-
-Let \(f=F_k\) or \(G_k\), let \(m=\lfloor k/2\rfloor\), and let \(c=3\) for even \(k\) and \(c=6\) for odd \(k\). Set \(e_j=c4^j\), for \(0\le j<m\), and \(n=2^r\). Let \(\beta\) be any root of the irreducible polynomial \(f(X^n)\), and put \(K_r=\mathbb Q(\beta)\).
-
-There are exactly \(m\) primes of \(K_r\) above two, all with residue field \(\mathbb F_2\), and
+**Lemma A1.** Let \(L/\mathbb Q_2\) be finite, with integer-valued normalized valuation \(v_L\), and suppose
 \[
-2\mathcal O_{K_r}=\prod_{j=0}^{m-1}\mathfrak p_j^{ne_j}.
-\tag{T8}
+\alpha\equiv1\pmod{\mathfrak m_L},\qquad v_L(\alpha-1)=1.
+\tag{A4}
 \]
-At each completion \((K_r)_{\mathfrak p_j}\), the element \(\beta-1\) is a uniformizer. Moreover,
+For \(q=2^a>1\), the polynomial \((Y+1)^q-\alpha\) is Eisenstein over the valuation ring of \(L\). Its root generates a totally ramified extension of degree \(q\) and is a uniformizer. For \(q=1\), the extension is trivial and the root \(\alpha-1\) is already a uniformizer.
+
+**Proof.** The constant coefficient \(1-\alpha\) has valuation one. All intermediate binomial coefficients are divisible by two, and the leading coefficient is one. These are the Eisenstein conditions. \(\square\)
+
+If \(\alpha\) is a root of an irreducible rational polynomial \(f\), (A4) at one completion also proves that every \(f(X^{2^a})\) is irreducible: the binomial is irreducible over that completion and hence over \(\mathbb Q(\alpha)\), and the field-degree tower has degree \(2^a\deg f\). The odd-power assertion uses the separate autocorrelation theorem.
+
+Let \(A\) be either \(F_k\) or \(G_k\), multiplied by a sign to make it monic, and set
 \[
-v_2\bigl([\mathcal O_{K_r}:\mathbb Z[\beta]]\bigr)
-=n\sum_{j=0}^{m-1}(m-1-j)e_j
-=n\,\frac{c}{9}\bigl(4^m-1-3m\bigr).
-\tag{T9}
+h=\lfloor k/2\rfloor,\qquad
+c=\begin{cases}3,&k\text{ even},\\6,&k\text{ odd},\end{cases}
+\qquad e_j=c4^j\quad(0\le j<h),\qquad
+d=\deg A=\sum_{j=0}^{h-1}e_j.
+\tag{A5}
 \]
-The expression is an integer; for \(c=3\) its last factor is \((4^m-1-3m)/3\), and for \(c=6\) it is twice that.
+For a root \(\alpha\), put \(K=\mathbb Q(\alpha)\). The shifted Newton polygons in the main manuscript give precisely \(h\) completions \(L_j\) above two. Each is totally ramified of degree \(e_j\), has residue field \(\mathbb F_2\), and has \(\alpha-1\) as a uniformizer.
 
-**Proof.** The original local polynomial has exactly one irreducible factor of degree \(e_j\) on each height-one side, and the associated local extension is totally ramified with \(\alpha-1\) a uniformizer. Over each of these local fields, the proof of the lemma shows that \(X^n-\alpha\) is irreducible and totally ramified of degree \(n\), with \(\beta-1\) a uniformizer. These \(m\) factors have total degree \(n\sum e_j=n\deg f\), proving (T8).
+Indeed, a height-one side of width \(e_j\) supplies \(e_j\) roots with \(v_2(\alpha-1)=1/e_j\). The root-field ramification index is divisible by \(e_j\), while its degree is at most the number of roots on that side. Both therefore equal \(e_j\), and the residue degree is one. For \(G_k\), the reciprocal relation sends a root \(u\) of \(F_k\) to \(-1/u\). Since \(v_2(u-1)=1/e_j<1\), the unequal-valuation rule gives \(v_2(-1/u-1)=1/e_j\) too.
 
-Each local shifted factor is Eisenstein of degree \(ne_j\), so its root generates the entire local ring of integers. This last standard fact can also be seen from uniformizer expansions: since the residue field is \(\mathbb F_2\), every integral element is a convergent series in the uniformizer with coefficients zero or one, and reduction by the Eisenstein relation groups this into a \(\mathbb Z_2\)-linear combination of its first \(ne_j\) powers.
+# Every prime above two in every root field
 
-Let these monic local factors be \(h_j\). Roots belonging to \(h_i\) and \(h_j\), where \(i<j\), have shifted valuations \(1/(ne_i)\) and \(1/(ne_j)\). Their differences therefore have valuation \(1/(ne_j)\), by the unequal-valuation rule. Hence
+Write \(r=qm\), where \(q=2^a\) and \(m\) is odd. Choose \(\beta^r=\alpha\), and put \(K_r=\mathbb Q(\beta)\). The full input-power theorem gives \([K_r:\mathbb Q]=rd\). For \(t\mid m\), define
 \[
-v_2\operatorname{Res}(h_i,h_j)=(ne_i)(ne_j)/(ne_j)=ne_i.
+f_t=\operatorname{ord}_t(2)\quad(t>1),\qquad f_1=1.
+\tag{A6}
 \]
-The polynomial discriminant is the product of the local factor discriminants and the squares of these pairwise resultants. The field discriminant at two is the product of the same local field discriminants, because each local root order is maximal. The discriminant-index identity now gives
+
+**Theorem A2.** For each \(0\le j<h\) and \(t\mid m\), there are exactly \(\varphi(t)/f_t\) primes, indexed by \(1\le\ell\le\varphi(t)/f_t\), with
+\[
+e(\mathfrak p_{j,t,\ell}/2)=q e_j,\qquad
+f(\mathfrak p_{j,t,\ell}/2)=f_t.
+\tag{A7}
+\]
+These are all primes above two, so
+\[
+2\mathcal O_{K_r}
+=\prod_{j=0}^{h-1}\prod_{t\mid m}
+ \prod_{\ell=1}^{\varphi(t)/f_t}
+ \mathfrak p_{j,t,\ell}^{q e_j}.
+\tag{A8}
+\]
+The element \(\beta^m-1\) is a uniformizer at each completion.
+
+**Proof.** In \(L_j\), Hensel's lemma gives a unique \(u\in1+\mathfrak m_{L_j}\) with \(u^m=\alpha\). Since
+\[
+\alpha-1=(u-1)(1+u+\cdots+u^{m-1}),
+\]
+and the second factor reduces to the odd integer \(m\), one has \(v_{L_j}(u-1)=1\).
+
+The roots of \(X^m-\alpha\) are \(\zeta u\), for \(\zeta\in\mu_m\). Odd-order roots of unity lie in unramified extensions, with Frobenius \(\zeta\mapsto\zeta^2\). Because \(L_j\) is totally ramified with residue field \(\mathbb F_2\), the primitive \(t\)-th roots form \(\varphi(t)/f_t\) orbits, each giving an unramified extension \(U/L_j\) of degree \(f_t\).
+
+The \(q\)-power map permutes \(\mu_m\). Choose \(\eta\in U\) with \(\eta^q=\zeta\) and \(\eta^m=1\). If \(\beta^q=\zeta u\), then \(b=\beta/\eta\) satisfies \(b^q=u\). By Lemma A1, adjoining \(b\) is totally ramified of degree \(q\), with \(b-1\) a uniformizer. Moreover \(L_j(\beta)\) contains \(\zeta=\beta^q/u\), hence \(U\), and contains \(\eta\), a power of \(\zeta\). It therefore contains \(b\) and equals this extension of \(U\).
+
+The local degrees add to
+\[
+\sum_j\sum_{t\mid m}
+ \frac{\varphi(t)}{f_t}f_t q e_j
+=q\left(\sum_{t\mid m}\varphi(t)\right)\left(\sum_j e_j\right)
+=rd,
+\]
+so the list is exhaustive. Finally \(\beta^m-1=b^m-1\); its quotient by \(b-1\) reduces to \(m\), a unit. \(\square\)
+
+# Discriminants and the exact index at two
+
+Write \(\operatorname{Disc}(E)\) for a field discriminant and \(\operatorname{disc}(B)\) for a polynomial discriminant.
+
+**Theorem A3.** One has
+\[
+v_2\operatorname{Disc}(K_r)
+=r\,v_2\operatorname{Disc}(K)+a r d,
+\tag{A9}
+\]
+and
 \[
 v_2[\mathcal O_{K_r}:\mathbb Z[\beta]]
-=\sum_{i<j}ne_i.
+=r\,\frac{c}{9}(4^h-1-3h).
+\tag{A10}
 \]
-Summing the geometric series proves (T9). \(\square\)
 
-For the \(P\)-residual \(f=F_k\), there is a further exact ideal identity:
+**Proof.** Let \(\delta_j\) be the different exponent of \(L_j/\mathbb Q_2\), in its integer-valued valuation. The extension \(U/L_j\) is unramified. The totally ramified degree-\(q\) extension is generated integrally by the Eisenstein root \(b-1\), so its relative different is generated by \(q b^{q-1}\). Since \(b\) is a unit, the relative different exponent is \(a q e_j\). The tower formula gives total local exponent \(q\delta_j+a q e_j\). Multiply by residue degrees and sum:
 \[
-(\beta-1)\mathcal O_{K_r}=\prod_{j=0}^{m-1}\mathfrak p_j.
-\tag{T10}
+\begin{aligned}
+v_2\operatorname{Disc}(K_r)
+&=\sum_j\sum_{t\mid m}\frac{\varphi(t)}{f_t}f_t
+ (q\delta_j+a q e_j)\\
+&=r\sum_j\delta_j+a r\sum_j e_j.
+\end{aligned}
 \]
-Indeed, its norm has absolute value \(|F_k(1)|=2^m\), while its valuation at each of the \(m\) primes above two is one. There is no remaining odd-prime contribution. Thus the radical of the ideal generated by two is principal in every field in this power-of-two tower.
+This proves (A9).
+
+The derivative of \(A(X^r)\) at a root \(\beta\) is \(r\beta^{r-1}A'(\beta^r)\). Taking the product over all \(rd\) roots, using the unit constant coefficient, gives
+\[
+v_2\operatorname{disc}(A(X^r))
+=r\,v_2\operatorname{disc}(A)+a r d.
+\tag{A11}
+\]
+Subtract (A9), and apply the discriminant-index identity:
+\[
+v_2[\mathcal O_{K_r}:\mathbb Z[\beta]]
+=r\,v_2[\mathcal O_K:\mathbb Z[\alpha]].
+\tag{A12}
+\]
+
+For completeness, the base index is evaluated as follows. Let \(a_j\) be the monic local factor of degree \(e_j\). Its shift is Eisenstein, so its local root order is maximal. For \(i<j\), roots on these sides have shifted valuations \(1/e_i\) and \(1/e_j\), and their differences have valuation \(1/e_j\). Hence
+\[
+v_2\operatorname{Res}(a_i,a_j)=e_i.
+\]
+The polynomial discriminant is the product of the local factor discriminants and the squares of the pairwise resultants. It follows that
+\[
+v_2[\mathcal O_K:\mathbb Z[\alpha]]
+=\sum_{i<j}e_i
+=\sum_{j=0}^{h-1}(h-1-j)c4^j
+=\frac{c}{9}(4^h-1-3h).
+\]
+Combining this with (A12) proves (A10). \(\square\)
+
+For the standard local inputs, see Milne [M20, Corollary 7.51, Proposition 7.55 and Remark 7.56] and Sutherland [S17, Propositions 12.22 and 12.26]. An Eisenstein uniformizer generates the full integer ring of a totally ramified extension; its derivative generates the different; and differents are transitive in towers. No absolute power-basis assertion is made at primes with residue degree greater than one.
+
+# Two principal ideals for the \(P\)-residual fields
+
+The following identities use the special value of \(F_k(1)\), so here \(A=F_k\) up to its monic sign.
+
+**Theorem A4.** Put \(\mathfrak p_{j,1}=\mathfrak p_{j,1,1}\). Then
+\[
+(\beta-1)\mathcal O_{K_r}
+=\prod_{j=0}^{h-1}\mathfrak p_{j,1},
+\qquad
+(\beta^m-1)\mathcal O_{K_r}
+=\prod_{\mathfrak p\mid2}\mathfrak p.
+\tag{A13}
+\]
+Thus the radical of \(2\mathcal O_{K_r}\) is principal for every \(k\ge2\) and \(r\ge1\).
+
+**Proof.** The recurrence at one gives \(|F_k(1)|=2^h\). The residue of \(\beta\) at a prime indexed by \(t\) has exact order \(t\). Thus \(\beta-1\) is a unit unless \(t=1\). For \(t=1\) the proof of Theorem A2 has \(\eta=1\), so \(\beta-1=b-1\) is a uniformizer. Its absolute norm is \(|F_k(1)|=2^h\), exactly the product of the norms of these \(h\) primes. There is no odd-prime contribution.
+
+By Theorem A2, \(\beta^m-1\) has valuation one at every prime above two. Also
+\[
+\left|N_{K_r/\mathbb Q}(\beta^m-1)\right|
+=\left|\operatorname{Res}(A(X^r),X^m-1)\right|
+=|A(1)|^m=2^{hm},
+\]
+because \(\zeta^r=1\) for every \(\zeta^m=1\). The norms of all the primes in (A8) also have product \(2^{hm}\), since their residue degrees sum to \(hm\). No other prime can divide this ideal. \(\square\)
+
+For \(m>1\), the first product contains only the primes with residue one. The second product is the full radical.
+
+## Example: an exponent outside the former range
+
+For \(k=4\) and \(r=7\), the polynomial \(P_4(X^7)\) is irreducible of degree \(105\). Here \(h=2\), \(c=3\), the base indices are \(3,12\), and \(\operatorname{ord}_7(2)=3\). Its complete prime list is
+
+| Base side | Ramification index | Residue degree | Number of primes |
+| --- | ---: | ---: | ---: |
+| \(e_0=3,\ t=1\) | \(3\) | \(1\) | \(1\) |
+| \(e_0=3,\ t=7\) | \(3\) | \(3\) | \(2\) |
+| \(e_1=12,\ t=1\) | \(12\) | \(1\) | \(1\) |
+| \(e_1=12,\ t=7\) | \(12\) | \(3\) | \(2\) |
+
+The local degrees sum to \(3+18+12+72=105\), and the index valuation is \(7\cdot3=21\). The ideal of \(\beta-1\) contains the two residue-degree-one primes; the ideal of \(\beta^7-1\) contains all six. Their norms are \(2^2\) and \(2^{14}\). These are instances of the proved formulas, not proof inputs.
 
 # Rudin–Shapiro real zeros and number-field signatures
 
-Supplement to the full-family factorization proof, prepared for MCM on 14 December 2026.
+Supplement to the full-family factorization proof, revised for every input power on 15 December 2026.
 
 The theorem that each nonconstant Rudin–Shapiro polynomial has exactly one real zero is classical: Erdélyi explicitly attributes it to Brillhart (1973) immediately after Problem 2.13 of [his 2020 author manuscript](https://people.tamu.edu/~terdelyi/papers-online/RS17_rev.pdf). The argument below is an independent elementary proof, followed by consequences of the completed rational irreducibility theorem. No historical novelty is claimed for the real-zero theorem.
 
@@ -490,17 +309,19 @@ For a separable real polynomial the discriminant has sign \((-1)^{r_2}\). After 
 
 Complex conjugation fixes exactly the real roots and interchanges each nonreal conjugate pair. Its cycle type is (S4), and its sign is \((-1)^{r_2}=-1\). Hence the Galois group is not contained in the alternating group; no identification of the full group follows from this argument.
 
-## Signatures in the dyadic composition towers
+## Signatures after every input power
 
-The accompanying composition argument proves that \(F_k(X^{2^r})\) and \(G_k(X^{2^r})\) are irreducible for every \(k\ge2\) and \(r\ge0\), where \(G_k=Q_k\) at even levels and \(G_k=Q_k/(X-1)\) at odd levels. Put \(N=2^r d_k\). The number of real embeddings is then exactly
+The complete composition theorem proves that \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible for every \(k\ge2\) and every integer \(r\ge1\). Put \(n=rd_k\). The number of real embeddings is exactly
 
-| Level and exponent | Root field of \(F_k(X^{2^r})\) | Root field of \(G_k(X^{2^r})\) |
-|---|---:|---:|
-| \(k\) even, \(r=0\) | \(1\) | \(1\) |
-| \(k\) even, \(r\ge1\) | \(2\) | \(0\) |
-| \(k\) odd, \(r\ge0\) | \(0\) | \(0\) |
+| Level and exponent | Root field of \(F_k(X^r)\) | Root field of \(G_k(X^r)\) |
+| --- | ---: | ---: |
+| \(k\) even, \(r\) odd | \(1\) | \(1\) |
+| \(k\) even, \(r\) even | \(2\) | \(0\) |
+| \(k\) odd, arbitrary \(r\) | \(0\) | \(0\) |
 
-In every entry the number of complex pairs is \((N-r_1)/2\), the discriminant sign is \((-1)^{(N-r_1)/2}\), and complex conjugation has cycle type \(1^{r_1}2^{(N-r_1)/2}\). These assertions follow directly by taking real \(2^r\)-th roots of the real zeros already classified: the unique real zero of \(P_k\) at an even level is positive, whereas the unique real zero of \(Q_k\) is negative. At odd levels both residuals have no real zero. This also explains why the two dyadic tower fields need not have the same signature, even though the two original root fields are isomorphic.
+In each entry the number of complex pairs is \((n-r_1)/2\), the discriminant sign is \((-1)^{(n-r_1)/2}\), and complex conjugation has cycle type \(1^{r_1}2^{(n-r_1)/2}\). An odd power admits one real root of each nonzero real value, whereas an even power admits two real roots of a positive value and none of a negative value. The unique real root of the even-level \(P_k\) is positive, and that of \(Q_k\) is negative. At odd levels both residuals have no real root.
+
+Thus the two root fields can have different signatures when \(r\) is even, even though their base fields are isomorphic. The negative-discriminant statement for the base fields does not extend to every exponent: the signs in the displayed table must be used.
 
 ## Bibliographic scope
 
@@ -510,3 +331,7 @@ The real-zero statement is classical and is not counted as another completed cat
 
 - J. Brillhart, “On the Rudin–Shapiro polynomials,” *Duke Mathematical Journal* **40** (1973), 335–353, DOI <https://doi.org/10.1215/S0012-7094-73-04028-3>. The historical attribution is confirmed by the next primary source; the complete 1973 article was inaccessible during this session.
 - T. Erdélyi, “On the oscillation of the modulus of the Rudin–Shapiro polynomials on the unit circle,” *Mathematika* **66** (2020), 144–160; [author version](https://people.tamu.edu/~terdelyi/papers-online/RS17_rev.pdf), paragraph after Problem 2.13.
+
+**[M20]** J. S. Milne, *Algebraic Number Theory*, version 3.08 (2020), [author notes](https://www.jmilne.org/math/CourseNotes/ANT.pdf). The cited local results identify unramified extensions by roots of unity and totally ramified extensions by Eisenstein uniformizers.
+
+**[S17]** Andrew V. Sutherland, *18.785 Number Theory I, Lecture 12: The different and the discriminant*, 18 October 2017, [MIT lecture notes](https://math.mit.edu/classes/18.785/2017fa/LectureNotes12.pdf). Proposition 12.22 gives the derivative formula for a monogenic integer ring; Proposition 12.26 gives transitivity of the different.

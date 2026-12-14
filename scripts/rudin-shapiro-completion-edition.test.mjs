@@ -42,7 +42,7 @@ test('the full Rudin–Shapiro factorization row is completed with its Galois sc
 
 test('the full proof and both source editions retain every checked section', async () => {
   const map = await json(folder + 'source-map.json');
-  assert.equal(map.parts.length, 8);
+  assert.equal(map.parts.length, 9);
   assert.ok(map.mathematical_expressions > 500);
   for (const part of map.parts)
     assert.equal(sha(await read(manuscript + part.path)), part.sha256, part.path);
@@ -54,6 +54,10 @@ test('the full proof and both source editions retain every checked section', asy
   for (const anchor of ['rudin-shapiro-theorem', 'rudin-shapiro-rigidity',
                          'rudin-shapiro-local', 'rudin-shapiro-reciprocal',
                          'rudin-shapiro-completion', 'rudin-shapiro-dyadic',
+                         'rudin-shapiro-input-powers', 'rudin-shapiro-strong-factors',
+                         'rudin-shapiro-full-dilations', 'littlewood-length-boundary',
+                         'prime-power-phase-alphabets', 'cyclotomic-phase-descent',
+                         'cyclotomic-phase-strong-factors',
                          'rudin-shapiro-verification', 'rudin-shapiro-references'])
     assert.equal([...rendered.matchAll(/\bid="([^"]+)"/g)].filter(m => m[1] === anchor).length, 1, anchor);
 });
@@ -74,4 +78,14 @@ test('both workflows replay the diagnostics and verify source rendering', async 
   const newton = await json('scripts/rudin_shapiro_completion_20261214/rudin_newton_checks.json');
   assert.equal(newton.max_level, 12);
   assert.equal(newton.cases.at(-1).degree, 4095);
+  const binary = await json('scripts/rudin_shapiro_completion_20261214/binary_rigidity_checks.json');
+  assert.equal(binary.binary_case_count, 54);
+  assert.equal(binary.allocation_count, 232510);
+  assert.equal(binary.cases_with_nonstandard_solutions, 36);
+  assert.equal(binary.rational_case_count, 88);
+  assert.equal(binary.binary_cases.length, 54);
+  assert.equal(binary.rational_cases.length, 88);
+  const verifier = await read('scripts/rudin_shapiro_completion_20261214/verify_all.py');
+  assert.match(verifier, /verify_binary_rigidity\.py/);
+  assert.match(verifier, /binary_rigidity_checks\.json/);
 });

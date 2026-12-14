@@ -64,7 +64,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Complete rational factorization of the Rudin--Shapiro polynomials},
+  pdftitle={Rudin--Shapiro factorization at every level and every input power},
   pdfauthor={Khai-Hoan Nguyen-Dang},
   colorlinks=true,
   linkcolor={blue},
@@ -73,10 +73,10 @@
   urlcolor={blue},
   pdfcreator={LaTeX via pandoc}}
 
-\title{Complete rational factorization of the Rudin--Shapiro
-polynomials}
+\title{Rudin--Shapiro factorization at every level and every input
+power}
 \author{Khai-Hoan Nguyen-Dang}
-\date{14 December 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
@@ -107,8 +107,17 @@ as a substitute for the infinite argument.
 The reciprocal-gcd theorem also answers the unit-circle zero question
 posed as Problem 2.13 by Erdélyi {[}E20{]}: there are no unit-circle
 zeros at even levels, and exactly the forced simple zero at odd levels.
-A further dilation argument gives complete factorization in every dyadic
-input tower.
+A binary support argument using Hasse derivatives then gives complete
+factorization under every monomial substitution \(X\mapsto X^r\), for
+all \(r\ge1\). More generally, every nonreciprocal irreducible factor of
+any Littlewood polynomial of length a power of two remains irreducible
+under all such substitutions. This extends the support-descent approach
+of Filaseta's theorem for Newman polynomials {[}F99{]} to this class of
+signed-coefficient polynomials. The same method extends to coefficients
+in the group of \(p^s\)-th roots of unity, over
+\(\mathbb Q(\zeta_{p^s})\), at every length \(p^k\); both preservation
+of non-Hermitian-reciprocal irreducibility and preservation of Hermitian
+reciprocity hold under all input powers.
 
 \subsection{The complete family}\label{the-complete-family}
 
@@ -132,6 +141,14 @@ d_k=2^k-1-\epsilon_k.
 \] For odd \(k\), the removed linear factor is simple. Thus (M2) is the
 complete factorization, up to nonzero rational constants. At \(k=0\)
 both polynomials are units, and at \(k=1\) they are \(1+X\) and \(1-X\).
+
+Moreover, for every \(k\ge2\) and every integer \(r\ge1\), both
+\(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over \(\mathbb Q\). The
+complete factorizations of \(P_k(X^r)\) and \(Q_k(X^r)\) consist of
+these residuals together with the explicit cyclotomic factorizations of
+\((X^r+1)^{\epsilon_k}\) and \((X^r-1)^{\epsilon_k}\), respectively. All
+factors occur with multiplicity one. The complete formulas, including
+\(k=0,1\), are given in Theorem D3.
 
 No restriction on the size of \(k\) occurs. In particular, the theorem
 completes the entire original catalogue record
@@ -174,7 +191,9 @@ X+1,&k\text{ odd}.
 \end{cases}
 \tag{M7}
 \] The same formula holds over \(\mathbb Q\). Every reciprocal factor
-must divide this gcd, so the two statements together give Theorem M.
+must divide this gcd, so the two statements together give the base
+factorization in Theorem M. The input-power assertion follows from the
+general factor theorem D2 and is stated explicitly in Theorem D3.
 
 The reciprocal-gcd proof includes the full local factorization pattern.
 At level \(2m\), the irreducible factor degrees over \(\mathbb Q_2\) are
@@ -216,10 +235,15 @@ needed here.
 
 The all-level local polygons were already established in the atlas.
 Their complete proof is reproduced here to make the argument
-self-contained. The two additional steps in this note are the uniform
-sign-product rigidity argument and the reciprocal projection comparison.
-Neither invokes the desired irreducibility statement or a lower-level
-irreducibility hypothesis.
+self-contained. The uniform sign-product rigidity argument and the
+reciprocal projection comparison supply the two additional steps for the
+base family. Neither invokes the desired irreducibility statement or a
+lower-level irreducibility hypothesis. For input powers, the binary
+support lemma, integer autocorrelation descent, and an exact count of
+reciprocal-factor choices prove the stronger theorem for all
+dyadic-length Littlewood polynomials. Its probabilistic corollary
+combines this deterministic result with {[}BSHKP25{]}; no new all-degree
+random-polynomial irreducibility theorem is asserted.
 
 \textbf{Acknowledgement.} This work was prepared with the support of the
 Morningside Center of Mathematics, Chinese Academy of Sciences. The
@@ -888,98 +912,532 @@ unrestricted Stern families, and the Lanneau--Thiffeault family, are not
 completed by this note. Their original parameter scopes remain recorded
 separately.
 
-\section{Every dyadic input tower}\label{rudin-shapiro-dyadic}
+\section{Every monomial input power}\label{rudin-shapiro-dyadic}
 
-The preceding proof also gives a complete factorization after every
-dyadic input substitution. This is an additional result beyond the
-original catalogue scope. No computation enters its proof.
+The complete factorization persists under every substitution
+\(X\mapsto X^r\), with \(r\ge1\). The proof comes from a general theorem
+about Littlewood polynomials whose length is a power of two. Every
+nonreciprocal irreducible factor of such a polynomial remains
+irreducible under every monomial substitution. No finite computation
+enters the proof.
 
-Write \(F^*(X)=X^{\deg F}F(1/X)\). Call \(F\in\mathbb Z[X]\) integer
-phase rigid if every integer polynomial \(G\) of the same degree
-satisfying \(GG^*=FF^*\) is one of \(F,-F,F^*,-F^*\).
+There is a classical precedent for this argument. Filaseta {[}F99,
+Theorem 3{]} proved that every irreducible nonreciprocal Newman
+polynomial remains irreducible under all monomial substitutions. His
+proof uses integer autocorrelation mates, their coefficient norms, and
+positivity to descend their supports. The binary argument below supplies
+support descent for dyadic-length Littlewood polynomials, whose
+coefficients may have either sign.
 
-\subsection{Dilation lemma}\label{dilation-lemma}
+For a polynomial \(A\) with nonzero constant coefficient, write \[
+A^*(X)=X^{\deg A}A(X^{-1}).
+\] For a monic integral polynomial with constant coefficient \(\pm1\),
+write \[
+\tau(A)=A^*/A(0).
+\] Thus \(\tau\) is a multiplicative involution preserving monicity. An
+irreducible polynomial is called reciprocal precisely when its monic
+associate satisfies \(\tau(A)=A\). A nonconstant polynomial
+\(A\in\mathbb Q[X]\) is \textbf{strongly irreducible} if \(A(X^r)\) is
+irreducible over \(\mathbb Q\) for every integer \(r\ge1\).
 
-\textbf{Lemma D1 (dilation of autocorrelation rigidity).} Let
-\(D=2^k-1\), \(k\ge0\), and suppose every coefficient of
-\(F\in\mathbb Z[X]\), of degree \(D\), is a sign. If \(F\) is integer
-phase rigid, then \(F(X^{2^j})\) is integer phase rigid for every
-\(j\ge0\).
+\subsection{Autocorrelation under every input
+power}\label{rudin-shapiro-input-powers}
 
-\textbf{Proof.} Put \(r=2^j\) and suppose \(GG^*=F(X^r)F^*(X^r)\), with
-\(\deg G=rD\). The constant coefficient of this identity is a sign, so
-the constant and leading coefficients of \(G\) are signs. Reduction
-modulo two preserves its degree and gives \[
-\overline G\,\overline G^*=(1+X^r+\cdots+X^{rD})^2=(X+1)^{2rD}.
-\] Unique factorization in \(\mathbb F_2[X]\) and the degree force \[
-\overline G=(X+1)^{rD}=1+X^r+\cdots+X^{rD}.
-\] The middle coefficient of the original identity says
-\(\sum_i g_i^2=D+1\). The \(D+1\) odd coefficients at \(0,r,\ldots,rD\)
-already contribute at least \(D+1\). Hence each is a sign and every
-other coefficient is zero. Thus \(G(X)=H(X^r)\), where \(H\) is
-Littlewood of degree \(D\). Injectivity of substitution gives
-\(HH^*=FF^*\), and phase rigidity finishes. \(\square\)
+\textbf{Binary support lemma.} Let \(N=2^k\ge2\), \(D=N-1\), and
+\(r\ge1\). Suppose that a polynomial \(g\in\mathbb F_2[X]\), with
+nonzero constant coefficient, satisfies \[
+gg^*=(X^r+1)^{2D},\qquad \operatorname{wt}(g)\le N,
+\tag{D1}
+\] where weight denotes the number of nonzero coefficients. Then \[
+g=(X^r+1)^D=1+X^r+\cdots+X^{rD}.
+\tag{D2}
+\]
 
-The hypothesis \(D=2^k-1\) is used essentially. The lemma does not
-assert the same conclusion for arbitrary odd input powers.
+\subsubsection{Proof of the binary support
+lemma}\label{proof-of-the-binary-support-lemma}
 
-\subsection{Both Rudin--Shapiro
-recurrences}\label{both-rudinshapiro-recurrences}
+Assume first that \(r\) is odd. The multiplicity of \(1\) in \(gg^*\) is
+\(2D\), since \(X^r+1\) has a simple root at \(1\). Reversal preserves
+this multiplicity, so the multiplicity of \(1\) in \(g\) is exactly
+\(D\). Consequently the remainder of \(g\) modulo \[
+X^N+1=(X+1)^N
+\] is exactly \[
+(X+1)^{N-1}=1+X+\cdots+X^{N-1}.
+\tag{D3}
+\] Reduction modulo \(X^N+1\) cannot increase weight. The remainder has
+weight \(N\), whereas \(g\) has weight at most \(N\). Hence \(g\) has
+exactly \(N\) monomials, and their exponents \(n_0,\ldots,n_{N-1}\) form
+a complete residue system modulo \(N\).
+
+Every nonzero root of \(g\) has multiplicity at most \(D\). To see this,
+suppose that \(\zeta\ne0\) had multiplicity at least \(N\). The first
+\(N\) Hasse derivatives would give \[
+\sum_{j=0}^{N-1}\binom{n_j}{i}\zeta^{n_j-i}=0
+\qquad(0\le i<N).
+\tag{D4}
+\] Multiplication of row \(i\) by \(\zeta^i\) changes the coefficient
+matrix to \[
+\left(\binom{n_j}{i}\right)_{0\le i,j<N}
+\operatorname{diag}(\zeta^{n_0},\ldots,\zeta^{n_{N-1}}).
+\] In characteristic two, the coefficients \(\binom{n_j}{i}\), for
+\(i<N\), depend only on \(n_j\bmod N\). This follows directly from
+\((1+T)^N=1+T^N\), or from Lucas's theorem. After permuting columns, the
+first matrix is the Pascal matrix \((\binom ji)_{0\le i,j<N}\), which is
+upper triangular with diagonal entries one. Both matrices are
+invertible. Thus (D4) would assert that an invertible matrix annihilates
+the nonzero all-one column vector, a contradiction.
+
+For every root \(\zeta\) of \(X^r+1\), equation (D1) now says that the
+multiplicities of \(\zeta\) in \(g\) and \(g^*\) add to \(2D\). Both are
+at most \(D\), the second because it equals the multiplicity of
+\(\zeta^{-1}\) in \(g\). Both are therefore \(D\). There are no other
+roots, by (D1). This proves (D2) for odd \(r\).
+
+For general \(r\), write \(r=2^a m\), with \(m\) odd, and put \(b=2^a\).
+The multiplicity of \(1\) in \(g\) is \(bD\). Its remainder modulo \[
+X^{bN}+1=(X+1)^{bN}
+\] is consequently of the form \[
+\bigl(1+X^b+\cdots+X^{bD}\bigr)B(X),
+\qquad 0\ne B\in\mathbb F_2[X],\quad \deg B<b.
+\tag{D5}
+\] The displayed blocks have disjoint supports, so this remainder has
+weight \(N\operatorname{wt}(B)\). Therefore \(B\) is a monomial and both
+\(g\) and its remainder have weight exactly \(N\). Equality of weights
+shows that reduction caused no collisions or cancellations. In
+particular the constant monomial of \(g\) survives as a constant
+monomial in the remainder. Hence \(B=1\).
+
+It follows further that every exponent in the support of \(g\) is
+congruent modulo \(bN\) to a multiple of \(b\), and hence is itself
+divisible by \(b\). Write \(g(X)=h(X^b)\). Substitution in (D1), and
+injectivity of the substitution homomorphism, give \[
+hh^*=(X^m+1)^{2D},\qquad \operatorname{wt}(h)=N.
+\] The odd case applies to \(h\), proving (D2) in full. \(\square\)
+
+\textbf{Theorem D1 (integer autocorrelation descent).}
 
 Let \[
-P_0=Q_0=1,\quad P_{k+1}=P_k+X^{2^k}Q_k,\quad
-Q_{k+1}=P_k-X^{2^k}Q_k.
-\] Theorem R1 and (C21) establish phase rigidity of both sequences, and
-their monic reciprocal gcds are \[
-\gcd(P_k,P_k^*)=\begin{cases}1&k\text{ even},\\X+1&k\text{ odd},\end{cases}
-\quad
-\gcd(Q_k,Q_k^*)=\begin{cases}1&k\text{ even},\\X-1&k\text{ odd}.\end{cases}
-\tag{D1}
-\] The odd linear factors are simple. Phase rigidity transfers from
-\(P_k\) to \(Q_k\) using \(Q_k=(-1)^{k+1}P_k^*(-X)\): reversal and sign
-preserve the identity, and \((F(-X))^*=(-1)^{\deg F}F^*(-X)\) supplies
-the same scalar on both sides for sign substitution. Apply the dilation
-lemma separately to \(P_k\) and \(Q_k\). No replacement of \(-X^r\) by
-\((-X)^r\) is used.
+f(X)=\sum_{j=0}^{N-1}\varepsilon_jX^j,\qquad
+\varepsilon_j\in\{-1,1\},\quad N=2^k,\quad k\ge0,
+\] and let \(r\ge1\). Every \(G\in\mathbb Z[X]\) satisfying \[
+GG^*=f(X^r)f^*(X^r)
+\tag{D6}
+\] has the form \[
+G(X)=H(X^r),\qquad HH^*=ff^*.
+\tag{D7}
+\] Moreover \(H\) is itself a Littlewood polynomial of length \(N\).
 
-Reversal commutes with composition. The monic gcd of \(A(X^r),B(X^r)\)
-is the composition of the original monic gcd: divide by that gcd and
-substitute into a Bézout identity for the coprime quotients. Thus (D1)
-gives gcd \(1\) at even levels, gcd \(X^r+1\) for \(P_k(X^r)\) at odd
-levels, and gcd \(X^r-1\) for \(Q_k(X^r)\) at odd levels.
+\textbf{Proof.} The case \(N=1\) is immediate. Suppose \(N\ge2\), and
+put \(D=N-1\). The constant term in (D6) gives
+\(G(0)\operatorname{lc}(G)=\pm1\), so both coefficients are \(\pm1\).
+Degree comparison gives \(\deg G=rD\). The central coefficient in (D6)
+gives \[
+\sum_i G_i^2=N.
+\tag{D8}
+\] Reduction modulo two therefore gives a polynomial \(g\) of weight at
+most \(N\), with constant and leading coefficient one, and \[
+gg^*=
+\bigl(1+X^r+\cdots+X^{rD}\bigr)^2
+=(X^r+1)^{2D}.
+\] The binary lemma forces exactly the \(N\) coefficients at exponents
+\(0,r,\ldots,rD\) to be odd. By (D8), each is \(\pm1\), and all other
+coefficients vanish. This gives (D7); cancelling the injective
+substitution proves \(HH^*=ff^*\).
 
-For \(k\ge2\) the compositions are nonreciprocal. The factor-reversal
-count in the phase proof therefore forces exactly one nonreciprocal
-irreducible factor, of multiplicity one. The gcds identify all other
-factors, and yield the following complete classification.
+Conversely, every base mate \(H\) gives a mate \(H(X^r)\). Thus
+substitution is a bijection between integer autocorrelation mates, and
+also between monic integer autocorrelation mates. \(\square\)
 
-\textbf{Theorem D2 (complete dyadic towers).} For every \(j\ge0\), put
-\(r=2^j\).
+\subsection{Strong irreducibility of individual
+factors}\label{rudin-shapiro-strong-factors}
 
-\begin{itemize}
+Let \(f\in\mathbb Z[X]\) be monic with constant coefficient \(\pm1\).
+Factor it over \(\mathbb Q\) into monic integral irreducibles; all their
+constant coefficients are \(\pm1\). For every two-element orbit
+\(\mathcal O=\{A,\tau(A)\}\) represented among these factors, let \[
+e_{\mathcal O}=v_A(f)+v_{\tau(A)}(f)>0.
+\] Then the number of monic integral polynomials \(H\) satisfying
+\(HH^*=ff^*\) is \[
+M(f)=\prod_{\mathcal O}(e_{\mathcal O}+1).
+\tag{D9}
+\] One-element reciprocal orbits make no contribution to this product.
+
+For a two-element orbit, the multiplicities in \(H\) may be
+\(j,e_{\mathcal O}-j\), for any \(0\le j\le e_{\mathcal O}\). For a
+one-element orbit, the multiplicity in \(H\) is forced to equal that in
+\(f\). These choices exhaust unique factorization. The constants cause
+no sign restriction: \(A(0)=\tau(A)(0)\in\{\pm1\}\), so every choice has
+the same constant term as \(f\). Thus each solution of
+\(H\tau(H)=f\tau(f)\) also satisfies the original identity
+\(HH^*=ff^*\). This proves (D9).
+
+\textbf{Theorem D2 (strong factors of dyadic-length Littlewood
+polynomials).} Let \(f\) be a Littlewood polynomial of length \(2^k\),
+with \(k\ge0\). Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  If \(k\ge2\) is even, \(P_k(X^r)\) and \(Q_k(X^r)\) are irreducible
-  over \(\mathbb Q\).
+  Every nonreciprocal irreducible factor \(A\) of \(f\) is strongly
+  irreducible: \(A(X^r)\) is irreducible over \(\mathbb Q\) for every
+  integer \(r\ge1\).
 \item
-  If \(k\ge3\) is odd, put \(R_{P,k}=P_k/(X+1)\), \(R_{Q,k}=Q_k/(X-1)\).
-  Both \(R_{P,k}(X^r)\) and \(R_{Q,k}(X^r)\) are irreducible over
-  \(\mathbb Q\), and the complete factorizations are \[
-  P_k(X^r)=\Phi_{2^{j+1}}(X)R_{P,k}(X^r),\qquad
-  Q_k(X^r)=\left(\prod_{i=0}^{j}\Phi_{2^i}(X)\right)R_{Q,k}(X^r).
-  \]
-\item
-  At \(k=1\), \(P_1(X^r)=\Phi_{2^{j+1}}(X)\) and
-  \(Q_1(X^r)=-\prod_{i=0}^{j}\Phi_{2^i}(X)\).
-\item
-  At \(k=0\), both polynomials are the unit \(1\).
-\end{itemize}
+  If \(C\) is a reciprocal irreducible factor of \(f\), then every
+  irreducible factor of \(C(X^r)\) is reciprocal, for every integer
+  \(r\ge1\).
+\end{enumerate}
 
-Here \(\Phi_{2^0}=\Phi_1=X-1\). Every displayed nonunit factor has
-multiplicity one. The residuals do not share roots with the forced
-factors: at such a root they take their nonzero base residual values at
-\(-1\), or at \(1\), respectively. An overall sign of a displayed
-irreducible factor is immaterial. \(\square\)
+\textbf{Proof.} Multiply \(f\) by \(-1\) if necessary to make it monic.
+This has no effect on its autocorrelation or factors. Fix \(r\).
+Distinct irreducible base factors remain coprime after substitution: a
+common zero \(\beta\) would make \(\beta^r\) a common zero of the two
+base factors. Each substituted irreducible base factor is square-free,
+because the original factor is separable and none of its roots is zero.
+
+For a nonreciprocal orbit \(\mathcal O=\{A,\tau(A)\}\), factor \[
+A(X^r)=B_1\cdots B_t.
+\] No \(B_i\) is reciprocal, and no two \(B_i\) are reciprocal to one
+another. Otherwise one would obtain a common factor of \(A(X^r)\) and
+\(\tau(A)(X^r)\), contradicting their coprimality. Thus this base orbit
+gives exactly \(t\) distinct two-element reciprocal orbits after
+substitution, each of total multiplicity \(e_{\mathcal O}\). Its
+contribution to (D9) becomes \((e_{\mathcal O}+1)^t\).
+
+For a reciprocal base factor \(C\), its substituted factors form
+reciprocal orbits. Each new two-element orbit contributes
+\(2v_C(f)+1>1\) to (D9); each one-element orbit contributes one. None
+overlaps a factor arising from another base irreducible.
+
+Autocorrelation descent gives \[
+M(f(X^r))=M(f).
+\] The count on the left is the count on the right multiplied by \[
+\prod_{\mathcal O}(e_{\mathcal O}+1)^{t_{\mathcal O}-1}
+\prod_{C}\bigl(2v_C(f)+1\bigr)^{u_C},
+\tag{D10}
+\] where \(u_C\) is the number of new two-element orbits arising from
+\(C(X^r)\). Every factor in (D10) is a positive integer, and each base
+is greater than one. Equality forces all \(t_{\mathcal O}=1\) and all
+\(u_C=0\). These are precisely the two conclusions. \(\square\)
+
+\subsection{Complete Rudin--Shapiro
+factorizations}\label{rudin-shapiro-full-dilations}
+
+Retain the recurrences \[
+P_0=Q_0=1,\qquad
+P_{k+1}=P_k+X^{2^k}Q_k,\qquad
+Q_{k+1}=P_k-X^{2^k}Q_k.
+\] Put \(\epsilon_k=0\) for even \(k\) and \(\epsilon_k=1\) for odd
+\(k\), and retain \[
+F_k=\frac{P_k}{(X+1)^{\epsilon_k}},\qquad
+G_k=\frac{Q_k}{(X-1)^{\epsilon_k}}.
+\tag{D11}
+\] The preceding base factorization proof shows that, for \(k\ge2\),
+both residuals are nonreciprocal irreducible factors of Littlewood
+polynomials of length \(2^k\). Theorem D2 applies to each of them.
+
+For \(r\ge1\), define the explicit cyclotomic products \[
+C_r^+(X)=\prod_{\substack{d\mid2r\\d\nmid r}}\Phi_d(X)=X^r+1,
+\qquad
+C_r^-(X)=\prod_{d\mid r}\Phi_d(X)=X^r-1.
+\tag{D12}
+\]
+
+\textbf{Theorem D3 (complete factorization for every level and input
+power).} For every pair of integers \(k\ge2\) and \(r\ge1\), the
+polynomials \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over
+\(\mathbb Q\). The complete factorizations, up to signs of irreducible
+factors, are \[
+P_k(X^r)=\bigl(C_r^+(X)\bigr)^{\epsilon_k}F_k(X^r),
+\qquad
+Q_k(X^r)=\bigl(C_r^-(X)\bigr)^{\epsilon_k}G_k(X^r).
+\tag{D13}
+\] Every cyclotomic factor present in (D13) and every residual factor
+occurs with multiplicity one. At the remaining levels, \[
+P_1(X^r)=C_r^+(X),\qquad Q_1(X^r)=-C_r^-(X),
+\qquad P_0(X^r)=Q_0(X^r)=1.
+\tag{D14}
+\]
+
+\textbf{Proof.} Strong irreducibility follows from Theorem D2 and the
+base factorization. The identities follow from (D11)--(D12). The roots
+of \(X^r\pm1\) are simple in characteristic zero. When \(k\) is odd, the
+first residual takes the nonzero value \(F_k(-1)\) at every root of
+\(X^r+1\); the second takes the nonzero value \(G_k(1)\) at every root
+of \(X^r-1\). These base values are nonzero because the forced base
+linear factors are simple. Thus the cyclotomic and residual factors are
+disjoint. The residuals remain nonreciprocal under substitution, so an
+irreducible residual cannot itself be cyclotomic. The formulas at
+\(k=0,1\) follow directly from the recurrence. \(\square\)
+
+For \(r=2^j\), (D12) specializes to \[
+C_{2^j}^+=\Phi_{2^{j+1}},\qquad
+C_{2^j}^-=\prod_{i=0}^{j}\Phi_{2^i},
+\tag{D15}
+\] recovering every dyadic tower, with \(\Phi_{2^0}=\Phi_1=X-1\).
+Theorem D3 includes every odd exponent and every product of odd and even
+exponents.
+
+The reciprocal gcds have equally explicit forms for all \(r\): \[
+\gcd(P_k(X^r),P_k^*(X^r))=(X^r+1)^{\epsilon_k},
+\qquad
+\gcd(Q_k(X^r),Q_k^*(X^r))=(X^r-1)^{\epsilon_k}.
+\tag{D16}
+\] Here gcds are monic. Reversal commutes with substitution, and a
+Bézout identity for the coprime base quotients remains a Bézout identity
+after substitution. Thus (D16) follows directly from the base reciprocal
+gcds, without a separate cyclotomic-root argument.
+
+\subsection{A probabilistic
+corollary}\label{rudin-shapiro-littlewood-probability}
+
+For \(k\ge2\), an irreducible Littlewood polynomial of degree \(2^k-1\)
+is necessarily nonreciprocal: a reciprocal polynomial of odd degree has
+a root at \(1\) or \(-1\). By Theorem D2, irreducibility and strong
+irreducibility are therefore equivalent in this class.
+
+Bary-Soroker, Hokken, Kozma, and Poonen {[}BSHKP25, Theorem 1.2{]} prove
+that for \(n=2^k-1\), a uniformly sampled Littlewood polynomial is
+irreducible with probability at least \(1-n^{-c}\), for an absolute
+constant \(c>0\). Combining their theorem with the equivalence just
+proved gives \[
+\mathbb P\!\left(f(X^r)\text{ is irreducible over }\mathbb Q
+                \text{ for every integer }r\ge1\right)
+\ge1-(2^k-1)^{-c}.
+\tag{D17}
+\] The quantifier over \(r\) is simultaneous. This is a consequence of
+the cited random-polynomial theorem and the deterministic factor theorem
+above, in the stated dyadic sequence of degrees.
+
+\subsection{Why the length hypothesis
+matters}\label{littlewood-length-boundary}
+
+The hypothesis that the length is a power of two cannot be deleted from
+Theorem D2. Set \[
+A=X^3-2X^2+X-1,\qquad B=X^3+X^2-1.
+\] Their product is the length-seven Littlewood polynomial \[
+F=AB=X^6-X^5-X^4-X^3+X^2-X+1.
+\tag{D18}
+\] The rational-root test proves that \(A\) is irreducible, and its
+coefficients show that it is nonreciprocal. Nevertheless \[
+A(X^2)=(X^3-X-1)(X^3-X+1).
+\tag{D19}
+\] Thus an individual nonreciprocal irreducible factor of a Littlewood
+polynomial of unrestricted length need not be strongly irreducible.
+
+There is also an exact failure of autocorrelation descent. Put
+\(U=X^3-X-1\) and \(V=X^3-X+1\). Reversing \(V\) in \(F(X^2)=UVB(X^2)\)
+gives \[
+G=UV^*B(X^2)=1+X-X^2-X^3-X^6-X^{11}+X^{12}.
+\tag{D20}
+\] Then \(GG^*=F(X^2)F^*(X^2)\) and \(\sum_iG_i^2=7\), but
+\(G\notin\mathbb Z[X^2]\). All these identities follow by
+multiplication. This example concerns a factor of a reducible Littlewood
+polynomial; it does not disprove strong irreducibility of every
+irreducible whole Littlewood polynomial of arbitrary length.
+
+\section{Prime-power phase alphabets}\label{prime-power-phase-alphabets}
+
+The support argument extends to a prime-power alphabet over its
+cyclotomic field. The length and alphabet use the same prime, but their
+exponents are independent. The resulting theorem concerns every
+non-Hermitian-reciprocal irreducible factor; it does not assert that
+every polynomial in the alphabet is irreducible.
+
+\subsection{A weight theorem in prime
+characteristic}\label{prime-characteristic-weight}
+
+For a polynomial with nonzero constant term, continue to write
+\(g^*(X)=X^{\deg g}g(X^{-1})\). Weight means the number of nonzero
+coefficients.
+
+\textbf{Lemma W1.} Let \(E\) be any field of characteristic \(p>0\), let
+\(N=p^k\), \(D=N-1\), and let \(r\ge1\). Suppose \[
+g\in E[X],\qquad \deg g=rD,\qquad g(0)\ne0,\qquad
+gg^*=(X^r-1)^{2D},\qquad \operatorname{wt}(g)\le N.
+\tag{W1}
+\] Then \[
+g=c\sum_{j=0}^{D}X^{rj}=c(X^r-1)^D,
+\qquad c^2=1.
+\tag{W2}
+\]
+
+\textbf{Proof.} If \(N=1\), the assertion is immediate. Otherwise write
+\(r=qm\), where \(q=p^a\) and \(p\nmid m\). Reversal preserves the
+multiplicity of the root \(1\); (W1) therefore gives that multiplicity
+as exactly \(qD\) in \(g\). Since \(qN\) is a power of \(p\), the
+nonzero remainder \(R\) of \(g\) modulo \(X^{qN}-1=(X-1)^{qN}\) has the
+form \[
+R=(X-1)^{qD}B
+ =\left(\sum_{j=0}^{D}X^{qj}\right)B,
+\qquad 0\ne B\in E[X],\quad \deg B<q.
+\tag{W3}
+\] The identity for the geometric sum follows from
+\((X-1)^{N-1}=(X^N-1)/(X-1)\) in characteristic \(p\). The translates of
+\(B\) in (W3) have disjoint supports, so \[
+N\operatorname{wt}(B)=\operatorname{wt}(R)
+\le\operatorname{wt}(g)\le N.
+\] It follows that \(B=cX^b\), with \(0\le b<q\), and that both weights
+equal \(N\). Equality of the weights before and after reduction means
+there was exactly one original term in every occupied residue class
+modulo \(qN\). As the constant term of \(g\) is nonzero, this gives
+\(b=0\). Thus every exponent of \(g\) is divisible by \(q\), and \[
+g(X)=w(X^q),\qquad
+ww^*=(X^m-1)^{2D}.
+\tag{W4}
+\] The \(N\) exponents in the support of \(w\) occupy each residue class
+modulo \(N\) exactly once.
+
+Every nonzero root of \(w\) has multiplicity at most \(D\). Indeed,
+label its support exponents \(n_j\) so that \(n_j\equiv j\pmod N\), and
+its nonzero coefficients \(a_j\). A root \(z\ne0\) of multiplicity at
+least \(N\) would satisfy \[
+\sum_{j=0}^{N-1}\binom{n_j}{i}a_jz^{n_j-i}=0
+\qquad (0\le i<N).
+\tag{W5}
+\] These are the first \(N\) Hasse derivative equations. The coefficient
+of \(T^i\), for \(i<N\), in \((1+T)^{n_j}\) depends only on
+\(n_j\bmod N\), since \((1+T)^N=1+T^N\). Hence
+\(\binom{n_j}{i}=\binom ji\) in \(E\). Multiplying row \(i\) of (W5) by
+\(z^i\) gives the invertible upper triangular Pascal matrix applied to
+the nonzero vector \((a_jz^{n_j})_j\), a contradiction.
+
+Since \(X^m-1\) is separable, (W4) says that the multiplicities at each
+pair \(z,z^{-1}\) add to \(2D\). Each is at most \(D\), so both equal
+\(D\). All roots are among these roots of unity, by (W4). Consequently
+\(w=c(X^m-1)^D\). Its reciprocal equals itself up to the same scalar:
+for odd \(p\), \(D\) is even; for \(p=2\), signs coincide. Comparison in
+(W4) gives \(c^2=1\), proving (W2). \(\square\)
+
+The Hasse derivative interpretation of repeated-root multiplicities is
+classical; see {[}CMSS91, Section II{]}. Here the precise support
+conclusion also uses the reciprocal-product identity and the equality
+case of the weight bound. Mere divisibility by a power of \(X^r-1\) is
+insufficient.
+
+\subsection{Integral Hermitian autocorrelation
+descent}\label{cyclotomic-phase-descent}
+
+Let \(s\ge1\), put \(K=\mathbb Q(\zeta_{p^s})\), and write
+\(\mathcal O_K=\mathbb Z[\zeta_{p^s}]\). For a polynomial with nonzero
+endpoints define \[
+H^\dagger(X)=X^{\deg H}\overline{H(X^{-1})},
+\] where the bar denotes complex conjugation. Let \(\mu_{p^s}\) be the
+group of \(p^s\)-th roots of unity in \(K\).
+
+\textbf{Theorem W2 (descent over a cyclotomic field).} Let \(N=p^k\),
+with \(k\ge0\), and \[
+F(X)=\sum_{j=0}^{N-1}\epsilon_jX^j,
+\qquad \epsilon_j\in\mu_{p^s}.
+\] For every \(r\ge1\), each \(G\in\mathcal O_K[X]\) satisfying \[
+GG^\dagger=F(X^r)F^\dagger(X^r)
+\tag{W6}
+\] has the form \(G(X)=H(X^r)\), where \(HH^\dagger=FF^\dagger\). Every
+coefficient of \(H\) is a root of unity. Thus substitution induces a
+bijection of the integral Hermitian autocorrelation mates at the two
+lengths.
+
+\textbf{Proof.} The constant coefficient of (W6) is a root of unity. The
+constant and leading coefficients of \(G\) are therefore units in
+\(\mathcal O_K\); in particular \(\deg G=r(N-1)\). Its central
+coefficient gives \[
+\sum_i g_i\overline{g_i}=N.
+\tag{W7}
+\] For any nonzero \(a\in\mathcal O_K\), put \(d=[K:\mathbb Q]\). Every
+embedding of this abelian extension commutes with complex conjugation.
+The arithmetic-geometric mean inequality gives \[
+\frac{1}{d}\operatorname{Tr}_{K/\mathbb Q}(a\bar a)
+ =\frac{1}{d}\sum_{\sigma:K\hookrightarrow\mathbb C}|\sigma(a)|^2
+ \ge |N_{K/\mathbb Q}(a)|^{2/d}\ge1.
+\tag{W8}
+\] Taking the trace of (W7) proves that \(G\) has at most \(N\) nonzero
+coefficients.
+
+The prime ideal \(\mathfrak p=(1-\zeta_{p^s})\) has residue field
+\(\mathbb F_p\). All coefficients of \(F\) reduce to one. Conjugation
+induces the identity on this residue field. Since the endpoints of \(G\)
+are units, reduction preserves both degree and nonzero constant term.
+Its reduction \(g\) therefore satisfies (W1). Lemma W1 shows that it has
+exactly the \(N\) nonzero coefficients at positions
+\(0,r,\ldots,r(N-1)\). These already exhaust the bound on the number of
+nonzero coefficients of \(G\). Thus \(G=H(X^r)\); injectivity of
+substitution proves the required identity for \(H\).
+
+There are exactly \(N\) terms in (W7), so equality holds in (W8) for
+each coefficient. Every conjugate of each coefficient has modulus one.
+Such an algebraic integer is a root of unity: the monic polynomials
+whose roots are the conjugates of its successive powers have integral
+coefficients, bounded degree, and bounded coefficients. Only finitely
+many such polynomials exist, so the powers belong to a finite set of
+roots and two powers coincide. This also supplies a direct proof of the
+needed form of Kronecker's theorem.
+
+Conversely, a mate \(H\) gives the mate \(H(X^r)\), and substitution is
+injective. This proves the bijection. \(\square\)
+
+For odd \(p\), the roots of unity in \(K\) are \(\mu_{2p^s}\). The
+common reduction \(c\), with \(c^2=1\), implies that all coefficients of
+a mate lie in the same coset \(\mu_{p^s}\) or \(-\mu_{p^s}\). For
+\(p=2\), all roots of unity in \(K\) already lie in \(\mu_{2^s}\). In
+particular the theorem applies to the Gaussian alphabet
+\(\{1,-1,i,-i\}\), at every power-of-two length. The prime-power
+cyclotomic ring and residue-field facts used here are standard; see
+{[}M20, the cyclotomic extensions chapter{]}.
+
+\subsection{Strong factors over the coefficient
+field}\label{cyclotomic-phase-strong-factors}
+
+An irreducible \(A\in K[X]\) is \textbf{Hermitian reciprocal} if
+\(A^\dagger\) is a nonzero scalar multiple of \(A\).
+
+\textbf{Theorem W3.} For every \(F\) in Theorem W2, each
+non-Hermitian-reciprocal irreducible factor \(A\) of \(F\) has
+\(A(X^r)\) irreducible over \(K\) for every integer \(r\ge1\). If an
+irreducible factor \(C\) of \(F\) is Hermitian reciprocal, then every
+irreducible factor of \(C(X^r)\) is Hermitian reciprocal, for every
+\(r\ge1\).
+
+\textbf{Proof.} Normalize \(F\) to be monic by multiplying by a root of
+unity, and take \(A\) monic. All monic factors belong to
+\(\mathcal O_K[X]\): their coefficients are integral over
+\(\mathcal O_K\) and lie in \(K\), and \(\mathcal O_K\) is integrally
+closed. Their constant terms are units, since their product is the unit
+constant term of \(F\).
+
+Suppose \(A(X^r)=UV\) is a proper factorization with \(U,V\) monic.
+These factors, and \(F(X^r)/V\), are integral. Reversing \(V\) gives \[
+G=\frac{F(X^r)}{V}\,V^\dagger,
+\qquad GG^\dagger=F(X^r)F^\dagger(X^r).
+\] By Theorem W2, \(G=H(X^r)\), so \[
+\frac{V^\dagger}{V}=\frac{H(X^r)}{F(X^r)}\in K(X^r).
+\tag{W9}
+\] As \(A\) is irreducible and not Hermitian reciprocal, \(A\) and
+\(A^\dagger\) are coprime. A Bézout identity remains an identity after
+substitution. Since \(V\mid A(X^r)\) and
+\(V^\dagger\mid A^\dagger(X^r)\), the fraction on the left of (W9) is
+reduced.
+
+Write \(H(T)/F(T)=b(T)/c(T)\) in lowest terms. The same Bézout argument
+shows that \(b(X^r)\) and \(c(X^r)\) remain coprime. Uniqueness of a
+reduced fraction in \(K(X)\) forces \(V\) to be a scalar multiple of
+\(c(X^r)\). The divisibility \(c(X^r)\mid A(X^r)\) descends to
+\(c\mid A\): divide \(A\) by \(c\) in \(K[T]\) and substitute; a nonzero
+remainder would still have degree less than \(c(X^r)\). But the proper
+factor \(V\) gives \(0<\deg c<\deg A\), contradicting irreducibility.
+
+For the second assertion, suppose a monic non-Hermitian-reciprocal
+irreducible factor \(V\) divides \(C(X^r)\). Then \(V\) and
+\(V^\dagger\) are coprime. The same reversal and reduced-denominator
+argument gives \(V=u\,c(X^r)\), with \(u\in K^\times\) and \(c\mid C\).
+Irreducibility of \(C\) forces \(c\) to be proportional to \(C\), so
+\(V\) is proportional to \(C(X^r)\), which is Hermitian reciprocal. This
+contradiction proves the second assertion. \(\square\)
+
+No unique factorization property of \(\mathcal O_K\) is assumed.
+Factorization and reduced fractions are used only in the polynomial ring
+over the field \(K\). These statements give a general preservation
+theorem; the base factorization of an arbitrary polynomial in the
+indicated alphabet remains a separate problem.
 
 \section{Exact verification and proof
 dependencies}\label{rudin-shapiro-verification}
@@ -1046,6 +1504,25 @@ horizontal sides. The proof of reciprocal exclusion uses only its slopes
 with root valuation strictly between zero and one; it does not need a
 formula for its horizontal part.
 
+\subsection{Every input exponent}\label{every-input-exponent}
+
+The script \emph{verify\_binary\_rigidity.py} enumerates all
+reciprocal-factor allocations in 54 explicit cases: lengths 2, 4, 8;
+dyadic exponent parts 1, 2, 4; and odd parts 1, 3, 7, 15, 23, 31. It
+checks all 232,510 allocations, with none skipped. FLINT discovers the
+factors over the field with two elements; an independent bit-arithmetic
+implementation verifies their irreducibility, their product, and every
+reciprocal-product identity. The expected grid is the unique solution of
+weight at most the length. In 36 cases the report records heavier
+alternatives, exhibiting the need to use the coefficient norm in the
+proof.
+
+An additional characteristic-zero diagnostic factors both residual
+compositions at levels 2 through 5 and exponents 1, 2, 3, 5, 7, 9, 11,
+15, 21, 23, 31: 88 cases. The saved report is replayed exactly by
+\emph{verify\_all.py}. Neither these factorizations nor the finite
+binary enumeration is a premise of Theorems D1--D3.
+
 \subsection{Logical order of the
 proof}\label{logical-order-of-the-proof}
 
@@ -1078,6 +1555,16 @@ and a strict valuation gain & No \\
 Reciprocal gcd, (C21) & Theorem N, Lemma C1, and the projection identity
 & No \\
 Complete factorization, Theorem M & Corollary R2 and (C21) & No \\
+Autocorrelation descent, Theorem D1 & Binary weight, a complete exponent
+residue system, and an invertible Hasse matrix & No \\
+Strong irreducibility, Theorem D2 & Theorem D1 and exact
+reciprocal-orbit counting & No; applies to individual factors \\
+Every Rudin--Shapiro input power, Theorem D3 & Theorem M and Theorem D2
+& Only the already proved Theorem M \\
+Cyclotomic phase descent, Theorem W2 & Lemma W1, a trace bound, and
+reduction at the prime above the alphabet prime & No \\
+Strong cyclotomic factors, Theorem W3 & Theorem W2, factor reversal, and
+uniqueness of reduced fractions & No; applies to individual factors \\
 \end{longtable}
 
 The written proofs were reviewed independently within the research
@@ -1198,8 +1685,66 @@ standardness question from the array classification proved in the paper.
 This prevents the 2003 announcement from being used here as an
 established proof of the global sequence statement.
 
+\textbf{{[}F99{]}} Michael Filaseta, \emph{On the factorization of
+polynomials with small Euclidean norm}, in \emph{Number Theory in
+Progress}, volume 1, de Gruyter, Berlin, 1999, 143--163. DOI:
+\href{https://doi.org/10.1515/9783110285581.143}{10.1515/9783110285581.143}.
+\href{https://people.math.sc.edu/filaseta/papers/factorpaper.pdf}{Author
+manuscript}.
+
+Theorem 3, on manuscript page 4, proves strong irreducibility for
+irreducible nonreciprocal Newman polynomials. Lemma 3 and the proof of
+Theorem 3, on manuscript pages 11--12 and 18--19, were checked directly.
+They use coefficient norm, evaluation at one, positivity, and descent of
+support for integer autocorrelation mates. This is a substantive
+predecessor of the monomial-substitution argument here. The binary
+support lemma supplies the different support argument needed for
+dyadic-length Littlewood polynomials. The present factor theorem also
+treats individual nonreciprocal factors and repeated base factors
+through an exact count of mates.
+
+\textbf{{[}BSHKP25{]}} Lior Bary-Soroker, David Hokken, Gady Kozma, and
+Bjorn Poonen, \emph{Irreducibility of Littlewood polynomials of special
+degrees}, International Mathematics Research Notices \textbf{2025}
+(2025), no. 21, article rnaf326. DOI:
+\href{https://doi.org/10.1093/imrn/rnaf326}{10.1093/imrn/rnaf326}.
+\href{https://math.mit.edu/~poonen/papers/littlewood.pdf}{Author
+manuscript, dated 26 December 2023}.
+
+Theorem 1.2 includes the degrees \(2^k-1\), where the probability of
+irreducibility is at least \(1-(2^k-1)^{-c}\) for an absolute \(c>0\).
+The four-page author manuscript was read in full; its dyadic proof uses
+a translated \(2\)-adic Newton polygon together with a prior
+random-polynomial factor-degree estimate. This published theorem
+supplies the probabilistic input to (D17). It does not state the
+deterministic monomial-substitution theorem D2.
+
 The search and source audit distinguish classical structural identities,
 earlier atlas calculations, and the additional proofs given here. No
 assertion of priority is based on the absence of a search result.
+
+\textbf{{[}CMSS91{]}} Guy Castagnoli, James L. Massey, Philipp A.
+Schoeller, and Niklaus von Seemann, \emph{On repeated-root cyclic
+codes}, IEEE Transactions on Information Theory \textbf{37} (1991), no.
+2, 337--342.
+\href{https://www.isiweb.ee.ethz.ch/papers/arch/gcasta-mass-inspec-1991-1.pdf}{Institutional
+copy}.
+
+Section II gives the Hasse derivative test for repeated factors and the
+associated parity-check matrix. These are classical tools behind Lemma
+W1. Its reciprocal-product equality and exact support conclusion are
+proved directly here. No claim of historical priority is inferred from
+the present literature search.
+
+\textbf{{[}M20{]}} James S. Milne, \emph{Algebraic Number Theory},
+version 3.08, 19 July 2020.
+\href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Author's course
+notes}.
+
+Chapter 6 supplies the standard ring-of-integers and ramification facts
+for prime-power cyclotomic fields used in Theorem W2. Chapter 7 supplies
+the unramified and Eisenstein extension facts used in the separate
+arithmetic supplement. The support and strong-factor arguments are given
+in full in this manuscript.
 
 \end{document}

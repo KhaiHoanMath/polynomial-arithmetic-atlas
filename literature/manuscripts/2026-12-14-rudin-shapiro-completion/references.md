@@ -36,4 +36,21 @@ The report supplies multivariate irreducibility and uniqueness statements. Its T
 
 The published abstract explicitly distinguishes the open binary-sequence standardness question from the array classification proved in the paper. This prevents the 2003 announcement from being used here as an established proof of the global sequence statement.
 
+**[F99]** Michael Filaseta, *On the factorization of polynomials with small Euclidean norm*, in *Number Theory in Progress*, volume 1, de Gruyter, Berlin, 1999, 143–163. DOI: [10.1515/9783110285581.143](https://doi.org/10.1515/9783110285581.143). [Author manuscript](https://people.math.sc.edu/filaseta/papers/factorpaper.pdf).
+
+Theorem 3, on manuscript page 4, proves strong irreducibility for irreducible nonreciprocal Newman polynomials. Lemma 3 and the proof of Theorem 3, on manuscript pages 11–12 and 18–19, were checked directly. They use coefficient norm, evaluation at one, positivity, and descent of support for integer autocorrelation mates. This is a substantive predecessor of the monomial-substitution argument here. The binary support lemma supplies the different support argument needed for dyadic-length Littlewood polynomials. The present factor theorem also treats individual nonreciprocal factors and repeated base factors through an exact count of mates.
+
+**[BSHKP25]** Lior Bary-Soroker, David Hokken, Gady Kozma, and Bjorn Poonen, *Irreducibility of Littlewood polynomials of special degrees*, International Mathematics Research Notices **2025** (2025), no. 21, article rnaf326. DOI: [10.1093/imrn/rnaf326](https://doi.org/10.1093/imrn/rnaf326). [Author manuscript, dated 26 December 2023](https://math.mit.edu/~poonen/papers/littlewood.pdf).
+
+Theorem 1.2 includes the degrees \(2^k-1\), where the probability of irreducibility is at least \(1-(2^k-1)^{-c}\) for an absolute \(c>0\). The four-page author manuscript was read in full; its dyadic proof uses a translated \(2\)-adic Newton polygon together with a prior random-polynomial factor-degree estimate. This published theorem supplies the probabilistic input to (D17). It does not state the deterministic monomial-substitution theorem D2.
+
 The search and source audit distinguish classical structural identities, earlier atlas calculations, and the additional proofs given here. No assertion of priority is based on the absence of a search result.
+
+
+**[CMSS91]** Guy Castagnoli, James L. Massey, Philipp A. Schoeller, and Niklaus von Seemann, *On repeated-root cyclic codes*, IEEE Transactions on Information Theory **37** (1991), no. 2, 337–342. [Institutional copy](https://www.isiweb.ee.ethz.ch/papers/arch/gcasta-mass-inspec-1991-1.pdf).
+
+Section II gives the Hasse derivative test for repeated factors and the associated parity-check matrix. These are classical tools behind Lemma W1. Its reciprocal-product equality and exact support conclusion are proved directly here. No claim of historical priority is inferred from the present literature search.
+
+**[M20]** James S. Milne, *Algebraic Number Theory*, version 3.08, 19 July 2020. [Author's course notes](https://www.jmilne.org/math/CourseNotes/ANT.pdf).
+
+Chapter 6 supplies the standard ring-of-integers and ramification facts for prime-power cyclotomic fields used in Theorem W2. Chapter 7 supplies the unramified and Eisenstein extension facts used in the separate arithmetic supplement. The support and strong-factor arguments are given in full in this manuscript.

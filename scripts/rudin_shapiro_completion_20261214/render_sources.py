@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'literature/manuscripts/2026-12-14-rudin-shapiro-completion'
 OUTPUT = ROOT / 'content/named-updates/2026-12-14-rudin-shapiro-completion'
 PARTS = ['introduction.md', 'phase-rigidity.md', 'local-polygons.md',
-         'reciprocal-separation.md', 'completion.md', 'dyadic-towers.md', 'verification.md',
+         'reciprocal-separation.md', 'completion.md', 'dyadic-towers.md', 'phase-alphabets.md', 'verification.md',
          'references.md']
 
 
@@ -54,7 +54,7 @@ def main() -> None:
     for anchor in re.findall(r'href="#([^"]+)"', body):
         if anchor not in anchors:
             raise ValueError('Unresolved local link: ' + anchor)
-    for prefix in ['M', 'R', 'N', 'C', 'F', 'D']:
+    for prefix in ['M', 'R', 'N', 'C', 'F', 'D', 'W']:
         tags = re.findall(r'\\tag\{' + prefix + r'(\d+)\}', source)
         if len(tags) != len(set(tags)):
             raise ValueError('Duplicate equation tags with prefix ' + prefix)
@@ -64,8 +64,8 @@ def main() -> None:
     latex = subprocess.run([
         'pandoc', '--from=markdown+tex_math_single_backslash', '--standalone',
         '--to=latex', '--number-sections', '--toc', '--toc-depth=1',
-        '--metadata=title=Complete rational factorization of the Rudin–Shapiro polynomials',
-        '--metadata=author=Khai-Hoan Nguyen-Dang', '--metadata=date=14 December 2026',
+        '--metadata=title=Rudin–Shapiro factorization at every level and every input power',
+        '--metadata=author=Khai-Hoan Nguyen-Dang', '--metadata=date=15 December 2026',
         '--variable=papersize=a4', '--variable=fontsize=11pt',
         '--variable=geometry:margin=24mm', '--variable=colorlinks=true',
         '--variable=linkcolor=blue', '--variable=urlcolor=blue',
@@ -77,8 +77,8 @@ def main() -> None:
     supplement_latex = subprocess.run([
         'pandoc', '--from=markdown+tex_math_single_backslash', '--standalone',
         '--to=latex', '--number-sections', '--toc', '--toc-depth=1',
-        '--metadata=title=Arithmetic supplements to complete Rudin–Shapiro factorization',
-        '--metadata=author=Khai-Hoan Nguyen-Dang', '--metadata=date=14 December 2026',
+        '--metadata=title=Arithmetic of all Rudin–Shapiro monomial compositions',
+        '--metadata=author=Khai-Hoan Nguyen-Dang', '--metadata=date=15 December 2026',
         '--variable=papersize=a4', '--variable=fontsize=11pt',
         '--variable=geometry:margin=24mm', '--variable=colorlinks=true',
         '--include-in-header=' + str(SOURCE / 'pdf-header.tex'),
@@ -87,7 +87,7 @@ def main() -> None:
         raise ValueError('Mathematical expressions changed in the arithmetic supplement')
     record = {
         'pandoc': version,
-        'policy': 'All eight complete source sections retained, with ordered mathematical-expression equality.',
+        'policy': 'All nine complete source sections retained, with ordered mathematical-expression equality.',
         'parts': [{'path': part, 'sha256': digest((SOURCE / part).read_bytes())} for part in PARTS],
         'source_sha256': digest(source), 'html_sha256': digest(body),
         'latex_sha256': digest(latex),

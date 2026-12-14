@@ -20,3 +20,7 @@ The renderer uses the repository's pinned Pandoc 3.1.11.1. The mathematical diag
 - **render_sources.py:** assembles the complete manuscript, creates its LaTeX and web editions, compares all mathematical expressions in order, and records source hashes. It does not select excerpts.
 
 The infinite argument is in the complete manuscript at literature/manuscripts/2026-12-14-rudin-shapiro-completion/. No finite computation substitutes for an unbounded induction or for the four-equation rigidity argument. The scripts are not a Lean formalization.
+
+## Every input exponent
+
+verify_binary_rigidity.py independently replays the finite binary factorizations and irreducibility checks with bit arithmetic, then enumerates every reciprocal allocation in 54 cases. The deterministic binary_rigidity_checks.json records 232,510 allocations and 88 characteristic-zero composition factorizations, with no skipped cases. verify_all.py reproduces and compares that report. These checks are diagnostics of the fully symbolic support theorem.
