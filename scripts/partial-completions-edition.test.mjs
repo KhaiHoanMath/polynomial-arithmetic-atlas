@@ -99,6 +99,14 @@ test('the 114 original Partial records retain their scope, with only independent
       assert.equal(selected.has(old.id), false);
       continue;
     }
+    if (old.id === 'rudinshapiro-polynomials') {
+      // The uniform rigidity and reciprocal-gcd proofs cover every original level.
+      // The all-level Galois question remains separate from factorization.
+      assert.equal(current.irr, 'Proved');
+      assert.equal(current.gal, old.original_galois_status);
+      assert.equal(selected.has(old.id), false);
+      continue;
+    }
     assert.equal(current.irr, old.original_irreducibility_status, old.id + ' preserves its irreducibility status');
     assert.equal(current.gal, old.original_galois_status, old.id + ' preserves its Galois status');
     assert.equal(selected.has(old.id), false, old.id + ' is not promoted by a smaller completed scope');
