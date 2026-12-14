@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\emergencystretch}{3em}
+\title{An effective arithmetic completion of every Krawtchouk unit shift\\
+\large One binomial factorization over an explicit abelian number field}
+\author{Supplement to the reciprocal-conic classification}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The companion chapter gives closed formulas for all rational shifts
+except two at arbitrary cutoff, and covers those two shifts in every
+degree at cutoffs two and four.  This supplement supplies a complete
+terminating arithmetic algorithm for the remaining unit shifts, at
+every cutoff and in every degree.  The sole computational step is
+ordinary polynomial factorization of one binomial over a completely
+specified abelian number field; no Galois-group calculation is used.
+Every root permutation and the exact group order then follow from
+explicit congruences.  The distinction between a closed arithmetic
+formula and an effective classification is retained throughout.
+\end{abstract}
+
+\section{Statement and explicit computation}
+Let \(N\ge2\) be an integer, let \(d,m\ge1\), and let
+\(A,D\in\Q^\times\).  Put
+\[
+ c=Dt^m,\quad Z=AX^d+1,\quad \beta=i\sqrt{N-1},\quad
+ P=(N-1)(cZ^2-1)^2+(c-1)^2Z^2.
+\]
+The shift \(-1\) is identical after replacing \(A\) by \(-A\),
+because \(P\) depends only on \(Z^2\).
+Define the explicit abelian number field and element
+\begin{equation}\label{eq:F}
+ F_0=\Q(\zeta_d,\beta),\qquad
+ \kappa_0=\frac{\beta-1}{\beta+1}.
+\end{equation}
+For a rational number \(r\ne0\), let \(\mathfrak D(r)\) denote the
+fundamental discriminant of its quadratic squareclass, with value
+one for a square.  Set
+\[
+ b_0=\begin{cases}1,&|\mathfrak D(1-N)|\mid d,\\
+                  2,&\text{otherwise}.\end{cases}
+\]
+Then \([F_0:\Q]=\varphi(d)b_0\).  Its automorphisms are exactly
+the pairs \((u,\delta)\in(\Z/d\Z)^\times\times\{\pm1\}\), with
+\[
+ \zeta_d\mapsto\zeta_d^u,\qquad \beta\mapsto\delta\beta,
+\]
+where \(\delta=(\mathfrak D(1-N)/u)\) if \(b_0=1\), and
+\(\delta\) is free otherwise.  Thus all arithmetic of \(F_0\),
+including its degree and automorphisms, is already explicit.
+
+\begin{theorem}[Complete effective classification]\label{thm:effective}
+Perform these finite steps.
+\begin{enumerate}
+\item Factor \(T^d-\kappa_0\) over \(F_0\) by exact number-field
+polynomial factorization.  Choose any one monic irreducible factor.
+It necessarily has the form \(T^e-\lambda\), where
+\(e\mid d\), \(\lambda\in F_0\), and, on putting \(g=d/e\),
+\(\lambda^g=\kappa_0\).
+\item For each known automorphism \(\tau=(u,\delta)\) of \(F_0\),
+compute
+\[
+ q_\tau=\frac{\tau(\lambda)}{\lambda^\delta}.
+\]
+It is a \(g\)th root of unity.  Determine its unique exponent
+\(\nu_\tau\in\Z/g\Z\) by comparison with the finite list
+\(1,\zeta_g,\ldots,\zeta_g^{g-1}\).
+\end{enumerate}
+These steps determine the entire arithmetic group as follows.
+
+The geometric group has order \(2d^3\), the two geometric factors
+are irreducible of degree \(2d\), and \(P\) is irreducible of degree
+\(4d\) over \(\Q(t)\).  Its exact constants and arithmetic order are
+\begin{equation}\label{eq:orders}
+ K=F_0(\eta),\quad \eta^e=\lambda,
+ \qquad [K:\Q]=e\varphi(d)b_0,
+ \qquad |\Gal(P/\Q(t))|=2d^3e\varphi(d)b_0.
+\end{equation}
+Choose the quadratic seed roots
+\[
+ \beta(cy^2-1)-(c-1)y=0,\qquad y_1,y_2,
+\]
+and radicals
+\[
+ \alpha_{\epsilon,i}^d=(\epsilon y_i-1)/A,
+ \qquad
+ \frac{\alpha_{+,1}\alpha_{+,2}}
+      {\alpha_{-,1}\alpha_{-,2}}=\eta.
+\]
+Index the \(4d\) roots by
+\(x_{\epsilon,i,j}=\zeta_d^j\alpha_{\epsilon,i}\).
+The complete arithmetic group is precisely the following list:
+\begin{equation}\label{eq:rootaction}
+ (\epsilon,i,j)\longmapsto
+ (\delta\epsilon,\pi(i),uj+w_{\epsilon,i}),
+\end{equation}
+where \(\tau=(u,\delta)\in\Gal(F_0/\Q)\), \(\pi\in S_2\), and
+\(w\in(\Z/d\Z)^4\) are arbitrary subject only to
+\begin{equation}\label{eq:congruence}
+ w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}
+       \equiv\nu_\tau\pmod g.
+\end{equation}
+In particular this description leaves no unknown Galois group,
+field-intersection degree, or root-permutation condition as an input.
+\end{theorem}
+
+\section{Proof, including termination of the arithmetic step}
+We recall the geometric calculation so that the supplement specifies
+all hypotheses.  Over an algebraically closed field, put \(y=y_1\) and
+\[
+ y_2=\frac{\beta y-1}{y-\beta},\qquad
+ t^m=-\frac1{Dyy_2}.
+\]
+This is a degree-\(m\) cyclic cover of the \(y\)-line, with simple
+zero or pole at each of \(0,1/\beta,\beta,\infty\).
+The four radical functions, in the order \((+,1),(+,2),(-,1),(-,2)\), are
+\[
+ \frac{y-1}{A},\quad
+ \frac{(\beta-1)(y+1)}{A(y-\beta)},\quad
+ -\frac{y+1}{A},\quad
+ -\frac{(\beta+1)(y-1)}{A(y-\beta)}.
+\]
+Their divisor matrix at \(1,-1,\beta,\infty\) has rows
+\[
+ (1,0,0,1),\quad(0,1,1,0),\quad
+ (0,-1,0,-1),\quad(-1,0,-1,0).
+\]
+The kernel modulo \(d\) is exactly
+\(\langle(1,1,-1,-1)\rangle\), with relation constant \(\kappa_0\).
+No relation is added by the parameter power: a \(d\)th root of a
+radicand product in the cyclic cover must be \(S(y)t^r\),
+\(0\le r<m\), \(m\mid rd\), by the eigenspace decomposition.
+At \(y=0\), all four radicands are units whereas \(t^m\) has a
+simple pole.  Hence \(rd/m\equiv0\pmod d\), forcing \(r=0\).
+Classical Kummer theory gives radical degree \(d^3\), followed by
+the quadratic exchange of \(y_1,y_2\).  This proves the geometric
+order, transitivity on each factor, and all geometric assertions.
+
+The field \(F_0\) contains \(\mu_d\).  If \(\eta^d=\kappa_0\),
+then \(F_0(\eta)/F_0\) is cyclic, and its automorphisms send
+\(\eta\) to a subgroup of \(\mu_d\) times \(\eta\).  If its degree
+is \(e\), that subgroup is \(\mu_e\), so its minimal polynomial
+is precisely
+\[
+ \prod_{\xi\in\mu_e}(T-\xi\eta)=T^e-\eta^e.
+\]
+This proves the binomial form of every irreducible factor, and
+\(\lambda^g=\kappa_0\).  The extension degree is exactly the
+computed factor degree \(e\), not an unevaluated Galois-theoretic
+quantity.
+
+For \(\tau=(u,\delta)\), one has
+\(\tau(\kappa_0)=\kappa_0^\delta\).  Thus
+\((\tau\lambda/\lambda^\delta)^g=1\), proving the finite comparison
+in the theorem.  Every extension of \(\tau\) to \(K\) has the form
+\[
+ \eta\longmapsto\zeta_d^v\eta^\delta,
+ \qquad v\equiv\nu_\tau\pmod g.
+\]
+Conversely each such image satisfies the transformed minimal
+polynomial, so every one gives an automorphism.  There are exactly
+\(e\) choices per \(\tau\), and \(K/\Q\) is Galois.  This proves
+the constant degree and every constant automorphism.
+
+The splitting field contains \(\beta\), roots of unity, and the
+displayed radical quotient \(\eta\).  Over \(K(t)\), three radicals
+and the quadratic seed give degree at most \(2d^3\), equal to the
+geometric lower bound.  Consequently \(K\) is the exact constant
+field.  Applying an automorphism to the quotient relation gives
+\(v=w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}\pmod d\), and hence
+\eqref{eq:congruence}.  For each \(\tau\), the list contains exactly
+\(2d^4/g=2d^3e\) permutations, the proved number of lifts.  Every
+listed permutation therefore occurs.  Since \(\beta\notin\Q\),
+an automorphism with \(\delta=-1\) exchanges the two transitive
+geometric orbits, proving rational irreducibility.
+
+\subsection{Why the factorization step is a terminating algorithm}
+Only polynomial factorization over a known number field is needed.
+For clarity, this can be reduced to rational factorization by the
+classical shift-and-norm method of Trager~\cite{Trager}.
+Choose a primitive element \(\theta\) for \(F_0\).  For a separable
+polynomial \(f(T)\in F_0[T]\), choose an integer \(a\) for which
+\[
+ N_a(T)=\operatorname{Norm}_{F_0/\Q}(f(T-a\theta))
+\]
+is squarefree.  Such integers exist: roots belonging to distinct
+embeddings can coincide after a shift only for finitely many values
+of \(a\).  Test consecutive integers by computing the norm and its
+gcd with its derivative.  Factor the squarefree \(N_a\) over \(\Q\),
+take gcds with \(f(T-a\theta)\) over \(F_0\), and undo the shift.
+These are precisely the irreducible factors.  Indeed, the norm of an
+irreducible factor is a power of a rational irreducible polynomial;
+squarefreeness forces that power to be one.
+
+Rational polynomial factorization is itself finite: after clearing
+denominators, Gauss's lemma and interpolation at enough integer points
+reduce a prospective integer factor to finitely many choices of
+divisors of the polynomial's nonzero integer values.  Exact division
+tests those choices, and recursion finishes.  This supplies a
+termination proof even without relying on a particular software
+implementation.  Primitive-element construction and all comparisons
+take place in the explicitly presented abelian field \(F_0\).
+General effective Kummer arithmetic over quadratic fields is treated
+more efficiently by H\"ormann--Perucca--Sgobba--Tronto~\cite{HPST};
+the present algorithm only needs one binomial factorization.
+
+\section{An exact nontrivial degree-drop example}
+The arithmetic step cannot simply be replaced by the generic value
+\(e=d\).  Take
+\[
+ N=243,\qquad d=5,\qquad \beta=11\sqrt{-2}.
+\]
+The exact identity
+\begin{equation}\label{eq:243}
+ \frac{\beta-1}{\beta+1}
+ =\frac{241+22\sqrt{-2}}{243}
+ =\left(\frac{1-2\sqrt{-2}}3\right)^5
+\end{equation}
+shows that one may take
+\(e=1\), \(g=5\), \(\lambda=(1-2\sqrt{-2})/3\).
+Hence
+\[
+ K=\Q(\zeta_5,\sqrt{-2}),\qquad [K:\Q]=8,
+ \qquad |G_{\mathrm{geom}}|=250,
+ \qquad |G_{\mathrm{arith}}|=2000.
+\]
+These values hold for every \(A,D\in\Q^\times\), every \(m\ge1\),
+and either unit shift.  The two geometric factors each have degree
+ten, and their product is irreducible of degree twenty over \(\Q(t)\).
+Here \(\tau(\lambda)=\lambda^\delta\), so \(\nu_\tau=0\) and
+the group action is \eqref{eq:rootaction} with
+\(w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}=0\pmod5\),
+independent \(u\in(\Z/5\Z)^\times\), and \(\delta=\pm1\).
+The generic constant-degree guess would overcount the group by five.
+
+The accompanying \path{compute_unit_shift.py} implements the theorem
+with exact algebraic-number arithmetic.  For example,
+\texttt{python compute\_unit\_shift.py 243 5 result.json}
+returns the factor, all constant automorphisms, the root congruence,
+and the order \(2000\).  It independently checks the generated
+permutation group by exact group computation.  The certificate
+\path{verify_unit_shift_effective.json} checks eight cases, including
+\(d=1\), an irreducible binomial, a quadratic degree drop, the
+cyclotomic cutoffs, and \eqref{eq:243}.
+
+\paragraph{Relationship to the closed theorem.}
+For \(N=2,4\), the companion chapter evaluates the arithmetic without
+any factorization step: \(K=\Q(\zeta_{4d})\) or
+\(\Q(\zeta_{6d})\), respectively.  The present algorithm is a
+separate effective supplement, retaining those stronger closed formulas.
+Together the two chapters determine every rational shift of the stated
+reciprocal-conic family, with the distinction between closed and
+algorithmic arithmetic made explicit.  No historical-priority claim
+is made for the classical Kummer or factorization methods.
+
+\paragraph{Acknowledgement.}
+Support of the Morningside Center of Mathematics, Chinese Academy
+of Sciences, is gratefully acknowledged.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Companion}
+\emph{Joint Galois groups on the factored Krawtchouk conic},
+companion research chapter, 14 December 2026.  The present supplement
+uses the same Atlas record and parameter normalization.
+
+\bibitem{Trager}
+B. M. Trager, \emph{Algebraic factoring and rational function integration},
+Proceedings of the 1976 ACM Symposium on Symbolic and Algebraic
+Computation, 219--226.
+\url{https://doi.org/10.1145/800205.806338}.
+
+\bibitem{HPST}
+F. H\"ormann, A. Perucca, P. Sgobba, and S. Tronto,
+\emph{Explicit Kummer theory for quadratic fields},
+JP Journal of Algebra, Number Theory and Applications \textbf{50}(2)
+(2021), 151--178, especially Remark 4.
+\url{https://doi.org/10.17654/NT050020151};
+\url{https://orbilu.uni.lu/handle/10993/42266}.
+
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10 (2022),
+Theorem 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\end{thebibliography}
+\end{document}

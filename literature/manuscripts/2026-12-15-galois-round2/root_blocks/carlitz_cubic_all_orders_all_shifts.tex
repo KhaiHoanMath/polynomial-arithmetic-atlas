@@ -1,0 +1,820 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{3em}
+\title{Every cubic residual at every primitive root of unity\\
+\large Complete joint Carlitz groups for all shifts and coordinate powers}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every primitive root $q$ of order $\ell\ge4$, we determine the
+complete joint splitting group of
+$U_{m\ell+3}(AX^d+B;Dt^s,q)$, with all $m,d,s\ge1$,
+all $A,D\ne0$, and every shift $B$.
+Both irreducible factors, all splitting-field intersections, exact
+constant fields, and every arithmetic permutation are specified.
+The main separation lemma excludes every cubic discriminant root
+from the unit circle. Reciprocal pairing and three small exact
+certificates then settle all generic shifts. A normal-closure argument
+at private inertia points settles every root-of-unity shift, including
+parameter powers. The individual cubic and full-block proofs are
+reproduced, so the result has no unproved component-group premise.
+No historical-priority claim is made.
+\end{abstract}\tableofcontents
+
+\section{The complete classification}
+The standard monic recurrence \cite[Section 3.24]{KS} is
+\[
+ U_0=1,\quad U_1=Y-a-1,\quad
+ U_{r+1}=(Y-(a+1)q^r)U_r+a q^{r-1}(1-q^r)U_{r-1}.
+\]
+Fix $q$ primitive of order $\ell\ge4$, $A,D\in\C^\times$,
+$B\in\C$, and $d,s\ge1$. Put $Y=AX^d+B$, $a=Dt^s$, and
+\[
+ F=Y^\ell-a^\ell-1,\qquad R=U_3(Y;a,q).
+\]
+Write $W_{3,d}=C_d^3\rtimes S_3$,
+$\mathcal W_{\ell,d}=C_d^\ell\rtimes C_\ell$, and
+$H_{r,d}(h)=\{v\in C_d^r:\sum v_i=0\pmod h\}$.
+Set
+\[
+ h_\ell=\gcd(d,s\ell),\quad h_3=\gcd(d,3s),\quad
+ e=\gcd(\ell,3),\quad g=\gcd(d,se),\quad
+ L=\ell/e,\quad M=3/e.
+\]
+Choose integers $u,v$ with $uL+vM=1$ and put
+\begin{equation}\label{eq:C}
+ C=(-1)^{u(\ell-1)}q^{3v}(D/A)^e.
+\end{equation}
+\begin{theorem}[Every order, shift, and power]\label{thm:main}
+For every $m\ge1$,
+\begin{equation}\label{eq:factorization}
+                   U_{m\ell+3}(AX^d+B;Dt^s,q)=F^mR.
+\end{equation}
+The factors $F,R$ are distinct and geometrically irreducible, of
+degrees $\ell d,3d$. Each is separable. If $B\ne1$, their geometric
+splitting fields are linearly disjoint, and the complete joint groups are
+\begin{equation}\label{eq:geotable}
+\begin{array}{c|c|c}
+\text{shift}&\Gal(FR/\C(t))&\text{order}\\\hline
+B=0&C_{\ell d}\times W_{3,d}&6\ell d^4\\
+B\ne0,\ B^\ell\ne1&\mathcal W_{\ell,d}\times W_{3,d}&6\ell d^{\ell+3}\\
+B^\ell=1,\ B\ne1&(H_{\ell,d}(h_\ell)\rtimes C_\ell)\times W_{3,d}
+ &6\ell d^{\ell+3}/h_\ell.
+\end{array}
+\end{equation}
+At $B=1$, the intersection is the explicit field
+\begin{equation}\label{eq:intersection}
+             \C(t^{1/E}),\qquad E=d/\lcm(h_\ell,h_3),
+\end{equation}
+and the joint geometric order is
+\begin{equation}\label{eq:jointorder}
+                         \boxed{6\ell d^{\ell+2}/g}.
+\end{equation}
+The full geometric group at this last shift is the phase group
+specified below with trivial constant automorphism.
+For type II, replace $q$ with $q^{-1}$ throughout.
+\end{theorem}
+
+Let $k\subseteq\C$ contain $q,A,B,D$. All exact joint constant fields
+are displayed here; $\eta,\lambda$ denote any roots of the indicated
+binomials, which give the same field after adjoining $\zeta_d$.
+\begin{equation}\label{eq:constants}
+\begin{array}{c|c}
+B=0&k(\zeta_{\ell d})\\
+B\ne0,\ B^\ell\ne1&k(\zeta_d)\\
+B^\ell=1,\ B\ne1&k(\zeta_d,\eta),\quad
+ \eta^{h_\ell}=(-1)^{\ell-1}(D/A)^\ell\\
+B=1&k(\zeta_d,\kappa,\lambda),\quad
+ \kappa=\begin{cases}1&\ell\text{ odd},\\\zeta_{2d}&\ell\text{ even},\end{cases}
+ \quad\lambda^g=C.
+\end{array}
+\end{equation}
+The arithmetic order is the displayed geometric order multiplied by
+$[K:k]$, for its displayed exact field $K$.
+For $B\ne0$, label roots by
+$(j,r)\in C_\ell\times C_d$ and
+$(i,r)\in\{1,2,3\}\times C_d$.
+If $\tau(\zeta_d)=\zeta_d^z$, every arithmetic permutation is
+\begin{equation}\label{eq:action}
+ (j,r)\longmapsto(j+b,zr+p_j),\qquad
+ (i,r)\longmapsto(\pi(i),zr+w_i),
+\end{equation}
+where $b\in C_\ell$, $\pi\in S_3$.
+All phases are free in the generic row. At $B^\ell=1$, $B\ne1$,
+the sole condition is
+$\zeta_{h_\ell}^{\sum p_j}=\tau(\eta)/\eta$.
+At $B=1$, write $V=\sum p_j$, $W=\sum w_i$. The complete conditions are
+\begin{equation}\label{eq:characters}
+ \zeta_d^{MV-LW}=\tau(\kappa)/\kappa,
+ \qquad \zeta_g^{uV+vW}=\tau(\lambda)/\lambda.
+\end{equation}
+Every permitted permutation occurs. At $B=0$ use the full affine
+action on $C_{\ell d}$ and the independent residual wreath action,
+with their shared cyclotomic automorphism. These descriptions cover
+$d=1$ and every trivial cyclic factor without exception.
+
+\section{The cubic discriminant avoids the unit circle}
+Let $S=q^2+q+1$ and
+\begin{align}\label{eq:seed}
+ f(Y,a)={}&Y^3-S(a+1)Y^2+S(qa^2+(q+1)a+q)Y\\
+ &-q(a+1)(q^2a^2+(q+1)a+q^2).\notag
+\end{align}
+Write $\Delta(a)=\disc_Y f$ and $N_B(a)=f(B,a)$.
+The fully reproduced individual proof in Section~\ref{sec:individual}
+shows that $\Delta$ has six distinct nonzero roots and that
+the cubic seed group is $S_3$. It also proves the complete individual
+groups used here.
+
+\begin{lemma}[Universal unit-circle separation]\label{lem:circle}
+No root of $\Delta$ has absolute value one. On any other circle
+centered at zero, at most three roots of $\Delta$ occur.
+\end{lemma}
+\begin{proof}
+The discriminant is reciprocal: $\Delta(a)=a^6\Delta(a^{-1})$.
+Writing $w=a+a^{-1}$, one has
+$\Delta(a)=(q-1)^3a^3\mathcal C(w,q)$, where
+\begin{align*}
+\mathcal C={}&q^7(w^3+4w^2+5w+2)
+ +q^6(-w^3+2w^2+13w+14)\\
+&+q^5(-2w^3-4w^2+11w+34)
+ +q^4(2w^3-6w^2-11w+42)\\
+&+q^3(w^3-2w^2-12w+20)
+ +q^2(-w^3+4w^2-2w-4)\\
+&+q(2w^2-3w-2)-w+2.
+\end{align*}
+If $|a|=1$, then $w$ is real. Since $\overline q=q^{-1}$,
+both $\mathcal C(w,q)$ and $q^7\mathcal C(w,q^{-1})$ vanish.
+Their resultant in $w$ is
+\begin{equation}\label{eq:circle-resultant}
+ 4(q-1)^9(q+1)^5(q^2+q+1)^7\mathcal H(q),
+\end{equation}
+where
+\begin{align*}
+\mathcal H(q)={}&9(q^{14}+1)+10(q^{13}+q)+123(q^{12}+q^2)
+ +613(q^{11}+q^3)\\
+&+1409(q^{10}+q^4)+5690(q^9+q^5)
+ +17499(q^8+q^6)+25470q^7.
+\end{align*}
+This degree-fourteen polynomial has no cyclotomic factor.
+For a completely finite certificate, a cyclotomic divisor $\Phi_n$
+would require $\varphi(n)\le14$. The elementary bound
+$\varphi(n)^2\ge n/2$ bounds $n$ by $392$.
+Indeed each odd prime-power factor contributes
+$p^{r-2}(p-1)^2\ge1$ to $\varphi(n)^2/n$, and the factor at two
+contributes at least $1/2$.
+The complete list of eligible $n$, and a prime $p$ and nonzero
+$\operatorname{Res}(\mathcal H,\Phi_n)\bmod p$, is
+\begin{equation}\label{eq:cyclotomic-certificate}
+\begin{array}{c|l|c}
+p&n&\text{resultant residue}\\\hline
+2&7,9,11,13,14,15,18,21,22,26,28,30,36,42&1\\
+5&1,3,4,5,8,10,20&1\\
+5&2,12,16,24&4\\
+7&6&1.
+\end{array}
+\end{equation}
+Thus \eqref{eq:circle-resultant} never vanishes at the present $q$,
+proving the first assertion. Reciprocity pairs every nonunit root
+with its inverse, on a different circle. Since there are only six
+roots, no such circle contains more than three.
+\end{proof}
+
+\section{Private branch points for every shift}
+A branch point is called private to one splitting field if the other
+splitting field is unramified there. In any common Galois quotient,
+its inertia subgroup must vanish. Since the kernel of a quotient is
+normal, the whole normal closure of that inertia vanishes.
+We apply this elementary observation over $\C$ throughout.
+
+\subsection{A private radical branch for every generic shift}
+Suppose $B\ne0$ and $B^\ell\ne1$. The full block has simple private
+radical zeros over the $\ell$ roots of
+$a^\ell=B^\ell-1$, and cyclic seed branches at $a^\ell=-1$.
+The residual can ramify only at zeros of $\Delta N_B$ and at infinity.
+The first set of $\ell$ full-block points lies on one circle.
+By Lemma~\ref{lem:circle}, at most three can be discriminant zeros;
+at most three more can be norm zeros. Thus a private radical point
+exists whenever $\ell\ge7$.
+
+For $\ell=4,5,6$, the following finite identities give a uniform
+certificate for every complex $B$. Write
+\[
+ \Delta(a)N_B(a)\equiv\sum_{j=0}^{\ell-1}R_j(B,q)a^j
+               \pmod{a^\ell-B^\ell+1}.
+\]
+If every full radical branch were a residual branch, all $R_j$ would
+vanish. But $R_0$ and $R_3$ have no common zero at the primitive roots
+under consideration. Here are exact modular certificates. In each
+row specialize $q\mapsto q_0$ modulo $p$; the indicated $q_0$ has
+order $\ell$. Put $P=R_0$, $Q=R_3$ after this specialization.
+\begin{align*}
+\ell=4,\ p=5,\ q_0=2:\qquad
+P={}&-B^9+B^8+2B^6+B^5+2B^4+B^3+B^2-B-1,\\
+Q={}&-2B^6+B^5+B^4-B^3-B^2-1,\\
+U={}&B^5+B^4+2B^3-B+2,\\
+V={}&2B^8+B^7+B^6+2B^5+2B^4-2B^3+B^2-B+2;\\[2mm]
+\ell=5,\ p=11,\ q_0=3:\qquad
+P={}&5B^8-4B^6+2B^5+4B^3+4B^2+3B-3,\\
+Q={}&-B^6-2B^5+B^3-3B^2-3B-4,\\
+U={}&5B^5-2B^3+5B^2+5B-2,\\
+V={}&3B^7+5B^6+4B^5-3B^4+2B^3-5B^2+4;\\[2mm]
+\ell=6,\ p=7,\ q_0=3:\qquad
+P={}&-3B^9-3B^8+2B^7+B^6+3,\\
+Q={}&-3B^6-3B^3-3B^2+2B-3,\\
+U={}&2B^5+2B^4-2B^3+2,\\
+V={}&-2B^8+3B^7-B^6-B^5+3B^4+B^3-3B^2-2B-3.
+\end{align*}
+In every row $UP+VQ=1\pmod p$; the resultants are respectively
+$1,5,3\pmod p$. The degrees of $P,Q$ are respectively $(9,6)$,
+$(8,6)$, and $(9,6)$, equal to their characteristic-zero degrees.
+If the characteristic-zero resultant vanished at a primitive
+$\ell$th root, the integer polynomial defining it would be divisible
+by $\Phi_\ell$ and its reduction would vanish at $q_0$.
+These certificates contradict that conclusion. Consequently a private
+radical branch exists in every case.
+
+The full seed points $a^\ell=-1$ lie on the unit circle and therefore
+never meet the residual discriminant. At most three are norm zeros;
+since $\ell\ge4$, at least one full seed branch is private.
+
+\subsection{Normal closure at a root-of-unity shift}
+Here assume $B^\ell=1$ and put $N=s\ell$, so the full seed is
+$z^\ell=1+D^\ell t^N$ after scaling $z$ by $B$.
+Its complete geometric group, proved in Section~\ref{sec:full}, is
+\[
+ J_N=\{(v,b)\in C_d^\ell\rtimes C_\ell:
+                         \sum v_j=0\pmod{\gcd(d,N)}\}.
+\]
+In the unpowered variable $w=D^\ell t^N$, a radical inertia at
+$w=0$ can be labeled $a_0=(e_0,0)$ and the seed inertia at $w=-1$
+can be labeled $g_0=(0,1)$.
+The lifted seed inertias above $w=-1$ have generators
+\begin{equation}\label{eq:seed-inertias}
+ t_k=a_0^k g_0a_0^{-k},\qquad k=0,\ldots,N-1.
+\end{equation}
+This is the usual path lifting for $w=D^\ell t^N$: a loop about zero
+changes the lifted sheet by one, and conjugates a fixed loop about
+$-1$ accordingly. Although $a_0$ need not belong to $J_N$, its
+$N$th power does. Thus the same formula, modulo conjugation in
+$J_N$, is valid for every integer index $k$.
+
+\begin{lemma}[Two private seed points]\label{lem:private-pair}
+Suppose the private seed indices contain two residue classes modulo
+$\ell$ whose difference $c$ is coprime to $\ell$.
+Any common quotient of $J_N$ kills the full augmentation subgroup
+$V_0=\{v:\sum v_j=0\pmod d\}$ and the cyclic top.
+It is consequently a quotient of the cyclic norm field
+$\C(t^{1/r})$, where $r=d/\gcd(d,N)$.
+\end{lemma}
+\begin{proof}
+Privacy of an $a$-branch point persists at all its $s$ lifts, so all
+indices in each stated residue class modulo $\ell$ are private,
+allowing the conjugacy convention following \eqref{eq:seed-inertias}.
+Replace $c$ by $c+\ell n$ so it is coprime to $d$.
+This is possible prime by prime: for primes dividing $\ell$ there
+is no obstruction, and for the remaining primes one avoids one
+residue class of $n$; the Chinese remainder theorem combines them.
+The quotient kernel therefore contains two $t_k$ whose index
+difference is invertible modulo $d$.
+Their quotient is that invertible multiple of $e_0-\rho e_0$,
+up to rotation, where $\rho$ is the cyclic coordinate permutation.
+Conjugating by rotations gives every adjacent coordinate difference,
+which generate $V_0$.
+Modulo $V_0$, the group is
+$C_{d/\gcd(d,N)}\times C_\ell$, with coordinates the phase sum
+and the cyclic top. Every $t_k$ maps to the top generator, so that
+factor is killed as well. The remaining sum quotient is precisely
+the product-radical field: its norm is a nonzero constant times $t^N$,
+whose $d$th radical generates $\C(t^{1/r})$.
+\end{proof}
+
+For $\ell\ge7$, at most three of the $\ell$ seed points can be norm
+zeros; none is a discriminant zero. Thus more than half are private,
+and there are adjacent private indices. For $\ell=5$, at least two
+are private, and every nonzero difference is coprime to five.
+For $\ell=4,6$, every seed point is private, by the following
+complete norm-resultant tables. Each entry is
+$\operatorname{Res}_a(N_{q^j}(a),a^\ell+1)$.
+\[
+\begin{array}{c|rrrr}
+\ell=4, q=i&j=0&j=1&j=2&j=3\\\hline
+ &1&-3&-79-16i&477-80i
+\end{array}
+\]
+For $q=-i$ take complex conjugates. At primitive sixth roots,
+$q^2-q+1=0$, and the six entries, in order $j=0,\ldots,5$, are
+\[
+ 1,\quad65,\quad528q-1775,\quad20352q-5683,\quad
+ 75325-21696q,\quad-912q-1603.
+\]
+They are all nonzero. Thus Lemma~\ref{lem:private-pair} applies to
+every root-of-unity shift and every parameter power.
+
+\section{All intersections and exact arithmetic constants}
+\subsection{Disjointness away from the common norm shift}
+For $B=0$, the full factor is cyclic of degree $\ell d$.
+A private full seed point exists by the preceding argument, and its
+inertia generates that whole cyclic group. Hence the intersection
+with the residual splitting field is trivial.
+
+If $B\ne0$ and $B^\ell\ne1$, a private radical inertia is a coordinate
+generator of $C_d^\ell$. Its conjugates kill this whole kernel in
+any common quotient. A private full seed inertia then kills the
+remaining cyclic top. These points are nonzero in the $a$-line,
+so their ramification and privacy persist under $a=Dt^s$.
+The component groups are unchanged by this power substitution,
+as proved in the reproduced individual classifications.
+
+Suppose $B^\ell=1$, $B\ne1$. Lemma~\ref{lem:private-pair} confines
+the intersection to a cyclic parameter field branched only at zero
+and infinity. Such a nontrivial field cannot occur in the residual
+splitting field. To see this directly, $N_B$ has a nonzero simple
+zero, and some discriminant zero has nonzero norm.
+For $B\notin\{1,q,q^2\}$ the former assertion follows from
+$N_B(0)\ne0$ and the simple-root calculation in the individual proof.
+For $B=q,q^2$ the explicit formulas in that proof give the assertion.
+The latter assertion follows from six distinct discriminant zeros
+versus norm degree three. The corresponding inertia images in the
+abelianization $C_d\times C_2$ of $W_{3,d}$ have phase sum one,
+and pure transposition sign, respectively. This remains true if the
+simple norm zero itself is a seed branch: the product-radical norm
+has a simple zero. Any cyclic quotient unramified at every nonzero
+finite point kills both images and is trivial. The same argument
+works after every parameter power. This proves all $B\ne1$ rows.
+
+\subsection{The complete intersection at \texorpdfstring{$B=1$}{B=1}}
+Now $N_1(a)=-q^3a^3$. Every full seed point is private, and
+Lemma~\ref{lem:private-pair} confines the intersection to a cyclic
+parameter field. The largest such subfields of the components are
+\[
+          \C(t^{h_\ell/d}),\qquad
+          \C(t^{h_3/d}),
+\]
+For clarity, these degrees can also be proved without relying on
+the group labels. The product radicals explicitly give these fields.
+At zero the respective inertia orders are exactly $d/h_\ell$ and
+$d/h_3$; a cyclic parameter subfield is totally ramified there,
+so its degree cannot be larger. A finite cyclic cover of the projective
+line branched only at zero and infinity is a power cover, by
+Riemann--Hurwitz or the elementary two-point Kummer description.
+The intersection therefore has degree
+$\gcd(d/h_\ell,d/h_3)=d/\lcm(h_\ell,h_3)$ and is
+\eqref{eq:intersection}. Since
+$\gcd(h_\ell,h_3)=\gcd(d,s\gcd(\ell,3))=g$,
+the component orders give \eqref{eq:jointorder}.
+
+\subsection{Arithmetic gluing of the two norm radicals}
+At $B=1$, let $P$ and $Q$ denote the products of selected full and
+residual radical representatives. They satisfy
+\begin{equation}\label{eq:two-norms}
+ P^d=(-1)^{\ell-1}(D/A)^\ell t^{s\ell},\qquad
+ Q^d=q^3(D/A)^3t^{3s}.
+\end{equation}
+Because $L,M$ are coprime, changing the selected radicals lets us
+normalize
+\begin{equation}\label{eq:normalization}
+ \kappa=P^M/Q^L=
+ \begin{cases}1&\ell\text{ odd},\\\zeta_{2d}&\ell\text{ even}.
+ \end{cases}
+\end{equation}
+Indeed the $d$th power of this ratio is $(-1)^{\ell-1}$, and the
+phase adjustments give every $d$th root of unity.
+Put $\Theta=P^uQ^v$. The determinant-one relations give
+\begin{equation}\label{eq:theta}
+ \Theta^d=Ct^{se},\qquad
+ P=\kappa^v\Theta^L,\quad Q=\kappa^{-u}\Theta^M.
+\end{equation}
+Thus $\lambda=\Theta^{d/g}t^{-se/g}$ is a constant with $\lambda^g=C$,
+and the displayed field $K$ is contained in the joint splitting field.
+It contains both individual constant fields as well: since
+$h_\ell\mid gL$ and $h_3\mid gM$, their normalized product constants
+are integral powers of $\lambda$ times integral powers of $\kappa$.
+
+Every arithmetic automorphism must obey \eqref{eq:characters}.
+For each automorphism $\tau$ of the displayed constants, write its
+two characters as $a_\tau\pmod d$, $b_\tau\pmod g$.
+The change of coordinates
+\[
+             (V,W)\longmapsto(MV-LW,\ uV+vW)
+\]
+has determinant one modulo $d$. Therefore there are exactly $d/g$
+sum pairs with first coordinate $a_\tau$ and second coordinate
+congruent to $b_\tau$ modulo $g$. The within-block phase choices
+contribute $d^{\ell-1}d^2$, and the top permutations contribute
+$6\ell$. Hence the permitted permutations number exactly
+$6\ell d^{\ell+2}/g$ per automorphism of $K$.
+The already proved geometric order and the visible constant field
+attain this bound. This proves that $K$ is the full constant field
+and that every permitted permutation occurs.
+For $B\ne1$, the same count, with independent geometric factors
+and their displayed individual norm constraints, proves exactness
+of every other constant-field row and arithmetic action.
+
+\section{The complete individual full-block proof}\label{sec:full}
+The following elementary proof is retained from the preceding quadratic-residual chapter, with its full generality.
+
+\begin{lemma}[Shifted full block]\label{lem:full}
+The polynomial $(AX^d+B)^\ell-1-Et^N$, with $\ell\ge2$ and $E\ne0$,
+is geometrically irreducible. Its groups are $C_{\ell d}$ if $B=0$,
+$\mathcal W_{\ell,d}$ if $B\ne0$, $B^\ell\ne1$, and
+$H_{\ell,d}(h)\rtimes C_\ell$ if $B^\ell=1$, where $h=\gcd(d,N)$.
+The corresponding exact constants are
+$k(\zeta_{\ell d})$, $k(\zeta_d,\zeta_\ell)$, and
+$k(\zeta_d,\zeta_\ell,\eta)$ with
+$\eta^h=(-1)^{\ell-1}E/A^\ell$.
+In the last case the sole phase constraint is
+$\zeta_h^{\sum v_j}=\tau(\eta)/\eta$.
+\end{lemma}
+\begin{proof}
+Put $z^\ell=1+Et^N$; simple zeros of the right-hand side make this
+a cyclic degree-$\ell$ cover. The case $B=0$ is itself a degree-$\ell d$
+binomial with simple zeros, giving the first group.
+For $B\ne0$, use radicands $f_j=(\zeta_\ell^jz-B)/A$.
+If $B^\ell\ne1$, their zeros lie over nonzero simple roots of
+$Et^N=B^\ell-1$, at unramified places of the $z$-cover, and are
+private. The radical kernel therefore has degree $d^\ell$ and fills
+the entire wreath upper bound.
+
+If $B^\ell=1$, first work over $\C(z)$. The field generated by
+all $f_j^{1/d}$ has group $C_d^\ell$, since the $f_j$ have distinct
+simple zeros on the $z$-line. The extension obtained by adjoining $t$,
+with $t^N=(z^\ell-1)/E$, is cyclic of degree $N$. Its intersection
+with the radical field has degree at most $h$, because its group is
+cyclic and a quotient of a group of exponent $d$. The identity
+\begin{equation}\label{eq:fullnorm}
+ \prod_j f_j=\frac{(-1)^{\ell-1}(z^\ell-1)}{A^\ell}
+           =\frac{(-1)^{\ell-1}E}{A^\ell}t^N
+\end{equation}
+puts the unique degree-$h$ subextension in the radical field.
+Thus the intersection degree is exactly $h$ and the full geometric
+degree is $\ell d^\ell/h$. Normalize the radical product $P$ by
+$P^{d/h}=\eta t^{N/h}$. Its phase condition gives an upper bound of
+exactly this size, with arbitrary cyclic block permutation, proving
+the asserted group. The sum-constrained kernel projects onto every
+coordinate: one coordinate can always be balanced in another.
+Consequently the action on the $\ell d$ roots is transitive.
+
+Ratios of roots exhibit the displayed roots of unity. In the final
+case the normalized product also exhibits $\eta$ as a constant.
+Every arithmetic permutation satisfies the indicated semilinear action
+and product equation. Their number is the geometric degree times the
+degree of the listed constant field. The geometric lower bound and
+these visible constants attain that upper bound. This proves the exact
+constant fields and sufficiency of the phase equations in all cases.
+\end{proof}
+
+
+\section{The complete individual cubic proof}\label{sec:individual}
+Here $q$ remains any primitive root of order
+$\ell\ge4$. Put $S=q^2+q+1$. The cubic from the recurrence is
+\begin{align}\label{eq:cubic}
+ U_3(Y;a,q)={}&Y^3-S(a+1)Y^2
+ +S\bigl(qa^2+(q+1)a+q\bigr)Y\\
+ &-q(a+1)\bigl(q^2a^2+(q+1)a+q^2\bigr).\notag
+\end{align}
+\begin{theorem}[Every shifted cubic residual at every primitive order]
+\label{thm:individual}
+For all $A,D\ne0$, $B\in\C$, and $d,s\ge1$, the polynomial
+$U_3(AX^d+B;Dt^s,q)$ is geometrically irreducible. Its group is
+$W_{3,d}$ if $B\ne1$, and
+$H_{3,d}(h)\rtimes S_3$ if $B=1$, where $h=\gcd(d,3s)$.
+The exact constants are $k(\zeta_d)$ in the first case, and
+$k(\zeta_d,\eta)$ with $\eta^h=(qD/A)^3$ in the second.
+Its arithmetic action is the semilinear wreath action,
+with sole extra condition $\zeta_h^{\sum w_i}=\tau(\eta)/\eta$
+when $B=1$.
+\end{theorem}
+
+\subsection{The cubic seed and its six simple branch values}
+The Newton form of \eqref{eq:cubic} is
+\begin{equation}\label{eq:newton}
+ -q^3a^3+qS(Y-1)a^2-S(Y-1)(Y-q)a
+                         +(Y-1)(Y-q)(Y-q^2).
+\end{equation}
+As a polynomial in $a$ it is Eisenstein at $Y-1$. Its leading
+coefficient is constant and its constant coefficient has exactly one
+factor $Y-1$, because $1,q,q^2$ are distinct. Gauss's lemma proves
+irreducibility in $Y$ over $\C(a)$.
+Let $\Delta(a)=\disc_Y U_3$. Its degree is six, with leading
+coefficient $q^2(q-1)^6(q+1)^2$. A direct discriminant identity is
+\begin{align}\label{eq:discriminantdiscriminant}
+ \disc_a\Delta={}&4096q^9(q-1)^{42}(q+1)^6S^9\\
+ &\cdot(q^3+6q^2+3q-1)^6
+       (9q^4+10q^3+6q^2+3q-1).\notag
+\end{align}
+The last cubic and quartic are irreducible over $\Q$: modulo two
+they become $q^3+q+1$ and $q^4+q+1$, respectively, both irreducible.
+An irreducible cubic cannot be the minimal polynomial of a root of
+unity. The quartic cannot be a scalar multiple of a cyclotomic
+polynomial, since its leading coefficient is nine and its constant
+coefficient is $-1$. Thus neither vanishes at the present $q$.
+Every factor in \eqref{eq:discriminantdiscriminant} is nonzero.
+Hence $\Delta$ has six simple roots. They are nonzero, because at
+$a=0$ the seed roots are $1,q,q^2$.
+The irreducible cubic has nonsquare discriminant, so its group is $S_3$.
+The seed is unramified at infinity, with distinct slopes $Y/a=1,q,q^2$.
+
+\subsection{Every shift other than one has independent radicals}
+Put $N_B(a)=U_3(B;a,q)$. As a cubic in $a$, write it as
+$c_3a^3+c_2a^2+c_1a+c_0$, where $c_3=-q^3$.
+A triple root requires both $c_2^2-3c_3c_1=0$ and
+$c_2^3-27c_3^2c_0=0$. Direct expansion gives
+\begin{equation}\label{eq:triple}
+ c_2^2-3c_3c_1=q^2(B-1)(q-1)S\bigl(B(q-1)+2q+1\bigr).
+\end{equation}
+Apart from $B=1$, the only candidate is
+$B_T=-(2q+1)/(q-1)$. At that value,
+\begin{equation}\label{eq:tripledefect}
+ c_2^3-27c_3^2c_0=27q^6(2q+1)S\ne0.
+\end{equation}
+Thus $N_B$ has a simple zero for every $B\ne1$.
+
+Let $L$ be the seed splitting field and set $\alpha_i=(Y_i-B)/A$.
+For an odd prime $p$, choose a simple norm zero $a_0$.
+If it is unramified in the seed, its conjugate places give private
+valuation-one zeros. If it is a seed branch where the two coalescing
+roots equal $B$, the valuations are $(1,1,0)$ and all their permutations.
+If instead $B$ is the third, unramified spectral root, its shifted
+radicand has valuation two in $L$, and the other two are units.
+Each of these cases forces every exponent in a $p$th-power relation
+to vanish: private valuations one or two suffice, and the paired case
+gives $e_i+e_j=0$ for all pairs, forcing zero when $p$ is odd.
+The prime two requires the following separate argument.
+
+\begin{lemma}[No rational quadratic twist of a shifted cubic root]
+\label{lem:twist}
+In the cubic root field $E=\C(a,Y)$, there are no
+$h\in\C(a)^\times$ and $w\in E$ with
+$(Y-B)/A=h(a)w^2$, for any $B$.
+\end{lemma}
+\begin{proof}
+The projective plane cubic defined by \eqref{eq:cubic} is smooth.
+A singular affine point would make a multiple discriminant zero;
+the discriminant is squarefree. At infinity, the distinct leading
+slopes give three smooth points. Thus this is a genus-one curve,
+and the space of functions with at most simple poles at its three
+infinite points has dimension three, by Riemann--Roch \cite{RR}. The functions
+$1,a,Y$ are independent members and hence form a basis.
+
+Normalize $h$ modulo squares to a squarefree polynomial. Taking the
+norm of the asserted identity shows that $h$ has the square class of
+$N_B$, a degree-three polynomial. Its degree is therefore one or
+three. At any finite place $P$ above $a_0$, with ramification index
+$e_P$, the function $Y-B$ is integral. If $h(a_0)=0$, then
+$v_P(w)\ge-e_P/2>-e_P$; otherwise $w$ is integral.
+These inequalities make $\operatorname{Tr}_{E/\C(a)}w$ regular
+at $a_0$. To see this locally, write the base parameter as a unit
+times a local parameter to power $e_P$: the trace of a negative
+power of order strictly smaller than $e_P$ vanishes when summing
+the conjugates. Thus the trace has no finite poles.
+
+If $\deg h=3$, the three expansions at infinity have
+$w_i=c_i/a+O(a^{-2})$, where, up to a common nonzero constant,
+$c_i$ are signed square roots of $1,q,q^2$.
+Their sum is nonzero. Indeed, three complex numbers of absolute value
+one summing to zero form an equilateral triple; the square of the
+ratio of the first two would then force $q^3=1$, excluded here.
+The trace is therefore a nonzero rational function vanishing at
+infinity and with no finite poles, an impossibility.
+
+If $\deg h=1$, the function $hw$ is regular at every finite place
+and has at most simple poles at infinity. Hence $hw=c_0+c_1a+c_2Y$.
+The identity $(hw)^2=h(a)(Y-B)/A$ would give a polynomial relation
+of degree two on an irreducible plane cubic. It cannot be identically
+zero, because the two distinct linear factors $h(a)$ and $Y-B$
+have a product that is not a polynomial square. This contradiction
+proves the lemma.
+\end{proof}
+
+The quadratic Kummer relation space in $\mathbb F_2^3$ is stable under
+$S_3$. The simple poles of all three $\alpha_i$ at infinity force
+it into the augmentation plane $\sum e_i=0$. This plane is irreducible
+as an $S_3$-module over $\mathbb F_2$: its three nonzero vectors are
+permuted transitively. A nonzero relation space would therefore be
+the whole plane, making the radical kernel its annihilator, the
+central diagonal $C_2$.
+
+This central extension of $S_3$ splits. There is a seed branch with
+nonzero norm, since six distinct discriminant zeros cannot all be norm
+zeros of a cubic; its inertia is an involution lifting a transposition.
+Choose a lift of a three-cycle, and multiply by the central involution
+if necessary to give it order three. Conjugation by the chosen
+transposition lift inverts it: the other possible central twist would
+have order six. These elements give an $S_3$ complement.
+If necessary, twist that complement by the sign character so its
+root-stabilizer fixes the chosen radical $\sqrt{\alpha_1}$.
+The quadratic field fixed by the complement is $\C(a)(\sqrt h)$.
+Then $\sqrt{\alpha_1}/\sqrt h$ is fixed by the central involution
+and by the seed-root stabilizer, and hence belongs to $E$.
+This contradicts Lemma~\ref{lem:twist}. Thus no quadratic relation
+exists, for any $B$.
+
+For $B\ne1$ this proves independence for every prime exponent.
+For a relation modulo $p^r$, reduction modulo $p$ makes all exponents
+divisible by $p$; divide them and absorb the constant root of unity
+into a $p^{r-1}$th power. Induction and the prime factorization of $d$
+give independence modulo $d$. Kummer theory \cite{Milne} yields
+radical degree $d^3$, and the complete group is $C_d\wr S_3$.
+
+\subsection{The norm-cube shift \texorpdfstring{$B=1$}{B=1}}
+Here $N_1(a)=-q^3a^3$, so
+\begin{equation}\label{eq:cubicnorm}
+                   \prod_i\alpha_i=(qa/A)^3.
+\end{equation}
+Each shifted root has a private zero of order three above $a=0$;
+the seed is unramified there. At every place over infinity, all
+$\alpha_i$ have a simple pole. In particular each individual radical
+has full degree $d$.
+
+First take $d=3$. The radical kernel is an $S_3$-stable subspace of
+the augmentation plane $\{v\in\mathbb F_3^3:\sum v_i=0\}$.
+It contains the diagonal line, by the simultaneous simple poles at
+infinity. Suppose it were only that line. It would be central in the
+whole group. Every finite inertia group has order two: the six
+discriminant zeros have transposition inertia and nonzero radicands,
+while at $a=0$ the zero orders are three and the cubic radicals split
+locally. There are no other finite branch points.
+
+Choose two finite inertia involutions $x,y$ with distinct transposition
+images. Such images exist because the seed has group $S_3$ and is
+unramified at infinity. Then $(xy)^3$ lies in the central kernel.
+Conjugation by $x$ inverts it, so its odd order makes $(xy)^3=1$.
+Thus $x,y$ generate an $S_3$ complement and the whole group is
+$C_3\times S_3$. Each transposition coset has a unique involution,
+so all finite inertia lies in this complement. Its quotient $C_3$
+would give a cover branched only at infinity. Riemann--Hurwitz excludes
+such a nontrivial cover: degree $e>1$ would give
+$2g_X-2\le-2e+(e-1)<-2$ \cite{RH}.
+The contradiction proves that the cubic radical kernel is the full
+augmentation plane, of order nine.
+
+For arbitrary $d$, the private order-three zeros force
+$d\mid3e_i$ in every Kummer relation. If $3\nmid d$, no relation
+exists. If $d=3r$, write $e_i=ru_i$; such a relation is equivalent
+to $\prod\alpha_i^{u_i}$ being a cube, since every required constant
+root of unity is a cube in $\C$. The preceding argument says precisely
+that the cubic relation module is the diagonal line. Hence the general
+relation module has order three and is generated by
+$(d/3,d/3,d/3)$. The kernel degree is $d^3/\gcd(d,3)$, with its
+sole constraint on the phase sum. This central-inertia method is
+adapted from the earlier zero-shift cubic theorem \cite{CubicPrior};
+all details for the present different shift are given above.
+
+\subsection{Every parameter power and the individual constants}
+The seed field is unramified at $a=0$, so it is disjoint from
+$a=Dt^s$ and retains its $S_3$ group. If $B\notin\{1,q,q^2\}$,
+all shifted roots at zero are nonzero; the entire radical field is
+unramified there and is also disjoint from the power cover.
+For $B=q$, the norm is a nonzero constant times
+$a^2(a-a_1)$, where $a_1=(q^3-1)/q^2\ne0$.
+For $B=q^2$, it is $a$ times a quadratic with nonzero constant
+coefficient, whose discriminant is
+\begin{equation}\label{eq:q2disc}
+ q^2(q-1)^2(q+1)S(q^3-2q^2+2q+1)\ne0.
+\end{equation}
+The last cubic is irreducible modulo three (none of $0,1,-1$ is
+a root), so it has no root of unity. Thus both shifts have a nonzero
+simple norm zero. There is also a nonzero discriminant zero with
+nonzero norm, since the discriminant has six distinct zeros and the
+norm has degree three. Its inertia is a transposition with phase sum
+zero, while inertia at a simple norm zero has phase sum one, whether
+or not that point also branches in the seed. These generate the
+abelianization $C_d\times C_2$ of $C_d\wr S_3$.
+A cyclic common quotient with the power cover kills every nonzero
+finite inertia, and is therefore trivial. This preserves the group
+at $B=q,q^2$ as well.
+
+At $B=1$, put $r=d/\gcd(d,3)$. Over the seed field, the radical
+extension has inertia order $r$ at a place above $a=0$ where one
+radicand has zero order three. The cyclic degree-$s$ power cover is
+totally ramified there, so their intersection degree is at most
+$\gcd(s,r)$. The norm \eqref{eq:cubicnorm} puts $a^{1/r}$ in the
+radical field, up to constants and a Bezout combination with $a$;
+this attains the upper bound. The new radical degree is
+\[
+ \frac{d^3}{\gcd(d,3)\gcd(s,d/\gcd(d,3))}
+                  =\frac{d^3}{\gcd(d,3s)}.
+\]
+Normalize the product by
+$ (\prod_i\gamma_i)^{d/h}=\eta t^{3s/h}$ with
+$\eta^h=(qD/A)^3$. The permitted phases and all seed permutations
+number exactly the proved geometric degree. The kernel projects onto
+every coordinate, proving transitivity and hence irreducibility.
+Root ratios exhibit $\zeta_d$, and the product exhibits $\eta$.
+Counting the permitted semilinear permutations for each automorphism
+of these visible constants gives a matching arithmetic upper bound.
+This proves Theorem~\ref{thm:individual} completely.
+
+
+\section{Factorization, examples, and the completed scope}
+The recurrence gives the polynomial Newton expansion
+\[
+ U_n(Y;a,q)=\sum_{j=0}^n\genfrac{[}{]}{0pt}{}{n}{j}_q(-a)^{n-j}
+ q^{\binom{n-j}{2}}\prod_{r=0}^{j-1}(Y-q^r).
+\]
+It follows by induction from the Gaussian-binomial recurrence; since
+the Gaussian coefficients are polynomials, it specializes at roots
+of unity. At index $\ell$, all intermediate coefficients vanish,
+giving $U_\ell=Y^\ell-a^\ell-1$.
+The recurrence is $\ell$-periodic, and its linking coefficient
+vanishes at each multiple of $\ell$. Induction therefore gives
+$U_{m\ell+r}=(Y^\ell-a^\ell-1)^mU_r$ for $0\le r<\ell$,
+including \eqref{eq:factorization}.
+The component groups proved above are transitive, so the factors
+are irreducible. Their degrees differ, since $\ell>3$, and hence
+they are distinct. Characteristic zero proves separability and
+the stated multiplicities. When $m=0$, the reproduced individual
+cubic theorem supplies the complete answer.
+
+For example, at a primitive fifth root choose $u=-1,v=2$.
+Then $e=1$, $g=\gcd(d,s)$, $C=qD/A$, and at $B=1$
+\[
+ K=k(\zeta_d,\lambda),\quad \lambda^g=qD/A,\qquad
+ |G_{\rm geom}|=30d^7/g.
+\]
+The full phase conditions are
+$3V-5W=0\pmod d$ and
+$\zeta_g^{-V+2W}=\tau(\lambda)/\lambda$.
+At a primitive sixth root, take $u=0,v=1$.
+Now $e=3$, $g=\gcd(d,3s)$, $C=-(D/A)^3$, and at $B=1$
+\[
+ K=k(\zeta_{2d},\lambda),\quad \lambda^g=-(D/A)^3,
+ \qquad |G_{\rm geom}|=36d^8/g.
+\]
+The two phase conditions are
+$\zeta_d^{V-2W}=\tau(\zeta_{2d})/\zeta_{2d}$ and
+$\zeta_g^W=\tau(\lambda)/\lambda$.
+At fourth roots, this theorem gives precisely the earlier complete
+chapter. In particular $q=i$, $A=D=B=1$, $d=8$, $s=1$
+has individual constants $\Q(\zeta_8)$ but joint constants
+$\Q(\zeta_{16})$. The geometric group has order $6{,}291{,}456$,
+and its arithmetic group over $\Q(i)(t)$ has order $25{,}165{,}824$.
+
+This completes the residual-three scope for every primitive order
+where it occurs. Together with the preceding residual-two chapter
+and the previously established residual-zero and residual-one
+classifications, all indices are complete at orders three and four.
+No statement here asserts a classification of residual degrees four
+or higher at larger primitive orders.
+
+\section{Verification and attribution}
+The exact verifier \path{verify_carlitz_cubic_all_orders.py} recomputes
+the reciprocal discriminant identity and conjugate resultant,
+enumerates every possible cyclotomic divisor, checks all three
+private-branch B\'ezout identities and both root-shift tables, and
+constructs actual geometric and arithmetic permutation groups in
+selected parameters. It also checks the primitive-step normal
+closures and the determinant-one phase constraints. Its JSON output
+pins this source by SHA-256. These finite calculations supplement
+the uniform proofs and provide reproducible certificates for the
+explicit algebraic identities.
+
+The recurrence and family normalization are classical \cite{KS}.
+Kummer theory, Riemann--Hurwitz, and Riemann--Roch are used in their
+standard forms \cite{Milne,RH,RR}. The full-block and cubic component
+arguments retain and extend established Atlas proofs, with all
+necessary details reproduced here. The all-order separation and
+joint arithmetic calculation were developed in this continuation;
+this statement records the provenance of the present derivation,
+without claiming that no equivalent result occurs in the literature.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and its
+$q$-analogue}, Delft Report 98-17 (1998), Sections 3.24--3.25.
+\url{https://tudelft.roelofkoekoek.nl/askey.html}.
+The earlier version is \url{https://arxiv.org/abs/math/9602214}.
+\bibitem{Milne} J. S. Milne, \emph{Fields and Galois Theory},
+version 5.10 (2022), section on Kummer theory.
+\url{https://www.jmilne.org/math/CourseNotes/ft.html}.
+\bibitem{RH} The Stacks Project, Riemann--Hurwitz, Section 53.12,
+Tag 0C1B. \url{https://stacks.math.columbia.edu/tag/0C1B}.
+\bibitem{RR} The Stacks Project, Riemann--Roch, Lemma 53.5.2,
+Tag 0BS6, and Plane curves, Section 53.9, Tag 0BYA.
+\url{https://stacks.math.columbia.edu/tag/0BS6};
+\url{https://stacks.math.columbia.edu/tag/0BYA}.
+\bibitem{CubicPrior} Polynomial Arithmetic Atlas,
+\emph{Every coordinate power of cubic Al-Salam--Carlitz polynomials},
+13 December 2026, source \path{cubic_carlitz_coordinate_powers.tex}
+in \path{literature/manuscripts/2026-12-13-rounds34/round3/proofs/}.
+\bibitem{BlockPrior} Polynomial Arithmetic Atlas,
+\emph{Complete groups for shifted cyclic root blocks and root-of-unity
+Al-Salam--Carlitz and alternative q-Charlier polynomials},
+13 December 2026, source \path{cyclic_root_blocks.tex} in the same directory.
+\bibitem{QuadContinuation} \emph{Every shifted quadratic residual of
+root-of-unity Carlitz polynomials}, this continuation, 14 December 2026,
+source \path{carlitz_quadratic_residual_all_shifts.tex}.
+\bibitem{FourthContinuation} \emph{Every shifted cubic Carlitz residual
+at a fourth root of unity}, this continuation, 14 December 2026,
+source \path{carlitz_cubic_fourth_root_all_shifts.tex}.
+Atlas sources: \url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

@@ -13,7 +13,7 @@ their coefficient fields, exceptional cases and source attribution.
 | --- | --- |
 | [Polynomial families](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html) | Subjects, groups of related families, and compact expandable scopes with separate irreducibility and Galois statuses. |
 | [Families and proofs](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/proofs.html) | Family guides, comparison pages, individual proof notes and shared methods. |
-| [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results) | Selected complete results and substantial uniform subfamilies, grouped by subject and family. |
+| [New results at a glance](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/contributions.html#new-results) | Selected complete results and substantial uniform subfamilies, grouped by subject, related-family collection and family. |
 | [Exact scope index](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/scopes.html) | Parameter fields, quantifiers, exceptions, factorization and root actions. |
 | [Galois review](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/group-audit.html) | The historical unresolved-group inventory compared with the current catalogue. |
 | [Methods](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/methods.html) | Proof techniques, dependencies and attributed constructions. |
@@ -29,6 +29,35 @@ irreducibility and Galois statements, examples, references, smaller cases and
 unresolved questions. The main catalogue keeps compact linked scope rows;
 its search still includes the full record text and references. Existing scope
 links remain available both in the index and in the family guides.
+
+## Joint Galois continuation and grouped browsing · 15 December 2026
+
+The [review](literature/reviews/2026-12-15-galois-round2.md) integrates the attached
+continuation as **23 exact scoped records in 11 named families**, with 17 separate
+family reading notes and ten complete shared or family proof chapters. The
+original fifteen broader arbitrary-composition records retain their previous
+Galois status. The complete necklace factorization and its partial group scope
+remain separate.
+
+The catalogue opens through compact subjects, related-family collections,
+individual families, and exact scopes. The same hierarchy organizes the selected
+results. Collection summaries show the families and counts before opening;
+search, family shortcuts, direct links, and return controls open the relevant
+levels. Four existing highlights are extended with substantial complete scopes;
+no extra headline cards are added for fixed-degree conic examples.
+
+| Family | Added exact scope |
+| --- | --- |
+| Big q-Laguerre at zero shape | All symmetric and cyclic rational covers, alternating covers in degree at least five, all rational cubics and geometrically indecomposable quartics, with every parameter power and exact joint constants. |
+| Al-Salam–Carlitz I and II; alternative q-Charlier | Every quadratic residual at primitive orders at least three and cubic residual at orders at least four, at all shifts and both powers; all indices at primitive third and fourth roots. |
+| Eight named q-families | Separate degree-two conic composition statements, with every shift and both powers, coalesced-pole factor splitting and exact joint actions. |
+| Krawtchouk and negative-shape Meixner | Reciprocal degree-two compositions for every cutoff and rational shift; general unit-shift arithmetic has a complete terminating procedure. |
+
+All **24 exact verification programs** passed. The rendered complete proof
+chapters preserve **4,036 mathematical expressions** and their compiled theorem
+numbers. The [reproduction guide](scripts/galois_round2_20261215/README.md)
+explains the source-integrity, arithmetic and scope checks required before
+publication.
 
 ## Joint groups of factored families · 14 December 2026
 

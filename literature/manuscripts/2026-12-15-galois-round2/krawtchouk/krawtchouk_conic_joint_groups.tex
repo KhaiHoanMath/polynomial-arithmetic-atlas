@@ -1,0 +1,725 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\sfpart}{\operatorname{sf}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{3em}
+\title{Joint Galois groups on the factored Krawtchouk conic\\
+\large Rational reciprocal spectral maps, every parameter power, and exact arithmetic constants}
+\author{Mathematical research report}\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine full geometric and arithmetic groups for a reciprocal-conic
+subfamily of the Atlas record on fixed-cutoff Krawtchouk rational
+compositions.  The seed degree is two, the spectral degree is arbitrary,
+and every positive parameter power is allowed.  For every cutoff
+\(N\ge2\), the classification covers all rational shifts other than
+\(\pm1\); for \(N=2,4\), it covers every rational shift.  The two known
+geometric factors have strongly dependent splitting fields.  Their
+joint group has order \(2d^4\), \(2d^3\), or
+\(2d^2/\gcd(d,m)\), according to the shift.  We give exact constant
+fields, closed arithmetic orders, and every root permutation, including
+all signed rational coefficients and low-degree cases.  The method is
+classical Kummer theory applied to an explicit quadratic involution;
+no historical-priority claim is made.
+\end{abstract}\tableofcontents
+
+\section{The Atlas family and the exact polynomial}
+Let \(t\) be transcendental, and fix
+\begin{equation}\label{eq:data}
+ N\in\Z,\quad N\ge2,\qquad A,D\in\Q^\times,
+ \qquad B\in\Q,\qquad d,m\in\Z_{\ge1}.
+\end{equation}
+Write
+\begin{equation}\label{eq:basic}
+ c=Dt^m,\quad Z=AX^d+B,\quad C=1-N,\quad
+ \beta=i\sqrt{N-1},\quad G(X)=-\frac{N}{Z^2-1},
+\end{equation}
+and define
+\begin{equation}\label{eq:P}
+ P(X,t)=(N-1)(cZ^2-1)^2+(c-1)^2Z^2.
+\end{equation}
+Let \(E\) be the splitting field of \(P\) over \(\Q(t)\).
+The \emph{geometric group} means
+\(\Gal(E\overline\Q/\overline\Q(t))\); it is equally the group
+after adjoining \(\C\).  The exact constant field is
+\(E\cap\overline\Q\).
+
+The classical normalization is
+\[
+ K_2(Y;p,N)={}_2F_1\!\left(\begin{matrix}-2,-Y\\-N\end{matrix};p^{-1}\right)
+ =1-\frac{2Y}{Np}+\frac{Y(Y-1)}{N(N-1)p^2}.
+\]
+See DLMF~\cite[18.20.6]{DLMF} or Koekoek--Swarttouw~\cite{KS}.
+Direct substitution gives the exact identity
+\begin{equation}\label{eq:Krawidentity}
+ \boxed{P=(N-1)c^2(Z^2-1)^2
+ K_2\!\left(-\frac{N}{Z^2-1};\frac{c}{c-1},N\right).}
+\end{equation}
+Thus the power is taken in the Atlas coordinate
+\(c=p/(p-1)\), not in \(p\).  Multiplication of that coordinate
+by the nonzero rational constant \(D\) is included explicitly.
+There is no artificial root from clearing denominators: at \(Z=\pm1\),
+the expression \eqref{eq:P} is \(N(c-1)^2\ne0\).
+Moreover
+\[
+ G(G-N)=\frac{N^2 Z^2}{(Z^2-1)^2}
+\]
+is a square, exactly the known reducible conic criterion.
+
+At the cited repository snapshot, the record
+\begin{center}\small
+\path{krawtchouk-fixed-cutoff-rational-compositions-and-powers}
+\end{center}
+has Galois status ``Not determined'' and proves two irreducible factors
+at this conic boundary~\cite{Atlas,Prior}.  This is a different
+spectral family from the coordinate-power record completed in the same
+snapshot.  Our theorem determines the full joint groups for every
+parameter in the following explicit scope:
+\begin{equation}\label{eq:scope}
+ \boxed{\quad B\notin\{-1,1\}\quad\text{or}\quad N\in\{2,4\}.\quad}
+\end{equation}
+No claim about arbitrary rational spectral maps, or the omitted
+\(B=\pm1\), \(N\notin\{2,4\}\) arithmetic cases, is implicit.
+
+The same polynomial also lies in the still undetermined Atlas record
+\begin{center}\small
+\path{meixner-fixed-shape-rational-compositions-and-powers}.
+\end{center}
+The exact named-family transfer is
+\[
+ K_2(Y;p,N)=M_2(Y;-N,c),\qquad p=c/(c-1).
+\]
+Here the fixed Meixner shape is \(a=-N\), for which
+\((a)_2=N(N-1)\ne0\), and its conic condition
+\(G(G+a)\in\C(X)^2\) is the identity already displayed.
+Thus every classification below transfers verbatim to this named
+Meixner rational-composition subfamily in its native parameter \(c\).
+
+\section{Complete classification}
+Put \(C_d=\Z/d\Z\), including the trivial group when \(d=1\).
+For a nonzero rational number \(r\), let \(\sfpart(r)\) be its signed
+squarefree integer representative, and let
+\begin{equation}\label{eq:funddisc}
+ \mathfrak D(r)=
+ \begin{cases}
+ \sfpart(r),&\sfpart(r)\equiv1\pmod4,\\
+ 4\sfpart(r),&\sfpart(r)\not\equiv1\pmod4.
+ \end{cases}
+\end{equation}
+For a rational square, use \(\mathfrak D(r)=1\).  When
+\(|\mathfrak D(r)|\mid M\), put
+\(\chi_r(u)=(\mathfrak D(r)/u)\), the Kronecker character on
+\(U_M=(\Z/M\Z)^\times\).
+
+\begin{theorem}[Factorization and the three joint groups]\label{thm:main}
+Assume \eqref{eq:data} and \eqref{eq:scope}.  The polynomial \(P\)
+has \(4d\) distinct roots.  Over \(\C(t)\), it has exactly the two
+irreducible degree-\(2d\) factors
+\begin{equation}\label{eq:twofactors}
+ f_\pm=\beta(cZ^2-1)\pm(c-1)Z,\qquad P=-f_+f_-.
+\end{equation}
+It is irreducible of degree \(4d\) over \(\Q(t)\).
+The geometric group, exact constant field \(K=E\cap\overline\Q\),
+and arithmetic order are as follows.
+
+\textup{(i) Generic rational shift: \(B\notin\{0,-1,1\}\).}
+\begin{align}
+ G_{\mathrm{geom}}&=(C_d)^4\rtimes C_2,
+                 &|G_{\mathrm{geom}}|&=2d^4,\label{eq:genericgeo}\\
+ K&=\Q(\zeta_d,\beta),
+ &|\Gal(E/\Q(t))|&=2d^4\varphi(d)e_C,\label{eq:genericarith}
+ \end{align}
+where \(e_C=1\) if \(|\mathfrak D(C)|\mid d\), and \(e_C=2\)
+otherwise.  The involution exchanges two pairs of radical coordinates
+simultaneously.
+
+\textup{(ii) Zero shift: \(B=0\).}
+Let
+\begin{equation}\label{eq:zero-data}
+ h=\gcd(d,m),\quad \kappa=-\frac1{A^2D},\quad \eta^h=\kappa.
+\end{equation}
+Then
+\begin{align}
+ G_{\mathrm{geom}}
+ &=\{(w_1,w_2)\in(C_d)^2:w_1+w_2\equiv0\pmod h\}\rtimes C_2,
+ \label{eq:zerogeo}\\
+ |G_{\mathrm{geom}}|&=2d^2/h,\qquad
+ K=\Q(\zeta_{2d},\beta,\eta),\qquad
+ |\Gal(E/\Q(t))|=(2d^2/h)[K:\Q].\label{eq:zeroarith}
+\end{align}
+The involution exchanges the two coordinates.  The completely explicit
+degree and constant automorphisms in Theorem~\ref{thm:zeroconstants}
+evaluate the last expression using only rational prime valuations and
+quadratic conductors.
+
+\textup{(iii) Unit shift: \(B=\pm1\), \(N=2\) or \(4\).}
+Set \(\ell=4\) when \(N=2\), and \(\ell=6\) when \(N=4\).
+After identifying coordinates in the order \((+,1),(+,2),(-,1),(-,2)\),
+\begin{align}
+ G_{\mathrm{geom}}
+ &=\{w\in(C_d)^4:w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}=0\}\rtimes C_2,
+ \label{eq:unitgeo}\\
+ |G_{\mathrm{geom}}|&=2d^3,\qquad
+ K=\Q(\zeta_{\ell d}),\qquad
+ |\Gal(E/\Q(t))|=2d^3\varphi(\ell d).
+ \label{eq:unitarith}
+\end{align}
+The involution swaps \(i=1,2\) in both signs.
+All these statements hold for \(d=1\), \(m=1\), and either sign
+of each nonzero rational coefficient.
+\end{theorem}
+
+We next specify the groups as faithful permutation groups, not merely
+as abstract groups or their orders.  Put
+\begin{equation}\label{eq:seed}
+ \beta(cy^2-1)-(c-1)y=0,
+ \qquad y_1y_2=-c^{-1}.
+\end{equation}
+The spectral roots of \(f_-\) are \(y_1,y_2\), and those of
+\(f_+\) are \(-y_1,-y_2\).
+
+\begin{theorem}[Every root permutation]\label{thm:actions}
+The following lists are the complete arithmetic groups.
+
+\textup{(i) Generic shift.}  Choose
+\(\alpha_{\epsilon,i}^{\,d}=(\epsilon y_i-B)/A\) and index the roots by
+\[
+ x_{\epsilon,i,j}=\zeta_d^j\alpha_{\epsilon,i},\qquad
+ \epsilon\in\{+1,-1\},\ i\in\{1,2\},\ j\in\Z/d\Z.
+\]
+Every constant automorphism is a pair \((u,\delta)\in U_d\times\{\pm1\}\),
+acting on \(\zeta_d,\beta\) by powers \(u\) and sign \(\delta\).
+If \(|\mathfrak D(C)|\mid d\), require
+\(\delta=\chi_C(u)\); otherwise \(\delta\) is free.  For each such pair,
+all root permutations are
+\begin{equation}\label{eq:genericaction}
+ (\epsilon,i,j)\longmapsto
+ (\delta\epsilon,\pi(i),uj+w_{\epsilon,i}),\qquad
+ \pi\in S_2,\quad w\in(C_d)^4.
+\end{equation}
+
+\textup{(ii) Zero shift.} Choose
+\(\alpha_i^d=y_i/A\), normalized by
+\begin{equation}\label{eq:productnormal}
+ (\alpha_1\alpha_2)^{d/h}=\eta t^{-m/h},
+\end{equation}
+and use all \(4d\) roots
+\(x_{i,j}=\zeta_{2d}^j\alpha_i\), \(j\in\Z/(2d)\).
+For \(\tau\in\Gal(K/\Q)\), write
+\[
+ \tau(\zeta_{2d})=\zeta_{2d}^{u},\quad
+ \tau(\beta)=\delta\beta,\quad
+ \tau(\eta)/\eta=\zeta_h^{\nu},\quad
+ c_\delta=(1-\delta)/2.
+\]
+Every lift of \(\tau\) is exactly one permutation
+\begin{equation}\label{eq:zeroaction}
+ (i,j)\longmapsto(\pi(i),uj+c_\delta+2w_i),\qquad
+ \pi\in S_2,\quad w_i\in C_d,
+\end{equation}
+subject to
+\begin{equation}\label{eq:zerocongruence}
+ c_\delta+w_1+w_2\equiv\nu\pmod h.
+\end{equation}
+The next theorem lists \(u,\delta,\nu\) explicitly.
+
+\textup{(iii) Unit shift.} Replacing \((A,B)\) by \((AB,1)\)
+leaves \(P\) unchanged; make this normalization.
+Use the four-block indexing from part \textup{(i)}, choosing the roots so that
+\begin{equation}\label{eq:unitnormal}
+ \frac{\alpha_{+,1}\alpha_{+,2}}
+      {\alpha_{-,1}\alpha_{-,2}}=\eta=\zeta_{\ell d}.
+\end{equation}
+For each \(u\in U_{\ell d}\), let \(\delta\in\{\pm1\}\) be the
+unique sign with \(u\equiv\delta\pmod\ell\).
+All root permutations are \eqref{eq:genericaction}, with
+\(\pi\in S_2\), \(w\in(C_d)^4\), subject precisely to
+\begin{equation}\label{eq:unitcongruence}
+ w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}
+ \equiv\frac{u-\delta}{\ell}\pmod d.
+\end{equation}
+Changing the integer representative of \(u\) does not change this rule.
+\end{theorem}
+
+\section{Closed arithmetic constants at the zero shift}
+Use \eqref{eq:zero-data} and put \(M=2d\).  With rational prime valuations,
+define
+\begin{equation}\label{eq:radicaldata}
+ g=\gcd\bigl(h,\{v_p(|\kappa|):p\text{ prime}\}\bigr),\quad
+ H=h/g,\quad R=|\kappa|^{1/g},\quad \rho=R^{1/H}>0.
+\end{equation}
+If \(|\kappa|=1\), use \(g=h,H=1,R=\rho=1\).
+Thus \(R\in\Q_{>0}\), and for \(H>1\),
+\(\gcd(H,\{v_p(R)\}_p)=1\).  Put
+\begin{align}
+ e&=\begin{cases}2,&H\text{ even and }|\mathfrak D(R)|\mid M,\\
+                  1,&\text{otherwise},\end{cases}\label{eq:e}\\
+ e_C&=\begin{cases}
+ 1,&|\mathfrak D(C)|\mid M,\\
+ 1,&H\text{ even},\ e=1,\ |\mathfrak D(CR)|\mid M,\\
+ 2,&\text{otherwise}.
+ \end{cases}\label{eq:eC}
+\end{align}
+Let \(\sigma=1\) if \(\kappa<0\), and \(\sigma=0\) otherwise,
+and choose \(\eta=\zeta_{2h}^{\sigma}\rho\).
+
+\begin{theorem}[Closed degree and every constant automorphism]\label{thm:zeroconstants}
+At \(B=0\), one has
+\begin{equation}\label{eq:zero-degree}
+ K=\Q(\zeta_M,\rho,\beta),\qquad
+ [K:\Q]=\varphi(M)\frac H e e_C,
+ \qquad
+ |\Gal(E/\Q(t))|=\frac{2d^2}{h}\varphi(2d)\frac H e e_C.
+\end{equation}
+Every constant automorphism is exactly one tuple
+\[
+ (u,v,\delta)\in U_M\times\Z/H\Z\times\{\pm1\},
+\]
+acting by
+\(\zeta_M\mapsto\zeta_M^u\),
+\(\rho\mapsto\zeta_H^v\rho\), \(\beta\mapsto\delta\beta\),
+with precisely these conditions:
+\begin{align}
+ e=2&\ \Longrightarrow\ (-1)^v=\chi_R(u),\label{eq:char1}\\
+ |\mathfrak D(C)|\mid M
+ &\ \Longrightarrow\ \delta=\chi_C(u),\label{eq:char2}\\
+ |\mathfrak D(C)|\nmid M, H\text{ even},\ e=1,
+ |\mathfrak D(CR)|\mid M
+ &\ \Longrightarrow\ \delta(-1)^v=\chi_{CR}(u).
+ \label{eq:char3}
+\end{align}
+If neither \eqref{eq:char2} nor \eqref{eq:char3} applies,
+\(\delta\) is free.  For the root action \eqref{eq:zeroaction}, use
+\begin{equation}\label{eq:nu}
+ \nu\equiv gv+\sigma\frac{u-1}{2}\pmod h.
+\end{equation}
+There are no additional constant relations or permutation constraints.
+\end{theorem}
+
+\section{The quadratic curve and all Kummer relations}
+We prove the geometric assertions without relying on the prior Atlas
+irreducibility theorem.  Throughout this section, \(k\) is algebraically
+closed of characteristic zero.  The standard finite Kummer pairing says
+that adjoining \(d\)th roots of \(r_1,\ldots,r_q\) gives group the
+annihilator of their relation subgroup in \((\Z/d\Z)^q\); its degree
+is \(d^q\) divided by the order of that subgroup.  See
+Milne~\cite[Theorem 5.30]{Milne}.
+
+The quadratic discriminant of \eqref{eq:seed}, up to a nonzero square,
+is
+\begin{equation}\label{eq:Delta}
+ \Delta(c)=(c-1)^2+4\beta^2c
+           =c^2+(2-4N)c+1.
+\end{equation}
+Its two roots are distinct and nonzero since its discriminant is
+\(16N(N-1)\ne0\).  Consequently \(\Delta(Dt^m)\) has \(2m\)
+distinct nonzero roots and is not a square.  Thus the splitting field
+\(L=k(t,y_1)=k(t,y_1,y_2)\) of \eqref{eq:seed} is quadratic over \(k(t)\).
+With \(y=y_1\), the other root and parameter are
+\begin{equation}\label{eq:involution}
+ y_2=\iota(y)=\frac{\beta y-1}{y-\beta},\qquad
+ c=R_0(y)=\frac{\beta-y}{y(\beta y-1)}
+          =-\frac1{y\iota(y)}.
+\end{equation}
+The map \(\iota\) is an involution because the square of its matrix
+is \((\beta^2-1)I=-NI\).  The four points
+\begin{equation}\label{eq:fourpoints}
+ 0,\quad 1/\beta,\quad\beta,\quad\infty
+\end{equation}
+are distinct, with valuations of \(R_0\) equal to \(-1,-1,1,1\).
+In particular
+\[
+ L=k(y,t),\qquad t^m=R_0(y)/D,
+\]
+is a cyclic degree-\(m\) extension of \(k(y)\); the valuation at
+\(y=0\) proves this degree, by Eisenstein after taking inverses.
+
+\begin{lemma}[Cyclic-cover eigenvectors]\label{lem:eigen}
+If \(W\in L^\times\) and \(W^d\in k(y)\), then
+\[
+ W=S(y)t^r,\qquad 0\le r<m,\quad m\mid rd,
+ \qquad W^d=S(y)^d(R_0(y)/D)^{rd/m}.
+\]
+\end{lemma}
+\begin{proof}
+For the generator \(\theta:t\mapsto\zeta_m t\),
+\((\theta W/W)^d=1\).  Thus \(W\) is a \(\theta\)-eigenvector.
+The eigenspaces of the basis \(1,t,\ldots,t^{m-1}\) are exactly
+\(k(y)t^r\); raising the eigenvalue to the \(d\)th power gives
+\(m\mid rd\).  Substitution proves the formula.
+\end{proof}
+
+\subsection{Generic rational shifts}
+For \(\epsilon=\pm1\), let
+\(r_{\epsilon,i}=(\epsilon y_i-B)/A\).
+Their four zeros on the \(y\)-line are respectively
+\[
+ B,\quad\iota(B),\quad -B,\quad\iota(-B).
+\]
+If \(B\in\Q\setminus\{0,\pm1\}\), these are distinct and none is
+in \eqref{eq:fourpoints}.  Here are all possible collisions, so that
+the exclusion is fully checked:
+\[
+ \iota(B)=-B\iff B^2=1,\qquad
+ \iota(B)=B\iff B^2-2\beta B+1=0,
+\]
+and the analogous second equation for \(-B\).
+The fixed-point equations have no rational solution because
+\(\beta\) is nonzero imaginary; \(B=0\) does not satisfy them either.
+The other cross-collisions reduce to these because \(\iota\) is
+bijective.  A rational finite nonzero \(B\) cannot equal
+\(\pm\beta\) or \(\pm1/\beta\).
+
+At the zero of any one radicand, the other three are units and the
+cover \(L/k(y)\) is unramified.  Each point above it therefore gives
+a valuation equal to \(1\) on that radicand and \(0\) on the others.
+It follows that \(\prod r_{\epsilon,i}^{e_{\epsilon,i}}\) can be a
+\(d\)th power in \(L\) only when every exponent is \(0\pmod d\).
+The four classes are independent, proving degree \(d^4\) over \(L\).
+
+\subsection{The zero shift}
+Here the sign-paired radicands are proportional, so adjoining the roots
+reduces to \(\alpha_1^d=y/A\), \(\alpha_2^d=\iota(y)/A\).
+The roots of the opposite factor are obtained by multiplying by
+\(\zeta_{2d}\), already in \(k\).
+We claim that the complete relation subgroup is
+\begin{equation}\label{eq:zero-relations}
+ \{(e,f)\in(C_d)^2:e=f\pmod d,\ d\mid me\}
+ =\langle(d/h,d/h)\rangle,
+\end{equation}
+of order \(h=\gcd(d,m)\).
+Indeed, apply Lemma~\ref{lem:eigen} to a \(d\)th root of
+\(y^e\iota(y)^f\), and write \(\lambda=rd/m\in\Z\).
+At \(y=0\) and \(y=1/\beta\), the valuations give
+\(e\equiv-\lambda\equiv f\pmod d\), hence \(d\mid me\).
+Conversely, modulo \(d\)th powers a pair satisfying these conditions
+is \((y\iota(y))^e=(-D^{-1}t^{-m})^e\), a \(d\)th power because
+\(d\mid me\) and constants in \(k\) have all roots.
+The Kummer degree is therefore \(d^2/h\).
+
+\subsection{The unit shifts}
+Since \(P\) depends only on \(Z^2\), replace \((A,B)\) by
+\((AB,1)\) when \(B=-1\).  At \(B=1\), the four radicands are
+\begin{align*}
+ r_{+,1}&=(y-1)/A,&
+ r_{+,2}&=(\beta-1)(y+1)/(A(y-\beta)),\\
+ r_{-,1}&=-(y+1)/A,&
+ r_{-,2}&=-(\beta+1)(y-1)/(A(y-\beta)).
+\end{align*}
+Their divisor matrix, in this column order, is
+\begin{equation}\label{eq:matrix}
+ \begin{array}{c|rrrr}
+       &r_{+,1}&r_{+,2}&r_{-,1}&r_{-,2}\\\hline
+ y=1   &1&0&0&1\\
+ y=-1  &0&1&1&0\\
+ y=\beta&0&-1&0&-1\\
+ y=\infty&-1&0&-1&0
+ \end{array}
+\end{equation}
+Its kernel modulo \(d\) is exactly
+\(\langle(1,1,-1,-1)\rangle\), of order \(d\).
+There are no additional relations introduced by the parameter power.
+To prove this, take a \(d\)th root of a radicand product in \(L\) and
+apply Lemma~\ref{lem:eigen}.  All four radicands are units at \(y=0\),
+where \(R_0\) has valuation \(-1\).  Thus \(\lambda=rd/m\equiv0\pmod d\).
+As \(0\le r<m\), one has \(0\le\lambda<d\), so \(r=0\).
+The relation was already a \(d\)th power over \(k(y)\), where
+\eqref{eq:matrix} gives precisely the listed kernel.  Its exact constant is
+\begin{equation}\label{eq:unitconstant}
+ \frac{r_{+,1}r_{+,2}}{r_{-,1}r_{-,2}}
+       =\frac{\beta-1}{\beta+1}.
+\end{equation}
+The Kummer degree is \(d^3\), for every \(m\).
+When \(N=2\), \(\beta=i\) and the constant is \(i=\zeta_4\).
+When \(N=4\), \(\beta=i\sqrt3\) and it is
+\((1+i\sqrt3)/2=\zeta_6\).
+
+\subsection{The geometric group, splitting, and irreducibility}
+The preceding Kummer calculations give the rotation subgroups in
+\eqref{eq:genericgeo}, \eqref{eq:zerogeo}, and \eqref{eq:unitgeo}.
+The quadratic involution exchanges \(y_1,y_2\).  It has an involutory
+lift that exchanges the corresponding radical generators: there is
+no relation in the generic case; the product relation in the zero
+case and the quotient relation in the unit case are both invariant
+under the exchange.  Hence the extensions are exactly the stated
+semidirect products.
+
+In every case the rotation subgroup projects surjectively onto each
+individual \(C_d\) coordinate.  Together with the exchange of
+\(i=1,2\), this is transitive on the \(2d\) roots of each factor.
+The two factors in \eqref{eq:twofactors} are thus irreducible over
+\(k(t)\).  They have no common root: subtraction would give \(Z=0\),
+where their common first term is \(-\beta\ne0\).
+Each is separable by irreducibility in characteristic zero.
+This proves all geometric assertions of Theorem~\ref{thm:main}.
+
+\section{Exact constants and all arithmetic permutations}
+First \(\beta\in E\): at any root, rearranging
+\eqref{eq:twofactors} recovers one of \(\pm\beta\) as a rational
+expression in \(Z,c\).  The denominator \(cZ^2-1\) is nonzero there,
+since otherwise \((c-1)Z=0\), impossible for the transcendental \(c\).
+Ratios of roots in a fixed radical block give \(\zeta_d\in E\).
+At \(B=0\), sign-opposite blocks give \(\zeta_{2d}\in E\).
+At the zero shift, a choice of products of roots yields the constant
+\(\eta\) in \eqref{eq:productnormal}; multiplying a radical by an
+appropriate \(d\)th root of unity gives any prescribed root of
+\(\eta^h=\kappa\).  At a unit shift, the quotient of root products
+in \eqref{eq:unitnormal} has \(d\)th power \eqref{eq:unitconstant};
+the same adjustment allows the choice \(\eta=\zeta_{\ell d}\).
+All claimed constant fields are therefore contained in \(E\).
+
+Over these fields \(K(t)\), the explicit generators bound the splitting
+degree by the already proved geometric degree.  For a generic shift,
+there is a quadratic seed and four radicals, giving the bound \(2d^4\).
+For zero shift, adjoin \(\alpha_1\) of degree at most \(d\) and
+\(P_0=\alpha_1\alpha_2\), whose equation
+\(P_0^{d/h}=\eta t^{-m/h}\) has degree \(d/h\); the bound is
+\(2d^2/h\).  For unit shift, the quotient relation solves for the fourth
+radical after adjoining three, giving the bound \(2d^3\).
+Extending constants to \(\overline\Q\) cannot increase degrees,
+and yields exactly these lower bounds by the geometric proof.
+Equality follows.  It proves both that \(E\cap\overline\Q=K\)
+and that the kernel over \(K(t)\) is precisely the geometric group.
+
+The field \(K/\Q\) is Galois in all cases.  This is immediate for the
+cyclotomic and biquadratic-compositum cases; at zero shift it is the
+compositum of a cyclotomic field, a quadratic field, and all roots of
+\(T^h-\kappa\).  Restriction \(\Gal(E/\Q(t))\to\Gal(K/\Q)\)
+is surjective.  If an automorphism sends \(\beta\) to \(\delta\beta\),
+it sends the pair \(\{y_1,y_2\}\) to
+\(\{\delta y_1,\delta y_2\}\).  This gives the root permutation forms
+in Theorem~\ref{thm:actions}.
+
+At zero shift, applying an automorphism to \eqref{eq:productnormal}
+gives exactly \eqref{eq:zerocongruence}.  For each constant automorphism
+there are \(2d^2/h\) allowed permutations, the full kernel size.
+At a unit shift, applying it to \eqref{eq:unitnormal} gives
+\[
+ \zeta_d^{w_{+,1}+w_{+,2}-w_{-,1}-w_{-,2}}\eta^{\delta}
+       =\eta^u,
+\]
+which is \eqref{eq:unitcongruence}.  There are exactly \(2d^3\)
+allowed permutations per constant automorphism.  The generic case has
+\(2d^4\) unrestricted choices.  Each actual lift belongs to the
+displayed list, and each list has exactly the already proved number of
+lifts.  Therefore every listed permutation occurs and none is missing.
+
+Finally, \(\beta\notin\Q\) for every \(N\ge2\), so some constant
+automorphism has \(\delta=-1\).  It exchanges the two geometric
+factor orbits, each already transitive.  Thus the arithmetic group is
+transitive on all \(4d\) roots and \(P\) is irreducible over \(\Q(t)\).
+
+\section{Proof of the closed rational-radical formulas}
+For completeness we prove the arithmetic lemma used in the zero-shift
+case, including the fourth-root dependence issue.  These are classical
+cyclotomic and Kummer arguments, also in the prior Newton conic
+calculation~\cite{NewtonConstants}; general explicit rational Kummer
+theory is treated in~\cite{PST}.
+
+\begin{lemma}[Positive radicals in abelian extensions]\label{lem:positive}
+If \(x>0\) lies in a finite abelian extension of \(\Q\) and
+\(x^n\in\Q\), then \(x^2\in\Q\).
+\end{lemma}
+\begin{proof}
+The field \(\Q(x)/\Q\) is Galois, since all subgroups of an abelian
+group are normal.  It is real.  Every conjugate is \(\zeta_n^j x\),
+and the only real roots of unity are \(\pm1\).  Thus its minimal
+polynomial has degree at most two, and in the quadratic case is
+\(T^2-x^2\).
+\end{proof}
+
+\begin{lemma}[Quadratic cyclotomic membership]\label{lem:conductor}
+For \(r\in\Q^\times\), one has
+\(\sqrt r\in\Q(\zeta_M)\) exactly when \(|\mathfrak D(r)|\mid M\).
+When this holds, the automorphism indexed by \(u\in U_M\) acts on
+\(\sqrt r\) through \(\chi_r(u)\).
+\end{lemma}
+\begin{proof}
+For an odd prime \(p\), the quadratic Gauss sum has square
+\((-1)^{(p-1)/2}p\) and transforms by the Legendre character.
+The \(2\)-primary quadratic characters arise from \(i\) at conductor
+\(4\), and \(\sqrt2\) together with \(i\) at conductor \(8\).
+The Chinese remainder theorem gives all quadratic characters of
+\(U_M\) as products of these.  Their signed squareclasses are exactly
+the fundamental discriminants dividing \(M\) in absolute value,
+and their action is the Kronecker symbol.  This proves both statements;
+see also Moree~\cite[Lemmas 1--2]{Moree}.
+\end{proof}
+
+\begin{lemma}[A positive radical and every rational quadratic]\label{lem:radical}
+Suppose \(H\mid M\), \(R\in\Q_{>0}\), and
+\(\gcd(H,\{v_p(R)\}_p)=1\).  For \(H=1\), allow \(R=1\).
+Let \(F_0=\Q(\zeta_M)\), \(\rho=R^{1/H}>0\).  Then
+\[
+ [F_0(\rho):F_0]=H/e,
+\]
+with \(e\) in \eqref{eq:e}.  For every \(C_0\in\Q^\times\),
+\(\sqrt{C_0}\in F_0(\rho)\) exactly when
+\[
+ |\mathfrak D(C_0)|\mid M,
+ \quad\text{or}\quad
+ H\text{ even},\ e=1,\ |\mathfrak D(C_0R)|\mid M.
+\]
+\end{lemma}
+\begin{proof}
+For \(0\le j<H\), the relation \(R^j\in F_0^{\times H}\) is
+equivalent to \(R^{j/H}\in F_0\), because \(\mu_H\subset F_0\).
+Lemma~\ref{lem:positive} forces \(R^{2j/H}\in\Q\).  The valuation
+gcd condition gives \(H\mid2j\).  There is no nontrivial relation
+when \(H\) is odd; when \(H\) is even, the sole possible one is
+\(j=H/2\), present exactly when \(\sqrt R\in F_0\).
+Lemma~\ref{lem:conductor} and Kummer theory give the degree \(H/e\).
+
+If \(\sqrt{C_0}\notin F_0\) but belongs to \(F_0(\rho)\), it gives
+the unique quadratic subfield of this cyclic extension.  When \(e=1\),
+this exists exactly if \(H\) is even and is \(F_0(\sqrt R)\).
+Equality with \(F_0(\sqrt{C_0})\) is equivalent to
+\(\sqrt{C_0R}\in F_0\), giving the second criterion.
+When \(e=2\), there is no quadratic subextension if \(H/2\) is odd.
+If \(H/2\) is even, the unique such subextension is
+\(F_0(R^{1/4})\).  Were it \(F_0(\sqrt{C_0})\), the positive
+fourth root would belong to an abelian extension of \(\Q\), and
+Lemma~\ref{lem:positive} would force \(\sqrt R\in\Q\).
+This contradicts the valuation gcd condition for even \(H\).
+There is therefore no new rational quadratic in the case \(e=2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zeroconstants}]
+The definitions give \(H\mid h\mid d\), \(\zeta_{2h}\in\Q(\zeta_M)\),
+and \(K=\Q(\zeta_M,\rho,\beta)\).  Lemma~\ref{lem:radical}
+gives the factor \(H/e\), and its quadratic criterion with \(C_0=C\)
+gives exactly \(e_C\).  This proves the degree formula.
+
+Any automorphism must act by a tuple \((u,v,\delta)\) of the stated
+form.  If \(e=2\), apply it to \(\rho^{H/2}=\sqrt R\) to obtain
+\eqref{eq:char1}.  If \(\beta\in F_0\), the conductor character
+gives \eqref{eq:char2}.  In the other dependent case,
+\(\beta\rho^{H/2}=\sqrt{CR}\in F_0\) gives \eqref{eq:char3}.
+These dependent cases do not impose inconsistent extra conditions:
+if both \(\sqrt C\) and \(\sqrt{CR}\) belonged to \(F_0\), then
+\(\sqrt R\in F_0\), contrary to \(e=1\).
+For each \(u\), the allowed \(v\)'s number \(H/e\), and each such
+pair has exactly \(e_C\) allowed \(\delta\)'s.  Hence the tuple
+count equals the proved field degree, and all tuples occur.
+Finally \(\eta=\zeta_{2h}^{\sigma}\rho\) gives
+\[
+ \tau(\eta)/\eta
+ =\zeta_h^{\sigma(u-1)/2+gv},
+\]
+which proves \eqref{eq:nu} and completes the classification.
+\end{proof}
+
+\section{Consequences, examples, and reproducible verification}
+\begin{corollary}[Every rational shift at two cutoffs]
+For \(N=2\) and \(N=4\), Theorems~\ref{thm:main}--\ref{thm:zeroconstants}
+determine the full geometric and arithmetic groups for every rational
+\(B\), every \(A,D\in\Q^\times\), and every \(d,m\ge1\).
+\end{corollary}
+
+The parameter exponent can change the zero-shift group through
+\(h=\gcd(d,m)\), whereas the other two shift groups are unchanged by
+every positive parameter power.  In particular, multiplying the two
+individual factor groups would generally be incorrect: they always
+share the quadratic seed, and may share much more.
+At \(B=0\), both geometric factors have the same splitting field.
+If \(h=1\), its group is \(C_d\wr C_2\); if \(h=d\), it is the
+usual two-block dihedral action of order \(2d\), interpreted through
+the explicit formula also at \(d=1,2\).
+
+\begin{corollary}[Source M\"obius transformations]
+For every \(H_0\in\mathrm{PGL}_2(\Q)\), replacing \(X\) by \(H_0(X)\)
+and clearing denominators preserves the degrees, factors, splitting
+fields, constant fields, and all permutation groups above.
+\end{corollary}
+\begin{proof}
+A rational M\"obius map gives an inverse rational bijection between
+the root sets.  Its exceptional point is constant, whereas no root of
+\(P\) is constant: if \(Z=z_0\) were constant, the coefficients of
+\(c^2,c,1\) in \eqref{eq:P} would all vanish, which is impossible
+(the middle coefficient is \(-2Nz_0^2\), so \(z_0=0\), contradicting
+the constant term \(N-1\)).  Thus no root is lost at infinity and
+the cleared degree remains \(4d\), with each factor of degree \(2d\).
+\end{proof}
+
+For example, take \(N=2\), \(A=D=1\), and \(d=m=2\):
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+shift & geometric order & constant degree & arithmetic order\\\midrule
+\(B=0\)&4&2&8\\
+\(B=1\)&16&4&64\\
+\(B=2\)&32&2&64\\\bottomrule
+\end{tabular}
+\end{center}
+Equal arithmetic orders in the last two rows do not identify the
+groups: the faithful actions and their geometric subgroups differ.
+
+The accompanying exact script verifies the classical normalization,
+the two-factor identity, the involution and parameterization, twelve
+unit-shift divisor kernels, four hundred zero-shift relation cases,
+ten actual number-field compositum degrees, and 312 finite permutation
+groups, including their orders and root orbits.
+Its output is a certificate of the implementation and selected boundary
+cases; the proofs above establish the classification for all unbounded
+parameters.  The certificate records hashes of this source and script.
+
+\paragraph{Acknowledgement.}
+Support of the Morningside Center of Mathematics, Chinese Academy
+of Sciences, is gratefully acknowledged.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas}, snapshot
+\texttt{dc68dc08948a508e7aefd8cd78d92d72fb92613c}, 14 December 2026.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+
+\bibitem{Prior}
+\emph{Every fixed Meixner shape: arbitrary rational spectral maps and
+all parameter powers}, Atlas research report, 11 December 2026.
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/meixner-rational-parameter-powers.html}.
+Retained source: \path{content/named-updates/2026-12-11-uniform-families/meixner-rational-parameter-powers.html}
+in the cited snapshot.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Section 18.20,
+equation 18.20.6 (Krawtchouk) and 18.20.7 (Meixner).
+\url{https://dlmf.nist.gov/18.20}.
+
+\bibitem{KS}
+R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its \(q\)-analogue}, Delft report 98-17 (1998).
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10,
+September 2022, Theorem 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+
+\bibitem{PST}
+A. Perucca, P. Sgobba, and S. Tronto,
+\emph{Explicit Kummer theory for the rational numbers},
+International Journal of Number Theory \textbf{16} (2020), 2213--2231.
+\url{https://doi.org/10.1142/S1793042120501146}.
+
+\bibitem{Moree}
+P. Moree, \emph{On the distribution of the order and index of
+\(g\pmod p\) over residue classes III}, Journal of Number Theory
+\textbf{120} (2006), 132--160, Lemmas 1--2.
+\url{https://arxiv.org/abs/math/0405527}.
+
+\bibitem{NewtonConstants}
+\emph{The joint Galois group at the factored quadratic Newton boundary},
+research report, 14 December 2026, Section 6.
+Included in the earlier research dossier and its source archive.
+The needed rational-radical proof is reproduced in full above.
+\end{thebibliography}
+\end{document}

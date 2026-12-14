@@ -725,8 +725,10 @@ test('new results keep related families together and reset their search cleanly'
  assert.ok(jacobi?.querySelector('[data-result-family="jacobi"]'));
  assert.ok(jacobi?.querySelector('[data-result-family="legendre"]'));
  for(const collection of collections){
-  assert.ok(collection.querySelector('.result-collection-heading a')?.getAttribute('href').endsWith('collections/'+collection.dataset.resultCollection+'.html'));
+  assert.equal(collection.tagName,'DETAILS','related-family groups have native disclosure controls');
+  assert.ok(collection.querySelector('[data-result-collection-guide]')?.getAttribute('href').endsWith('collections/'+collection.dataset.resultCollection+'.html'));
   assert.equal(Number(collection.querySelector('[data-result-collection-count]').textContent),collection.querySelectorAll('[data-result-family]').length);
+  assert.equal(Number(collection.querySelector('[data-result-collection-total]').textContent),collection.querySelectorAll('[data-highlight-id]').length);
  }
  const input=search.querySelector('input'),category=search.elements.namedItem('category');
  input.value='Daubechies';input.dispatchEvent(new w.Event('input',{bubbles:true}));
@@ -734,7 +736,7 @@ test('new results keep related families together and reset their search cleanly'
  const familyResults=highlights.filter(result=>result.family==='daubechies').length;
  const resultLabel=`${familyResults} ${familyResults===1?'result':'results'}`;
  assert.equal(selected.querySelector(':scope > summary .browse-counts').textContent,resultLabel);
- assert.equal(selected.closest('[data-result-collection]').querySelector('.result-collection-heading .browse-counts').textContent,'1 family');
+ assert.equal(selected.closest('[data-result-collection]').querySelector('.result-collection-heading .browse-counts').textContent,'1 family · '+resultLabel);
  assert.equal(selected.closest('[data-result-topic]').querySelector(':scope > summary .browse-counts').textContent,'1 family · '+resultLabel);
  for(const collection of collections){
   const visibleFamilies=[...collection.querySelectorAll('[data-result-family]')].filter(panel=>!panel.hidden);
@@ -788,13 +790,62 @@ test('highlight scope filters expand matching families and preserve mathematical
  assert.deepEqual(actual,highlights.filter(h=>h.category==='major-subfamily').map(h=>h.id).sort());
  for(const card of area.querySelectorAll('[data-highlight-id]:not([hidden])')){
   assert.equal(card.closest('[data-result-family]').open,true);
+  assert.equal(card.closest('[data-result-collection]').open,true);
   assert.equal(card.closest('[data-result-topic]').open,true);
  }
  category.value='';category.dispatchEvent(new w.Event('change',{bubbles:true}));
- assert.ok([...area.querySelectorAll('[data-result-topic],[data-result-family]')].every(panel=>!panel.open),'clearing a filter restores the compact reading state');
+ assert.ok([...area.querySelectorAll('[data-result-topic],[data-result-collection],[data-result-family]')].every(panel=>!panel.open),'clearing a filter restores the compact reading state at every level');
  input.value='Hahn';input.dispatchEvent(new w.Event('input',{bubbles:true}));
  assert.ok(area.querySelectorAll('[data-highlight-id]:not([hidden])').length>0);
  input.value='';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+});
+
+test('subject browsing opens groups without exposing every theorem, and result hashes open all ancestors',async()=>{
+ const area=d.getElementById('new-results');
+ const topics=[...area.querySelectorAll('[data-result-topic]')];
+ const collections=[...area.querySelectorAll('[data-result-collection]')];
+ area.querySelector('[data-result-action="collapse"]').click();
+ area.querySelector('[data-result-action="expand"]').click();
+ assert.ok(topics.every(topic=>topic.open),'the overview exposes the related-family groups');
+ assert.ok(collections.every(collection=>!collection.open),'the overview does not unfold every family and theorem');
+ const target=area.querySelector('[data-highlight-id]');
+ w.location.hash=target.id;await tick();
+ for(let parent=target.parentElement;parent;parent=parent.parentElement){
+  if(parent.tagName==='DETAILS')assert.equal(parent.open,true,target.id+' opens its containing '+parent.className);
+ }
+ const subject=target.closest('[data-result-topic]');
+ const close=subject.querySelector('[data-browse-close]');
+ assert.equal(close.hidden,false);
+ close.click();
+ assert.equal(subject.open,false,'returning to the subject overview closes only that subject');
+ area.querySelector('[data-result-action="collapse"]').click();
+ form.reset();await tick();
+});
+
+test('family selection is organized by subject and member shortcuts respect active filters',async()=>{
+ form.reset();await tick();
+ const selector=form.elements.namedItem('family');
+ const options=[...selector.querySelectorAll('option[value]:not([value=""])')];
+ assert.ok(selector.querySelectorAll('optgroup').length>=8);
+ assert.ok(options.every(option=>option.parentElement.tagName==='OPTGROUP'),'every family group appears under its mathematical subject');
+ const links=[...d.querySelectorAll('[data-catalogue-member-jump]')];
+ assert.ok(links.length>50,'large collections offer direct family choices');
+ for(const link of links){
+  const member=d.getElementById('catalogue-member-'+link.dataset.catalogueMemberJump);
+  assert.equal(link.hash,'#'+member.id);
+  assert.equal(link.closest('[data-catalogue-group]'),member.closest('[data-catalogue-group]'));
+ }
+ const jacobi=links.find(link=>link.dataset.catalogueMemberJump==='jacobi');
+ d.querySelector('[data-catalogue-action="collapse"]').click();
+ jacobi.click();await tick();
+ const member=d.getElementById('catalogue-member-jacobi');
+ for(let parent=member;parent;parent=parent.parentElement){
+  if(parent.tagName==='DETAILS')assert.equal(parent.open,true,'a family shortcut opens all containing sections');
+ }
+ set('q','Chebyshev');
+ for(const link of links)assert.equal(link.hidden,d.getElementById(link.hash.slice(1)).hidden);
+ form.reset();await tick();
+ d.querySelector('[data-catalogue-action="collapse"]').click();
 });
 
 async function secondVolumePage(path) {

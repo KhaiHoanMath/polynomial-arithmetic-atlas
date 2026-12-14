@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{3em}
+\title{Every shifted quadratic residual of root-of-unity Carlitz polynomials\\
+\large Exact joint groups, intersections, constants, and both coordinate powers}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every primitive root of unity of order $\ell\ge3$, every index
+$m\ell+2$, every affine power $AX^d+B$, and every parameter power
+$Dt^s$, we determine both irreducible factors and their complete joint
+Galois group. The full root block and quadratic residual are geometrically
+disjoint at every shift except $B=1$. At that shift their intersection
+is an explicitly determined cyclic cover ramified only at zero and
+infinity. A norm identity gives the complete arithmetic gluing and the
+exact constant field. The proof includes the two separate quadratic
+exceptional shifts and requires no restriction on any exponent.
+A unit-circle separation argument and private inertia supply the joint
+step. The individual-block results are retained from the Atlas, with
+their proofs supplied here in fresh exposition. No historical-priority
+claim is made.
+\end{abstract}\tableofcontents
+
+\section{Scope, factors, and complete geometric groups}
+The standard monic Al-Salam--Carlitz I recurrence is
+\begin{equation}\label{eq:rec}
+ U_0=1,\quad U_1=Y-a-1,\qquad
+ U_{r+1}=(Y-(a+1)q^r)U_r+a q^{r-1}(1-q^r)U_{r-1}.
+\end{equation}
+Type II is $V_r(Y;a,q)=U_r(Y;a,q^{-1})$; see
+Koekoek--Swarttouw \cite[Sections 3.24--3.25]{KS}.
+In degree two this gives
+\begin{equation}\label{eq:quad}
+ U_2(Y;a,q)=Y^2-(q+1)(a+1)Y+qa^2+(q+1)a+q.
+\end{equation}
+Fix a primitive root $q$ of order $\ell\ge3$, constants
+$A,D\in\C^\times$, $B\in\C$, and positive integers $d,s$.
+Let $t$ be transcendental, and put
+\[
+ a=Dt^s,\quad Y=AX^d+B,\quad
+ F=Y^\ell-a^\ell-1,\quad R=U_2(Y;a,q).
+\]
+For $h\mid d$ write
+\[
+ H_{r,d}(h)=\{v\in(\Z/d\Z)^r:\textstyle\sum_i v_i=0\pmod h\},
+ \quad W_{r,d}=C_d^r\rtimes C_r,
+ \quad W_{2,d}=C_d^2\rtimes S_2.
+\]
+For $r=2$ the two conventions agree. Cyclic groups permute the
+coordinates cyclically and $S_2$ exchanges the two residual coordinates.
+Set
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ B_*=-\frac{3q+1}{q-1},\qquad
+ h_\ell=\gcd(d,s\ell),\qquad h_2=\gcd(d,2s),\\
+ e=\gcd(\ell,2),\qquad g=\gcd(d,se),\qquad g_2=\gcd(d,2).
+ \end{gathered}
+\end{equation}
+Here $B_*\ne0,1$ and $|B_*|>1$, so the cases below are disjoint.
+
+\begin{theorem}[Every shift and both powers]\label{thm:main}
+For every $m\ge1$,
+\begin{equation}\label{eq:factor}
+ U_{m\ell+2}(AX^d+B;Dt^s,q)=F^mR.
+\end{equation}
+The factors $F,R$ are distinct and geometrically irreducible, of degrees
+$\ell d,2d$. Their roots are simple. Thus \eqref{eq:factor} is the
+complete factorization over both $\C(t)$ and every coefficient field
+$k(t)$ with $q,A,B,D\in k\subseteq\C$; the roots of $F$ have
+multiplicity $m$, and those of $R$ have multiplicity one.
+
+Except at $B=1$, the two geometric splitting fields are linearly
+disjoint. Their complete joint groups and orders are
+\begin{equation}\label{eq:table}
+\begin{array}{c|c|c}
+\text{shift}&\Gal(FR/\C(t))&\text{order}\\\hline
+B=0&C_{\ell d}\times W_{2,d}&2\ell d^3\\
+B\ne0,\ B^\ell\ne1,\ B\ne B_*
+ &W_{\ell,d}\times W_{2,d}&2\ell d^{\ell+2}\\
+B=B_*&W_{\ell,d}\times(H_{2,d}(g_2)\rtimes S_2)
+ &2\ell d^{\ell+2}/g_2\\
+B^\ell=1,\ B\ne1
+ &(H_{\ell,d}(h_\ell)\rtimes C_\ell)\times W_{2,d}
+ &2\ell d^{\ell+2}/h_\ell.
+\end{array}
+\end{equation}
+At $B=1$, the full and residual fields have intersection
+\begin{equation}\label{eq:intersection}
+ \C(t^{1/E}),\qquad
+ E=\frac{d}{\lcm(h_\ell,h_2)}.
+\end{equation}
+Their joint group is the explicitly described group below, of order
+\begin{equation}\label{eq:jointorder}
+                   \boxed{\frac{2\ell d^{\ell+1}}{g}}.
+\end{equation}
+The same statements hold for type II after replacing $q$ by $q^{-1}$.
+\end{theorem}
+
+For the exceptional joint action, choose integers $u_0,v_0$ by
+\begin{equation}\label{eq:bezout}
+ (u_0,v_0)=
+ \begin{cases}(1,(1-\ell)/2),&\ell\text{ odd},\\(0,1),&\ell\text{ even}.
+ \end{cases}
+ \qquad \ell u_0+2v_0=e.
+\end{equation}
+Label full roots by $(j,k)\in\Z/\ell\Z\times\Z/d\Z$ and residual
+roots by $(i,k)\in\{1,2\}\times\Z/d\Z$. All geometric permutations
+are
+\begin{equation}\label{eq:geomaction}
+ (j,k)\mapsto(j+b,k+v_j),\qquad
+ (i,k)\mapsto(\pi(i),k+w_i),
+\end{equation}
+where $b\in C_\ell$, $\pi\in S_2$, and the phases satisfy
+\begin{equation}\label{eq:geomconditions}
+ \frac2e\sum_jv_j=\frac\ell e\sum_iw_i\pmod d,
+ \qquad u_0\sum_jv_j+v_0\sum_iw_i=0\pmod g.
+\end{equation}
+These equations, rather than an abstract group order alone, specify the
+actual action on all roots.
+
+\section{Exact arithmetic constants and every permutation}
+Let $k\subseteq\C$ contain $q,A,B,D$. In particular, it contains
+all $\ell$th roots of unity. The following fields are the exact
+algebraic closures of $k$ in the joint splitting field:
+\begin{equation}\label{eq:constants}
+\begin{array}{c|c}
+\text{shift}&K\\\hline
+B=0&k(\zeta_{\ell d})\\
+B\ne0,\ B^\ell\ne1,\ B\ne B_*&k(\zeta_d)\\
+B=B_*&k(\zeta_d,\eta),\quad\eta^{g_2}=q/A^2\\
+B^\ell=1,\ B\ne1
+ &k(\zeta_d,\eta),\quad\eta^{h_\ell}=(-1)^{\ell-1}D^\ell/A^\ell\\
+B=1&k(\zeta_d,\lambda),\quad\lambda^g=C,
+\end{array}
+\end{equation}
+where
+\begin{equation}\label{eq:C}
+ C=\begin{cases}
+ q^{(1-\ell)/2}D/A,&\ell\text{ odd},\\
+ qD^2/A^2,&\ell\text{ even}.
+ \end{cases}
+\end{equation}
+Each listed field is Galois over $k$, since its required roots of unity
+are already included. The arithmetic group order is the corresponding
+geometric order multiplied by $[K:k]$.
+
+For $B\ne0$, let $\tau\in\Gal(K/k)$ and write
+$\tau(\zeta_d)=\zeta_d^z$. The complete arithmetic root action is
+\begin{equation}\label{eq:arithaction}
+ (j,k)\mapsto(j+b,zk+v_j),\qquad
+ (i,k)\mapsto(\pi(i),zk+w_i).
+\end{equation}
+In the generic row every phase is allowed. At $B=B_*$ the only
+condition is
+\[
+ \zeta_{g_2}^{w_1+w_2}=\tau(\eta)/\eta.
+\]
+At $B^\ell=1$, $B\ne1$, the only condition is
+\[
+ \zeta_{h_\ell}^{\sum_jv_j}=\tau(\eta)/\eta.
+\]
+At $B=1$, the first equation of \eqref{eq:geomconditions} is retained,
+and the second is replaced by
+\begin{equation}\label{eq:arithcompat}
+ \zeta_g^{u_0\sum_jv_j+v_0\sum_iw_i}=\tau(\lambda)/\lambda.
+\end{equation}
+Every displayed permutation occurs.
+
+At $B=0$, label the full roots by $k\in\Z/(\ell d)\Z$.
+If $\tau(\zeta_{\ell d})=\zeta_{\ell d}^z$, the full action is
+$k\mapsto zk+v$ for arbitrary $v\in\Z/(\ell d)\Z$; the residual
+action is the second action of \eqref{eq:arithaction}, reducing $z$
+modulo $d$, with arbitrary phases and permutation.
+
+The exact radical descriptions in \eqref{eq:constants} apply to every
+coefficient field $k$ stated above. Over an algebraically closed field
+their constant degrees are one. Over a specified number field, ordinary
+Kummer theory computes the finite radical degree; no additional
+function-field intersection remains unspecified.
+
+\section{Elementary field and ramification tools}
+We work geometrically over $\C$. A nonzero rational function with a
+simple zero is not a nontrivial power. More generally, if functions
+$f_1,\ldots,f_r$ have private simple zeros, then their $d$th-root
+extensions have degree $d^r$: at the private place of $f_i$, all other
+functions are units, and their radicals split in the completed field
+$\C((z))$, while $X^d-f_i$ is Eisenstein. This is the elementary
+valuation form of Kummer theory \cite{Milne}.
+
+If $L_1,L_2$ are finite Galois extensions, their intersection gives a
+common quotient of their groups. If $L_2$ is unramified at a place,
+inertia from $L_1$ maps to the identity in that quotient. Consequently,
+the normal subgroup generated by any such private inertia is killed.
+We will use this for an entire joint field, not only for pairwise
+independence of individual radicals.
+
+\begin{lemma}[Two-branch Galois covers]\label{lem:twobranch}
+A finite connected Galois cover of $\C(t)$ unramified away from
+$0,\infty$ is $\C(t^{1/f})$ for a unique positive integer $f$.
+It is cyclic of degree $f$ and totally ramified at both possible branch
+points if $f>1$.
+\end{lemma}
+\begin{proof}
+Let its degree be $f$ and the two inertia orders be $e_0,e_\infty$,
+allowing the value one. Riemann--Hurwitz \cite{RH} gives
+$2g_X-2=-f/e_0-f/e_\infty<0$, so $g_X=0$. As each $e_i\le f$,
+the equality $1/e_0+1/e_\infty=2/f$ forces both $e_i=f$.
+Thus the group is the cyclic inertia group at zero. A coordinate $z$
+on the genus-zero source can place the unique points over zero and
+infinity at zero and infinity. The divisor of $t$ is then
+$f(0)-f(\infty)$, so $t=c z^f$. Absorb the nonzero constant into $z$.
+\end{proof}
+
+\section{The two individual splitting fields}
+The individual classifications in this section are established Atlas
+results \cite{QuadPrior,BlockPrior}. We prove the needed statements in
+full, so the joint theorem does not depend on an unchecked group claim.
+
+\begin{lemma}[Shifted full block]\label{lem:full}
+The polynomial $(AX^d+B)^\ell-1-Et^N$, with $\ell\ge2$ and $E\ne0$,
+is geometrically irreducible. Its groups are $C_{\ell d}$ if $B=0$,
+$W_{\ell,d}$ if $B\ne0$, $B^\ell\ne1$, and
+$H_{\ell,d}(h)\rtimes C_\ell$ if $B^\ell=1$, where $h=\gcd(d,N)$.
+The corresponding exact constants are
+$k(\zeta_{\ell d})$, $k(\zeta_d,\zeta_\ell)$, and
+$k(\zeta_d,\zeta_\ell,\eta)$ with
+$\eta^h=(-1)^{\ell-1}E/A^\ell$.
+In the last case the sole phase constraint is
+$\zeta_h^{\sum v_j}=\tau(\eta)/\eta$.
+\end{lemma}
+\begin{proof}
+Put $z^\ell=1+Et^N$; simple zeros of the right-hand side make this
+a cyclic degree-$\ell$ cover. The case $B=0$ is itself a degree-$\ell d$
+binomial with simple zeros, giving the first group.
+For $B\ne0$, use radicands $f_j=(\zeta_\ell^jz-B)/A$.
+If $B^\ell\ne1$, their zeros lie over nonzero simple roots of
+$Et^N=B^\ell-1$, at unramified places of the $z$-cover, and are
+private. The radical kernel therefore has degree $d^\ell$ and fills
+the entire wreath upper bound.
+
+If $B^\ell=1$, first work over $\C(z)$. The field generated by
+all $f_j^{1/d}$ has group $C_d^\ell$, since the $f_j$ have distinct
+simple zeros on the $z$-line. The extension obtained by adjoining $t$,
+with $t^N=(z^\ell-1)/E$, is cyclic of degree $N$. Its intersection
+with the radical field has degree at most $h$, because its group is
+cyclic and a quotient of a group of exponent $d$. The identity
+\begin{equation}\label{eq:fullnorm}
+ \prod_j f_j=\frac{(-1)^{\ell-1}(z^\ell-1)}{A^\ell}
+           =\frac{(-1)^{\ell-1}E}{A^\ell}t^N
+\end{equation}
+puts the unique degree-$h$ subextension in the radical field.
+Thus the intersection degree is exactly $h$ and the full geometric
+degree is $\ell d^\ell/h$. Normalize the radical product $P$ by
+$P^{d/h}=\eta t^{N/h}$. Its phase condition gives an upper bound of
+exactly this size, with arbitrary cyclic block permutation, proving
+the asserted group. The sum-constrained kernel projects onto every
+coordinate: one coordinate can always be balanced in another.
+Consequently the action on the $\ell d$ roots is transitive.
+
+Ratios of roots exhibit the displayed roots of unity. In the final
+case the normalized product also exhibits $\eta$ as a constant.
+Every arithmetic permutation satisfies the indicated semilinear action
+and product equation. Their number is the geometric degree times the
+degree of the listed constant field. The geometric lower bound and
+these visible constants attain that upper bound. This proves the exact
+constant fields and sufficiency of the phase equations in all cases.
+\end{proof}
+
+\begin{lemma}[Quadratic residual at all shifts]\label{lem:residual}
+For $q\notin\{0,1,-1\}$, $U_2(AX^d+B;Dt^s,q)$ is geometrically
+irreducible and has group $H_{2,d}(h)\rtimes S_2$, where
+\[
+ h=\begin{cases}\gcd(d,2s),&B=1,\\
+ \gcd(d,2),&B=B_*,\\1,&B\notin\{1,B_*\}.
+ \end{cases}
+\]
+For $h=1$ its exact constants are $k(\zeta_d)$. At the two exceptional
+shifts they are $k(\zeta_d,\eta)$, with
+\[
+ \eta^h=\begin{cases}qD^2/A^2,&B=1,\\q/A^2,&B=B_*.
+ \end{cases}
+\]
+The sole arithmetic phase condition is
+$\zeta_h^{w_1+w_2}=\tau(\eta)/\eta$.
+\end{lemma}
+\begin{proof}
+Before the parameter power, the quadratic seed discriminant is
+\begin{equation}\label{eq:delta}
+ \Delta(a)=(q-1)^2a^2+2(q^2-1)a+(q-1)^2.
+\end{equation}
+Its two roots are distinct and nonzero, because its own discriminant
+is $16q(q-1)^2\ne0$. The seed splitting field is the rational field
+$\C(z)$ with involution $z\mapsto q/z$, using
+\begin{equation}\label{eq:conic}
+ a=\frac{(q-1)z}{(z-1)(z-q)},\qquad
+ Y_1=1+az,\qquad Y_2=1+aq/z.
+\end{equation}
+For $\alpha_i=(Y_i-B)/A$, their product is $A^{-2}N_B(a)$, where
+\begin{equation}\label{eq:norm}
+ N_B(a)=qa^2+(q+1)(1-B)a+(B-1)(B-q),
+ \quad \disc_aN_B=(q-1)^2(B-1)(B-B_*).
+\end{equation}
+When $B$ is not exceptional, the norm has two simple zeros.
+At most one can be a seed branch where the repeated spectral root
+equals $B$: the two repeated spectral values
+$(q+1)(a+1)/2$ are distinct. At an unramified norm zero the two
+radicands have private simple zeros at the conjugate places.
+They are therefore independent modulo $d$th powers. This gives
+the full wreath group before taking a parameter power.
+
+At the exceptional shifts, put
+$a_*=-2(q+1)/(q-1)$. Then
+\begin{equation}\label{eq:exceptionalnorms}
+ N_1(a)=qa^2,\qquad N_{B_*}(a)=q(a-a_*)^2,
+ \quad\Delta(0)=\Delta(a_*)=(q-1)^2.
+\end{equation}
+Each radicand has a double zero at its private place, and both have
+a simple pole at each of the two places over infinity; the two
+slopes are $1,q$. Adjoin $\alpha_1^{1/d}$ first, of degree $d$
+by a simple pole. It is locally split at the private zero of
+$\alpha_2$, so the second radical has degree at least $d/g_2$.
+The norm-square identity gives the reverse bound, because for even
+$d$ the product of the radicals to power $d/2$ already lies in
+the seed field. Thus the exact kernel degree is $d^2/g_2$.
+
+Now take $a=Dt^s$. The seed stays quadratic since
+$\Delta(Dt^s)$ has $2s$ distinct nonzero roots. If
+$B\notin\{1,q\}$, the entire previous splitting field is unramified
+at $a=0$, whereas every nontrivial subfield of the cyclic power cover
+is totally ramified there. Hence the group is unchanged.
+For $B=q$, the norm is $qa(a-a_1)$, with
+$a_1=q-q^{-1}\ne0$. A cyclic quotient unramified away from zero and
+infinity must kill all nonzero finite inertia. There is a seed branch
+with nonzero norm; its inertia has transposition image and zero sum
+of phases. At $a_1$ the norm has a simple zero, so inertia has phase
+sum one. If $a_1$ is unramified in the seed its block permutation is
+trivial; if it is ramified its block permutation is the transposition.
+These two inertia images generate the abelianization
+$C_d\times C_2$ of $C_d\wr S_2$ in either case. Thus such a cyclic
+quotient is trivial, proving that the parameter power preserves the
+group also at $B=q$.
+
+For $B=1$, let $M_0$ denote the radical splitting field over $\C(z)$.
+The conic formula gives
+\[
+ \alpha_1=\frac{(q-1)z^2}{A(z-1)(z-q)},\qquad
+ \alpha_2=\frac{q(q-1)}{A(z-1)(z-q)}.
+\]
+Inertia at $z=0$ has order $r=d/g_2$ in $M_0/\C(z)$.
+The degree-$s$ cyclic extension defined by $t^s=a(z)/D$ is totally
+ramified there. Their intersection therefore has degree dividing
+$\gcd(s,r)$. Conversely the product norm puts $a^{1/r}$ in $M_0$
+up to a constant; for odd $d$ use Bezout with $2,d$, and for even
+$d$ use the normalized product to power $d/2$. This contains the
+unique degree-$\gcd(s,r)$ subfield of the power cover. The exact
+new radical degree is consequently
+\[
+ \frac{d^2}{g_2\gcd(s,d/g_2)}=\frac{d^2}{\gcd(d,2s)}.
+\]
+
+At $B=1$ normalize the radical product $Q$ by
+$Q^{d/h}=\eta t^{2s/h}$; at $B=B_*$ normalize it by
+$Q^{d/h}=\eta(Dt^s-a_*)^{2/h}$. The resulting phase upper bound
+has exactly the geometric degree proved above. It includes both seed
+permutations and is transitive on the $2d$ roots, since the
+sum-constrained kernel projects onto either coordinate.
+Finally the displayed constants occur in the field by these products
+and root ratios. Counting every permitted arithmetic permutation proves
+that there are no further constants and no further phase constraints.
+\end{proof}
+
+\section{Unit-circle separation and the joint intersections}
+From now on $q$ is primitive of order $\ell\ge3$. In particular
+$|q|=1$ and $q\ne1,-1$.
+
+\begin{lemma}[The quadratic branch values avoid the unit circle]
+\label{lem:circle}
+Neither root of $\Delta$ has absolute value one. The two roots have
+different absolute values. Also $|B_*|>1$.
+\end{lemma}
+\begin{proof}
+For a root $a$ of \eqref{eq:delta},
+\[
+ a+a^{-1}=-2\frac{q+1}{q-1}.
+\]
+The right side is nonzero and purely imaginary. For $|a|=1$ the
+left side is real, an impossibility. The product of the two roots is
+one, so equal absolute values would force each absolute value to be
+one. Finally, writing $c=\operatorname{Re}q$, one has
+\[
+ |B_*|^2=\frac{10+6c}{2-2c}>1,
+\]
+because $c>-1$ and $c<1$.
+\end{proof}
+
+\begin{lemma}[A private norm zero at a nontrivial root shift]
+\label{lem:unitnorm}
+If $B^\ell=1$ and $B\ne1$, then $N_B$ has a nonzero simple zero
+$a_0$ with $a_0^\ell\ne-1$.
+\end{lemma}
+\begin{proof}
+The norm is squarefree, since $B\ne1,B_*$ by
+Lemma~\ref{lem:circle}. First suppose $B\ne q$, so its two roots
+are nonzero. If both had absolute value one, their sum $S$ and product
+$P$ would satisfy $S/\overline S=P$. Here $S\ne0$, and direct use
+of $|B|=|q|=1$ gives
+\[
+ \frac{S}{\overline S}=-\frac Bq,
+ \qquad P=\frac{(B-1)(B-q)}q.
+\]
+Thus $(B-1)(B-q)=-B$, or $q(B-1)=B^2$.
+Absolute values imply $|B-1|=1$. Together with $|B|=1$ this gives
+$B^2-B+1=0$, and then the preceding equation forces $q=1$,
+a contradiction. At least one root therefore lies off the unit circle,
+and it is the desired $a_0$.
+
+If $B=q$, the nonzero norm zero is $a_0=q-q^{-1}$. Unless
+$|a_0|=1$ it again suffices. If $|a_0|=1$, then $a_0=\pm i$
+because it is purely imaginary. Hence
+$q^4-q^2+1=0$, so $q$ has order twelve. In that case
+$a_0^{12}=1\ne-1$, which also suffices.
+\end{proof}
+
+\begin{lemma}[A private full-block radical zero at every other shift]
+\label{lem:privatefull}
+If $B\ne0$ and $B^\ell\ne1$, at least one root of
+$a^\ell=B^\ell-1$ is not a zero of $N_B\Delta$.
+\end{lemma}
+\begin{proof}
+All $\ell$ roots are nonzero and have the same absolute value.
+By Lemma~\ref{lem:circle}, at most one is a zero of $\Delta$;
+at most two are zeros of $N_B$. This proves the claim when
+$\ell\ge4$.
+
+For $\ell=3$, suppose all three were covered. Then the two roots of
+$N_B$ must be $wq,wq^2$, where the remaining root is $w\ne0$.
+Consequently $N_B(a)=q(a^2+wa+w^2)$. Put $v=1-B$.
+Comparison with \eqref{eq:norm} gives
+\[
+ qw=(q+1)v,\qquad qw^2=v(v+q-1).
+\]
+Since $(q+1)^2=q$ for a primitive cube root, the first equation
+gives $qw^2=v^2$. The second then implies $v(q-1)=0$, hence
+$v=0$ and $w=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Joint disjointness for every $B\ne1$]
+Write $L_F,L_R$ for the geometric splitting fields. All finite
+ramification of $L_R/\C(a)$ is contained in the zeros of $N_B\Delta$.
+Nonzero parameter values have simple preimages under $a=Dt^s$, so
+the following private inertia arguments apply unchanged on the
+$t$-line.
+
+If $B=0$, the full field is cyclic of degree $\ell d$, totally
+ramified at each of the $\ell$ unit-circle points $a^\ell=-1$.
+None is a zero of $\Delta$, and at most two are norm zeros. Since
+$\ell\ge3$, one point is unramified in $L_R$. Every nontrivial
+subfield of the full cyclic field is ramified there, proving
+$L_F\cap L_R=\C(t)$.
+
+Suppose $B\ne0$, $B^\ell\ne1$. At the private point supplied by
+Lemma~\ref{lem:privatefull}, full-block inertia is a generator of
+one coordinate $C_d$. Its conjugates under cyclic block rotation
+generate the full radical kernel $C_d^\ell$. Thus any common quotient
+with $L_R$ factors through the top group $C_\ell$.
+At least one of the $\ell$ seed branch values $a^\ell=-1$ is also
+private: none is a zero of $\Delta$ and at most two are zeros of
+$N_B$. Its inertia projects onto a generator of $C_\ell$.
+Killing it kills the remaining quotient. This includes $d=1$,
+when the radical kernel is already trivial.
+
+Finally let $B^\ell=1$, $B\ne1$. Lemma~\ref{lem:circle} excludes
+$B=B_*$, so the residual group is the full wreath group
+$C_d\wr S_2$. Both seed branch points are nonzero and off the unit
+circle, where $L_F$ is unramified. At least one has nonzero norm,
+because the two repeated spectral values are distinct. At that point
+residual inertia is a transposition lift with zero phase sum, conjugate
+in the full wreath group to the pure transposition. Killing its normal
+closure makes the two coordinate rotations equal and kills $S_2$;
+the resulting quotient is the cyclic norm quotient $C_d$, with character
+$(w,\pi)\mapsto w_1+w_2$.
+Lemma~\ref{lem:unitnorm} supplies a nonzero simple norm zero where
+$L_F$ is unramified. Inertia at that point acts on
+$(\beta_1\beta_2)^d=N_B(a)/A^2$ by a primitive $d$th root of unity.
+Its phase-sum image is therefore a generator of the remaining quotient,
+whether or not this point also branches in the quadratic seed.
+That quotient is killed as well. The intersection is trivial.
+\end{proof}
+
+\begin{proof}[The complete intersection at $B=1$]
+The only possible finite branch values of the full field are zero
+and the points $a^\ell=-1$. For the residual they are zero and
+the two zeros of $\Delta$. Lemma~\ref{lem:circle} separates the
+nonzero sets, also after the parameter power. Hence their Galois
+intersection is unramified away from $t=0,\infty$. By
+Lemma~\ref{lem:twobranch} it is $\C(t^{1/f})$ for some $f$.
+
+We determine the largest possible such subfield of each component.
+If $\C(t^{1/f})\subseteq L_F$, applying Lemma~\ref{lem:full}
+after replacing $t$ by $u^f$ gives
+\[
+ f=\frac{\gcd(d,s\ell f)}{h_\ell},
+ \qquad\text{so }f\mid d/h_\ell.
+\]
+Conversely the product norm \eqref{eq:fullnorm} puts
+$\C(t^{1/(d/h_\ell)})$ in $L_F$, by Bezout after dividing the
+exponents by $h_\ell$. Thus this is its largest two-branch subfield.
+The same argument with Lemma~\ref{lem:residual} and the norm
+$qD^2t^{2s}/A^2$ gives largest subfield
+$\C(t^{1/(d/h_2)})$ for $L_R$. Their common subfield is therefore
+exactly \eqref{eq:intersection}.
+
+The compositum degree is
+\[
+ \frac{\ell d^\ell}{h_\ell}\,
+ \frac{2d^2}{h_2}\,
+ \frac{\lcm(h_\ell,h_2)}d
+ =\frac{2\ell d^{\ell+1}}{\gcd(h_\ell,h_2)}
+ =\frac{2\ell d^{\ell+1}}{\gcd(d,s\gcd(\ell,2))}.
+\]
+This proves \eqref{eq:jointorder} with no assumption on the parity
+or common divisors of the exponents.
+\end{proof}
+
+\section{Arithmetic gluing at the common exceptional shift}
+Choose one $d$th root $\beta_j$ of each full-block radicand and
+one $d$th root $\gamma_i$ of each residual radicand. Write
+\[
+ P=\prod_{j=0}^{\ell-1}\beta_j,\qquad Q=\gamma_1\gamma_2.
+\]
+At $B=1$, their exact norms are
+\begin{equation}\label{eq:twonorms}
+ P^d=(-1)^{\ell-1}(D/A)^\ell t^{s\ell},\qquad
+ Q^d=q(D/A)^2t^{2s}.
+\end{equation}
+With $e=\gcd(\ell,2)$, put $M=2/e$ and $L=\ell/e$.
+The constants in \eqref{eq:twonorms} satisfy
+\[
+ \bigl((-1)^{\ell-1}(D/A)^\ell\bigr)^M
+           =\bigl(q(D/A)^2\bigr)^L.
+\]
+For odd $\ell$ this uses $q^\ell=1$; for even $\ell$ it uses
+$q^{\ell/2}=-1$. Thus $P^M/Q^L\in\mu_d$.
+Since $\gcd(M,L)=1$, multiplying the chosen radicals by $d$th
+roots of unity allows the exact normalization
+\begin{equation}\label{eq:normmatch}
+                         P^M=Q^L.
+\end{equation}
+Set
+\begin{equation}\label{eq:theta}
+ \Theta=P^{u_0}Q^{v_0}.
+\end{equation}
+The Bezout relation in \eqref{eq:bezout} gives
+$P=\Theta^L$ and $Q=\Theta^M$. Equations \eqref{eq:twonorms}
+then give
+\begin{equation}\label{eq:thetanorm}
+ \Theta^d=Ct^{se},\qquad
+ \lambda=\Theta^{d/g}t^{-se/g},\qquad\lambda^g=C,
+\end{equation}
+with exactly the constant $C$ in \eqref{eq:C}.
+This proves that the constants claimed for $B=1$ are actually
+contained in the joint field; ratios of roots already exhibit $\zeta_d$.
+
+Every root permutation necessarily has the semilinear block form
+\eqref{eq:arithaction}. Equation \eqref{eq:normmatch} imposes the first
+congruence in \eqref{eq:geomconditions}, and \eqref{eq:thetanorm}
+imposes \eqref{eq:arithcompat}. For any fixed automorphism $\tau$
+of $K$, there are exactly $d^{\ell+1}/g$ phase vectors satisfying
+these two requirements. Indeed the pair of sums $(V,W)$ satisfying
+$MV=LW$ modulo $d$ is uniquely of the form $(Lz,Mz)$, because
+$Lu_0+Mv_0=1$. Its second character is $z$ modulo $g$.
+The individual coordinates with these sums contribute $d^{\ell-1}$
+and $d$ choices. Including the independent block permutations gives
+$2\ell d^{\ell+1}/g$ allowed permutations for each $\tau$.
+
+This equals the geometric degree already proved. The arithmetic degree
+is at least that degree times $[K:k]$, because the displayed constants
+lie in the field, and it is at most the number of allowed permutations.
+Both bounds coincide. Hence $K$ is the exact constant field, every
+allowed arithmetic permutation occurs, and no hidden phase or constant
+condition remains.
+
+For all shifts $B\ne1$, the two fields were proved geometrically
+disjoint. Their individual constant fields in Lemmas~\ref{lem:full}
+and \ref{lem:residual} have compositum exactly as listed in
+\eqref{eq:constants}. Counting the two component actions with the
+same constant automorphism gives the geometric product degree times
+$[K:k]$, an attained upper bound. This proves every remaining
+arithmetic assertion.
+
+\section{Factorization, boundary indices, and examples}
+For completeness, the recurrence \eqref{eq:rec} gives the finite
+Newton expansion
+\begin{equation}\label{eq:newton}
+ U_n(Y;a,q)=\sum_{r=0}^n{n\brack r}_q
+ (-a)^{n-r}q^{\binom{n-r}{2}}\prod_{i=0}^{r-1}(Y-q^i).
+\end{equation}
+It follows by induction with the Gaussian-binomial recurrence;
+the Gaussian coefficients are polynomials, so this identity is valid
+at roots of unity. At a primitive $\ell$th root, the intermediate
+coefficients ${\ell\brack r}_q$ vanish, giving
+$U_\ell=Y^\ell-a^\ell-1$. The recurrence coefficients are
+$\ell$-periodic, and $1-q^{m\ell}=0$. Induction starting at
+$m\ell$ therefore proves
+\[
+ U_{m\ell+r}=(Y^\ell-a^\ell-1)^mU_r\qquad(0\le r<\ell).
+\]
+This establishes \eqref{eq:factor}. The component groups proved above
+are transitive, so the two factors are irreducible. They are distinct
+because $\ell d>2d$. Characteristic zero gives simple roots in each
+factor and hence all stated multiplicities.
+
+At $m=0$ the polynomial is the residual alone, completely classified by
+Lemma~\ref{lem:residual}. Combined with the already completed full-block
+and residual-linear cases \cite{LinearPrior}, this gives every index,
+every shift, and both powers at every primitive cube root. We do not
+assert a classification here for residual degrees $3,\ldots,\ell-1$
+when $\ell\ge4$.
+
+\paragraph{A nontrivial shared field at a cube root.}
+Let $q^2+q+1=0$, $A=D=1$, $B=1$, $d=5$, $s=1$. Then
+\[
+ F=(X^5+1)^3-t^3-1,\qquad R=U_2(X^5+1;t,q).
+\]
+The component geometric orders are $3\cdot5^3$ and $2\cdot5^2$,
+and their intersection is $\C(t^{1/5})$. Their joint order is
+$6\cdot5^4=3750$, rather than the product of the component orders.
+Over $k=\Q(q)$ the exact constants are $k(\zeta_5)$, of degree four,
+so the arithmetic order is $15000$. The phase equation is
+$2\sum v_j=3(w_1+w_2)\pmod5$.
+
+\paragraph{An even-order norm relation.}
+Take $q=i$, $\ell=4$, $A=D=1$, $B=1$, $d=6$, $s=1$.
+Here $g=2$, $C=i$, and the exact constants over $\Q(i)$ are
+\[
+ K=\Q(i,\zeta_6,\sqrt i)=\Q(\zeta_{24}).
+\]
+The geometric order is $4\cdot6^5=31104$, and the arithmetic order
+is four times this. The root products satisfy $P=Q^2$, and
+$Q^3=\sqrt i\,t$. These two identities encode the entire coupling.
+
+\paragraph{A separate quadratic shift exception.}
+For $q=i$, the exceptional residual shift is $B_*=-1+2i$.
+At this shift the two fields are geometrically disjoint for every
+$d,s$, although the residual kernel loses a factor two whenever
+$d$ is even. For even $d$ the exact joint constants are
+$\Q(i,\zeta_d,\sqrt i)$ if $A,D\in\Q^\times$.
+This exception does not coincide with the joint-overlap shift $B=1$.
+
+\section{Provenance and reproducible verification}
+The current Atlas snapshot inspected for this continuation is
+\texttt{dc68dc0}. Its fixed-base Carlitz entry retains a broad
+undetermined joint scope. The pre-existing quadratic article determines
+the residual by itself for every shift \cite{QuadPrior}; the cubic
+coordinate-powers article determines its joint field with the full block
+at zero shift \cite{ZeroPrior}. The preceding factored-Atlas dossier
+determines all shifts with residual degree one \cite{LinearPrior}.
+The new deduction proved here is the complete joint residual-two
+classification for every shift. The unit-circle lemmas, common two-branch
+cover, and exact norm gluing supply this deduction.
+
+The accompanying script \path{verify_carlitz_quadratic_residual.py}
+checks the polynomial identities, the cyclotomic boundary calculations,
+the arithmetic norm normalization, and finite instances of the complete
+permutation groups and intersection formula. These are reproducible
+checks of the proof's algebra; the infinite conclusions follow from
+the proved arguments, not from extrapolating numerical cases.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and its
+$q$-analogue}, Delft Report 98-17 (1998), Sections 3.24--3.25.
+\url{https://tudelft.roelofkoekoek.nl/askey.html}.
+\bibitem{Milne} J. S. Milne, \emph{Fields and Galois Theory},
+version 5.10 (2022), section on Kummer theory.
+\url{https://www.jmilne.org/math/CourseNotes/ft.html}.
+\bibitem{RH} The Stacks Project, Section 53.12, Riemann--Hurwitz,
+Tag 0C1B. \url{https://stacks.math.columbia.edu/tag/0C1B}.
+\bibitem{QuadPrior} Polynomial Arithmetic Atlas,
+\emph{Every shifted power of the quadratic Al-Salam--Carlitz family},
+13 December 2026, source \path{quadratic_carlitz_all_bases.tex}
+in \path{literature/manuscripts/2026-12-13-rounds34/round3/proofs/}.
+\bibitem{BlockPrior} Polynomial Arithmetic Atlas,
+\emph{Complete groups for shifted cyclic root blocks and root-of-unity
+Al-Salam--Carlitz and alternative q-Charlier polynomials},
+13 December 2026, source \path{cyclic_root_blocks.tex} in the same directory.
+\bibitem{ZeroPrior} Polynomial Arithmetic Atlas,
+\emph{Every coordinate power of cubic Al-Salam--Carlitz polynomials},
+13 December 2026, Section 6, source \path{cubic_carlitz_coordinate_powers.tex}.
+\bibitem{LinearPrior} \emph{All shifted powers of Al-Salam--Carlitz
+polynomials at base $-1$}, factored-Atlas continuation, 14 December 2026,
+source \path{carlitz_joint_all_shifts.tex},
+\path{literature/manuscripts/2026-12-14-factored-atlas/tutte/}.
+All Atlas references are at
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

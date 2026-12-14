@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve,dirname,join} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const repo=resolve(process.argv[2] || '/tmp/atlas-factors-round2-20261214');
+const script=join(repo,'scripts/named-polynomial-updates.mjs');
+const out=dirname(fileURLToPath(import.meta.url));
+let source=await readFile(script,'utf8');
+source=source.replaceAll('import.meta.url',JSON.stringify(pathToFileURL(script).href)).replaceAll("from './","from '"+new URL('./',pathToFileURL(script)).href).replace('const editions=[','export const editions=[');
+const {editions}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+await writeFile(join(out,'ordered_editions.json'),JSON.stringify(editions,null,2));
+console.log(editions.length);

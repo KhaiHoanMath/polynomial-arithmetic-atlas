@@ -1,0 +1,192 @@
+<!-- Retained source edition; numbering from a source-hashed LaTeX compilation. -->
+<aside class="named-scope-note"><p><strong>Scope and reading guide.</strong> Every primitive order at least three, every shift and both powers in residual degree two; the full and residual factor fields are treated together.</p></aside>
+<span id="alternative-q-charlier-quadratic-joint-theorem"></span>
+<h2 id="definitions-and-the-complete-answer">1. Definitions and the complete answer</h2>
+<p>Use the canceled finite-series normalization <span id="eq-finite"></span>\[
+ K_n(Y;a,q)=\sum_{j=0}^n(-1)^j
+ q^{\binom j2-(n-1)j}{n\brack j}_q(-a q^n;q)_jY^j.\]<span class="source-equation-number">(1)</span> Away from singular bases this is the standard alternative q-Charlier finite series [<a href="#ref-KS">KS</a>, Section 3.22]. The Gaussian coefficients are polynomials in \(q\), so <a href="#eq-finite">(1)</a> defines its coefficientwise continuation at every nonzero root of unity.</p>
+<p>Fix a primitive \(\ell\)th root \(q\) with \(\ell\ge3\), \(A,D\ne0\), \(B\in\mathbb C\), positive integers \(d,s\), and an indeterminate \(t\). Put \[u=-q^2Dt^s,\quad Y=AX^d+B,
+ \quad F=(1-u^\ell)Y^\ell-1,\] and <span id="eq-residual"></span>\[
+ R=1-\frac{q+1}{q}(1-u)Y
+          +\frac1q(1-u)(1-qu)Y^2.\]<span class="source-equation-number">(2)</span> Let \(h=\gcd(d,\ell)\), \(W_{\ell,d}=C_d^\ell\rtimes C_\ell\), and \(W_{2,d}=C_d^2\rtimes S_2\). Define the actual subgroup <span id="eq-J"></span>\[
+ J_{\ell,d}=\{(v,b)\in(\mathbb Z/d\mathbb Z)^\ell\rtimes\mathbb Z/\ell\mathbb Z:
+                          \textstyle\sum_jv_j=b\pmod h\}.\]<span class="source-equation-number">(3)</span></p>
+<div id="thm-main" class="theorem">
+<p><strong>Theorem 1.1</strong> (All shifts, orders, and powers).  <em>For every \(m\ge1\), <span id="eq-factor"></span>\[
+             K_{m\ell+2}(AX^d+B;Dt^s,q)=(-1)^mF^mR.\]<span class="source-equation-number">(4)</span> The displayed factors are distinct and geometrically irreducible of degrees \(\ell d\) and \(2d\). Each has simple roots; the full-block roots have multiplicity \(m\) in the original polynomial, and the residual roots have multiplicity one. The two geometric splitting fields are linearly disjoint for every \(B\). Their complete joint groups are <span id="eq-groups"></span>\[
+\begin{array}{c|c|c}
+\text{shift}&amp;\operatorname{Gal}(FR/\mathbb C(t))&amp;\text{order}\\\hline
+B=0&amp;C_{\ell d}\times W_{2,d}&amp;2\ell d^3\\
+B\ne0,\ B^\ell\ne1&amp;W_{\ell,d}\times W_{2,d}&amp;2\ell d^{\ell+2}\\
+B^\ell=1&amp;J_{\ell,d}\times W_{2,d}&amp;2\ell d^{\ell+2}/h.
+\end{array}\]<span class="source-equation-number">(5)</span> For the residual alone (\(m=0\)), every shift has the full geometric group \(W_{2,d}\) and is geometrically irreducible.</em></p>
+</div>
+<p>Let \(k\subseteq\mathbb C\) contain \(q,A,B,D\). Choose coherent primitive roots of unity so that \(\zeta_d^{d/h}=\zeta_\ell^{\ell/h}=\zeta_h\). The field \(k\) contains \(\zeta_\ell\) because it contains \(q\). The exact joint constants are <span id="eq-constants"></span>\[
+\begin{array}{c|c}
+B=0&amp;K=k(\zeta_{\ell d})\\
+B\ne0,\ B^\ell\ne1&amp;K=k(\zeta_d)\\
+B^\ell=1&amp;K=k(\zeta_d,\kappa),\quad\kappa^h=(-1)^{\ell-1}.
+\end{array}\]<span class="source-equation-number">(6)</span> For odd \(\ell\) choose \(\kappa=1\); for even \(\ell\) one may choose \(\kappa=\zeta_{2h}\). The residual alone has exact constants \(k(\zeta_d)\). Thus all arithmetic orders are the corresponding geometric orders times \([K:k]\). The groups and constant fields are independent of the positive parameter exponent \(s\).</p>
+<p>For \(B\ne0\), label the full roots by \((j,k)\in C_\ell\times C_d\) and residual roots by \((i,k)\in\{1,2\}\times C_d\). For each \(\tau\in\operatorname{Gal}(K/k)\), write \(\tau(\zeta_d)=\zeta_d^z\). Every arithmetic permutation is exactly an action <span id="eq-actions"></span>\[
+ (j,k)\mapsto(j+b,zk+v_j),\qquad
+ (i,k)\mapsto(\pi(i),zk+w_i),\]<span class="source-equation-number">(7)</span> with arbitrary \(b\in C_\ell\), \(\pi\in S_2\), and residual phases \(w_i\in C_d\). The full phases are arbitrary in the generic case; if \(B^\ell=1\) their sole constraint is <span id="eq-character"></span>\[
+          \zeta_h^{\sum_jv_j-b}=\tau(\kappa)/\kappa.\]<span class="source-equation-number">(8)</span> All displayed actions occur. At \(B=0\), the full block instead has the affine action \(k\mapsto zk+v\) on \(C_{\ell d}\), with \(v\) arbitrary and \(\tau(\zeta_{\ell d})=\zeta_{\ell d}^z\); the residual action is as above, reducing \(z\) modulo \(d\).</p>
+<h2 id="the-quadratic-residual-has-its-full-group-at-every-shift">2. The quadratic residual has its full group at every shift</h2>
+<p>We first use \(u\) as an independent variable. For the unpowered residual, write \(Y_1,Y_2\) for its two roots and \(Z_i=1/Y_i\). They solve <span id="eq-reciprocal"></span>\[
+ qZ^2-(q+1)(1-u)Z+(1-u)(1-qu)=0.\]<span class="source-equation-number">(9)</span> Its discriminant is <span id="eq-delta"></span>\[
+ (q-1)(1-u)\bigl((q-1)+(3q+1)u\bigr).\]<span class="source-equation-number">(10)</span> It has two simple zeros at \(1\) and <span id="eq-delta0"></span>\[
+             \delta=-\frac{q-1}{3q+1}.\]<span class="source-equation-number">(11)</span> These are distinct and nonzero, and \(|\delta|&lt;1\). Indeed \(|3q+1|^2-|q-1|^2=8(1+\operatorname{Re}q)&gt;0\). The seed splitting field is therefore quadratic.</p>
+<p>Put \(\alpha_i=(Y_i-B)/A\). Their norm is <span id="eq-norm"></span>\[
+ \alpha_1\alpha_2=\frac{N_B(u)}{A^2(1-u)(1-qu)},\qquad
+ N_B(u)=q-(q+1)(1-u)B+(1-u)(1-qu)B^2.\]<span class="source-equation-number">(12)</span> At \(u=q^{-1}\) the quadratic seed is unramified. One root \(Y_i\) has a simple pole, and the other tends to <span id="eq-Bc"></span>\[
+                         B_c=\frac{q^2}{q^2-1}.\]<span class="source-equation-number">(13)</span> If \(B\ne B_c\), the two shifted radicands thus have private simple poles at the conjugate places above \(q^{-1}\). Adjoining their \(d\)th roots has exact degree \(d^2\), by the private valuation argument.</p>
+<p>At the remaining shift \(B=B_c\), one has the exact cancellation <span id="eq-cancelnorm"></span>\[
+ \frac{N_{B_c}(u)}{(1-u)(1-qu)}
+ =\frac{q(q^3u+q^2-q-1)}{(q-1)^2(q+1)^2(u-1)}.\]<span class="source-equation-number">(14)</span> Its zero is \(\beta=(-q^2+q+1)/q^3\). The identities \[\beta-q^{-1}=-\frac{(q-1)(2q+1)}{q^3},\qquad
+ \beta-\delta=\frac{(q^2-2q-1)^2}{q^3(3q+1)},\] show that \(\beta\) differs from \(q^{-1}\) and both seed branch points; \(\beta-1=-(q-1)(q+1)^2/q^3\ne0\). All excluded zeros of the numerators, other than \(q=\pm1\), have absolute value different from one. Thus \(\beta\) is an unramified simple norm zero, giving private simple zeros of the shifted radicands at its two conjugate places. Again their radical degree is \(d^2\).</p>
+<p>In every case the complete geometric group is consequently \(C_d^2\rtimes S_2\). Its transitive action proves irreducibility. Root ratios exhibit \(\zeta_d\). The semilinear wreath upper bound over \(k(\zeta_d)\) has the same order \(2d^2\), proving that \(k(\zeta_d)\) is the exact constant field and that every permitted arithmetic action occurs.</p>
+<p>The only possible finite residual branch values are <span id="eq-branchsupport"></span>\[
+                1,\ q^{-1},\ \delta,\quad\text{and the zeros of }N_B.\]<span class="source-equation-number">(15)</span> This containment, allowing cancellations at some listed values, is all that the joint argument needs.</p>
+<h2 id="the-full-block-and-its-actual-seed-inertia">3. The full block and its actual seed inertia</h2>
+<p>The full-block theorem is retained from [<a href="#ref-BlockPrior">BlockPrior</a>; <a href="#ref-LinearPrior">LinearPrior</a>]; we supply the group and inertia proofs needed for the new joint result. Write \(z^\ell=(1-u^\ell)^{-1}\). If \(B=0\), the full block is the binomial \(X^{\ell d}=A^{-\ell}(1-u^\ell)^{-1}\). A simple pole at each \(u^\ell=1\) gives its full cyclic group \(C_{\ell d}\).</p>
+<p>Suppose \(B\ne0\). Over \(\mathbb C(z)\), the functions \(f_j=(\zeta_\ell^jz-B)/A\) have distinct simple zeros. Their radical field \(L\) has group \(C_d^\ell\). The parameter extension \[u^\ell=(z^\ell-1)/z^\ell\] is cyclic of degree \(\ell\) and totally ramified at \(z^\ell=1\). If \(B^\ell\ne1\), the field \(L\) is unramified at those points, so its intersection with the parameter extension is trivial. This gives the full wreath group \(W_{\ell,d}\). If \(B^\ell=1\), the cyclic intersection has degree at most \(h=\gcd(d,\ell)\), since its exponent divides \(d\). For radicals \(\beta_j^d=f_j\), their product \(P\) satisfies <span id="eq-fullnorm"></span>\[
+                  P^d=(-1)^{\ell-1}(uz/A)^\ell.\]<span class="source-equation-number">(16)</span> Thus \(L\) contains \(u^{\ell/h}\) up to a nonzero constant and a power of \(z\), and the intersection degree is exactly \(h\). Normalize the product by <span id="eq-fullnormalize"></span>\[
+ P^{d/h}=\kappa(uz/A)^{\ell/h},\qquad
+                         \kappa^h=(-1)^{\ell-1}.\]<span class="source-equation-number">(17)</span> An automorphism with top rotation \(b\) and phases \(v_j\) then satisfies \(\sum v_j=b\pmod h\). Counting its possibilities gives \(\ell d^\ell/h\), exactly the proved geometric degree. Hence its group is precisely \(J_{\ell,d}\). The element \((e_0,1)\) is a single \(\ell d\)-cycle on the full roots, so this group is transitive. The generic full wreath action is also transitive. This proves irreducibility of the full block.</p>
+<p>For arithmetic, root ratios exhibit the relevant roots of unity, and <a href="#eq-fullnormalize">(17)</a> exhibits \(\kappa\). The indicated semilinear action and <a href="#eq-character">(8)</a> give exactly the geometric number of permutations for each automorphism of the displayed constants. The matching lower bound proves their exactness and the sufficiency of all the stated arithmetic conditions for the full block.</p>
+<p>Let \(\rho\) rotate coordinates in \(C_d^\ell\), and in \(W=C_d^\ell\rtimes C_\ell\) put <span id="eq-generators"></span>\[
+ a=(e_0,0),\qquad t_0=(e_0,1),\qquad t_k=a^kt_0a^{-k}.\]<span class="source-equation-number">(18)</span> Then \(t_k\in J_{\ell,d}\) and \(a^\ell\in J_{\ell,d}\).</p>
+<div id="lem-primitive" class="lemma">
+<p><strong>Lemma 3.1</strong> (Two private points with primitive ratio).  <em>If a normal subgroup of \(J_{\ell,d}\) contains \(t_k,t_{k+c}\) with \(\gcd(c,\ell)=1\), it is all of \(J_{\ell,d}\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Because \(a^\ell\in J_{\ell,d}\), normality permits replacing \(c\) by any \(c+\ell n\). Choose such a representative \(c'\) coprime to \(d\): primes dividing both \(d,\ell\) already do not divide \(c\); for the other primes the Chinese remainder theorem chooses \(n\) avoiding divisibility. The normal subgroup contains \[t_{k+c'}t_k^{-1}=c'(e_0-\rho e_0).\] Since \(c'\) is invertible modulo \(d\), it contains \(e_0-\rho e_0\). Conjugates under \(t_0\) generate the entire augmentation subgroup \(V_0=\{v:\sum v_j=0\pmod d\}\). The quotient \(J_{\ell,d}/V_0\) is the cyclic group \[\{(r,b)\in C_d\times C_\ell:r=b\pmod h\},\] of order \(d\ell/h\), generated by the image \((1,1)\) of every \(t_k\). Killing one such generator kills this quotient too. ◻</p>
+</div>
+<div id="lem-inertia" class="lemma">
+<p><strong>Lemma 3.2</strong> (Geometric identification of the inertia).  <em>When \(B^\ell=1\), the full-field inertia at the points \(u^\ell=1\) is generated, up to conjugacy in \(J_{\ell,d}\), by the elements \(t_k\) in their cyclic order. Thus a second Galois cover unramified at two such points whose ratio is a primitive \(\ell\)th root is linearly disjoint from the full field.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> First use \(w=u^\ell\) and the polynomial \((1-w)(AX^d+B)^\ell-1\) over \(\mathbb C(w)\). The independent linear radicands over \(\mathbb C(z)\) give its full group \(W\). At \(w=0\), one shifted root vanishes simply, with inertia \(a=(e_0,0)\). At \(w=1\), each full root has a pole of order \(1/(\ell d)\). Choose a generator whose seed action is \(z\mapsto\zeta_\ell z\). It has phase sum one. Conjugating by a phase vector makes it \((e_0,1)\) and leaves \(a\) unchanged.</p>
+<p>For the cyclic cover \(w=u^\ell\), lift a path to \(w=1\) after turning \(k\) times around zero. The resulting inertia generators at the lifted points are \(a^kt_0a^{-k}\). Changing paths conjugates within the pullback group, already identified as \(J_{\ell,d}\). The intersection with an unramified second cover kills its indicated inertia generators. Lemma <a href="#lem-primitive">3.1</a> then proves trivial intersection. In particular, cyclically adjacent private points suffice. ◻</p>
+</div>
+<div id="lem-cubicquotient" class="lemma">
+<p><strong>Lemma 3.3</strong> (The one-private-point quotient at order three).  <em>For \(\ell=3\), a quotient of \(J_{3,d}\) killing one \(t_k\) has order dividing three. If \(3\nmid d\) it is trivial. In every case it kills every phase vector \(3e_j\).</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The group \(J_{3,d}\) is normal in \(W\), so conjugating by \(a^{-k}\) reduces to \(t_0=1\) in the quotient. If \(3\nmid d\), then \(J=W\). The relation \(t_0=1\) expresses the top rotation as the inverse of a coordinate phase. All coordinate phases therefore become equal. Their common image has order dividing both \(d\) and three, so is trivial.</p>
+<p>If \(3\mid d\), the phase subgroup of \(J\) is generated by \(x=e_1-e_0\), \(y=e_2-e_0\), and \(z_0=3e_0\). Conjugating by \(t_0\) rotates the coordinates. Killing \(t_0\) imposes \(x=y-x\) and \(y=-x\), hence \(y=2x\) and \(3x=0\). Also \(t_0^3=(1,1,1)=z_0+x+y\), so \(z_0=0\) in the quotient. It is therefore generated by \(x\) of order dividing three. The vectors \(3e_j\) are cyclic conjugates of \(z_0\) and are all killed. ◻</p>
+</div>
+<h2 id="disjointness-at-every-shift">4. Disjointness at every shift</h2>
+<p>Let \(L_F,L_R\) denote the full and residual geometric splitting fields over \(\mathbb C(u)\).</p>
+<h3 id="zero-and-nonexceptional-full-block-shifts">4.1. Zero and nonexceptional full-block shifts</h3>
+<p>If \(B=0\), the full cyclic field is totally ramified at all \(\ell\) points \(u^\ell=1\). The residual has no norm zeros and only the two unit-circle branch values \(1,q^{-1}\), since \(|\delta|&lt;1\). As \(\ell\ge3\), a private full branch point exists, proving that the cyclic field intersects \(L_R\) trivially.</p>
+<p>Now suppose \(B\ne0\), \(B^\ell\ne1\). The \(\ell\) full radical branch values satisfy <span id="eq-radbranch"></span>\[
+                       u^\ell=1-B^{-\ell}.\]<span class="source-equation-number">(19)</span> They are distinct and nonzero, and none is a seed point \(u^\ell=1\). Thus among the residual branch support <a href="#eq-branchsupport">(15)</a>, only \(\delta\) and the at most two norm zeros can occur there. If \(\ell\ge4\), one radical branch value is private. For \(\ell=3\), if all three values were covered, the two norm roots would be \(wq,wq^2\), the remaining value being \(w\ne0\). Comparison of \[N_B(u)=qB^2(u^2+wu+w^2)\] with <a href="#eq-norm">(12)</a> gives \[qBw=(q+1)(1-B),\qquad
+ q-(q+1)B+B^2=qB^2w^2=(1-B)^2.\] The last equality uses \((q+1)^2=q\). It implies \((q-1)(1-B)=0\), so \(B=1\) and \(w=0\), a contradiction. Therefore a private full radical branch exists in every order. Its inertia generates a coordinate \(C_d\), whose conjugates generate the entire radical kernel. Every common quotient consequently factors through the top cyclic seed group \(C_\ell\).</p>
+<p>If \(\ell\ge5\), at most four of the \(\ell\) seed points are in the residual branch support: \(1,q^{-1}\) and at most two norm zeros. One seed point is private and kills the remaining quotient. For \(\ell=4\), the other two seed points are \(q,-1\). If both were norm zeros, their quadratic numerator would be \(qB^2(u-q)(u+1)\). Comparing the linear coefficients gives \(B=1/2\); but \(N_{1/2}(q)=(q-1)/2\ne0\). Hence there is a private seed point in this order too.</p>
+<p>It remains to consider \(\ell=3\) with \(N_B(q)=0\), since otherwise \(q\) is a private seed point. A nontrivial common quotient would have order three. The abelianization of \(C_d\wr S_2\) is \(C_d\times C_2\), so this is possible only if \(3\mid d\), and the unique such cyclic subfield of the residual is generated by \[\left(\frac{N_B(u)}{(1-u)(1-qu)}\right)^{1/3}.\] Its cubic Kummer class would have to agree, up to an invertible power, with \((1-u^3)^{-1}\), the full seed class. At \(u=1\) both classes have valuation \(-1\) modulo three, so that power must be one. At \(u=q\), the norm has valuation one unless its numerator has a double zero there. A double zero would imply \(N_B=qB^2(u-q)^2\); the linear coefficient then forces \(B=1/3\), where \(N_{1/3}(q)=(2q-1)/3\ne0\). Thus the zero is simple. The valuation at \(q\) is therefore \(1\) for the residual norm and \(-1\) for the seed class, a contradiction modulo three. This proves disjointness in every nonexceptional full-block shift.</p>
+<h3 id="root-of-unity-shifts-of-order-at-least-four">4.2. Root-of-unity shifts of order at least four</h3>
+<p>Assume \(B^\ell=1\) and \(\ell\ge4\). The residual can ramify at at most four of the seed points \(u^\ell=1\). If \(\ell\ge9\), the remaining at least \(\ell-4\) points contain a cyclically adjacent pair: a subset of a cycle with no adjacent elements has size at most \(\lfloor\ell/2\rfloor\). Lemma <a href="#lem-inertia">3.2</a> proves disjointness.</p>
+<p>For \(4\le\ell\le8\), the two points \(u=q,q^2\) are private for every \(B^\ell=1\). They are distinct from \(1,q^{-1}\) and \(\delta\). The following exact certificates prove that neither is a norm zero. For \(j=1,2\), define \[T_{\ell,j}(q)=\operatorname{Res}_B(B^\ell-1,N_B(q^j))
+                         \pmod{\Phi_\ell(q)}.\] The remainders are:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">\(\ell\)</th>
+<th style="text-align: center;">\(j\)</th>
+<th style="text-align: left;">\(T_{\ell,j}(q)\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">\(16q-47\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">\(-48q-63\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">\(-70q^3-60q^2-30q-39\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">\(-215q^3-170q^2+65q+171\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">\(15q-47\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">\(96q-1532\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">\(497q^5-448q^4-504q^3+462q^2+77q-671\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">\(-427q^5-1043q^4-1204q^3-644q^2-42q+127\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">\(-928q^3+176q^2+672q-1135\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">\(928q^3+112q^2-736q-1215\)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each displayed polynomial is nonzero of degree less than \(\deg\Phi_\ell\), so its value at a primitive \(q\) is nonzero. Each is a direct determinant computation of the displayed resultant; the accompanying verifier recomputes every coefficient exactly. Thus no \(\ell\)th root \(B\) makes either norm value vanish. The ratio of \(q^2\) and \(q\) is primitive of order \(\ell\), so the primitive-step inertia lemma proves disjointness in these remaining orders as well.</p>
+<h3 id="all-root-shifts-at-order-three">4.3. All root shifts at order three</h3>
+<p>Let \(\ell=3\) and \(B\in\{1,q,q^2\}\). The point \(u=q\) is private. Indeed the values of \(N_B(q)\) at these three shifts are respectively \[1,\quad -3q-2,\quad 6q+1,\] all nonzero. It differs from \(1,q^{-1},\delta\). Lemma <a href="#lem-cubicquotient">3.3</a> shows that a common quotient has order dividing three and kills every \(3e_j\). The latter are precisely the possible full-field inertia generators at \(u=0\): they come from lifting the \(w=0\) generator \(a\) through \(w=u^3\). Thus any such common quotient is unramified at zero. The full field is also unramified at infinity, since \(B\ne0\), and has no other finite branch points outside \(u^3=1\) and zero.</p>
+<p>If the common quotient had order three, it would again be the residual norm cubic. Its numerator is quadratic and has at least one zero, of multiplicity one or two. None of its zeros lies at a seed point: \(N_B(1)=q\), the three values at \(q\) were just computed, and \(N_B(q^{-1})=0\) would force \(B=B_c\), whereas \(|B_c|=1/\sqrt3\ne1\) at a primitive cube root. Consequently its norm cubic ramifies at some point outside the seed set, possibly at zero. The full common quotient is unramified at every such point. This contradiction proves trivial intersection, and completes the disjointness proof for all shifts and orders.</p>
+<h2 id="all-parameter-powers-and-exact-arithmetic-groups">5. All parameter powers and exact arithmetic groups</h2>
+<p>For \(B\ne0\), the full seed has unramified expansions at infinity \(z=\rho/u+O(u^{-\ell-1})\), with \(\rho^\ell=-1\). The residual seed has two unramified expansions \(Y_i=v_i/u+O(u^{-2})\), where the two distinct nonzero constants \(v_i\) solve \[qv^2+(q+1)v+q=0.\] Its discriminant is \(-(q-1)(3q+1)\ne0\). All shifted radical functions in both fields therefore tend to the nonzero constant \(-B/A\). Their entire joint field is unramified at \(u=\infty\). For \(B=0\), both fields are unramified at \(u=0\): the full spectral roots are the \(\ell\)th roots of unity, and the residual spectral roots are \(1,q\), all simple and nonzero.</p>
+<p>Every nontrivial subfield of the cyclic power cover \(u=-q^2Dt^s\) is totally ramified at zero and infinity. Its intersection with the joint field is therefore trivial, using the unramified endpoint just identified. Thus the full geometric product degree, each factor’s irreducibility, and the disjointness all persist for every \(s,D\).</p>
+<p>The exact residual constants \(k(\zeta_d)\) were proved above and are contained in the full-block constants in <a href="#eq-constants">(6)</a>. Every joint arithmetic automorphism must have the two component actions with a common automorphism of these constants. This gives an upper bound equal to the geometric product degree times \([K:k]\). The geometric disjointness and the visible constants attain this bound. Hence the field \(K\) is exact and every action <a href="#eq-actions">(7)</a> with <a href="#eq-character">(8)</a> when applicable occurs. After a parameter power, the same constants remain visible, the geometric degree is unchanged, and the same upper bound proves arithmetic exactness again.</p>
+<h2 id="the-factorization-and-its-index-boundaries">6. The factorization and its index boundaries</h2>
+<p>The finite \(q\)-binomial identity \[\prod_{j=0}^{m\ell+r-1}(1+q^jT)
+ =\bigl(1-(-T)^\ell\bigr)^m\prod_{j=0}^{r-1}(1+q^jT)\] gives the root-of-unity Gaussian identity \[{m\ell+r\brack k\ell+b}_q=\binom mk{r\brack b}_q,
+ \qquad 0\le r,b&lt;\ell.\] For \(r=2\), only \(b=0,1,2\) survive. A complete Pochhammer cycle in <a href="#eq-finite">(1)</a> is \(1-(-a)^\ell\). The quotient of its sign and \(q\)-power coefficient at \(j=k\ell+b\) by the residual coefficient at \(b\) equals \((-1)^k\). Thus the finite sum factors as \[\left[1-\bigl(1-(-a)^\ell\bigr)Y^\ell\right]^m K_2(Y;a,q).\] Here \((-a)^\ell=u^\ell\), and \(K_2\) is exactly <a href="#eq-residual">(2)</a>. This proves <a href="#eq-factor">(4)</a> directly without any limiting interchange.</p>
+<p>The complete geometric groups are transitive on each displayed block, so both factors are irreducible. Their different degrees show that they are coprime, and characteristic zero gives simple roots in each factor. This proves every factorization and multiplicity assertion. At \(m=0\), retain only the already proved residual theorem. Together with the earlier full-block and linear-residual results [<a href="#ref-LinearPrior">LinearPrior</a>], this determines every index at primitive cube roots, with every affine spectral power and parameter power. Residual degrees \(3,\ldots,\ell-1\) at larger orders are not included in this theorem.</p>
+<h2 id="examples-and-reproducible-certificates">7. Examples and reproducible certificates</h2>
+<p>At \(q^2+q+1=0\), \(d=3\), and \(B=1\), the full geometric group has order \(27\) and the residual group has order \(18\). Their joint group has order \(486\) for every \(s\) and nonzero \(A,D\). If \(A,D\in\mathbb Q^\times\) and the coefficient field is \(k=\mathbb Q(q)\), the exact constants equal \(k\), so \(486\) is also the arithmetic order.</p>
+<p>At \(q=i\), \(d=4\), and \(B=1\), the geometric order is \(2\cdot4\cdot4^6/4=8192\). Over \(k=\mathbb Q(i)\), with rational nonzero \(A,D\), the exact constants are \(\mathbb Q(\zeta_8)\), and the arithmetic order is \(16384\). The only joint phase requirement is the full-block equation \(\sum v_j-b\) modulo four; the two residual phases and their transposition remain independent.</p>
+<p>At \(q=i\), the potentially troublesome residual shift is \(B_c=1/2\). The private zero <a href="#eq-cancelnorm">(14)</a> proves that its residual still has the full wreath group for every \(d\). Thus this shift introduces no extra exception to the joint theorem.</p>
+<p>The accompanying verifier recomputes the ten resultants, the canceled finite-series identities, all norm formulas, and concrete finite groups for the two-private-point and order-three normal-closure arguments. These exact checks certify the displayed algebra. The infinite results follow from the proofs above.</p>
+<p>The Atlas snapshot inspected for this continuation is <code>dc68dc0</code>. Its broad alternative-q-Charlier fixed-base composition entry remains undetermined. The preceding dossier [<a href="#ref-LinearPrior">LinearPrior</a>] resolves residual degrees zero and one; the present complete residual-two scope extends it. The group-theoretic and Kummer inputs are classical. This report makes no historical-priority claim for their combination or for the resulting application.</p>
+<h2 class="unnumbered" id="references">References</h2>
+<ol>
+<li><div id="ref-KS">
+
+</div>
+<p>R. Koekoek and R. F. Swarttouw, <em>The Askey-scheme of hypergeometric orthogonal polynomials and its \(q\)-analogue</em>, Delft Report 98-17 (1998), Section 3.22. <a href="https://tudelft.roelofkoekoek.nl/askey.html" class="uri">https://tudelft.roelofkoekoek.nl/askey.html</a>. The 1996 version with the same section is <a href="https://arxiv.org/abs/math/9602214" class="uri">https://arxiv.org/abs/math/9602214</a>.</p></li>
+<li><div id="ref-Milne">
+
+</div>
+<p>J. S. Milne, <em>Fields and Galois Theory</em>, version 5.10 (2022), section on Kummer theory. <a href="https://www.jmilne.org/math/CourseNotes/ft.html" class="uri">https://www.jmilne.org/math/CourseNotes/ft.html</a>.</p></li>
+<li><div id="ref-BlockPrior">
+
+</div>
+<p>Polynomial Arithmetic Atlas, <em>Complete groups for shifted cyclic root blocks and root-of-unity Al-Salam–Carlitz and alternative q-Charlier polynomials</em>, 13 December 2026, source in .</p></li>
+<li><div id="ref-LinearPrior">
+
+</div>
+<p><em>Alternative q-Charlier blocks at every higher root of unity</em>, factored-Atlas continuation, 14 December 2026, source in . All Atlas sources are at <a href="https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas" class="uri">https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas</a>.</p></li>
+</ol>

@@ -1,0 +1,622 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\emergencystretch=2em
+\title{Joint Galois groups of a cyclic block and a linear block\\
+All shifted powers of Al-Salam--Carlitz polynomials at base $-1$}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every primitive root of unity $q$ of order $\ell\ge2$, every index
+$n=m\ell+1$, every affine shift, and arbitrary positive spectral and
+parameter powers, we determine all factors and the complete joint
+geometric and arithmetic Galois groups of the Al-Salam--Carlitz I and II
+polynomials.  Together with the repeated full block, this gives every
+index at $q=-1$.  The only new intersection case is the shift $B=1$.
+There the group is a precise subgroup of a product, and the joint
+constant field can be larger than the constant fields of either
+factor.  In particular, the factors $X^8+2X^4-t^2$ and $X^4-t$ have
+joint geometric group $D_8\times C_4$ of order $32$, exact joint
+constants $\Q(\zeta_8)$, and arithmetic group of order $128$.
+The proofs below are self-contained field-intersection arguments.
+No historical-priority assertion is made.
+\end{abstract}
+\tableofcontents
+
+\section{The family and the precise new scope}
+The standard monic Al-Salam--Carlitz I polynomials are defined by
+\begin{equation}\label{eq:recurrence}
+ U_0=1,\quad U_1=Y-a-1,\qquad
+ U_{j+1}=(Y-(a+1)q^j)U_j+a q^{j-1}(1-q^j)U_{j-1}.
+\end{equation}
+Type II is $V_j(Y;a,q)=U_j(Y;a,q^{-1})$; see
+\cite[Sections 3.24--3.25]{KS}.  We use the recurrence to continue at
+roots of unity, so no uncanceled singular finite-series expression is
+being evaluated.
+
+Let $q$ be primitive of order $\ell\ge2$, and let $t$ be transcendental.
+Fix $A,D\in\C^\times$, $B\in\C$, and $d,s\ge1$.  Put
+\begin{align}
+ P(X,t)&=(AX^d+B)^\ell-1-D^\ell t^{s\ell},\label{eq:P}\\
+ R(X,t)&=AX^d+B-1-Dt^s.\label{eq:R}
+\end{align}
+For every $m\ge1$, both named types have the same factorization
+\begin{equation}\label{eq:factor}
+ U_{m\ell+1}(AX^d+B;Dt^s,q)
+ =V_{m\ell+1}(AX^d+B;Dt^s,q)=P(X,t)^m R(X,t).
+\end{equation}
+Their joint splitting field is independent of the multiplicity $m$.
+
+The previous Atlas note on cyclic root blocks determines $P$ at every
+shift and the joint field of $P,R$ at $B=0$ \cite{AtlasOld}.
+The present result determines the joint field for \emph{every} $B$,
+including the reducible residual at $B=1$.  When $\ell=2$, the only
+residual indices are zero and one; consequently this is a complete
+all-index classification at $q=-1$, not a bounded-index experiment.
+For $\ell\ge3$ no claim is made here for residual indices
+$2\le r<\ell$ or arbitrary fixed polynomial maps beyond $AX^d+B$.
+
+We use $C_j=\Z/j\Z$, including the trivial group $C_1$.
+For $h\mid d$ define
+\begin{equation}\label{eq:H}
+ H_{\ell,d}(h)=\{v\in C_d^\ell:\ \sum_jv_j=0\pmod h\}.
+\end{equation}
+The cyclic group $C_\ell$ permutes the coordinates cyclically.
+Thus $C_d\wr C_\ell=C_d^\ell\rtimes C_\ell$ acts in degree
+$\ell d$, not in a product action.
+
+\section{Complete geometric groups and irreducible factors}
+Put
+\begin{equation}\label{eq:g-h}
+ g=\gcd(d,s),\qquad h=\gcd(d,s\ell),\qquad e=d/g.
+\end{equation}
+For the exceptional common shift define
+\begin{equation}\label{eq:J}
+ \mathcal J_{\ell,d,s}=
+ \left\{(v,b,w)\in(C_d^\ell\rtimes C_\ell)\times C_d:
+ w\equiv0\pmod g,\quad \sum_jv_j\equiv\ell w\pmod d\right\}.
+\end{equation}
+The permutation on the full-block roots and residual roots is
+\begin{equation}\label{eq:geoaction}
+ (j,r)\longmapsto(j+b,r+v_j),\qquad
+ r\longmapsto r+w,
+\end{equation}
+respectively.  This specifies the joint group on all distinct roots.
+
+\begin{theorem}[All shifts and both powers]\label{thm:geo}
+For every $\ell\ge2$, $A,D\ne0$, $B\in\C$, and $d,s\ge1$,
+the full block $P$ is irreducible over $\C(t)$.  If $B\ne1$, the
+residual block $R$ is also irreducible, and the two are distinct.
+At $B=1$, the complete factorization of $R$ is
+\begin{equation}\label{eq:Rfactor}
+ R=A\prod_{\delta^g=D/A}
+       \left(X^e-\delta t^{s/g}\right),
+\end{equation}
+with every displayed factor irreducible of degree $e$.
+The group of the joint splitting field of $P,R$ is
+\[
+\begin{array}{c|c|c}
+\text{shift}&\text{joint geometric group}&\text{order}\\\hline
+B=0&C_{\ell d}\times C_d&\ell d^2\\
+B\ne0,\ B^\ell\ne1&(C_d\wr C_\ell)\times C_d&\ell d^{\ell+1}\\
+B^\ell=1,\ B\ne1&(H_{\ell,d}(h)\rtimes C_\ell)\times C_d
+ &\ell d^{\ell+1}/h\\
+B=1&\mathcal J_{\ell,d,s}&\ell d^\ell/g.
+\end{array}
+\tag{2.5}
+\]
+In the first three rows the geometric factor fields are linearly
+disjoint.  In the last row their intersection has degree
+\begin{equation}\label{eq:intersection}
+ [L_P\cap L_R:\C(t)]=d/h.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:Jabstract}
+ \mathcal J_{\ell,d,s}\simeq
+      (C_d^{\ell-1}\times C_{d/g})\rtimes C_\ell,
+\end{equation}
+where the action is the cyclic rotation in \eqref{eq:J}; the formula
+does not assert a diagonal action on the displayed abstract factors.
+For $\ell=2$ it simplifies to
+\begin{equation}\label{eq:dihedral}
+ \mathcal J_{2,d,s}\simeq D_{2d}\times C_{d/g},
+\end{equation}
+where $D_{2d}=C_d\rtimes C_2$ has order $2d$ and the involution acts
+by inversion.  This convention also defines the cases $d=1,2$.
+\end{theorem}
+
+\section{Exact arithmetic constants and root actions}
+Let $k\subseteq\C$ be any field containing $A,B,D$.  It need not
+contain $q$: both polynomials \eqref{eq:P}--\eqref{eq:R} are defined
+over $k(t)$ independently of which primitive $q$ produced them.
+All constant extensions displayed below are Galois over $k$.
+
+For $B\ne0$ choose
+\begin{equation}\label{eq:roots}
+ z^\ell=1+D^\ell t^{s\ell},\qquad
+ \beta_j^d=(\zeta_\ell^jz-B)/A,
+ \quad j\in C_\ell,
+\end{equation}
+and choose a residual root $\theta$ with
+\[
+ \theta^d=(1-B+Dt^s)/A.
+\]
+Label the full-block roots by $\zeta_d^r\beta_j$ and the residual
+roots by $\zeta_d^r\theta$.  For an automorphism $\tau$ of a constant
+field containing $\zeta_d,\zeta_\ell$, write
+$\tau(\zeta_d)=\zeta_d^{u_d}$ and
+$\tau(\zeta_\ell)=\zeta_\ell^{u_\ell}$.
+
+\begin{theorem}[The complete arithmetic group]\label{thm:arith}
+The following fields are the \emph{exact} constants of the joint
+splitting field over $k(t)$.
+\begin{enumerate}
+\item If $B=0$, then $K=k(\zeta_{\ell d})$.  The full action is
+\[
+ r\longmapsto u r+v_0\quad(r\in C_{\ell d}),\qquad
+ r\longmapsto u r+w\quad(r\in C_d),
+\]
+with $v_0,w$ arbitrary and $u$ induced by an arbitrary
+$\tau\in\Gal(K/k)$.
+
+\item If $B\ne0$ and $B^\ell\ne1$, then
+$K=k(\zeta_d,\zeta_\ell)$.  All permutations
+\begin{equation}\label{eq:arithaction}
+ (j,r)\longmapsto(u_\ell j+b,u_d r+v_j),\qquad
+ r\longmapsto u_d r+w
+\end{equation}
+occur, with $b\in C_\ell$, $v\in C_d^\ell$, $w\in C_d$, and
+$\tau\in\Gal(K/k)$ arbitrary.
+
+\item If $B^\ell=1$ and $B\ne1$, let
+\begin{equation}\label{eq:eta}
+ \eta^h=(-1)^{\ell+1}D^\ell/A^\ell,
+ \qquad K=k(\zeta_d,\zeta_\ell,\eta).
+\end{equation}
+Normalize the labels by
+\[
+ (\prod_j\beta_j)^{d/h}=\eta t^{s\ell/h}.
+\]
+The full group consists of exactly the permutations
+\eqref{eq:arithaction} subject to
+\begin{equation}\label{eq:etasum}
+ \zeta_h^{\sum_jv_j}=\tau(\eta)/\eta.
+\end{equation}
+There is no further condition on $w$.
+
+\item If $B=1$, choose constants
+\begin{equation}\label{eq:delta-kappa}
+ \delta^g=D/A,\qquad
+ \kappa^d=(-1)^{\ell-1},\qquad
+ K=k(\zeta_d,\zeta_\ell,\delta,\kappa).
+\end{equation}
+One may take $\kappa=1$ for odd $\ell$, and
+$\kappa=\zeta_{2d}$ for even $\ell$.  In particular
+\begin{equation}\label{eq:Ksimple}
+ K=\begin{cases}
+ k(\zeta_{\lcm(d,\ell)},\delta),&\ell\text{ odd},\\
+ k(\zeta_{\lcm(2d,\ell)},\delta),&\ell\text{ even}.
+ \end{cases}
+\end{equation}
+Normalize the root labels by
+\begin{equation}\label{eq:normalize}
+ \theta^{d/g}=\delta t^{s/g},\qquad
+ \prod_j\beta_j=\kappa\theta^\ell.
+\end{equation}
+The full group is exactly \eqref{eq:arithaction}, with constraints
+\begin{equation}\label{eq:twocharacters}
+ \zeta_g^w=\tau(\delta)/\delta,
+ \qquad
+ \zeta_d^{\sum_jv_j-\ell w}=\tau(\kappa)/\kappa.
+\end{equation}
+\end{enumerate}
+In every row its order is the corresponding geometric order in
+Theorem~\ref{thm:geo}, multiplied by $[K:k]$.
+
+At $B=1$, the irreducible factors of $R$ over $k(t)$ correspond
+exactly to irreducible factors of $Z^g-D/A$ over $k$.  A degree-$f$
+factor of that constant polynomial gives a factor of $R$ of degree
+$ef$.  Thus this statement includes the full arithmetic factorization,
+as well as all geometric factors and their joint group.
+\end{theorem}
+
+\section{Proof of the individual-block statements}
+We give the needed field calculations, rather than treating the
+earlier cyclic-block classification as a black box.
+
+\begin{lemma}[Independent simple-zero radicals]\label{lem:radicals}
+Suppose $F$ is a complex function field and
+$f_1,\ldots,f_r\in F^\times$.  Assume there are places $P_i$ with
+$v_{P_i}(f_i)=1$ and $v_{P_i}(f_j)=0$ for $j\ne i$.
+Then $F(f_1^{1/d},\ldots,f_r^{1/d})/F$ has degree $d^r$ and group
+$C_d^r$.
+\end{lemma}
+\begin{proof}
+At $P_i$ every unit has a $d$th root in $\C((u))$: take a root of
+its nonzero leading constant and use the formal binomial series.
+Thus adjoining all radicals except the $i$th one is split locally
+at $P_i$.  The remaining polynomial $X^d-f_i$ is Eisenstein there.
+Successive adjoining therefore multiplies the degree by $d$ at each
+step.  The independent root-of-unity multiplications give all
+$d^r$ automorphisms.  This is the elementary local form of Kummer
+theory; compare \cite[Theorem 5.30]{Milne}.
+\end{proof}
+
+\begin{lemma}[A full shifted cyclic block]\label{lem:full}
+For positive $\ell,d,N$ and $A,E\ne0$, consider
+\[
+ (AX^d+B)^\ell-1-Et^N.
+\]
+If $\ell\ge2$, it is geometrically irreducible.  Its geometric
+groups and exact constants over a coefficient field $k$ are
+\[
+\begin{array}{c|c|c}
+B=0&C_{\ell d}&k(\zeta_{\ell d})\\
+B\ne0,\ B^\ell\ne1&C_d\wr C_\ell&k(\zeta_d,\zeta_\ell)\\
+B^\ell=1&H_{\ell,d}(h_N)\rtimes C_\ell
+ &k(\zeta_d,\zeta_\ell,\eta_N),
+\end{array}
+\]
+where $h_N=\gcd(d,N)$ and
+$\eta_N^{h_N}=(-1)^{\ell+1}E/A^\ell$.
+In the last row the exact arithmetic condition is
+$\zeta_{h_N}^{\sum v_j}=\tau(\eta_N)/\eta_N$.
+\end{lemma}
+\begin{proof}
+Write $z^\ell=1+Et^N$.  The right-hand side has simple zeros,
+so $\C(t,z)/\C(t)$ is cyclic of degree $\ell$.
+For $B=0$ the full polynomial is a binomial of degree $\ell d$;
+a simple zero again proves that degree, and its splitting group is
+$C_{\ell d}$.
+
+For $B\ne0,B^\ell\ne1$, the equation
+$1+Et^N=B^\ell$ has simple nonzero solutions.  Above each, the
+$z$-cover is unramified.  The radicands
+$(\zeta_\ell^jz-B)/A$ have private simple zeros.
+Lemma~\ref{lem:radicals} gives kernel $C_d^\ell$, and cyclic
+permutation of the radical labels lifts $z\mapsto\zeta_\ell z$.
+This gives the full wreath product.
+
+For $B^\ell=1$, start over $\C(z)$ and put
+$E_0=\C(z)(\beta_0,\ldots,\beta_{\ell-1})$, where
+$\beta_j^d=(\zeta_\ell^jz-B)/A$.
+Distinct simple zeros give $\Gal(E_0/\C(z))=C_d^\ell$.
+The field $L=\C(z,t)$ is cyclic of degree $N$ over $\C(z)$,
+since $t^N=(z^\ell-1)/E$ has simple zeros.  The intersection
+$E_0\cap L$ is cyclic, and its degree divides both the exponent $d$
+of $C_d^\ell$ and $N$.  It therefore has degree at most $h_N$.
+The identity
+\begin{equation}\label{eq:norm-full}
+ \prod_j\beta_j^d
+   =\frac{(-1)^{\ell+1}(z^\ell-B^\ell)}{A^\ell}
+   =\frac{(-1)^{\ell+1}E}{A^\ell}\,t^N
+\end{equation}
+shows that $E_0$ contains $t^{N/h_N}$, up to a nonzero constant.
+That element generates the unique degree-$h_N$ subextension of
+$L/\C(z)$.  Hence the intersection degree is exactly $h_N$.
+It follows that the full degree over $\C(t)$ is
+$\ell d^\ell/h_N$, and the kernel is the stated sum subgroup.
+The cyclic permutation of the $\beta_j$ fixes their product, so is
+compatible with $t$ fixed; it gives the asserted splitting of $C_\ell$.
+
+For $\ell\ge2$, the sum subgroup projects surjectively onto each
+coordinate: any coordinate can be balanced by its negative in another.
+Together with cyclic rotation this proves transitivity on all
+$\ell d$ roots.  It proves irreducibility also in the exceptional
+case; the other cases are already visibly transitive.
+
+The arithmetic constants follow by counting the allowed root
+permutations.  Ratios of roots recover $\mu_{\ell d}$ when $B=0$;
+for $B\ne0$, ratios within each block give $\mu_d$, and the values
+$A\beta_j^d+B$ recover $z\mu_\ell$ and hence $\mu_\ell$.
+In the last case normalize
+$(\prod\beta_j)^{d/h_N}=\eta_N t^{N/h_N}$; this exhibits
+$\eta_N$ in the constant field and gives the displayed character
+condition.  The resulting arithmetic upper bound is the geometric
+degree times the degree of the stated constant field.  The geometric
+degree has already been proved and those constants lie in the
+splitting field, so equality holds: no further constant is possible,
+and every allowed permutation occurs.
+\end{proof}
+
+The binomial $R$ is irreducible for $B\ne1$, because its right-hand
+side $(1-B+Dt^s)/A$ has simple nonzero zeros.  Its geometric group is
+$C_d$, and exact constants are $k(\zeta_d)$.  At $B=1$, the
+factorization \eqref{eq:Rfactor} is immediate.  Since
+$\gcd(e,s/g)=1$, each factor has degree $e$ over $\C(t)$: at $t=0$
+adjoining a root introduces a valuation with denominator $e$.
+For an algebraic constant $\delta$, the same argument over
+$k(\delta)(t)$ and the tower law prove the final arithmetic
+factorization assertion of Theorem~\ref{thm:arith}.
+
+\section{Proof of the joint intersections}
+We use two elementary consequences of Galois theory.  The intersection
+of two finite Galois extensions gives a common quotient of their groups.
+If one extension is unramified at a point, its inertia image in that
+common quotient is trivial.  A nontrivial subextension of a cyclic
+extension that is totally ramified at a point remains ramified there.
+These facts can be read directly in the local inertia groups.
+
+\subsection{Zero and nonexceptional shifts}
+At $B=0$, the full field is cyclic of degree $\ell d$, totally
+ramified at every point with $D^\ell t^{s\ell}=-1$.
+The residual field is ramified finitely only where $Dt^s=-1$.
+There are $\ell\ge2$ distinct values of $Dt^s$ in the first set,
+so one full-block branch value is not residual-ramified.  Thus the
+intersection is trivial.
+
+Suppose next that $B\ne0$ and $B^\ell\ne1$.  Use $a=Dt^s$ to
+describe the finite branch values.  The full-block field has
+\begin{itemize}
+\item private radical zeros over $a^\ell=B^\ell-1$; their inertia
+contains one generator of one coordinate $C_d$;
+\item seed branch points over $a^\ell=-1$; their inertia projects
+onto a generator of $C_\ell$.
+\end{itemize}
+Each listed nonzero $a$ has simple preimages in the $t$-line.
+The residual extension is ramified finitely only at $a=B-1$.
+At least one of the $\ell$ private-radical branch values is not
+that value.  In a common quotient, its inertia is killed; its normal
+closure in $C_d\wr C_\ell$ contains all of $C_d^\ell$, by cyclic
+rotation.  The common quotient consequently factors through $C_\ell$.
+At least one of the $\ell$ seed branch values is also not $B-1$.
+Killing that inertia kills the remaining $C_\ell$ quotient.  The
+intersection is therefore trivial.  This argument also covers $d=1$,
+when the radical kernel is already trivial.
+
+\subsection{A nontrivial root-of-unity shift}
+Suppose $B^\ell=1$ and $B\ne1$.  The residual has a simple zero at
+each preimage of $a=B-1\ne0$.  The full-block field can ramify
+finitely only at $a=0$ or $a^\ell=-1$.
+We claim $(B-1)^\ell\ne-1$.
+If equality held, then $|B|=|B-1|=1$, so
+$B=e^{i\pi/3}$ or $e^{-i\pi/3}$.  It would follow that $6\mid\ell$.
+But $B-1=e^{2i\pi/3}$ or $e^{-2i\pi/3}$, whence
+$(B-1)^\ell=1$, a contradiction.
+Thus the residual extension is totally ramified at a point where the
+full field is unramified.  Its cyclicity forces trivial intersection.
+
+\subsection{The common shift $B=1$}
+The residual splitting field over $\C(t)$ is
+$L_R=\C(t,\theta)$ with $\theta^d=(D/A)t^s$, of degree $e=d/g$.
+It is a rational function field.  More precisely there is a parameter
+$u$ and nonzero constants such that $t=c_1u^e$ and
+$\theta=c_2u^{s/g}$, by Bezout's identity for $e$ and $s/g$.
+Over $L_R$ the full block has the same form as
+Lemma~\ref{lem:full}, with parameter exponent $N'=s\ell e$.
+Since $d\mid se$, one has $\gcd(d,N')=d$.  Consequently
+\begin{equation}\label{eq:jointdegree}
+ [L_PL_R:L_R]=\ell d^{\ell-1},\qquad
+ [L_PL_R:\C(t)]=\ell d^\ell/g.
+\end{equation}
+Since $[L_P:\C(t)]=\ell d^\ell/h$, the compositum degree formula
+gives \eqref{eq:intersection}.
+
+The norm identity is now
+\[
+ (\prod_j\beta_j)^d=(-1)^{\ell-1}(Dt^s/A)^\ell
+       =(-1)^{\ell-1}\theta^{d\ell}.
+\]
+Over $\C$ normalize $\prod\beta_j=\kappa\theta^\ell$.
+An automorphism therefore obeys
+$\sum v_j=\ell w\pmod d$.
+The equation $\theta^{d/g}=\delta t^{s/g}$ gives
+$w=0\pmod g$.  The allowed permutations form
+$\mathcal J_{\ell,d,s}$ and number
+\[
+ \ell\cdot(d/g)\cdot d^{\ell-1}=\ell d^\ell/g,
+\]
+which is precisely \eqref{eq:jointdegree}.  Thus every allowed
+permutation occurs.  Choosing $w$ and the first $\ell-1$ coordinates
+freely proves the normal-subgroup structure in \eqref{eq:Jabstract}.
+
+If $\ell=2$, write each allowed triple as
+\[
+ v_0=w+x,\qquad v_1=w-x,\qquad w\in gC_d.
+\]
+Rotation sends $x$ to $-x$ and fixes $w$.  Hence the group is
+$(C_d\rtimes C_2)\times C_{d/g}$, proving \eqref{eq:dihedral}.
+The full block and residual are distinct because the full block is
+irreducible of degree $\ell d>d$, while every residual factor has
+degree at most $d$.
+\qed
+
+\section{Proof of the arithmetic assertions}
+When $B\ne1$, the geometric fields have just been proved linearly
+disjoint.  The individual constant fields and actions were proved in
+Lemma~\ref{lem:full}.  The residual constants $k(\zeta_d)$ are
+already in the full-block constant field.  Applying the two factor
+actions with the same automorphism of the constants gives an upper
+bound equal to the geometric product order times $[K:k]$.
+The displayed $K$ lies in the joint field, and the geometric degree
+attains that product order.  Thus the upper bound is an equality;
+there are no additional constants or joint character constraints.
+This proves the first three rows of Theorem~\ref{thm:arith}.
+
+For $B=1$, the two identities \eqref{eq:normalize} exhibit
+$\delta$ and $\kappa$ in the joint constant field; ratios of roots
+already exhibit $\zeta_d,\zeta_\ell$.  Their defining equations
+are \eqref{eq:delta-kappa}.  Conversely each arithmetic automorphism
+has the root action \eqref{eq:arithaction}.  Applying it to
+\eqref{eq:normalize} yields exactly the two character conditions
+\eqref{eq:twocharacters}.
+
+For each fixed $\tau\in\Gal(K/k)$ there are $d/g$ choices of $w$
+satisfying the first condition, since $\tau(\delta)/\delta\in\mu_g$.
+For each such $w$ there are $d^{\ell-1}$ vectors $v$ satisfying the
+second condition, and $\ell$ choices of $b$.
+The resulting upper bound is
+$\ell d^\ell[K:k]/g$.
+Since $K$ is contained in the joint constants and the geometric degree
+is \eqref{eq:jointdegree}, equality follows.  This proves the exact
+constant field, all arithmetic permutations, and all group orders.
+
+For clarity, the individual full-block constant from
+Lemma~\ref{lem:full} is already contained in this $K$:
+\[
+ \eta=\kappa^{d/h}\delta^{\ell g/h},
+\]
+where $h/g\mid\ell$, and
+$\eta^h=(-1)^{\ell+1}D^\ell/A^\ell$.
+Thus no unlisted constant is being tacitly adjoined in comparing the
+individual and joint fields.
+\qed
+
+\section{Every index at $q=-1$, and the base $q=1$}
+At $q=-1$, write $n=2m+r$ with $r\in\{0,1\}$.
+The complete factorization is
+\[
+ U_n(AX^d+B;Dt^s,-1)
+ =V_n(AX^d+B;Dt^s,-1)
+ =\bigl((AX^d+B)^2-D^2t^{2s}-1\bigr)^m R^r.
+\]
+For $r=0,m\ge1$, Lemma~\ref{lem:full} gives all groups and constants.
+For $r=1,m\ge1$, Theorems~\ref{thm:geo}--\ref{thm:arith} give them.
+At $n=1$, use the residual alone, as classified below; at $n=0$ the
+polynomial is the unit $1$ and the group is trivial.
+Every $A,D\ne0$, every $B$, and every $d,s\ge1$ is included.
+
+At $q=1$, the recurrence gives
+\[
+ U_n(AX^d+B;Dt^s,1)=V_n(AX^d+B;Dt^s,1)=R^n.
+\]
+For $B\ne1$, $R$ is irreducible, with geometric group $C_d$,
+constants $k(\zeta_d)$, and full affine arithmetic action.
+For $B=1$, its factors are \eqref{eq:Rfactor}; the geometric group
+is $C_e$, the exact constants are $k(\zeta_d,\delta)$ with
+$\delta^g=D/A$, and the arithmetic actions are
+\[
+ r\longmapsto u_dr+w,\qquad
+ \zeta_g^w=\tau(\delta)/\delta.
+\]
+Their order is $e[k(\zeta_d,\delta):k]$.
+These statements also classify $n=1$ at every $q$.
+
+\section{A fully explicit arithmetic compositum}
+Let $m\ge1$.  At $q=-1$, $A=D=B=1$, $d=4$, $s=1$, one obtains
+\begin{equation}\label{eq:example}
+ U_{2m+1}(X^4+1;t,-1)
+   =(X^8+2X^4-t^2)^m(X^4-t).
+\end{equation}
+Both displayed factors are irreducible over $\C(t)$ and $\Q(t)$.
+Here $g=1$, $h=2$.
+The octic factor has geometric group
+$H_{2,4}(2)\rtimes C_2$ of order $16$, exact constants $\Q(i)$,
+and arithmetic order $32$.
+The quartic factor has geometric group $C_4$, exact constants
+$\Q(i)$, and arithmetic order $8$.
+Their joint field has
+\begin{equation}\label{eq:examplegroup}
+ G_{\rm geom}=D_8\times C_4,\qquad
+ |G_{\rm geom}|=32,\qquad
+ K=\Q(\zeta_8),\qquad |G_{\rm arith}|=128.
+\end{equation}
+
+The complete arithmetic permutation group is particularly short.
+Choose $\kappa=\zeta_8$, and label the octic roots by
+$(j,r)\in C_2\times C_4$, the quartic roots by $r\in C_4$.
+All actions
+\[
+ (j,r)\longmapsto(j+b,ur+v_j),\qquad
+ r\longmapsto ur+w
+\]
+occur for $u\in(\Z/8\Z)^\times$, $b\in C_2$, and
+$v_0,v_1,w\in C_4$, subject to the single congruence
+\begin{equation}\label{eq:examplecharacter}
+ v_0+v_1-2w\equiv (u-1)/2\pmod4.
+\end{equation}
+The right-hand side is well-defined modulo $4$ for $u$ modulo $8$.
+
+There is a direct explanation for the larger joint constant field.
+Choose octic radicals $\beta_0,\beta_1$ with
+$(\beta_0\beta_1)^2=it$, and a quartic root $\theta^4=t$.
+Then
+\[
+ \left(\frac{\beta_0\beta_1}{\theta^2}\right)^2=i,
+\]
+so their compositum contains a primitive eighth root of unity.
+Theorem~\ref{thm:arith} proves that these are all the constants.
+Over $\C(t)$ the factor fields intersect in a quadratic extension.
+Over $\Q(t)$ their intersection has degree
+$32\cdot8/128=2$ and is exactly $\Q(i)$.
+This exhibits both the geometric intersection and the arithmetic
+constant enlargement; a direct product of the two arithmetic factor
+groups would give the wrong answer.
+
+\section{The root-of-unity identity and verification record}
+For completeness the Newton expansion implied by
+\eqref{eq:recurrence} is
+\begin{equation}\label{eq:newton}
+ U_n(Y;a,q)=\sum_{j=0}^n {n\brack j}_q
+  (-a)^{n-j}q^{\binom{n-j}{2}}
+       \prod_{i=0}^{j-1}(Y-q^i).
+\end{equation}
+It follows by induction, using the Gaussian-binomial recurrence.
+At $n=\ell$ and primitive $q$, the interior Gaussian coefficients
+vanish and the two endpoints give
+$U_\ell=Y^\ell-a^\ell-1$.
+Indeed $(-1)^\ell q^{\ell(\ell-1)/2}=-1$ for both parities of
+$\ell$.  The recurrence coefficients are $\ell$-periodic, and
+$1-q^{m\ell}=0$.  Starting with $U_\ell$ and $U_{\ell+1}$,
+induction therefore gives
+\[
+ U_{m\ell+r}=(Y^\ell-a^\ell-1)^mU_r,
+ \qquad 0\le r<\ell.
+\]
+The same argument applies to $q^{-1}$ and proves \eqref{eq:factor}.
+
+The accompanying Python verifier uses exact polynomial arithmetic
+modulo cyclotomic polynomials to check the block identity, verifies
+the norm signs and the binomial factorizations, and enumerates the
+joint permutation constraints for finite representative parameters.
+It also verifies the arithmetic order $128$ and closure of the
+explicit group \eqref{eq:examplecharacter}.  These are independent
+normalization checks.  The infinite conclusions follow from the
+proofs above, not from extrapolation of the checks.
+
+The relevant catalogue item is
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html\#item-al-salam-carlitz-fixed-complex-base-polynomial-compositions}{Al-Salam--Carlitz I and II at every defined complex base}.
+The source snapshot is commit
+\texttt{684a27f6a021f1de66c8d5445e5537216de23592}.
+The broad catalogue status remains broader than the theorem here:
+arbitrary polynomial maps and all complex bases are not replaced by
+an unqualified ``Proved'' label.
+
+\begin{thebibliography}{9}
+\bibitem{ASC}
+W. A. Al-Salam and L. Carlitz,
+\emph{Some orthogonal $q$-polynomials}, Math. Nachr. \textbf{30}
+(1965), 47--61.
+\href{https://doi.org/10.1002/mana.19650300105}{doi:10.1002/mana.19650300105}.
+\bibitem{KS}
+R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its $q$-analogue}, Report 98-17, Delft University of Technology (1998),
+Sections 3.24--3.25.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10 (2022),
+Theorem 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\bibitem{AtlasOld}
+Polynomial Arithmetic Atlas,
+\emph{Complete groups for shifted cyclic root blocks and root-of-unity
+Al-Salam--Carlitz and alternative q-Charlier polynomials},
+research note, 13 December 2026, Theorems 1.1--1.2 and Section 5.
+Source file in the Atlas repository:
+\texttt{literature/manuscripts/2026-12-13-rounds34/round3/proofs/}
+\texttt{cyclic\_root\_blocks.tex}.
+The individual-block arguments used in this report are reproduced
+and checked in Lemma~\ref{lem:full}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{3em}
+\title{Joint Galois groups of scaled rational covers\\
+\large Symmetric, alternating and cyclic monodromy, with complete cubic and primitive quartic classifications}
+\author{Research note for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let $G=U/V$ be a rational function of degree $d$ whose geometric
+monodromy is $S_d$. We completely determine the joint splitting field
+of $\prod_i(U-\delta_i t^sV)$ when the levels have pairwise quotients
+of infinite order. If the discriminant has a nonzero finite place of
+odd valuation, the group is $S_d^r$ and the constants do not enlarge.
+The only other case is the squareclass $\kappa z$: the geometric
+group is $A_d^r$ for even $s$, and the common-sign subgroup of $S_d^r$
+for odd $s$. Exact constants and every arithmetic permutation are
+given. The proof includes the low-degree $A_3$ and $A_4$ issues.
+As a consequence, all coprime two-term spectral polynomials
+$X^d+uX^a+v$ are classified, including their entire exceptional
+alternating-group boundary. Separate chapters classify every rational cubic
+map, every geometrically indecomposable rational quartic map, an explicit
+Klein-four quartic family with overlapping branches, all
+geometrically cyclic maps including nonsplit forms, and alternating
+monodromy in every degree at least five. Exact constants and faithful
+root actions are included throughout. The discriminant disjointness
+criterion and the single-cover inputs are classical and explicitly
+credited; no historical-priority claim is made.
+\end{abstract}\tableofcontents
+
+\section{The complete symmetric-cover theorem}
+Let $k\subseteq\C$, let $G=U/V\in k(X)$ be nonconstant in lowest
+terms, and put $d=\max(\deg U,\deg V)\ge2$. Assume that the splitting
+field of $U(X)-zV(X)$ over $\C(z)$ has group $S_d$ in its natural
+degree-$d$ action. Write
+\[
+ \Delta(z)=\disc_X(U(X)-zV(X))\in k[z]\setminus\{0\}.
+\]
+Only its squareclass matters. Its odd valuations are precisely the
+branch places of the quadratic sign subfield. This formulation is
+valid when a source point at infinity lies above a finite target value.
+
+Fix $r,s\ge1$ and $\delta_1,\ldots,\delta_r\in k^\times$ such that
+$\delta_i/\delta_j$ is not a root of unity for $i\ne j$. Set
+\begin{equation}\label{eq:product}
+ F(X,t)=\prod_{i=1}^r f_i(X,t),\qquad
+ f_i(X,t)=U(X)-\delta_i t^sV(X).
+\end{equation}
+All degrees and groups below refer to $X$, and $t$ is transcendental.
+Let $E/k(t)$ be the splitting field of $F$, and let
+$K=E\cap\bar k$ be its exact algebraic constant field.
+
+\begin{theorem}[All symmetric covers]\label{thm:main}
+There are exactly two cases.
+\begin{enumerate}
+\item Suppose $\Delta$ has odd valuation at a nonzero finite place
+of $\mathbb P^1_{\bar k}$. Then every $f_i$ is geometrically irreducible
+of degree $d$, and
+\[
+ G_{\rm geom}=G_{\rm arith}=S_d^r,\qquad K=k.
+\]
+Every independent permutation of the $r$ root blocks occurs.
+\item Otherwise there are $\kappa\in k^\times$ and $h(z)\in k(z)^\times$
+such that $\Delta(z)=\kappa z h(z)^2$. In this case
+\begin{align}
+G_{\rm geom}&=A_d^r &&(s\text{ even}),\label{eq:evengeom}\\
+G_{\rm geom}&=\{(\sigma_i)\in S_d^r:
+       \sgn(\sigma_1)=\cdots=\sgn(\sigma_r)\}
+       &&(s\text{ odd}).\label{eq:oddgeom}
+\end{align}
+The constants are exactly
+\begin{align}
+ K&=k\bigl(\sqrt{\kappa\delta_i}:1\le i\le r\bigr)
+       &&(s\text{ even}),\label{eq:evenconstants}\\
+ K&=k\bigl(\sqrt{\delta_i/\delta_1}:2\le i\le r\bigr)
+       &&(s\text{ odd}).\label{eq:oddconstants}
+\end{align}
+\end{enumerate}
+In case (2), every $f_i$ is geometrically irreducible of degree $d$
+if $d\ge3$, and also if $d=2$ and $s$ is odd. If $d=2$ and $s$ is
+even, $f_i$ has two distinct geometric linear factors; it is
+irreducible over $k(t)$ exactly when $\kappa\delta_i\notin k^{\times2}$.
+All roots of $F$ are simple and different blocks have disjoint root sets.
+\end{theorem}
+
+\subsection{An explicit arithmetic group, not just an order}
+Use additive signs in $\F_2$. In case (2), define the relation space
+\begin{equation}\label{eq:relations}
+ R_s=\begin{cases}
+ \{a\in\F_2^r:\prod_i(\kappa\delta_i)^{a_i}\in k^{\times2}\},
+       &s\text{ even},\\
+ \{a\in\F_2^r:\sum_i a_i=0,\ \prod_i\delta_i^{a_i}\in k^{\times2}\},
+       &s\text{ odd}.
+ \end{cases}
+\end{equation}
+Let $H_s=R_s^\perp\subseteq\F_2^r$ under the standard dot product.
+
+\begin{theorem}[Every arithmetic permutation]\label{thm:action}
+In case (2) of Theorem~\ref{thm:main}, the arithmetic group is exactly
+\begin{equation}\label{eq:arith}
+ \boxed{\quad
+ G_{\rm arith}=\{(\sigma_i)\in S_d^r:
+           (\sgn\sigma_i)_i\in H_s\}
+       \cong A_d^r\rtimes H_s.\quad}
+\end{equation}
+Thus its order is $(d!/2)^r2^{\dim H_s}$, and the displayed subgroup
+specifies its action on every root. The section in the semidirect
+product uses the same fixed transposition in each root block.
+For $k=\Q$, $R_s$ is the kernel of an explicit matrix over $\F_2$:
+use one sign row and one row for each rational prime valuation modulo
+two, and in the odd case add the row $(1,\ldots,1)$.
+\end{theorem}
+
+\begin{corollary}[Rational geometric progressions]\label{cor:progression}
+Suppose $k=\Q$, $\delta_i=Dq^i$ for $0\le i<n$, where
+$D\in\Q^\times$ and $q\in\Q^\times\setminus\{1,-1\}$.
+In case (2), for odd $s$ the group is the full preimage of
+\[
+ H_s=\langle(1,\ldots,1)\rangle
+ \quad\text{if }n=1\text{ or }q\in\Q^{\times2},
+\]
+and otherwise of
+\[
+ H_s=\langle(1,\ldots,1),(0,1,0,1,\ldots)\rangle.
+\]
+Its constants are $\Q$ in the first case and $\Q(\sqrt q)$ in the second.
+For even $s$, the constants are $\Q(\sqrt{\kappa D})$ for $n=1$,
+and $\Q(\sqrt{\kappa D},\sqrt q)$ for $n\ge2$.
+Their degree is $2^\rho$, where $\rho$ is the rank of the indicated
+rational squareclasses. An automorphism with sign characters
+$\epsilon_0,\epsilon_q$ gives block signs
+$\epsilon_0+i\epsilon_q$. These formulas evaluate every possibility.
+\end{corollary}
+
+\section{Two elementary independence principles}
+The first lemma is the familiar discriminant criterion used, for
+example, by Bary--Soroker~\cite[Lemma 3.4]{BS2014}; that paper credits
+the earlier version in~\cite[Lemma 3.4]{BS2012}. We include the proof
+to make the present use and its low-degree cases explicit.
+
+\begin{lemma}[Symmetric disjointness]\label{lem:symmetric}
+Let $L_1,\ldots,L_r$ be $S_d$-Galois extensions of a field of
+characteristic different from two, $d\ge2$. They are jointly linearly
+disjoint if and only if their discriminant squareclasses are linearly
+independent.
+\end{lemma}
+\begin{proof}
+Every proper normal subgroup of $S_d$ is contained in $A_d$.
+For $d=2,3,4$ this follows from the normal-subgroup lists
+$(1)$, $(1,A_3)$, and $(1,V_4,A_4)$; for $d\ge5$ it follows from
+simplicity of $A_d$ and its trivial centralizer in $S_d$.
+Consequently every nontrivial Galois subextension of an $S_d$ field
+contains its unique quadratic sign field. Induct on $r$. If
+$L_r\cap(L_1\cdots L_{r-1})$ were nontrivial, it would contain
+the sign field of $L_r$. By induction the preceding compositum has
+group $S_d^{r-1}$; every quadratic character of that product is a
+product of its sign characters. This contradicts square independence.
+The converse follows by applying sign characters to a direct product.
+\end{proof}
+
+\begin{lemma}[A unique prime quotient]\label{lem:primequotient}
+Let $H$ be a finite group whose every proper normal subgroup is
+contained in a fixed normal subgroup $N$, with $H/N=C_p$ and
+$H^{\rm ab}=C_p$. For $H$-Galois fields, independence of their
+distinguished $C_p$ subfields implies joint linear disjointness.
+This applies to $H=A_4$, $N=V_4$, $p=3$.
+\end{lemma}
+\begin{proof}
+Repeat the preceding induction, replacing sign fields by the
+$C_p$ subfields and using $(H^r)^{\rm ab}=C_p^r$.
+The normal subgroups of $A_4$ are $1,V_4,A_4$, proving the last assertion.
+\end{proof}
+
+\begin{lemma}[Extremal scaled support]\label{lem:support}
+Let $B\subset\C^\times$ be finite and nonempty, and let the
+$\delta_i$ have pairwise non-torsion quotients. There is an ordering
+of the $\delta_i$ and a $b\in B$ such that
+\[
+ b/\delta_i\notin \bigcup_{j<i} B/\delta_j.
+\]
+For every positive power $e$, all preimages of this value under
+$u\mapsto u^e$ remain private relative to those preceding sets.
+\end{lemma}
+\begin{proof}
+The subgroup of $\C^\times$ generated by $B$ and the levels is
+finitely generated. Modulo torsion it is free abelian. Choose a real
+additive character $\chi$ separating the images of the levels, and
+order them increasingly. Choose $b$ minimizing $\chi$ on $B$.
+If $b/\delta_i=b'/\delta_j$ with $j<i$, then
+$\chi(b')=\chi(b)-\chi(\delta_i)+\chi(\delta_j)<\chi(b)$,
+a contradiction. The power-map assertion follows by taking $e$th powers;
+all those preimages are nonzero and the power map is etale there.
+\end{proof}
+
+\section{Proof of the symmetric-cover classification}
+The generic polynomial $U-zV$ is irreducible: it defines the connected
+degree-$d$ rational cover $G$. Over $\C(z)$ its group is $S_d$ by
+hypothesis, and its unique quadratic subfield is
+$\C(z)(\sqrt{\Delta(z)})$.
+
+\subsection{The nonzero odd-valuation case}
+Let $B$ be the nonzero finite support of odd valuations of $\Delta$.
+The cyclic power cover $z=\delta_i t^s$ can intersect the $S_d$
+field only in a cyclic quotient of $S_d$, hence only in its sign
+field. That field ramifies at $B$, while the power cover ramifies
+only at $0,\infty$. The intersection is trivial, so every pulled-back
+field still has group $S_d$.
+
+Apply Lemma~\ref{lem:support} to $B$. At a private preimage,
+$\Delta(\delta_i t^s)$ has odd valuation, whereas the preceding
+discriminants have even valuation. This triangular valuation argument
+proves independence of all discriminant squareclasses.
+Lemma~\ref{lem:symmetric} gives $S_d^r$ geometrically.
+The arithmetic group preserves each root block, so lies in $S_d^r$;
+it already contains that geometric group. Thus it equals $S_d^r$
+and the exact constants are $k$.
+
+\subsection{Exhaustiveness of the boundary}
+If no nonzero finite odd valuation exists, the nontrivial geometric
+sign field can ramify only at $0,\infty$. A nontrivial quadratic
+cover of $\mathbb P^1$ cannot have only one branch point, so both
+occur. Factoring $\Delta$ over $k$ therefore gives
+$\Delta=\kappa z h^2$ with $\kappa\in k^\times$ and $h\in k(z)^\times$.
+Its intersection with the power cover is quadratic exactly when $s$
+is even. Thus a single pulled-back field has group $A_d$ for even
+$s$ and $S_d$ for odd $s$. For odd $s$ all the geometric fields
+contain the common field $\C(t)(\sqrt t)$.
+
+Work over $\C(u)$, with $u=t$ if $s$ is even and $t=u^2$ if $s$
+is odd. The pulled-back fields have group $A_d$, and the effective
+parameter exponent is even. We prove that these fields are jointly
+linearly disjoint over $\C(u)$.
+
+\subsection{Alternating degree at least five, and degree three}
+For $d\ge5$, $A_d$ is simple. The original $S_d$ cover must have a
+nonzero finite branch value, since a cover ramified only at
+$0,\infty$ has cyclic monodromy. All these nonzero finite inertias
+are nonidentity even permutations, and remain unchanged by the
+power pullback. Apply Lemma~\ref{lem:support} to their full support.
+At each induction step, a private nontrivial inertia is killed in
+the intersection with the whole preceding compositum. Simplicity
+forces that intersection to be trivial. The same proof applies
+for $d=3$, since $A_3=C_3$ is simple. For $d=2$, $A_2=1$ and there
+is nothing to prove.
+
+\subsection{The degree-four issue}
+For $d=4$ we use the quotient $A_4/V_4=C_3$.
+At $z=0,\infty$, original inertia in $S_4$ is odd, hence generated
+by a transposition or a four-cycle. After an even power pullback,
+its image in $A_4$ has order at most two, so its image in $C_3$ is
+trivial. At a nonzero finite place, even inertia in $S_4$ is either
+a double transposition or a three-cycle. The distinguished cubic
+quotient ramifies exactly at the three-cycle places.
+
+Their nonzero finite support $B_3$ is nonempty. Otherwise the
+nontrivial cubic quotient cover of $\mathbb P^1_u$ would be unramified
+everywhere, impossible by Riemann--Hurwitz. Every preimage of each
+point of $B_3/\delta_i$ has inertia of order three in that quotient.
+Lemma~\ref{lem:support}, or Kummer valuations modulo three, proves
+joint independence of these cubic subfields. Explicitly, a nonzero
+linear combination of their characters has nontrivial inertia at
+a private point for its last nonzero term. Lemma~\ref{lem:primequotient}
+now proves joint disjointness of the $A_4$ fields themselves.
+
+\subsection{Return to the original parameter and evaluate constants}
+For even $s$, the preceding calculation gives $A_d^r$. For odd $s$,
+the common quadratic field is already contained in every splitting
+field, and the group over it is $A_d^r$. Consequently the group over
+$\C(t)$ has order $2|A_d|^r$ and is exactly the common-sign subgroup.
+
+Over $k(t)$ the compositum of all sign fields is
+\[
+ Q_s=k(t)\bigl(\sqrt{\kappa\delta_i t^s}:1\le i\le r\bigr).
+\]
+Kummer theory gives exactly the sign vectors $H_s$ in
+\eqref{eq:relations}. The arithmetic group is contained in the
+preimage of $H_s$ and contains its full kernel $A_d^r$ geometrically;
+therefore it is that entire preimage. If $s$ is even,
+$Q_s=K(t)$ with $K$ as in \eqref{eq:evenconstants}. If $s$ is odd,
+\[
+ Q_s=K(t)(\sqrt{\kappa\delta_1t}),
+ \qquad K=k(\sqrt{\delta_i/\delta_1}:i\ge2).
+\]
+This is a rational function field over $K$ (put
+$w=\sqrt{\kappa\delta_1t}$), so its exact constants are $K$.
+Comparing the arithmetic and geometric orders shows that no further
+constants occur in $E$.
+
+Transitivity of $S_d$ and of $A_d$ for $d\ge3$ gives the asserted
+irreducibility. For $d=2$ and even $s$, the quadratic formula gives
+the stated two linear geometric factors and the squareclass test
+over $k(t)$. Characteristic zero gives separability. Finally, a common
+root of $f_i,f_j$ would force $U=V=0$, while their generic degree is
+$\max(\deg U,\deg V)=d$. This completes both theorems.
+
+\input{coprime_trinomials.tex}
+\input{all_rational_cubic_maps.tex}
+\input{all_A4_rational_maps.tex}
+\input{klein_four_overlap_family.tex}
+\input{cyclic_scaled_covers.tex}
+\input{alternating_scaled_covers.tex}
+\input{explicit_rational_specializations.tex}
+
+\section{Catalogue scope and provenance}
+The Atlas record \texttt{big-q-laguerre-zero-shape-rational-factorization}
+has the exact cleared factorization
+$\prod_j(U-q^ja^mV)$ for every nonconstant rational $U/V$ and every
+infinite-order base $q$. Theorems~\ref{thm:main} and~\ref{thm:action}
+complete its joint group for every spectral map with geometric
+monodromy $S_d$, without a simple-branching hypothesis. They do not
+assert that every rational map has symmetric monodromy.
+The separate cubic chapter makes the single-cover group automatic
+and gives an exhaustive degree-three classification. The quartic
+chapter completes every geometrically indecomposable degree-four map,
+including its tetrahedral shared-cubic boundary. The Klein-four chapter
+gives a complementary complete family with repeated branch overlaps
+and a joint quadratic constant that is absent from each factor field.
+The cyclic
+chapter completes nonsplit rational forms as well as the full
+pure-power boundary. The alternating theorem applies in every
+degree at least five and includes the explicit odd-degree family.
+
+The reference snapshot is
+\texttt{dc68dc08948a508e7aefd8cd78d92d72fb92613c}, checked on
+14 December 2026. The earlier scaled Morse theorem is contained in
+the first case here. The complete common-sign boundary, its $A_4$
+argument, and the coprime-trinomial application are the deductions
+developed in this continuation. Standard inputs are credited rather
+than described as new theory. No claim is made that every numerical
+specialization retains the function-field group.
+
+\paragraph{Acknowledgement.}
+Support of the Morningside Center of Mathematics, Chinese Academy
+of Sciences, is gratefully acknowledged.
+
+\begin{thebibliography}{9}
+\bibitem{BS2012} L.~Bary--Soroker, \emph{Irreducible values of polynomials},
+Advances in Mathematics \textbf{229} (2012), 854--874.
+\bibitem{BS2014} L.~Bary--Soroker, \emph{Hardy--Littlewood tuple conjecture
+over large finite fields}, International Mathematics Research Notices
+\textbf{2014}, no.~2, 568--575,
+\href{https://doi.org/10.1093/imrn/rns249}{doi:10.1093/imrn/rns249};
+\href{https://arxiv.org/abs/1206.3930}{arXiv:1206.3930}.
+\bibitem{Serre} J.-P.~Serre, \emph{Topics in Galois Theory}, second edition,
+Research Notes in Mathematics \textbf{1}, A K Peters, 2008, Sections~4.4--4.5.
+\bibitem{GMS} R.~M.~Guralnick, P.~M\"uller and J.~Saxl,
+\emph{The rational function analogue of a question of Schur and
+exceptionality of permutation representations}, Memoirs of the
+American Mathematical Society \textbf{162} (2003), no.~773,
+\href{https://arxiv.org/abs/math/0201069}{arXiv:math/0201069}.
+\bibitem{PST} A.~Perucca, P.~Sgobba and S.~Tronto,
+\emph{Explicit Kummer theory for the rational numbers}, International
+Journal of Number Theory \textbf{16} (2020), 2213--2231,
+\href{https://doi.org/10.1142/S1793042120501146}{doi:10.1142/S1793042120501146}.
+\bibitem{Shanks} D.~Shanks, \emph{The simplest cubic fields},
+Mathematics of Computation \textbf{28} (1974), no.~128, 1137--1152,
+\href{https://doi.org/10.1090/S0025-5718-1974-0352049-8}
+{doi:10.1090/S0025-5718-1974-0352049-8}.
+\bibitem{Milne} J.~S.~Milne, \emph{Fields and Galois Theory}, version 5.10,
+2022, \url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\bibitem{Stacks} The Stacks Project, \emph{Riemann--Hurwitz}, Tag 0C1B,
+\url{https://stacks.math.columbia.edu/tag/0C1B}.
+\bibitem{Atlas} Polynomial Arithmetic Atlas, source repository,
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

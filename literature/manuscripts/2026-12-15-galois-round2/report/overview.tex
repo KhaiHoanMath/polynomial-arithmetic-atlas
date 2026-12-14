@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\disc}{\operatorname{disc}}
+\setlength{\emergencystretch}{3em}
+\title{Galois groups of factored Atlas families\\
+\large A second research dossier: complete scopes, exact intersections, and arithmetic constants}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We audit the Atlas records whose factorization is proved but whose full
+Galois group is marked undetermined. The reference snapshot has fifteen
+such records. This continuation gives complete classifications in
+specified scopes within twelve of them. The results include every
+rational cubic spectral map, every geometrically indecomposable rational
+quartic map, arbitrary symmetric, alternating and cyclic spectral covers,
+all shifts and powers of two rational conic parametrizations, and new
+root-of-unity residual strata. Exact arithmetic groups are distinguished
+from geometric groups, and every shared factor field and extra constant
+is accounted for. The broad arbitrary-composition records remain
+undetermined outside these scopes. Full proofs, exact algebra
+certificates, source comparisons and a machine-readable scope ledger
+accompany this overview.
+\end{abstract}
+
+\section{What the catalogue audit establishes}
+The reference source is commit
+\begin{center}\small\texttt{dc68dc08948a508e7aefd8cd78d92d72fb92613c}.\end{center}
+Two independent replays of the ordered catalogue editions agree on
+860 scoped records and 27 strict ``Not determined'' Galois statuses.
+Of those 27, fifteen already have a factorization result: three are
+``Factored as specified'' and twelve are ``Factorization criterion''.
+The remaining twelve consist of eleven irreducibility scopes and one
+probabilistic scope. These are catalogue facts at this commit, not a
+claim that all 27 scopes are open problems throughout the literature.
+
+The factorization-parent records divide as follows.
+\begin{center}\small
+\begin{tabular}{p{0.46\linewidth}p{0.43\linewidth}}
+\toprule
+Atlas parent scope & Complete scopes supplied here\\\midrule
+Big q-Laguerre, zero second shape & Scaled rational covers; every cubic and primitive quartic; all cyclic, symmetric and alternating cases; explicit Klein-four overlap family.\\
+Krawtchouk rational compositions; Meixner rational compositions & Reciprocal conic with every rational shift, both powers and every cutoff; one unit-shift arithmetic part is effective rather than a uniform closed formula.\\
+Carlitz I/II, q-Charlier, q-Meixner, quantum and affine q-Krawtchouk, big q-Laguerre at nonzero shape, q-Laguerre rational compositions & Every affine power on the stated smooth-conic parametrization, including admissible coalesced-pole boundaries; exact native-parameter transfers.\\
+Carlitz I/II at complex bases under polynomial composition & Quadratic and cubic residuals at all permitted primitive orders; complete cube-root and fourth-root index ranges, using retained lower-residual proofs.\\
+Alternative q-Charlier at complex bases under polynomial composition & Quadratic and cubic residuals at all permitted primitive orders; complete cube-root and fourth-root index ranges, using retained lower-residual proofs.\\\bottomrule
+\end{tabular}
+\end{center}
+The three factorization parents without a new completion in this round
+are Meixner under arbitrary polynomial composition, Meixner under
+coordinate powers at every complex shape, and the fixed-data Newton
+polynomial-composition scope. In particular, a theorem about rational
+Newton-conic substitutions is not misassigned to the last polynomial
+scope. The CSV and JSON ledgers give exact parent IDs and restrictions.
+
+\paragraph{Meaning of a complete result.}
+Every parameter in each displayed theorem is covered, including its
+exceptional shifts and exponent divisibilities. This does not turn
+an entire broad parent record into a completed classification.
+Unless a specialization is explicitly stated, the base is a function
+field with a transcendental parameter. If $E/k(t)$ is a splitting
+field, we distinguish $G_{\rm arith}=\Gal(E/k(t))$,
+$G_{\rm geom}=\Gal(E\bar k/\bar k(t))$, and the exact constants
+$K=E\cap\bar k$. Their orders satisfy
+$|G_{\rm arith}|=|G_{\rm geom}|[K:k]$.
+
+\section{The rational-cover classification}
+Let $G=U/V\in\Q(X)$ be reduced, and consider
+\[
+ \mathcal P_{G,n,s}(X,t)=\prod_{j=0}^{n-1}
+       \bigl(U(X)-Dq^jt^sV(X)\bigr),
+\]
+where $n,s\ge1$, $D\in\Q^\times$, and
+$q\in\Q^\times\setminus\{1,-1\}$.
+This is the factorization in the zero-shape big q-Laguerre record,
+after the indicated parameter rescaling. The monodromy of $G$ means
+the geometric group of $U-zV$.
+
+\subsection{Symmetric monodromy and its complete sign boundary}
+Suppose the monodromy is $S_d$, $d\ge2$, and write
+$\Delta(z)=\disc_X(U-zV)$. If its squareclass has any nonzero finite
+branch place, then the joint group is regular $S_d^n$ for every power.
+Otherwise, necessarily $\Delta=\kappa z h(z)^2$, and
+\[
+ G_{\rm geom}=\begin{cases}
+ A_d^n,&s\text{ even},\\
+ \{(\sigma_j)\in S_d^n:\operatorname{sgn}(\sigma_j)
+          \text{ is independent of }j\},&s\text{ odd}.
+ \end{cases}
+\]
+For even $s$ the constants are
+$\Q(\sqrt{\kappa D},\sqrt q)$, omitting $\sqrt q$ for $n=1$.
+For odd $s$ they are $\Q(\sqrt q)$ if $n\ge2$, and $\Q$ otherwise.
+The arithmetic group is the full preimage of the explicitly computed
+squareclass character space under the block-sign map. The main proof
+includes the exceptional normal-subgroup issue at degree four.
+
+The independence mechanism is short but useful. In the finitely
+generated multiplicative group generated by the branch values and
+levels, a real additive character can separate the non-torsion levels.
+Ordering those levels produces a branch point private to the next
+factor. The power substitution is etale at this nonzero point, so its
+inertia survives. Sign characters, simple alternating kernels, or
+the distinguished cubic quotient of $A_4$ then give the full product.
+The symmetric sign-field criterion is classical; see
+Bary--Soroker's Lemma 3.4 \cite{BS}.
+
+\subsection{Complete cubic, primitive quartic, and cyclic scopes}
+Every rational cubic is classified without a monodromy hypothesis:
+its discriminant decides the symmetric, sign-boundary, constant-cyclic,
+or pure-cube case. Every geometrically indecomposable rational quartic
+has primitive group $A_4$ or $S_4$, and both are completely treated.
+The only extra tetrahedral boundary has the rational normal form
+\[
+ G=\lambda G_0(H),\qquad
+ G_0(X)=\frac{8X^3(X-1)}{8X+1},\qquad H\in\operatorname{PGL}_2(\Q).
+\]
+Its pairing resolvent is the pure-cube cover $w^3=z$. Consequently
+the full quartic arithmetic group is the preimage of the explicitly
+evaluated joint pure-cube group under $S_4^n\longrightarrow S_3^n$.
+The Klein-four kernel is $V_4^n$; the geometric quotient is a diagonal
+$C_3$ when $3\nmid s$, and is trivial when $3\mid s$.
+
+All rational maps with cyclic geometric group are treated, including
+forms whose ramification points are quadratic conjugates. If that pair
+is defined over $\Q(\sqrt{D_0})$, the constants off the pure-power
+boundary are
+\[
+ K_0=\Q\bigl(\zeta_d+\zeta_d^{-1},
+                  \sqrt{D_0}(\zeta_d-\zeta_d^{-1})\bigr).
+\]
+The joint group is $C_d^n\rtimes H_0$, where $H_0$ is the image
+of the product of the quadratic and cyclotomic characters, acting by
+the same multiplier in each block. The pure-power boundary has a
+separate complete signed Kummer calculation, including every arithmetic
+factor. The single-cover R\'edei construction and its constant field
+have classical antecedents \cite{GMS}; the joint argument is proved here.
+
+\subsection{Explicit complete families}
+Here are examples with all $n,s\ge1$; $t$ remains transcendental.
+\begin{align*}
+ \Gal_{\Q(t)}\prod_{j=0}^{n-1}
+       (X^4-4X^3+27+4^jt^{2s})&=A_4^n,\\
+ \Gal_{\Q(t)}\prod_{j=0}^{n-1}
+       (X^6-6X^5+3125-4^jt^{2s})&=A_6^n,\\
+ \Gal_{\Q(t)}\prod_{j=0}^{n-1}
+       (56X^9-126X^8+72X^7-Dq^jt^s)&=A_9^n,\\
+ \Gal_{\Q(t)}\prod_{j=0}^{n-1}
+       (X^4-6X^2+1-Dq^jt^s(4X^3-4X))&=C_4^n.
+\end{align*}
+Every displayed factor is geometrically irreducible, and all these
+splitting fields have exact constants $\Q$. The alternating
+single-cover constructions are classical; in particular the relevant
+double-cover construction is in Serre, Section 4.5 \cite{Serre}.
+The complete simultaneous scaling and power statements follow from
+the present joint-field proofs.
+
+A different quartic family shows the opposite behaviour. Put
+\[
+ U_q=q^2(X^4+1)+2q(q+2)X^2,
+ \qquad V_q=X^4+2(2q+1)X^2+1.
+\]
+For the product of $U_q-Dq^jt^sV_q$, every individual factor is a
+regular $V_4$ quartic, but the joint geometric group is $C_2^{n+1}$.
+For $n\ge2$ its exact constants are $\Q(\sqrt{-q})$, so its
+arithmetic rank is $n+1$ or $n+2$ according as $-q$ is a square
+or not. A spanning tree on the $n+2$ scaled branch values proves
+the geometric rank. The exact triangle relation
+\[
+ \frac{v_j^2v_{j+1}^2}{w_j^2}=-\frac{4(q+1)^2}{q}
+\]
+exhibits the extra constant and gives every phase constraint.
+
+\paragraph{Explicit rational polynomials.}
+The proof dossier also supplies direct arithmetic certificates for
+\[
+ \Gal_{\Q}\bigl((X^4-4X^3+28)(X^4-4X^3+31)\bigr)=A_4\times A_4,
+ \qquad \Gal_{\Q}(X^6-6X^5+3124)=A_6.
+\]
+These are proved individually, without inferring a specialized group
+from its function-field analogue. Modular degree patterns, local root
+valuations, square discriminants and distinct cubic resolvent fields
+give complete proofs. A separate Hilbert-irreducibility corollary gives
+infinitely many rational specializations of each fixed cover that
+preserve its arithmetic group.
+
+\section{Two conic classifications}
+\subsection{The two-factor Newton conic}
+Let $J(H)=H^2-bH+c$, $H=AX^d+B$, and $T=Dt^m$. The factors
+\[
+ F_+=TJ(H)-\kappa H,\qquad
+ F_-=TJ(H)-\kappa(b-H)
+\]
+come from a rational parametrization of the quadratic Newton
+factorization criterion. For $b,c,\kappa,A,D\ne0$ and $b^2\ne4c$,
+the theorem covers every shift and both powers. The generic joint
+geometric group is
+\[
+ C_d^4\rtimes C_2,\qquad |G_{\rm geom}|=2d^4,
+\]
+where the involution swaps both pairs. The factor fields share a
+quadratic seed, so the product of their individual orders would be too
+large. At the midpoint shift their fields agree. Other explicit shifts
+give containment, a larger common cyclic parameter field, or an
+additional constant radical. All seven rows are proved by the divisors
+of four rational functions on the seed curve.
+
+The separate symmetric-boundary chapter supplies $b=0$, including
+an extension of $C_d^3$ by $C_2$ that is nonsplit precisely for even
+$d$. The coalesced-pole chapter supplies $b^2=4c$ as well: this is
+a smooth-conic boundary, not a singular conic. Together the three
+chapters cover every smooth conic in the stated affine-power
+parametrization, with $c\ne0$ and distinct parameter-zero nodes.
+The double pole produces a genuine parity effect: at two explicit
+shifts and even $d,m$, one displayed factor splits into two
+geometrically irreducible factors of degree $d$. Its arithmetic
+splitting is decided by one specified squareclass. This includes
+the exceptional q-Charlier base $q=-1/3$.
+The eight named
+q-family transfers are checked in their original finite-series
+normalizations, not merely by comparing informal parameter names.
+
+\paragraph{An explicit q-Charlier factorization with joint group $D_8$.}
+Use the standard finite-series normalization
+$C_2(W;z,q)={}_2\phi_1(q^{-2},W;0;q,-q^3/z)$. Direct expansion at
+$q=-1/3$ gives the exact identity
+\begin{align*}
+ &t^4(X^2-1)^4 C_2\left(1-\frac4{(X^2-1)^2};\frac{4t^2}{9},-\frac13\right)\\
+ &\quad=(tX^2-X-t)(tX^2+X-t)
+       \bigl(t^2X^4+(1-2t^2)X^2+t^2-2\bigr).
+\end{align*}
+These are exactly three irreducible factors over $\Q(t)$, and their
+joint group is the regular dihedral group $D_8$ of order eight.
+Here is a direct proof independent of the general classification.
+The quadratic factors have the same discriminant
+$\Delta=1+4t^2$, so both generate $F(\sqrt\Delta)$, where $F=\Q(t)$.
+For the quartic, its two roots as a polynomial in $X^2$ lie in this
+same quadratic field and have product $q_0=(t^2-2)/t^2$.
+Neither $q_0$ nor $q_0\Delta$ is a square in $F$, by their simple
+zeros, so $q_0$ is not a square in $F(\sqrt\Delta)$.
+Neither individual root is a square there either, because its norm
+is the nonsquare $q_0$. Thus the two radicals are independent, the
+quartic splitting field has degree eight and its natural action is
+the full $C_2\wr C_2=D_8$. Both quadratic factors already split in
+that field. The same proof over $\C(t)$ gives degree eight, proving
+that the arithmetic constants are exactly $\Q$.
+At $t=1$ the completely factored rational polynomial
+\[
+ (X^2-X-1)(X^2+X-1)(X^4-X^2-1)
+\]
+also has joint group $D_8$: the same argument uses $\Delta=5$,
+$q_0=-1$, and the nonsquares $-1,-5$ in $\Q$.
+
+\subsection{The reciprocal Krawtchouk conic}
+For every integer $N\ge2$, set
+\[
+ Z=AX^d+B,
+ \qquad c=Dt^m,
+ \qquad P=(N-1)(cZ^2-1)^2+(c-1)^2Z^2,
+\]
+with rational $A,D\ne0$, $B\in\Q$, $d,m\ge1$.
+It is the cleared Krawtchouk composition at
+\[
+ G=-N/(Z^2-1),\qquad p=c/(c-1).
+\]
+It also equals the corresponding Meixner expression at shape $-N$.
+Over algebraically closed constants it has two irreducible factors
+of degree $2d$, but over $\Q(t)$ the entire degree-$4d$ polynomial
+is irreducible. Their joint geometric orders are
+\[
+\begin{array}{c|c}
+B\notin\{0,1,-1\}&2d^4\\
+B=0&2d^2/\gcd(d,m)\\
+B=1\text{ or }-1&2d^3.
+\end{array}
+\]
+All constants and arithmetic actions are specified. At $B=\pm1$,
+the arithmetic classification for every $N$ reduces to factoring the
+single binomial $T^d-(\beta-1)/(\beta+1)$ over
+$\Q(\zeta_d,\beta)$, where $\beta^2=1-N$.
+Every factor is of the explicit form $T^e-\lambda$; its character
+gives the full permutation group. A terminating factorization procedure
+is proved using Trager's classical shift-and-norm method \cite{Trager}.
+This is a complete effective classification, distinguished from the
+closed formulas for the other shifts and for $N=2,4$.
+For example $N=243,d=5,B=\pm1$ has geometric order $250$ and
+arithmetic order $2000$, for every $A,D,m$ in the stated range.
+
+\section{Root-of-unity factorizations}
+Write $n=m\ell+r$ at a primitive $\ell$th root $q$. The known
+factorization separates a repeated full block from a residual of
+degree $r$. The new results determine the joint field after
+$Y=AX^d+B$, $a=Dt^s$, for every shift and both positive powers.
+Multiplicities are recorded but do not change the splitting field.
+
+For both Carlitz types, every quadratic residual at every $\ell\ge3$
+is completed, including the special norm shift and the exact
+intersection with the full block. For alternative q-Charlier, every
+quadratic residual has $C_d\wr S_2$, and its geometric field is
+disjoint from the full block at every shift and every $\ell\ge3$.
+Together with the retained complete residual-zero and residual-one
+proofs, these give every index at primitive cube roots for both named
+families. Those lower-residual proofs are reproduced in clearly marked
+retained appendices; they are not counted as discoveries of this round.
+
+The cubic Carlitz residual and its full joint field are completed at
+every primitive order at least four, for every shift and both powers.
+The universal separation lemma proves that its six discriminant roots
+avoid the unit circle; reciprocal pairing then bounds the number on
+any other circle by three. Exact small-order certificates and private
+inertia complete the joint argument. In particular, $q=\pm i$ now
+has a complete all-index classification.
+The alternative q-Charlier cubic residual is also completed at every
+primitive order at least four, every shift and both powers. Its group
+is always $C_d^3\rtimes S_3$, and its geometric field is disjoint
+from the full block at every shift. Thus both named root-of-unity
+families now have complete all-index classifications at primitive
+third and fourth roots. The exact full-block constants, including
+the root-shift boundary, supply all arithmetic actions.
+For Carlitz at $q=\pm i$ and the common shift $B=1$, let $P$ and $Q$
+be the products of the chosen $d$th roots in the full and cubic blocks.
+Their identities are
+\[
+ P^d=-(D/A)^4t^{4s},\qquad
+ Q^d=q^3(D/A)^3t^{3s}.
+\]
+Hence $(P^3/Q^4)^d=-1$. This produces a joint constant that need
+not occur in either constituent field. The exact constants are
+\[
+ k\bigl(\zeta_{2d},\lambda\bigr),\qquad
+ \lambda^{\gcd(d,s)}=q^3D/A,
+\]
+and the joint geometric order is $24d^6/\gcd(d,s)$.
+For $q=i$, $d=8$, $A=D=B=s=1$, the two individual constant fields
+are $\Q(\zeta_8)$, but their joint constants are $\Q(\zeta_{16})$.
+Over the natural coefficient field $k=\Q(i)$, the geometric order
+is $6{,}291{,}456$ and the arithmetic order is $25{,}165{,}824$.
+
+The cubic proof requires more than checking a simple norm zero.
+Such a zero can lie on the unramified third sheet of a branched fiber.
+The proof resolves the quadratic Kummer obstruction through an
+$\mathbb F_2[S_3]$ relation module, followed by a trace and pole
+argument on the smooth cubic curve. This is one reason the independent
+proof review was substantive rather than a numerical check.
+
+\section{Literature, verification, and limits of the conclusions}
+The relevant inputs are classical Kummer theory, the inertia and
+normal-subgroup method, Riemann--Hurwitz, rational-function monodromy,
+quadratic cyclotomic characters, and exact number-field factorization.
+The family definitions and transformations were checked against
+Koekoek--Swarttouw and the DLMF \cite{KS,DLMF}. The signed-radical
+calculations are compared with explicit rational and quadratic Kummer
+theory \cite{PST,HPST}. Bary--Soroker, Serre, Guralnick--M\"uller--Saxl,
+Shanks and Trager receive their standard attributions in the chapters.
+No assertion of historical priority is made for the constructions or
+for the joint deductions without a separate exhaustive priority review.
+
+Cullinan's Krawtchouk paper studies a different parameter placement,
+including rational cutoffs at fixed binary parameter, and formulates
+a symmetric-group conjecture for its reduced polynomial \cite{Cullinan}.
+The reciprocal fixed-cutoff theorem here is not a solution of that
+conjecture. Similarly, function-field classifications do not assert
+that every numerical specialization has the same group.
+
+Each all-parameter conclusion is proved in the text. Exact computation
+checks the finite polynomial identities, discriminants, resultants,
+divisor matrices, faithful permutation actions and selected actual
+constant fields. Separate proof reviews reconstructed the delicate
+intersection and constant arguments. The scripts and JSON outputs
+are supplied so that these checks can be replayed. They are not
+claimed to be Lean or another proof-assistant formalization.
+
+The result ledger deliberately distinguishes closed formulas from the
+complete effective unit-shift procedure. It also keeps the broad
+parent catalogue statuses unchanged. Every numerical order in the
+examples is tied to a specified coefficient field.
+
+\paragraph{Acknowledgement.}
+Support of the Morningside Center of Mathematics, Chinese Academy of
+Sciences, is gratefully acknowledged.
+
+\clearpage
+\section{Proof chapters and navigation}
+The following table uses the physical page numbers in the merged PDF.
+Each proof chapter retains its own theorem numbering and bibliography.
+\input{article_index.tex}
+
+\clearpage
+\begin{thebibliography}{10}\raggedright
+\bibitem{BS} L. Bary--Soroker, \emph{Hardy--Littlewood tuple conjecture
+over large finite fields}, IMRN 2014, no. 2, 568--575, Lemma 3.4.
+\url{https://arxiv.org/abs/1206.3930}.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory}, second
+edition, A K Peters, 2008, Sections 4.4--4.5.
+\bibitem{GMS} R. M. Guralnick, P. M\"uller and J. Saxl,
+\emph{The rational function analogue of a question of Schur and
+exceptionality of permutation representations}, Memoirs AMS 162
+(2003), no. 773. \url{https://arxiv.org/abs/math/0201069}.
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its q-analogue}, Delft report 98-17, 1998; earlier preprint:
+\url{https://arxiv.org/abs/math/9602214}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Sections 18.20 and 18.27. \url{https://dlmf.nist.gov/18.20}.
+\bibitem{PST} A. Perucca, P. Sgobba and S. Tronto,
+\emph{Explicit Kummer theory for the rational numbers}, IJNT 16
+(2020), 2213--2231. \url{https://doi.org/10.1142/S1793042120501146}.
+\bibitem{HPST} F. H\"ormann, A. Perucca, P. Sgobba and S. Tronto,
+\emph{Explicit Kummer theory for quadratic fields}, JP Journal of
+Algebra, Number Theory and Applications 50 (2021), 151--178.
+\url{https://orbilu.uni.lu/handle/10993/42266}.
+\bibitem{Trager} B. M. Trager, \emph{Algebraic factoring and rational
+function integration}, SYMSAC 1976, 219--226.
+\url{https://doi.org/10.1145/800205.806338}.
+\bibitem{Cullinan} J. Cullinan, \emph{On the irreducibility of the
+Krawtchouck polynomials}, Journal of the Ramanujan Mathematical Society
+39 (2024), 323--335. \url{https://arxiv.org/abs/2212.07539}.
+\bibitem{Atlas} Polynomial Arithmetic Atlas, the specified source snapshot.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

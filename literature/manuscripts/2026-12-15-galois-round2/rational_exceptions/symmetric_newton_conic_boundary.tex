@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{3em}
+\title{The symmetric Newton-conic boundary\\
+\large A complete joint classification, including a nonsplit extension}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the missing zero-middle-coefficient boundary in the companion
+classification of powered Newton-conic parametrizations. Every shift and
+both positive exponents are included. At two simultaneous within-pair
+collisions, the complete geometric group is an extension of $C_d^3$ by
+$C_2$ that splits precisely when $d$ is odd. Its nonsplitting is visible
+in an explicit root-permutation congruence. We give all constituent
+intersections, exact arithmetic constants and actions, and a closed
+degree and automorphism formula for rational coefficients. Together with the
+companion theorem, this covers every Newton-conic parametrization with two
+distinct denominator poles and two distinct parameter-zero nodes.
+No historical-priority claim is made.
+\end{abstract}\tableofcontents
+
+\section{The factors and the complete table}
+Let $k\subseteq\C$ have characteristic zero. Fix
+$c,\kappa,A,D\in k^\times$, $B\in k$, and integers $d,m\ge1$.
+Put
+\[
+ H=AX^d+B,\qquad T=Dt^m,\qquad g=\gcd(d,m),
+ \qquad F_\pm=T(H^2+c)\mp\kappa H.
+\]
+The indeterminate is $t$. These are the two factors supplied by the
+symmetric conic parametrization. More explicitly, for $r\ne s$ with
+$\kappa=c(s-r)$, put
+\[
+ f(Y,T)=T^2+c(Y-r)(Y-s),\qquad
+ G=r+\frac{\kappa}{H^2+c}.
+\]
+Then the exact identity is
+\begin{equation}\label{eq:factor}
+                 (H^2+c)^2 f(G,T)=F_+F_-.
+\end{equation}
+No common factor is introduced by clearing the denominator.
+
+Let $\sigma=(12)(34)$, and label the $4d$ roots by
+$(i,j)$ with $1\le i\le4$ and $j\in\Z/d\Z$.
+Write $S_{12}=v_1+v_2$, $S_{34}=v_3+v_4$, and
+$E=v_1+v_4-v_2-v_3$.
+
+\begin{theorem}[Every symmetric shift and both powers]\label{thm:geo}
+Each factor $F_\pm$ is geometrically irreducible of degree $2d$;
+the two factors are distinct and have simple roots.
+Every geometric automorphism acts as
+\begin{equation}\label{eq:action}
+                    (i,j)\longmapsto(\sigma^\epsilon i,j+v_i),
+                   \qquad\epsilon\in\{0,1\},
+\end{equation}
+and the following table specifies exactly all the allowed permutations.
+Congruences are modulo $d$ unless indicated otherwise.
+\[
+\begin{array}{c|c|c}
+\text{shift}&\text{complete phase conditions}&\text{joint order}\\\hline
+B=0&v_3=v_1,\ v_4=v_2,\ S_{12}=0&2d\\
+B^2=c&E=\epsilon&2d^3\\
+B^2=-c&S_{12}=S_{34},\ S_{12}=0\pmod g&2d^3/g\\
+B\ne0,\ B^2\ne\pm c&\text{none}&2d^4.
+\end{array}
+\]
+The zero-shift group is the dihedral group $C_d\rtimes C_2$,
+where the involution inverts $C_d$; this convention includes $d=1,2$.
+The last row is $C_d^4\rtimes C_2$ with the indicated pair swaps.
+The third row is the corresponding split extension of its displayed
+phase kernel, abstractly $C_d^2\times C_{d/g}$.
+In the second row the exact sequence
+\begin{equation}\label{eq:nonsplit}
+                  1\longrightarrow C_d^3\longrightarrow G
+                     \longrightarrow C_2\longrightarrow1
+\end{equation}
+splits if and only if $d$ is odd.
+\end{theorem}
+
+Let $E_t=\C(t,y)$, where
+\begin{equation}\label{eq:seed}
+       T=\frac{\kappa y}{y^2+c},\qquad
+       Ty^2-\kappa y+cT=0.
+\end{equation}
+Let $L_+$ and $L_-$ be the geometric splitting fields of the two factors.
+Their exact intersections are
+\begin{equation}\label{eq:intersections}
+\begin{array}{c|c}
+B=0&L_+=L_-\quad\text{of degree }2d\\
+B^2=c&L_+\cap L_-=E_t((y/B)^{1/d})\quad\text{of degree }2d\\
+B^2=-c&L_+\cap L_-=E_t(t^{1/(d/g)})\quad\text{of degree }2d/g\\
+\text{otherwise}&L_+\cap L_-=E_t\quad\text{of degree }2.
+\end{array}
+\end{equation}
+All degrees here are over $\C(t)$.
+
+\section{Exact constants and the arithmetic permutation group}
+Choose $\eta=\zeta_{2d}$ with $\zeta_d=\eta^2$.
+The exact joint constant field is
+\begin{equation}\label{eq:constants}
+\begin{array}{c|c}
+B=0&K=k(\zeta_{2d},\gamma),\quad\gamma^d=c/A^2\\
+B^2=c&K=k(\zeta_{2d})\\
+B^2=-c&K=k(\zeta_{2d},\lambda),\quad
+         \lambda^g=\omega=-B\kappa/(A^2D)\\
+\text{otherwise}&K=k(\zeta_d).
+\end{array}
+\end{equation}
+The redundant generator $\lambda$ can be omitted when $g=1$.
+For $\tau\in\Gal(K/k)$, define characters by
+\[
+ \tau(\eta)/\eta=\zeta_d^{\chi_\eta},\qquad
+ \tau(\gamma)/\gamma=\zeta_d^{\chi_\gamma},\qquad
+ \tau(\lambda)/\lambda=\zeta_g^{\chi_\lambda},
+\]
+using only the generators in the appropriate row. Let
+$\tau(\zeta_d)=\zeta_d^u$.
+
+\begin{theorem}[Complete arithmetic action]\label{thm:arith}
+Every arithmetic permutation is exactly
+\[
+                   (i,j)\longmapsto(\sigma^\epsilon i,uj+v_i)
+\]
+for some $\tau\in\Gal(K/k)$, with $\epsilon$ arbitrary and with
+the following conditions:
+\[
+\begin{array}{c|c}
+B=0&v_3-v_1=v_4-v_2=\chi_\eta,\quad S_{12}=\chi_\gamma\\
+B^2=c&E=\chi_\eta+\epsilon\\
+B^2=-c&S_{12}-S_{34}=\chi_\eta,\quad
+                          S_{12}=\chi_\lambda\pmod g\\
+\text{otherwise}&\text{none}.
+\end{array}
+\]
+Every displayed action occurs. The arithmetic order is the corresponding
+geometric order multiplied by $[K:k]$.
+\end{theorem}
+
+\section{Geometric proof and the nonsplit boundary}
+The discriminant of the quadratic seed is $\kappa^2-4cT^2$.
+It has two distinct nonzero roots, whose preimages under $T=Dt^m$
+are again simple. Thus the seed remains quadratic for every $m$.
+Its involution is $y\mapsto c/y$.
+Over $\C(y)$ the four radical functions are
+\begin{equation}\label{eq:radicals}
+ a_1=\frac{y-B}{A},\quad a_2=\frac{c/y-B}{A},\quad
+ a_3=\frac{-y-B}{A},\quad a_4=\frac{-c/y-B}{A}.
+\end{equation}
+Choose $\beta_i^d=a_i$. The $i$th block consists of
+$\zeta_d^j\beta_i$.
+On the rational function field, a function is a $d$th power precisely
+when every divisor order is divisible by $d$, since nonzero complex
+constants have all roots. This elementary form of Kummer theory
+\cite{Milne} applies without a prime-exponent restriction.
+
+If $B\ne0$ and $B^2\ne\pm c$, the four zeros
+$B,c/B,-B,-c/B$ are distinct. Each is private to one radical, so
+the kernel has order $d^4$.
+If $B=0$, the exact relations are
+\[
+ a_3=-a_1,\quad a_4=-a_2,\quad a_1a_2=c/A^2.
+\]
+The divisor of $a_1=y/A$ is primitive, so the kernel has order $d$.
+These relations account for the whole divisor relation module.
+
+If $B^2=c$, the divisors have the four columns
+\[
+ [B]-[\infty],\quad [B]-[0],\quad
+ [-B]-[\infty],\quad [-B]-[0].
+\]
+They are the oriented incidence matrix of a four-edge cycle. A spanning
+tree minor has determinant $\pm1$. Therefore their sole relation modulo
+every $d$ is the primitive cycle, whose exact functional identity is
+\begin{equation}\label{eq:negativecycle}
+                       \frac{a_1a_4}{a_2a_3}=-1.
+\end{equation}
+The kernel has order $d^3$. Normalize the roots by
+$\beta_1\beta_4/(\beta_2\beta_3)=\eta$.
+The seed involution inverts this ratio. Consequently a geometric
+permutation with top exponent $\epsilon$ must satisfy
+\[
+          \zeta_d^E\eta^{(-1)^\epsilon}=\eta,
+                         \qquad E=\epsilon\pmod d.
+\]
+This is the second row of Theorem~\ref{thm:geo}.
+
+An order-two lift of the seed involution would have
+$v_1+v_2=v_3+v_4=0$. Its required phase relation is then
+$2(v_1-v_3)=1\pmod d$. This is solvable exactly when $d$ is odd.
+Conversely such a solution gives an actual order-two permutation by
+the proved group description. This proves the exact splitting criterion
+in \eqref{eq:nonsplit}, including every even exponent.
+
+Finally, if $B^2=-c$, the four divisor columns again form a single
+cycle, now with the exact relation
+\begin{equation}\label{eq:positivecycle}
+                    \frac{a_1a_2}{a_3a_4}=-1.
+\end{equation}
+The seed involution preserves each product, so it preserves this
+relation rather than inverting it. Before the parameter pullback,
+the kernel has order $d^3$, with one phase-sum relation.
+No other collision can occur: $B\ne0$ and $c\ne0$ make all four
+rows disjoint and exhaustive.
+
+\subsection{Every parameter power}
+Over $E=\C(y)$ the parameter cover is
+\[
+                    t^m=\frac{\kappa y}{D(y^2+c)}.
+\]
+It is cyclic of degree $m$ and totally ramified at the two distinct
+roots $\rho_1,\rho_2$ of $y^2+c$, as well as at zero and infinity.
+In every row except $B^2=-c$, all four $a_i$ are units at
+$\rho_1,\rho_2$. Their Kummer extension is unramified there.
+Every nontrivial subextension of the cyclic parameter cover is totally
+ramified there, so the intersection is trivial. All those kernel
+degrees and relations survive every $m$ unchanged.
+
+When $B^2=-c$, direct multiplication gives
+\begin{equation}\label{eq:norms}
+                   a_1a_2=-\frac{B\kappa}{A^2T},\qquad
+                   a_3a_4=\frac{B\kappa}{A^2T}.
+\end{equation}
+Thus the unpulled radical extension contains $T^{1/d}$, up to a
+complex constant. Its exponent divides $d$, so its intersection with
+the cyclic degree-$m$ cover has degree at most $g=\gcd(d,m)$.
+The displayed norm attains this bound. The pulled kernel therefore
+has order $d^3/g$ and the extra relation
+$S_{12}=0\pmod g$. These are precisely all conditions in the table.
+
+Each phase kernel projects onto every individual coordinate, including
+the two cycle rows. The seed involution exchanges the two blocks in
+each factor. Hence the action on each set of $2d$ roots is transitive,
+which proves irreducibility. Characteristic zero gives separability.
+Subtracting the factors gives $2\kappa H$; their simultaneous vanishing
+would require $H=0$ and then $cT=0$, impossible over $k(t)$.
+At $H^2+c=0$ their values are $\mp\kappa H\ne0$, so denominator
+clearing introduced no factor.
+
+\subsection{The exact intersections}
+At zero shift, multiplying roots by the complex constant $\eta$ gives
+the other factor, so their geometric fields agree. In the generic row,
+the two individual kernels each have order $d^2$, whereas their joint
+kernel has order $d^4$; their only common field is the seed.
+
+At $B^2=c$, each individual pair has two independent divisor columns,
+so each field has degree $2d^2$. Their joint degree $2d^3$ forces an
+intersection of degree $2d$. Both contain $(y/B)^{1/d}$: the two
+ratios $a_1/a_2=-y/B$ and $a_3/a_4=y/B$ exhibit it up to constants.
+Its degree over $E_t$ is $d$, because its unpulled cover is ramified
+only at zero and infinity and is disjoint from the parameter cover
+at $\rho_1,\rho_2$. This attains the required intersection degree.
+
+At $B^2=-c$, each individual kernel has degree $d^2/g$, by the same
+norm-intersection proof. Comparing constituent and joint degrees gives
+intersection degree $2d/g$. Both contain $t^{1/(d/g)}$ by
+\eqref{eq:norms} and Bezout's identity applied to $d/g,m/g$.
+The seed is disjoint from every pure parameter cover because it has
+nonzero finite branch values. This proves the third row of
+\eqref{eq:intersections} and completes the intersection table.
+
+\section{Proof of the exact arithmetic constants}
+The splitting field contains $\zeta_d$ as a ratio of roots within
+any one block. At zero shift normalize
+\[
+ \beta_3=\eta\beta_1,\quad \beta_4=\eta\beta_2,
+                         \quad \beta_1\beta_2=\gamma.
+\]
+These are compatible because their $d$th powers are the identities
+above. They exhibit both $\eta$ and $\gamma$ in the splitting field.
+The seed involution preserves the product and both displayed ratios;
+applying an arithmetic automorphism gives exactly the first phase row.
+
+At $B^2=c$, the normalized ratio in
+\eqref{eq:negativecycle} exhibits $\eta$. Under an arithmetic action
+its image is $\zeta_d^E\eta^{(-1)^\epsilon}$, whereas its constant
+image is $\tau(\eta)=\zeta_d^{\chi_\eta}\eta$.
+Thus $E=\chi_\eta+\epsilon$ as asserted. This also explains why
+replacing this row by an ordinary split semidirect product at even $d$
+would lose essential information.
+
+At $B^2=-c$, choose roots coherently so that
+\[
+ \frac{\beta_1\beta_2}{\beta_3\beta_4}=\eta,\qquad
+ (\beta_1\beta_2)^{d/g}=\lambda t^{-m/g},\qquad
+                    \lambda^g=-\frac{B\kappa}{A^2D}.
+\]
+These choices are possible by multiplying individual roots by $d$th
+roots of unity. The two equations exhibit both extra constants and
+give exactly the two phase conditions in the third row. The seed
+involution preserves the individual products, so no top-dependent
+correction occurs here.
+
+For each automorphism $\tau$ of the displayed constant field, the
+number of permitted permutations is exactly the corresponding proved
+geometric degree. At zero shift there are $d$ phase choices for each
+top element. At $B^2=c$ there are $d^3$. At $B^2=-c$ there are
+$d^3/g$: choose the first sum in its prescribed class modulo $g$,
+the second sum is then fixed, and each pair has $d$ choices.
+The generic count is $d^4$. Thus the arithmetic group has at most
+the geometric degree times $[K:k]$.
+
+The visible constants give the reverse inequality: a finite normal
+function-field extension has degree equal to its geometric degree
+times its exact constant degree. Consequently the displayed $K$ is
+the whole constant field, and every permitted permutation occurs.
+This proves Theorem~\ref{thm:arith} and justifies, without a splitting
+assumption, the earlier geometric root-action descriptions.
+
+\section{A closed rational arithmetic formula}
+Now assume $k=\Q$ and all parameters are rational. In the generic row
+the constant group is $(\Z/d\Z)^\times$; at $B^2=c$ it is
+$(\Z/2d\Z)^\times$. The remaining rows require just one rational
+radical over a cyclotomic field containing twice its exponent. The
+following formula evaluates that radical completely, including every
+sign and perfect-power exception.
+
+\begin{lemma}[One rational radical with all sign roots present]
+\label{lem:rational}
+Let $N,h\ge1$ with $2h\mid N$, and let $r\in\Q^\times$.
+Write $r=(-1)^\delta\prod_p p^{e_p}$, with $\delta\in\{0,1\}$,
+and put
+\[
+ a=\gcd(h,(e_p)_p),\quad h_0=h/a,\quad
+ R=\prod_p p^{e_p/a},\quad H=\prod_{e_p/a\ \mathrm{odd}}p.
+\]
+When $|r|=1$, use $a=h$, $h_0=1$, and $R=H=1$.
+For squarefree positive $H$, set
+$D_H=H$ if $H\equiv1\pmod4$ and $D_H=4H$ otherwise.
+Define
+\[
+ e=\begin{cases}
+ h_0/2,&h_0\text{ is even and }D_H\mid N,\\
+ h_0,&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{eq:rationaldegree}
+          [\Q(\zeta_N,r^{1/h}):\Q]=\varphi(N)e.
+\end{equation}
+All its automorphisms are explicitly indexed by
+\[
+ u\in(\Z/N\Z)^\times,\qquad z\in\Z/h_0\Z,
+\]
+with no condition if $e=h_0$, and with the sole condition
+\begin{equation}\label{eq:parity}
+                  (-1)^z=\left(\frac{D_H}{u}\right)
+                       \quad\text{if }e=h_0/2.
+\end{equation}
+Here the right side is the quadratic Dirichlet character, or Kronecker
+symbol. Choose
+$\alpha=R^{1/h_0}>0$ and $\theta=\zeta_{2h}^\delta\alpha$,
+so that $\theta^h=r$. The automorphism has
+\[
+ \zeta_N\mapsto\zeta_N^u,\qquad
+ \alpha\mapsto\zeta_{h_0}^z\alpha,
+ \qquad
+ \frac{\tau(\theta)}\theta
+    =\zeta_h^{\delta(u-1)/2+az}.
+\]
+Every listed pair gives a distinct automorphism.
+\end{lemma}
+\begin{proof}
+Put $F=\Q(\zeta_N)$. Since $2h\mid N$, the signed radical differs
+from $\alpha=|r|^{1/h}$ by an element of $F$. Kummer theory makes
+$F(\alpha)/F$ cyclic of degree $e\mid h_0$, and
+$\alpha^e\in F$. This element is positive real. Any positive rational
+radical in an abelian extension has rational square: its own field is
+Galois and real, so its conjugates, being root-of-unity multiples, can
+only be itself and its negative. Thus $\alpha^{2e}\in\Q$.
+The coprimality $\gcd(h_0,(e_p/a)_p)=1$ forces $h_0\mid2e$.
+Hence $e=h_0$ or, when $h_0$ is even, $e=h_0/2$.
+
+The smaller degree occurs exactly when
+$\alpha^{h_0/2}=\sqrt R\in F$, equivalently
+$\sqrt H\in F$. The quadratic cyclotomic criterion says precisely
+$D_H\mid N$; its automorphism character is
+$(D_H/u)$. This is the elementary quadratic-character input in
+rational Kummer theory \cite{PST}; it also follows directly from
+quadratic Gauss sums and the conductor of a quadratic character.
+The condition on the image of $\alpha^{h_0/2}$ gives
+\eqref{eq:parity}. In the other case there is no extra relation.
+The counts of the displayed pairs are exactly $\varphi(N)e$, so
+every pair occurs. Finally
+$\zeta_{h_0}^z=\zeta_h^{az}$ gives the stated signed character.
+\end{proof}
+
+Apply the lemma with $N=2d$. At zero shift use
+$h=d$, $r=c/A^2$, and $\theta=\gamma$.
+At $B^2=-c$ use $h=g$, $r=-B\kappa/(A^2D)$, and
+$\theta=\lambda$. In both cases
+\[
+ \chi_\eta=(u-1)/2\pmod d,
+ \qquad \chi_\theta=\delta(u-1)/2+az\pmod h.
+\]
+Substituting these explicit integer characters into
+Theorem~\ref{thm:arith} determines the complete permutation group
+over $\Q(t)$, with no residual number-field Galois problem.
+
+\section{Examples and named-family scope}
+For a rational example of the nonsplit boundary take
+$A=B=c=\kappa=D=1$, $d=2$, and $m=1$. The two quartics are
+\[
+ F_+=tX^4+(2t-1)X^2+2t-1,\qquad
+ F_-=tX^4+(2t+1)X^2+2t+1.
+\]
+Each has geometric and arithmetic group $D_8$, with constants $\Q$.
+Their joint geometric group has order $16$ and is the nonsplit extension
+in \eqref{eq:nonsplit}; their joint constants are $\Q(i)$, so the
+joint arithmetic order is $32$. Each individual arithmetic assertion
+follows from its two independent divisor columns and the same
+root-action degree bound. The geometric intersection has degree four,
+whereas the arithmetic intersection is just their common quadratic
+seed field: its degree is $8\cdot8/32=2$.
+The ratio in \eqref{eq:negativecycle} supplies the new joint constant
+$i$ explicitly.
+
+For a direct named example, the canceled Carlitz recurrence at $q=-1$
+gives
+\[
+                  U_2(Y;T,-1)=Y^2-T^2-1.
+\]
+Set $H=AX^d+B$ and $G=(H^2+1)/(H^2-1)$. Then
+\[
+ (H^2-1)^2U_2(G;Dt^m,-1)
+  =-\bigl(Dt^m(H^2-1)-2H\bigr)
+      \bigl(Dt^m(H^2-1)+2H\bigr).
+\]
+This is exactly the theorem with $c=-1$ and $\kappa=2$.
+Every complex shift is classified: $B=0$, $B=\pm i$ (the nonsplit
+even-exponent boundary), $B=\pm1$ (the parameter-norm cycle), and all
+remaining shifts. Over $\Q(t)$ the rational shifts and all rational
+$A,D\ne0$ have the fully evaluated arithmetic formula above.
+At base $-1$, the recurrence also gives
+$U_{2n}(Y;T,-1)=(Y^2-T^2-1)^n$, so the same joint splitting group
+handles every positive even index after this rational spectral map;
+each of the two displayed factors has multiplicity $n$.
+Type II agrees at this base. These are rational spectral substitutions,
+not merely direct shifted powers of the spectral variable.
+
+In the companion chapter \cite{Companion}, the Newton conic
+$T^2-b(Y-r)T+c(Y-r)(Y-s)$ is treated for
+$b,c\ne0$, $b^2\ne4c$, and $r\ne s$.
+The present $b=0$ theorem supplies its missing middle-coefficient boundary
+within $b^2\ne4c$. At $b^2=4c$, the two denominator poles coalesce;
+that boundary is not part of this distinct-pole assertion. The plane conic
+itself remains smooth there when $c(r-s)\ne0$.
+
+\section{Certificates and attribution}
+The accompanying exact verifier checks the functional identities,
+mixed divisor degrees after parameter powers, the full root-permutation
+groups and their nonsplitting, and actual rational constant fields.
+The all-exponent conclusions follow from the proofs, not from the
+finite checks. The main techniques are the standard divisor form of
+Kummer theory, cyclic base-change intersections, and quadratic
+cyclotomic characters. The explicit symmetric shift table and the
+nonsplit root action are derived here; no claim about historical
+priority is made.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Milne} J. S. Milne, \emph{Fields and Galois Theory},
+version 5.10 (2022), section on Kummer theory.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\bibitem{PST} A. Perucca, P. Sgobba and S. Tronto,
+\emph{Explicit Kummer theory for the rational numbers},
+International Journal of Number Theory \textbf{16} (2020), 2213--2231,
+Sections 4--6. \url{https://doi.org/10.1142/S1793042120501146}.
+\url{https://orbilu.uni.lu/handle/10993/39282}.
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its $q$-analogue}, Delft Report 98-17 (1998), Sections 3.24--3.25.
+\url{https://arxiv.org/abs/math/9602214}.
+\bibitem{Companion} \emph{Joint Galois groups of powered Newton-conic
+parametrizations}, this continuation, 14 December 2026,
+\path{newton_conic_joint_groups.tex}. The source Atlas snapshot is
+\texttt{dc68dc0}; repository:
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}
