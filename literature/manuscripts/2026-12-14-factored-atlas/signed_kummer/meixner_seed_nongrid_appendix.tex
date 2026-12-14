@@ -1,0 +1,377 @@
+\section{Positive Meixner seeds and their moving radicals}
+\label{sec:meixner-positive}
+
+These are retained mathematical inputs from \cite{Prior}, written here
+in a new exposition. We supply the collision, primitivity, ratio
+descent and finite elimination arguments, so Theorem~\ref{thm:main}
+has no unproved seed or nonexceptional-shift dependency.
+
+For $a>0$ write $Q=Q_{n,a}$. Its defining sum gives
+\begin{align}
+ p(Y+a)Q(Y+1,p)+(p-1)YQ(Y-1,p)
+ &=\{n+(2p-1)Y+ap\}Q(Y,p),\label{fresh:difference}\\
+ p(1-p)Q_{pp}+[1+Y-n+(a+2n-2)p]Q_p
+ &-n(n+a-1)Q=0,\label{fresh:ode}\\
+ Q(Y,0)=Y^{\underline n},\qquad Q(Y,1)&=(Y+a)_n,\label{fresh:endpoints}\\
+ Q(Y,p)&=(-1)^nQ(-a-Y,1-p),\label{fresh:reflection}\\
+ \sum_i y_i(p)&=n(n-1)/2-n(a+n-1)p.\label{fresh:trace}
+\end{align}
+They follow coefficientwise. The hypergeometric formulas used below
+are also recorded in DLMF Sections 15.4, 15.6 and 15.10 \cite{DLMF}.
+
+\begin{theorem}[Positive seed theorem]\label{thm:meixner-positive-group}
+For $a>0$, $n\ge1$, the polynomial $Q_{n,a}(Y,p)$ is irreducible
+over $\C(p)$ and its group is $S_n$. Both statements persist under
+$p=Dt^b$ and $p=Dt^b/(Dt^b-1)$ for every $D\ne0$, $b\ge1$.
+The arithmetic seed group is also $S_n$ over any subfield of $\C$
+containing the coefficients, and there are no new constants.
+For $n\ge2$ a parameter $p_*\in(0,1)$ has one double root and
+all other roots simple, with a simple discriminant zero. All roots
+in this fiber are positive when $n$ is even.
+\end{theorem}
+
+\subsection{An analytic transposition}
+
+The leading coefficient of $Q$ as a polynomial in $p$ is the unit
+$(a)_n$. Its other coefficients are divisible by $Y$, and its
+constant coefficient $Y^{\underline n}$ has $Y$-valuation one.
+Eisenstein and Gauss therefore give irreducibility. Label the
+branches at zero by $y_i(0)=i$. The estimate $Q(i,p)=O(p^{n-i})$
+and the simple endpoint fiber give
+\begin{equation}\label{fresh:motion}
+ y_i(p)=i+O(p^{n-i}).
+\end{equation}
+
+For $n\ge3$, $0<y<n-1$, $y\notin\Z$, $0<p<1$, put $k=n+a-1$ and
+\begin{align*}
+ I_p(y)&=\int_1^{1/p}(u-1)^y u^{-n-1}(1-pu)^k\,du,\\
+ H_p(y)&=\frac{\Gamma(n+a)}{\Gamma(a+y)}p^{n-y}(1-p)^{n+a+y}
+ \sum_{j\ge0}\frac{(n+1)_j(n+a)_jp^j}{j!\Gamma(n-y+1+j)}.
+\end{align*}
+Both are positive, and
+\begin{equation}\label{fresh:connection}
+ Q(y,p)/n!=H_p(y)+(-1)^{n+1}\pi^{-1}\sin(\pi y)I_p(y).
+\end{equation}
+Here is a verification with the endpoint conditions exposed.
+Euler transformation rewrites $H$ as
+\[
+ \frac{\Gamma(n+a)p^{n-y}}{\Gamma(a+y)\Gamma(n-y+1)}
+ {}_2F_1(-y,1-a-y;n-y+1;p).
+\]
+Changing $u$ to $1/v$, then $v$ to $1-(1-p)x$, rewrites $I$ as
+\[
+ (1-p)^{n+a+y}\frac{\Gamma(n+a)\Gamma(y+1)}{\Gamma(n+a+y+1)}
+ {}_2F_1(a+y,y+1;n+a+y+1;1-p).
+\]
+They solve \eqref{fresh:ode} with $Y=y$ and have endpoints
+\[
+ H_0=0,\quad I_0=\Gamma(y+1)\Gamma(n-y)/n!,\qquad
+ I_1=0,\quad H_1=(a+y)_n/n!.
+\]
+Beta integration and Gauss summation give these values; the latter
+has positive excess $n+a+y$. The solutions are independent.
+Matching both endpoints and applying gamma reflection proves
+\eqref{fresh:connection}. Abel's identity shows their Wronskian
+never vanishes inside $(0,1)$, so $I_p(y)/H_p(y)$ strictly decreases
+from infinity to zero.
+
+On $J=(n-2,n-1)$ define $M_p(y)=|\sin\pi y|I_p(y)/(\pi H_p(y))$.
+We need the strict bound
+\begin{equation}\label{fresh:concavity}
+ \partial_y^2\log M_p(y)\le-\pi^2/3.
+\end{equation}
+Write $\psi_1(x)=\sum_{r\ge0}(x+r)^{-2}$, so
+$\psi_1(x)\le\pi^2/6$ for $x\ge1$.
+For a positive sum, its logarithmic second derivative is the
+weighted mean of the summands' logarithmic second derivatives
+plus a variance. Hence the positive series for $H$ gives
+\[
+ \partial_y^2\log H_p\ge-\psi_1(a+y)-\psi_1(n-y+1)\ge-\pi^2/3.
+\]
+For $I$, substitute $x=\log(u-1)$. Its logarithmic second derivative
+is the variance of a density proportional to
+\[
+ e^{(y+1)x}(1+e^x)^{-n-1}(1-p-pe^x)^k,
+ \qquad x<\log((1-p)/p).
+\]
+Call it $\rho_p$, and let $\rho_0$ omit the last weight and cutoff.
+The decreasing weight implies $E_px<E_0x$. Translate $\rho_p$ by
+$c=E_0x-E_px>0$ to equalize the means. The derivative of the log
+ratio $\rho_p(x-c)/\rho_0(x)$ is
+\[
+ e^{x-c}\left\{
+ \frac{(n+1)(e^c-1)}{(1+e^x)(1+e^{x-c})}
+ -\frac{kp}{1-p-pe^{x-c}}\right\}.
+\]
+The braces strictly decrease, so the density ratio is unimodal.
+Equal mass and mean force two crossings with difference signs
+$-,+,-$; one crossing would give a nonzero integral against $x-r$.
+For crossings $r<s$, integration against $(x-r)(x-s)$ proves that
+the translated density has variance at most that of $\rho_0$.
+Beta integration evaluates the latter variance, giving
+\[
+ \partial_y^2\log I_p\le\psi_1(y+1)+\psi_1(n-y)\le\pi^2/3.
+\]
+The densities have exponential tails, and all differentiations
+are uniform on compact subsets. Finally
+$\partial_y^2\log|\sin\pi y|=-\pi^2\csc^2\pi y$;
+the three inequalities yield \eqref{fresh:concavity}.
+
+The maximum of $M_p$ on $J$, with zero endpoint values, decreases
+continuously and strictly from infinity to zero. Uniformity of its
+zero limit at one follows from the displayed formulas. It equals
+one at a unique $p_*$. On $J$, \eqref{fresh:connection} reads
+$Q/n!=H(1-M)$. Before $p_*$ there are two simple roots; at $p_*$
+there is one double root with $Q_{YY}>0$ and $Q_p>0$.
+
+There is no other collision at this parameter. The connection
+formula is positive on intervening forbidden intervals, and the
+finite sum is positive at nonnegative integers. If $z=y+2$ is a
+root in an allowed interval, \eqref{fresh:difference} at $y+1$ gives
+\[
+ (p-1)(y+1)Q(y,p)
+ =[n-y-1+p(2y+2+a)]Q(y+1,p)>0.
+\]
+For the next lower allowed interval its left coefficient is negative,
+so $Q(y,p)<0$. Positive endpoints provide two roots there.
+Iteration counts every root for even $n$, and $n-1$ positive roots
+for odd $n$, whose last root is negative since $Q(0,p)>0$.
+Multiplicity counting at $p_*$ leaves exactly the top double root.
+Its labels are $n-2,n-1$ by \eqref{fresh:motion}; its local
+ramification index is two. For $n=2$, the discriminant is
+$1+4(a+1)p(p-1)$, with simple zeros; the first gives the positive
+double root $(\sqrt{a(a+1)}-a)/2$.
+
+\subsection{Primitivity and the spectral curve}
+
+Every root is $O(p)$ at infinity, by putting $Y=pZ$ and bounding
+the roots of a monic polynomial with bounded coefficients.
+If a nontrivial block system has $h>1$ blocks of size at least two,
+the transposition places the two largest labels in one block.
+The largest $h$ labels therefore miss a block $T$. For block sums
+$w_A=\sum_{i\in A}y_i$, equation \eqref{fresh:motion} gives
+$w_T-w_T(0)=O(p^{h+1})$.
+The invariant product $\prod_A(w_A-w_T(0))$ is rational and
+integral over $\C[p]$, hence polynomial. Its degree is at most
+$h$, but its zero order is greater than $h$. It is nonzero:
+otherwise transitivity on blocks would make every block sum the
+same constant, contrary to \eqref{fresh:trace}. This proves
+primitivity. The conjugate-transposition graph then has one
+component, and its edge transpositions generate $S_n$.
+
+The seed field is unramified at zero. Every nontrivial subfield
+of $p=Dt^b$ ramifies there; the two fields are disjoint. The same
+argument at $c=0$, under $p=c/(c-1)$, proves the native assertion.
+The geometric group fills the arithmetic upper bound $S_n$, so
+the seed constants are exact.
+
+\subsection{A bound for functions on the seed curve}\label{sec:curve-geometry}
+
+The curve $C:Q(Y,p)=0$ is smooth. Away from $p=0,1$, a point with
+$Q=Q_p=0$ would force the solution of \eqref{fresh:ode} to vanish
+identically, contradicting its coefficient $(a)_n$. The endpoint
+fibers are simple. The leading form at infinity is
+$n!p^nL_n^{(a-1)}(-Y/p)$. Laguerre orthogonality gives $n$ distinct
+nonzero slopes, so these points are smooth and both $Y,p$ have
+simple poles. Seed roots consequently have unramified Laurent
+series at infinity.
+
+A function with no affine pole and pole order at most $r$ at each
+infinity point has a polynomial representative of degree at most
+$r$. Normality of the smooth affine ring gives a polynomial
+representative. If a representative of least degree $e$ had $e>r$,
+its leading form would vanish at all $n$ infinity points, hence
+be divisible by the leading form of $Q$. Subtracting the matching
+multiple of $Q$ lowers its degree. If $e<n$, that leading form
+would already be zero. Either conclusion is a contradiction.
+
+\section{All positive-shape nonexceptional spectral shifts}
+\label{sec:meixner-all-shifts}
+
+\begin{theorem}[Retained nonexceptional-shift classification]
+\label{thm:all-shifts}
+Let $a>0$, $A,D\ne0$, $B\ne0,-a$, and $n,d,b\ge1$.
+For either parameter convention in \eqref{eq:mainF},
+$Q_{n,a}(AX^d+B,p(t))$ is geometrically irreducible and has group
+$C_d\wr S_n$. Over a coefficient field $k\subseteq\C$, its
+exact constants are $k(\zeta_d)$. Every arithmetic action is
+$(i,j)\mapsto(\sigma(i),uj+v_i)$, with arbitrary
+$\sigma\in S_n$, $v_i\in\Z/d\Z$, and multiplier $u$ from
+$\Gal(k(\zeta_d)/k)$.
+\end{theorem}
+
+\begin{lemma}[Descent of simultaneous ratio powers]\label{lem:ratio-lift}
+Let $E/F$ be an $S_n$-extension with $n\ge5$, and suppose $F$
+contains all roots of unity. Let $a_i\in E^\times$ be permuted
+in the natural action. If every $a_i/a_j$ is an $\ell$th power
+in $E$ for a prime $\ell$, then $a_1=h w^\ell$ with
+$h\in F^\times$ and $w\in E^{S_{n-1}}$.
+\end{lemma}
+\begin{proof}
+Choose $z_i^\ell=a_i$ with $z_i/z_1\in E$. Their field over $F$
+has group a central extension of $S_n$ by either $1$ or $\mu_\ell$.
+For odd $\ell$, scale adjacent-transposition lifts to make them
+involutions. For $\ell=2$ their squares already fix a radical in a
+fixed block, hence are trivial. Disjoint-transposition lifts commute,
+since their central commutator fixes a common fixed block, available
+when $n\ge5$. For consecutive involutory lifts, the central cube
+of their product is inverted by either lift. It is one for odd
+$\ell$; for $\ell=2$, successive sign choices along the chain
+make all these cubes one. The Coxeter relations give a complement
+$S_n$ to the scalar kernel.
+
+The character of the inverse image of $S_{n-1}$ on $z_1$ restricts
+on this complement to the trivial character, or to sign when
+$\ell=2$. It therefore extends to the whole central extension.
+A normal basis supplies a nonzero eigenvector $v$ for that
+character. Then $v^\ell\in F$ and $z_1/v$ is fixed by the full
+inverse image of $S_{n-1}$. Set $h=v^\ell$, $w=z_1/v$.
+\end{proof}
+
+\subsection{The shifts outside both endpoint grids}
+
+Assume $n\ge5$ and
+$B\notin\{0,\ldots,n-1\}\cup\{-a,\ldots,-a-n+1\}$.
+Let $N(p)=Q(B,p)$. It has degree $n$ and simple zeros away from
+zero and one, by the parameter ODE. If all shifted-root ratios were
+$\ell$th powers, Lemma~\ref{lem:ratio-lift} would give
+$Y-B=h(p)w^\ell$ in the root field.
+At a zero $p_i$ of $N$, the unique point with $Y=B$ has local
+parameter $Y-B$. If its ramification index is $e_i$ and
+$d_i=\operatorname{ord}_{p_i}h$, valuations give
+$e_id_i\equiv1\pmod\ell$. Every other point of that fiber
+has index divisible by $\ell$. Hence
+$e_i\equiv n\ne0$ and $d_i\equiv n^{-1}\pmod\ell$.
+At another finite parameter, a nonzero order of $h$ modulo
+$\ell$ would force every fiber index divisible by $\ell$,
+contradicting $\ell\nmid n$. Consequently
+$h=N^k$ modulo $\ell$th powers, with $kn\equiv1\pmod\ell$.
+
+Write $n=\ell r+v$, $1\le v<\ell$. Raising the relation to
+the power $v$ gives a function $S$ with
+\[
+ S^\ell=N(p)/(Y-B)^v.
+\]
+It has no affine poles: at the special point its order is
+$(e_i-v)/\ell\ge0$, and at the other points the assertion is
+immediate. Its pole order at every infinity point is $r$.
+The function bound makes $S$ a polynomial of degree at most $r$.
+Comparison of degrees and evaluation at $Y=B$ give the identity
+\begin{equation}\label{fresh:forced}
+ Q(Y,p)=N(p)-(Y-B)^vS(Y,p)^\ell.
+\end{equation}
+The $p^{n-1}$ coefficient in $Q_Y(B,p)$ is
+$n(a+1)_{n-1}\ne0$, so $v=1$.
+
+With $W(Y)=Y^{\underline n}$, evaluation at $p=0$ gives
+$W(Y)-W(B)=-(Y-B)S(Y,0)^\ell$. The derivative $W'$ has only
+simple roots by interlacing, excluding $\ell\ge3$.
+For $\ell=2$, $n$ is odd and $S(Y,0)$ has at least two distinct
+roots, neither equal to $B$. These would be distinct critical
+points of $W$ with value $W(B)$. But reflection about $(n-1)/2$
+negates $W$, and to the right of the center
+\[
+ |W(x+1)/W(x)|=(x+1)/(n-1-x)>1.
+\]
+Successive extrema therefore have strictly increasing absolute
+values; reflected partners have opposite signs. All critical values
+are distinct, a contradiction. Simultaneous ratio powers are excluded.
+
+The Kummer relation space modulo a prime is $S_n$-invariant.
+A nonconstant relation vector minus a transposition conjugate
+produces a nonzero coordinate difference. Conjugation then produces
+all ratio relations, already excluded. Thus any relation is diagonal.
+Its norm is $N(p)$ up to a constant and is not a power in $\C(p)$.
+A nontrivial cyclic radical subfield of an $S_n$-extension can only
+be the quadratic sign field. The sole possibility is therefore
+$N/\Delta$ square, where $\Delta=\disc_YQ$.
+
+The infinity slopes give $\deg\Delta=n(n-1)$, and reflection gives
+$\Delta(1-p)=\Delta(p)$. Infinity parity forces $n$ even.
+Then $N(p)/N(1-p)$ would be square. Squarefreeness and equal leading
+coefficients imply equality of these polynomials. Comparing the
+$p^{n-1}$ coefficients yields
+\[
+ nB(a+1)_{n-1}=-n(a+B)(a+1)_{n-1},\qquad B=-a/2.
+\]
+At the positive even-degree collision, $\Delta$ has a simple zero
+where $Q(-a/2,p_*)\ne0$, contradiction. Every prime-degree relation
+is excluded. A composite-degree relation can be divided successively
+by its prime factors, absorbing the resulting roots of unity in
+the geometric base, and is excluded as well. Kummer theory gives
+the entire kernel $C_d^n$, hence the wreath product.
+
+\subsection{Endpoint grids and an exact finite elimination}
+
+Every real $B>0$ has a private simple place. For $p<0$, the native
+parameter $c=p/(p-1)$ lies in $(0,1)$, and the positive Meixner
+weights $(a)_j c^j/j!$ give distinct positive spectral roots.
+The smallest tends to zero at $p=0^-$, whereas the nonzero
+Laguerre slopes make all roots tend to infinity at $p=-\infty$.
+Continuity gives a simple fiber containing $B$. The ODE makes
+the corresponding zero of $Q(B,p)$ simple, so exactly one shifted
+root has valuation one in the unramified seed splitting field.
+Reflection gives the same conclusion for $B<-a$. Thus both
+endpoint grids except $0,-a$ are covered.
+
+For $n=2,3,4$ and a shift outside the grids, the required place
+follows from this exact elimination. Form
+$H=\operatorname{rem}_p(\disc_YQ,Q(B,p))$ over $\Q(a,B)$.
+For each coefficient clear the denominator, then remove its
+nonzero rational content and all factors depending only on $a$.
+Call the remaining coefficients, in decreasing $p$-order,
+$H_0,\ldots,H_{n-1}$. The normalization data are
+\[
+\begin{array}{c|c|c}
+n&\text{denominators in order}&\text{removed factors}\\\hline
+2&a,a&a+1,1\\
+3&a^4(a+1)\text{ for all coefficients}&a+2,a+2,1\\
+4&a^9(a+1)^3(a+2)\text{ first,}\ a^9(a+1)^4(a+2)\text{ otherwise}
+ &a+3,a+3,a+3,1
+\end{array}
+\]
+and the exact monic resultant gcd is
+\begin{equation}\label{fresh:small-certificate}
+ \gcd_{\Q[a]}^{\rm monic}\{\Res_B(H_0,H_i):1\le i<n\}
+ =\begin{cases}
+ a(a+1),&n=2,\\
+ a^{16}(a+1)^3,&n=3,\\
+ a^{81}(a+1)^{25}(a+2)^3,&n=4.
+ \end{cases}
+\end{equation}
+These are finite polynomial identities, not parameter samples.
+The complete coefficients and resultants are in
+\path{nonexceptional_small_degree_certificates.json}; the program
+\path{verify_nonexceptional_small_degrees.py} reconstructs every
+entry from the defining sum. For instance $H_0=a+2B$ and
+$H_1=a-4B^2+4B$ in degree two. All removed factors are nonzero
+for $a>0$, and the gcd in \eqref{fresh:small-certificate} never
+vanishes there. Hence $Q(B,p)$ cannot divide the discriminant.
+One of its simple zeros is an unramified spectral fiber, giving a
+private valuation. Conjugation isolates every radical coordinate.
+
+\subsection{Parameter powers and exact arithmetic completion}
+
+For native powers, the two endpoint grids are disjoint. At least
+one of $c=0,\infty$ avoids $B$, so all shifted roots and radicals
+are units and the whole field is unramified there. Every nontrivial
+subcover of $c=Dt^b$ ramifies at both endpoints; thus the fields
+are disjoint. For direct powers, the same argument at zero works
+unless $B$ belongs to the zero grid. The remaining nonexceptional
+such values are positive integers, whose private places have
+negative, nonzero parameters. These remain private under every
+power substitution. The seed group remains $S_n$, so the full
+radical kernel survives in this case too.
+
+For $n=1$, the direct radicand is $-(B+ap)/A$, with simple nonzero
+zeros since $B\ne0$. The native radicand is
+$-((B+a)c-B)/(A(c-1))$, with simple pole at $c=1$ because $a>0$.
+These places remain simple after the permitted powers, proving
+the linear-seed cases directly.
+
+Root ratios recover $\zeta_d$. The arithmetic group embeds in
+the semilinear wreath group with common cyclotomic multiplier.
+Its geometric subgroup already has all $d^n n!$ permutations with
+multiplier one. The included constants and this degree attain the
+upper bound, giving every arithmetic action and exact constant
+field $k(\zeta_d)$.

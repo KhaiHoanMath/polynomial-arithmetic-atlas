@@ -731,15 +731,19 @@ test('new results keep related families together and reset their search cleanly'
  const input=search.querySelector('input'),category=search.elements.namedItem('category');
  input.value='Daubechies';input.dispatchEvent(new w.Event('input',{bubbles:true}));
  const selected=area.querySelector('[data-result-family="daubechies"]');
- assert.equal(selected.querySelector(':scope > summary .browse-counts').textContent,'1 result');
+ const familyResults=highlights.filter(result=>result.family==='daubechies').length;
+ const resultLabel=`${familyResults} ${familyResults===1?'result':'results'}`;
+ assert.equal(selected.querySelector(':scope > summary .browse-counts').textContent,resultLabel);
  assert.equal(selected.closest('[data-result-collection]').querySelector('.result-collection-heading .browse-counts').textContent,'1 family');
- assert.equal(selected.closest('[data-result-topic]').querySelector(':scope > summary .browse-counts').textContent,'1 family · 1 result');
+ assert.equal(selected.closest('[data-result-topic]').querySelector(':scope > summary .browse-counts').textContent,'1 family · '+resultLabel);
  for(const collection of collections){
   const visibleFamilies=[...collection.querySelectorAll('[data-result-family]')].filter(panel=>!panel.hidden);
   assert.equal(collection.hidden,visibleFamilies.length===0);
   assert.equal(Number(collection.querySelector('[data-result-collection-count]').textContent),visibleFamilies.length);
  }
  category.value='major-subfamily';category.dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.equal(selected.querySelector(':scope > summary .browse-counts').textContent,'1 result','the complete dyadic scope exercises singular result grammar');
+ assert.equal(selected.closest('[data-result-topic]').querySelector(':scope > summary .browse-counts').textContent,'1 family · 1 result');
  search.querySelector('button[type="reset"]').click();await tick();
  assert.equal(input.value,'');assert.equal(category.value,'');
  assert.equal(area.querySelectorAll('[data-highlight-id]:not([hidden])').length,highlights.length);

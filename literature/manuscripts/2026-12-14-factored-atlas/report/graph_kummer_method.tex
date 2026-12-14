@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\emergencystretch}{3em}
+\title{A graph method for joint radical splitting fields\\
+\large Complete geometric groups, exact constants, and arithmetic actions}
+\author{Mathematical research report}\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a general joint Galois-group theorem for radical equations
+whose zero and pole divisors are encoded by any finite loopless
+multigraph.  A spanning forest provides the independent moving
+radicals.  Each remaining edge produces exactly one algebraic
+constant through its fundamental cycle.  The theorem determines the
+entire geometric group, exact constant field, and every arithmetic
+root permutation, including all overlaps among the individual
+splitting fields.  It is unchanged by every parameter power and by
+separate fractional-linear changes of the root coordinate.  For
+positive rational cycle constants, a Smith-normal-form calculation
+and explicit quadratic conductor relations evaluate the arithmetic
+degree and the constant action.  All graphs and all common radical
+degrees are covered; an arbitrary graph with overlapping cycles is
+included as a reproducible exact certificate.  This is a synthesis
+of elementary divisor arguments and standard Kummer theory, with no
+historical-priority claim.
+\end{abstract}\tableofcontents
+
+\section{Definitions and the complete graph theorem}
+Let \(k\) be a field of characteristic zero, and fix an algebraic
+closure \(\bar k\).  Let \(\mathcal G=(V,E)\) be a finite loopless
+multigraph.  Parallel edges and isolated vertices are allowed.
+Give every edge an orientation; write \(a(e),b(e)\) for its tail
+and head.  Assign pairwise distinct nonzero elements
+\(\lambda_v\in k^\times\) to its vertices, and constants
+\(c_e\in k^\times\) to its edges.  Fix \(d\ge2\), \(s\ge1\),
+and let \(t\) be transcendental.  Define
+\begin{equation}\label{eq:radicands}
+ r_e(t)=c_e\frac{t^s-\lambda_{a(e)}}{t^s-\lambda_{b(e)}},
+ \qquad P_e(X,t)=X^d-r_e(t),\qquad
+ P(X,t)=\prod_{e\in E}P_e(X,t).
+\end{equation}
+The denominator is a coefficient-field unit.  Let \(L\) be the
+splitting field of \(P\) over \(k(t)\).
+
+Choose a spanning forest \(T\), with one spanning tree in every
+nontrivial connected component.  Put
+\[
+ r=|T|=|V|-c(\mathcal G),\qquad q=|E|-r,
+\]
+where \(c(\mathcal G)\) counts every connected component, including
+isolated vertices.  For a chord \(f\in E\setminus T\), let
+\(n_f=(n_{f,e})_{e\in E}\in\Z^E\) be its fundamental circulation:
+it has coefficient \(1\) on \(f\), coefficient \(0\) on every
+other chord, and coefficients \(0,1,-1\) on the forest path that
+closes its cycle.  Thus its signed incidence at each vertex is zero.
+Set
+\begin{equation}\label{eq:cycles}
+ \kappa_f=\prod_{e\in E}c_e^{n_{f,e}}\in k^\times,
+ \qquad \eta_f^d=\kappa_f,
+ \qquad K=k(\zeta_d,\eta_f:f\in E\setminus T).
+\end{equation}
+Changing choices of \(\eta_f\) does not change \(K\).
+
+\begin{theorem}[Complete graph--Kummer classification]\label{thm:graph}
+Suppose \(E\ne\varnothing\).  Every edge polynomial \(P_e\) is
+geometrically irreducible of degree \(d\).  The full geometric
+Galois group is
+\begin{equation}\label{eq:geom}
+ G_{\rm geom}=
+ \left\{(v_e)\in(\Z/d\Z)^E:
+       \sum_e n_{f,e}v_e=0\pmod d\quad(f\in E\setminus T)\right\}
+ \simeq C_d^r.
+\end{equation}
+The exact algebraic constant field of \(L\) is \(K\), and
+\begin{equation}\label{eq:order}
+ [L:k(t)]=d^r[K:k].
+\end{equation}
+
+Choose roots \(\alpha_e^d=r_e(t)\) so that
+\begin{equation}\label{eq:alphacycles}
+ \prod_e\alpha_e^{n_{f,e}}=\eta_f
+       \qquad(f\in E\setminus T),
+\end{equation}
+and label the edge roots by \(x_{e,j}=\zeta_d^j\alpha_e\).
+For \(\tau\in\Gal(K/k)\), write
+\[
+ \tau(\zeta_d)=\zeta_d^{u_\tau},\qquad
+ \tau(\eta_f)/\eta_f=\zeta_d^{\nu_f(\tau)}.
+\]
+Every arithmetic root action is exactly
+\begin{equation}\label{eq:arithaction}
+ (e,j)\longmapsto(e,u_\tau j+v_e),\qquad
+ \sum_e n_{f,e}v_e=\nu_f(\tau)\pmod d
+                  \quad(f\in E\setminus T).
+\end{equation}
+Every choice satisfying these equations occurs.  For each
+\(\tau\), the rotations on the forest edges are arbitrary and
+determine the rotations on all chords.  Hence there are exactly
+\(d^r\) arithmetic actions over each \(\tau\).
+
+If \(E=\varnothing\), the product is \(1\), the splitting field
+is \(k(t)\), and the group is trivial.  This boundary does not
+force \(\zeta_d\).
+\end{theorem}
+
+Individual edge factors can coincide, for example for identical
+parallel data.  Merge identical factors when listing distinct roots
+or irreducible factors.  The indexed action \eqref{eq:arithaction}
+is still faithful: each copy records the action on its own root set,
+and the cycle equations impose every identification between copies.
+In particular the theorem computes the joint group, not a product
+of groups assigned independently to the edges.
+
+\section{Proof by private valuations and cycle constants}
+We use the following finite form of Kummer theory.  Over a field
+containing \(\mu_d\), adjoining \(d\)th roots of elements
+\(a_1,\ldots,a_\ell\) gives a Galois group dual to the subgroup
+they generate in \(F^\times/F^{\times d}\).  In particular, if
+the relation subgroup in \((\Z/d\Z)^\ell\) has order \(R\),
+the extension degree is \(d^\ell/R\).  The group consists of
+the rotation vectors annihilating those relations.  See
+Milne~\cite[Theorem 5.30]{Milne}.
+
+\begin{lemma}[Forest independence]\label{lem:forest}
+The forest radicands \(r_e\), \(e\in T\), are independent in
+\(\bar k(t)^\times/\bar k(t)^{\times d}\).  Thus their common
+radical extension has degree \(d^r\).  Every individual \(r_e\)
+has order \(d\) in this quotient.
+\end{lemma}
+\begin{proof}
+Because \(\lambda_v\ne0\) and the characteristic is zero, each
+polynomial \(t^s-\lambda_v\) has simple roots in \(\bar k\).
+Distinct vertices give disjoint root sets.  At any root above a
+leaf of the forest, exactly one forest radicand has a nonzero
+valuation; its valuation is \(1\) or \(-1\).
+If \(\prod_{e\in T}r_e^{a_e}\) is a \(d\)th power, that
+valuation forces \(a_e=0\pmod d\) for the leaf edge.
+Remove the edge and repeat in the remaining forest.  Induction
+forces every \(a_e=0\).  Kummer theory gives the degree.
+The same simple zero of a single radicand forces its class to have
+order \(d\), including for edges not in \(T\).
+\end{proof}
+
+\begin{lemma}[Every geometric relation is a circulation]\label{lem:incidence}
+The full relation subgroup among the \(r_e\) over \(\bar k(t)\)
+is generated modulo \(d\) by the fundamental circulations \(n_f\).
+\end{lemma}
+\begin{proof}
+Every circulation telescopes the vertex functions:
+\begin{equation}\label{eq:telescope}
+ \prod_e r_e(t)^{n_{f,e}}=\prod_e c_e^{n_{f,e}}=\kappa_f.
+\end{equation}
+The right side is a \(d\)th power over \(\bar k\), so the
+circulations are relations.  Conversely subtract from any relation
+its coefficient on each chord times that chord's fundamental
+circulation.  The remainder is supported on \(T\), so it vanishes
+by Lemma~\ref{lem:forest}.  This proves both generation and all
+relations.  The circulations are independent modulo \(d\), since
+their submatrix on the chords is the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+The individual order assertion in Lemma~\ref{lem:forest} proves
+that every edge polynomial is irreducible over \(\bar k(t)\).
+The full relation group has order \(d^q\) by
+Lemma~\ref{lem:incidence}; its annihilator is exactly
+\eqref{eq:geom} and has order \(d^{|E|-q}=d^r\).
+
+The splitting field contains \(\zeta_d\), as ratios of the roots
+of any one edge polynomial.  Equation~\eqref{eq:telescope}
+shows that the root product \(\prod_e\alpha_e^{n_{f,e}}\) is
+algebraic over \(k\), with \(d\)th power \(\kappa_f\).
+Thus all \(\eta_f\) belong to \(L\), up to roots of unity
+already present, and \(K\subseteq L\).
+
+Choose any forest roots \(\alpha_e\).  Since each fundamental
+circulation has coefficient one on its own chord and no other
+chord, define its chord root by
+\[
+ \alpha_f=\eta_f\prod_{e\in T}\alpha_e^{-n_{f,e}}.
+\]
+Equation~\eqref{eq:telescope} gives \(\alpha_f^d=r_f\), and
+all equations \eqref{eq:alphacycles} hold.  Therefore
+\[
+ L=K(t)(\alpha_e:e\in T),\qquad [L:K(t)]\le d^r.
+\]
+Its degree after extension of constants to \(\bar k\) is already
+\(d^r\); hence equality holds and no further constants are possible.
+Indeed the degree over \(K(t)\) is the geometric degree times the
+degree of its exact constant field over \(K\), in characteristic
+zero.  This proves regularity over \(K\), the exact constants,
+and \eqref{eq:order}.
+
+Every automorphism restricts to some \(\tau\in\Gal(K/k)\),
+and maps each \(\alpha_e\) to \(\zeta_d^{v_e}\alpha_e\).
+Applying it to \eqref{eq:alphacycles} gives exactly the equations
+in \eqref{eq:arithaction}; acting on the root labels gives the
+displayed affine formula.  For a fixed \(\tau\), those equations
+have exactly \(d^r\) solutions, by their chord identity submatrix.
+The extension \(L/k(t)\) is Galois, so restriction onto
+\(\Gal(K/k)\) is surjective, and each fiber has the proven size
+\(d^r\).  Every permitted action therefore occurs.
+The empty-edge assertion is immediate.
+\end{proof}
+
+\section{Separate fractional-linear spectral changes}
+\begin{corollary}[All source fractional-linear changes]\label{cor:mobius}
+For each edge choose independently
+\[
+ H_e(X)=\frac{a_eX+b_e}{c'_eX+d_e}\in\operatorname{PGL}_2(k).
+\]
+Replace \(P_e\) by
+\begin{equation}\label{eq:mobius}
+ \widetilde P_e(X,t)
+ =(a_eX+b_e)^d-r_e(t)(c'_eX+d_e)^d.
+\end{equation}
+Every \(\widetilde P_e\) has degree \(d\), is geometrically
+irreducible, and has exactly the same splitting field as \(P_e\).
+The entire joint field, constants, group, and orders in
+Theorem~\ref{thm:graph} are unchanged.  Its root action is the
+same indexed action after replacing \(x_{e,j}\) by
+\(H_e^{-1}(x_{e,j})\).
+\end{corollary}
+\begin{proof}
+The coefficient of \(X^d\) in \eqref{eq:mobius} cannot vanish
+identically: such an identity would make \(r_e\) constant, or
+contradict invertibility of \(H_e\).  A root is never a pole of
+\(H_e\), since the numerator and denominator are coprime.
+Likewise no generic \(x_{e,j}\) equals \(H_e(\infty)\), since
+its \(d\)th power is nonconstant.  The rational maps \(H_e\)
+and \(H_e^{-1}\), defined over \(k\), therefore give inverse
+bijections on finite roots and identical generated fields.
+Transitivity and the complete action follow.
+\end{proof}
+
+The arbitrary common parameter exponent \(s\) in
+Theorem~\ref{thm:graph} requires no coprimality condition with
+\(d\).  Its preservation of all groups is explained by the
+simple nonzero zeros of the vertex functions; ramification at
+\(0\) and \(\infty\) creates no new relation among their divisors.
+
+\section{A closed arithmetic calculation for positive rational cycles}
+Now assume \(E\ne\varnothing\), \(k=\Q\), and every cycle constant \(\kappa_f\) is
+positive.  The individual edge constants need not all be positive.
+Let \(\mathcal P\) be the finite set of rational primes occurring
+in the numerator or denominator of some \(\kappa_f\).  Define
+the integer matrix and its image modulo \(d\) by
+\begin{equation}\label{eq:A}
+ A=(a_{p,f}),\qquad a_{p,f}=v_p(\kappa_f),\qquad
+ B=\operatorname{im}\bigl(A:(\Z/d\Z)^q\longrightarrow
+                                  (\Z/d\Z)^{\mathcal P}\bigr).
+\end{equation}
+For a positive squarefree integer \(z\), let
+\(D_z=z\) if \(z\equiv1\pmod4\), and \(D_z=4z\) otherwise;
+thus \(D_1=1\).  Define
+\begin{equation}\label{eq:R}
+ \mathcal R=\begin{cases}
+ \{0\}&d\text{ odd},\\[2pt]
+ \left\{\dfrac d2\mathbf1_S:
+ S\subseteq\mathcal P,\quad D_{\prod_{p\in S}p}\mid d\right\}
+      &d\text{ even}.
+ \end{cases}
+\end{equation}
+For even \(d\), the indicated squareclasses form an explicit
+\(\F_2\)-space.  Put \(r_0=\log_2|\mathcal R|\), with
+\(r_0=0\) when \(d\) is odd.
+
+\begin{theorem}[Fully evaluated positive rational constants]\label{thm:positive}
+In the stated rational case,
+\begin{equation}\label{eq:positiveorder}
+ \boxed{[K:\Q]=\varphi(d)\frac{|B|}{|B\cap\mathcal R|}
+       =\varphi(d)\frac{|B+\mathcal R|}{2^{r_0}}.}
+\end{equation}
+This is a finite integer-matrix formula.  Specifically, adjoin to
+\(A\) columns representing a basis of \(\mathcal R\), and call
+the resulting integer matrix \(C\).  If its nonzero Smith
+invariants are \(s_1,\ldots,s_\ell\), then
+\begin{equation}\label{eq:smith}
+ [K:\Q]=\frac{\varphi(d)}{2^{r_0}}
+                  \prod_{i=1}^{\ell}\frac d{\gcd(d,s_i)}.
+\end{equation}
+Empty products equal one.  Combining this with \eqref{eq:order}
+gives the full arithmetic order for every such graph.
+
+Every constant action can also be constructed explicitly.
+Choose \(u\in(\Z/d\Z)^\times\) and
+\(z=(z_p)\in(\Z/d\Z)^{\mathcal P}\).  If \(d\) is even,
+require
+\begin{equation}\label{eq:primecharacters}
+ (-1)^{\sum_{p\in S}z_p}
+       =\left(\frac{D_{\prod_{p\in S}p}}u\right)
+ \quad\text{for all }S\text{ with }D_{\prod_{p\in S}p}\mid d.
+\end{equation}
+There is no constraint for odd \(d\).  Take
+\begin{equation}\label{eq:nupositive}
+ \nu_f=\sum_{p\in\mathcal P}a_{p,f}z_p\pmod d
+\end{equation}
+in \eqref{eq:arithaction}.  These choices give every arithmetic
+root action.  Two pairs \((u,z)\), \((u',z')\) give the same
+constant action if and only if \(u=u'\) and
+\(A^{\mathsf T}(z-z')=0\pmod d\).
+\end{theorem}
+
+\begin{proof}
+First calculate all relations among the positive prime radicals
+over \(F_0=\Q(\zeta_d)\).  If
+\(\prod p^{e_p}\in F_0^{\times d}\), choose \(0\le e_p<d\).
+Since \(\mu_d\subset F_0\), its positive real \(d\)th root
+also lies in \(F_0\).  A positive radical in an abelian extension
+of \(\Q\) has rational square: its generated field is Galois
+and real, so its only possible conjugates are itself and its
+negative.  Thus \(d\mid2e_p\) for every \(p\).
+For odd \(d\) this forces every \(e_p=0\).  For even \(d\),
+each \(e_p\) is \(0\) or \(d/2\), and the positive radical
+is \(\sqrt{\prod_{e_p=d/2}p}\).  The quadratic conductor
+criterion places this in \(F_0\) exactly when its fundamental
+discriminant divides \(d\).  This proves that the complete
+prime relation subgroup is \(\mathcal R\).
+
+The conductor criterion used here also gives the character action:
+\(\sqrt z\in\Q(\zeta_d)\) exactly when \(D_z\mid d\), and
+\(\zeta_d\mapsto\zeta_d^u\) acts by the Kronecker character
+\((D_z/u)\).  One direct proof uses the quadratic Gauss sums
+at the odd prime factors of \(d\), the generators \(i\) at
+level \(4\) and \(\sqrt2\) at level \(8\), and the Chinese
+remainder theorem.  Their products give every quadratic character,
+and exactly the fundamental discriminants dividing \(d\).
+This standard criterion is also stated by Moree~\cite[
+Lemmas 1--2]{Moree}.
+
+The cycle radicands generate the image of \(B\) in the prime
+class group, namely \(B/(B\cap\mathcal R)\).  Kummer duality
+therefore gives \([K:F_0]=|B|/|B\cap\mathcal R|\).
+The elementary identity
+\(|B|/|B\cap\mathcal R|=|B+\mathcal R|/|\mathcal R|\)
+proves \eqref{eq:positiveorder}.  Integer Smith normal form
+transforms the map \(C\) by unimodular matrices, still invertible
+modulo \(d\).  A diagonal entry \(s_i\) has image of size
+\(d/\gcd(d,s_i)\), which proves \eqref{eq:smith}.
+
+For the action, use the larger Galois field
+\(F_0(p^{1/d}:p\in\mathcal P)\), with positive radicals.
+Every automorphism has the form
+\(\zeta_d\mapsto\zeta_d^u\),
+\(p^{1/d}\mapsto\zeta_d^{z_p}p^{1/d}\).
+Applying it to the quadratic radical relations gives
+\eqref{eq:primecharacters}.  For each \(u\), their independent
+affine parity conditions have exactly
+\(d^{|\mathcal P|}/|\mathcal R|\) solutions, equal to the
+already proved relative degree.  Hence every such tuple occurs.
+Choose the positive cycle radicals
+\(\eta_f=\prod_p(p^{1/d})^{a_{p,f}}\); their action is
+\eqref{eq:nupositive}.  Restriction onto \(\Gal(K/\Q)\) is
+surjective because both fields are Galois.  Two tuples restrict
+equally exactly when they agree on \(\zeta_d\) and every
+\(\eta_f\), which is the stated criterion.
+\end{proof}
+
+No unresolved number-field intersection occurs in
+\eqref{eq:smith}.  The basis of \(\mathcal R\) is obtained by
+enumerating the explicitly eligible quadratic squareclasses and
+ordinary elimination over \(\F_2\); its dimension is bounded
+by the number of relevant primes, independently of \(d\).
+
+\section{An overlapping-cycle certificate and applications}
+The accompanying program \path{verify_graph_kummer_method.py}
+uses a graph on six vertices.  One component has a triangle, a
+parallel edge, and an attached edge; a second component has two
+parallel edges.  The selected forest has four edges and there
+are three independent fundamental cycles.  The program:
+\begin{itemize}
+\item constructs the fundamental circulations by graph traversal
+and verifies their incidence vectors vanish;
+\item symbolically verifies each telescoping radicand product after
+the nontrivial parameter substitution \(t\mapsto t^3\);
+\item independently enumerates the geometric annihilator modulo
+several radical degrees and checks its size \(d^4\);
+\item checks the positive rational constant degrees by Smith
+normal form, direct finite-class enumeration, and selected exact
+primitive-element minimal polynomials;
+\item constructs the full indexed root permutation groups and
+checks their orders and degree-\(d\) edge orbits by Schreier--Sims.
+\end{itemize}
+All outputs are in \path{graph_kummer_certificates.json}.
+The example has overlapping cycles and disconnected components;
+it therefore checks features beyond a single path or cycle.
+These computations are finite diagnostics.  The preceding proof
+establishes the theorem for every graph and every allowed exponent.
+
+The result explains why individually irreducible radical factors
+need not have independent splitting fields.  Tree edges carry the
+independent function-field variation; each closed cycle contributes
+a constant radical.  This separates the geometric relation count
+from the arithmetic action on the cycle constants.  The same
+private-valuation argument extends to any family whose divisor
+vectors form a specified integer matrix; a graph incidence matrix
+is a particularly explicit case with a canonical spanning-forest
+description.
+
+The reduction of function-field Kummer groups to their constant-field
+Kummer data is established in considerably greater generality by
+Baril Boudreau and Perucca~\cite{BBP}.  The graph theorem here is an
+explicit specialization, with its relations and root action written
+in a spanning-forest basis; it is not a claim of new general Kummer
+theory.  For the arithmetic of rational radical constants, Perucca,
+Sgobba, and Tronto~\cite{PST} give a general explicit theory.  Section~4
+reproves the particular positive-radicand computation needed here
+in a form directly usable with the graph's valuation matrix.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10,
+September 2022, Theorems 5.18 and 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+
+\bibitem{Moree}
+P. Moree, \emph{On the distribution of the order and index of
+\(g\pmod p\) over residue classes III}, Journal of Number Theory
+\textbf{120} (2006), 132--160, Lemmas 1 and 2.
+\url{https://arxiv.org/abs/math/0405527};
+\url{https://doi.org/10.1016/j.jnt.2005.11.005}.
+
+\bibitem{BBP}
+F. Baril Boudreau and A. Perucca,
+\emph{Kummer theory for function fields}, Journal of Number Theory
+\textbf{271} (2025), 504--525.
+\url{https://doi.org/10.1016/j.jnt.2025.01.004};
+\url{https://arxiv.org/abs/2407.10783}.
+
+\bibitem{PST}
+A. Perucca, P. Sgobba, and S. Tronto,
+\emph{Explicit Kummer theory for the rational numbers},
+International Journal of Number Theory \textbf{16} (2020), 2213--2231.
+\url{https://doi.org/10.1142/S1793042120501146}.
+\end{thebibliography}
+\end{document}

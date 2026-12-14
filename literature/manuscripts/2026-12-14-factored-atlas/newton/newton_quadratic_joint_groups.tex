@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\sfpart}{\operatorname{sf}}\newcommand{\disc}{\operatorname{disc}}
+\setlength{\emergencystretch}{3em}
+\title{The joint Galois group at the factored quadratic Newton boundary\\
+\large Every monomial degree, parameter power, and nonzero rational coefficient}
+\author{Mathematical research report}\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the complete splitting field, its exact constant field,
+and every arithmetic root permutation for
+\((AX^{2d}+Bt^m)^2-CX^{2d}\), where \(A,B,C\) are arbitrary nonzero
+rational numbers and \(d,m\) are arbitrary positive integers.  This is
+the monomial subfamily of the known factored degree-two Newton
+composition boundary.  The two geometric factors share one splitting
+field; their joint geometric group has order
+\(2d^2/\gcd(d,m)\).  We evaluate the full arithmetic order by rational
+prime valuations and quadratic conductors, including every signed
+coefficient and the fourth-root dependence case.  Explicit compatible
+affine actions on all \(4d\) roots give the full group, rather than only
+its order.  The proof uses a cyclic-cover eigenvector argument to
+determine all Kummer relations.  No historical-priority claim is made.
+\end{abstract}\tableofcontents
+
+\section{Scope and the complete theorem}
+Let \(t\) be transcendental, and fix
+\[
+ A,B,C\in\Q^\times,\qquad d,m\ge1.
+\]
+Define
+\begin{equation}\label{eq:F}
+ F(X,t)=(AX^{2d}+Bt^m)^2-CX^{2d},\qquad
+ h=\gcd(d,m),\quad N=2d,\quad \kappa=B/A.
+\end{equation}
+Let \(E\) be its splitting field over \(\Q(t)\).  Choose
+\(c=\sqrt C\), with the positive root when \(C>0\) and positive
+imaginary root when \(C<0\).  Choose any \(\eta\) with
+\(\eta^h=\kappa\), and put
+\begin{equation}\label{eq:K}
+ K=\Q(\zeta_{2d},c,\eta).
+\end{equation}
+The field is independent of the choice of \(\eta\).
+
+\begin{theorem}[Full geometric and arithmetic classification]\label{thm:main}
+For every choice in \eqref{eq:F}, all \(4d\) roots are distinct and nonzero.
+Over \(\Q(c)(t)\) there are exactly two irreducible factors
+\begin{equation}\label{eq:factors}
+ f_-(X,t)=AX^{2d}-cX^d+Bt^m,\qquad
+ f_+(X,t)=AX^{2d}+cX^d+Bt^m.
+\end{equation}
+Each remains irreducible over \(\C(t)\).  Over \(\Q(t)\),
+\(F\) has these two factors if \(C\in\Q^{\times2}\), and is
+irreducible of degree \(4d\) otherwise.
+
+The exact algebraic constant field of \(E\) is \(K\).
+Its geometric group is
+\begin{equation}\label{eq:Gh}
+ G_h=\left\{(w_1,w_2)\in(\Z/d\Z)^2:
+ w_1+w_2\equiv0\pmod h\right\}\rtimes S_2,
+ \qquad |G_h|=\frac{2d^2}{h},
+\end{equation}
+where \(S_2\) exchanges the two coordinates.  In particular,
+the two factors have the same splitting field over \(\overline\Q(t)\).
+The arithmetic order is
+\begin{equation}\label{eq:arithmeticorder}
+ |\Gal(E/\Q(t))|=\frac{2d^2}{h}[K:\Q].
+\end{equation}
+Every element of this group is specified explicitly in
+Theorems~\ref{thm:constantdegree} and \ref{thm:rootaction} below.
+\end{theorem}
+
+\medskip\noindent\textbf{Precise connection to the Atlas entry.}\par\smallskip
+The snapshot
+\[
+\texttt{684a27f6a021f1de66c8d5445e5537216de23592}
+\]
+lists \path{newton-fixed-data-polynomial-compositions} with Galois
+status ``Not determined''~\cite{Atlas}.  Its degree-two Newton model is
+\[
+ P(T,Y)=\gamma_0T^2+\gamma_1(Y-c_0)T
+                +\gamma_2(Y-c_0)(Y-c_1).
+\]
+Take
+\[
+ c_0=0,\quad c_1=C/A^2,\quad
+ \gamma_0=B^2,\quad\gamma_1=2AB,\quad\gamma_2=A^2,
+ \qquad G(X)=X^{2d}.
+\]
+The nodes are distinct, the three coefficients are nonzero,
+\(\gamma_1^2=4\gamma_0\gamma_2\), and
+\(P(t^m,G(X))=F(X,t)\).
+The prior Atlas theorem proves that this exceptional composition has
+two geometric irreducible factors~\cite{NewtonPrior}.  The present
+classification determines their full joint groups for every parameter
+in \eqref{eq:F}; it does not claim to classify arbitrary polynomial
+spectral maps or every fixed Newton coefficient array.
+
+\section{Closed constant degrees and all constant automorphisms}
+For \(r\in\Q^\times\), define \(\sfpart(r)\) to be the unique
+signed squarefree integer such that \(r/\sfpart(r)\) is a rational
+square.  Put
+\begin{equation}\label{eq:discdef}
+ D(r)=\begin{cases}
+ \sfpart(r)&\sfpart(r)\equiv1\pmod4,\\
+ 4\sfpart(r)&\sfpart(r)\not\equiv1\pmod4.
+ \end{cases}
+\end{equation}
+Thus \(D(r)\) is the fundamental discriminant of its quadratic
+squareclass, with \(D(r)=1\) for a square.  If \(|D(r)|\mid N\),
+write
+\[
+ \chi_r(u)=\left(\frac{D(r)}u\right),\qquad
+ u\in U_N=(\Z/N\Z)^\times,
+\]
+for the corresponding Kronecker character.
+
+Using ordinary rational prime valuations, set
+\begin{equation}\label{eq:radicaldata}
+ g=\gcd\bigl(h,\{v_p(|\kappa|):p\text{ prime}\}\bigr),
+ \qquad H=h/g,\qquad R=|\kappa|^{1/g},\qquad \rho=R^{1/H}>0.
+\end{equation}
+Only nonzero valuations need be included in the gcd.  If
+\(|\kappa|=1\), the convention is \(g=h,H=1,R=\rho=1\).
+In every case \(R\in\Q_{>0}\).  Put
+\begin{equation}\label{eq:eps}
+ \epsilon=\begin{cases}
+ 2&H\text{ even and }|D(R)|\mid N,\\1&\text{otherwise},
+ \end{cases}
+ \quad
+ \epsilon_C=\begin{cases}
+ 1&|D(C)|\mid N,\\
+ 1&H\text{ even},\ \epsilon=1,\ |D(CR)|\mid N,\\
+ 2&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Explicit constant field and degree]\label{thm:constantdegree}
+With \(F_0=\Q(\zeta_N)\), one has
+\begin{equation}\label{eq:closeddegree}
+ K=F_0(\rho,c),\qquad
+ [K:\Q]=\varphi(N)\frac H\epsilon\epsilon_C.
+\end{equation}
+Consequently the complete arithmetic order is the closed formula
+\begin{equation}\label{eq:closedorder}
+ \boxed{|\Gal(E/\Q(t))|
+      =\frac{2d^2}{h}\,\varphi(2d)\frac H\epsilon\epsilon_C.}
+\end{equation}
+Every constant automorphism is exactly one triple
+\begin{equation}\label{eq:triples}
+ (u,v,\delta)\in U_N\times\Z/H\Z\times\{1,-1\},
+\end{equation}
+acting by
+\begin{equation}\label{eq:constantaction}
+ \zeta_N\mapsto\zeta_N^u,\qquad
+ \rho\mapsto\zeta_H^v\rho,\qquad c\mapsto\delta c.
+\end{equation}
+The complete constraints are as follows:
+\begin{align}
+ \epsilon=2&\quad\Longrightarrow\quad (-1)^v=\chi_R(u),
+                                                     \label{eq:vconstraint}\\
+ |D(C)|\mid N&\quad\Longrightarrow\quad \delta=\chi_C(u),
+                                                     \label{eq:baseconstraint}\\
+ |D(C)|\nmid N,\ H\text{ even},\ \epsilon=1,\ |D(CR)|\mid N
+   &\quad\Longrightarrow\quad \delta(-1)^v=\chi_{CR}(u).
+                                                     \label{eq:mixedconstraint}
+\end{align}
+If neither \eqref{eq:baseconstraint} nor \eqref{eq:mixedconstraint}
+applies, \(\delta\) is unrestricted.  There are no further
+conditions; in particular odd \(H\) has no parity condition on \(v\).
+\end{theorem}
+
+\section{Every arithmetic permutation of every root}
+Let \(y_1,y_2\) be the roots of
+\[
+ AY^2-cY+Bt^m=0,
+ \qquad y_1+y_2=c/A,\quad y_1y_2=\kappa t^m.
+\]
+Choose \(\beta_i^d=y_i\).  By multiplying one \(\beta_i\) by
+a \(d\)th root of unity, impose
+\begin{equation}\label{eq:productrelation}
+ (\beta_1\beta_2)^{d/h}=\eta t^{m/h}.
+\end{equation}
+Here and below fix the compatible choice
+\begin{equation}\label{eq:etanormal}
+ \eta=\zeta_{2h}^{\sigma}\rho,
+ \qquad \sigma=\begin{cases}0&\kappa>0,\\1&\kappa<0.
+ \end{cases}
+\end{equation}
+The full root set is
+\begin{equation}\label{eq:rootlabels}
+ x_{i,j}=\zeta_{2d}^{\,j}\beta_i,
+ \qquad i\in\{1,2\},\quad j\in\Z/(2d)\Z.
+\end{equation}
+Even \(j\) label \(f_-\), and odd \(j\) label \(f_+\).
+
+\begin{theorem}[The complete joint permutation group]\label{thm:rootaction}
+For a permitted triple \((u,v,\delta)\), let
+\begin{equation}\label{eq:nuc}
+ c_\delta=\begin{cases}0&\delta=1,\\1&\delta=-1,
+ \end{cases}
+ \qquad
+ \nu=gv+\sigma\frac{u-1}{2}\pmod h.
+\end{equation}
+The integer \(u\) is odd; changing its representative modulo \(2d\)
+does not change \(\nu\) modulo \(h\).
+Every root permutation in \(\Gal(E/\Q(t))\) is exactly
+\begin{equation}\label{eq:allactions}
+ (i,j)\longmapsto
+ \bigl(\pi(i),\,uj+c_\delta+2w_i\bigr),
+ \qquad \pi\in S_2,\quad w_1,w_2\in\Z/d\Z,
+\end{equation}
+where
+\begin{equation}\label{eq:wconstraint}
+ c_\delta+w_1+w_2\equiv\nu\pmod h.
+\end{equation}
+Every choice satisfying these explicit conditions occurs.  This
+specifies the group as a concrete permutation group on \(4d\) roots,
+including its multiplication by composition.
+
+Its geometric subgroup has \(u=1,v=0,\delta=1\), and hence is
+\eqref{eq:Gh}, simultaneously acting on the two parity orbits.
+\end{theorem}
+
+\section{The full Kummer relation calculation}
+We give the geometric proof independently of the prior factorization
+theorem.  We use the standard finite Kummer pairing: if a field
+contains \(\mu_d\), adjoining \(d\)th roots of \(r\) elements gives
+degree \(d^r/|\mathcal R|\), where \(\mathcal R\) is their relation
+subgroup in \((\Z/d\Z)^r\) modulo \(d\)th powers.  Its Galois group
+is the annihilator of \(\mathcal R\) under the character pairing.
+This is Kummer theory in its elementary finite form; see
+Milne~\cite[Theorem 5.30]{Milne}.
+
+\begin{lemma}[Two-factor cyclic-cover relations]\label{lem:relations}
+Let \(k\) be algebraically closed of characteristic zero, let
+\(a,q\in k^\times\), and put
+\[
+ L=k(y)(t),\qquad t^m=y(a-y)/q.
+\]
+For residues \(e,f\in\Z/d\Z\), the element
+\(y^e(a-y)^f\) is a \(d\)th power in \(L\) if and only if
+\begin{equation}\label{eq:completeR}
+ e\equiv f\pmod d,\qquad d\mid me.
+\end{equation}
+Thus the relation subgroup is
+\(\langle(d/h,d/h)\rangle\), of order \(h=\gcd(d,m)\).
+\end{lemma}
+\begin{proof}
+The polynomial \(T^m-y(a-y)/q\) is Eisenstein at \(y=0\), so
+\([L:k(y)]=m\).  The extension is cyclic, with generator
+\(\theta(t)=\zeta_m t\); its eigenspaces are the one-dimensional
+spaces \(k(y)t^r\), \(0\le r<m\).
+
+Suppose \(z^d=y^e(a-y)^f\) with \(z\in L^\times\).  Then
+\((\theta z/z)^d=1\), so \(z\) is a \(\theta\)-eigenvector,
+say \(z=S(y)t^r\).  Its eigenvalue satisfies \(m\mid rd\).
+Consequently
+\[
+ y^e(a-y)^f=S(y)^d\bigl(y(a-y)/q\bigr)^{rd/m}.
+\]
+Taking valuations at \(y=0\) and \(y=a\) gives
+\(e\equiv rd/m\equiv f\pmod d\).  In particular \(d\mid me\).
+Conversely, if \(e=f\pmod d\), the class is represented by
+\((y(a-y))^e=(qt^m)^e\).  If \(d\mid me\), this is a \(d\)th
+power because \(k\) is algebraically closed.  The final description
+is the elementary solution of \(d\mid me\) modulo \(d\).
+\end{proof}
+
+\begin{proof}[Proof of the geometric assertions]
+Work over \(k=\overline\Q\) or \(\C\).  Set \(a=c/A\) and
+\(q=\kappa\).  The field
+\[
+ L=k(t,y_1)=k(t,y_1,y_2)
+\]
+is quadratic over \(k(t)\): its discriminant
+\(a^2-4qt^m\) has \(m\) simple nonzero zeros and therefore is not
+a square.  Viewed over \(k(y_1)\), it is exactly the cyclic field
+in Lemma~\ref{lem:relations}, with \(y=y_1\), \(a-y=y_2\).
+The lemma and the Kummer pairing give
+\[
+ [L(\beta_1,\beta_2):L]=d^2/h,
+\]
+and its rotation group is the sum-zero group in \eqref{eq:Gh}.
+
+For completeness, the quadratic exchange has an involutory lift.
+Put \(r=d/h\) and \(P=\eta t^{m/h}\).
+First adjoining \(\beta_1^d=y_1\) has degree \(d\), since the
+relation lemma has no nonzero relation supported on one coordinate.
+Then \(\beta_2^r=P/\beta_1^r\) has degree \(r\), as the total
+degree is \(dr=d^2/h\).  These relations present the entire field,
+and imply \(\beta_2^d=y_2\).  They are equivalently the symmetric
+relations \(\beta_i^d=y_i\),
+\((\beta_1\beta_2)^r=P\).  Exchanging the two indices together
+with \(y_1,y_2\) preserves that presentation and gives an
+automorphism of order two.  Hence the geometric group is precisely
+the semidirect product \eqref{eq:Gh}.
+
+This group is transitive on each parity set in \eqref{eq:rootlabels}:
+the rotations \((w,-w)\) reach every phase in either block, and the
+exchange reaches the other block.  Thus \(f_-\) and \(f_+\) are
+geometrically irreducible of degree \(2d\).
+Their roots are distinct: \(y_i\ne0\), the quadratic discriminant
+is nonzero, and \(y_1+y_2=a\ne0\), excluding
+\(y_1=-y_2\).  Ratios of roots in the same parity block supply
+\(\mu_d\), and over algebraically closed constants the other
+parity roots are obtained by multiplying by \(\zeta_{2d}\).
+Thus both factors have exactly the same geometric splitting field.
+\end{proof}
+
+\section{Exact constants and the joint arithmetic action}
+\begin{proof}[Proof of the constant field in Theorem~\ref{thm:main}]
+The complete splitting field \(E\) contains \(c\), because for
+any root \(x\),
+\[
+ \frac{Ax^{2d}+Bt^m}{x^d}=c\quad\hbox{or}\quad-c.
+\]
+It contains \(\zeta_{2d}\): for a chosen root \(\beta_1\), the
+other roots \(\zeta_{2d}^j\beta_1\) all occur in \(F\), and their
+ratios contain a primitive \(2d\)th root of unity.  It contains an
+\(h\)th root of \(\kappa\), since
+\[
+ \left((\beta_1\beta_2)^{d/h}/t^{m/h}\right)^h=\kappa.
+\]
+As \(\mu_h\subset E\), this proves \(K\subset E\).
+
+Conversely, over \(K(t)\), adjoining \(y_1,y_2\) costs at most
+two.  Adjoining \(\beta_1\) costs at most \(d\), and the product
+relation \eqref{eq:productrelation} shows that adjoining \(\beta_2\)
+costs at most \(d/h\).  All roots are then present.  Hence
+\[
+ [E:K(t)]\le2d^2/h.
+\]
+After extension of constants to \(\overline\Q\), the proved
+geometric degree is exactly \(2d^2/h\), so equality holds.
+In characteristic zero, equality with the geometric degree proves
+that \(E/K(t)\) is regular.  More explicitly, if its algebraic
+constant field were \(K'\supsetneq K\), the degree over \(K(t)\)
+would be \([K':K]\) times the geometric degree, contradicting
+equality.  Thus its exact constants are \(K\), and
+\eqref{eq:arithmeticorder} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rootaction}]
+Let \(\tau\in\Gal(K/\Q)\) have triple \((u,v,\delta)\).
+From \eqref{eq:etanormal} one obtains
+\[
+ \tau(\eta)/\eta
+ =\zeta_{2h}^{\sigma(u-1)}\zeta_H^v
+ =\zeta_h^{gv+\sigma(u-1)/2}=\zeta_h^\nu.
+\]
+Any extension of \(\tau\) must send
+\(y_i\mapsto\delta y_{\pi(i)}\) for some \(\pi\in S_2\),
+since their sum changes sign by \(\delta\) and their product stays
+\(\kappa t^m\).  Its action on radicals is therefore
+\[
+ \beta_i\longmapsto
+ \zeta_{2d}^{c_\delta}\zeta_d^{w_i}\beta_{\pi(i)}.
+\]
+Applying it to \eqref{eq:productrelation} gives exactly
+\eqref{eq:wconstraint}; applying it to all root labels gives
+\eqref{eq:allactions}.
+
+There are \(d^2/h\) solutions \((w_1,w_2)\) of
+\eqref{eq:wconstraint} for each \(\pi\).  Restriction onto
+\(\Gal(K/\Q)\) is surjective, since \(E/\Q(t)\) is Galois.
+Each fiber has the already proved size \(2d^2/h\), equal to the
+number of possible actions just listed.  Therefore every listed
+action occurs, and there are no others.
+
+Finally the geometric orbits are exactly even and odd \(j\).
+An arithmetic automorphism exchanges these orbits if and only if
+\(\delta=-1\).  Such an automorphism exists if and only if
+\(C\) is not a rational square.  Galois root orbits are exactly
+irreducible factors.  This proves the rational factorization
+assertion in Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Proof of the closed constant-field calculation}
+\begin{lemma}[Positive radicals in abelian fields]\label{lem:positive}
+If \(x>0\) lies in a finite abelian extension of \(\Q\) and
+\(x^n\in\Q\), then \(x^2\in\Q\).
+\end{lemma}
+\begin{proof}
+The field \(\Q(x)/\Q\) is Galois because every subgroup of an
+abelian group is normal.  It is real, and each conjugate of \(x\)
+is \(\zeta_n^j x\).  The only real roots of unity are \(1,-1\),
+so there are at most two conjugates.  If there are two they are
+\(x,-x\), whose minimal polynomial is \(T^2-x^2\).
+\end{proof}
+
+\begin{lemma}[Quadratic conductors and characters]\label{lem:quadratic}
+For \(r\in\Q^\times\), one has
+\(\sqrt r\in\Q(\zeta_N)\) if and only if \(|D(r)|\mid N\).
+If so, the automorphism \(\zeta_N\mapsto\zeta_N^u\) acts on
+\(\sqrt r\) by multiplication by \(\chi_r(u)\).
+\end{lemma}
+\begin{proof}
+The statement is invariant under multiplying \(r\) by a rational
+square.  For an odd prime \(p\mid N\), the unique quadratic
+character of \((\Z/p^a\Z)^\times\) is the Legendre character;
+its Gauss sum has square \(p^*=(-1)^{(p-1)/2}p\) and transforms
+by that character.  The \(2\)-part has no nontrivial quadratic
+character at levels \(1,2\), one at level \(4\), represented by
+\(i\), and two independent characters when \(8\mid N\),
+represented by \(i\) and \(\sqrt2\).  The Chinese remainder
+theorem gives every quadratic character as a product of these.
+Their signed squareclasses are exactly those whose fundamental
+discriminants have absolute value dividing \(N\), and the action
+is the Kronecker character of that discriminant.  This proves
+both directions and the action formula.  See also Moree~\cite[
+Lemmas 1--2]{Moree}.
+\end{proof}
+
+\begin{lemma}[One positive rational radical]\label{lem:one}
+Suppose \(H\mid N\), \(R\in\Q_{>0}\), and
+\(\gcd(H,\{v_p(R)\}_p)=1\).  For \(H=1\) allow \(R=1\).
+Then, with \(F_0=\Q(\zeta_N)\) and \(\rho=R^{1/H}>0\),
+\[
+ [F_0(\rho):F_0]=H/\epsilon
+\]
+with \(\epsilon\) as in \eqref{eq:eps}.  Every automorphism
+over \(\Q\) is \((u,v)\), acting by the first two formulas in
+\eqref{eq:constantaction}, with the sole condition
+\eqref{eq:vconstraint} when \(\epsilon=2\).
+\end{lemma}
+\begin{proof}
+For \(0\le j<H\), the relation \(R^j\in F_0^{\times H}\)
+is equivalent to \(R^{j/H}\in F_0\), since \(\mu_H\subset F_0\).
+The positive radical lemma forces \(R^{2j/H}\in\Q\).
+The valuation gcd hypothesis then gives \(H\mid2j\).
+If \(H\) is odd, only \(j=0\) occurs.  If \(H\) is even,
+the sole possible additional relation is \(j=H/2\), which occurs
+exactly when \(\sqrt R\in F_0\), or \(|D(R)|\mid N\).
+Kummer theory gives the stated degree.
+
+The field \(F_0(\rho)\) is Galois over \(\Q\), being the
+splitting field obtained by adjoining roots of \(X^H-R\) to a
+cyclotomic field.  Every automorphism has the stated form.
+When \(\epsilon=2\), applying it to
+\(\rho^{H/2}=\sqrt R\) forces \((-1)^v=\chi_R(u)\).
+For each \(u\) this leaves exactly \(H/\epsilon\) choices.
+The total number of allowed pairs equals the proved field degree,
+so every such pair occurs and there are no further relations.
+\end{proof}
+
+\begin{lemma}[Every rational quadratic in the radical field]\label{lem:quadradical}
+Under Lemma~\ref{lem:one}, let \(C\in\Q^\times\).
+Then \(\sqrt C\in F_0(\rho)\) if and only if
+\[
+ |D(C)|\mid N
+ \quad\hbox{or}\quad
+ H\text{ even},\ \epsilon=1,\ |D(CR)|\mid N.
+\]
+\end{lemma}
+\begin{proof}
+If \(\sqrt C\in F_0\), the conductor criterion gives the first
+case.  Otherwise its presence gives a quadratic subextension of
+the cyclic extension \(F_0(\rho)/F_0\).
+If \(\epsilon=1\), its degree is \(H\).  It has a quadratic
+subextension only when \(H\) is even, and that unique subextension
+is \(F_0(\sqrt R)\).  Equality with \(F_0(\sqrt C)\) is
+equivalent to \(\sqrt{CR}\in F_0\), giving the second case.
+
+If \(\epsilon=2\), its degree is \(H/2\).  If this is odd,
+there is no quadratic subextension.  If it is even, the unique
+quadratic subextension is \(F_0(R^{1/4})\).  Were this equal to
+\(F_0(\sqrt C)\), the positive number \(R^{1/4}\) would lie in
+the abelian extension \(F_0(\sqrt C)/\Q\).  Lemma~\ref{lem:positive}
+would force \(\sqrt R\in\Q\).  But the valuation gcd condition,
+with even \(H\), implies that \(R\) is not a rational square.
+This contradiction excludes every new rational quadratic in the
+\(\epsilon=2\) case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constantdegree}]
+The definitions in \eqref{eq:radicaldata} give
+\(\gcd(H,\{v_p(R)\}_p)=1\).  Also \(H\mid h\mid d\),
+and \(\zeta_{2h}\in F_0\).  Therefore
+\eqref{eq:etanormal} implies \(K=F_0(\rho,c)\).
+Lemma~\ref{lem:one} gives the degree \(H/\epsilon\) of the
+first radical extension, and Lemma~\ref{lem:quadradical}
+gives exactly the factor \(\epsilon_C\) for adjoining \(c\).
+This proves \eqref{eq:closeddegree} and \eqref{eq:closedorder}.
+
+The character constraint \eqref{eq:vconstraint} is already proved.
+If \(c\in F_0\), its character gives \eqref{eq:baseconstraint}.
+In the second dependent case, the identity
+\(c\rho^{H/2}=\sqrt{CR}\in F_0\), with the chosen square roots,
+gives \eqref{eq:mixedconstraint}.  These dependent cases cannot
+both require different constraints: if both \(\sqrt C\) and
+\(\sqrt{CR}\) belonged to \(F_0\), then \(\sqrt R\) would
+belong, contrary to \(\epsilon=1\).
+In the independent case \(c\) has both signs over \(F_0(\rho)\).
+For every \((u,v)\), the displayed rules give exactly
+\(\epsilon_C\) choices of \(\delta\).  Hence their total count
+is the already proved degree \([K:\Q]\).  All are actual
+automorphisms and there are no additional constraints.
+\end{proof}
+
+\section{Examples, consequences, and exact checks}
+The formulas include \(d=1\), \(m=1\), \(h=1\),
+\(|\kappa|=1\), and either sign of each coefficient.  In particular:
+\begin{itemize}
+\item If \(h=1\), there is no norm restriction on the geometric
+rotations, so \(G_h=C_d\wr S_2\).  Nevertheless the two geometric
+factors share that field; their joint group is not its square.
+\item If \(h=d\), the rotations are \((w,-w)\), so the geometric
+group is the dihedral action of order \(2d\) (for \(d=1,2\), use
+the explicit action rather than a convention-dependent name).
+\item If \(d=1\), the exact constants are \(\Q(\sqrt C)\),
+the geometric group is \(C_2\), and the full arithmetic order
+is \(2\) or \(4\) according as \(C\) is or is not a square.
+\end{itemize}
+
+Here \(\kappa=B/A\); the table holds for every rational \(A\ne0\)
+with the indicated ratio.
+\begin{center}\begin{tabular}{rrrrrrr}\toprule
+\(d\)&\(m\)&\(\kappa\)&\(C\)&\(|G_h|\)&\([K:\Q]\)&full order\\\midrule
+2&2&2&1&4&4&16\\
+2&2&2&-2&4&4&16\\
+2&2&2&3&4&8&32\\
+3&3&2&-3&6&6&36\\
+3&3&2&3&6&12&72\\
+4&4&2&2&8&8&64\\
+4&4&2&3&8&16&128\\
+4&4&3&6&8&16&128\\\bottomrule
+\end{tabular}\end{center}
+For example, at \(d=m=4,\kappa=2\), one has
+\(F_0=\Q(\zeta_8)\), \(\sqrt2\in F_0\), and
+\([F_0(2^{1/4}):F_0]=2\).  Adjoining \(\sqrt3\) still doubles
+the degree.  This illustrates why the \(\epsilon=2\) case must
+not be treated as automatically supplying a new rational quadratic.
+
+The accompanying independent exact program
+\path{audit_newton_joint_groups.py} performs 168 Schreier--Sims
+computations from the displayed root permutations.  It checks the
+geometric order, arithmetic order, and every rational factor-orbit
+degree in its test set.  A separate computation of 15 exact
+primitive-element minimal polynomials verifies the constant-field
+degrees without using the permutation count.  All checks pass;
+their full outputs are in \path{audit_newton_joint_groups.json}.
+These finite checks test the formulas and implementation; the preceding
+proofs establish the statements for unbounded parameters.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas}, snapshot
+\texttt{684a27f6a021f1de66c8d5445e5537216de23592},
+13 December 2026.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+
+\bibitem{NewtonPrior}
+\emph{A complete Newton-basis theorem for every polynomial substitution},
+Atlas research report, 11 December 2026, Section 5, ``The exact
+degree-two boundary and both irreducible factors.''
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/newton-polynomial-compositions.html}.
+Retained source: \path{literature/manuscripts/2026-12-11-uniform-families/round2.md}
+in the cited snapshot.
+
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10,
+September 2022, Theorems 5.18 and 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+
+\bibitem{Moree}
+P. Moree, \emph{On the distribution of the order and index of
+\(g\pmod p\) over residue classes III}, Journal of Number Theory
+\textbf{120} (2006), 132--160, Lemmas 1 and 2.
+\url{https://arxiv.org/abs/math/0405527};
+\url{https://doi.org/10.1016/j.jnt.2005.11.005}.
+\end{thebibliography}
+\end{document}

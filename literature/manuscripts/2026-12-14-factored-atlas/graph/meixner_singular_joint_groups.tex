@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\setlength{\emergencystretch}{3em}
+\title{Joint Galois groups of singular Meixner polynomials\\
+\large Complete arithmetic formulas for every grid shift and both coordinate powers}
+\author{Mathematical research report}\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+At a negative integral shape, a Meixner polynomial factors into a
+fixed integer grid and one positive-shape residual.  The residual
+group does not determine the group of the entire polynomial: the
+fixed factors have a common radical splitting field, and that field
+shares cyclotomic constants with the moving residual.  We determine
+this joint permutation group for every singular shape, every
+degree, every positive spectral and parameter exponent, and every
+integral shift on the fixed grid.  The constant-field degree is a
+closed formula.  Its only relations are explicit quadratic
+conductor relations, and the corresponding Kronecker characters
+give every arithmetic root permutation.  The result includes the
+pure-grid boundary, repeated zero roots, and the linear residual.
+The positive-shape moving theorem is retained from the preceding
+Atlas report and reproduced with proof in the appendices.
+\end{abstract}\tableofcontents
+
+\section{Definition, scope, and the complete result}
+For $n\ge0$ put
+\begin{equation}\label{eq:defQ}
+ Q_{n,a}(Y,p)=\sum_{r=0}^{n}\binom nr
+       \fall{Y}{r}(a+r)_{n-r}p^{n-r},\qquad Q_{0,a}=1.
+\end{equation}
+The rising factorial is $(z)_r=z(z+1)\cdots(z+r-1)$ and
+$\fall{Y}{r}=Y(Y-1)\cdots(Y-r+1)$.  This is the monic
+Meixner normalization with $p=c/(c-1)$; its finite sum continues
+to singular shapes without division by $(a)_n$.  Standard
+normalizations are recorded in DLMF~\cite{DLMF}.
+
+Fix
+\[
+ j\ge0,\quad n\ge j+1,\quad s=n-j-1,\quad
+ d,b\ge1,\quad B\in\{0,1,\ldots,j\},\quad D\in\Q^\times.
+\]
+With $t$ transcendental, let
+\begin{equation}\label{eq:mainF}
+ F(X,t)=Q_{n,-j}(X^d+B,p(t)),\qquad
+ p(t)=Dt^b\quad\hbox{or}\quad p(t)=\frac{Dt^b}{Dt^b-1}.
+\end{equation}
+Denominators are coefficient-field units.  The native Meixner
+parameter in the second convention is $c=Dt^b$.  Define
+\begin{equation}\label{eq:MN}
+ M=\max(B,j-B),\quad
+ N=\begin{cases}d&B=0,\\2d&B>0,\end{cases}
+ \quad \mathcal P_M=\{q:q\text{ prime},\ q\le M\},\quad
+ \pi(M)=|\mathcal P_M|.
+\end{equation}
+Here $q$ denotes a rational prime.  For positive squarefree $h$, put
+\[
+ D_h=\begin{cases}h&h\equiv1\pmod4,\\4h&h\not\equiv1\pmod4.
+ \end{cases}
+\]
+Thus $D_1=1$ and, for $h>1$, $D_h$ is the fundamental
+discriminant of $\Q(\sqrt h)$.  For $u\in(\Z/N\Z)^\times$
+and $D_h\mid N$, let $\chi_h(u)=(D_h/u)$ be its Kronecker
+character, independent of the integer representative of $u$.
+
+\begin{theorem}[Complete singular Meixner classification]\label{thm:main}
+For every parameter choice in \eqref{eq:mainF} the following hold.
+
+\emph{Factorization.}  There is the exact identity
+\begin{equation}\label{eq:factor}
+ F(X,t)=\prod_{r=0}^{j}(X^d+B-r)\,
+ Q_{s,j+2}(X^d+B-j-1,p(t)).
+\end{equation}
+For $s\ge1$, the last factor is irreducible over $\C(t)$ of
+degree $ds$.  All grid factors are constant.  The root zero
+has multiplicity exactly $d$ and every other root is simple.
+If $s=0$, omit the last factor.
+
+\emph{Constants.}  Except for $j=s=0$, the exact field of constants
+in the splitting field over $\Q(t)$ is
+\begin{equation}\label{eq:constantK}
+ K=\Q\bigl(\zeta_N,q^{1/d}:q\in\mathcal P_M\bigr),
+\end{equation}
+where positive real radicals are chosen.  If $j=s=0$ then
+$F=X^d$ and its splitting field is $\Q(t)$.
+
+\emph{Geometric group.}  For $s\ge1$ it is
+$W_s(d)=C_d^s\rtimes S_s=C_d\wr S_s$, acting on the moving
+roots and fixing all constant roots.  For $s=0$ it is trivial.
+
+\emph{Arithmetic order.}  Let $r=r(M,d,N)$ be
+\begin{equation}\label{eq:ranktable}
+\begin{array}{c|c}
+\text{condition}&r\\\hline
+d\text{ odd}&0\\
+d\text{ even},\ v_2(N)=1&t_0-\varepsilon\\
+d\text{ even},\ v_2(N)=2&t_0\\
+d\text{ even},\ v_2(N)\ge3&t_0+\mathbf1_{M\ge2}
+\end{array}
+\end{equation}
+where $t_0=|\{q\le M:q\text{ odd prime},\ q\mid N\}|$ and
+$\varepsilon=1$ if some prime in that set is $3\bmod4$, and
+$\varepsilon=0$ otherwise.  Outside $j=s=0$, its exact order is
+\begin{equation}\label{eq:mainorder}
+             \boxed{d^{\,s+\pi(M)}s!\,\varphi(N)/2^r}.
+\end{equation}
+The complete permutation group is given below, not just its order.
+\end{theorem}
+
+For $B=0$ the order is $d^{s+\pi(j)}s!\varphi(d)/2^r$.
+Neither $b$ nor $D$ changes the answer.  The parameter $t$ remains
+indeterminate; no uniform numerical-specialization claim is made.
+
+\paragraph{Catalogue scope and provenance.}
+This completely determines the singular-shape stratum $a=-j$,
+$n\ge j+1$, at every stated grid shift, within the current entry
+\texttt{meixner-fixed-shape-coordinate-powers}.  It does not
+determine its unrestricted complex-shape scope.  The reference
+snapshot is \texttt{684a27f6a021f1de66c8d5445e5537216de23592}
+of the Atlas~\cite{Atlas}.  The positive-shape moving theorem is
+prior Atlas work.  The present deduction computes the fixed-factor
+compositum and its exact arithmetic compatibility with that field.
+No historical-priority claim is made.
+
+\section{Every arithmetic permutation, including the fixed factors}
+Let $\beta_q=q^{1/d}>0$.  Define $\Gamma(M,d,N)$ by the tuples
+\begin{equation}\label{eq:constanttuple}
+ (u,(v_q)_{q\in\mathcal P_M}),\quad
+ u\in(\Z/N\Z)^\times,\quad v_q\in\Z/d\Z,
+\end{equation}
+subject, for even $d$, to
+\begin{equation}\label{eq:parityrelations}
+ (-1)^{\sum_{q\mid h}v_q}=\chi_h(u)
+ \quad\text{for all squarefree }h\mid\prod_{q\in\mathcal P_M}q
+ \text{ with }D_h\mid N.
+\end{equation}
+For odd $d$ there are no constraints.  A basis of the indicated
+$\F_2$-space of squareclasses suffices.  The generator action is
+\begin{equation}\label{eq:constantaction}
+ \zeta_N\longmapsto\zeta_N^u,\qquad
+ \beta_q\longmapsto\zeta_d^{v_q}\beta_q.
+\end{equation}
+For a nonzero integer $a$ with $-B\le a\le j-B$, set
+$e_q(a)=v_q(|a|)$ and $\alpha_a=\prod_q\beta_q^{e_q(a)}$.
+Its fixed roots have labels
+\begin{equation}\label{eq:gridlabels}
+ x_{a,k}=\begin{cases}\zeta_d^k\alpha_a&a>0,\\
+ \zeta_{2d}\zeta_d^k\alpha_a&a<0,
+ \end{cases}\qquad k\in\Z/d\Z.
+\end{equation}
+The negative case only occurs when $B>0$, hence $N=2d$.
+Zero is a separate fixed root of multiplicity $d$.
+
+\begin{theorem}[Explicit joint action]\label{thm:actions}
+Outside $j=s=0$, one has $\Gal(K/\Q)=\Gamma(M,d,N)$.
+Its fixed-root action is
+\begin{equation}\label{eq:gridaction}
+ (a,k)\longmapsto\left(a,uk+\sum_qe_q(a)v_q+\epsilon_a(u)\right),
+ \quad \epsilon_a(u)=\begin{cases}0&a>0,\\(u-1)/2&a<0.
+ \end{cases}
+\end{equation}
+In the negative case $u$ is odd modulo $2d$, so $(u-1)/2$
+is well defined modulo $d$.
+
+If $s\ge1$, label the moving roots $(i,k)$, $1\le i\le s$,
+$k\in\Z/d\Z$.  For every permitted constant tuple, every
+$\sigma\in S_s$ and every independent $w\in(\Z/d\Z)^s$,
+there is exactly one joint automorphism whose moving action is
+\begin{equation}\label{eq:movingaction}
+                    (i,k)\longmapsto(\sigma(i),uk+w_i)
+\end{equation}
+and whose fixed action is \eqref{eq:gridaction}.  These are all
+automorphisms.  Equivalently the group is
+\begin{equation}\label{eq:fiberproduct}
+ \left(C_d^s\rtimes\bigl(S_s\times(\Z/d\Z)^\times\bigr)\right)
+ \mathop{\times}_{(\Z/d\Z)^\times}\Gamma(M,d,N).
+\end{equation}
+For $s=0$, retain only $\Gamma(M,d,N)$.
+\end{theorem}
+
+This gives all irreducible factors over $\Q(t)$ as well.  The
+moving roots form one orbit of size $ds$.  Partition the finite
+fixed labels in \eqref{eq:gridlabels} into orbits under
+\eqref{eq:gridaction}.  The factor attached to an orbit
+$\mathcal O$ is exactly $\prod_{(a,k)\in\mathcal O}(X-x_{a,k})$:
+it has rational coefficients, degree $|\mathcal O|$, and is
+irreducible.  Zero contributes $X^d$.  This finite rule includes
+the exceptional splittings of binomials and all fields shared
+between different binomials.
+
+\section{Positive radicals inside a cyclotomic field}
+The number-field calculation is useful for any factored family
+containing an integer grid.
+
+\begin{lemma}[Positive radical obstruction]\label{lem:abelianradical}
+Let $L/\Q$ be finite abelian and let $x>0$ satisfy $x\in L$,
+$x^d\in\Q$.  Then $x^2\in\Q$.
+\end{lemma}
+\begin{proof}
+Every subgroup of an abelian group is normal, so $\Q(x)/\Q$
+is Galois.  It is real, and every conjugate of $x$ is a real
+number of the form $\zeta_d^i x$.  The only real roots of unity
+are $1,-1$.  Hence there are at most two conjugates; if there
+are two they are $x,-x$, giving $T^2-x^2\in\Q[T]$.
+\end{proof}
+
+\begin{lemma}[Quadratic cyclotomic classes]\label{lem:quadratic}
+For positive squarefree $h$,
+$\sqrt h\in\Q(\zeta_N)$ if and only if $D_h\mid N$.
+When it belongs, $\zeta_N\mapsto\zeta_N^u$ acts on it by
+$\sqrt h\mapsto\chi_h(u)\sqrt h$.
+\end{lemma}
+\begin{proof}
+For an odd prime $q\mid N$, the unique quadratic character of
+$(\Z/q^a\Z)^\times$ is the Legendre character modulo $q$.
+The associated Gauss sum has square
+$q^*=(-1)^{(q-1)/2}q$ and transforms by $(u/q)$ under $u$.
+The $2$-part has no quadratic character at levels $1,2$, one
+at level $4$ represented by $i=\zeta_4$, and two independent
+characters at every level divisible by $8$, represented by
+$i$ and $\sqrt2=\zeta_8+\zeta_8^{-1}$.  The Chinese remainder
+theorem gives every quadratic character in this list and its
+products.  Their squareclasses are exactly the quadratic fields
+whose fundamental discriminants divide $N$, with character
+$(D_h/u)$.  This proves both assertions, including the $2$-adic
+boundaries.  The same conductor and character statements appear
+as Lemmas 1 and 2 in Moree~\cite{Moree}.
+\end{proof}
+
+\begin{proposition}[All prime-radical relations]\label{prop:primefield}
+Let $d\mid N$ and let $\mathcal P$ be any finite set of
+distinct rational primes.  Set $L=\Q(\zeta_N)$ and
+$K=L(q^{1/d}:q\in\mathcal P)$.  For odd $d$ the prime
+classes are independent in $L^\times/L^{\times d}$.
+For even $d$ their complete relation group is
+\begin{equation}\label{eq:R}
+ \left\{\frac d2\mathbf1_S\in(\Z/d\Z)^{\mathcal P}:
+  S\subseteq\mathcal P,\quad D_{\prod_{q\in S}q}\mid N\right\}.
+\end{equation}
+Consequently $[K:L]=d^{|\mathcal P|}/2^r$, where $r$ is
+the dimension of the displayed squareclass space.  The entire
+arithmetic action is \eqref{eq:constantaction} subject to
+\eqref{eq:parityrelations}.
+\end{proposition}
+\begin{proof}
+Represent a relation by $0\le e_q<d$, put $a=\prod q^{e_q}$,
+and suppose $a=x^d$ with $x\in L$.  Because $\mu_d\subseteq L$,
+the positive real root $a^{1/d}$ also belongs to $L$.
+Lemma~\ref{lem:abelianradical} implies $a^{2/d}\in\Q$.
+Unique factorization gives $d\mid2e_q$ for every $q$.
+For odd $d$ all exponents vanish.  For even $d$ each exponent
+is $0$ or $d/2$, and the positive radical is
+$\sqrt{\prod_{e_q=d/2}q}$.  Lemma~\ref{lem:quadratic} gives
+exactly \eqref{eq:R}, with its converse.
+
+Kummer duality~\cite[Theorem 5.30]{Milne} gives the relative
+degree $d^{|\mathcal P|}/2^r$.  The field $K$ is the splitting
+field of $\Phi_N(X)\prod_{q\in\mathcal P}(X^d-q)$, hence
+is Galois over $\Q$.  All automorphisms have the displayed
+generator action.  Applying an automorphism to
+$\prod_{q\mid h}(q^{1/d})^{d/2}=\sqrt h$ forces exactly
+\eqref{eq:parityrelations}.
+
+For fixed $u$, the $r$ independent equations impose independent
+affine conditions modulo $2$ on $(v_q)$.  Their right-hand
+sides are consistent since $\chi_h(u)$ is multiplicative on
+the squareclass space.  Thus they admit exactly
+$d^{|\mathcal P|}/2^r$ solutions.  The number of allowed tuples
+is the known degree $\varphi(N)d^{|\mathcal P|}/2^r$;
+therefore every allowed tuple occurs.  For odd $d$, the same
+count has no constraints.
+\end{proof}
+
+\begin{corollary}[Closed rank for a prime interval]\label{cor:rank}
+For $\mathcal P=\mathcal P_M$ and $N=d$ or $2d$, the rank is
+\eqref{eq:ranktable}.
+\end{corollary}
+\begin{proof}
+Only primes dividing $N$ can occur in $h$ with $D_h\mid N$.
+If $v_2(N)=1$, $h$ must be odd and $1\bmod4$.  This is one
+parity condition on the selected primes $3\bmod4$, independent
+exactly when one such prime is available.  Its solution space
+has dimension $t_0-\varepsilon$.  If $v_2(N)=2$, every
+supported odd $h$ is allowed but no even one is, giving $t_0$.
+If $v_2(N)\ge3$, prime $2$ is an additional independent
+choice when $M\ge2$.  Odd $d$ has no Kummer relations.
+\end{proof}
+
+\section{Proof of the singular Meixner theorem}
+\subsection{Fixed and moving factors}
+For $r\le j$, $(r-j)_{n-r}=0$ in \eqref{eq:defQ}.
+For $r=j+1+v$, $0\le v\le s$, the identities
+\[
+ \fall{Y}{j+1+v}=\fall{Y}{j+1}\fall{Y-j-1}{v},\qquad
+ \binom{n}{j+1+v}(v+1)_{s-v}
+       =\binom{s}{v}(j+2+v)_{s-v}
+\]
+give the exact factorization
+\begin{equation}\label{eq:singularidentity}
+ Q_{n,-j}(Y,p)=\fall{Y}{j+1}Q_{s,j+2}(Y-j-1,p).
+\end{equation}
+This includes $s=0$ and proves \eqref{eq:factor}.
+
+For $s\ge1$ set $a=j+2>0$, $B'=B-j-1$.  The grid
+condition gives $-a<B'<0$, so $B'\ne0,-a$.  The retained
+positive-shape nonexceptional theorem, reproduced in
+Appendices~\ref{sec:meixner-positive} and
+\ref{sec:meixner-all-shifts}, proves that the residual splitting
+field $E$ has geometric group $W_s(d)$, exact constants
+$L=\Q(\zeta_d)$, and arithmetic group
+\begin{equation}\label{eq:movingarith}
+               W_s(d)\rtimes(\Z/d\Z)^\times,
+\end{equation}
+with every moving action \eqref{eq:movingaction}.  It applies
+to both parameter conventions and every $b,D$.
+
+The boundary $s=1$ also has a direct proof.  Its moving equation is
+\[
+ X^d=j+1-B-(j+2)Dt^b
+\]
+in the direct convention, and
+\[
+ X^d=\frac{(B+1)Dt^b+j+1-B}{1-Dt^b}
+\]
+in the native convention.  The first has simple nonzero zeros;
+the second has simple nonzero zeros and poles, disjoint from
+each other.  A valuation of order one proves degree $d$ and
+geometric group $C_d$.  Ratios of roots give $\zeta_d$; the
+natural root-label upper bound proves \eqref{eq:movingarith}
+and excludes other constants.
+
+No grid root belongs identically to the residual: at $p=0$
+the residual roots in the original coordinate are
+$j+1,\ldots,n-1$, disjoint from $0,\ldots,j$.  The grid
+has one factor $X^d$ and all its other roots are simple;
+the irreducible residual is separable.  This proves the
+claimed multiplicities.
+
+\subsection{The grid splitting field}
+Suppose $j\ge1$.  If $B=0$, the grid values are $1,\ldots,j$.
+Their $d$th roots generate $\zeta_d$ and $q^{1/d}$ for every
+prime $q\le j$.  Conversely, these generators produce all
+grid roots, giving \eqref{eq:constantK}.
+If $B>0$, the grid includes $-1$, so the splitting field
+contains $\zeta_{2d}$.  For every $1\le a\le M$, at least
+one of $a,-a$ is a grid value.  Dividing a $d$th root of
+$-a$ by $\zeta_{2d}$ gives a $d$th root of $a$.
+Hence all $q^{1/d}$, $q\le M$, belong.  The converse follows
+from \eqref{eq:gridlabels}.  This again proves
+\eqref{eq:constantK}.
+
+For $j=0$ the grid is $X^d$ and adds no field.  If $s\ge1$
+the residual already contains $L=\Q(\zeta_d)$, precisely the
+field in \eqref{eq:constantK} with $M=0,N=d$.  If also
+$s=0$ the group is trivial.  Proposition~\ref{prop:primefield}
+and Corollary~\ref{cor:rank} now determine the degree and
+constant action in every case.
+
+\subsection{Exact intersection and the joint action}
+For $s\ge1$, $E/L(t)$ is regular over $L$, since its exact
+algebraic constant field is $L$.  In characteristic zero,
+regularity implies geometric integrality.  Consequently $E$
+and any algebraic constant extension $K(t)$ are linearly
+disjoint over $L(t)$: base changing the geometrically integral
+normal cover leaves its degree unchanged.
+Thus the entire splitting field is $EK$, with exact constants
+$K$.  Its arithmetic group is the fiber product of
+$\Gal(E/\Q(t))$ and $\Gal(K/\Q)$ over their actions on
+$L$.  The moving action \eqref{eq:movingarith} is unrestricted
+on $w$ and $S_s$ for each cyclotomic action, which proves
+\eqref{eq:fiberproduct} and every action asserted in
+Theorem~\ref{thm:actions}.  Its order is $d^s s![K:\Q]$,
+giving \eqref{eq:mainorder}.  For $s=0$ the full field is
+just $K(t)$, and the same assertions omit the moving group.
+
+\section{Examples and fixed-factor orbits}
+The following values follow from the infinite theorem; they
+are not used as evidence in its proof.
+\begin{center}\begin{tabular}{rrrrrrrl}\toprule
+$j$&$s$&$d$&$B$&$N$&$r$&$[K:\Q]$&$|\Gal(F/\Q(t))|$\\\midrule
+0&1&4&0&4&0&2&8\\
+2&0&4&0&4&0&8&8\\
+2&1&8&0&8&1&16&128\\
+3&2&6&0&6&0&72&5\,184\\
+3&2&6&1&12&0&24&1\,728\\
+4&2&8&0&8&1&128&16\,384\\
+5&2&12&0&12&1&3\,456&995\,328\\\bottomrule
+\end{tabular}\end{center}
+Here $n=j+s+1$; every $b\ge1$, $D\in\Q^\times$ is allowed.
+In the fifth row $M=2$, and $D_2=8$ does not divide $12$.
+
+For $j=2,s=1,d=8,B=0$,
+\[
+ F=X^8(X^8-1)(X^8-2)(X^8-3+4p(t)).
+\]
+Its constants are $\Q(\zeta_8,2^{1/8})$, of degree $16$,
+because $(2^{1/8})^4=\sqrt2\in\Q(\zeta_8)$.  The fixed
+phase obeys $(-1)^{v_2}=(8/u)$, whereas the moving phase
+is unrestricted modulo $8$.  The full order is $128$.
+
+The fixed-root orbit rule also captures exceptional binomial
+splittings.  A grid value $4$ at $d=8$ uses $2^{1/4}$,
+already in the splitting field from value $2$.
+If the grid contains $16$ and $d=8$, then
+\[
+ X^8-16=(X^2-2)(X^2+2)(X^2-2X+2)(X^2+2X+2).
+\]
+Every factor and shared field is recorded by the single
+prime-radical action, rather than by independent choices for
+the binomials.
+
+\section{Arbitrary affine constants: exact gluing}
+The conductor table uses the integer grid to evaluate every
+constant class.  The underlying gluing argument has the
+following extension with its finite constant-field input stated
+explicitly.
+
+\begin{theorem}[Arbitrary nonexceptional affine shifts]\label{thm:general}
+Let $k\subseteq\C$ contain $A,D\in k^\times$ and $B\in k$,
+and let $j\ge0$, $n\ge j+2$, $s=n-j-1$, $d,b\ge1$.
+Assume $B\ne-1,j+1$.  The polynomial
+$Q_{n,-j}(AX^d+B,p(t))$ has exact factorization
+\[
+ \prod_{r=0}^j(AX^d+B-r)\,
+ Q_{s,j+2}(AX^d+B-j-1,p(t)).
+\]
+The residual is geometrically irreducible with group
+$C_d\wr S_s$.  Let $K$ be the splitting field over $k$ of
+the explicit constant polynomials
+\[
+ \Phi_d(Z),\qquad Z^d-(r-B)/A\quad(0\le r\le j,\ r\ne B).
+\]
+Then $K$ is the exact field of constants in the full splitting
+field.  Its full arithmetic group consists of every
+$\tau\in\Gal(K/k)$ acting on the fixed roots, and every
+moving action
+\[
+ (i,k)\longmapsto(\sigma(i),uk+w_i),\qquad
+ \tau(\zeta_d)=\zeta_d^u,\quad \sigma\in S_s,\quad
+ w\in(\Z/d\Z)^s.
+\]
+Its order is $[K:k]d^s s!$.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:singularidentity}.  The positive-shape residual
+has shape $a=j+2$ and shift $B'=B-j-1$, which by hypothesis
+is neither $0$ nor $-a$.  The reproduced nonexceptional theorem
+gives its exact constants $k(\zeta_d)$ and full semilinear
+wreath action.  The preceding regularity and fiber-product
+argument proves the stated field and action.
+\end{proof}
+
+For arbitrary $k,A,B$ this is an exact finite radical-field
+description, rather than a closed numerical degree formula.
+Theorem~\ref{thm:main} evaluates that field completely for all
+of its integer-grid parameters.  No unevaluated class rank or
+constant-field intersection remains in its answer.
+
+\appendix
+\input{meixner_positive_retained_appendix.tex}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas}, snapshot
+\texttt{684a27f6a021f1de66c8d5445e5537216de23592},
+13 December 2026.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+
+\bibitem{Prior}
+\emph{Complete Meixner power groups at every positive shape:
+A trace obstruction to rational radical twists}, Atlas research
+report, 13 December 2026.  Retained source:
+\path{literature/manuscripts/2026-12-13-rounds34/round3/proofs/meixner_all_positive_shapes.tex}
+in the cited snapshot.  This chapter's deduction concerns the
+joint fixed-grid constants and their arithmetic gluing.
+
+\bibitem{DLMF}
+F. W. J. Olver et al., eds., \emph{NIST Digital Library of
+Mathematical Functions}, Sections 15.4, 15.6, 15.10, 18.2, 18.20,
+and 18.22.  \url{https://dlmf.nist.gov/18.20}.
+
+\bibitem{Milne}
+J. S. Milne, \emph{Fields and Galois Theory}, version 5.10,
+September 2022, Theorems 5.18 and 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+
+\bibitem{Moree}
+P. Moree, \emph{On the distribution of the order and index of
+$g\pmod p$ over residue classes III}, Journal of Number Theory
+\textbf{120} (2006), 132--160, Lemmas 1 and 2.
+\url{https://arxiv.org/abs/math/0405527};
+\url{https://doi.org/10.1016/j.jnt.2005.11.005}.
+\end{thebibliography}
+\end{document}

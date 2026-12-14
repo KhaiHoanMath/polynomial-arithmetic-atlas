@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Alternative q-Charlier blocks at every higher root of unity\\
+\large All spectral shifts, both powers, and exact joint arithmetic groups}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a primitive root of unity of order $\ell\ge3$, an alternative
+q-Charlier polynomial of index $m\ell+1$ factors into a repeated
+degree-$\ell$ block and one linear residual. After every shifted
+monomial spectral substitution and every monomial parameter substitution,
+we prove that these two factors have geometrically disjoint splitting
+fields. This holds at every shift, including the exceptional shifts where
+the individual block has a reduced Kummer kernel. A private-inertia
+argument resolves these exceptional cases without an unevaluated divisor
+class calculation on a Fermat curve. The full arithmetic constants and
+every root permutation are explicit. Together with the separate
+order-two classification, this settles the joint block--linear stratum
+at every nontrivial root of unity. No historical-priority claim is made.
+\end{abstract}
+\tableofcontents
+
+\section{Factorization and the complete geometric result}
+The canceled finite-series normalization is
+\begin{equation}\label{eq:finite}
+ K_n(Y;a,q)=\sum_{j=0}^n(-1)^j
+ q^{\binom j2-(n-1)j}{n\brack j}_q(-a q^n;q)_jY^j.
+\end{equation}
+It agrees with the standard alternative q-Charlier finite series away
+from singular bases; see \cite[Section 3.22]{KS}. Gaussian coefficients
+are polynomials in $q$, so \eqref{eq:finite} is meaningful at every
+nonzero root of unity.
+
+Fix a primitive root $q$ of order $\ell\ge3$, integers $d,s\ge1$,
+and constants $A,D\ne0$, $B\in\C$. Put
+\[
+ C=-qD,\qquad u=Ct^s,\qquad Y=AX^d+B,
+\]
+where $t$ is transcendental, and define
+\begin{equation}\label{eq:factors}
+ F=(1-u^\ell)(AX^d+B)^\ell-1,
+ \qquad R=1-(1-u)(AX^d+B).
+\end{equation}
+Write $h=\gcd(d,\ell)$, $W_{\ell,d}=C_d\wr C_\ell$, and
+\begin{equation}\label{eq:J}
+ J_{\ell,d}=
+ \{(v,b)\in(\Z/d\Z)^\ell\rtimes\Z/\ell\Z:
+                  \textstyle\sum_jv_j\equiv b\pmod h\}.
+\end{equation}
+The cyclic factor rotates the $\ell$ coordinates. The congruence is
+well defined because $h$ divides both moduli. It specifies the actual
+subgroup, including cases where the extension by $C_\ell$ does not split.
+
+\begin{theorem}[All shifts at every order at least three]\label{thm:main}
+For every $m\ge1$,
+\begin{align}
+ K_{m\ell}(AX^d+B;Dt^s,q)&=(-1)^m F^m,\\
+ K_{m\ell+1}(AX^d+B;Dt^s,q)&=(-1)^m F^mR.
+\end{align}
+Both $F$ and $R$ are irreducible over $\C(t)$, of degrees $\ell d$
+and $d$, and are coprime. Their splitting fields over $\C(t)$ are
+linearly disjoint. The full joint geometric group is therefore
+\begin{equation}\label{eq:geometric}
+\begin{array}{c|c|c}
+\text{shift}&\Gal(FR/\C(t))&\text{order}\\\hline
+B=0&C_{\ell d}\times C_d&\ell d^2\\
+B\ne0,\ B^\ell\ne1&W_{\ell,d}\times C_d&\ell d^{\ell+1}\\
+B^\ell=1&J_{\ell,d}\times C_d&\ell d^{\ell+1}/h.
+\end{array}
+\end{equation}
+For index $m\ell$, omit the final $C_d$ and divide the order by $d$.
+For index one the group is $C_d$; index zero is constant.
+\end{theorem}
+
+In particular there is no exceptional joint shift at these orders.
+The special half-shift and shift-one intersections in the separate
+order-two report \cite{MinusOne} do not persist for $\ell\ge3$.
+The scope here is the complete congruence classes $n\equiv0,1\pmod\ell$;
+residual degrees $2,\ldots,\ell-1$ are not asserted to be determined.
+
+\section{Exact constants and every arithmetic permutation}
+Let $k\subseteq\C$ contain $A,B,C$. In the original parameters it
+suffices that $k$ contain $q,A,B,D$. For the normalized polynomials
+$F,R$, the condition $q\in k$ is unnecessary.
+Let $K$ be the field in the following table:
+\begin{equation}\label{eq:constanttable}
+\begin{array}{c|c}
+\text{shift}&K\\\hline
+B=0&k(\zeta_{\ell d})\\
+B\ne0,\ B^\ell\ne1&k(\zeta_d,\zeta_\ell)\\
+B^\ell=1,\ \ell\text{ odd}&k(\zeta_d,\zeta_\ell)\\
+B^\ell=1,\ \ell\text{ even}&k(\zeta_d,\zeta_\ell,\zeta_{2h}).
+\end{array}
+\end{equation}
+All roots of unity in this report are chosen compatibly in $\C$.
+
+\begin{theorem}[Arithmetic classification]\label{thm:arithmetic}
+The exact constant field of the splitting field of $F$ or $FR$ over
+$k(t)$ is $K$ from \eqref{eq:constanttable}. The arithmetic order equals
+the corresponding geometric order multiplied by $[K:k]$.
+
+For $B=0$, label the full roots by $r\in\Z/(\ell d)\Z$ and the
+residual roots by $r\in\Z/d\Z$. If
+$\tau(\zeta_{\ell d})=\zeta_{\ell d}^{u_{\ell d}}$, every action is
+\[
+ r\longmapsto u_{\ell d}r+v\quad\text{on the full block},\qquad
+ r\longmapsto u_dr+w\quad\text{on the residual},
+\]
+with arbitrary independent $v\in\Z/(\ell d)\Z$ and
+$w\in\Z/d\Z$ and $u_d=u_{\ell d}\bmod d$.
+
+For $B\ne0$, choose roots
+\begin{equation}\label{eq:rootlabels}
+ z^\ell=(1-u^\ell)^{-1},\qquad
+ \beta_j^d=\frac{\zeta_\ell^jz-B}{A},\qquad
+ \theta^d=\frac{1-B+Bu}{A(1-u)}.
+\end{equation}
+The full labels are $(j,r)\in\Z/\ell\Z\times\Z/d\Z$;
+the residual labels are $r\in\Z/d\Z$.
+For $\tau\in\Gal(K/k)$ let
+$\tau(\zeta_\ell)=\zeta_\ell^{u_\ell}$ and
+$\tau(\zeta_d)=\zeta_d^{u_d}$. All actions have the form
+\begin{equation}\label{eq:action}
+ (j,r)\longmapsto(u_\ell j+b,u_dr+v_j),\qquad
+ r\longmapsto u_dr+w.
+\end{equation}
+If $B^\ell\ne1$, all $b,v,w$ are independent and arbitrary.
+If $B^\ell=1$, put
+\[
+ \kappa=\begin{cases}1&\ell\text{ odd},\\
+                         \zeta_{2h}&\ell\text{ even}.
+          \end{cases}
+\]
+The labels can be normalized so that
+\begin{equation}\label{eq:norm}
+ (\beta_0\cdots\beta_{\ell-1})^{d/h}
+       =\kappa A^{-\ell/h}(uz)^{\ell/h}.
+\end{equation}
+Then the sole constraint is
+\begin{equation}\label{eq:character}
+       \zeta_h^{\sum_jv_j-b}=\frac{\tau(\kappa)}{\kappa}.
+\end{equation}
+The residual phase $w$ remains free. Every displayed action satisfying
+this condition occurs. For index $m\ell$, omit the residual action.
+\end{theorem}
+
+For index one alone, the exact constants are $k(\zeta_d)$ and the
+arithmetic action is the full allowed affine action on $\Z/d\Z$.
+The field of constants and the groups are independent of $s$ and $C$.
+
+\section{The factorization and the single-block field}
+The root-of-unity Gaussian identity is
+\[
+ {m\ell+r\brack k\ell+b}_q=\binom mk{r\brack b}_q,
+ \qquad r,b\in\{0,\ldots,\ell-1\}.
+\]
+To see it directly, compare coefficients in the finite q-binomial
+identity
+\[
+ \prod_{j=0}^{m\ell+r-1}(1+q^jT)
+   =\bigl(1-(-T)^\ell\bigr)^m
+       \prod_{j=0}^{r-1}(1+q^jT).
+\]
+The factors $q^{\binom j2}$ cancel using
+$q^{\binom\ell2}=(-1)^{\ell-1}$.
+For $r=0,1$, the only surviving $b$ are $0$, respectively $0,1$.
+A full cycle of the Pochhammer product is $1-(-a)^\ell$.
+Moreover
+\[
+ (-1)^{k\ell+b}q^{\binom{k\ell+b}{2}}=(-1)^{k+b}
+ \quad(b=0,1),
+\]
+and the remaining factor $q^{-(n-1)j}$ is one on all surviving
+indices in these two residue classes.
+Substitution in \eqref{eq:finite} and the ordinary binomial theorem
+give the two factor identities. Here
+$(-a)^\ell=u^\ell$ and $1+aq=1-u$.
+
+It remains to justify the individual block groups internally. Work
+first over $\C(u)$. For $B=0$, $F$ is the binomial
+\[
+ X^{\ell d}=\{A^\ell(1-u^\ell)\}^{-1}.
+\]
+A simple pole at any $u^\ell=1$ gives degree $\ell d$ and group
+$C_{\ell d}$. Assume $B\ne0$. Over $\C(z)$ the $\ell$ functions
+$(\zeta_\ell^jz-B)/A$ have distinct private simple zeros.
+Their Kummer classes are independent for every exponent $d$.
+Thus the field $L$ obtained by adjoining their $d$th roots has group
+$C_d^\ell$ over $\C(z)$.
+
+The extension $\C(z,u)/\C(z)$ has equation
+\[
+ u^\ell=(z^\ell-1)/z^\ell
+\]
+and degree $\ell$, with full inertia at every $z^\ell=1$.
+If $B^\ell\ne1$, $L/\C(z)$ is unramified there, so the intersection
+is trivial. If $B^\ell=1$, the intersection has degree at most
+$h=\gcd(d,\ell)$, because it is cyclic and its exponent divides $d$.
+The norm identity
+\begin{equation}\label{eq:rawnorm}
+  (\beta_0\cdots\beta_{\ell-1})^d
+       =(-1)^{\ell-1}A^{-\ell}(uz)^\ell
+\end{equation}
+exhibits $u^{\ell/h}$ in $L$, so the intersection has degree exactly
+$h$. Hence the full block degree over $\C(u)$ is
+$\ell d^\ell$, respectively $\ell d^\ell/h$.
+The root action lies in $W_{\ell,d}$, and \eqref{eq:rawnorm} gives
+precisely the condition \eqref{eq:J} in the latter case.
+The group count proves equality with the indicated groups.
+
+These actions are transitive. In the exceptional group the element
+$t=(e_0,1)$ has order $\ell d$ and acts as a single cycle on the
+full roots. Thus $F$ is irreducible in every case. The residual has
+a simple pole at $u=1$ with nonzero numerator, so it is irreducible
+of degree $d$ and has group $C_d$. Substitution of its spectral
+root into $F$ gives
+\[
+ \frac{1-u^\ell-(1-u)^\ell}{(1-u)^\ell},
+\]
+which is not the zero rational function. Thus $F,R$ are coprime.
+
+\section{A private-inertia lemma for the exceptional block}
+The following elementary group computation is the mechanism that
+distinguishes higher orders from order two.
+
+\begin{lemma}[Two adjacent private inertia groups]\label{lem:adjacent}
+Let $W=(\Z/d\Z)^\ell\rtimes\Z/\ell\Z$, let
+$h=\gcd(d,\ell)$, and let $J\le W$ be \eqref{eq:J}.
+Put $a=(e_0,0)$, $t=(e_0,1)$, and
+$t_k=a^kta^{-k}$. Then $t_k\in J$ and $a^\ell\in J$.
+If a normal subgroup of $J$ contains two inertia generators
+$t_k,t_{k+1}$ with cyclically adjacent indices modulo $\ell$,
+it is all of $J$.
+\end{lemma}
+\begin{proof}
+Use a cyclic rotation $\rho$ on the coordinates. The quotient
+$t_{k+1}t_k^{-1}$ is $e_0-\rho(e_0)$ in the phase subgroup.
+Its conjugates under $t$ generate the augmentation subgroup
+\[
+ V_0=\{v:\textstyle\sum_jv_j=0\pmod d\}.
+\]
+For adjacency across the index boundary, $t_{k+\ell}$ is conjugate
+to $t_k$ by $a^\ell\in J$, so the same conclusion holds.
+The quotient $J/V_0$ identifies with
+\[
+ \{(s,b)\in\Z/d\Z\times\Z/\ell\Z:s\equiv b\pmod h\}.
+\]
+It has order $d\ell/h$ and is generated by $(1,1)$, whose order
+is $\lcm(d,\ell)=d\ell/h$. Every $t_k$ maps to this generator.
+Killing one of them therefore kills the entire quotient as well.
+\end{proof}
+
+\begin{lemma}[The actual branch generators]\label{lem:branch}
+For $B^\ell=1$, the inertia groups of the full-block field above
+the $\ell$ points $u^\ell=1$ are generated, up to conjugacy in
+$J_{\ell,d}$, by $t_k$ in Lemma~\ref{lem:adjacent}, in their
+cyclic order.
+\end{lemma}
+\begin{proof}
+Put $w=u^\ell$ and first consider
+$(1-w)(AX^d+B)^\ell-1$ over $\C(w)$. Its group is the full
+$W$, by the independent linear Kummer classes over $\C(z)$.
+At $w=0$ precisely one shifted spectral root vanishes simply,
+giving an inertia generator $a=(e_0,0)$ after indexing.
+At $w=1$ all full roots have a pole of order $1/(\ell d)$.
+Choose the inverse of the positive local loop: it sends
+$z$ to $\zeta_\ell z$, and its phase sum is one modulo $d$.
+Conjugation by a phase vector normalizes its vector to $e_0$;
+this preserves $a$, so its generator is $t=(e_0,1)$.
+
+Lift the cyclic parameter cover $w=u^\ell$. The loops at the
+$\ell$ preimages of $w=1$ are conjugate to the loop there by
+the zeroth through $(\ell-1)$st powers of the loop at $w=0$.
+Their monodromy generators are exactly $a^kta^{-k}$. This can
+also be seen by lifting a path from a basepoint to $w=1$ after
+turning $k$ times around zero. Changing the lifted paths only
+conjugates within the group of the pulled-back field.
+The preceding norm computation identifies that group as $J$.
+\end{proof}
+
+\begin{corollary}[A disjointness criterion for any second cover]
+\label{cor:any-cover}
+Suppose $B^\ell=1$, and let $T/\C(u)$ be any finite Galois
+extension unramified at two cyclically adjacent points among
+$u^\ell=1$. Then $T$ is linearly disjoint from the full-block
+splitting field over $\C(u)$.
+\end{corollary}
+\begin{proof}
+The intersection is Galois. Its quotient of $J_{\ell,d}$ kills
+the two indicated inertia groups, so Lemmas~\ref{lem:adjacent}
+and \ref{lem:branch} make that quotient trivial.
+\end{proof}
+
+\section{Proof that the two fields are disjoint}
+Let $E,T$ be the full and residual splitting fields over $\C(u)$.
+Their intersection is a Galois extension of the base; its group is
+a quotient of both $\Gal(E/\C(u))$ and $C_d$.
+At a branch point where one field is unramified, the inertia from
+the other field maps trivially to this common quotient.
+
+If $B=0$, a point $u^\ell=1$ other than $1$ has full inertia
+$C_{\ell d}$ in $E$ and is unramified in $T$, so the intersection
+is trivial.
+
+Suppose $B\ne0$ and $B^\ell\ne1$. The full-block Kummer branches
+are the $\ell$ distinct nonzero solutions of
+\[
+ u^\ell=1-B^{-\ell}.
+\]
+None is a seed branch. The residual can branch only at $1$ and
+$c=1-1/B$, so at least one full Kummer branch is private.
+Its inertia is a single coordinate $C_d$; conjugation by the
+full cyclic seed quotient kills every coordinate in the common
+quotient. Only a quotient of the seed $C_\ell$ could remain.
+Among the $\ell\ge3$ seed branch points $u^\ell=1$, at most two
+are residual branch points. A private seed branch therefore
+kills that last quotient. Hence $E\cap T=\C(u)$.
+
+It remains to treat $B^\ell=1$. The full field can branch at
+$0$, at the $\ell$ roots of unity, and nowhere else except
+possibly infinity; at infinity it is in fact unramified.
+If $B\ne1$ and $c=1-1/B$ is not a root of unity of order
+dividing $\ell$, then $c\ne0$ is a private simple zero of the
+residual radicand. Its full $C_d$ inertia proves disjointness.
+
+If $B=1$, the residual can branch only at $0,1$. All other
+$\ell-1$ seed branch points are private, and they contain a
+cyclically adjacent pair for $\ell\ge3$.
+Lemmas~\ref{lem:adjacent} and \ref{lem:branch} kill the entire
+common quotient.
+
+Finally suppose $B\ne1$ and $c^\ell=1$. Both $B$ and $c$ have
+absolute value one, and $c=1-1/B$. Thus $|B-1|=1$ and
+$B=e^{\pm i\pi/3}$. In particular $6$ divides $\ell$.
+Only two seed points can be residual branch points. Among the
+remaining $\ell-2$ cyclic indices there is an adjacent pair:
+a subset of a cycle with no adjacent indices has at most
+$\lfloor\ell/2\rfloor$ elements, whereas
+$\ell-2>\lfloor\ell/2\rfloor$ for $\ell\ge6$.
+The same two inertia lemmas again give trivial intersection.
+This completes the geometric disjointness proof for every shift.
+
+\section{Parameter powers and arithmetic exactness}
+For $B\ne0$, at $u=\infty$ every seed root has an unramified
+expansion $z=\rho/u+O(u^{-\ell-1})$, $\rho^\ell=-1$.
+Each full and residual Kummer radicand tends to the nonzero
+constant $-B/A$. Their joint field is therefore unramified there.
+For $B=0$, the joint field is unramified at $u=0$, since every
+radicand is an analytic unit there. Every nontrivial subextension
+of $u=Ct^s$ ramifies at both zero and infinity. Consequently
+this power cover is disjoint from the entire joint field, and all
+geometric groups and irreducibilities persist for every $s,C$.
+
+We now prove the exact arithmetic assertions. For $B=0$, ratios
+of full roots recover $\zeta_{\ell d}$. For $B\ne0$, ratios
+within a radical block recover $\zeta_d$, and the spectral
+values $A\beta_j^d+B$ recover $\zeta_\ell$ by ratios. The
+single-block arithmetic action therefore has the form stated
+in Theorem~\ref{thm:arithmetic}.
+When $B^\ell=1$, \eqref{eq:rawnorm} permits the normalization
+\eqref{eq:norm}, since changing one radical by $\zeta_d$
+changes its left side by $\zeta_h$. It also recovers
+$\kappa$ from the roots, so the entire field $K$ in the table
+is present. Applying an automorphism to \eqref{eq:norm} gives
+exactly \eqref{eq:character}. For every $\tau\in\Gal(K/k)$
+there are $\ell d^\ell/h$ permitted full-root permutations;
+in the nonexceptional case there are $\ell d^\ell$.
+These counts, or $\ell d$ in the binomial case, are already
+the geometric degrees. Hence the upper bounds are attained
+and there are no additional constants in the full field.
+
+The residual field has exact constants $k(\zeta_d)$: its
+simple-pole geometric group has order $d$, and its arithmetic
+action has at most $d$ possibilities per cyclotomic action.
+Its constants are already contained in the full block's $K$.
+The arithmetic joint group embeds in the fiber product of the
+two arithmetic groups over these common constants, an upper
+bound of $[K:k]$ times the product of the geometric degrees.
+The geometric disjointness just proved attains that bound.
+This proves every joint action and excludes new joint constants.
+The same argument after the power substitution, where the
+geometric degree is unchanged and the old constants remain,
+proves arithmetic invariance for every $s,C$.
+
+\section{Examples, verification, and provenance}
+At $\ell=d=3$, $A=B=C=1$, the factors
+\[
+ F=(1-t^{3s})(X^3+1)^3-1,\qquad
+ R=t^s-(1-t^s)X^3
+\]
+are irreducible of degrees nine and three. The full geometric
+group is $J_{3,3}$ of order $27$, and the joint geometric group
+is $J_{3,3}\times C_3$ of order $81$. Over $\Q(t)$ the exact
+constants are $\Q(\zeta_3)$ and the joint arithmetic order is
+$162$. These polynomials arise from a primitive cubic base
+with parameter $a=-q^{-1}t^s$; their displayed coefficients
+are rational.
+
+At $\ell=d=4$, $A=B=C=1$, the factors
+\[
+ F=(1-t^{4s})(X^4+1)^4-1,\qquad
+ R=t^s-(1-t^s)X^4
+\]
+have joint geometric order $1024$ and exact arithmetic constants
+$\Q(\zeta_8)$, so their arithmetic order is $4096$.
+Their geometric fields are disjoint, in contrast to the
+order-two shift-one case when four divides the spectral exponent.
+
+The finite companion verifier checks Gaussian root-of-unity
+factorizations, all congruence subgroup orders, and the normal
+closure of adjacent actual inertia generators in many degrees.
+The proofs above establish the infinite parameter ranges.
+The individual full-block calculation is a retained Atlas result
+\cite{AtlasBlocks}; it was reproduced here to expose all dependencies.
+The new deduction in this report is the all-shift joint
+disjointness at every higher order and its exact arithmetic
+consequence. The current catalogue entry is
+\texttt{alternative-q-charlier-fixed-complex-base-polynomial-compositions}
+at snapshot \texttt{684a27f6a021f1de66c8d5445e5537216de23592}.
+No search-based assertion of historical novelty is made.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials
+and its q-analogue}, Report 98-17 (1998), Section 3.22.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Milne} J. S. Milne, \emph{Fields and Galois Theory},
+version 5.10 (2022), Theorem 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\bibitem{AtlasBlocks} Polynomial Arithmetic Atlas,
+\emph{Complete groups for shifted cyclic root blocks and root-of-unity
+Al-Salam--Carlitz and alternative q-Charlier polynomials},
+research report, 13 December 2026; source
+\texttt{cyclic\_root\_blocks.tex} in
+\path{literature/manuscripts/2026-12-13-rounds34/round3/proofs/}.
+\bibitem{MinusOne} \emph{Alternative q-Charlier polynomials at base
+$-1$: All indices, shifted powers, and joint arithmetic groups},
+companion report, 14 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=2em
+\title{Alternative q-Charlier polynomials at base $-1$\\
+All indices, shifted powers, and joint arithmetic groups}
+\author{Research continuation for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the complete factorization and joint splitting groups of
+the canceled alternative q-Charlier polynomials at $q=-1$, for every
+index, every affine spectral shift and both positive powers.
+There are two common-field effects: at shift $1/2$ an even spectral
+power shares the quadratic seed field; at shift $1$ an intersection
+appears precisely when the spectral power is divisible by four.
+The latter follows from a three-function divisor matrix with Smith
+normal form $\operatorname{diag}(1,1,4)$.  Exact arithmetic constant
+fields and permutation characters are included.  For example, a
+quartic factor and a quadratic factor can have joint geometric group
+$D_8$, arithmetic group $D_8\times C_2$, and exact constants
+$\Q(\sqrt2)$.  No historical-priority assertion is made.
+\end{abstract}
+\tableofcontents
+
+\section{Definition and complete factorization}
+The canceled terminating alternative q-Charlier polynomial is
+\begin{equation}\label{eq:def}
+ K_n(Y;a,q)=\sum_{j=0}^n(-1)^j
+ q^{\binom j2-(n-1)j}{n\brack j}_q(-aq^n;q)_jY^j.
+\end{equation}
+It agrees with the usual finite-series definition before specializing
+the base; see \cite[Section 3.22]{KS}.  Gaussian coefficients are
+polynomials in $q$.  Negative powers in \eqref{eq:def} are harmless
+at $q=-1$.
+
+The q-binomial identity gives, at $q=-1$ and $n=2m+r$,
+\begin{equation}\label{eq:factor}
+ K_{2m+r}(Y;a,-1)
+   =\bigl(1-(1-a^2)Y^2\bigr)^m
+       \bigl(1-(1-a)Y\bigr)^r,\qquad r\in\{0,1\}.
+\end{equation}
+For completeness, specialize
+$\prod_{j=0}^{n-1}(1+q^j Z)
+=\sum_jq^{\binom j2}{n\brack j}_q Z^j$ at $q=-1$.
+Writing $j=2u+v$ shows
+${2m+r\brack 2u+v}_{-1}=\binom m u{r\brack v}_{-1}$,
+with $0\le v\le r$; in \eqref{eq:def} the shifted factorial
+contributes $(1-a^2)^u$ times its degree-$r$ part.
+The remaining signs give the ordinary binomial expansion in
+\eqref{eq:factor}.
+
+Fix $A,D\in\C^\times$, $B\in\C$, and $d,s\ge1$, and set
+$a=Dt^s$, $Y=AX^d+B$, where $t$ is transcendental.
+Up to harmless signs the two factors are
+\begin{equation}\label{eq:FR}
+ F=(1-a^2)(AX^d+B)^2-1,\qquad
+ R=1-(1-a)(AX^d+B).
+\end{equation}
+Both are irreducible over $\C(t)$, of respective degrees $2d$ and
+$d$, for all the displayed parameters.  In particular they are
+distinct.  At an even positive index only $F$ occurs; at an odd
+index at least three, both occur.  At $n=1$ only $R$ occurs;
+at $n=0$ the polynomial is the unit $1$.
+
+The broad Atlas item
+\href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html\#item-alternative-q-charlier-fixed-complex-base-polynomial-compositions}{Alternative q-Charlier at every nonzero base}
+already records the factorization.  Its earlier cyclic-block note
+determines $F$ at every shift and the joint field at $B=0$.
+The complete all-shift joint classification below is the additional
+scope; it does not assert a result for all complex bases or arbitrary
+fixed polynomial spectral maps.
+
+\section{The exact geometric classification}
+Write $C_d=\Z/d\Z$, $h=\gcd(d,2)$, and define
+\begin{equation}\label{eq:J}
+ J_d=\{(v_0,v_1,b)\in C_d^2\rtimes C_2:
+                 v_0+v_1\equiv b\pmod h\}.
+\end{equation}
+Here $C_2$ exchanges the coordinates, so this has order $2d^2/h$.
+It need not split over $C_2$; for example $J_2\simeq C_4$.
+The full wreath product is $W_d=C_d\wr C_2$.
+
+Label the $2d$ full-block roots by $(j,r)\in C_2\times C_d$,
+and the $d$ residual roots by $r\in C_d$.  The geometric action
+of $(v_0,v_1,b,w)$ is
+\begin{equation}\label{eq:geoperm}
+ (j,r)\longmapsto(j+b,r+v_j),\qquad
+ r\longmapsto r+w.
+\end{equation}
+For even $d$ put
+\begin{equation}\label{eq:halfgroup}
+ T_d=\{(v_0,v_1,b,w)\in W_d\times C_d:\ w\equiv b\pmod2\}.
+\end{equation}
+For $4\mid d$ put
+\begin{equation}\label{eq:onegroup}
+ S_d^*=\{(v_0,v_1,b,w)\in W_d\times C_d:
+                 v_0-v_1+b-2w\equiv0\pmod4\}.
+\end{equation}
+The last condition implies the parity condition defining $J_d$.
+These displayed permutations, rather than their orders alone,
+specify $T_d$ and $S_d^*$.
+
+\begin{theorem}[All joint geometric groups]\label{thm:geom}
+For odd indices $n=2m+1\ge3$, the complete joint geometric group
+of the two factors in \eqref{eq:FR} is as follows.
+\[
+\begin{array}{c|c|c}
+\text{case}&\text{joint group}&\text{order}\\\hline
+B=0&C_{2d}\times C_d&2d^2\\
+B\notin\{0,-1,1,1/2\}&W_d\times C_d&2d^3\\
+B=1/2,\ d\text{ odd}&W_d\times C_d&2d^3\\
+B=1/2,\ 2\mid d&T_d&d^3\\
+B=-1&J_d\times C_d&2d^3/h\\
+B=1,\ 4\nmid d&J_d\times C_d&2d^3/h\\
+B=1,\ 4\mid d&S_d^*&d^3/2.
+\end{array}
+\tag{2.5}
+\]
+There is no dependence on the parameter exponent $s$.
+The geometric factor fields intersect trivially except in the
+two cases $B=1/2,2\mid d$ and $B=1,4\mid d$; in each of these
+their intersection is quadratic.
+
+For every even positive index, the full-block group alone is
+$C_{2d}$ for $B=0$, $W_d$ for $B\ne0,B^2\ne1$, and $J_d$ for
+$B=\pm1$.  At $n=1$ the group is $C_d$.  These statements cover
+every index and every parameter in the stated family.
+\end{theorem}
+
+\section{Exact arithmetic constants and actions}
+Let $k\subseteq\C$ contain $A,B,D$.  Put
+\[
+ z^2=(1-a^2)^{-1},\qquad
+ \beta_0^d=(z-B)/A,\quad \beta_1^d=(-z-B)/A,
+ \quad\theta^d=\frac{1-B+Ba}{A(1-a)}.
+\]
+The root labels in \eqref{eq:geoperm} are $\zeta_d^r\beta_j$
+and $\zeta_d^r\theta$.
+If $K$ contains $\mu_d$ and $\tau\in\Gal(K/k)$, write
+$\tau(\zeta_d)=\zeta_d^u$.
+Except at $B=0$, all arithmetic permutations have the form
+\begin{equation}\label{eq:arithperm}
+ (j,r)\longmapsto(j+b,ur+v_j),\qquad
+ r\longmapsto ur+w.
+\end{equation}
+
+\begin{theorem}[All joint arithmetic groups]\label{thm:arith}
+For each row of Theorem~\ref{thm:geom}, the following field $K$
+is the exact joint constant field, and every stated arithmetic
+permutation occurs.
+\begin{enumerate}
+\item At $B=0$, $K=k(\zeta_{2d})$ and the action is the full common
+cyclotomic affine action on $C_{2d}$ and $C_d$.
+
+\item At $B\notin\{0,-1,1,1/2\}$, and at $B=1/2$ with $d$ odd,
+$K=k(\zeta_d)$ and all permutations \eqref{eq:arithperm} occur.
+
+\item At $B=1/2$ with $d$ even, choose $\epsilon^2=2A$ and put
+\begin{equation}\label{eq:halfconstants}
+ K=k(\zeta_d,\epsilon).
+\end{equation}
+Normalize $\theta^{d/2}=(1+a)z/\epsilon$.
+The exact arithmetic condition is
+\begin{equation}\label{eq:halfcharacter}
+ (-1)^{w-b}=\tau(\epsilon)/\epsilon.
+\end{equation}
+There is no condition on $v_0,v_1$.
+
+\item At $B=-1$, and at $B=1$ with $4\nmid d$, put
+\begin{equation}\label{eq:ordinaryconstant}
+ K=\begin{cases}k(\zeta_d),&d\text{ odd},\\
+ k(\zeta_d,i),&d\text{ even}.
+ \end{cases}
+\end{equation}
+For odd $d$ there is no character condition.  For even $d$, normalize
+$(\beta_0\beta_1)^{d/2}=-ia z/A$ and impose
+\begin{equation}\label{eq:ordinarycharacter}
+ (-1)^{v_0+v_1-b}=\tau(i)/i.
+\end{equation}
+The residual phase $w$ is arbitrary.
+
+\item At $B=1$ with $4\mid d$, let $i=\zeta_d^{d/4}$,
+choose $\epsilon^2=2iA$, and put
+\begin{equation}\label{eq:oneconstants}
+ K=k(\zeta_d,\epsilon)=k(\zeta_d,\sqrt A).
+\end{equation}
+The equality follows from $(1+i)^2=2i$.
+Choose labels as in \eqref{eq:lambda} below.
+The single exact arithmetic condition is
+\begin{equation}\label{eq:onecharacter}
+ i^{v_0-v_1+b-2w}=\tau(\epsilon)/\epsilon.
+\end{equation}
+Its square implies \eqref{eq:ordinarycharacter}, so no additional
+parity condition is needed.
+\end{enumerate}
+In all cases the arithmetic order is the geometric order times
+$[K:k]$.  For even indices use the full-block constants alone:
+$k(\zeta_{2d})$ if $B=0$, $k(\zeta_d)$ if $B\ne0,B^2\ne1$,
+and \eqref{eq:ordinaryconstant} if $B=\pm1$.
+At $n=1$ the constants are $k(\zeta_d)$ and the action is the full
+cyclotomic affine action on $C_d$.
+\end{theorem}
+
+\section{Proof of the full-block group and the parameter-power reduction}
+First use $a$ as the independent parameter.  At $B=0$ the full
+polynomial is the binomial
+$X^{2d}=1/(A^2(1-a^2))$, whose simple poles give degree $2d$.
+For $B\ne0,B^2\ne1$, over $E=\C(a,z)$ each of the two radicands
+$(\pm z-B)/A$ has a private simple zero above
+$a^2=1-B^{-2}$.  Local Eisenstein, or Kummer theory, gives kernel
+$C_d^2$; the involution of $E/\C(a)$ exchanges the two radical
+blocks.  Thus the group is $W_d$.
+
+If $B=\pm1$, begin over $\C(z)$, adjoining the independent
+$d$th radicals of $(z-B)/A$ and $(-z-B)/A$; the resulting group
+is $C_d^2$ by their distinct simple zeros.  Adjoin
+$a$ with $a^2=(z^2-1)/z^2$.
+The intersection of the first field with this quadratic field
+has degree at most $h=\gcd(d,2)$.
+The identity
+\begin{equation}\label{eq:norm}
+ (\beta_0\beta_1)^d=-a^2z^2/A^2
+\end{equation}
+attains that bound when $d$ is even.  Hence the full group has
+order $2d^2/h$.
+For even $d$ normalize
+$(\beta_0\beta_1)^{d/2}=-iaz/A$.
+Its transformation gives $v_0+v_1\equiv b\pmod2$ geometrically,
+and \eqref{eq:ordinarycharacter} arithmetically.
+For odd $d$ there is no condition.  This proves $J_d$ and its
+exact action, without presuming that the top involution splits.
+
+The constants just listed are visible in ratios of roots and,
+for even $d$ at $B=\pm1$, in
+$A(\beta_0\beta_1)^{d/2}/(az)$.
+Counting the allowed arithmetic permutations gives an upper bound
+equal to the geometric order times the listed constant degree.
+The geometric degree attains that bound after fixing those visible
+constants, proving exactness and every allowed arithmetic action.
+
+The residual extension is cyclic of degree $d$ over $\C(a)$,
+because its radicand has a simple pole at $a=1$.  Its exact
+arithmetic constants are $k(\zeta_d)$.
+All the full-block groups are transitive: in the restricted case
+the kernel contains $(v,-v)$ and surjects onto each coordinate.
+This proves the asserted factor irreducibility.
+
+\begin{lemma}[Every parameter power preserves the joint field degree]
+The geometric and arithmetic group conclusions over $k(a)$ remain
+valid after $a=Dt^s$, for every $s\ge1$ and $D\ne0$.
+\end{lemma}
+\begin{proof}
+Over $\C$, this base change is cyclic of degree $s$ and every
+nontrivial subextension is ramified at both $a=0$ and $a=\infty$.
+If $B\ne0$, the full and residual splitting fields are unramified
+at infinity.  Indeed $z$ has two unramified Laurent expansions
+$z=\pm i/a+O(a^{-3})$, the full radicands tend to $-B/A\ne0$,
+and the residual radicand also tends to $-B/A$.
+All unit radicals split in the complete local field over $\C$.
+If $B=0$, both splitting fields are instead unramified at $a=0$,
+where all roots are simple and nonzero.  Their compositum is therefore
+linearly disjoint from the power cover in either case.
+
+For arithmetic constants, the original splitting field has degree
+equal to its geometric degree times its exact constant-field degree.
+After base change the geometric degree is unchanged and the old
+constants remain present, whereas the arithmetic degree cannot
+increase.  Equality follows, so the constants and the complete
+arithmetic permutation action are unchanged as well.
+\end{proof}
+
+\section{Joint intersections away from $B=1$}
+At $B=0$, the cyclic full block is totally ramified at both $a=1$
+and $a=-1$, while the residual is unramified at $a=-1$.
+Every nontrivial subextension of the full cyclic field ramifies
+there, proving trivial intersection.
+
+Suppose $B\ne0$ and $B^2\ne1$.  The full wreath group has
+single-coordinate radical inertia at the two values
+$a^2=1-B^{-2}$.  The residual has finite ramification only at
+\begin{equation}\label{eq:resbranch}
+ a=1,\qquad a=1-1/B.
+\end{equation}
+The two radical-branch values are nonzero and opposite.
+Neither equals $1$, and at most one equals $1-1/B$.
+Thus there is a private full-block inertia generator.
+Its normal closure contains all of $C_d^2$; any common quotient
+of the two factor groups therefore factors through the seed $C_2$.
+If $B\ne1/2$, the full-block seed branch point $a=-1$ is absent
+from \eqref{eq:resbranch}.  Its inertia kills the remaining
+$C_2$ quotient, so the intersection is trivial.
+
+At $B=1/2$, the residual radicand is
+\begin{equation}\label{eq:halfradicand}
+ r(a)=\frac{1+a}{2A(1-a)},\qquad
+ \frac{r(a)}{z^2}=\frac{(1+a)^2}{2A}.
+\end{equation}
+If $d$ is odd the common quotient cannot be quadratic, so is trivial.
+If $d$ is even, the residual's unique quadratic subfield equals the
+seed field geometrically by \eqref{eq:halfradicand}.  Thus the
+intersection is exactly quadratic.
+For arithmetic, normalizing
+$\theta^{d/2}=(1+a)z/\epsilon$, $\epsilon^2=2A$, exhibits the
+constant $\epsilon$ in the joint field and gives
+\eqref{eq:halfcharacter}.  The allowed permutations number $d^3$
+for each constant automorphism, exactly the geometric degree;
+the same degree comparison proves the exact constants.
+
+At $B=-1$, the residual has a simple zero at $a=2$.
+The full field can ramify finitely only at $a=0,1,-1$.
+The residual cyclic field is totally ramified at $a=2$, where
+the full field is unramified, so their intersection is trivial.
+In every disjoint case the arithmetic constants are the compositum
+of the individual constants, with the same cyclotomic action.
+The geometric product degree and the corresponding arithmetic upper
+bound exclude any additional constant.
+
+\section{The shift $B=1$: a divisor-matrix computation}
+Work over the seed field $E=\C(a,z)$ and use its rational parameter
+\begin{equation}\label{eq:conic}
+ v=z(1+a),\qquad
+ a=\frac{v^2-1}{v^2+1},\qquad
+ z=\frac{v^2+1}{2v}.
+\end{equation}
+The involution of $E/\C(a)$ is $v\mapsto-v$.
+The three Kummer radicands for the two full blocks and the residual are
+\begin{equation}\label{eq:three}
+ \alpha_0=\frac{(v-1)^2}{2Av},\qquad
+ \alpha_1=-\frac{(v+1)^2}{2Av},\qquad
+ r=\frac{v^2-1}{2A}.
+\end{equation}
+Since the field is $\C(v)$, a rational function is a $d$th power
+if and only if all its divisor valuations are multiples of $d$:
+its remaining nonzero constant has a $d$th root in $\C$.
+Thus the Kummer relation problem is exactly the integer matrix
+\begin{equation}\label{eq:matrix}
+ M=\begin{pmatrix}
+ 2&0&1\\
+ 0&2&1\\
+ -1&-1&0
+ \end{pmatrix},
+\end{equation}
+whose rows are the valuations at $v=1,-1,0$ and whose columns
+are $\alpha_0,\alpha_1,r$.  The valuation at infinity is the
+negative sum of these rows and gives no additional condition.
+There is an entry of absolute value one and a two-by-two minor of
+absolute value one, while $|\det M|=4$.
+Its Smith normal form is therefore
+$\operatorname{diag}(1,1,4)$.
+Kummer theory gives
+\begin{equation}\label{eq:degree}
+ [E(\beta_0,\beta_1,\theta):E]
+      =\frac{d^3}{\gcd(d,4)}.
+\end{equation}
+Multiplying by $[E:\C(a)]=2$ proves the stated joint degree.
+
+Equivalently, the condition for $r^k$ to lie in the subgroup
+generated by $\alpha_0,\alpha_1$ modulo $d$th powers is
+\[
+ 2x\equiv k,\quad 2y\equiv k,\quad x+y\equiv0\pmod d.
+\]
+Besides $k=0$, there is a solution exactly when $4\mid d$,
+in which case $k=d/2$ works.  The residual extension and seed
+quadratic field are disjoint, since the seed ramifies at $a=-1$
+and the residual does not.  Hence the intersection of the original
+factor fields is quadratic exactly when $4\mid d$.
+The degree calculation also shows this directly from
+$[L_F]=2d^2/\gcd(d,2)$ and $[L_R]=d$.
+
+For $4\nmid d$ the geometric intersection is trivial, so the
+arithmetic constants and actions are those of the two disjoint
+factor fields.  Suppose now that $4\mid d$, and choose the radical
+labels so that
+\begin{equation}\label{eq:gamma}
+ \gamma=(\beta_0/\beta_1)^{d/4},\qquad
+ \gamma^2=i\frac{v-1}{v+1}.
+\end{equation}
+This is possible because the square of the first expression is one
+of the two square roots of
+$-((v-1)/(v+1))^2$, and multiplication of $\beta_0$ by
+$\zeta_d$ changes its sign.
+Put
+\begin{equation}\label{eq:lambda}
+ \lambda=(v+1)\gamma,\qquad
+ \epsilon=\lambda/\theta^{d/2}.
+\end{equation}
+Then $\epsilon^2=2iA$, proving that the field in
+\eqref{eq:oneconstants} is contained in the joint constants.
+
+Under the arithmetic root action \eqref{eq:arithperm},
+$v\mapsto(-1)^b v$ and
+$\gamma\mapsto i^{v_0-v_1}\gamma^{(-1)^b}$.
+Using \eqref{eq:gamma}, one obtains in both cases $b=0,1$
+\[
+ \lambda\longmapsto i^{v_0-v_1+b}\lambda.
+\]
+Since $\theta^{d/2}\mapsto(-1)^w\theta^{d/2}$, this gives
+exactly \eqref{eq:onecharacter}.
+For each $\tau\in\Gal(K/k)$ its right-hand side lies in $\mu_4$.
+The congruence modulo four leaves $d^3/4$ phase triples for each
+$b$, hence $d^3/2$ permutations for each $\tau$.
+This is the geometric degree from \eqref{eq:degree}; counting
+therefore proves all allowed actions and excludes extra constants.
+The proof of both main theorems is complete.
+
+\section{Two explicit examples and the $q=1$ boundary}
+Take $A=D=1$, $B=1/2$, $d=2$.  Up to scalar factors, the two
+irreducible blocks are
+\begin{equation}\label{eq:example}
+ F=(1-t^{2s})(2X^2+1)^2-4,\qquad
+ R=1+t^s-2(1-t^s)X^2,\quad s\ge1.
+\end{equation}
+Their respective geometric and arithmetic factor groups are
+$D_8$ and $C_2$; both individual constant fields are $\Q$.
+The joint geometric group is $D_8$, its exact constants are
+$\Q(\sqrt2)$, and its arithmetic group is $D_8\times C_2$ of
+order $16$.  The two factor fields meet quadratically over
+$\C(t)$ but have intersection $\Q(t)$ arithmetically.
+The character \eqref{eq:halfcharacter} describes the quotient
+acting on the joint constants.
+
+For a second example, take $A=2$, $B=D=1$, $d=4$.
+The factors
+\[
+ (1-t^{2s})(2X^4+1)^2-1,\qquad
+ t^s-2(1-t^s)X^4
+\]
+have joint geometric order $32$, exact constants
+$\Q(i,\sqrt2)=\Q(\zeta_8)$, and arithmetic order $128$.
+Their complete action is \eqref{eq:arithperm} with the character
+\eqref{eq:onecharacter}.
+
+At $q=1$ the same canceled finite sum gives
+\[
+ K_n(Y;a,1)=(1-(1+a)Y)^n.
+\]
+For every $A,D\ne0,B,d,s$ the nonconstant block after substitution
+has a simple pole in its binomial radicand at $Dt^s=-1$.
+It is irreducible of degree $d$, has geometric group $C_d$,
+exact arithmetic constants $k(\zeta_d)$, and the full cyclotomic
+affine arithmetic action.  Thus this elementary boundary is also
+classified in every index.
+
+\section{Verification and source distinction}
+The companion verifier checks the finite-sum continuation at $q=-1$,
+the block identity at arbitrary representative indices, the conic
+identities, the integer Smith normal form and the explicit finite
+permutation groups and arithmetic characters.  These calculations
+check signs, constants and actions.  The proofs in the preceding
+sections establish the infinite parameter ranges independently.
+
+The named family and its finite-series definition are classical
+\cite{KS}.  The factorization and individual shifted cyclic-block
+groups are retained from the Atlas; the necessary group proof has
+been reproduced here.  The additional argument computes the joint
+fields at every shift, including the half shift and the divisibility
+by four at shift one.  The report does not claim that a search has
+established historical novelty.
+
+\begin{thebibliography}{9}
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and
+its $q$-analogue}, Report 98-17 (1998), Section 3.22.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{Milne} J. S. Milne, \emph{Fields and Galois Theory},
+version 5.10 (2022), Theorem 5.30.
+\url{https://www.jmilne.org/math/CourseNotes/FT.pdf}.
+\bibitem{Atlas} Polynomial Arithmetic Atlas,
+\emph{Complete groups for shifted cyclic root blocks and root-of-unity
+Al-Salam--Carlitz and alternative q-Charlier polynomials},
+research note, 13 December 2026.
+Repository snapshot \texttt{684a27f6a021f1de66c8d5445e5537216de23592};
+source \texttt{cyclic\_root\_blocks.tex} in
+\texttt{literature/manuscripts/2026-12-13-rounds34/round3/proofs/}.
+\end{thebibliography}
+\end{document}

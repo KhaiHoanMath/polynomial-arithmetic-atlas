@@ -1,0 +1,133 @@
+<p class="named-proof-overview">Complete classifications over \(\mathbb Q\), with all positive subdivision lengths, exact root actions, factor multiplicities, and pendant forest attachments.</p>
+<h2 id="ihara-subdivision-groups-theorem">Complete Ihara factors and groups after uniform subdivision</h2>
+<p>The results below determine every irreducible factor, its multiplicity, the splitting field, and the full arithmetic permutation group for all uniform subdivisions of complete bipartite graphs, all equal-length theta graphs, and all bouquets of equal-length cycles. Every positive subdivision length is included. Arbitrary pendant forest attachments are included as well.</p>
+<p>The classification uses prime factorizations of rational integers, quadratic Dirichlet characters, and explicitly stated congruences in finite residue rings. In particular, it does not leave a radical-independence assumption or an unevaluated power test in a number field. The formulas are deductions from classical cyclotomic theory and graph determinant identities. No historical priority claim is made. The Atlas’s encompassing arbitrary-graph Ihara row retains its existing scope and status.</p>
+<h3 id="is-radical-lemma">Conventions and a fully evaluated radical lemma</h3>
+<p>Every undirected edge has two distinct orientations, including a loop. The nonbacktracking matrix \(B_G\) has a row and column for each oriented edge: its \((e,f)\) entry is one exactly when the terminal vertex of \(e\) is the initial vertex of \(f\) and \(f\) is not the reverse of \(e\). Put <span class="named-equation">\[H_G(X)=\det(XI-B_G),\qquad
+ I_G(u)=\det(I-uB_G)=u^{2|E(G)|}H_G(1/u).
+ \tag{IS.1}\]</span> All Galois groups in this section are over \(\mathbb Q\) and act on distinct roots. Multiplicities in \(H_G\) are retained in the factorization but do not produce extra permutations. Write \(U_m=(\mathbb Z/m\mathbb Z)^\times\) and choose compatible roots of unity \(\zeta_m=e^{2\pi i/m}\).</p>
+<p>Let \(n\mid N\) be positive integers, let \(a_1,\ldots,a_r\) be positive rational numbers, and set <span class="named-equation">\[K=\mathbb Q(\zeta_N),\qquad \alpha_i=a_i^{1/n}>0,
+ \qquad E=K(\alpha_1,\ldots,\alpha_r).\]</span> For \(e=(e_1,\ldots,e_r)\in(\mathbb Z/n\mathbb Z)^r\), choose integral representatives and calculate <span class="named-equation">\[w_p(e)=\sum_{i=1}^r e_i v_p(a_i).\]</span> Only primes occurring in the numerators or denominators of the \(a_i\) need be considered. Define a relation set \(\mathcal R\) by the following finite rules.</p>
+<ul>
+<li><p>If \(n\) is odd, require \(n\mid w_p(e)\) for every \(p\), and put \(D_e=1\).</p></li>
+<li><p>If \(n\) is even, first require \((n/2)\mid w_p(e)\) for every \(p\). Then put \(q_e=\prod_p p^{2w_p(e)/n}\). Let \(s_e\) be the positive squarefree integer representing the rational square class of \(q_e\), and put <span class="named-equation">\[D_e=\begin{cases}
+  1,&s_e=1,\\
+  s_e,&s_e>1,\ s_e\equiv1\pmod4,\\
+  4s_e,&s_e\equiv2,3\pmod4.
+  \end{cases}\]</span> Require also \(D_e\mid N\).</p></li>
+</ul>
+<p>Thus \(e\in\mathcal R\) exactly when the appropriate requirements hold. Adding \(n\) to \(e_i\) changes \(q_e\) by the square \(a_i^2\), so the definitions are independent of representatives. For \(e\in\mathcal R\), let \(\chi_e(u)=(D_e/u)\) be the primitive quadratic character, inflated to \(U_N\); when \(D_e=1\), use the trivial character. The symbol is the Kronecker symbol, so its values can be calculated by elementary quadratic-character rules.</p>
+<h4 id="is-theorem-1" class="theorem-heading">Theorem IS.1 (the complete arithmetic radical action).</h4>
+<p>The group \(\operatorname{Gal}(E/\mathbb Q)\) is exactly <span class="named-equation">\[\mathcal G=\left\{(u,v)\in U_N\times(\mathbb Z/n\mathbb Z)^r:
+       \zeta_n^{\langle e,v\rangle}=\chi_e(u)
+       \text{ for every }e\in\mathcal R\right\}.
+ \tag{IS.2}\]</span> Its action and multiplication are <span class="named-equation">\[\zeta_N\mapsto\zeta_N^u,\qquad
+ \alpha_i\mapsto\zeta_n^{v_i}\alpha_i,\qquad
+ (u,v)(u',v')=(uu',v+uv').
+ \tag{IS.3}\]</span> In particular, <span class="named-equation">\[[E:\mathbb Q]=\frac{\varphi(N)n^r}{|\mathcal R|}.
+ \tag{IS.4}\]</span> For odd \(n\), the condition in (IS.2) is \(e\cdot v=0\pmod n\). For even \(n\), its right side is \(1\) or \(-1\), giving respectively \(e\cdot v=0\) or \(n/2\pmod n\). Thus (IS.2) is a completely explicit list of linear congruences.</p>
+<h4 id="is-proof-1">Proof.</h4>
+<p>First suppose that a positive real number \(\beta\) lies in \(K\) and \(\beta^n\in\mathbb Q\). Since \(K/\mathbb Q\) is abelian, its subfield \(\mathbb Q(\beta)\) is Galois over \(\mathbb Q\). Every conjugate of \(\beta\) is therefore real, and each is of the form \(\beta\zeta_n^j\). For odd \(n\) only \(\beta\) is real, so \(\beta\in\mathbb Q\). For even \(n\) the only possible conjugates are \(\beta\) and \(-\beta\), so \(\beta^2\in\mathbb Q\).</p>
+<p>The classical quadratic-subfield criterion states that the real quadratic field of fundamental discriminant \(D\) is contained in \(\mathbb Q(\zeta_N)\) exactly when \(D\mid N\). In that case the automorphism \(\zeta_N\mapsto\zeta_N^u\) acts on its square root by the character \(\chi_D(u)\). This follows equivalently from the quadratic Gauss sum and the fact that \(\chi_D\) has conductor \(D\); a primary exposition is Conrad’s handout listed below. Apply this criterion to \(\beta=\alpha_1^{e_1}\cdots\alpha_r^{e_r}\). The preceding real-radical observation gives precisely <span class="named-equation">\[e\in\mathcal R
+ \quad\Longleftrightarrow\quad
+ \alpha_1^{e_1}\cdots\alpha_r^{e_r}\in K.
+ \tag{IS.5}\]</span> For even \(n\) this monomial is the positive square root of \(q_e\), and its character action is \(\chi_e\); for odd \(n\) it is rational.</p>
+<p>Since \(\mu_n\subset K\), the extension \(E/K\) is Galois. Its group injects into \((\mathbb Z/n\mathbb Z)^r\) by the exponents \(v_i\) in (IS.3); call the image \(V\). The fixed-field criterion and (IS.5) show that the annihilator of \(V\) under the perfect pairing \((e,v)\mapsto\zeta_n^{e\cdot v}\) is exactly \(\mathcal R\). Hence \(V=\mathcal R^\perp\) and \(|V|=n^r/|\mathcal R|\).</p>
+<p>The field \(E\) is a splitting field over \(\mathbb Q\), so every element \(u\in U_N\) extends to \(E\). Fix one such extension, with exponent vector \(v_0\). Its action on (IS.5) proves the necessity of (IS.2). If \(v\) also satisfies (IS.2), then \(v-v_0\in\mathcal R^\perp=V\), and composition with the corresponding automorphism over \(K\) realizes \(v\). The condition is therefore sufficient. This proves (IS.2)–(IS.4).\(\square\)</p>
+<h4 id="complete-irreducible-factor-convention.">Complete irreducible-factor convention.</h4>
+<p>For a finite set \(\Omega\) of distinct explicit radicals stable under (IS.3), take its orbits \(O\) under the finite congruence group (IS.2), and put <span class="named-equation">\[F_O(X)=\prod_{z\in O}(X-z).
+ \tag{IS.6}\]</span> These are exactly the monic irreducible factors over \(\mathbb Q\) of \(\prod_{z\in\Omega}(X-z)\). Their degrees are \(|O|\). Indeed invariance makes the coefficients rational, and transitivity on \(O\) makes the polynomial minimal. When the roots are algebraic integers, the coefficients are integers. This is an explicit product formula of the same kind as the root-product definition of a cyclotomic polynomial: the orbit is computed in a specified finite residue set with all relations already evaluated. No unknown splitting group enters (IS.6).</p>
+<h3 id="is-graph-identities">Determinants, subdivisions, and pendant trees</h3>
+<p>For completeness, Bass’s determinant identity follows directly from the oriented-edge matrices. Let \(S,T\) be the vertex-by-oriented-edge incidence matrices for initial and terminal vertices, and let \(P\) reverse orientations. Then \(B_G=T^{\mathsf T}S-P\), \(P^2=I\), \(ST^{\mathsf T}=A_G\), and \(SPT^{\mathsf T}=D_G\), where \(A_G\) is the adjacency matrix and \(D_G\) is the degree matrix, with a loop counted twice in the degree. If \(v=|V(G)|\) and \(m=|E(G)|\), Sylvester’s determinant identity gives <span class="named-equation">\[\begin{aligned}
+ I_G(u)
+ &=\det(I+uP)\det\bigl(I-uS(I+uP)^{-1}T^{\mathsf T}\bigr)\\
+ &=(1-u^2)^{m-v}
+       \det\bigl(I-uA_G+u^2(D_G-I)\bigr).
+\end{aligned}
+ \tag{IS.7}\]</span> The calculation takes place in \(\mathbb Q(u)\) and hence is an identity of the resulting polynomials. It is valid for multiple edges and loops under the stated orientation convention.</p>
+<p>Let \(G[\ell]\) replace each edge of \(G\) by a path of \(\ell\ge1\) edges, using new interior vertices for every edge. Then <span class="named-equation">\[H_{G[\ell]}(X)=H_G(X^\ell),\qquad
+ I_{G[\ell]}(u)=I_G(u^\ell).
+ \tag{IS.8}\]</span> To prove this directly, order the subdivided oriented edges according to their position \(1,\ldots,\ell\) along an original oriented edge. At every interior vertex the nonbacktracking transition is forced. The resulting block companion matrix has characteristic polynomial \(\det(X^\ell I-B_G)\), proving the first identity; (IS.1) gives the second. Equivalently, contraction gives a bijection of primitive closed reduced paths and multiplies each length by \(\ell\).</p>
+<p>Attaching a tree with \(t\) edges at one existing vertex changes \(H_G\) to \(X^{2t}H_G\) and leaves \(I_G\) unchanged. One can remove the leaves successively: an oriented edge toward a leaf has no outgoing nonbacktracking transition, and its reverse has no incoming transition after the leaf is removed, so the characteristic determinant acquires two factors of \(X\). Several such trees, or disjoint tree components, give the same rule with \(t\) the total number of added edges. Thus all subsequent classifications include these forest attachments; zero is then an additional fixed root of multiplicity \(2t\).</p>
+<h3 id="is-bipartite">Complete bipartite graphs: all parameters and lengths</h3>
+<p>Let \(a,b\ge2\), \(\ell\ge1\), and put <span class="named-equation">\[G=K_{a,b}[\ell],\qquad A=a-1,\quad B=b-1,\quad n=2\ell.\]</span></p>
+<h4 id="is-theorem-2" class="theorem-heading">Theorem IS.2 (bipartite subdivision classification).</h4>
+<p>The exact Hashimoto polynomial and splitting field are <span class="named-equation">\[H_G(X)=(X^n-1)^{AB}(X^n+A)^B(X^n+B)^A(X^n-AB),
+ \tag{IS.9}\]</span> <span class="named-equation">\[L=\mathbb Q\bigl(\zeta_n,
+           \zeta_{2n}A^{1/n},\zeta_{2n}B^{1/n}\bigr).
+ \tag{IS.10}\]</span> Evaluate Theorem IS.1 with \(N=2n\), \(r=2\), and \((a_1,a_2)=(A,B)\). Denote its group by \(\mathcal G\), and put \(c_u=(u-1)/2\pmod n\) for \(u\in U_{2n}\). The full splitting group is the image of the following simultaneous permutations, with \(j\in\mathbb Z/n\mathbb Z\): <span class="named-equation">\[\begin{array}{c|c|c}
+ \text{block}&\text{root with label }j&\text{image label}\\ \hline
+ X^n-1&\zeta_n^j&uj\\
+ X^n+A&\zeta_n^j\zeta_{2n}A^{1/n}&uj+v_A+c_u\\
+ X^n+B&\zeta_n^j\zeta_{2n}B^{1/n}&uj+v_B+c_u\\
+ X^n-AB&\zeta_n^j(AB)^{1/n}&uj+v_A+v_B
+\end{array}
+ \tag{IS.11}\]</span> The kernel is trivial except when <span class="named-equation">\[\chi_e(1+n)=(-1)^{e_A+e_B}
+       \qquad(e\in\mathcal R).
+ \tag{IS.12}\]</span> When (IS.12) holds, the kernel is the central subgroup of order two generated by \((1+n,n/2,n/2)\). Consequently, with \(\kappa=2\) if (IS.12) holds and \(\kappa=1\) otherwise, <span class="named-equation">\[|\operatorname{Gal}(H_G/\mathbb Q)|
+   =\frac{\varphi(2n)n^2}{\kappa|\mathcal R|}.
+ \tag{IS.13}\]</span> Every irreducible factor is the product (IS.6) over an orbit of (IS.11). The multiplicities of the four blocks are respectively \(AB,B,A,1\). There are precisely two possible overlaps: if \(A=B\), the two negative blocks coincide and their multiplicities add; if \(A=B=1\), the positive block also coincides with the unit block and its multiplicity adds. There are no other overlaps. These rules completely determine the factorization and its arithmetic permutation action at every \(a,b,\ell\).</p>
+<h4 id="is-proof-2">Proof.</h4>
+<p>For \(K_{a,b}\), the vertex determinant in (IS.7) is <span class="named-equation">\[\det\begin{pmatrix}
+ (1+Bu^2)I_a&-uJ_{a,b}\\
+ -uJ_{b,a}&(1+Au^2)I_b
+ \end{pmatrix}.\]</span> Decomposing each vertex space into its constant and sum-zero subspaces reduces this to <span class="named-equation">\[(1+Bu^2)^{a-1}(1+Au^2)^{b-1}
+   \bigl((1+Bu^2)(1+Au^2)-ab u^2\bigr).\]</span> The final factor is \((1-u^2)(1-ABu^2)\). The Bass prefactor has exponent \(ab-a-b\), so the combined exponent of \(1-u^2\) is \(AB\). Reciprocation and (IS.8) prove (IS.9).</p>
+<p>Write \(\xi=\zeta_{2n}\), \(\alpha=A^{1/n}>0\), and \(\beta=B^{1/n}>0\). The unit block supplies \(\zeta_n\), and the negative blocks supply \(\xi\alpha\) and \(\xi\beta\). Their product divided by \(\zeta_n\) is \(\alpha\beta=(AB)^{1/n}\), so the positive block splits in the same field. This proves (IS.10). The ambient field \(E=\mathbb Q(\xi,\alpha,\beta)\) has the explicitly evaluated group of Theorem IS.1. Since <span class="named-equation">\[(\xi\alpha)\longmapsto
+    \xi^u\zeta_n^{v_A}\alpha
+    =\zeta_n^{c_u+v_A}\xi\alpha,\]</span> its action is exactly (IS.11). Restriction from \(E\) to its Galois subfield \(L\) gives the claimed full image.</p>
+<p>An element in the kernel fixes \(\zeta_n\), so \(u\equiv1\pmod n\). As \(n\) is even, the only possibilities modulo \(2n\) are \(u=1\) and \(u=1+n\). For \(u=1\), fixing the chosen negative roots forces \(v_A=v_B=0\). For \(u=1+n\), it forces \(v_A=v_B=n/2\). This candidate belongs to \(\mathcal G\) exactly when (IS.2) reads (IS.12). It has order two and is central: \(1+n\) acts trivially modulo \(n\), while multiplication by any odd \(u\) fixes \(n/2\) modulo \(n\). Formula (IS.13) follows. Finally, the overlap rules follow by comparing the four possible \(n\)th powers of a root, \(1,-A,-B,AB\), and (IS.6) proves the complete factor assertion. \(\square\)</p>
+<h4 id="boundary-and-effective-recipe.">Boundary and effective recipe.</h4>
+<p>If \(a=b=2\), then \(G\) is the cycle of length \(4\ell=2n\), \(H_G=(X^{2n}-1)^2\), and the group is \(U_{2n}\). The theorem gives this exactly: \(\mathcal R=(\mathbb Z/n\mathbb Z)^2\), (IS.12) fails, and (IS.13) is \(\varphi(2n)\). If \(\ell=1\), the splitting field is \(\mathbb Q(\sqrt{-A},\sqrt{-B})\).</p>
+<p>For general inputs, the entire calculation is finite: factor \(A\) and \(B\); enumerate \(\mathcal R\) by valuations and discriminants; solve (IS.2) for each \(u\in U_{2n}\); take the four residue-set orbits in (IS.11); form their products (IS.6); and add the stated multiplicities if blocks coincide. The kernel test (IS.12) gives the exact group order and the simultaneous permutations themselves specify the full group, including any relations between different factors.</p>
+<h3 id="is-theta-bouquet">Theta graphs and bouquets: a one-radical classification</h3>
+<p>Let \(\Theta(k,\ell)\) be the graph formed by \(k\ge2\) internally disjoint paths of length \(\ell\ge1\) between two vertices. Let \(\mathcal B(r,\ell)\) be the graph formed by \(r\ge1\) cycles of length \(\ell\ge1\) with one common vertex and all other vertices distinct. The multigraph convention includes parallel edges at length one in the theta family, and loops or pairs of parallel edges at lengths one or two in the bouquet family.</p>
+<h4 id="is-theorem-3" class="theorem-heading">Theorem IS.3 (theta and bouquet classification).</h4>
+<p>The full polynomials are <span class="named-equation">\[H_{\Theta(k,\ell)}(X)
+   =(X^{2\ell}-(k-1)^2)(X^{2\ell}-1)^{k-1},
+ \tag{IS.14}\]</span> <span class="named-equation">\[H_{\mathcal B(r,\ell)}(X)
+   =(X^\ell-(2r-1))(X^\ell-1)^r(X^\ell+1)^{r-1}.
+ \tag{IS.15}\]</span> For \(k=2\), the polynomial is \((X^{2\ell}-1)^2\) with group \(U_{2\ell}\). For \(r=1\), it is \((X^\ell-1)^2\) with group \(U_\ell\).</p>
+<p>In every remaining case, put \(c=k-1\) or \(c=2r-1\), respectively. Define <span class="named-equation">\[h=\gcd_{p\mid c}v_p(c),\qquad c=b^h,\qquad
+ g=\gcd(\ell,h),\quad d=\ell/g,\quad h'=h/g.
+ \tag{IS.16}\]</span> Here \(b>1\) is an integer that is not a proper power, and \(\gcd(d,h')=1\). Both splitting fields are exactly <span class="named-equation">\[L=\mathbb Q(\zeta_{2\ell},b^{1/d}).
+ \tag{IS.17}\]</span> Let \(D\) be the positive fundamental discriminant of \(\mathbb Q(\sqrt b)\). Put \(\varepsilon=2\) when \(d\) is even and \(D\mid2\ell\), and \(\varepsilon=1\) otherwise. The full group consists of <span class="named-equation">\[(u,v)\in U_{2\ell}\times\mathbb Z/d\mathbb Z,
+ \tag{IS.18}\]</span> with the additional condition <span class="named-equation">\[(-1)^v=\chi_D(u)
+ \tag{IS.19}\]</span> exactly when \(\varepsilon=2\). Its multiplication is \((u,v)(u',v')=(uu',v+uv')\), and its order is <span class="named-equation">\[|\operatorname{Gal}(H_G/\mathbb Q)|
+      =\frac{\varphi(2\ell)d}{\varepsilon}.
+ \tag{IS.20}\]</span> All unit roots have their ordinary cyclotomic action. For the remaining roots the complete label actions are <span class="named-equation">\[\begin{array}{c|c|c}
+ \text{graph}&\text{root with label }j&\text{image label}\\ \hline
+ \mathcal B(r,\ell)&c^{1/\ell}\zeta_\ell^j,\quad j\bmod\ell
+       &uj+gh'v\pmod\ell\\
+ \Theta(k,\ell)&c^{1/\ell}\zeta_{2\ell}^j,\quad j\bmod2\ell
+       &uj+2gh'v\pmod{2\ell}
+\end{array}
+ \tag{IS.21}\]</span> The noncyclotomic irreducible factors are the orbit products for (IS.21), each with multiplicity one. The other factors are explicitly <span class="named-equation">\[\prod_{s\mid2\ell}\Phi_s(X)^{k-1}
+       \quad\text{for }\Theta(k,\ell),
+ \qquad
+ \prod_{s\mid\ell}\Phi_s(X)^r
+ \prod_{\substack{s\mid2\ell\\s\nmid\ell}}\Phi_s(X)^{r-1}
+       \quad\text{for }\mathcal B(r,\ell).
+ \tag{IS.22}\]</span> There is no overlap between cyclotomic and noncyclotomic roots when \(c>1\).</p>
+<h4 id="is-proof-3">Proof.</h4>
+<p>For two vertices connected by \(k\) parallel edges, the nonbacktracking matrix has off-diagonal blocks \(J_k-I_k\) and zero diagonal blocks. Its eigenvalues are \(k-1\) and \(-(k-1)\) once each, and \(1,-1\) each with multiplicity \(k-1\). This and (IS.8) give (IS.14).</p>
+<p>For one vertex with \(r\) loops, the matrix is \(J_{2r}-P\), where \(P\) reverses orientations. The all-one vector has eigenvalue \(2r-1\). On the remaining \(+1\) eigenspace of \(P\), of dimension \(r-1\), the matrix acts by \(-1\); on the \(-1\) eigenspace of \(P\), of dimension \(r\), it acts by \(1\). Subdivision therefore gives (IS.15), including \(r=1\).</p>
+<p>In the nontrivial cases the cyclotomic factors in (IS.14) or (IS.15) supply all \(2\ell\)th roots of unity. The remaining factors supply \(c^{1/\ell}=b^{h'/d}>0\). Choose integers \(s,t\) with \(sh'+td=1\). Then \((b^{h'/d})^s b^t=b^{1/d}\), proving (IS.17).</p>
+<p>Apply Theorem IS.1 to the single radicand \(b\) with radical exponent \(d\) and cyclotomic modulus \(2\ell\). Since the gcd of the prime exponents of \(b\) is one, the only relation for odd \(d\) is zero. For even \(d\), the only possible nonzero relation is \(d/2\), and it occurs exactly when \(D\mid2\ell\). This gives (IS.18)–(IS.20). The relation is genuinely nontrivial because \(b\) is not a square. The actions in (IS.21) follow from \(b^{1/d}\mapsto\zeta_d^v b^{1/d}\) and (IS.16). Formula (IS.6) proves irreducibility of every orbit product, and elementary cyclotomic factorization gives (IS.22). The remaining roots have absolute value \(c^{1/\ell}>1\), so they cannot coincide with unit roots. \(\square\)</p>
+<h3 id="is-examples">Two explicit nonquadratic examples</h3>
+<h4 id="the-graph-k_342.">The graph \(K_{3,4}[2]\).</h4>
+<p>Here \(A=2\), \(B=3\), and \(n=4\). Its complete factorization is <span class="named-equation">\[H_G=(X-1)^6(X+1)^6(X^2+1)^6
+       (X^4+2)^3(X^4+3)^2(X^4-6).\]</span> The three quartics are Eisenstein at \(2\), \(3\), and \(2\), respectively. The field in (IS.10) is \(L=\mathbb Q(i,2^{1/4},3^{1/4})\): if \(\gamma=\zeta_8 2^{1/4}\), then \(\gamma^2=i\sqrt2\), so \(\sqrt2\in L\) and \(\zeta_8=(1+i)/\sqrt2\in L\); this recovers both positive fourth roots. Conversely that displayed field contains \(\zeta_8\) and all the roots. Theorem IS.1 with \(N=n=4\) has no nonzero relation between \(2\) and \(3\), because the candidate quadratic discriminants \(8,12,24\) do not divide \(4\). Thus the group over \(\mathbb Q(i)\) is \(C_4\times C_4\). Complex conjugation fixes the two positive radicals and inverts their rotations, giving <span class="named-equation">\[\operatorname{Gal}(H_G/\mathbb Q)
+      \simeq(C_4\times C_4)\rtimes C_2,
+ \qquad |\operatorname{Gal}|=32,\]</span> where \(C_2\) acts by inversion on both coordinates.</p>
+<h4 id="the-graph-k_554.">The graph \(K_{5,5}[4]\).</h4>
+<p>Here \(A=B=4\) and \(n=8\). The initial product is \((X^8-1)^{16}(X^8+4)^8(X^8-16)\), and its remaining factors are <span class="named-equation">\[X^8+4=(X^4-2X^2+2)(X^4+2X^2+2),\]</span> <span class="named-equation">\[X^8-16=(X^2-2)(X^2+2)(X^2-2X+2)(X^2+2X+2).\]</span> Every displayed factor is irreducible by Eisenstein at \(2\); the unit factor is \(\prod_{s\mid8}\Phi_s(X)^{16}\). The negative quartics have multiplicity eight, and the four nonunit quadratics have multiplicity one. The field is <span class="named-equation">\[L=\mathbb Q\bigl(i,\sqrt2,\sqrt{1+i}\bigr).\]</span> Indeed \((\zeta_{16}4^{1/8})^2=1+i\) and \(\mathbb Q(\zeta_8)=\mathbb Q(i,\sqrt2)\). The congruence recipe gives \(|\mathcal R|=32\), ambient degree \(16\), and \(\kappa=2\), hence \([L:\mathbb Q]=8\). For an explicit verification of these integers, the relation condition is \(e_A+e_B\equiv0\pmod2\); for sum divisible by four the character is trivial, and for sum congruent to two modulo four it is \(\chi_8\). At \(u=9\), both characters are \(1\), so (IS.12) holds. Finally \(L\) is the splitting field of \(X^4-2X^2+2\): its roots are \(\pm\sqrt{1+i},\pm\sqrt{1-i}\), with product of the two chosen square roots \(\sqrt2\). Its group is the transitive group of order eight on these four roots, namely the dihedral group \(D_8\) of order eight. This example shows why the possible order-two kernel in Theorem IS.2 must be retained.</p>
+<h3 id="is-verification-sources">Verification and primary sources</h3>
+<p>The companion exact checker constructs the transition matrices directly from oriented edges and compares their characteristic polynomials with (IS.9), (IS.14), and (IS.15). It compares the orbit sizes given by the congruences with independent rational factorization and checks selected complete splitting degrees by independently computed primitive elements. These finite checks are diagnostics; the uniform proofs above establish the statements for every parameter. The proof’s dependence on earlier literature is as follows.</p>
+<ol>
+<li><p>H. W. Lenstra, <em>Galois Groups of Radical Extensions</em>, Theorem 1.1 and pp. 1–2, <a href="https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf">primary lecture text</a>. This is the classical Kummer-duality background. The finite relation module and all arithmetic compatibility conditions needed here are evaluated and proved in Theorem IS.1.</p></li>
+<li><p>B. Conrad, <em>Quadratic characters associated to quadratic fields</em>, <a href="https://math.stanford.edu/~conrad/248APage/handouts/quadchar.pdf">primary handout</a>, especially Lemma 1.1, the character description in Section 3, and Theorem 3.4 on the minimal cyclotomic field. These give the fundamental-discriminant conductor test used in (IS.5).</p></li>
+<li><p>D. Foata and D. Zeilberger, <em>A combinatorial proof of Bass’s evaluations of the Ihara–Selberg zeta function for graphs</em>, Transactions of the American Mathematical Society <strong>351</strong> (1999), 2257–2274, <a href="https://doi.org/10.1090/S0002-9947-99-02234-5">DOI</a>, <a href="https://arxiv.org/abs/math/9806037">author preprint</a>. Bass’s determinant identity is reproduced directly in (IS.7).</p></li>
+<li><p>Maize Chico, T. W. Mattman, and A. Richards, <em>Ihara zeta functions for some simple graph families</em>, <a href="https://arxiv.org/html/2501.00639v1">arXiv:2501.00639v1</a>, Definitions 1.1–1.2 and Section 6. These provide the graph conventions and predecessor formulas for complete bipartite zeta polynomials. The needed determinant product is derived again above, followed by the complete radical and factor classification after subdivision.</p></li>
+</ol>
+<p>The existing Atlas chapter on complete Ihara factors already treats regular graphs with integral adjacency spectrum, and its final subsection also treats strongly regular graphs. The results here add the three explicit subdivision families and their forest attachments. They do not assert a classification of arbitrary graph spectra or arbitrary-graph Galois groups.</p>

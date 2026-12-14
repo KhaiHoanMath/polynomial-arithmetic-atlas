@@ -1,0 +1,2238 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{microtype,xcolor,fancyhdr,enumitem}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!60!black,citecolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Complete Galois classifications}
+\fancyhead[R]{\small 14 December 2026}
+\fancyfoot[C]{\thepage}
+\setcounter{tocdepth}{2}
+\title{\textbf{Complete Galois classifications\\from partial Atlas entries}\\[8pt]\large Rational shape maps, saturated Krawtchouk families,\\dyadic Daubechies polynomials and Ihara subdivisions}
+\author{Khai-Hoan Nguyen-Dang}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give complete factorization and Galois-group determinations in several
+unbounded scopes arising from the Polynomial Arithmetic Atlas.
+A permutation-index genus criterion preserves full powered wreath groups
+under every rational shape substitution in Laguerre, Jacobi and generalized
+Bessel families. A weighted-trace obstruction removes the square and cube
+gaps for saturated Krawtchouk polynomials; together with the preceding
+strict-cutoff theorem, it completes the fixed-cutoff coordinate-power
+family. We determine the symmetric groups of all dyadic-degree Daubechies
+polynomials and the full signed groups of their reciprocal filters.
+Finally, explicit radical relations give every irreducible factor and the
+entire arithmetic action for three unbounded classes of subdivided Ihara
+polynomials. Every assertion has its parameter domain and base field
+stated. Broader unresolved families retain their separate scope.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Results and scope}
+The source snapshot is the Polynomial Arithmetic Atlas at commit
+\href{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas/commit/684a27f6a021f1de66c8d5445e5537216de23592}{\texttt{684a27f}}.
+Its Galois ``Partial'' filter contains 114 scoped records; 49 of these
+already have proved irreducibility or factorization in their stated scope.
+This manuscript supplies complete results for the following families.
+It does not claim to resolve all 114 encompassing records.
+
+\begin{longtable}{@{}p{0.23\linewidth}p{0.71\linewidth}@{}}
+\toprule
+Family & Complete scope and group \\
+\midrule
+\endhead
+Laguerre & $L_n^{R(t)}(B+cX^d)$ for every $n\ge6$, $d\ge1$, $B\ge0$,
+$c\ne0$, and every nonconstant rational $R$. The geometric group is
+$C_d\wr S_n$ and the arithmetic constants are exactly cyclotomic.\\
+Jacobi & $P_n^{(\alpha,R(t))}(1-2cX^d)$ for $n\ge4$ and
+$\alpha\notin\{-1,-2,\ldots,2-2n\}$. Singular endpoint parameters have
+the stated exact monomial factor and an irreducible moving factor.\\
+Generalized Bessel & Every nonzero fixed scale, every $n\ge6$, every
+input power, and every rational shape map; full wreath group.\\
+Krawtchouk & Every saturated cutoff $N=n$, every complex shift and
+both powers. The exact group is a wreath group with one explicit
+rotation-sum congruence. Combined with the prior strict-cutoff theorem,
+this determines the original $N\ge n\ge1$ coordinate-power row.\\
+Daubechies & Every degree $n=2^a$: $S_n$ on $D_n$ and $C_2\wr S_n$
+on the reciprocal filter. Together with the audited odd-prime-power
+theorem, $D_n$ has group $S_n$ in every prime-power degree.\\
+Ihara--Hashimoto & Every uniform subdivision of $K_{a,b}$, every
+equal-length theta graph, and every bouquet of equal-length cycles.
+All irreducible factors, multiplicities and arithmetic actions are explicit.\\
+\bottomrule
+\end{longtable}
+
+The genus argument is compared explicitly with Hajir--Wong's earlier
+Laguerre work. The Krawtchouk completion uses and credits the preceding
+Atlas strict-cutoff theorem. The Daubechies argument uses published
+irreducibility and Jones's classification-dependent primitive-cycle
+theorem. The graph results are deductions from classical determinant,
+cyclotomic and Kummer theory. No historical-priority assertion is needed
+for any catalogue status change.
+
+The file accompanying this manuscript records the initial 114 partial
+scopes and the precise additional scopes treated here. The related
+Krawtchouk record was formerly ``Not determined'' and is now completely
+classified. Each proof section is readable independently; its displayed
+equation tags and theorem numbers are local to that section.
+
+\clearpage
+
+\section{Rational shape substitutions and full wreath
+groups}\label{rational-shape-theorem}
+
+\subsection{Complete statements}\label{rational-shape-statements}
+
+Write \(W_{d,n}=C_d^n\rtimes S_n\), acting on
+\(\{1,\ldots,n\}\times\mathbb Z/d\mathbb Z\) by independent rotations
+inside \(n\) blocks and arbitrary permutations of the blocks. The
+variable in each rational function below is an indeterminate.
+
+\textbf{Theorem A (Laguerre).} Let \(n\ge6\), \(d\ge1\),
+\(c\in\mathbb C^\times\), \(B\in\mathbb R_{\ge0}\) and
+\(R(t)\in\mathbb C(t)\setminus\mathbb C\). Then \[L_n^{R(t)}(B+cX^d)\]
+is irreducible of degree \(nd\) over \(\mathbb C(t)\), with Galois group
+\(W_{d,n}\). There is no condition on the degree or branch values of
+\(R\).
+
+\textbf{Theorem B (Jacobi).} Fix \(n\ge4\) and
+\[\alpha\in\mathbb C\setminus\{-1,-2,\ldots,2-2n\}.\] For every
+\(d\ge1\), \(c\ne0\), and nonconstant \(R(t)\in\mathbb C(t)\),
+\[P_n^{(\alpha,R(t))}(1-2cX^d)\] is irreducible of degree \(nd\) and has
+group \(W_{d,n}\) over \(\mathbb C(t)\). The excluded set is a
+sufficient uniform restriction, not a claim that every excluded shape
+has a smaller group.
+
+\textbf{Theorem C (generalized Bessel).} Define
+\[y_n(Y;a,b)=\sum_{k=0}^n\binom nk(n+a-1)_k(Y/b)^k.\] For \(n\ge6\),
+\(d\ge1\), fixed \(b,c\ne0\), and every nonconstant
+\(R(t)\in\mathbb C(t)\), the polynomial \(y_n(cX^d;R(t),b)\) is
+irreducible of degree \(nd\) and has group \(W_{d,n}\).
+
+For each theorem, over any subfield \(k\subseteq\mathbb C\) containing
+every fixed parameter and every coefficient of \(R(t)\), the exact field
+of constants in the splitting field over \(k(t)\) is \(k(\zeta_d)\). The
+entire arithmetic action is \[
+(i,h)\longmapsto(\sigma(i),uh+v_i),\quad
+v\in(\mathbb Z/d\mathbb Z)^n,\quad \sigma\in S_n,\quad
+u\in\operatorname{Gal}(k(\zeta_d)/k).
+\] The last Galois group is embedded in
+\((\mathbb Z/d\mathbb Z)^\times\) by its action on \(\zeta_d\). When all
+the fixed data are rational, over \(\mathbb Q(t)\) the group is
+\(C_d^n\rtimes(S_n\times(\mathbb Z/d\mathbb Z)^\times)\), of order
+\(d^n n!\varphi(d)\).
+
+\subsection{A genus criterion using two generating
+collections}\label{colored-cycle-genus}
+
+For a permutation \(g\) of \(N\) objects, let
+\(\operatorname{ind}(g)=N-\#\{\text{cycles of }g\}\), counting fixed
+points.
+
+\textbf{Index lemma.} If \(g_1,\ldots,g_s\) generate a transitive group
+on \(N\) objects, then \(\sum_i\operatorname{ind}(g_i)\ge N-1\).
+
+\textbf{Proof.} Write each nontrivial cycle of each \(g_i\) as a product
+of one fewer transpositions than its length. The graph formed by these
+transpositions is connected, since every component is invariant under
+the generated group. It has at least \(N-1\) edges. Indices are
+invariant under conjugacy, so representatives of different conjugacy
+classes may be independently chosen when applying this bound.
+\(\square\)
+
+Let \(e_i\) denote rotation by one in block \(i\). A \emph{pure colored
+\(j\)-cycle} has block permutation a \(j\)-cycle, total rotation one
+around that cycle, and zero rotation on every inactive block. It acts on
+all \(nd\) objects as a single \(jd\)-cycle. For \(d=1,j=1\), this is
+the identity.
+
+\textbf{Genus theorem.} Let \(L/\mathbb C(z)\) be \(W_{d,n}\)-Galois,
+with \(n\ge6\). Suppose one of the following holds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At \(n\) distinct points there are inertia generators in the pure
+  colored \(j\)-cycle classes, \(1\le j\le n\). The \(j=1\) point can be
+  unramified when \(d=1\).
+\item
+  At distinct points there are inertia generators with block
+  permutations \(j\)-cycles, \(2\le j\le n\). At three further distinct
+  points there are pure rotations of a single block, each of order
+  \(d\). For \(d=1\) these points may be unramified.
+\end{enumerate}
+
+Every intermediate field properly containing \(\mathbb C(z)\) then has
+genus at least one. Every nonconstant rational base change \(z=R(t)\)
+preserves the full group \(W_{d,n}\).
+
+\textbf{Proof in case 1.} Two pure colored representatives of lengths
+\(n,n-1\) can be chosen as
+\[a=(e_1,(1\ 2\ \cdots\ n)),\qquad b=(e_1,(1\ 2\ \cdots\ n-1)).\] Their
+block permutations generate \(S_n\): their quotient is a transposition,
+and its conjugates connect the \(n\) points. The pure rotations \(a^n\)
+and \(b^{n-1}\) have indicator vectors of all points and of the first
+\(n-1\) points, respectively. Their difference is \(e_n\). Conjugation
+by lifts of block permutations gives all \(e_i\). Thus these two
+elements generate \(W_{d,n}\).
+
+A disjoint collection has lengths \(n-2,3,2\), with block permutations
+\[(1\ 2\ \cdots\ n-2),\quad(n-2\ n-1\ n),\quad(1\ 2).\] The first and
+last generate \(S_{n-2}\); conjugating a transposition involving \(n-2\)
+by the middle cycle joins the two remaining points. Powers of the
+colored 2-cycle and 3-cycle give indicators of a 2-subset and a
+3-subset. Block conjugations give all such indicators; subtracting
+nested indicators gives \(e_i\). This second collection also generates
+\(W_{d,n}\).
+
+For a proper subgroup \(H<W_{d,n}\) put \(N=[W_{d,n}:H]>1\). Applying
+the index lemma twice in the coset action gives ramification
+contribution at least \(2(N-1)\). For \(n\ge7\), the unused classes of
+lengths 1 and 4 normally generate \(W_{d,n}\): one supplies all
+rotations, and the other has odd projection, whose normal closure in
+\(S_n\) is \(S_n\). They cannot both act trivially on a nontrivial coset
+action, so their additional index is at least one.
+
+For \(n=6\), the prescribed block signs multiply to
+\((-1)^{0+1+2+3+4+5}=-1\). The product-one relation for all branch
+cycles forces an additional inertia generator with odd block projection.
+Together with the unused length-one class it normally generates
+\(W_{d,n}\) and contributes at least one additional index.
+Riemann--Hurwitz gives
+\[2g-2=-2N+\sum\operatorname{ind}(g)\ge-2N+2(N-1)+1=-1.\] Since \(2g-2\)
+is even, \(g\ge1\).
+
+\textbf{Proof in case 2.} Add one private rotation to the lengths
+\(n,n-1\), and another to the lengths \(n-2,3,2\). Choose
+representatives of their block permutations as above. Each collection
+projects onto \(S_n\) and contains a pure unit rotation, so generates
+\(W_{d,n}\), regardless of the rotations on its other elements. The
+third private rotation, together with the unused length-four inertia for
+\(n\ge7\), or the additional odd inertia forced by the sign relation for
+\(n=6\), gives the last positive contribution. The same calculation
+applies.
+
+Finally embed \(\mathbb C(z)\) in \(\mathbb C(t)\) by \(z=R(t)\). By
+Lüroth's theorem, \(L\cap\mathbb C(t)\) is rational. The genus result
+forces it to equal \(\mathbb C(z)\). Since \(L/\mathbb C(z)\) is Galois,
+the extensions are linearly disjoint and the group is preserved.
+\(\square\)
+
+\subsection{Laguerre ramification and nonnegative
+shifts}\label{laguerre-rational-proof}
+
+Use
+\[L_n^\alpha(Y)=\sum_{k=0}^n\binom{n+\alpha}{n-k}\frac{(-Y)^k}{k!}.\] At
+\(\alpha=-j\), \(1\le j\le n\), coefficient comparison gives
+\[L_n^{-j}(Y)=(-Y)^j\frac{(n-j)!}{n!}L_{n-j}^{j}(Y).\] The residual has
+simple nonzero roots: its constant term is nonzero and its equation
+\(Yf''+(j+1-Y)f'+(n-j)f=0\) excludes a repeated nonzero root by
+ordinary-point uniqueness. The constant coefficient
+\(\binom{n+\alpha}{n}\) has a simple zero at \(\alpha=-j\). The local
+Newton polygon has a segment of length \(j\), giving \(j\) roots of
+order \(1/j\) in \(\alpha+j\); the other roots are simple and nonzero.
+
+For \(B=0\), substitution \(Y=cX^d\) gives one pure \(jd\)-cycle, with
+all other roots unramified. The block group contains an \(n\)-cycle, an
+\((n-1)\)-cycle and a transposition. It is transitive, then doubly
+transitive, and hence is \(S_n\). The private \(d\)-cycle at \(j=1\) and
+its conjugates give all rotations. The seed group is \(W_{d,n}\) and
+genus case 1 applies.
+
+For \(B>0\), the monic Charlier polynomial
+\[C_n(x;B)=\sum_{k=0}^n\binom nk(-B)^{n-k}x^{\underline k}\] satisfies
+\(n!L_n^\alpha(B)=C_n(\alpha+n;B)\) and has \(n\) distinct positive
+roots. To justify the latter directly, its generating function
+\[e^{-Bu}(1+u)^x=\sum_{n\ge0}C_n(x;B)u^n/n!\] and the Poisson weights
+give
+\[\sum_{x\ge0}e^{-B}\frac{B^x}{x!}C_m(x;B)C_n(x;B)=\delta_{mn}n!B^n.\]
+Indeed the expectation of the product of the two generating functions is
+\(e^{Buv}\). The sign-change proof of the orthogonal-polynomial zero
+theorem gives \(n\) simple roots in \((0,\infty)\); the value at zero is
+nonzero.
+
+The Laguerre differential equation excludes multiple nonzero roots. Its
+finite branch values are therefore among \(\alpha=-2,-3,\ldots,-n\). A
+zero of \(C_n(\alpha+n;B)\) is private unless \(\alpha=-j\),
+\(2\le j\le n-1\). These nonprivate possibilities correspond to integer
+Charlier roots \(x=1,\ldots,n-2\). There are no two adjacent such roots:
+the difference equation \[B C_n(x+1;B)+xC_n(x-1;B)-(x+B-n)C_n(x;B)=0\]
+would propagate an adjacent pair down to zero, contradicting
+\(C_n(0;B)=(-B)^n\). Hence there are at most \(\lceil(n-2)/2\rceil\)
+nonprivate zeros, and at least \(\lfloor n/2\rfloor+1\ge4\) private
+ones.
+
+At a private zero, \(Y=B\) crosses simply. Substituting \(Y=B+cX^d\)
+gives a pure one-block rotation of order \(d\). At \(\alpha=-j\) the
+block projection remains a \(j\)-cycle. If a residual root equals \(B\),
+rotations on inactive blocks do not change this projection. The block
+group is \(S_n\) and a private rotation gives the full seed \(W_{d,n}\).
+Choose three private points and apply genus case 2. This proves A.
+
+\subsection{Jacobi pole clusters and the singular endpoint
+factor}\label{jacobi-rational-proof}
+
+Put \(A=\alpha+1\). Then \[D_n(T,Y)={}_2F_1(-n,T;A;Y),\qquad
+P_n^{(\alpha,\beta)}(1-2Y)=\frac{(A)_n}{n!}D_n(n+A+\beta,Y).\] Our
+assumption is \(A\notin\{0,-1,\ldots,3-2n\}\), so every denominator is
+nonzero. At \(T=-k\), \(0\le k<n\), the degree is \(k\), the constant
+term is one, and \[Y(1-Y)f''+[A+(n+k-1)Y]f'-nkf=0.\] There are no
+repeated roots away from \(0,1\), and zero is not a root. A root of
+multiplicity \(r\ge2\) at one would force \(r=A+n+k\). Since
+\(2\le r\le k\), this gives
+\[A\in\{2-n-k,\ldots,-n\}\subseteq\{3-2n,\ldots,-n\},\] contrary to the
+hypothesis. Every finite root is simple and nonzero.
+
+The leading coefficient has a simple parameter zero and all coefficients
+above degree \(k\) vanish. The reversed Newton polygon gives \(n-k\)
+roots of order \(-1/(n-k)\). After \(Y=cX^d\), inertia is one
+\((n-k)d\)-cycle, fixing the other roots. Its natural total color is
+\(-1\); the inverse inertia generator has color \(+1\). The block cycles
+of lengths \(n,n-1,2\) and the length-one rotation give the full seed
+\(W_{d,n}\). Genus case 1 proves B for \(n\ge6\).
+
+\textbf{The endpoint branch cycles and degrees four and five.}
+Reflection of the singular identity gives, for \(2\le j\le n\),
+\[P_n^{(\alpha,-j)}(x)=\frac{(n-j)!}{n!}(\alpha+n-j+1)_j
+\left(\frac{x+1}{2}\right)^jP_{n-j}^{(\alpha,j)}(x).\] Under the stated
+exclusion on \(\alpha\), the scalar, the residual leading coefficient,
+and both residual endpoint values are nonzero. The differential equation
+excludes repeated roots away from the endpoints. Moreover,
+\[P_n^{(\alpha,\beta)}(-1)=(-1)^n\binom{n+\beta}{n}\] has a simple
+parameter zero at \(\beta=-j\). Thus there is precisely one \(j\)-root
+cluster at \(Y=1\). The coordinate map \(Y=cX^d\) is étale above 1, so
+this inertia is an uncolored block \(j\)-cycle: its total color is zero
+and it fixes the inactive roots. These endpoint branch values are
+distinct from all the pole-cluster values, since an equality would force
+\[\alpha=j-n-1-k\in\{-1,-2,\ldots,2-2n\},\qquad 0\le k<n.\]
+
+When \(n=4\), the colored pole cycles of lengths 4 and 3 generate
+\(W_{d,4}\). A second disjoint collection consists of the uncolored
+endpoint cycles of lengths 4 and 3, together with the pole rotation of
+length 1; it also generates \(W_{d,4}\). The unused colored pole 2-cycle
+and uncolored endpoint 2-cycle jointly normally generate the group:
+choose their conjugates with the same block transposition; their
+quotient is a unit rotation. Normal conjugates give every rotation, and
+the transpositions generate \(S_4\).
+
+When \(n=5\), use the colored pole cycles of lengths 5 and 4 as the
+first collection. For the second use the colored pole cycles of lengths
+3 and 2, together with the uncolored endpoint 2-cycle. Their block
+permutations may be chosen as \((1\ 2\ 3),(3\ 4),(4\ 5)\), which
+generate \(S_5\). Powers of the two colored cycles supply indicators of
+a 3-subset and a 2-subset; conjugation and subtraction supply every unit
+rotation. The unused pole rotation and endpoint 4-cycle jointly normally
+generate \(W_{d,5}\).
+
+In each degree the two disjoint collections contribute at least
+\(2(N-1)\) to every nontrivial coset action of degree \(N\), and the
+unused normal generators contribute at least one. Hence \(2g-2\ge-1\)
+and \(g\ge1\), exactly as in the shared criterion. Lüroth's theorem
+completes B for \(n=4,5\). This also applies when \(d=1\), for which the
+pure rotation is the identity.
+
+The Jacobi threshold four is sharp uniformly. For \(n=3\), \(\alpha=0\),
+the discriminant in \(Y\) of \(P_3^{(0,\beta)}(1-2Y)\) is
+\[\frac32(\beta+2)(\beta+3)^2(\beta+4)^2(\beta+5).\] For
+\(R(t)=-2+9/(2t^2-3)\) its squareclass becomes
+\[\frac32(R+2)(R+5)=\left(\frac{9t}{2t^2-3}\right)^2.\] In fact the
+group is exactly \(A_3\). The rational map has degree two, and
+\[t^2=\frac{3(\beta+5)}{2(\beta+2)}\] identifies \(\mathbb Q(t)\) with
+the discriminant quadratic subfield of the seed \(S_3\) extension over
+\(\mathbb Q(\beta)\). The seed group is \(S_3\) by the pole cycles of
+lengths 3 and 2. Base change to its discriminant field gives \(A_3\)
+over both \(\mathbb Q(t)\) and \(\mathbb C(t)\).
+
+For \(1\le s\le n\) the exact singular identity is
+\[P_n^{(-s,\beta)}(x)=\frac{(n-s)!}{n!}(\beta+n-s+1)_s
+\left(\frac{x-1}{2}\right)^sP_{n-s}^{(s,\beta)}(x).\] Thus, for
+\(m=n-s\ge4\),
+\[P_n^{(-s,R(t))}(1-2cX^d)=\lambda(t)X^{ds}P_m^{(s,R(t))}(1-2cX^d),\]
+where \(\lambda(t)=(-c)^s(m!/n!)(R(t)+m+1)_s\ne0\). The moving factor is
+irreducible of degree \(md\) with group \(W_{d,m}\) and the stated
+arithmetic action; zero has multiplicity \(ds\). If \(m=0\) the
+polynomial is a scalar times \(X^{nd}\) and its group is trivial.
+Arbitrary rational shapes in residual degrees \(1\le m\le3\) are outside
+this statement.
+
+\subsection{Generalized Bessel transfer and
+constants}\label{bessel-rational-proof}
+
+Coefficient comparison gives
+\[y_n(Y;a,b)=(-1)^nn!(Y/b)^nL_n^{1-2n-a}(b/Y).\] At \(Y=cX^d\),
+reversing \(X\) identifies its roots and splitting field with those of
+\(L_n^{1-2n-R(t)}((b/c)X^d)\). This proves C.
+
+For the arithmetic claim, write the roots as \(\beta_i\zeta_d^h\).
+Ratios in a block exhibit \(\zeta_d\). Each arithmetic automorphism has
+the common multiplier \(u\), a block permutation and a rotation in every
+block, giving upper bound \(d^n n![k(\zeta_d):k]\). The geometric degree
+is \(d^n n!\) and the exhibited constants give the reverse inequality.
+The bound is attained and there are no further constants.
+
+\subsection{The degree threshold and
+attribution}\label{rational-shape-boundary}
+
+The Laguerre and Bessel threshold cannot be lowered uniformly to five.
+The discriminant has square class \(15(\alpha+2)(\alpha+4)\) over
+\(\mathbb Q(\alpha)\). For \[R(t)=-2+\frac{30}{t^2-15},\] this becomes
+\(\bigl(30t/(t^2-15)\bigr)^2\). The group of \(L_5^{R(t)}\) is therefore
+contained in \(A_5\), and is not \(S_5\).
+
+Hajir--Wong (2006), Lemma 14 and Proposition 5(a), already imply the
+unpowered arbitrary rational Laguerre substitution statement by Lüroth's
+theorem. They are an explicit antecedent of the genus method. The proof
+here supplies a direct permutation-index argument, the powered wreath
+action and exact constants, and the stated Jacobi and Bessel transfers.
+No historical priority claim is made.
+
+The classical normalizations, differential equations, Charlier weight
+and difference equation are recorded in NIST DLMF §§18.5, 18.8, 18.19,
+18.20 and 18.22. The accompanying exact computations check identities
+and finite group instances; the all-degree proof is the argument above.
+
+\subsubsection{Sources}\label{sources}
+
+\begin{itemize}
+\tightlist
+\item
+  F. Hajir and S. Wong, \emph{Specializations of one-parameter families
+  of polynomials}, Annales de l'Institut Fourier \textbf{56} (2006),
+  1127--1163,
+  \href{https://doi.org/10.5802/aif.2208}{doi:10.5802/aif.2208}.
+\item
+  NIST Digital Library of Mathematical Functions,
+  \href{https://dlmf.nist.gov/18.5}{§18.5},
+  \href{https://dlmf.nist.gov/18.8}{§18.8},
+  \href{https://dlmf.nist.gov/18.19}{§18.19},
+  \href{https://dlmf.nist.gov/18.20}{§18.20},
+  \href{https://dlmf.nist.gov/18.22}{§18.22}.
+\end{itemize}
+
+\clearpage
+
+\section{Saturated Krawtchouk polynomials: every shift and both
+powers}\label{saturated-krawtchouk-polynomials-every-shift-and-both-powers}
+
+Research proof, 14 December 2026. This note removes every interior-grid
+restriction in the existing saturated-cutoff theorem. Its new ingredient
+excludes square and cube radical \textbf{twists}, without assuming
+squarefreeness of the spectral discriminant or claiming to exclude every
+isolated square or cube fiber.
+
+\subsection{1. Normalization and complete
+theorem}\label{saturated-krawtchouk-all-shifts-theorem}
+
+For \(n\ge1\), write \[
+ Q_n(Y,p)=n!\sum_{k=0}^{n}\frac{(-p)^{n-k}}{k!}Y^{\underline k},
+ \qquad Y^{\underline k}=Y(Y-1)\cdots(Y-k+1).
+ \tag{1.1}
+\] This is \(Q_{n,-n}\) in the Atlas monic Meixner normalization. It
+equals \((-n)_np^nK_n(Y;p,n)\). The conventional finite hypergeometric
+definition is Koekoek--Swarttouw (1998), §1.10.
+
+Fix \(n\ge2\), \(d,b\ge1\), \(A,D\in\mathbb C^\times\), and \[
+ p(t)=Dt^b\quad\text{or}\quad p(t)=\frac{Dt^b}{Dt^b-1}.
+ \tag{1.2}
+\]
+
+\textbf{Theorem 1.} For every \(B\in\mathbb C\), \[
+ F(X,t)=Q_n(AX^d+B,p(t))
+ \tag{1.3}
+\] is irreducible of degree \(nd\) over \(\mathbb C(t)\). Parameter-only
+denominators may be cleared.
+
+If \(B\notin\{0,1,\ldots,n\}\), the geometric group is \(C_d\wr S_n\).
+Over any coefficient field \(k\subseteq\mathbb C\) containing \(A,B,D\),
+the exact constant field is \(k(\zeta_d)\). Every arithmetic
+permutation, and every permitted one, is \[
+ (i,h)\longmapsto(\sigma(i),u h+v_i),\qquad
+ \sigma\in S_n,\quad v\in(\mathbb Z/d)^n,
+ \quad \zeta_d\longmapsto\zeta_d^u
+      \in\operatorname{Gal}(k(\zeta_d)/k).
+ \tag{1.4}
+\]
+
+For \(B=j\in\{0,\ldots,n\}\), define:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Parameter convention & \(J\) & \(\kappa\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(p=Dt^b\) & \(\gcd(d,j,b(n-j))\) & \(n!(-1)^jD^{n-j}/A^n\) \\
+\(p=Dt^b/(Dt^b-1)\) & \(\gcd(d,n,b(n-j))\) & \(n!D^{n-j}/A^n\) \\
+\end{longtable}
+
+The geometric group is precisely \[
+ G_J=\{(v,\sigma)\in(\mathbb Z/d)^n\rtimes S_n:
+              \textstyle\sum_i v_i\equiv0\pmod J\},
+ \qquad |G_J|=\frac{d^n n!}{J}.
+ \tag{1.5}
+\] Choose \(\eta^J=\kappa\) and put \(K=k(\zeta_d,\eta)\). This is the
+entire arithmetic constant field. On the roots indexed by
+\(\{1,\ldots,n\}\times\mathbb Z/d\), the arithmetic group consists of
+all \[
+ (i,h)\longmapsto(\sigma(i),u h+v_i),\qquad
+ \zeta_J^{\sum_i v_i}=\frac{\tau(\eta)}{\eta},\qquad
+ \tau(\zeta_d)=\zeta_d^u,\quad
+ \tau\in\operatorname{Gal}(K/k),\quad \sigma\in S_n.
+ \tag{1.6}
+\] Its order is \([K:k]d^nn!/J\).
+
+The index-one case is separate: \(Q_1=Y-p\). In the native convention,
+and in the direct convention when \(B\ne0\), it is geometrically
+irreducible with group \(C_d\). In the direct convention with \(B=0\),
+it has \(\gcd(d,b)\) geometric binomial factors. No all-shift
+irreducibility claim is made for \(n=1\).
+
+\subsection{2. The geometric input}\label{the-geometric-input}
+
+We first prove the all-degree seed statement, including the simple
+transposition branch: \[
+ \operatorname{Gal}(Q_n/\mathbb C(p))=S_n
+ \quad(n\ge2).
+ \tag{2.1}
+\] This specializes the existing all-cutoff argument, but the details
+needed here are reproduced.
+
+The geometry is direct. Regarding \(Q_n\) as a polynomial in \(p\) over
+\(\mathbb C[Y]\), Eisenstein at \(Y=0\) proves irreducibility: its
+leading coefficient is \((-1)^nn!\), all other coefficients are
+divisible by \(Y\), and its constant coefficient has valuation one.
+
+The parameter differential equation is \[
+ p(1-p)Q_{pp}+[1+Y-n+(n-2)p]Q_p+nQ=0.
+ \tag{2.2}
+\] For fixed \(Y\), simultaneous \(Q=Q_p=0\) at \(p\notin\{0,1\}\) would
+imply, by uniqueness at an ordinary point, that the polynomial in \(p\)
+is identically zero. Its leading coefficient rules this out. The
+endpoint fibers are \[
+ Q_n(Y,0)=Y^{\underline n},\qquad
+ Q_n(Y,1)=(Y-n)_n,
+ \tag{2.3}
+\] both simple in \(Y\). The highest homogeneous form is \[
+ (-1)^nn!p^n E_n(-Y/p),\qquad
+ E_n(z)=\sum_{k=0}^n\frac{z^k}{k!}.
+ \tag{2.4}
+\] The roots of \(E_n\) are nonzero and simple: \(E_n(0)=1\),
+\(E_n'=E_{n-1}\), and \(E_n-E_{n-1}=z^n/n!\).
+
+Consequently the projective plane curve \(C:Q_n(Y,p)=0\) is smooth of
+degree \(n\). It has \(n\) distinct transverse points at infinity; both
+\(Y\) and \(p\) have a simple pole at each. The map to the \(p\)-line is
+unramified at \(0,1,\infty\).
+
+For every \(0\le j\le n\), the binomial theorem gives \[
+ Q_n(j,p)=(-1)^nn!p^{n-j}(p-1)^j.
+ \tag{2.5}
+\] At the split fiber \(p=0\), exactly one branch has \(Y-j=0\), of
+order \(n-j\), if \(j<n\). At \(p=1\), exactly one does, of order \(j\),
+if \(j>0\). All other branches have unit shifted values.
+
+\textbf{Bounded-poles lemma.} A function on \(C\) regular on the affine
+part and with poles of order at most \(s\) at every infinity point has a
+polynomial representative of total degree at most \(s\).
+
+\textbf{Proof.} Smoothness makes the affine coordinate ring normal, so
+an affine-regular function belongs to that ring. Choose a polynomial
+representative of least total degree \(e\). If \(e>s\), its highest
+homogeneous binary form vanishes at all \(n\) infinity points. This is
+impossible when \(e<n\). Otherwise that form is divisible by the
+squarefree top form of \(Q_n\); subtracting an appropriate polynomial
+multiple of \(Q_n\) lowers the degree, again a contradiction.
+\(\square\)
+
+\subsubsection{2.1. Double transitivity from an orbital
+sum}\label{double-transitivity-from-an-orbital-sum}
+
+Let \(E/\mathbb C(p)\) be the seed splitting field and \(G\) its
+transitive group. If \(H\) fixes one root \(Y\), then
+\(E^H=\mathbb C(C)\). Take a nonempty \(H\)-orbit \(\Omega\) on the
+remaining roots. Its sum \(w\) is affine-regular and has pole order at
+most one at every infinity point: every seed root is finite at every
+finite parameter, and has an unramified Laurent expansion with pole
+order one at infinity. The bounded-poles lemma gives \[
+ w=aY+bp+c.
+ \tag{2.6}
+\] Transporting \(\Omega\) by \(G\) gives an orbital incidence matrix
+\(M\), with entries zero or one, zero diagonal, and equal positive row
+and column sums \(|\Omega|\). For the root column vector \(\mathbf y\),
+\[
+ M\mathbf y=a\mathbf y+(bp+c)\mathbf1.
+ \tag{2.7}
+\] Label the analytic roots at zero by \(y_i(0)=i\), \(0\le i<n\).
+Equation (2.5) and the simple fiber give \(y_i(p)=i+O(p^{n-i})\). The
+coefficient of \(Y^{n-1}\) in (1.1) gives \(\sum_i y_i=n(n-1)/2+np\).
+Thus only \(y_{n-1}'(0)\) is nonzero, and it equals \(n\).
+Differentiating (2.7) says that every off-diagonal entry of column
+\(n-1\) of \(M\) equals \(b/n\). They cannot all be zero because the
+column sum is positive, so they are all one. Therefore \(|\Omega|=n-1\),
+proving double transitivity.
+
+\subsubsection{2.2. A fiber with exactly one double
+root}\label{a-fiber-with-exactly-one-double-root}
+
+Put \(p=-q\), \(q>0\), and \[
+ R(Y,q)=Q_n(Y,-q)
+ =n!\sum_{j=0}^n\frac{q^{n-j}}{j!}Y^{\underline j}.
+ \tag{2.8}
+\] At every nonnegative integer \(k\), \(R(k,q)>0\). Its parameter
+equation is \[
+ q(1+q)R_{qq}+[Y-n+1-(n-2)q]R_q-nR=0.
+ \tag{2.9}
+\] For \(Y\in(j,j+1)\), \(0\le j\le n-2\), with \(j\) of parity opposite
+to \(n\), the value \(W(Y)=Y^{\underline n}\) is positive. At that fixed
+\(Y\), \(R(Y,0)>0\) and its leading coefficient in \(q\) is positive.
+Equation (2.9) excludes two distinct positive zeros: between consecutive
+zeros, a positive maximum or negative minimum has second derivative of
+the opposite sign to its value, whereas (2.9) at a stationary point
+gives \(R_{qq}=nR/[q(1+q)]\). Uniqueness excludes a multiple positive
+zero. Consequently \[
+ R(Y,q)>0
+ \quad\text{on every such forbidden interval, for }q>0.
+ \tag{2.10}
+\]
+
+On \(I=(n-2,n-1)\), \(W(Y)<0\). Set \[
+ \mathcal H(Y,q)=\frac{R(Y,q)-W(Y)}{-W(Y)}
+ =\sum_{j=0}^{n-1}
+ \frac{n!q^{n-j}/j!}
+ {(n-1-Y)\prod_{s=j}^{n-2}(Y-s)}.
+ \tag{2.11}
+\] Each summand is positive and has strictly positive second logarithmic
+derivative in \(Y\): \[
+ \frac1{(n-1-Y)^2}
+ +\sum_{s=j}^{n-2}\frac1{(Y-s)^2}>0.
+\] The logarithm of a positive sum has second derivative equal to the
+weighted average of these derivatives plus a nonnegative variance. Thus
+\(\mathcal H\) is strictly logarithmically convex. It tends to infinity
+at both endpoints and has a unique minimum. That minimum varies
+continuously and strictly increasingly with \(q\), tends to zero as
+\(q\downarrow0\), and tends to infinity because \(\mathcal H(Y,q)>nq\).
+There is a unique \(q_*\) at which its minimum equals one. At the
+minimizer \(z_*\), \[
+ R=R_Y=0,\qquad R_{YY}>0,\qquad R_q>0,\qquad 0<q_*<1/n.
+ \tag{2.12}
+\] Thus \(z_*\in I\) is an exact double root with local ramification
+index two.
+
+To exclude every other collision in that fiber, use (5.2) below. If
+\(z=y+2\) is a root in an allowed interval above the lowest allowed
+interval, then \(0<y<n-3\), and evaluation at \(y+1\) gives \[
+ -(1+q_*)(y+1)R(y,q_*)
+ =[n-y-1-q_*(2y+2-n)]R(y+1,q_*).
+ \tag{2.13}
+\] The final factor is positive by (2.10). The bracket is positive. If
+\(2y+2-n\le0\), this is immediate. Otherwise it is strictly larger than
+\(2-(n-4)/n>0\), using \(y<n-3\) and \(q_*<1/n\). Hence \(R(y,q_*)<0\),
+while the values at the two neighboring integers are positive. This
+gives two distinct roots in the next lower allowed interval. Iteration
+from \(z_*\) accounts for \(n\) roots counted with multiplicity when
+\(n\) is even. When \(n\) is odd it accounts for \(n-1\); the final root
+is negative because \(R(0,q_*)>0\) and \(R\) is monic of odd degree.
+Thus the double root is the sole multiple root. For \(n=2,3\) the same
+count needs no downward step.
+
+Local inertia is a transposition. A doubly transitive group is
+primitive, and a primitive group containing a transposition is \(S_n\):
+the graph formed by conjugate transpositions has components giving a
+block system, so it is connected, and its edge transpositions generate
+\(S_n\). This proves (2.1) and the simple-branch assertion.
+
+\subsection{3. Elementary trace tools}\label{elementary-trace-tools}
+
+\textbf{Lemma 3.1.} If \(M\ge1\), \(\ell\) is prime, and
+\(\epsilon_k\in\mu_\ell\), then \[
+ \sum_{k=1}^{M}\epsilon_k k^{1/\ell}\ne0,
+ \tag{3.1}
+\] where the positive real radicals are chosen.
+
+\textbf{Proof.} For \(M=1\), this is immediate. For \(M\ge2\),
+Bertrand's postulate supplies a prime \(q\) with \(M/2<q\le M\). No
+other integer in \(1,\ldots,M\) is divisible by \(q\). In
+\(\mathbb Q(\zeta_\ell)\), the valuation of \(q\) at a prime above \(q\)
+equals \(1\) if \(q\ne\ell\), and equals \(\ell-1\) if \(q=\ell\). It is
+therefore nonzero modulo \(\ell\), whereas all the other integers have
+valuation zero. The Kummer class of \(q\) is independent of the classes
+of the other integers. Thus, in the radical compositum, a Kummer
+automorphism fixes all their radicals and multiplies \(q^{1/\ell}\) by
+\(\zeta_\ell\). Subtracting a putative zero sum from its image leaves a
+nonzero single term. \(\square\)
+
+\textbf{Lemma 3.2.} If each \(c_k\), \(1\le k\le M\), is a sum of either
+one or two third roots of unity, then \[
+ \sum_{k=1}^{M}c_k k^{2/3}\ne0.
+ \tag{3.2}
+\]
+
+\textbf{Proof.} A sum of one or two third roots of unity is nonzero.
+This handles \(M=1\). Otherwise use the Bertrand prime \(q\) from Lemma
+3.1. The Kummer automorphism sends \(q^{2/3}\) to \(\zeta_3^2q^{2/3}\),
+fixing the other terms, and produces the contradiction
+\((\zeta_3^2-1)c_qq^{2/3}=0\). \(\square\)
+
+\textbf{Lemma 3.3.} In a finite complex function-field extension
+\(F/\mathbb C(p)\), if a function \(v\) satisfies
+\(\operatorname{ord}_Pv>-e_P\) at every point above a finite \(p=c\),
+where \(e_P\) is the ramification index, then
+\(\operatorname{Tr}_{F/\mathbb C(p)}v\) is regular at \(c\).
+
+\textbf{Proof.} In the completed local field choose \(z\) with
+\(p-c=z^{e_P}\). Local trace retains only Laurent exponents divisible by
+\(e_P\). No negative such exponent is strictly greater than \(-e_P\).
+Sum the local traces above \(c\). \(\square\)
+
+\subsection{4. The new square and cube
+obstruction}\label{the-new-square-and-cube-obstruction}
+
+Fix \(1\le j\le n-1\), and let \(F=\mathbb C(C)\).
+
+\textbf{Theorem 4.1.} There is no identity \[
+ Y-j=h(p)w^\ell,\qquad
+ h\in\mathbb C(p)^\times,\quad w\in F,
+ \tag{4.1}
+\] for \(\ell=2\) or \(3\).
+
+\textbf{Normalization.} Modulo \(\ell\)th powers in \(\mathbb C(p)\),
+arrange that \(h\) is monic and polynomial, and that all its root
+multiplicities lie in \(\{1,\ldots,\ell-1\}\). A constant is absorbed
+into \(w\). Unit branches over \(0,1\) imply \(h(0)h(1)\ne0\). The two
+private orders in (2.5) then imply \[
+ \ell\mid j,\qquad \ell\mid n-j.
+ \tag{4.2}
+\] Thus \(n\ge4\) in the square case and \(n\ge6\) in the cube case.
+Writing \(k=\deg h\), the infinity orders give \[
+ \operatorname{ord}_\infty w=\frac{k-1}{\ell}
+ \quad\text{at each infinity point}.
+ \tag{4.3}
+\] In particular \(k\equiv1\pmod\ell\), hence \(k\ge1\).
+
+\textbf{Squares.} Here \(h\) is squarefree. At a root \(c\) of \(h\),
+equation (2.5) shows that \(Y-j\) is a unit at every point above \(c\).
+Hence \(\operatorname{ord}_P w=-e_P/2>-e_P\). At all other finite points
+\(w\) is regular. Lemma 3.3 shows that
+\(T=\operatorname{Tr}_{F/\mathbb C(p)}w\) is polynomial. If \(k\ge3\),
+then \(w\) vanishes at every infinity point by (4.3), so \(T=0\).
+
+At \(p=0\), however, \(Y\) takes the values \(0,\ldots,n-1\). Up to a
+common nonzero scalar, \[
+ T(0)=
+ \sum_{r=1}^{n-1-j}\epsilon_r\sqrt r
+ +i\sum_{s=1}^{j}\delta_s\sqrt s,
+ \qquad \epsilon_r,\delta_s\in\{1,-1\}.
+ \tag{4.4}
+\] The second sum is real and nonzero by Lemma 3.1; the first is real
+(and may be empty). Thus \(T(0)\ne0\), a contradiction. Consequently
+\(k=1\).
+
+Now \(z=hw\) has no affine poles and has poles of order at most one at
+infinity. The bounded-poles lemma makes it linear in \(Y,p\). But \[
+ z^2=(Y-j)h(p)
+ \tag{4.5}
+\] would then be a nonzero polynomial equation of total degree at most
+two on the irreducible plane curve of degree \(n\ge4\). It is nonzero
+because the two distinct linear factors on the right have odd
+multiplicity, so the right side is not a square polynomial. This is
+impossible.
+
+\textbf{Cubes.} Write \[
+ h=H_1(p)H_2(p)^2,\qquad
+ a=\deg H_1,\quad c=\deg H_2,
+ \tag{4.6}
+\] where \(H_1,H_2\) are monic, squarefree, coprime, and neither
+vanishes at \(0,1\). Put \(v=H_2w^2\). At a root of \(H_1\), its order
+is \(-2e_P/3>-e_P\); at a root of \(H_2\), its order is \(-e_P/3>-e_P\).
+Elsewhere it is affine-regular. Thus \(T=\operatorname{Tr}v\) is
+polynomial.
+
+Its order at each infinity point is \[
+ \operatorname{ord}_\infty v=\frac{2a+c-2}{3}.
+ \tag{4.7}
+\] Because \(a+2c=k\equiv1\pmod3\), the nonnegative integer \(2a+c\) is
+congruent to \(2\pmod3\), and hence is at least two. If it is at least
+five, \(T=0\).
+
+At \(p=0\), up to a common nonzero scalar, \[
+ T(0)=
+ \sum_{r=1}^{n-1-j}\epsilon_r r^{2/3}
+ +\sum_{s=1}^{j}\delta_s s^{2/3},
+ \qquad\epsilon_r,\delta_s\in\mu_3.
+ \tag{4.8}
+\] The negative values of \(Y-j\) introduce no minus sign after \(w\) is
+squared: one may use their real negative cube roots. Put
+\(M=\max(j,n-1-j)\). Every integer \(1,\ldots,M\) occurs once or twice,
+so Lemma 3.2 implies \(T(0)\ne0\). Therefore \(2a+c=2\).
+
+The possibilities are \((a,c)=(1,0)\) and \((0,2)\). In the first,
+\(z=H_1w\); in the second, \(z=H_2w\). In each case \(z\) has no affine
+poles and pole order at most one at infinity, so it is linear.
+Respectively, \[
+ z^3=(Y-j)H_1^2
+ \quad\text{or}\quad
+ z^3=(Y-j)H_2.
+ \tag{4.9}
+\] Both give a nonzero polynomial equation of total degree at most three
+on an irreducible curve of degree \(n\ge6\). The factor \(Y-j\) has
+exponent one on the right, so neither difference is the zero polynomial.
+This contradiction excludes cubes and proves the theorem. \(\square\)
+
+\subsection{5. From twists to all prime ratio
+obstructions}\label{from-twists-to-all-prime-ratio-obstructions}
+
+Let \(E/\mathbb C(p)\) be the \(S_n\) seed splitting field, with roots
+\(y_1,\ldots,y_n\). The ratio-descent lemma in the retained saturated
+appendix, Lemmas 3.1--3.2, states that if every ratio
+\((y_i-j)/(y_h-j)\) is an \(\ell\)th power in \(E\), then \[
+ Y-j=h(p)w^\ell
+ \quad\text{in }\mathbb C(C).
+ \tag{5.1}
+\]
+
+Here is the descent argument, including the quadratic character
+adjustment.
+
+Choose \(z_i^\ell=u_i=y_i-j\) with \(z_i/z_1\in E\), and put
+\(M=E(z_1)\). The extension \(M/\mathbb C(p)\) is Galois. Its kernel
+over \(E\) is either trivial or the common scalar group \(\mu_\ell\),
+which is central. For odd \(\ell\), scale lifts of adjacent
+transpositions to be involutions. Their disjoint commutators and
+adjacent-product cubes are central and inverted by an involution, hence
+trivial. The Coxeter relations therefore give a complement \(S_n\). Its
+point stabilizer \(S_{n-1}\) acts on \(z_1\) through a character into
+\(\mu_\ell\), necessarily trivial. If the scalar kernel is nontrivial,
+choose a nonzero scalar-character eigenvector \(v\) in \(M^{S_n}\); the
+corresponding character projector is nonzero by linear independence of
+field automorphisms. Then \(v^\ell=h\in\mathbb C(p)\), and \(z_1/v\) is
+fixed by the scalar kernel and the point stabilizer. If the scalar
+kernel is trivial, take \(v=1\). This proves (5.1) for odd \(\ell\).
+
+For \(\ell=2\), every transposition lift has square one: it fixes a
+block, on whose radical its central square acts trivially. When
+\(n\ge5\), two disjoint transpositions share a fixed block, so their
+central commutator is one. At \(n=3\) there is no disjoint relation. At
+\(n=4\), use the simple transposition branch constructed in §2.2. All
+radicands there are units by (2.5); their square roots are unramified
+over the local seed field, and the inertia lift fixes radicals in the
+two inactive blocks. Every transposition lift is conjugate to this one,
+possibly times the common sign, so its signs on its two inactive blocks
+agree. Evaluating on those blocks shows that disjoint lifts commute. In
+every case, signs of the adjacent lifts can be adjusted successively
+along the Coxeter chain so that all adjacent-product cubes equal one.
+This preserves squares and disjoint commutators and supplies a
+complement \(S_n\).
+
+Let \[
+ \delta=\prod_{i<h}(y_i-y_h),\qquad
+ \Delta=\delta^2\in\mathbb C(p)^\times.
+ \tag{5.1a}
+\] The point-stabilizer character on \(z_1\) is trivial or sign. Choose
+\(\epsilon\in\{0,1\}\) accordingly. Since \(\delta\) transforms by sign,
+\(z_1'=z_1/\delta^\epsilon\) is fixed by the complement's point
+stabilizer. If \(M=E\), it already lies in the root field and
+\(u_1=\Delta^\epsilon(z_1')^2\). Otherwise the complement's fixed field
+\(M^{S_n}\) is quadratic over \(\mathbb C(p)\). If \(\kappa\) is the
+central involution, choose \(a\) with \(\kappa(a)\ne a\) in that
+quadratic field and set \(v=a-\kappa(a)\). Then \(v\ne0\),
+\(\kappa(v)=-v\), and \(v^2=h_0\in\mathbb C(p)^\times\). The element \[
+ w=z_1'/v
+\] is fixed by both the scalar kernel and the complement's point
+stabilizer, hence belongs to the root field. It satisfies \[
+ u_1=\Delta^\epsilon h_0 w^2.
+ \tag{5.1b}
+\] This is the required quadratic descent. The Vandermonde factor
+explicitly removes the only possible stabilizer-character obstruction.
+
+If one ratio is an \(\ell\)th power, double transitivity makes all
+ratios \(\ell\)th powers. The private endpoint orders first force
+\(\ell\mid\gcd(n,j)\). In particular the low-degree cases not needed by
+the preceding descent arguments never occur. Theorem 4.1 excludes
+\(\ell=2,3\).
+
+For \(\ell\ge5\), the existing argument is short. A normalized twist has
+\(\deg h\equiv1\pmod\ell\), so \(h\) has a zero \(c\notin\{0,1\}\) of
+multiplicity nonzero modulo \(\ell\). Every \(Y-j\) is a unit above
+\(c\). Equation (5.1) forces every ramification index there to be
+divisible by \(\ell\), so \(Q_n(Y,c)\) is a perfect \(\ell\)th power.
+
+The exact difference equation \[
+ p(n-Y)Q(Y+1)+(1-p)YQ(Y-1)
+ +[n(1-p)-(1-2p)Y]Q(Y)=0
+ \tag{5.2}
+\] rules this out. There are no adjacent roots: take a maximal finite
+string of adjacent roots; the left endpoint in (5.2) would be zero,
+contradicting (2.5). If every root is multiple, there are no roots at
+distance two either. Evaluating (5.2) and its \(Y\)-derivative at their
+midpoint forces both the linear coefficient in brackets and its
+derivative to vanish; when the derivative vanishes, \(p=1/2\), and that
+coefficient is the nonzero constant \(n/2\).
+
+If \(Q=R^\ell\), the three summands in (5.2) are therefore pairwise
+coprime; the additional linear factors cannot create a common zero
+because \(Q(1)\) and \(Q(n-1)\) are nonzero. Writing \(r=\deg R\),
+Mason--Stothers gives \[
+ n+1\le3r+2,\qquad(\ell-3)r\le1,
+ \tag{5.3}
+\] impossible for \(\ell\ge5\). For completeness, the inequality follows
+from the nonzero Wronskian of two coprime summands: the product of all
+root factors with their multiplicities diminished by one divides that
+Wronskian, whose degree is at most the sum of the two degrees minus one.
+
+Thus, for every interior grid shift and every degree, \textbf{no ratio
+of two distinct shifted roots is an \(\ell\)th power for any prime
+\(\ell\)}.
+
+\subsection{6. Exact norm relations and both parameter
+powers}\label{exact-norm-relations-and-both-parameter-powers}
+
+Put \(u_i=(y_i-j)/A\), choose \(\beta_i^d=u_i\), and let \[
+ U=\prod_i u_i=\frac{n!}{A^n}p^{n-j}(p-1)^j,\qquad
+ h_0=\gcd(d,n,j).
+ \tag{6.1}
+\] Every Kummer relation \(\prod_i u_i^{e_i}\in E^{\times d}\) is
+diagonal. Otherwise subtract its conjugate under a transposition. This
+makes a nontrivial power of \(u_i/u_h\) a \(d\)th power. A prime whose
+valuation in that exponent is smaller than its valuation in \(d\),
+followed by Bezout, makes the ratio itself an \(\ell\)th power, contrary
+to §5.
+
+A diagonal exponent \(e\) is a relation exactly when \(d\mid e(n-j)\)
+and \(d\mid ej\). Necessity follows from the unramified endpoint
+valuations; sufficiency follows from the explicit norm (6.1), since
+constants have all roots in \(\mathbb C\). There are \(h_0\) such
+relations. Kummer duality gives radical degree \(d^n/h_0\), and the
+symmetric product relation identifies the full group over
+\(\mathbb C(p)\) as \(G_{h_0}\).
+
+Let \(Z=\prod_i\beta_i\), \(d_0=d/h_0\), \(a_0=(n-j)/h_0\),
+\(c_0=j/h_0\). The field fixed by the total-rotation kernel is \[
+ M=\mathbb C(p)(Z),\qquad
+ Z^{d_0}=C p^{a_0}(p-1)^{c_0},\qquad C^{h_0}=n!/A^n.
+ \tag{6.2}
+\] Here \(\gcd(d_0,a_0,c_0)=1\).
+
+Let \(H\) be the normal closure of all finite inertia away from \(0,1\).
+Since (6.2) is unramified there, \(H\) lies in the total-rotation
+kernel. Its projection to \(S_n\) is onto because the seed is unramified
+at \(0,1,\infty\). For \(n\ge3\), commute an element of \(H\) projecting
+to \((ih)\) with the rotation \(e_i-e_k\), where \(k\notin\{i,h\}\).
+This produces \(e_i-e_h\). Such rotations generate the augmentation
+subgroup, so \(H\) is the entire total-rotation kernel. At \(n=2,j=1\),
+\(h_0=1\), and the same argument uses the unrestricted rotation \(e_i\).
+
+The cyclic parameter covers are unramified away from their two endpoint
+branch values. Their intersection with the full splitting field
+consequently lies in \(M\). For \(e\mid d_0\), the unique degree-\(e\)
+subfield of \(M\) lies in the direct power cover precisely when
+\(e\mid c_0\) and \(e\mid b\). Indeed, unramifiedness at \(p=1\) forces
+the first condition; then \(\gcd(e,a_0)=1\), so the field is
+\(\mathbb C(p)(p^{1/e})\), giving the second condition. Thus \[
+ I=\gcd(d_0,c_0,b)
+   =\frac{\gcd(d,j,b(n-j))}{h_0}.
+ \tag{6.3}
+\] For the native convention put \(c=p/(p-1)\); the norm in (6.2)
+becomes \(C c^{a_0}/(c-1)^{a_0+c_0}\). The analogous conditions are
+\(e\mid a_0+c_0\) and \(e\mid b\), so \[
+ I=\gcd(d_0,a_0+c_0,b)
+   =\frac{\gcd(d,n,b(n-j))}{h_0}.
+ \tag{6.4}
+\] Both displayed gcd identities can also be checked prime by prime.
+
+The geometric order after pullback is \(d^nn!/(h_0I)=d^nn!/J\). The
+transformed norm is \(U=\kappa R_0(t)^J\), where \[
+ R_0(t)=
+ \begin{cases}
+ t^{b(n-j)/J}(1-Dt^b)^{j/J},&p=Dt^b,\\[2pt]
+ t^{b(n-j)/J}/(Dt^b-1)^{n/J},&p=Dt^b/(Dt^b-1).
+ \end{cases}
+ \tag{6.5}
+\] Every exponent is an integer. After choosing phases,
+\(Z^{d/J}=\eta R_0(t)\). This bounds the group by \(G_J\), and the
+computed order attains that bound. The augmentation rotations act
+transitively within any specified block, while \(S_n\) is transitive on
+the blocks. Thus \(G_J\) is transitive, proving irreducibility.
+
+Arithmetically, ratios of roots in a block contain \(\zeta_d\), and the
+normalized product contains \(\eta\). Every arithmetic permutation has
+the semilinear form (1.6). Its upper bound is \([K:k]d^nn!/J\), and the
+contained constants together with the geometric degree attain the bound.
+Thus there are no further constants and every permitted arithmetic
+permutation occurs.
+
+The preceding argument proves every interior grid case. Sections 7 and 8
+supply the nongrid and endpoint cases with independent details,
+completing the theorem.
+
+\subsection{7. Every nongrid shift}\label{every-nongrid-shift}
+
+Fix \(B\notin\{0,\ldots,n\}\). The polynomial \(N_B(p)=Q_n(B,p)\) has
+degree \(n\), has no zero at \(0,1\), and is squarefree by the
+ordinary-point uniqueness argument for (2.2).
+
+\subsubsection{\texorpdfstring{7.1. Ratio obstructions for
+\(n\ge5\)}{7.1. Ratio obstructions for n\textbackslash ge5}}\label{ratio-obstructions-for-nge5}
+
+Suppose that one ratio \((y_i-B)/(y_h-B)\) is an \(\ell\)th power in
+\(E\). Double transitivity and the descent argument in §5 give \[
+ Y-B=h(p)w^\ell
+ \quad\text{in }\mathbb C(C).
+ \tag{7.1}
+\] At a zero \(c\) of \(N_B\), the unique point \(P\) with \(Y=B\) has
+\(Q_p(B,c)\ne0\). Thus \(Y-B\) is a local parameter there. If \(e=e_P\)
+and \(d_c=\operatorname{ord}_c h\), then \(ed_c\equiv1\pmod\ell\). At
+every other point over \(c\), \(Y-B\) is a unit, so its ramification
+index is divisible by \(\ell\). Summing indices gives
+\(e\equiv n\not\equiv0\pmod\ell\), and \(d_c\equiv n^{-1}\pmod\ell\). At
+every other finite parameter, a multiplicity of \(h\) nonzero modulo
+\(\ell\) would force all ramification indices to be divisible by
+\(\ell\), contrary to \(\ell\nmid n\). Hence \[
+ h=N_B^k\quad\text{modulo }\mathbb C(p)^{\times\ell},
+ \qquad kn\equiv1\pmod\ell.
+ \tag{7.2}
+\]
+
+Write \(n=\ell m+r\), \(1\le r<\ell\). Since \(kr\equiv1\pmod\ell\),
+(7.1) gives an element \(S\) satisfying \[
+ S^\ell=\frac{N_B(p)}{(Y-B)^r}.
+ \tag{7.3}
+\] At the point \(P\) above, \(e\equiv r\pmod\ell\) and \(e\ge r\), so
+\(S\) has nonnegative order. It is regular at every other affine point,
+and has pole order \(m\) at every infinity point. The bounded-poles
+lemma gives a polynomial representative of degree at most \(m\).
+Therefore \(N_B-(Y-B)^rS^\ell\), of degree at most \(n\), is a constant
+multiple of \(Q_n\). Evaluating at \(Y=B\) shows that the multiple is
+one: \[
+ Q_n(Y,p)=N_B(p)-(Y-B)^rS(Y,p)^\ell.
+ \tag{7.4}
+\] The coefficient of \(p^{n-1}\) in \(Q_{n,Y}(B,p)\) is
+\((-1)^{n-1}n!\ne0\). Thus \(r=1\). At \(p=0\), (7.4) gives \[
+ W(Y)-W(B)=-(Y-B)S(Y,0)^\ell,\qquad
+ W(Y)=Y^{\underline n}.
+ \tag{7.5}
+\] Every root of \(W'\) is simple, by Rolle's theorem and its degree.
+The degree of \(S(Y,0)\) is exactly \((n-1)/\ell\ge1\). A root of this
+polynomial would have multiplicity at least \(\ell-1\) in \(W'\), and at
+least \(\ell\) if it were \(B\). Hence \(\ell\ge3\) is impossible. If
+\(\ell=2\), then \(n\) is odd and \(S(Y,0)\) is squarefree, avoids
+\(B\), and has at least two roots because \(n\ge5\).
+
+The critical values of \(W\) in odd degree are pairwise distinct. Its
+reflection about \((n-1)/2\) changes its sign. Each interval between
+successive integer roots contains exactly one critical point. On
+consecutive intervals to the right of the center, \[
+ \left|\frac{W(x+1)}{W(x)}\right|
+ =\frac{x+1}{n-1-x}>1.
+ \tag{7.6}
+\] Thus their absolute extremal values strictly increase outwards;
+reflected pairs have equal absolute values and opposite signs. This
+proves the assertion on critical values. Equation (7.5) would give at
+least two critical points with the same value \(W(B)\), a contradiction.
+All ratio obstructions are excluded.
+
+\subsubsection{7.2. The diagonal norm
+obstruction}\label{the-diagonal-norm-obstruction}
+
+As in §6, all Kummer relations are diagonal. A nontrivial diagonal
+relation makes some prime radical of the squarefree polynomial \(N_B\)
+belong to \(E\). Because a cyclic quotient of \(S_n\) has order at most
+two, the only possibility is the quadratic sign subfield: \[
+ N_B/\Delta_n\in\mathbb C(p)^{\times2},
+ \qquad \Delta_n=\operatorname{disc}_YQ_n.
+ \tag{7.7}
+\] The infinity valuation of \(\Delta_n\) is \(-n(n-1)\), which is even,
+whereas that of \(N_B\) is \(-n\). Thus odd \(n\) is impossible.
+
+For even \(n\), the reflection \(Q_n(Y,p)=(-1)^nQ_n(n-Y,1-p)\) gives
+\(\Delta_n(1-p)=\Delta_n(p)\). Equation (7.7) would imply that
+\(N_B(p)/N_B(1-p)\) is a square. Both numerator and denominator are
+squarefree, so their zero sets coincide; since their leading
+coefficients agree, they are equal. Their \(p^{n-1}\) coefficients are
+\(-n!B\) and \(n!(B-n)\), respectively. Equality forces \(B=n/2\), an
+excluded grid shift. Thus there is no diagonal relation, and the full
+radical kernel is \(C_d^n\).
+
+\subsubsection{7.3. Exact small-degree private-place
+certificates}\label{exact-small-degree-private-place-certificates}
+
+For \(n=2,3,4\), a short exact computation supplies a private simple
+zero directly. Put \[
+ x=p-\tfrac12,\qquad z=B-\tfrac n2,\qquad u=z^2,
+\] and let \(R_n(x,z)\) be the remainder of \(\Delta_n(p)\) on division
+by \(Q_n(B,p)\), expressed in \(x,z\). The divisor has nonzero constant
+leading coefficient in \(p\), so these are polynomial identities with no
+specialization denominators.
+
+For \(n=2\), the coefficients of \(x,1\) are \(-4z,\,2z^2+1\), which
+never vanish together.
+
+For \(n=3\), the coefficients of \(x^2,x\) are \[
+ -\frac94(8u^2-38u+25),\qquad
+ -\frac{27}4z(4u-1).
+ \tag{7.8}
+\] At \(z=0\), the first parenthesis is \(25\); at \(u=1/4\), it is
+\(16\). They never vanish together.
+
+For \(n=4\), the coefficients of \(x^3,x^2\) are \[
+ -\frac{64}3zP(u),\qquad 32T(u),
+ \tag{7.9}
+\] where \[
+\begin{aligned}
+ P(u)&=63u^4-486u^3+1107u^2-362u-784,\\
+ T(u)&=27u^5-189u^4+344u^3+115u^2-451u-66.
+\end{aligned}
+\] If \(z=0\), then \(T(0)=-66\ne0\). The following explicit integer
+identity excludes a common root of \(P,T\): \[
+ A_4(u)P(u)+B_4(u)T(u)=101089503441872,
+ \tag{7.10}
+\] with \[
+\begin{aligned}
+ A_4(u)={}&57577426641u^4-15005091969u^3\\
+         &-343145189726u^2-602870375283u-222354244739,\\
+ B_4(u)={}&-134347328829u^3+130974258996u^2\\
+         &+798410260431u+1109639764144.
+\end{aligned}
+\] Expansion verifies (7.10) coefficient by coefficient. Equivalently,
+\[\operatorname{Res}_u(P,T)=32752999115166528\ne0\]. The adjacent exact
+verifier independently reconstructs these remainders from (1.1) and
+checks this integer Bézout identity.
+
+Thus \(R_n\) is never the zero polynomial. Because \(N_B\) is
+squarefree, at least one of its roots \(c\) is not a zero of
+\(\Delta_n\). The seed fiber at \(c\) is simple and \(N_B'(c)\ne0\).
+Consequently exactly one shifted root \(y_i-B\) has valuation one at a
+seed place above \(c\), while the others are units. Conjugation by
+\(S_n\) supplies each singleton valuation vector, excluding every
+nontrivial Kummer relation. Hence the full radical kernel is \(C_d^n\)
+in these degrees too.
+
+\subsubsection{7.4. Parameter powers and arithmetic
+constants}\label{parameter-powers-and-arithmetic-constants}
+
+The entire radical splitting field is unramified at \(p=0\), where all
+roots are distinct and all shifted roots are nonzero. Every nontrivial
+subextension of either cyclic parameter cover in (1.2) ramifies there.
+Thus both covers preserve the full wreath group. Transitivity proves
+irreducibility. The contained \(\zeta_d\) and the full geometric group
+attain the unrestricted arithmetic semilinear upper bound, giving exact
+constants \(k(\zeta_d)\) and (1.4).
+
+\subsection{8. Endpoint shifts}\label{endpoint-shifts}
+
+For \(n\ge3\), a trace argument excludes every prime ratio obstruction
+at \(j=0\); reflection then gives \(j=n\). Suppose that \(Y=h(p)w^\ell\)
+in the root field, with \(h\) normalized as before. The only affine zero
+of \(Y\) is at \(p=0\), of order \(n\), while the other zero-fiber
+branches are units. Thus \(h(0)\ne0\) and \(\ell\mid n\). At infinity,
+\(k=\deg h\equiv1\pmod\ell\). At each root of \(h\) of multiplicity
+\(s<\ell\), the order of \(w\) is \(-se_P/\ell>-e_P\). Hence
+\(\operatorname{Tr}w\) is polynomial. If \(k\ge\ell+1\), it vanishes at
+infinity, but its value at zero is, up to a nonzero scalar,
+\(\sum_{r=1}^{n-1}\epsilon_r r^{1/\ell}\ne0\) by Lemma 3.1. Therefore
+\(k=1\).
+
+Now \(z=hw\) is affine-regular and has poles of order at most one at
+infinity, so it is linear. The equation \[
+ z^\ell=Yh^{\ell-1}
+ \tag{8.1}
+\] has degree at most \(\ell\) and is nonzero. Since \(\ell\mid n\), it
+contradicts irreducibility unless \(\ell=n\). In that remaining case
+\(n\ge3\). Homogenize the three linear forms \(z,h,Y\). If they are
+dependent, their degree-\(n\) equation is a binary homogeneous form and
+splits over \(\mathbb C\), contradicting irreducibility. If independent,
+the point \(z=h=0\) is singular for (8.1), contradicting smoothness.
+Thus no such twist exists. Ratio descent applies because the endpoint
+norm is nonzero at the simple seed branch. For \(n\ge3\), all the
+arguments of §6 now apply to \(j=0,n\) as well, with precisely the
+displayed table.
+
+For \(n=2\), put \(s=\sqrt2\) and \[
+ D_0(z)=sz^2-2z+s,\qquad
+ p=\frac z{D_0(z)},\qquad
+ \frac{y_1}{A}=\frac{sz^2}{AD_0(z)},\quad
+ \frac{y_2}{A}=\frac{s}{AD_0(z)}.
+ \tag{8.2}
+\] The seed field is \(\mathbb C(z)\), and \(D_0\) has distinct nonzero
+roots. Valuations at \(z=0,\infty\), and at a zero of \(D_0\) show that
+a relation with exponents \(e_1,e_2\) modulo \(d\) requires \[
+ 2e_1\equiv2e_2\equiv e_1+e_2\equiv0\pmod d.
+ \tag{8.3}
+\] These are exactly the zero vector when \(d\) is odd, and zero
+together with \((d/2,d/2)\) when \(d\) is even. The norm proves the
+latter relation. Thus the base group is \(G_{\gcd(d,2)}\).
+
+Under \(p=Dt^b\), the two radicands in (8.2) are, up to constants,
+\(t^bz\) and \(t^b/z\). The classes of \(t,z\) are independent modulo
+\(d\)th powers in \(\mathbb C(z,t)\). To see this, at a root of \(D_0\),
+the extension \(t^b=z/(DD_0(z))\) is totally ramified of degree \(b\);
+there \(t\) has order \(-1\) and \(z\) is a unit. A relation
+\(t^c z^f\in\mathbb C(z,t)^{\times d}\) therefore first forces
+\(d\mid c\). If \(z^f\) becomes a \(d\)th power, the cyclic extension
+\(\mathbb C(z)(\sqrt[d]{z^f})\) is contained in \(\mathbb C(z,t)\). It
+is unramified at that pole because \(z\) is a unit and the residue field
+is \(\mathbb C\); every nontrivial subextension of
+\(\mathbb C(z,t)/\mathbb C(z)\) ramifies there. Hence the extension is
+trivial, and valuation at \(z=0\) gives \(d\mid f\).
+
+The relation module after the direct power is consequently \[
+ e_1-e_2\equiv0,\qquad b(e_1+e_2)\equiv0\pmod d,
+ \tag{8.4}
+\] the diagonal module of order \(J=\gcd(d,2b)\). At \(B=0\), the full
+base radical field is unramified at \(p=1\), so the native cyclic cover
+preserves it and gives \(J=\gcd(d,2)\). Reflection gives \(B=2\); its
+full radical field is unramified at \(p=0\), so both parameter
+conventions preserve \(J=\gcd(d,2)\). These are exactly the endpoint
+table in Theorem 1. The product-norm and arithmetic arguments in §6 give
+all constants and root actions.
+
+This completes the proof of every case of Theorem 1.
+
+\subsection{9. Completion of the existing fixed-cutoff coordinate-power
+family}\label{fixed-cutoff-coordinate-powers-complete}
+
+The original Atlas row \emph{Krawtchouk at fixed cutoff under both
+coordinate powers} has exactly the domain \[
+ N\ge n\ge1,\quad N,n\in\mathbb Z,\quad
+ K_n(AX^d+B;t^b,N),\quad A\ne0,\ B\in\mathbb C,\ d,b\ge1,
+ \tag{9.1}
+\] over \(\mathbb C(t)\). It does not include \(n>N\) or a singular
+cutoff. The following table covers that entire row; the harmless
+multiplier \(D\ne0\) is included for completeness.
+
+Write \[
+ Q_{n,-N}(Y,p)=
+ \sum_{k=0}^n\binom nkY^{\underline k}(-N+k)_{n-k}p^{n-k},
+ \quad C_{N,n}=\frac{N!}{(N-n)!},
+ \quad p=Dt^b.
+ \tag{9.2}
+\] The notation \((a)_r\) denotes the rising factorial. This differs
+from \(K_n(Y;p,N)\) by the nonzero parameter scalar \((-N)_np^n\).
+
+\textbf{Existing strict-cutoff input.} For \(N>n\ge2\), the all-shift
+theorem and exact constants were already proved in the Atlas source
+\emph{complex-meixner-krawtchouk.html}, Theorems 1.2 and 8.1, credited
+there to Khai-Hoan Nguyen-Dang's supplied rounds 3--4 proofs (13
+December 2026). Their hypotheses have been checked against (9.1). We
+reproduce their direct-parameter table, then combine it with Theorem 1:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Degree/cutoff
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Shift
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Geometric group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\kappa\) for exact constants
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(N>n\ge2\) & \(B=0\) & \(G_{\gcd(d,bn)}\) & \(C_{N,n}D^n/A^n\) \\
+\(N>n\ge2\) & \(B=N\) & \(G_{\gcd(d,n)}\) & \((-1)^nC_{N,n}/A^n\) \\
+\(N>n\ge2\) & \(B\ne0,N\) & \(C_d\wr S_n\) & No extra radical
+constant \\
+\(N=n\ge2\) & \(B=j\in\{0,\ldots,n\}\) & \(G_{\gcd(d,j,b(n-j))}\) &
+\(n!(-1)^jD^{n-j}/A^n\) \\
+\(N=n\ge2\) & \(B\notin\{0,\ldots,n\}\) & \(C_d\wr S_n\) & No extra
+radical constant \\
+\end{longtable}
+
+For each \(G_J\) row, exact constants are \(k(\zeta_d,\eta)\),
+\(\eta^J=\kappa\), and the complete arithmetic action is (1.6). For a
+full wreath row, exact constants are \(k(\zeta_d)\) and the action is
+(1.4). Every \(n\ge2\) polynomial in the table is geometrically
+irreducible of degree \(nd\).
+
+For clarity on the strict-cutoff input, its seed proof is the same
+smooth-curve/orbital-sum construction as §2.1, and the
+negative-parameter double-root construction of §2.2 with
+\(\gamma=N-n+1\ge1\). Its other shifts are covered as follows. For
+\(0<p<1\), the monic recurrence \[
+ Q_{j+1,-N}
+ =[Y-j-(N-2j)p]Q_{j,-N}
+ -j(N-j+1)p(1-p)Q_{j-1,-N}
+ \tag{9.3}
+\] has a real symmetric irreducible Jacobi matrix, so all roots are real
+and simple. The ordered root \(y_i(p)\) has endpoints \(i\) and
+\(N-n+1+i\). Since \(N>n\), the open intervals \((i,N-n+1+i)\) cover
+\((0,N)\). Therefore every interior real shift has a private simple
+place. This handles the endpoint grids and the central shift \(N/2\).
+All other shifts use the nongrid plane-curve argument of §7; the
+possible diagonal norm obstruction forces \(B=N/2\), which the private
+place already excludes. The general-shape small-degree certificate in
+that source supplies \(n=2,3,4\). Thus its table applies to every strict
+cutoff required here; it is used as a credited existing theorem, not
+asserted as a new result.
+
+\subsubsection{9.1. The complete degree-one
+boundary}\label{the-complete-degree-one-boundary}
+
+Here \(Q_{1,-N}(Y,p)=Y-Np\). For \(B\ne0\), the radicand \[
+ \frac{NDt^b-B}{A}
+\] has simple nonzero finite zeros, so \(Q_{1,-N}(AX^d+B,Dt^b)\) is
+irreducible with geometric group \(C_d\), exact constants
+\(k(\zeta_d)\), and the unrestricted affine action \(h\mapsto uh+v\).
+
+For \(B=0\), put \[
+ g=\gcd(d,b),\qquad d'=d/g,\qquad b'=b/g,\qquad c=ND/A.
+\] Choose \(\rho^g=c\). The exact factorization over \(\mathbb C(t)\) is
+\[
+ X^d-ct^b=
+ \prod_{\omega\in\mu_g}
+   \bigl(X^{d'}-\omega\rho\,t^{b'}\bigr).
+ \tag{9.4}
+\] Each factor is irreducible because \(\gcd(d',b')=1\): its zero
+valuation at \(t=0\) rules out every proper prime divisor of the
+binomial exponent, or equivalently its root field has ramification index
+\(d'\). There are exactly \(g\) factors, each of degree \(d'\).
+
+The common geometric splitting field of all factors is
+\(\mathbb C(t^{1/d'})\), and the group of the whole polynomial is the
+single cyclic group \(C_{d'}\). On roots labeled by \(h\in\mathbb Z/d\),
+it is the subgroup of translations \(h\mapsto h+gv\); its \(g\) orbits
+are the individual irreducible factors. In particular one must not take
+an independent product of \(g\) cyclic groups.
+
+For the exact arithmetic refinement, let \[
+ K=k(\zeta_d,\eta),\qquad \eta^g=c.
+ \tag{9.5}
+\] If \(\beta^d=ct^b\), phases can be chosen so that
+\(\beta^{d'}=\eta t^{b'}\). Thus \(\zeta_d,\eta\) are visible in the
+splitting field. Its geometric degree is \(d'\), and the complete
+arithmetic root action is \[
+ h\longmapsto uh+v,\qquad
+ \tau(\zeta_d)=\zeta_d^u,\qquad
+ \zeta_g^v=\frac{\tau(\eta)}{\eta},\qquad
+ \tau\in\operatorname{Gal}(K/k).
+ \tag{9.6}
+\] The contained constants and geometric degree attain the upper bound
+\([K:k]d'\), so \(K\) is exact.
+
+Over \(k(t)\), there is also an exact factorization rule: for each monic
+irreducible factor \(f(Z)\) of \(Z^g-c\) over \(k\), the corresponding
+irreducible factor is \[
+ t^{b'\deg f}f\!\left(X^{d'}/t^{b'}\right),
+ \tag{9.7}
+\] of degree \(d'\deg f\) in \(X\). Indeed the geometric group is
+transitive on each of the \(g\) geometric factors, and (9.6) permutes
+those factors exactly as \(\operatorname{Gal}(K/k)\) permutes the roots
+of \(Z^g-c\). Thus its arithmetic root orbits are precisely the stated
+factors.
+
+The native convention in degree one is always irreducible with group
+\(C_d\), since \[
+ \frac{NDt^b/(Dt^b-1)-B}{A}
+\] has a simple pole at each root of \(Dt^b-1\), for every \(B\). Exact
+constants are again \(k(\zeta_d)\).
+
+The existing row (9.1) is therefore completely determined, including its
+reducible boundary. Its previous catalogue status was \textbf{Not
+determined}, so this is a related full completion alongside the
+requested Partial-row work.
+
+\subsection{10. Scope completed and scope
+retained}\label{scope-completed-and-scope-retained}
+
+The prior all-shift corollary required \(n\le10\) or \(\gcd(n,6)=1\).
+Its all-degree interior-grid theorem required \(\gcd(\gcd(n,j),6)=1\),
+unless a squarefree-discriminant certificate was supplied. All these
+restrictions are removed: \textbf{every saturated cutoff, every complex
+shift, every spectral power, and both parameter power conventions are
+completely classified}.
+
+This does not classify all fixed complex Meixner shapes. The all-degree
+symmetric seed is not established for every admissible complex shape. No
+upgrade of that broader row follows from this theorem.
+
+\subsection{11. References and proof
+provenance}\label{references-and-proof-provenance}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of
+  hypergeometric orthogonal polynomials and its q-analogue}, Report
+  98-17 (1998), §1.10. Author-hosted primary source:
+  https://tudelft.roelofkoekoek.nl/documents/as98.pdf.
+\item
+  J. S. Milne, \emph{Fields and Galois Theory}, version 5.10 (2022),
+  Chapter 5, especially Kummer theory and norms/traces:
+  https://www.jmilne.org/math/CourseNotes/FT.pdf.
+\item
+  Existing Atlas,
+  \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/complex-meixner-krawtchouk.html}{\emph{Complex
+  Meixner and Krawtchouk}}, Theorem 1.1, Proposition 2.2 and §3:
+  all-cutoff seed \(S_n\), simple transposition branch, and endpoints.
+\item
+  Existing Atlas,
+  \href{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/krawtchouk-saturated-coprime-appendix.html}{\emph{Saturated
+  Krawtchouk coprime appendix}}, §§2--6: Mason obstruction, ratio
+  descent, norm-index formulas and all nongrid shifts. The arguments
+  needed for the full saturated theorem are reproduced here; the
+  specialized small-degree certificate replaces the larger general-shape
+  computation.
+\end{enumerate}
+
+\clearpage
+
+% Self-contained section; include in a document loading amsmath, amssymb, hyperref.
+% No external bibliography or macros are required.
+\section{Daubechies polynomials and reciprocal filters in every dyadic
+degree}\label{daubechies-dyadic:daubechies-polynomials-and-reciprocal-filters-in-every-dyadic-degree}
+
+\subsection{Scope}\label{daubechies-dyadic:scope}
+
+For an integer \(n\geq1\), write \[
+D_n(X)=P_{n+1}(X)=\sum_{j=0}^n\binom{n+j}{j}X^j,
+\qquad F_n(Y)=Y^nD_n(Y^{-1}).
+\] Here \(n\) is the degree; the conventional Daubechies index is
+\(n+1\). Define the reciprocal filter polynomial, up to a nonzero
+rational scalar, by \[
+W_n(Z)=Z^nD_n\!\left(\frac{2-Z-Z^{-1}}4\right)\in\mathbb Q[Z].
+\] Its degree is \(2n\), and its constant coefficient is nonzero.
+
+\textbf{Theorem.} For every integer \(a\geq0\), with \(n=2^a\), both
+\(D_n\) and \(W_n\) are irreducible over \(\mathbb Q\), and their exact
+Galois groups in the indicated root actions are \[
+\operatorname{Gal}(D_n/\mathbb Q)=S_n,\qquad
+\operatorname{Gal}(W_n/\mathbb Q)=C_2^n\rtimes S_n=C_2\wr S_n.
+\] The filter group acts by independent inversions in the \(n\)
+reciprocal pairs, followed by every permutation of the pairs. There are
+no exceptional exponents.
+
+The irreducibility of \(D_n\) is an application of the published
+binomial-truncation theorem of Khanduja--Khassa--Laishram. The
+all-dyadic group theorem and the local square-class proof for reciprocal
+filters are the deductions supplied below. The unrestricted all-degree
+Daubechies group question is not claimed to be settled.
+
+\subsection{Irreducibility and
+discriminant}\label{daubechies-dyadic:irreducibility-and-discriminant}
+
+Put \(C_n=\binom{2n}{n}\) and \[
+T_n(U)=\sum_{j=0}^n\binom{2n+1}{j}U^j.
+\] The identity \[
+D_n(X)=(1-X)^n T_n\!\left(\frac X{1-X}\right) \tag{1}
+\] follows by comparison of coefficients through degree \(n\). The
+inverse fractional-linear transformation is \(X=U/(1+U)\), and neither
+excluded value is a root: \[
+T_n(-1)=(-1)^nC_n\ne0,\qquad D_n(1)=\binom{2n+1}{n}\ne0.
+\] These polynomials have the same splitting field and root action. By
+{[}KKL, Theorem 1.1{]}, \(T_n\) is irreducible, since
+\(2n\leq2n+1<(n+1)^3\). For \(n=1\), this is immediate from
+\(D_1=1+2X\). Thus the Galois group \(G\) of \(D_n\), or of its monic
+reciprocal \(F_n\), is transitive.
+
+Coefficient comparison gives \[
+(1-X)D_n'(X)-(n+1)D_n(X)=-(2n+1)C_nX^n. \tag{2}
+\] If \(\alpha_1,\ldots,\alpha_n\) are the roots, then
+\(\prod_i\alpha_i=(-1)^n/C_n\) and \(\prod_i(1-\alpha_i)=D_n(1)/C_n\).
+Taking the product of (2) at the roots consequently gives \[
+\prod_i D'_n(\alpha_i)=\frac{(2n+1)^nC_n}{D_n(1)}.
+\] Using \(D_n(1)=(2n+1)C_n/(n+1)\) in the standard discriminant formula
+gives \[
+\Delta_n=\operatorname{Disc}(D_n)
+=(-1)^{n(n-1)/2}(n+1)(2n+1)^{n-1}C_n^{n-2}. \tag{3}
+\] This formula is also {[}DU, Theorem 5.1{]}. At \(n=2\), its value is
+\(-15\). If \(n=2^a\), \(a\geq2\), its squareclass is \[
+(n+1)(2n+1). \tag{4}
+\] These factors are coprime. The equation \(2^a+1=u^2\), with
+\(a\geq2\), has only \((a,u)=(3,3)\): the positive even numbers
+\(u-1,u+1\) have product \(2^a\), gcd 2, and differ by 2, so they are 2
+and 4. At \(a=3\), the other factor is 17. Thus (4) is never a square,
+and \[
+G\not\subseteq A_n\qquad(n=2^a\geq2). \tag{5}
+\]
+
+\subsection{\texorpdfstring{A tame cycle of length \(n-1\) at
+2}{A tame cycle of length n-1 at 2}}\label{daubechies-dyadic:a-tame-cycle-of-length-n-1-at-2}
+
+Assume \(n=2^a\geq2\). Lucas's theorem gives \[
+\binom{n+j}{j}\equiv1\pmod2\quad(0\leq j<n),\qquad
+\binom{2n}{n}\equiv0\pmod2.
+\] Hence \[
+F_n(Y)\equiv Y+Y^2+\cdots+Y^n
+=Y(Y+1)^{n-1}\pmod2. \tag{6}
+\] The final equality uses \(Y^n+1=(Y+1)^n\) in characteristic two. The
+hockey-stick identity gives \[
+F_n(1)=\sum_{j=0}^n\binom{n+j}{j}=\binom{2n+1}{n},
+\qquad v_2(F_n(1))=1. \tag{7}
+\] For the valuation, Legendre's formula gives \[
+v_2\binom{2n+1}{n}=s_2(n)+s_2(n+1)-s_2(2n+1)=1+2-2=1,
+\] where \(s_2\) is the binary digit sum.
+
+Equations (6)--(7) show that the 2-adic Newton polygon of \(F_n(Y+1)\)
+has vertices \[
+(0,1),\quad(n-1,0),\quad(n,0). \tag{8}
+\] Indeed, all coefficients below degree \(n-1\) are even, the constant
+coefficient has valuation exactly one, and the coefficients of degrees
+\(n-1,n\) are odd. The segment of length \(n-1\) has slope \(-1/(n-1)\).
+Its local factor is irreducible, and its root field is totally ramified
+of degree \(n-1\). The other local factor is linear. Since \(n-1\) is
+odd, the first extension and its normal closure are tame. Inertia is
+cyclic and transitive on these \(n-1\) roots. Thus \(G\) contains an
+\((n-1)\)-cycle fixing the remaining root.
+
+In a transitive group, such a cycle makes a point stabilizer transitive
+on the other points. Therefore \(G\) is doubly transitive and primitive.
+
+\subsection{Excluding the primitive
+alternatives}\label{daubechies-dyadic:excluding-the-primitive-alternatives}
+
+For \(n\geq8\), apply {[}J, Theorem 1.2(2){]} to \(G\). If \(G\) does
+not contain \(A_n\), that theorem leaves only:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  An affine semilinear group of degree \(n=q^d\).
+\item
+  \(\operatorname{PSL}_2(p)\) or \(\operatorname{PGL}_2(p)\), in degree
+  \(n=p+1\), where \(p\geq5\) is prime.
+\item
+  Mathieu actions of degrees 12 or 24.
+\end{enumerate}
+
+The third possibility is incompatible with a dyadic degree. In the
+affine case \(q\) has characteristic two. Every affine semilinear
+transformation over \(\mathbb F_q\) is affine linear over
+\(\mathbb F_2\), so \(G\) lies in \(\operatorname{AGL}_a(2)\) in its
+natural degree-\(2^a\) action. This affine group lies in \(A_{2^a}\) for
+\(a\geq3\): translations are products of \(2^{a-1}\) transpositions, and
+elementary linear transvections are products of \(2^{a-2}\)
+transpositions. These are even, and translations and transvections
+generate the group. This contradicts (5).
+
+To exclude the projective-line groups, we produce a fixed-point-free
+permutation consisting of two cycles of unequal lengths. For a prime
+\(q\) with \(n+1<q<2n+1\), put \[
+r=2n+1-q,\qquad \ell=q-n-1.
+\] Expanding the translated binomial truncation gives \[
+T_n(U-1)=\sum_{i=0}^n c_iU^i,\qquad
+c_i=(-1)^{n-i}\frac{(2n+1)!}{i!(n-i)!n!(2n+1-i)}. \tag{9}
+\] As \(q>n+1\), all three denominator factorials are \(q\)-adic units.
+The remaining factor equals \(q\) exactly at \(i=r\). Therefore \[
+v_q(c_r)=0,\qquad v_q(c_i)=1\quad(i\ne r).
+\] The Newton polygon has vertices \((0,1),(r,0),(n,1)\). Each segment
+has vertical height one and gives a totally ramified irreducible factor
+of degree \(r\) or \(\ell\). Both degrees are smaller than \(q\), so
+tame inertia contains an element of type \((r)(\ell)\). Indeed, a
+generator of the cyclic inertia group of their common local splitting
+field projects to a generator on each root orbit. No coprimality between
+\(r\) and \(\ell\) is required.
+
+For \(n\geq32\), Nagura's theorem {[}N, p.~180{]}, applied to \(n+2\),
+supplies a prime \[
+n+2<q<\frac65(n+2)<\frac{3n+2}{2}. \tag{10}
+\] Then \(r,\ell>0\) and \(r>\ell\). The remaining \(n=8,16\) use
+\(q=11,19\), giving \((r,\ell)=(6,2),(14,2)\).
+
+Every fixed-point-free element of \(\operatorname{PGL}_2(p)\) has all
+cycles of the same length. A nonidentity split semisimple element has
+two fixed points, a nonidentity unipotent element has one, and a
+nonsplit semisimple element acts semiregularly: each nonscalar power has
+the same two eigenlines over \(\mathbb F_{p^2}\), neither defined over
+\(\mathbb F_p\), so has no fixed point. Thus the cycle type above is
+incompatible with \(\operatorname{PGL}_2(p)\), and also with its
+subgroup \(\operatorname{PSL}_2(p)\).
+
+It follows that \(G\) contains \(A_n\), and (5) gives \(G=S_n\) for
+every dyadic \(n\geq8\).
+
+At \(n=4\), transitivity and the 3-cycle from the preceding local argument imply that the
+group order is divisible by 12. The only possibilities inside \(S_4\)
+are \(A_4,S_4\), and (5) excludes \(A_4\). At \(n=2\), irreducibility
+gives \(S_2\). At \(n=1\), the group is trivial. This completes the
+first assertion without an exceptional exponent.
+
+\subsection{All reciprocal filter
+groups}\label{daubechies-dyadic:all-reciprocal-filter-groups}
+
+Let \(n=2^a\geq2\), let \(L\) split \(F_n\), and let its roots be
+\(y_1,\ldots,y_n\). The filter equation above \(y_i\) is \[
+Z^2-\left(2-\frac4{y_i}\right)Z+1=0, \tag{11}
+\] with discriminant \[
+\frac{16(1-y_i)}{y_i^2}. \tag{12}
+\] Each \(y_i\) is nonzero and differs from 1. Conversely, every filter
+root recovers its base root by \(y_i=4/(2-Z-Z^{-1})\), so the filter
+splitting field contains \(L\). Thus the reciprocal pairs are distinct,
+each contains two distinct roots, and the filter splitting field is \[
+M=L\bigl(\sqrt{1-y_1},\ldots,\sqrt{1-y_n}\bigr). \tag{13}
+\]
+
+We prove independence of these squareclasses in
+\(L^\times/L^{\times2}\). Fix a place of \(L\) above 2. By (6) and
+Hensel's lemma, exactly one root, say \(y_j\), reduces to zero; it lies
+in \(\mathbb Q_2\). The other \(n-1\) roots satisfy \[
+v_2(1-y_i)=\frac1{n-1}\quad(i\ne j),\qquad
+v_2(1-y_j)=0. \tag{14}
+\] The local splitting field is tame, as in the preceding local argument. Its inertia group
+is cyclic, acts faithfully on these \(n\) roots, fixes \(y_j\), and is
+transitive on the other \(n-1\) roots. Its order, and hence the
+ramification index, is exactly \(n-1\). If \(w\) is its integral
+normalized valuation, (14) says \[
+w(1-y_i)=1\quad(i\ne j),\qquad w(1-y_j)=0. \tag{15}
+\]
+
+Suppose \(\prod_i(1-y_i)^{b_i}\) is a square in \(L\), with
+\(b_i\in\{0,1\}\). Equation (15) implies \(\sum_{i\ne j}b_i=0\) in
+\(\mathbb F_2\). Conjugating the chosen place, and using transitivity,
+gives this for every distinguished index \(j\). Therefore \[
+b_j=\sum_i b_i\qquad\text{for all }j.
+\] All \(b_j\) have a common value \(b\). As \(n\) is even, the right
+side is \(nb=0\), so \(b=0\). The squareclasses are independent.
+
+Kummer theory gives \([M:L]=2^n\). The group on the filter roots embeds
+in \(C_2\wr S_n\), has quotient \(S_n\) on the reciprocal pairs, and has
+full kernel of order \(2^n\). Its order equals that of the whole wreath
+product, hence it is exactly \(C_2\wr S_n\). This action is transitive,
+proving irreducibility of \(W_n\).
+
+Finally \(W_1\) is a nonzero rational multiple of \(Z^2-4Z+1\), which
+has discriminant 12. Its group is \(C_2=C_2\wr S_1\). The theorem is
+proved.
+
+\subsection{Scope comparison}\label{daubechies-dyadic:scope-comparison}
+
+The baseline Atlas supplied all-degree irreducibility of \(D_n\), its
+discriminant, a published finite group range \(2\leq n+1<100\), and
+complete symmetric groups in several classes of \textbf{odd} degree,
+including all odd prime powers. The proof above supplies every power of
+two without an upper bound, and every associated reciprocal filter in
+that unbounded dyadic scope. Combined with the existing odd-prime-power
+theorem, its first assertion gives \(S_n\) in every prime-power degree.
+
+Arbitrary degrees of \(D_n\) and of its reciprocal filters are outside
+this theorem. The encompassing Partial record should be retained; this
+is a fully solved infinite scope with no unresolved exponent. No
+historical-priority claim is made.
+
+\subsection{References and checked
+sources}\label{daubechies-dyadic:references-and-checked-sources}
+
+\begin{itemize}
+\item
+  {[}KKL{]} S. K. Khanduja, R. Khassa and S. Laishram, \emph{Some
+  irreducibility results for truncated binomial expansions}, Journal of
+  Number Theory \textbf{131} (2011), 300--308, Theorem 1.1.
+  \href{https://doi.org/10.1016/j.jnt.2010.08.004}{DOI};
+  \href{https://arxiv.org/pdf/1306.0758}{author full text}, Theorem 1.1
+  on PDF p.~2.
+\item
+  {[}J{]} G. A. Jones, \emph{Primitive permutation groups containing a
+  cycle}, Bulletin of the Australian Mathematical Society \textbf{89}
+  (2014), 159--165, Theorem 1.2(2).
+  \href{https://doi.org/10.1017/S000497271300049X}{DOI};
+  \href{https://arxiv.org/pdf/1209.5169}{author full text}, PDF
+  pp.~1--2. This result uses the classification of finite simple groups.
+\item
+  {[}N{]} J. Nagura, \emph{On the interval containing at least one prime
+  number}, Proceedings of the Japan Academy \textbf{28} (1952),
+  177--181, Theorem on p.~180.
+  \href{https://doi.org/10.3792/pja/1195570997}{DOI};
+  \href{https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_pdf}{original
+  full text}.
+\item
+  {[}DU{]} K. Dilcher and M. Ulas, \emph{Arithmetic properties of
+  polynomial solutions of the Diophantine equation
+  \(P(x)x^{n+1}+Q(x)(x+1)^{n+1}=1\)}, Periodica Mathematica Hungarica
+  \textbf{84} (2022), 89--118, Theorem 5.1, Corollary 5.4, and
+  Conjecture 9.1.
+  \href{https://doi.org/10.1007/s10998-020-00376-5}{DOI}. The
+  discriminant is independently rederived above.
+\end{itemize}
+
+The primary full-text statements {[}KKL{]}, {[}J{]}, and {[}N{]} were
+read on 14 December 2026. The use of {[}DU{]} attributes a formula
+proved directly here and the historical all-degree conjecture. The
+accompanying exact verifier checks the identities, Newton polygons,
+discriminants and parity matrices in representative dyadic degrees; the
+written proof establishes every exponent.
+
+\clearpage
+
+\section{Complete Ihara factors and groups after uniform subdivision}
+\label{ihara-subdivision-groups-theorem}
+
+The results below determine every irreducible factor, its multiplicity, the
+splitting field, and the full arithmetic permutation group for all uniform
+subdivisions of complete bipartite graphs, all equal-length theta graphs, and
+all bouquets of equal-length cycles. Every positive subdivision length is
+included. Arbitrary pendant forest attachments are included as well.
+
+The classification uses prime factorizations of rational integers, quadratic
+Dirichlet characters, and explicitly stated congruences in finite residue
+rings. In particular, it does not leave a radical-independence assumption or
+an unevaluated power test in a number field. The formulas are deductions from
+classical cyclotomic theory and graph determinant identities. No historical
+priority claim is made. The Atlas's encompassing arbitrary-graph Ihara row
+retains its existing scope and status.
+
+\subsection{Conventions and a fully evaluated radical lemma}
+\label{is-radical-lemma}
+
+Every undirected edge has two distinct orientations, including a loop. The
+nonbacktracking matrix $B_G$ has a row and column for each oriented edge:
+its $(e,f)$ entry is one exactly when the terminal vertex of $e$ is the
+initial vertex of $f$ and $f$ is not the reverse of $e$. Put
+\[
+ H_G(X)=\det(XI-B_G),\qquad
+ I_G(u)=\det(I-uB_G)=u^{2|E(G)|}H_G(1/u).
+ \tag{IS.1}
+\]
+All Galois groups in this section are over $\mathbb Q$ and act on distinct
+roots. Multiplicities in $H_G$ are retained in the factorization but do not
+produce extra permutations. Write $U_m=(\mathbb Z/m\mathbb Z)^\times$ and
+choose compatible roots of unity $\zeta_m=e^{2\pi i/m}$.
+
+Let $n\mid N$ be positive integers, let $a_1,\ldots,a_r$ be positive rational
+numbers, and set
+\[
+ K=\mathbb Q(\zeta_N),\qquad \alpha_i=a_i^{1/n}>0,
+ \qquad E=K(\alpha_1,\ldots,\alpha_r).
+\]
+For $e=(e_1,\ldots,e_r)\in(\mathbb Z/n\mathbb Z)^r$, choose integral
+representatives and calculate
+\[
+ w_p(e)=\sum_{i=1}^r e_i v_p(a_i).
+\]
+Only primes occurring in the numerators or denominators of the $a_i$ need
+be considered. Define a relation set $\mathcal R$ by the following finite
+rules.
+\begin{itemize}
+\item If $n$ is odd, require $n\mid w_p(e)$ for every $p$, and put $D_e=1$.
+\item If $n$ is even, first require $(n/2)\mid w_p(e)$ for every $p$.
+  Then put $q_e=\prod_p p^{2w_p(e)/n}$. Let $s_e$ be the positive squarefree
+  integer representing the rational square class of $q_e$, and put
+  \[
+  D_e=\begin{cases}
+  1,&s_e=1,\\
+  s_e,&s_e>1,\ s_e\equiv1\pmod4,\\
+  4s_e,&s_e\equiv2,3\pmod4.
+  \end{cases}
+  \]
+  Require also $D_e\mid N$.
+\end{itemize}
+Thus $e\in\mathcal R$ exactly when the appropriate requirements hold.
+Adding $n$ to $e_i$ changes $q_e$ by the square $a_i^2$, so the definitions
+are independent of representatives. For $e\in\mathcal R$, let
+$\chi_e(u)=(D_e/u)$ be the primitive quadratic character, inflated to $U_N$;
+when $D_e=1$, use the trivial character. The symbol is the Kronecker symbol,
+so its values can be calculated by elementary quadratic-character rules.
+
+\paragraph{Theorem IS.1 (the complete arithmetic radical action).}
+The group $\operatorname{Gal}(E/\mathbb Q)$ is exactly
+\[
+ \mathcal G=\left\{(u,v)\in U_N\times(\mathbb Z/n\mathbb Z)^r:
+       \zeta_n^{\langle e,v\rangle}=\chi_e(u)
+       \text{ for every }e\in\mathcal R\right\}.
+ \tag{IS.2}
+\]
+Its action and multiplication are
+\[
+ \zeta_N\mapsto\zeta_N^u,\qquad
+ \alpha_i\mapsto\zeta_n^{v_i}\alpha_i,\qquad
+ (u,v)(u',v')=(uu',v+uv').
+ \tag{IS.3}
+\]
+In particular,
+\[
+ [E:\mathbb Q]=\frac{\varphi(N)n^r}{|\mathcal R|}.
+ \tag{IS.4}
+\]
+For odd $n$, the condition in (IS.2) is $e\cdot v=0\pmod n$. For even $n$,
+its right side is $1$ or $-1$, giving respectively $e\cdot v=0$ or
+$n/2\pmod n$. Thus (IS.2) is a completely explicit list of linear
+congruences.
+
+\paragraph{Proof.}
+First suppose that a positive real number $\beta$ lies in $K$ and
+$\beta^n\in\mathbb Q$. Since $K/\mathbb Q$ is abelian, its subfield
+$\mathbb Q(\beta)$ is Galois over $\mathbb Q$. Every conjugate of $\beta$
+is therefore real, and each is of the form $\beta\zeta_n^j$. For odd $n$
+only $\beta$ is real, so $\beta\in\mathbb Q$. For even $n$ the only possible
+conjugates are $\beta$ and $-\beta$, so $\beta^2\in\mathbb Q$.
+
+The classical quadratic-subfield criterion states that the real quadratic
+field of fundamental discriminant $D$ is contained in
+$\mathbb Q(\zeta_N)$ exactly when $D\mid N$. In that case the automorphism
+$\zeta_N\mapsto\zeta_N^u$ acts on its square root by the character
+$\chi_D(u)$. This follows equivalently from the quadratic Gauss sum and the
+fact that $\chi_D$ has conductor $D$; a primary exposition is Conrad's
+handout listed below. Apply this criterion to
+$\beta=\alpha_1^{e_1}\cdots\alpha_r^{e_r}$. The preceding real-radical
+observation gives precisely
+\[
+ e\in\mathcal R
+ \quad\Longleftrightarrow\quad
+ \alpha_1^{e_1}\cdots\alpha_r^{e_r}\in K.
+ \tag{IS.5}
+\]
+For even $n$ this monomial is the positive square root of $q_e$, and its
+character action is $\chi_e$; for odd $n$ it is rational.
+
+Since $\mu_n\subset K$, the extension $E/K$ is Galois. Its group injects
+into $(\mathbb Z/n\mathbb Z)^r$ by the exponents $v_i$ in (IS.3); call the
+image $V$. The fixed-field criterion and (IS.5) show that the annihilator
+of $V$ under the perfect pairing $(e,v)\mapsto\zeta_n^{e\cdot v}$ is exactly
+$\mathcal R$. Hence $V=\mathcal R^\perp$ and
+$|V|=n^r/|\mathcal R|$.
+
+The field $E$ is a splitting field over $\mathbb Q$, so every element
+$u\in U_N$ extends to $E$. Fix one such extension, with exponent vector
+$v_0$. Its action on (IS.5) proves the necessity of (IS.2). If $v$ also
+satisfies (IS.2), then $v-v_0\in\mathcal R^\perp=V$, and composition with
+the corresponding automorphism over $K$ realizes $v$. The condition is
+therefore sufficient. This proves (IS.2)--(IS.4).\hfill$\square$
+
+\paragraph{Complete irreducible-factor convention.}
+For a finite set $\Omega$ of distinct explicit radicals stable under
+(IS.3), take its orbits $O$ under the finite congruence group (IS.2), and put
+\[
+ F_O(X)=\prod_{z\in O}(X-z).
+ \tag{IS.6}
+\]
+These are exactly the monic irreducible factors over $\mathbb Q$ of
+$\prod_{z\in\Omega}(X-z)$. Their degrees are $|O|$. Indeed invariance makes
+the coefficients rational, and transitivity on $O$ makes the polynomial
+minimal. When the roots are algebraic integers, the coefficients are
+integers. This is an explicit product formula of the same kind as the
+root-product definition of a cyclotomic polynomial: the orbit is computed
+in a specified finite residue set with all relations already evaluated.
+No unknown splitting group enters (IS.6).
+
+\subsection{Determinants, subdivisions, and pendant trees}
+\label{is-graph-identities}
+
+For completeness, Bass's determinant identity follows directly from the
+oriented-edge matrices. Let $S,T$ be the vertex-by-oriented-edge incidence
+matrices for initial and terminal vertices, and let $P$ reverse orientations.
+Then $B_G=T^{\mathsf T}S-P$, $P^2=I$,
+$ST^{\mathsf T}=A_G$, and $SPT^{\mathsf T}=D_G$, where $A_G$ is the
+adjacency matrix and $D_G$ is the degree matrix, with a loop counted twice
+in the degree. If $v=|V(G)|$ and $m=|E(G)|$, Sylvester's determinant identity
+gives
+\[
+\begin{aligned}
+ I_G(u)
+ &=\det(I+uP)\det\bigl(I-uS(I+uP)^{-1}T^{\mathsf T}\bigr)\\
+ &=(1-u^2)^{m-v}
+       \det\bigl(I-uA_G+u^2(D_G-I)\bigr).
+\end{aligned}
+ \tag{IS.7}
+\]
+The calculation takes place in $\mathbb Q(u)$ and hence is an identity of
+the resulting polynomials. It is valid for multiple edges and loops under
+the stated orientation convention.
+
+Let $G[\ell]$ replace each edge of $G$ by a path of $\ell\ge1$ edges, using
+new interior vertices for every edge. Then
+\[
+ H_{G[\ell]}(X)=H_G(X^\ell),\qquad
+ I_{G[\ell]}(u)=I_G(u^\ell).
+ \tag{IS.8}
+\]
+To prove this directly, order the subdivided oriented edges according to
+their position $1,\ldots,\ell$ along an original oriented edge. At every
+interior vertex the nonbacktracking transition is forced. The resulting
+block companion matrix has characteristic polynomial
+$\det(X^\ell I-B_G)$, proving the first identity; (IS.1) gives the second.
+Equivalently, contraction gives a bijection of primitive closed reduced
+paths and multiplies each length by $\ell$.
+
+Attaching a tree with $t$ edges at one existing vertex changes $H_G$ to
+$X^{2t}H_G$ and leaves $I_G$ unchanged. One can remove the leaves successively:
+an oriented edge toward a leaf has no outgoing nonbacktracking transition,
+and its reverse has no incoming transition after the leaf is removed, so
+the characteristic determinant acquires two factors of $X$. Several such
+trees, or disjoint tree components, give the same rule with $t$ the total
+number of added edges. Thus all subsequent classifications include these
+forest attachments; zero is then an additional fixed root of multiplicity
+$2t$.
+
+\subsection{Complete bipartite graphs: all parameters and lengths}
+\label{is-bipartite}
+
+Let $a,b\ge2$, $\ell\ge1$, and put
+\[
+ G=K_{a,b}[\ell],\qquad A=a-1,\quad B=b-1,\quad n=2\ell.
+\]
+
+\paragraph{Theorem IS.2 (bipartite subdivision classification).}
+The exact Hashimoto polynomial and splitting field are
+\[
+ H_G(X)=(X^n-1)^{AB}(X^n+A)^B(X^n+B)^A(X^n-AB),
+ \tag{IS.9}
+\]
+\[
+ L=\mathbb Q\bigl(\zeta_n,
+           \zeta_{2n}A^{1/n},\zeta_{2n}B^{1/n}\bigr).
+ \tag{IS.10}
+\]
+Evaluate Theorem IS.1 with $N=2n$, $r=2$, and $(a_1,a_2)=(A,B)$.
+Denote its group by $\mathcal G$, and put
+$c_u=(u-1)/2\pmod n$ for $u\in U_{2n}$. The full splitting group is the
+image of the following simultaneous permutations, with $j\in\mathbb Z/n\mathbb Z$:
+\[
+\begin{array}{c|c|c}
+ \text{block}&\text{root with label }j&\text{image label}\\ \hline
+ X^n-1&\zeta_n^j&uj\\
+ X^n+A&\zeta_n^j\zeta_{2n}A^{1/n}&uj+v_A+c_u\\
+ X^n+B&\zeta_n^j\zeta_{2n}B^{1/n}&uj+v_B+c_u\\
+ X^n-AB&\zeta_n^j(AB)^{1/n}&uj+v_A+v_B
+\end{array}
+ \tag{IS.11}
+\]
+The kernel is trivial except when
+\[
+ \chi_e(1+n)=(-1)^{e_A+e_B}
+       \qquad(e\in\mathcal R).
+ \tag{IS.12}
+\]
+When (IS.12) holds, the kernel is the central subgroup of order two generated
+by $(1+n,n/2,n/2)$. Consequently, with $\kappa=2$ if (IS.12) holds and
+$\kappa=1$ otherwise,
+\[
+ |\operatorname{Gal}(H_G/\mathbb Q)|
+   =\frac{\varphi(2n)n^2}{\kappa|\mathcal R|}.
+ \tag{IS.13}
+\]
+Every irreducible factor is the product (IS.6) over an orbit of (IS.11).
+The multiplicities of the four blocks are respectively $AB,B,A,1$.
+There are precisely two possible overlaps: if $A=B$, the two negative
+blocks coincide and their multiplicities add; if $A=B=1$, the positive
+block also coincides with the unit block and its multiplicity adds.
+There are no other overlaps. These rules completely determine the
+factorization and its arithmetic permutation action at every $a,b,\ell$.
+
+\paragraph{Proof.}
+For $K_{a,b}$, the vertex determinant in (IS.7) is
+\[
+ \det\begin{pmatrix}
+ (1+Bu^2)I_a&-uJ_{a,b}\\
+ -uJ_{b,a}&(1+Au^2)I_b
+ \end{pmatrix}.
+\]
+Decomposing each vertex space into its constant and sum-zero subspaces
+reduces this to
+\[
+ (1+Bu^2)^{a-1}(1+Au^2)^{b-1}
+   \bigl((1+Bu^2)(1+Au^2)-ab u^2\bigr).
+\]
+The final factor is $(1-u^2)(1-ABu^2)$. The Bass prefactor has exponent
+$ab-a-b$, so the combined exponent of $1-u^2$ is $AB$.
+Reciprocation and (IS.8) prove (IS.9).
+
+Write $\xi=\zeta_{2n}$, $\alpha=A^{1/n}>0$, and $\beta=B^{1/n}>0$.
+The unit block supplies $\zeta_n$, and the negative blocks supply
+$\xi\alpha$ and $\xi\beta$. Their product divided by $\zeta_n$ is
+$\alpha\beta=(AB)^{1/n}$, so the positive block splits in the same field.
+This proves (IS.10). The ambient field
+$E=\mathbb Q(\xi,\alpha,\beta)$ has the explicitly evaluated group of
+Theorem IS.1. Since
+\[
+ (\xi\alpha)\longmapsto
+    \xi^u\zeta_n^{v_A}\alpha
+    =\zeta_n^{c_u+v_A}\xi\alpha,
+\]
+its action is exactly (IS.11). Restriction from $E$ to its Galois subfield
+$L$ gives the claimed full image.
+
+An element in the kernel fixes $\zeta_n$, so $u\equiv1\pmod n$.
+As $n$ is even, the only possibilities modulo $2n$ are $u=1$ and $u=1+n$.
+For $u=1$, fixing the chosen negative roots forces $v_A=v_B=0$.
+For $u=1+n$, it forces $v_A=v_B=n/2$. This candidate belongs to
+$\mathcal G$ exactly when (IS.2) reads (IS.12). It has order two and is
+central: $1+n$ acts trivially modulo $n$, while multiplication by any odd
+$u$ fixes $n/2$ modulo $n$. Formula (IS.13) follows. Finally, the overlap
+rules follow by comparing the four possible $n$th powers of a root,
+$1,-A,-B,AB$, and (IS.6) proves the complete factor assertion.
+\hfill$\square$
+
+\paragraph{Boundary and effective recipe.}
+If $a=b=2$, then $G$ is the cycle of length $4\ell=2n$,
+$H_G=(X^{2n}-1)^2$, and the group is $U_{2n}$. The theorem gives this
+exactly: $\mathcal R=(\mathbb Z/n\mathbb Z)^2$, (IS.12) fails, and (IS.13)
+is $\varphi(2n)$. If $\ell=1$, the splitting field is
+$\mathbb Q(\sqrt{-A},\sqrt{-B})$.
+
+For general inputs, the entire calculation is finite: factor $A$ and $B$;
+enumerate $\mathcal R$ by valuations and discriminants; solve (IS.2) for
+each $u\in U_{2n}$; take the four residue-set orbits in (IS.11); form their
+products (IS.6); and add the stated multiplicities if blocks coincide.
+The kernel test (IS.12) gives the exact group order and the simultaneous
+permutations themselves specify the full group, including any relations
+between different factors.
+
+\subsection{Theta graphs and bouquets: a one-radical classification}
+\label{is-theta-bouquet}
+
+Let $\Theta(k,\ell)$ be the graph formed by $k\ge2$ internally disjoint
+paths of length $\ell\ge1$ between two vertices. Let $\mathcal B(r,\ell)$
+be the graph formed by $r\ge1$ cycles of length $\ell\ge1$ with one common
+vertex and all other vertices distinct. The multigraph convention includes
+parallel edges at length one in the theta family, and loops or pairs of
+parallel edges at lengths one or two in the bouquet family.
+
+\paragraph{Theorem IS.3 (theta and bouquet classification).}
+The full polynomials are
+\[
+ H_{\Theta(k,\ell)}(X)
+   =(X^{2\ell}-(k-1)^2)(X^{2\ell}-1)^{k-1},
+ \tag{IS.14}
+\]
+\[
+ H_{\mathcal B(r,\ell)}(X)
+   =(X^\ell-(2r-1))(X^\ell-1)^r(X^\ell+1)^{r-1}.
+ \tag{IS.15}
+\]
+For $k=2$, the polynomial is $(X^{2\ell}-1)^2$ with group $U_{2\ell}$.
+For $r=1$, it is $(X^\ell-1)^2$ with group $U_\ell$.
+
+In every remaining case, put $c=k-1$ or $c=2r-1$, respectively. Define
+\[
+ h=\gcd_{p\mid c}v_p(c),\qquad c=b^h,\qquad
+ g=\gcd(\ell,h),\quad d=\ell/g,\quad h'=h/g.
+ \tag{IS.16}
+\]
+Here $b>1$ is an integer that is not a proper power, and
+$\gcd(d,h')=1$. Both splitting fields are exactly
+\[
+ L=\mathbb Q(\zeta_{2\ell},b^{1/d}).
+ \tag{IS.17}
+\]
+Let $D$ be the positive fundamental discriminant of
+$\mathbb Q(\sqrt b)$. Put $\varepsilon=2$ when $d$ is even and
+$D\mid2\ell$, and $\varepsilon=1$ otherwise. The full group consists of
+\[
+ (u,v)\in U_{2\ell}\times\mathbb Z/d\mathbb Z,
+ \tag{IS.18}
+\]
+with the additional condition
+\[
+ (-1)^v=\chi_D(u)
+ \tag{IS.19}
+\]
+exactly when $\varepsilon=2$. Its multiplication is
+$(u,v)(u',v')=(uu',v+uv')$, and its order is
+\[
+ |\operatorname{Gal}(H_G/\mathbb Q)|
+      =\frac{\varphi(2\ell)d}{\varepsilon}.
+ \tag{IS.20}
+\]
+All unit roots have their ordinary cyclotomic action. For the remaining
+roots the complete label actions are
+\[
+\begin{array}{c|c|c}
+ \text{graph}&\text{root with label }j&\text{image label}\\ \hline
+ \mathcal B(r,\ell)&c^{1/\ell}\zeta_\ell^j,\quad j\bmod\ell
+       &uj+gh'v\pmod\ell\\
+ \Theta(k,\ell)&c^{1/\ell}\zeta_{2\ell}^j,\quad j\bmod2\ell
+       &uj+2gh'v\pmod{2\ell}
+\end{array}
+ \tag{IS.21}
+\]
+The noncyclotomic irreducible factors are the orbit products for (IS.21),
+each with multiplicity one. The other factors are explicitly
+\[
+ \prod_{s\mid2\ell}\Phi_s(X)^{k-1}
+       \quad\text{for }\Theta(k,\ell),
+ \qquad
+ \prod_{s\mid\ell}\Phi_s(X)^r
+ \prod_{\substack{s\mid2\ell\\s\nmid\ell}}\Phi_s(X)^{r-1}
+       \quad\text{for }\mathcal B(r,\ell).
+ \tag{IS.22}
+\]
+There is no overlap between cyclotomic and noncyclotomic roots when $c>1$.
+
+\paragraph{Proof.}
+For two vertices connected by $k$ parallel edges, the nonbacktracking
+matrix has off-diagonal blocks $J_k-I_k$ and zero diagonal blocks. Its
+eigenvalues are $k-1$ and $-(k-1)$ once each, and $1,-1$ each with
+multiplicity $k-1$. This and (IS.8) give (IS.14).
+
+For one vertex with $r$ loops, the matrix is $J_{2r}-P$, where $P$
+reverses orientations. The all-one vector has eigenvalue $2r-1$.
+On the remaining $+1$ eigenspace of $P$, of dimension $r-1$, the matrix
+acts by $-1$; on the $-1$ eigenspace of $P$, of dimension $r$, it acts by
+$1$. Subdivision therefore gives (IS.15), including $r=1$.
+
+In the nontrivial cases the cyclotomic factors in (IS.14) or (IS.15)
+supply all $2\ell$th roots of unity. The remaining factors supply
+$c^{1/\ell}=b^{h'/d}>0$. Choose integers $s,t$ with $sh'+td=1$.
+Then $(b^{h'/d})^s b^t=b^{1/d}$, proving (IS.17).
+
+Apply Theorem IS.1 to the single radicand $b$ with radical exponent $d$
+and cyclotomic modulus $2\ell$. Since the gcd of the prime exponents of
+$b$ is one, the only relation for odd $d$ is zero. For even $d$, the only
+possible nonzero relation is $d/2$, and it occurs exactly when $D\mid2\ell$.
+This gives (IS.18)--(IS.20). The relation is genuinely nontrivial because
+$b$ is not a square. The actions in (IS.21) follow from
+$b^{1/d}\mapsto\zeta_d^v b^{1/d}$ and (IS.16). Formula (IS.6) proves
+irreducibility of every orbit product, and elementary cyclotomic
+factorization gives (IS.22). The remaining roots have absolute value
+$c^{1/\ell}>1$, so they cannot coincide with unit roots.
+\hfill$\square$
+
+\subsection{Two explicit nonquadratic examples}
+\label{is-examples}
+
+\paragraph{The graph $K_{3,4}[2]$.}
+Here $A=2$, $B=3$, and $n=4$. Its complete factorization is
+\[
+ H_G=(X-1)^6(X+1)^6(X^2+1)^6
+       (X^4+2)^3(X^4+3)^2(X^4-6).
+\]
+The three quartics are Eisenstein at $2$, $3$, and $2$, respectively.
+The field in (IS.10) is
+$L=\mathbb Q(i,2^{1/4},3^{1/4})$: if
+$\gamma=\zeta_8 2^{1/4}$, then $\gamma^2=i\sqrt2$, so $\sqrt2\in L$ and
+$\zeta_8=(1+i)/\sqrt2\in L$; this recovers both positive fourth roots.
+Conversely that displayed field contains $\zeta_8$ and all the roots.
+Theorem IS.1 with $N=n=4$ has no nonzero relation between $2$ and $3$,
+because the candidate quadratic discriminants $8,12,24$ do not divide
+$4$. Thus the group over $\mathbb Q(i)$ is $C_4\times C_4$.
+Complex conjugation fixes the two positive radicals and inverts their
+rotations, giving
+\[
+ \operatorname{Gal}(H_G/\mathbb Q)
+      \simeq(C_4\times C_4)\rtimes C_2,
+ \qquad |\operatorname{Gal}|=32,
+\]
+where $C_2$ acts by inversion on both coordinates.
+
+\paragraph{The graph $K_{5,5}[4]$.}
+Here $A=B=4$ and $n=8$. The initial product is
+$(X^8-1)^{16}(X^8+4)^8(X^8-16)$, and its remaining factors are
+\[
+ X^8+4=(X^4-2X^2+2)(X^4+2X^2+2),
+\]
+\[
+ X^8-16=(X^2-2)(X^2+2)(X^2-2X+2)(X^2+2X+2).
+\]
+Every displayed factor is irreducible by Eisenstein at $2$; the unit
+factor is $\prod_{s\mid8}\Phi_s(X)^{16}$. The negative quartics have
+multiplicity eight, and the four nonunit quadratics have multiplicity one.
+The field is
+\[
+ L=\mathbb Q\bigl(i,\sqrt2,\sqrt{1+i}\bigr).
+\]
+Indeed $(\zeta_{16}4^{1/8})^2=1+i$ and
+$\mathbb Q(\zeta_8)=\mathbb Q(i,\sqrt2)$. The congruence recipe gives
+$|\mathcal R|=32$, ambient degree $16$, and $\kappa=2$, hence $[L:\mathbb Q]=8$.
+For an explicit verification of these integers, the relation condition is
+$e_A+e_B\equiv0\pmod2$; for sum divisible by four the character is trivial,
+and for sum congruent to two modulo four it is $\chi_8$.
+At $u=9$, both characters are $1$, so (IS.12) holds. Finally $L$ is the
+splitting field of $X^4-2X^2+2$: its roots are
+$\pm\sqrt{1+i},\pm\sqrt{1-i}$, with product of the two chosen square roots
+$\sqrt2$. Its group is the transitive group of order eight on these four
+roots, namely the dihedral group $D_8$ of order eight. This example shows
+why the possible order-two kernel in Theorem IS.2 must be retained.
+
+\subsection{Verification and primary sources}
+\label{is-verification-sources}
+
+The companion exact checker constructs the transition matrices directly
+from oriented edges and compares their characteristic polynomials with
+(IS.9), (IS.14), and (IS.15). It compares the orbit sizes given by the
+congruences with independent rational factorization and checks selected
+complete splitting degrees by independently computed primitive elements.
+These finite checks are diagnostics; the uniform proofs above establish
+the statements for every parameter. The proof's dependence on earlier
+literature is as follows.
+
+\begin{enumerate}
+\item H. W. Lenstra, \emph{Galois Groups of Radical Extensions},
+  Theorem 1.1 and pp. 1--2,
+  \href{https://websites.math.leidenuniv.nl/algebra/Lenstra-Radical.pdf}{primary lecture text}.
+  This is the classical Kummer-duality background. The finite relation
+  module and all arithmetic compatibility conditions needed here are
+  evaluated and proved in Theorem IS.1.
+\item B. Conrad, \emph{Quadratic characters associated to quadratic fields},
+  \href{https://math.stanford.edu/~conrad/248APage/handouts/quadchar.pdf}{primary handout},
+  especially Lemma 1.1, the character description in Section 3, and
+  Theorem 3.4 on the minimal cyclotomic field. These give the
+  fundamental-discriminant conductor test used in (IS.5).
+\item D. Foata and D. Zeilberger,
+  \emph{A combinatorial proof of Bass's evaluations of the Ihara--Selberg
+  zeta function for graphs}, Transactions of the American Mathematical
+  Society \textbf{351} (1999), 2257--2274,
+  \href{https://doi.org/10.1090/S0002-9947-99-02234-5}{DOI},
+  \href{https://arxiv.org/abs/math/9806037}{author preprint}.
+  Bass's determinant identity is reproduced directly in (IS.7).
+\item Maize Chico, T. W. Mattman, and A. Richards,
+  \emph{Ihara zeta functions for some simple graph families},
+  \href{https://arxiv.org/html/2501.00639v1}{arXiv:2501.00639v1},
+  Definitions 1.1--1.2 and Section 6. These provide the graph conventions
+  and predecessor formulas for complete bipartite zeta polynomials.
+  The needed determinant product is derived again above, followed by
+  the complete radical and factor classification after subdivision.
+\end{enumerate}
+
+The existing Atlas chapter on complete Ihara factors already treats
+regular graphs with integral adjacency spectrum, and its final subsection
+also treats strongly regular graphs. The results here add the three
+explicit subdivision families and their forest attachments. They do not
+assert a classification of arbitrary graph spectra or arbitrary-graph
+Galois groups.
+
+\clearpage
+
+
+\clearpage
+\section{Verification, provenance and remaining scope}
+The proof arguments are uniform in every stated parameter. Exact programs
+provide additional checks of the finite identities, small-degree
+certificates, arithmetic actions and graph determinant formulas used in
+the text. The source bundle includes their code and machine-readable
+results. These checks do not replace the all-degree proofs.
+
+The rational-shape program verifies 84 full-wreath generation instances,
+78 Laguerre special fibers, 27 Charlier/Bessel identities, 288 simple
+Jacobi pole fibers, 35 endpoint fibers, 36 small-degree wreath checks,
+36 singular-Jacobi scalar identities, and the
+degree-five Laguerre and degree-three Jacobi discriminant obstructions. The Krawtchouk programs reconstruct
+the defining identities, the small-degree Bezout certificate, and the
+norm-index gcd formulas. The Daubechies program checks the exact
+coefficient and local-valuation formulas in representative dyadic
+degrees. The graph program checks 69 nonbacktracking determinants,
+600 bipartite radical-orbit factorizations, 264 theta/bouquet orbit
+factorizations, and 14 independent splitting-field degree computations.
+
+The broad all-degree Daubechies question, arbitrary graph Ihara groups,
+arbitrary spectral maps in the orthogonal families, and unrestricted
+complex Meixner shapes are not resolved by these theorems. Their
+catalogue labels must continue to reflect their broader domains.
+
+\subsection*{Acknowledgements}
+The author acknowledges support from the Morningside Center of
+Mathematics, Chinese Academy of Sciences. These notes were prepared
+with AI-assisted mathematical exploration, separate proof audits,
+primary-source checking and exact symbolic computation. The accompanying
+programs provide reproducible calculations; no proof-assistant
+formalization is asserted.
+\end{document}

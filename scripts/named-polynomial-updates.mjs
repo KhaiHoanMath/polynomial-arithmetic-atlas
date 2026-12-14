@@ -22,6 +22,8 @@ const galoisCompletions20261213=JSON.parse(await readFile(new URL('../content/na
 const algebraNorms20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-algebra-norms/chapters.json',import.meta.url),'utf8'));
 const galoisFurther20261213=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-galois-further-completions/chapters.json',import.meta.url),'utf8'));
 const galoisRounds34=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-13-rounds34/chapters.json',import.meta.url),'utf8'));
+const partialCompletions20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-partial-completions/chapters.json',import.meta.url),'utf8'));
+const factoredAtlas20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-factored-atlas/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -489,7 +491,9 @@ const editions=[
   ...galoisCompletions20261213.chapters,
   ...algebraNorms20261213.chapters,
   ...galoisFurther20261213.chapters,
-  ...galoisRounds34.chapters
+  ...galoisRounds34.chapters,
+  ...partialCompletions20261214.chapters,
+  ...factoredAtlas20261214.chapters
 ];
 
 export async function applyNamedUpdates(context){

@@ -192,7 +192,7 @@ test('all-complex Laguerre states the n=1 exception and both exceptional quadrat
   assert.match(published.text, /both are even[^.]*two geometric irreducible factors/i);
 });
 
-test('strict and saturated Krawtchouk retain different hypotheses and norm indices', async () => {
+test('earlier Krawtchouk scopes retain their hypotheses beneath the full fixed-cutoff completion', async () => {
   const strict = entry('complex-meixner-krawtchouk', 'krawtchouk-strict-cutoffs-all-shifts-powers');
   const saturated = entry('krawtchouk-saturated-cutoffs', 'krawtchouk-saturated-prime-to-six-degrees-all-shifts');
   hasMath(strict.definition, 'N>n\\ge2');
@@ -202,17 +202,28 @@ test('strict and saturated Krawtchouk retain different hypotheses and norm indic
   hasMath(saturated.galois, 'J=\\gcd(d,n,b(n-j))');
   hasMath(saturated.galois, 'n!(-1)^jD^{n-j}/A^n');
   const current = highlight('krawtchouk-fixed-cutoff-complete-ranges');
-  assert.deepEqual(new Set(current.entryIds), new Set([strict.id, saturated.id]));
-  hasMath(current.scope, 'N>n');
-  hasMath(current.scope, 'N=n');
-  hasMath(current.scope, '\\gcd(n,6)=1');
+  assert.deepEqual(new Set(current.entryIds), new Set([
+    'krawtchouk-fixed-cutoff-coordinate-powers',
+    'krawtchouk-saturated-all-shifts-powers'
+  ]));
+  hasMath(current.scope, 'N\\ge n\\ge1');
+  assert.match(current.irreducibility, /degree-one binomial factorization/);
   const rows = await records();
+  for (const id of current.entryIds) assert.equal(rows.get(id)?.gal, 'Proved');
+  const completed = await json('content/named-updates/2026-12-14-partial-completions/saturated-krawtchouk-all-shifts.json');
+  const allShifts = completed.entries.find(row => row.id === 'krawtchouk-saturated-all-shifts-powers');
+  hasMath(allShifts.definition, 'n\\ge2');
+  hasMath(allShifts.galois, 'G_{\\gcd(d,j,b(n-j))}');
+  hasMath(allShifts.galois, 'G_{\\gcd(d,n,b(n-j))}');
+  const proof = await read('dist/' + notePage('saturated-krawtchouk-all-shifts'));
+  assert.match(prose(proof), /square and cube radical/);
+  assert.match(prose(proof), /whole polynomial is the single cyclic group/);
   for (const data of [strict, saturated]) assert.equal(rows.get(data.id)?.gal, 'Proved');
   hasMath(rows.get(strict.id).tex, 'N>n\\ge2', 'The displayed strict cutoff does not become saturated');
   hasMath(rows.get(saturated.id).tex, '\\gcd(n,6)=1', 'The displayed saturated scope retains its degree restriction');
   const grid = entry('krawtchouk-saturated-cutoffs', 'krawtchouk-saturated-grid-gcd-prime-to-six');
   hasMath(grid.definition, '\\gcd(\\gcd(n,j),6)=1');
-  assert.match(grid.note, /square[^.]{0,50}cube|cube[^.]{0,50}square/i, 'Unresolved square or cube cases are not silently discarded');
+  assert.match(grid.note, /square[^.]{0,50}cube|cube[^.]{0,50}square/i, 'The earlier scope retains its documented square/cube limitation');
 });
 
 test('finite seed tables and restricted-shift results stay on family pages rather than headlines', async () => {

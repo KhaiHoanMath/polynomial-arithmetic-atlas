@@ -1,0 +1,488 @@
+\section{The positive-shape seed: a complete retained proof}
+\label{sec:meixner-positive}
+
+This appendix reproduces the positive-shape seed proof from the prior
+Atlas report~\cite{Prior}. It supplies the retained dependency of
+Theorem~\ref{thm:main}; no result here is claimed as new in this chapter.
+
+\begin{theorem}[Retained seed theorem]\label{thm:meixner-positive-group}
+For every $a>0$ and $n\ge1$, $Q_{n,a}(Y,p)$ is irreducible over
+$\mathbb C(p)$ and has group $S_n$. Its splitting field remains an
+$S_n$-extension after either $p=Dt^b$ or
+$p=Dt^b/(Dt^b-1)$, for $D\ne0$, $b\ge1$.
+The seed arithmetic group over any coefficient field is also $S_n$.
+For $n\ge2$ there is a real parameter $p_*\in(0,1)$ whose spectral
+fiber has exactly one double root and otherwise simple roots.
+When $n$ is even, every root of that fiber is positive.
+\end{theorem}
+
+\subsection{Equations, split fibers, and irreducibility}
+
+The defining sum gives the identities
+\begin{align}
+ p(Y+a)Q(Y+1,p)&+(p-1)YQ(Y-1,p)\notag\\
+ &=\{n+(2p-1)Y+ap\}Q(Y,p),\label{eq:seed-difference}\\
+ p(1-p)Q_{pp}&+[1+Y-n+(a+2n-2)p]Q_p\notag\\
+ &-n(n+a-1)Q=0,\label{eq:seed-ode}\\
+ Q(Y,0)&=Y^{\underline n},\qquad Q(Y,1)=(Y+a)_n,\label{eq:seed-split}\\
+ Q(Y,p)&=(-1)^nQ(-a-Y,1-p),\label{eq:seed-reflection}\\
+ \sum_i y_i(p)&=\frac{n(n-1)}2-n(a+n-1)p.\label{eq:seed-trace}
+\end{align}
+These may be checked coefficientwise. Alternatively the terminating
+hypergeometric sum gives the differential equation immediately; the
+standard conventions are those of DLMF Sections 15.10, 18.20 and 18.22.
+
+Regard $Q$ as a polynomial in $p$ with coefficients in $\mathbb C[Y]$.
+Its leading coefficient is the unit $(a)_n$, all other coefficients
+are divisible by $Y$, and the constant coefficient has valuation
+exactly one at $Y=0$. Eisenstein's criterion proves irreducibility
+in $\mathbb C[Y,p]$, hence in $\mathbb C(p)[Y]$.
+
+Near $p=0$, label the analytic roots by $y_i(0)=i$ for $0\le i<n$.
+The finite sum gives $Q(i,p)=O(p^{n-i})$, and the split zero fiber
+has nonzero $Y$-derivative. Therefore
+\begin{equation}
+                         y_i(p)=i+O(p^{n-i}).\label{eq:seed-motion}
+\end{equation}
+
+\subsection{A positive connection formula}
+
+For $0<y<n-1$, $y\notin\mathbb Z$, and $0<p<1$, set $k=n+a-1$ and
+\begin{align*}
+ I_p(y)&=\int_1^{1/p}(u-1)^y u^{-n-1}(1-pu)^k\,du,\\
+ H_p(y)&=\frac{\Gamma(n+a)}{\Gamma(a+y)}
+ p^{n-y}(1-p)^{n+a+y}
+ \sum_{j=0}^{\infty}
+ \frac{(n+1)_j(n+a)_jp^j}{j!\,\Gamma(n-y+1+j)}.
+\end{align*}
+Both functions are positive. We will use
+\begin{equation}
+ \frac{Q(y,p)}{n!}=H_p(y)
+       +\frac{(-1)^{n+1}\sin(\pi y)}{\pi}I_p(y).
+ \label{eq:seed-connection}
+\end{equation}
+Here are sufficient details to establish the identity and its
+monotonicity. Euler's transformation changes the series for $H$ into
+\[
+ \frac{\Gamma(n+a)}{\Gamma(a+y)\Gamma(n-y+1)}
+ p^{n-y}{}_2F_1(-y,1-a-y;n-y+1;p).
+\]
+Substituting $v=1/u$ into $I$ and then rescaling its interval gives
+\[
+ I_p(y)=(1-p)^{n+a+y}
+ \frac{\Gamma(n+a)\Gamma(y+1)}{\Gamma(n+a+y+1)}
+ {}_2F_1(a+y,y+1;n+a+y+1;1-p).
+\]
+They are solutions of \eqref{eq:seed-ode}, with $Y=y$. Their endpoint
+values are
+\[
+ H_0=0,\quad I_0=\frac{\Gamma(y+1)\Gamma(n-y)}{n!},
+ \qquad I_1=0,\quad H_1=\frac{(a+y)_n}{n!}.
+\]
+Euler's beta integral gives $I_0$, and Gauss summation gives $H_1$;
+its excess is $n+a+y>0$. The endpoint values prove independence.
+Expanding $Q/n!$ in this solution basis determines its two
+coefficients; the gamma reflection identity gives precisely
+\eqref{eq:seed-connection}. These steps use the formulas in DLMF
+15.4.20, 15.6.1 and 15.10.
+
+Abel's Wronskian formula shows that $(I/H)'$ never vanishes on
+$(0,1)$. The quotient has endpoint limits $+\infty$ and $0$, so it
+is strictly decreasing there.
+
+\subsection{A strictly concave top interval}
+
+Suppose $n\ge3$, put $J=(n-2,n-1)$, and define
+\[
+ M_p(y)=\frac{|\sin\pi y|I_p(y)}{\pi H_p(y)}\qquad(y\in J).
+\]
+We claim
+\begin{equation}
+                    (\log M_p)''(y)\le-\pi^2/3.\label{eq:seed-concavity}
+\end{equation}
+Write $\psi_1=(\log\Gamma)''$. The series
+$\psi_1(s)=\sum_{j\ge0}(s+j)^{-2}$ implies $\psi_1(s)\le\pi^2/6$
+for $s\ge1$. For a positive sum, the second logarithmic derivative
+equals the weighted mean of the summands' second logarithmic
+derivatives plus a variance. Applied to the positive series for $H$,
+this gives
+\[
+          (\log H_p)''\ge-\psi_1(a+y)-\psi_1(n-y+1)
+                         \ge-\pi^2/3.
+\]
+All differentiations are justified by uniform convergence on compact
+subsets; both trigamma arguments exceed one on $J$.
+
+For the corresponding upper bound on $I$, substitute $x=\log(u-1)$.
+Its second logarithmic derivative is the variance of $x$ for a density
+proportional to
+\[
+ e^{(y+1)x}(1+e^x)^{-n-1}(1-p-pe^x)^k
+ \mathrm{1}_{x<\log((1-p)/p)}.
+\]
+Let $\rho_p$ be this normalized density and $\rho_0$ the density
+obtained by deleting its last factor and cutoff. The deleted weight
+is decreasing, so covariance with $x$ shows
+$E_p x<E_0x$. Set $c=E_0x-E_px>0$; the density
+$\rho_p(x-c)$ then has the same mean as $\rho_0(x)$.
+The derivative of the logarithm of their ratio is
+\[
+ e^{x-c}\left[
+ \frac{(n+1)(e^c-1)}{(1+e^x)(1+e^{x-c})}
+       -\frac{kp}{1-p-pe^{x-c}}\right].
+\]
+The bracket is strictly decreasing. Hence the density ratio is
+unimodal, and its set above one is an interval. Equal masses and
+equal means rule out a single crossing: integration against $x-r$
+would have strict sign if $r$ were its only crossing. Thus the
+difference of the densities has signs $-,+,-$ across two crossings
+$r<s$. Multiplication by $(x-r)(x-s)$ and integration gives a
+nonpositive result. The constant and linear terms cancel, proving
+$\operatorname{Var}_p x\le\operatorname{Var}_0x$.
+The beta integral evaluates the latter variance as
+$\psi_1(y+1)+\psi_1(n-y)$, so
+\[
+                       (\log I_p)''\le\pi^2/3.
+\]
+All required moments exist, since these densities have exponential
+tails (and $\rho_p$ has a finite upper endpoint). Finally
+$(\log|\sin\pi y|)''=-\pi^2\csc^2\pi y\le-\pi^2$.
+Combining the three bounds proves \eqref{eq:seed-concavity}.
+
+\subsection{The first double root and the symmetric group}
+
+On $J$, equation \eqref{eq:seed-connection} is $Q/n!=H(1-M)$.
+For each $p$, the function $M$ extends by zero to the endpoints.
+Its maximum is continuous in $p$ and strictly decreases: evaluate
+the earlier function at a maximizing point for the later parameter.
+The maximum tends to infinity at zero and to zero at one; the
+latter limit is uniform by the displayed formulas for $I,H$.
+There is therefore a unique $p_*\in(0,1)$ with maximum one.
+Strict logarithmic concavity gives two simple roots in $J$ before
+$p_*$ and one double root there at $p_*$. At that point
+$Q_{YY}>0$ and $Q_p>0$, so the local ramification index is two.
+
+To exclude another collision at the same parameter, note that the
+connection formula is positive on the intervals $(j,j+1)$ with
+$j$ of parity opposite to $n$. It is also positive at all
+nonnegative integers, by the finite sum. If $z=y+2$ is a root in
+an allowed interval, the difference equation at $y+1$ gives
+\[
+ (p-1)(y+1)Q(y,p)
+ =[n-y-1+p(2y+2+a)]Q(y+1,p).
+\]
+In the next lower allowed interval the bracket and the rightmost
+polynomial are positive, whereas $(p-1)(y+1)<0$. Thus $Q(y,p)<0$.
+The positive endpoint values provide two roots in that interval.
+Iterating downward accounts for all $n$ roots in even degree; in
+odd degree it accounts for $n-1$, and the remaining root is negative
+because $Q(0,p)>0$ and the leading term has odd degree. Counting
+multiplicities at $p_*$ proves that its top double root is the only
+multiple root. By \eqref{eq:seed-motion}, its labels are $n-2,n-1$.
+Consequently the monodromy contains $(n-2\ n-1)$.
+For $n=2$ the same assertion follows from
+$\operatorname{disc}_YQ=1+4(a+1)p(p-1)$, which has two simple zeros.
+
+It remains to prove primitivity. Each root is $O(p)$ at infinity:
+substitute $Y=pZ$ in the monic polynomial and apply a root bound to
+the bounded coefficients. Suppose there are $h>1$ blocks, each
+of size at least two. The top transposition has its two labels in
+one block, so the $h$ largest labels occupy at most $h-1$ blocks.
+Some block $T$ avoids them. For a block $A$, write
+$w_A=\sum_{i\in A}y_i$. Then
+$w_T-w_T(0)=O(p^{h+1})$. The invariant product
+\[
+                  P(p)=\prod_A(w_A(p)-w_T(0))
+\]
+is integral over $\mathbb C[p]$ and belongs to $\mathbb C(p)$,
+hence lies in $\mathbb C[p]$. Its degree is at most $h$ by the
+growth bound. It is nonzero: otherwise transitivity on the blocks
+would make every block sum the same constant, contradicting
+\eqref{eq:seed-trace}. Its zero at zero has order at least $h+1$,
+a contradiction. Thus the action is primitive. The graph of all
+conjugates of a transposition has invariant connected components;
+primitivity makes it connected, and its edge transpositions generate
+$S_n$. This proves the seed group, with the linear case immediate.
+
+The seed splitting field is unramified at $p=0$. Every nontrivial
+subextension of the cyclic parameter cover $p=Dt^b$ ramifies there,
+so the two fields are disjoint. The same argument at $c=0$, with
+$p=c/(c-1)$, handles native powers. Finally an arithmetic seed
+group both contains the geometric $S_n$ and embeds in $S_n$;
+therefore it is exactly $S_n$.
+
+\subsection{The spectral curve and its bounded-pole functions}
+\label{sec:curve-geometry}
+
+The projective curve $C:Q(Y,p)=0$ is smooth. At $p\ne0,1$,
+simultaneous vanishing of $Q,Q_p$ contradicts uniqueness for the
+ordinary differential equation \eqref{eq:seed-ode}, since its
+solution has nonzero coefficient $(a)_n$ at $p^n$. The split fibers
+handle zero and one. The top homogeneous form is
+\[
+                         n!p^n L_n^{(a-1)}(-Y/p).
+\]
+Laguerre orthogonality for $a-1>-1$ gives $n$ distinct nonzero
+slopes. Thus the $n$ points at infinity are smooth, and both $Y,p$
+have simple poles at each. In particular every seed root has an
+unramified Laurent expansion at infinity.
+
+We will also need the following elementary consequence. A function
+on $C$ with no affine poles and poles of order at most $m$ at all
+points at infinity has a polynomial representative of total degree
+at most $m$. Smoothness makes the affine coordinate ring normal,
+so it has some polynomial representative. Choose one of minimum
+degree $e$. If $e>m$, its leading homogeneous part vanishes at all
+$n$ points at infinity. It is divisible by the squarefree degree-$n$
+leading form of $Q$ (or is zero if $e<n$). Subtracting the
+corresponding multiple of $Q$ lowers $e$, a contradiction.
+
+
+\section{Ratio descent and every nonexceptional shift}
+\label{sec:meixner-all-shifts}
+
+This appendix reproduces the retained Atlas nonexceptional-shift
+theorem and its descent tools~\cite{Prior}. The seed theorem and curve facts are now
+available internally from Appendix~\ref{sec:meixner-positive}.
+
+\begin{theorem}[Retained nonexceptional-shift theorem]
+\label{thm:all-shifts}
+For $a>0$, $A,D\ne0$, $B\ne0,-a$, and $n,d,b\ge1$, both
+parameter conventions in equation~\eqref{eq:mainF} give an irreducible
+polynomial over $\mathbb C(t)$ with group $C_d\wr S_n$.
+Over a field $k\subseteq\mathbb C$ containing $a,A,B,D$,
+the constant field is $k(\zeta_d)$ and the arithmetic group consists
+of every permutation
+$(i,j)\mapsto(\sigma(i),uj+v_i)$ allowed by the cyclotomic action.
+\end{theorem}
+
+\subsection{A central-extension descent lemma}
+
+\begin{lemma}\label{lem:ratio-lift}
+Let $E/F$ be an $S_n$-extension in characteristic zero, with
+$n\ge5$, and suppose $F$ contains all roots of unity. Let
+$a_1,\ldots,a_n\in E^\times$ have the natural permutation action.
+If every $a_i/a_j$ is an $\ell$th power in $E$, for a prime $\ell$,
+then
+\[
+                   a_1=h w^\ell,\qquad
+ h\in F^\times,\quad w\in E^{S_{n-1}}.
+\]
+\end{lemma}
+\begin{proof}
+Adjoin radicals $z_i^\ell=a_i$ with $z_i/z_1\in E$. The resulting
+Galois group over $F$ is a central extension of $S_n$ whose kernel
+is either trivial or the common scalar group $\mu_\ell$.
+We construct a complement. For odd $\ell$, adjust a lift of each
+adjacent transposition by a central scalar so that its square is
+one. For $\ell=2$, this is automatic: a transposition fixes a
+block, acts on its radical by a sign, and its central square fixes
+that radical, hence is trivial. Disjoint transpositions have a
+common fixed block when $n\ge5$; their central commutator acts
+trivially on its radical and is therefore one.
+
+The cube of a product of consecutive involutory lifts is central
+and inverted by either lift. For odd $\ell$ it is one. For
+$\ell=2$, change the signs of successive lifts along the chain
+to make every such cube one; their squares and disjoint commutators
+are unchanged. These are the Coxeter relations of $S_n$, and
+give the desired complement.
+
+The inverse image of the point stabilizer acts on $z_1$ through a
+character into $\mu_\ell$. Its restriction to the complement's
+$S_{n-1}$ extends to $S_n$: it is trivial for odd $\ell$, and
+trivial or sign for $\ell=2$. Combining this with the scalar
+character gives a character of the entire extension. By the normal
+basis theorem, there is a nonzero eigenvector $v$ with that
+character. Then $v^\ell\in F$, while $z_1/v$ is fixed by the
+inverse image of the point stabilizer. Taking $h=v^\ell$ and
+$w=z_1/v$ proves the assertion.
+\end{proof}
+
+\subsection{Excluding ratio powers for nongrid shifts}
+
+For now let $n\ge5$ and assume
+\[
+ B\notin\{0,1,\ldots,n-1\}\cup
+           \{-a,-a-1,\ldots,-a-n+1\}.
+\tag{B.1}
+\]
+Write $N(p)=Q(B,p)$. Its degree is $n$, its leading coefficient
+is $(a)_n$, and its zeros are simple by the parameter differential
+equation. Condition (B.1) excludes zeros at zero and one.
+
+Suppose all ratios $(y_i-B)/(y_j-B)$ are $\ell$th powers in the
+seed splitting field. Lemma~\ref{lem:ratio-lift} gives
+$Y-B=h(p)w^\ell$ in the root field. At a zero $p_i$ of $N$, there
+is one point $P_i$ of $C$ with $Y=B$. The function $Y-B$ is a local
+parameter there because $Q_p(B,p_i)\ne0$. If its ramification
+index over $p_i$ is $e_i$ and $d_i=\operatorname{ord}_{p_i}h$,
+the valuation equation is $e_i d_i\equiv1\pmod\ell$.
+At all other points in that fiber, $Y-B$ is a unit. Their
+ramification indices are therefore multiples of $\ell$. Summing
+indices gives $e_i\equiv n\not\equiv0\pmod\ell$ and
+$d_i\equiv n^{-1}\pmod\ell$. At another finite parameter value,
+an order of $h$ nonzero modulo $\ell$ would make every ramification
+index divisible by $\ell$, contradicting $\ell\nmid n$.
+Thus $h=N^k$ modulo $\ell$th powers, with $kn\equiv1\pmod\ell$.
+
+Write $n=\ell m+r$, $1\le r<\ell$. Raising the relation to the
+power $r$ and absorbing powers produces a function $S$ with
+\[
+                         S^\ell=N(p)/(Y-B)^r.
+\]
+At $P_i$ its order is $(e_i-r)/\ell\ge0$; at another point above
+$p_i$ it has nonnegative order as well. There are no other affine
+poles. Its pole order at every point at infinity is $m$.
+The bounded-pole result from Appendix~\ref{sec:curve-geometry}
+makes $S$ a polynomial of total degree at most $m$.
+The polynomial $(Y-B)^rS^\ell-N$ consequently has degree at most
+$n$ and is a constant multiple of $Q$. Evaluation at $Y=B$
+determines that constant, giving
+\begin{equation}
+                  Q(Y,p)=N(p)-(Y-B)^rS(Y,p)^\ell.
+                  \label{eq:shift-forced}
+\end{equation}
+But the coefficient of $p^{n-1}$ in $Q_Y(B,p)$ is
+$n(a+1)_{n-1}\ne0$, so $r=1$.
+
+Put $W(Y)=Y^{\underline n}$. At $p=0$, equation
+\eqref{eq:shift-forced} reads
+\[
+                         W(Y)-W(B)=-(Y-B)S(Y,0)^\ell.
+\]
+Strict interlacing makes every root of $W'$ simple. This rules out
+$\ell\ge3$. If $\ell=2$, then $n$ is odd and
+$\deg_Y S(Y,0)=(n-1)/2\ge2$. Since $W'$ is squarefree,
+$S(Y,0)$ is squarefree and does not vanish at $B$.
+The critical values of $W$ are
+pairwise distinct in odd degree: reflection about $(n-1)/2$
+negates $W$, and on successive intervals to the right of the center
+\[
+                  |W(x+1)/W(x)|=(x+1)/(n-1-x)>1.
+\]
+Thus their absolute extremal values strictly increase. Reflection
+gives opposite signs at equal absolute values, so no two critical
+values coincide. The displayed square identity would give at least
+two distinct critical points with value $W(B)$, a contradiction.
+All simultaneous ratio powers have now been excluded.
+
+\subsection{The norm and the discriminant class}
+
+An $S_n$-invariant Kummer relation space over $\mathbb F_\ell$
+that contains a nonconstant vector contains a nonzero coordinate
+difference: subtract its conjugate by a transposition. Conjugation
+then gives every coordinate difference. By the preceding argument
+this cannot happen. Every relation must therefore be diagonal.
+
+The norm, up to a nonzero constant, is $N(p)$, which has simple
+zeros and is not an $\ell$th power in $\mathbb C(p)$. A cyclic
+$\ell$-radical subextension of an $S_n$-extension can only be its
+quadratic sign subextension. Thus the sole remaining possibility
+is that $N/\Delta$ is a square, where
+$\Delta(p)=\operatorname{disc}_YQ(Y,p)$.
+The distinct slopes at infinity give
+$\deg\Delta=n(n-1)$, and reflection gives
+$\Delta(1-p)=\Delta(p)$. The order at infinity first forces $n$
+even. Reflection would then make $N(p)/N(1-p)$ square. Since both
+polynomials are squarefree, they have the same roots, and their
+leading coefficients agree. Comparing coefficients of $p^{n-1}$
+gives
+\[
+ nB(a+1)_{n-1}=-n(a+B)(a+1)_{n-1},
+                         \qquad B=-a/2.
+\]
+At the first collision parameter of Appendix~\ref{sec:meixner-positive},
+$\Delta$ has a simple zero and all spectral roots are positive.
+Thus $Q(-a/2,p_*)\ne0$, contradicting the proposed square class.
+There is no diagonal relation either.
+
+Independence modulo every prime dividing $d$ gives independence
+modulo $d$. One may see this directly by dividing a relation by
+successive prime powers and absorbing the intervening roots of
+unity, all of which lie in the geometric base. Kummer theory gives
+kernel $C_d^n$. The full action embeds in $C_d\wr S_n$, with its
+entire kernel and quotient, hence equals that wreath product.
+
+\subsection{Grid shifts and the small-degree certificates}
+
+Every real shift $B>0$ has a private simple zero. For $p<0$, the
+native parameter $c=p/(p-1)$ lies in $(0,1)$; Meixner orthogonality
+with weights $(a)_j c^j/j!$ gives distinct positive roots. The
+smallest root tends to zero as $p\to0^-$, and all roots tend to
+$+\infty$ as $p\to-\infty$, by the Laguerre leading form.
+Some simple fiber therefore contains $B$. The parameter ODE makes
+the corresponding zero of $Q(B,p)$ simple. At a place of the seed
+splitting field, exactly one shifted root has valuation one and
+all the others are units. Reflection proves the same for $B<-a$.
+This covers both grids except $0,-a$. Conjugating a private place
+isolates each coordinate of a Kummer relation, so it excludes every
+nonzero relation, for every power exponent.
+
+For $n=2,3,4$, a nongrid shift also has such a place. Here is the
+complete algebraic certificate used for these three degrees. Form
+\[
+ H(p)=\operatorname{rem}_p
+       (\operatorname{disc}_YQ(Y,p),Q(B,p)).
+\]
+For its coefficients in decreasing powers of $p$, clear their
+denominators and remove factors depending only on $a$. The
+denominators and the removed factors are nonzero for $a>0$;
+their exact factors are recorded in the accompanying certificate.
+Let the resulting polynomials be $H_0,\ldots,H_{n-1}$.
+The monic gcd in $\mathbb Q[a]$ of the resultants
+$\operatorname{Res}_B(H_0,H_j)$, $1\le j<n$, is
+\[
+\begin{array}{c|c}
+n&\text{gcd}\\\hline
+2&a(a+1)\\
+3&a^{16}(a+1)^3\\
+4&a^{81}(a+1)^{25}(a+2)^3.
+\end{array}
+\]
+The independent exact reconstruction supplied with this article
+computes these identities from the defining sum and checks every
+removed factor. Since the gcd never vanishes for $a>0$, the
+remainder cannot be zero. Thus $Q(B,p)$ does not divide the
+discriminant. Its $n$ zeros are simple and avoid zero and one,
+so at least one is a simple spectral fiber, giving the required
+private valuation. This proves the small degrees uniformly in
+the complex shift and the positive real shape.
+
+\subsection{Power base changes and arithmetic constants}
+
+For native powers, the two endpoint fibers in the $Y$-coordinate
+are the disjoint grids in (B.1). At least one endpoint avoids any
+fixed $B$. There the entire radical splitting field is unramified:
+the spectral roots and their shifted radicals are distinct units.
+Every nontrivial subextension of $c=Dt^b$ is ramified at that
+endpoint. The full radical field is therefore disjoint from the
+parameter extension, preserving its group for every $b$.
+This observation also applies to the distinguished shifts.
+
+For direct powers, if $B$ is outside the zero grid, the full
+radical field is unramified at $p=0$ and the same disjointness
+argument applies. The remaining nonexceptional shifts are positive
+integers. Their private simple places occur at negative nonzero
+parameters and remain private under $p=Dt^b$. The seed group still
+is $S_n$ after that substitution, so their full Kummer kernel
+persists as well.
+
+In degree one the radicand is
+\[
+       -\frac{B+ap}{A}=-\frac{(B+a)c-B}{A(c-1)}.
+\]
+Its pole at $c=1$ is simple for every $B$, and remains simple under
+every native power. For direct powers and $B\ne0$, its nonzero
+zeros are simple. These valuations give $C_d$ and irreducibility
+in all stated degree-one cases.
+
+Finally, the arithmetic splitting field contains $k(\zeta_d)$,
+by ratios of radicals in one block. Its automorphisms have the
+form $(i,j)\mapsto(\sigma(i),uj+v_i)$. The geometric group already
+has all $d^n n!$ possible permutations with $u=1$, and restriction
+to $k(\zeta_d)$ is onto. This reaches the upper bound of the
+semilinear wreath action, proving both the arithmetic description
+and the absence of further constants.
+
+

@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Dih}{\operatorname{Dih}}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\ord}{\operatorname{ord}}
+\title{Joint splitting fields of Dickson fibers:\\complete factorizations, cyclotomic constants,\\and zero-shape big $q$-Laguerre substitutions}
+\author{Research notes for the Polynomial Arithmetic Atlas}
+\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the joint splitting field of every finite geometric progression
+of nonconstant Dickson fibers, after any nonzero monomial parameter substitution.
+The factors at opposite levels share a geometric splitting field; all other
+classes have independent geometric groups. We give the exact arithmetic
+constant field and the complete permutation action, including the additional
+real cyclotomic constants introduced by opposite levels. For rational
+coefficients, we classify every polynomial
+$D_e(X,a)^n-D^nt^{sn}$, with $a,D\in\Q^\times$ and $e,n,s\ge1$:
+all irreducible factors, the joint geometric group, the exact constant field,
+and an explicit arithmetic permutation group are provided. These are
+substitutions in the completely factored zero-second-shape big $q$-Laguerre
+family. All source M\"obius substitutions are included. The classical
+Dickson identity and its single-fiber dihedral group are credited to the
+literature; no historical priority assertion is made for the combinations here.
+\end{abstract}
+\tableofcontents
+
+\section{Definitions, field, and relation to the catalogue}
+Write $D_e(X,a)$ for the Dickson polynomial of the first kind, defined by
+\[
+ D_0(X,a)=2,\quad D_1(X,a)=X,\quad
+ D_{e+1}(X,a)=X D_e(X,a)-aD_{e-1}(X,a).
+\]
+Its fundamental identity, which also follows by this recurrence, is
+\begin{equation}\label{eq:dicksonidentity}
+ D_e(u+a/u,a)=u^e+a^eu^{-e}.
+\end{equation}
+The notation $\Dih_e$ means the dihedral group of order $2e$;
+we use it for $e\ge3$. This avoids confusing the degree $e$ with the
+order of the group. The single-fiber theory is classical; see
+Abhyankar--Cohen--Zieve \cite[Section 4]{ACZ}.
+
+In the standard big $q$-Laguerre normalization, cancellation of the
+parameter-only denominator gives
+\begin{equation}\label{eq:zeroq}
+ (aq;q)_n P_n(Y;a,0;q)=\prod_{j=1}^n(Y-q^j a).
+\end{equation}
+The normalized recurrence in Koekoek--Swarttouw
+\cite[Section 3.11, equation (3.11.4)]{KS} also proves this product directly.
+The right side supplies the coefficientwise continuation at roots of unity
+and at $q=1$. It is essential to use this canceled normalization there.
+The current Atlas entry
+\texttt{big-q-laguerre-zero-shape-rational-factorization}
+has proved factors and an undetermined group for arbitrary rational spectral
+maps. The earlier affine-power subfamily was completed in the 13 December
+2026 notes \cite{AtlasOld}; the present chapter concerns Dickson maps and
+their source M\"obius transforms.
+
+Throughout, $t$ is transcendental. Statements over $\C(t)$ are geometric.
+For a subfield $k\subseteq\C$, the arithmetic constant field of a finite
+extension $L/k(t)$ means the algebraic closure of $k$ in $L$.
+Repeated polynomial factors retain their stated multiplicities but do not
+alter the splitting field. The assertions below concern the function-field
+groups; substituting a numerical value for $t$ is a different question.
+
+\section{A branch lemma and the single Dickson cover}
+\begin{lemma}\label{lem:onebranch}
+A finite connected cover of $\mathbb P^1_{\C}$ that is unramified away from
+at most one point has degree one.
+\end{lemma}
+\begin{proof}
+Let the degree be $d$ and the source genus be $g$. Over the possible branch
+point the sum of the ramification contributions is
+$\sum(e_P-1)=d-\#\{P\}\le d-1$. Riemann--Hurwitz gives
+$2g-2\le-2d+(d-1)=-d-1$. Since $g\ge0$, this implies $d\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:disjoint}
+Let $L_1,\ldots,L_r$ be finite Galois extensions of $\C(T)$ whose sets of
+finite branch points are pairwise disjoint. Then their joint group is
+$\prod_i\Gal(L_i/\C(T))$. If none is branched at $T=0$, this group and
+the degree of the joint extension are unchanged by $T=t^s$, for every
+$s\ge1$.
+\end{lemma}
+\begin{proof}
+Inductively intersect $L_i$ with the compositum of the preceding fields.
+Any finite branch point of this intersection would have to occur in both
+branch sets. Thus the intersection is branched only possibly at infinity,
+and is trivial by Lemma~\ref{lem:onebranch}. Because the fields being
+composed are Galois, trivial intersections give the asserted product degree.
+For the last assertion, $\C(t)/\C(T)$ is Galois and branched only at
+$0,\infty$. Its intersection with the original compositum is therefore
+branched only possibly at infinity, hence is trivial. This also proves
+the product assertion after the parameter change.
+\end{proof}
+
+\begin{lemma}\label{lem:single}
+Let $a,\delta\in\C^\times$ and $e\ge3$. The splitting field of
+$D_e(X,a)-\delta T$ over $\C(T)$ is $\C(u)$, where
+\begin{equation}\label{eq:ufiber}
+ u^e+a^e/u^e=\delta T.
+\end{equation}
+It has group $\Dih_e$, and its finite branch points are exactly
+$\delta T=\pm2a^{e/2}$. The expression $a^{e/2}$ here denotes either
+choice of square root of $a^e$, so the unordered pair is unambiguous.
+The same group and irreducibility hold after $T=t^s$, for all $s\ge1$.
+\end{lemma}
+\begin{proof}
+The rational function $(u^{2e}+a^e)/(\delta u^e)$ has degree $2e$.
+Its $2e$ distinct deck transformations are
+$u\mapsto\zeta_e^b u$ and $u\mapsto\zeta_e^b a/u$,
+$b\in\Z/e\Z$. They form $\Dih_e$ and exhaust the extension degree.
+Its roots in the spectral coordinate are
+\begin{equation}\label{eq:roots}
+ x_j=\zeta_e^j u+\zeta_e^{-j}a/u,\qquad j\in\Z/e\Z.
+\end{equation}
+The rational functions in \eqref{eq:roots} are distinct. The induced
+dihedral action is faithful for $e\ge3$: a rotation fixes every label only
+when it is trivial, and a reflection cannot fix all $e$ labels. Thus these
+roots generate the entire deck field. Their orbit is transitive, proving
+irreducibility. The derivative of the map in \eqref{eq:ufiber} vanishes
+precisely at $u^{2e}=a^e$, with ramification index two. The resulting
+values are the stated two nonzero points. At $u=0,\infty$ the ramification
+index is $e$, both above infinity. There are no other branch points.
+Lemma~\ref{lem:disjoint} applies to the power substitution.
+\end{proof}
+
+\section{All geometric-progressions of fibers}
+Fix $q,a,D\in k^\times$, $k\subseteq\C$, and integers $e\ge3$, $n,s\ge1$.
+Consider
+\begin{equation}\label{eq:generalproduct}
+ F(X,t)=\prod_{j=1}^n\bigl(D_e(X,a)-Dq^j t^s\bigr).
+\end{equation}
+Let $S=\{Dq^j:1\le j\le n\}$, with repeated elements removed, and let
+$\delta_1,\ldots,\delta_r$ be representatives of $S$ modulo the relation
+$\delta\sim-\delta$. Choose each representative from $S$. Let
+$E_i=\{0\}$ if $-\delta_i\notin S$, and $E_i=\{0,1\}$ otherwise.
+Put
+\begin{equation}\label{eq:Mgeneral}
+ M=\begin{cases}e,&E_i=\{0\}\text{ for all }i,\\
+ 2e,&E_i=\{0,1\}\text{ for at least one }i.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+Every distinct degree-$e$ factor displayed in \eqref{eq:generalproduct}
+is irreducible over $\C(t)$ and hence over $k(t)$. If $q$ has finite
+order $\ell$, the distinct factors indexed by $j=1,\ldots,\min(n,\ell)$
+occur with multiplicities $1+\lfloor(n-j)/\ell\rfloor$; for $q$ of
+infinite order each factor occurs once.
+
+The joint geometric group, exact arithmetic constants, and arithmetic
+order are respectively
+\begin{equation}\label{eq:generalanswer}
+ \boxed{\Dih_e^r,\qquad
+ K=k(\zeta_M+\zeta_M^{-1}),\qquad
+ |\Gal(F/k(t))|=(2e)^r[K:k].}
+\end{equation}
+Here $r=n$ for $q$ of infinite order. For finite order $\ell$,
+$r=\min(n,\ell/\gcd(\ell,2))$. The case $M=2e$ occurs exactly when
+$\ell$ is even and $n>\ell/2$.
+
+The full arithmetic permutation group is described as follows. Put
+$\Gamma=\Gal(k(\zeta_M)/k)\subseteq(\Z/M\Z)^\times$.
+If $M=e$, label the roots in the $i$th factor by $j\in\Z/e\Z$.
+All permutations are
+\begin{equation}\label{eq:actionodd}
+ (i,j)\longmapsto(i,\epsilon_i(hj+b_i)),\qquad
+ h\in\Gamma,\quad b_i\in\Z/e\Z,\quad\epsilon_i\in\{1,-1\}.
+\end{equation}
+If $M=2e$, label the roots in the $i$th class by
+$j\in\Z/2e\Z$ whose parity belongs to $E_i$. Then all permutations are
+\begin{equation}\label{eq:actioneven}
+ (i,j)\longmapsto(i,\epsilon_i(hj+2b_i)),\qquad
+ h\in\Gamma,\quad b_i\in\Z/e\Z,\quad\epsilon_i\in\{1,-1\}.
+\end{equation}
+Different tuples yield the same permutation precisely by the following
+possible order-two kernel: when $-1\in\Gamma$, simultaneously replace
+$h$ by $-h$, every $\epsilon_i$ by $-\epsilon_i$, and every $b_i$ by
+$-b_i$. There is no such duplication when $-1\notin\Gamma$.
+Equivalently, the group is
+\[
+ \bigl(\Dih_e^r\rtimes\Gamma\bigr)/\langle\rho\rangle,
+\]
+where $\rho$ is the simultaneous reflection and cyclotomic inversion
+if $-1\in\Gamma$, and $\langle\rho\rangle=1$ otherwise.
+\end{theorem}
+\begin{proof}
+First work over $\C$. Choose $u_i$ with
+$u_i^e+a^eu_i^{-e}=\delta_i t^s$. The two levels $\delta_i$ and
+$-\delta_i$ have all roots in the same field: the roots at the latter
+level are
+$\zeta_{2e}^{2j+1}u_i+\zeta_{2e}^{-2j-1}a/u_i$.
+They generate that field because their degree-$e$ dihedral action is
+faithful. Before the substitution $T=t^s$, different representatives have
+disjoint finite branch sets, since $\delta_i^2\ne\delta_j^2$.
+Lemmas~\ref{lem:disjoint} and~\ref{lem:single} prove the geometric
+product, all irreducibilities, and invariance under every $s$.
+
+For the arithmetic calculation set
+$E=k(\zeta_M)(t,u_1,\ldots,u_r)$. Over an algebraic closure of $k$ its
+degree is $(2e)^r$. On the other hand the equations of the $u_i$ give
+an upper bound $(2e)^r$ over $k(t)$. Therefore
+$k(t,u_1,\ldots,u_r)$ is regular over $k$ and has that degree. It is
+linearly disjoint from $k(\zeta_M)$ over $k$, and every $h\in\Gamma$
+lifts by fixing the $u_i$. Consequently
+$\Gal(E/k(t))=\Dih_e^r\rtimes\Gamma$.
+
+All roots of $F$ belong to $E$. In the $M=e$ case they are given by
+\eqref{eq:roots}; in the $M=2e$ case use the labels of
+\eqref{eq:actioneven} and the root
+$\zeta_{2e}^j u_i+\zeta_{2e}^{-j}a/u_i$.
+An automorphism sends
+$u_i\mapsto\zeta_e^{b_i}a^{(1-\epsilon_i)/2}u_i^{\epsilon_i}$ and
+$\zeta_M\mapsto\zeta_M^h$, yielding exactly the stated actions.
+
+For an automorphism to fix every root in a nonpaired block, its rotation
+must vanish and $\epsilon_i h\equiv1\pmod e$. A paired block also
+requires $\epsilon_i h\equiv1\pmod{2e}$. Since $e\ge3$, the sign is
+then forced and is common to all blocks. Thus the root-fixing kernel is
+trivial, or consists of the identity and
+$\rho:(\zeta_M,u_1,\ldots,u_r)\mapsto
+(\zeta_M^{-1},a/u_1,\ldots,a/u_r)$, as claimed.
+This involution is central. The splitting field is exactly $E^{\langle\rho\rangle}$.
+Since the constants of $E$ are $k(\zeta_M)$, its constants are exactly
+$k(\zeta_M+\zeta_M^{-1})$. If $-1\notin\Gamma$, adjoining the real
+cyclotomic element already gives $k(\zeta_M)$; otherwise its index is two.
+This proves \eqref{eq:generalanswer} and the full action.
+The formulas for $r$, $M$, and multiplicities follow by counting the
+distinct $q^j$ and $q^{2j}$.
+\end{proof}
+
+\section{A complete rational-coefficient family in every degree}
+Let $a,D\in\Q^\times$ and $e,n,s\ge1$, and put
+\begin{equation}\label{eq:rationalfamily}
+ H_{e,n,s}(X,t)=D_e(X,a)^n-D^n t^{sn}.
+\end{equation}
+Write $\Phi_d(U,V)=V^{\varphi(d)}\Phi_d(U/V)$ for the homogeneous
+cyclotomic polynomial. Taking $q$ primitive of order $n$ in
+\eqref{eq:zeroq} gives exactly \eqref{eq:rationalfamily} after the
+Dickson substitution.
+
+\begin{theorem}\label{thm:rational}
+For every $e,n,s\ge1$, the complete factorization over $\Q(t)$ is
+\begin{equation}\label{eq:factorPhi}
+ \boxed{H_{e,n,s}(X,t)=
+ \prod_{d\mid n}\Phi_d\bigl(D_e(X,a),Dt^s\bigr),}
+\end{equation}
+and every displayed factor is irreducible of degree $e\varphi(d)$.
+All multiplicities are one.
+
+For $e\ge3$, define
+\[
+ r=\begin{cases}n,&n\text{ odd},\\n/2,&n\text{ even},\end{cases}
+ \qquad M=\begin{cases}e,&n\text{ odd},\\2e,&n\text{ even},\end{cases}
+ \qquad L=\lcm(n,M),
+\]
+and put $\varepsilon=2$ if $\gcd(n,M)\mid2$, and $\varepsilon=1$
+otherwise. The joint geometric group, exact constant field, and
+arithmetic group order are
+\begin{equation}\label{eq:rationalanswer}
+ \boxed{\Dih_e^r,\quad
+ K=\Q(\zeta_n,\zeta_M+\zeta_M^{-1}),\quad
+ (2e)^r\frac{\varphi(L)}{\varepsilon}.}
+\end{equation}
+The full arithmetic permutation action is specified in
+Theorem~\ref{thm:rationalaction} below.
+
+For $e=1$ the geometric group is trivial, the splitting field is
+$\Q(\zeta_n)(t)$, and the arithmetic group is $(\Z/n\Z)^\times$.
+For $e=2$ the geometric group is $C_2^n$, the constants are exactly
+$\Q(\zeta_n)$, and the arithmetic group is
+$C_2^n\rtimes(\Z/n\Z)^\times$, where the units permute the $n$ level
+indices by multiplication. Its order is $2^n\varphi(n)$.
+\end{theorem}
+\begin{proof}
+The cyclotomic identity proves the displayed factorization. For $e\ge3$,
+apply Theorem~\ref{thm:general} over $k=\Q(\zeta_n)$ to the full set
+of $n$ levels. Its geometric group is the asserted product. Over $\Q(t)$
+the splitting field contains $\zeta_n$, because evaluation of $D_e$ at
+a root of the level $\zeta_nDt^s$, followed by division by $Dt^s$,
+recovers $\zeta_n$. Thus its exact constants, by the preceding theorem,
+are $K$ as stated.
+
+The subgroup of $\Gal(\Q(\zeta_L)/\Q)$ fixing $K$ consists of the
+units $h$ with $h\equiv1\pmod n$ and $h\equiv\pm1\pmod M$.
+The plus choice gives the identity. The minus choice exists precisely when
+$1\equiv-1\pmod{\gcd(n,M)}$, by the Chinese remainder theorem, and is
+then distinct because $M\ge3$. Hence $[K:\Q]=\varphi(L)/\varepsilon$.
+For a finite Galois extension, the arithmetic order is the geometric order
+times the degree of its exact constant field, giving the formula.
+
+The geometric group is transitive on the roots at each individual level.
+The arithmetic group permutes primitive $d$th-root levels transitively:
+restriction from the Galois splitting field to $\Q(\zeta_n)$ is
+surjective, and $(\Z/n\Z)^\times\to(\Z/d\Z)^\times$ is surjective
+when $d\mid n$. Consequently every factor in \eqref{eq:factorPhi}
+has a single root orbit, and is irreducible.
+
+For $e=1$ all roots are $D\zeta_n^jt^s$, so the statement is immediate.
+For $e=2$, the factors at the individual levels are
+$X^2-(2a+D\zeta_n^jt^s)$. Their nonzero simple zero sets are disjoint
+as $j$ varies. Valuations at these private zeros give independent quadratic
+classes, so the geometric group is $C_2^n$. The field generated by chosen
+square roots is regular over $\Q(\zeta_n)$, and the cyclotomic
+automorphisms lift by permuting those chosen roots. This gives the stated
+semidirect product and constants. The same level-transitivity argument
+proves \eqref{eq:factorPhi} also in these two small degrees.
+\end{proof}
+
+\begin{theorem}\label{thm:rationalaction}
+The following finite sets of permutations are the entire arithmetic group
+in Theorem~\ref{thm:rational} for $e\ge3$. They supply a group
+description even when the extension by the constant-field group does not
+come with a chosen splitting.
+
+If $n$ is odd, label roots by $(i,j)\in\Z/n\Z\times\Z/e\Z$.
+For each $h\in(\Z/L\Z)^\times$, choose arbitrary
+$b_i\in\Z/e\Z$ and $\epsilon_i\in\{1,-1\}$. The permutations are
+\begin{equation}\label{eq:rationaloddaction}
+ (i,j)\longmapsto\bigl(hi,\epsilon_i(hj+b_i)\bigr).
+\end{equation}
+
+If $n=2r$ is even, take $i\in\{0,\ldots,r-1\}$ and
+$j\in\Z/2e\Z$. For $h\in(\Z/L\Z)^\times$, let
+\[
+ p_h(i)\equiv hi\pmod r,\quad0\le p_h(i)<r,
+ \qquad c_h(i)=\frac{(hi\bmod n)-p_h(i)}r\in\{0,1\}.
+\]
+With arbitrary $b_i\in\Z/e\Z$ and $\epsilon_i\in\{1,-1\}$,
+all permutations are
+\begin{equation}\label{eq:rationalevenaction}
+ (i,j)\longmapsto
+ \bigl(p_h(i),\epsilon_i(hj+c_h(i)+2b_i)\bigr).
+\end{equation}
+The parity of $j$ records which of the opposite levels is used.
+There are exactly $\varepsilon$ parameter tuples for each permutation,
+where $\varepsilon$ is as in Theorem~\ref{thm:rational}.
+\end{theorem}
+\begin{proof}
+For odd $n$ choose $u_i^e+a^eu_i^{-e}=D\zeta_n^it^s$.
+For even $n$ choose the same equation only for $0\le i<r$.
+Over $C=\Q(\zeta_L)$ the joint field
+$E=C(t,u_i)$ has degree $(2e)^r$ and is regular over $C$, by the
+branch argument. It is Galois over $\Q(t)$: every constant automorphism
+$h$ maps the equations to one another, allowing a factor
+$\zeta_{2e}^{c_h(i)}$ when the representative changes sign.
+All possible images of each $u_i$ are therefore
+\[
+ \zeta_e^{b_i}a^{(1-\epsilon_i)/2}u_{hi}^{\epsilon_i}
+ \quad(n\text{ odd}),
+\]
+and
+\[
+ \zeta_{2e}^{c_h(i)+2b_i}
+ a^{(1-\epsilon_i)/2}u_{p_h(i)}^{\epsilon_i}
+ \quad(n\text{ even}).
+\]
+Every such choice is an automorphism: for a fixed $h$ there is at least
+one lift, and composing with the independent dihedral deck transformations
+gives all $(2e)^r$ choices. Apply these images to the root expressions
+\eqref{eq:roots} in the odd case and
+$\zeta_{2e}^j u_i+\zeta_{2e}^{-j}a/u_i$ in the even case.
+This gives \eqref{eq:rationaloddaction} and \eqref{eq:rationalevenaction}.
+
+An automorphism fixing all roots must first fix $\zeta_n$, recovered
+from their levels. The kernel calculation of Theorem~\ref{thm:general}
+then shows that it is either the identity or simultaneous inversion of
+$\zeta_M$ and reflection $u_i\mapsto a/u_i$. The latter is compatible
+with fixing $\zeta_n$ exactly when $\gcd(n,M)\mid2$.
+Thus the kernel has size $\varepsilon$. No assumption that the displayed
+cyclotomic lifts form a homomorphic section is needed.
+\end{proof}
+
+\section{Examples and rational changes of spectral coordinate}
+\begin{corollary}\label{cor:mobius}
+Let $\lambda(X)=(\alpha X+\beta)/(\gamma X+\delta)$ with coefficients
+in the relevant base field and $\alpha\delta-\beta\gamma\ne0$.
+Replace $X$ by $\lambda(X)$ in any polynomial of this chapter and clear
+exactly the denominator power. Every irreducibility, multiplicity,
+constant-field and group assertion remains valid, with the same factor
+degrees. The new permutation action is conjugate through $\lambda^{-1}$.
+\end{corollary}
+\begin{proof}
+A M\"obius map is an isomorphism of the spectral projective line.
+None of the roots in question is a constant spectral value, so no root is
+sent identically to infinity. Clearing the denominator introduces no
+pole factor because numerator and denominator of $\lambda$ are coprime.
+Thus the root fields are unchanged and factor degrees are preserved.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$e$&$n$&$r$&Exact constants $K$&Geometric order&Arithmetic order\\\midrule
+3&2&1&$\Q$&6&6\\
+4&2&1&$\Q(\sqrt2)$&8&16\\
+5&2&1&$\Q(\sqrt5)$&10&20\\
+3&3&3&$\Q(\zeta_3)$&216&432\\
+4&4&2&$\Q(\zeta_8)$&64&256\\
+5&3&3&$\Q(\zeta_3,\sqrt5)$&1000&4000\\\bottomrule
+\end{tabular}
+\end{center}
+These orders hold for every nonzero rational $a,D$ and every $s\ge1$.
+For example,
+\[
+ (X^4-4X^2+2)^2-t^2
+ =(X^4-4X^2+2-t)(X^4-4X^2+2+t)
+\]
+has two irreducible quartic factors. Each individual splitting field has
+geometric and arithmetic group $\Dih_4$ of order eight. Their joint
+geometric group is still $\Dih_4$, while their joint arithmetic group has
+order sixteen and constants $\Q(\sqrt2)$. To see the extra constant
+concretely, roots of the positive level may be written
+$\alpha=\sqrt{2+\sqrt{2+t}}$, $\beta=\sqrt{2-\sqrt{2+t}}$,
+with $\alpha\beta=\sqrt{2-t}$. The opposite-level roots include
+$(\alpha+\beta)/\sqrt2$ and $(\alpha-\beta)/\sqrt2$.
+The theorem proves both containment directions and the exact degree;
+the radical display alone is not being used to exclude smaller fields.
+
+At odd $n$, different levels have independent geometric fields but can
+share constants. For example, $e=5,n=3$ has geometric order $10^3$,
+and exact constants $\Q(\zeta_3,\sqrt5)$ of degree four, hence order
+$4000$. Multiplying separate arithmetic group orders would overcount
+the shared real cyclotomic field.
+
+\section{Verification and scope}
+The accompanying exact Python program checks the Dickson recurrence and
+Laurent identity, cyclotomic factorization, the CRT formula for constants,
+and the finite permutation groups above in a range containing odd/even
+degrees and nontrivial common cyclotomic divisors. These computations are
+independent consistency checks; the unbounded assertions follow from
+the proofs above. No numerical specialization is used to infer a
+function-field group.
+
+This is a complete classification for the stated Dickson and M\"obius
+families, including all $e,n,s$ and all nonzero rational $a,D$ in
+Theorem~\ref{thm:rational}. It does not classify arbitrary rational
+spectral maps in the larger Atlas record. The condition $a\ne0$ is part
+of this family: $a=0$ makes $D_e(X,0)=X^e$ and falls in the already
+classified monomial case \cite{AtlasOld}.
+
+\begin{thebibliography}{9}
+\bibitem{ACZ} S. S. Abhyankar, S. D. Cohen, and M. E. Zieve,
+\emph{Bivariate factorizations connecting Dickson polynomials and Galois theory},
+Trans. Amer. Math. Soc. 352 (2000), 2871--2887, Section 4.
+\url{https://sites.lsa.umich.edu/zieve/wp-content/uploads/sites/822/2026/03/acz.pdf}.
+\bibitem{KS} R. Koekoek and R. F. Swarttouw,
+\emph{The Askey-scheme of hypergeometric orthogonal polynomials and its
+$q$-analogue}, report 98-17 (1998), Section 3.11.
+\url{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}.
+\bibitem{AtlasOld} K.-H. Nguyen-Dang,
+\emph{Big $q$-Laguerre at zero second shape: all shifted coordinate powers,
+joint groups and exact constants}, Polynomial Arithmetic Atlas research
+notes, 13 December 2026, repository commit
+\texttt{684a27f6a021f1de66c8d5445e5537216de23592}.
+\url{https://github.com/KhaiHoanMath/polynomial-arithmetic-atlas}.
+\end{thebibliography}
+\end{document}

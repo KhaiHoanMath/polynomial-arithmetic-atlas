@@ -30,6 +30,61 @@ unresolved questions. The main catalogue keeps compact linked scope rows;
 its search still includes the full record text and references. Existing scope
 links remain available both in the index and in the family guides.
 
+## Joint groups of factored families · 14 December 2026
+
+The [combined mathematical review](literature/reviews/2026-12-14-family-integration.md)
+compares both attached source editions with the primary literature. It integrates
+ten new factored-family records alongside the ten partial-completion records
+below. The existing full fixed-cutoff Krawtchouk record is also completed. These
+are scoped conclusions; the 114 broader Partial records in the source audit
+retain their original irreducibility and Galois statuses.
+
+| Family | Complete scope added |
+| --- | --- |
+| Zero-shape big q-Laguerre | Quadratic, split cyclic, Dickson, and simply branched rational spectral maps, with the stated branch hypotheses, all parameter powers, exact orbit factors and joint arithmetic actions. |
+| Singular Meixner | Every nonpositive integral shape, rational affine shift and both parameter-power conventions in the stated degree range; the fixed grid and moving factor have one explicitly computed joint constant field. |
+| Al-Salam–Carlitz I and II | Separate family statements for all shifts in root-of-unity residues zero and one, including every index at base minus one. Earlier zero-shift residual-degree-two and three results remain available. |
+| Alternative q-Charlier | Every index at base minus one, and residues zero and one at every higher root order, with all shifts, both powers, and the exceptional common-field cases. |
+| Newton compositions | The quadratic boundary for all nonzero rational coefficients and positive exponents, including the two geometric factors' common splitting field and the exact rational irreducibility criterion. |
+
+Related results share one family highlight. The narrower Newton boundary stays
+in its family guide. Carlitz I and II have separate normalized reader notes;
+the common proof and the graph Kummer argument each have their own method guide.
+The four big q-Laguerre maps are presented within the existing family.
+
+The [source edition](content/named-updates/2026-12-14-factored-atlas/) retains eleven
+complete mathematical articles and their compiled theorem numbers. All 4,468
+ordered mathematical expressions are checked against the immutable sources.
+The [replay runner](scripts/factored_atlas_20261214/README.md) runs all twenty distinct
+mathematical programs from that bundle; the five programs for the partial
+completions run separately. Both jobs are required before publication. The
+review records exact computational evidence separately from the unbounded proofs.
+
+## Complete scopes from partial entries · 14 December 2026
+
+The [new mathematical review](literature/reviews/2026-12-14-partial-completions.md)
+records seven proof chapters and ten new complete scopes, together with the
+completion of the existing fixed-cutoff Krawtchouk coordinate-power record.
+The source audit starts with 114 records whose Galois status is Partial,
+49 of which already have proved irreducibility or factorization. These counts
+refer to encompassing catalogue scopes; they are not all resolved by this edition.
+
+| Family | Complete scope |
+| --- | --- |
+| Laguerre | Every nonconstant rational shape map, every input power, all real nonnegative spectral shifts, and every degree at least six. |
+| Jacobi and generalized Bessel | Every rational moving shape and every input power in the displayed fixed-parameter domains; singular Jacobi endpoints have exact monomial factors and complete moving factors. |
+| Krawtchouk | Every saturated cutoff, every complex shift and both parameter-power conventions. Together with the strict-cutoff proof and the linear boundary, this settles the entire existing fixed-cutoff coordinate-power row. |
+| Daubechies | Every dyadic degree has symmetric group; every associated reciprocal filter has the full signed group. The all-degree problem remains partial. |
+| Ihara–Hashimoto | Every uniform subdivision of a complete bipartite graph with both parts of size at least two, every equal-length theta graph and every equal-length cycle bouquet, including pendant forests: all factors, multiplicities and exact arithmetic actions. |
+
+The [proof inputs](content/named-updates/2026-12-14-partial-completions/)
+state the coefficient fields, exceptional cases and historical dependencies.
+The [five verification programs](scripts/partial_completions_20261214/)
+check the explicit identities and finite certificates supporting the uniform
+proofs, and run in both repository validation and publication workflows.
+Broader unresolved scopes retain their original statuses and link to the
+newly completed subfamilies. No historical-priority claim is made.
+
 ## Reviewed edition · 13 December 2026
 
 The [rounds 3–4 review](literature/reviews/2026-12-13-rounds34.md)
@@ -73,7 +128,7 @@ and [Galois Volume III](literature/reviews/2026-12-13-galois-iii.md).
 | [Meixner](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/meixner.html) | Every positive real shape, complex shift and both powers in the native and direct conventions, with the direct linear factorization boundary. |
 | [Chebyshev](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/chebyshev.html) | All four kinds at coefficient two, every index, both signs and all input powers, including reducible members and joint groups; the coefficient-three and function-field pencil results remain separate. |
 | Adjacent Hermite, Laguerre and Jacobi | Every shift and both powers: all complex Laguerre shapes with their degenerations, the stated nonsingular complex Jacobi domain, and scaled Hermite pencils. |
-| [Krawtchouk](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/krawtchouk.html) | All shifts at every strict cutoff; saturated cutoffs have separate unbounded gcd criteria and finite exact certificates. The remaining square/cube grid cases are explicit. |
+| [Krawtchouk](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/krawtchouk.html) | All shifts at every fixed cutoff, including saturated cutoffs and the linear factorization boundary. The 14 December trace argument closes the former saturated square/cube gaps. |
 | [Yamamura](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/yamamura.html) | Seven fixed-prime degree classes with unbounded cofactors; the all-degree conjecture remains open. |
 | [Continuous dual Hahn](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/continuous-dual-hahn.html) | Rational parameter-sum lines, balanced lines and exact exceptions, distinct from the discrete Hahn family. |
 | [Wilson](https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/families/wilson.html) | Every affine shift and power in the enlarged real shape region, arbitrary separate rational changes of two independent parameters, and even-degree complex Morse substitutions. |

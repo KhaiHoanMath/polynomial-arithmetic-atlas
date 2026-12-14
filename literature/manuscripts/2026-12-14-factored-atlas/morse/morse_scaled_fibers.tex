@@ -1,0 +1,783 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\setlength{\emergencystretch}{3em}
+\title{Independent symmetric groups from scaled rational fibers\\
+\large Morse covers, every infinite-order base, and rational trinomial boundaries}
+\author{Mathematical research report}\date{14 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A polynomial with simple critical points and distinct critical
+values has symmetric monodromy.  If at least one critical value is
+nonzero, we prove that scaled fibers at levels distinct modulo roots
+of unity have the full direct product of these groups, after every
+positive parameter power.  A real character of a finitely generated
+multiplicative group selects a private nonzero branch at each step;
+the branch sets may overlap and a critical value may be zero.
+This classifies every finite geometric progression with an
+infinite-order base, for every such Morse polynomial.  The same
+argument applies to every rational map whose finite branch fibers
+each have exactly one point of ramification index two and otherwise
+are unramified, provided one finite branch value is nonzero.
+We also
+classify completely
+\(\prod_{j=0}^{n-1}(X^d-X+c-Dq^jt^s)\) for every rational
+\(c\), every nonzero rational \(q,D\), and every
+\(d\ge2,n,s\ge1\).  A rational critical-value ratio would put
+every conjugate of a pure radical on two distinct circles, forcing
+degree at most two; a norm argument excludes this in higher degree.
+This resolves the remaining opposite-level cases without any size
+restriction on the coefficient.  All repeated levels, the odd-polynomial
+opposite-level overlap, and the exceptional quadratic square are
+included with exact arithmetic constant fields and root actions.
+All source fractional-linear changes are allowed.  These are
+complete subfamilies of the
+factored zero-shape big \(q\)-Laguerre entry.  The monodromy and
+Riemann--Hurwitz inputs are classical; no historical-priority claim
+is made for their combination here.
+\end{abstract}\tableofcontents
+
+\section{The general theorem}
+Let \(k\subseteq\C\), and let \(G\in k[X]\) have degree
+\(d\ge2\).  Suppose:
+\begin{enumerate}
+\item all \(d-1\) zeros of \(G'\) are simple;
+\item their critical values \(\mathcal B=\{G(\alpha):G'(\alpha)=0\}\)
+are pairwise distinct.
+\end{enumerate}
+These are the precise hypotheses meant by a Morse polynomial here.
+For the first theorem, additionally suppose that
+\(0\notin\mathcal B\).  The second theorem allows a zero
+critical value and overlapping branch sets.
+Fix distinct levels \(\delta_1,\ldots,\delta_r\in k^\times\),
+and suppose their scaled branch sets satisfy
+\begin{equation}\label{eq:disjoint}
+ (\mathcal B/\delta_i)\cap(\mathcal B/\delta_j)=\varnothing
+                    \qquad(i\ne j).
+\end{equation}
+
+\begin{theorem}[Complete joint Morse-fiber groups]\label{thm:general}
+For every \(s\ge1\), the polynomial
+\begin{equation}\label{eq:product}
+ F(X,t)=\prod_{i=1}^{r}\bigl(G(X)-\delta_i t^s\bigr)
+\end{equation}
+has exactly its displayed \(r\) irreducible factors over both
+\(\C(t)\) and \(k(t)\), each of degree \(d\).
+All roots are simple.  The joint geometric and arithmetic groups
+are both
+\begin{equation}\label{eq:Sd}
+             \boxed{S_d^r},\qquad |\Gal(F/k(t))|=(d!)^r.
+\end{equation}
+The exact constant field is \(k\).  With roots labeled
+\((i,a)\), \(1\le i\le r\), \(1\le a\le d\), its complete
+permutation action is every independent choice
+\begin{equation}\label{eq:action}
+       (i,a)\longmapsto(i,\sigma_i(a)),\qquad
+                     (\sigma_1,\ldots,\sigma_r)\in S_d^r.
+\end{equation}
+If some levels are repeated in the original product, group them
+first: the group and field use one factor for each distinct level,
+while the original multiplicities are retained in the polynomial.
+\end{theorem}
+
+The following stronger statement needs no disjointness condition.
+
+\begin{theorem}[Levels distinct modulo roots of unity]\label{thm:nontorsion}
+Let \(G\in k[X]\) be Morse of degree \(d\ge2\), with at
+least one nonzero critical value.  Let
+\(\delta_1,\ldots,\delta_r\in k^\times\), \(r\ge1\), and suppose that
+\(\delta_i/\delta_j\) is not a root of unity whenever \(i\ne j\).
+For every \(s\ge1\), the polynomial \eqref{eq:product} has
+exactly its displayed \(r\) geometrically irreducible factors,
+each of degree \(d\), and all roots are simple.  Its geometric
+and arithmetic groups are \(S_d^r\), with exact constant field
+\(k\) and the complete action \eqref{eq:action}.
+The critical-value sets may overlap after scaling, and one
+critical value may be zero.
+\end{theorem}
+
+\begin{corollary}[Every infinite-order base]\label{cor:infinitebase}
+Let \(G\in k[X]\) be any Morse polynomial of degree \(d\ge2\)
+with a nonzero critical value.  Let \(q,D\in k^\times\), with \(q\) of
+infinite multiplicative order, and let \(m_1,\ldots,m_r\)
+be distinct integers.  Then, for every \(s\ge1\),
+\[
+ \prod_{i=1}^r\bigl(G(X)-Dq^{m_i}t^s\bigr)
+\]
+has exactly its displayed geometrically irreducible degree-\(d\)
+factors, exact constants \(k\), and full group \(S_d^r\).
+For a Morse polynomial of degree at least three the nonzero
+critical-value hypothesis is automatic.
+\end{corollary}
+\begin{proof}
+The distinct level ratios are nonzero powers of \(q\), so none
+is a root of unity.  Apply Theorem~\ref{thm:nontorsion}.
+There are \(d-1\) distinct critical values; for \(d\ge3\),
+at least one of these two or more values is nonzero.
+\end{proof}
+
+\section{An explicit family in every degree}
+For \(d\ge2\), \(c\in\Q\), put
+\begin{equation}\label{eq:Gexplicit}
+ G_{d,c}(X)=X^d-X+c.
+\end{equation}
+Let \(q,D\in\Q^\times\), \(n,s\ge1\), and set
+\begin{equation}\label{eq:Fexplicit}
+ F_{d,c,q,D,n,s}(X,t)
+       =\prod_{j=0}^{n-1}\bigl(X^d-X+c-Dq^jt^s\bigr).
+\end{equation}
+
+Let \(r\) be the number of distinct levels \(Dq^j\), namely
+\begin{equation}\label{eq:levelcount}
+ r=\begin{cases}n&q\notin\{1,-1\},\\
+ 1&q=1,\\\min(n,2)&q=-1.
+ \end{cases}
+\end{equation}
+If \(q=1\), its single factor has multiplicity \(n\).
+If \(q=-1\), the level \(D\) has multiplicity
+\(\lceil n/2\rceil\), and the level \(-D\), if present,
+has multiplicity \(\lfloor n/2\rfloor\).
+
+\begin{theorem}[Complete rational classification]\label{thm:uniform}
+For every \(c\in\Q\), \(q,D\in\Q^\times\),
+\(d\ge2\), and \(n,s\ge1\), the following exhaust all cases.
+
+\emph{The cases with a nonzero critical value: \((d,c)\ne(2,1/4)\).}
+Every distinct displayed factor in \eqref{eq:Fexplicit} is
+geometrically irreducible of degree \(d\), with the multiplicities
+just stated.  The exact constant field is \(\Q\).  The joint
+geometric and arithmetic group is
+\begin{equation}\label{eq:allrationalgroup}
+ \boxed{\begin{cases}
+ S_d&c=0,\ d\text{ odd},\ q=-1,\ n\ge2,\\
+ S_d^r&\text{otherwise}.
+ \end{cases}}
+\end{equation}
+In the exceptional first line the two distinct factors share
+their entire splitting field: if \(\alpha_a\) are the roots
+at level \(D\), the roots at level \(-D\) are \(-\alpha_a\),
+and every \(\sigma\in S_d\) simultaneously permutes both
+sets by \(\alpha_a\mapsto\alpha_{\sigma(a)}\).  In every
+other Morse case the complete action is the independent block
+action \eqref{eq:action}.
+
+\emph{The quadratic-square case \((d,c)=(2,1/4)\).}
+Write \(Y=X-1/2\), so the factors are
+\(Y^2-Dq^jt^s\).
+If \(s=2a+1\) is odd, each distinct factor is geometrically
+irreducible of degree two.  Its joint exact constant field and
+group are
+\begin{equation}\label{eq:quadraticodd}
+ K=\begin{cases}\Q&n=1,\\\Q(\sqrt q)&n\ge2,\end{cases}
+ \qquad
+ G_{\rm geom}=C_2,\qquad
+ G_{\rm arith}=C_2\times\Gal(K/\Q).
+\end{equation}
+If \(s=2a\) is even, the geometric group is trivial, and
+\begin{equation}\label{eq:quadraticeven}
+ K=\begin{cases}\Q(\sqrt D)&n=1,\\
+ \Q(\sqrt D,\sqrt q)&n\ge2,
+ \end{cases}
+ \qquad G_{\rm arith}=\Gal(K/\Q).
+\end{equation}
+The latter is \(C_2^e\), where \(e\) is the rank of the
+displayed rational squareclasses (including the sign coordinate).
+For \(n\ge2\), its degree is one if both \(D,q\) are squares,
+four if \(D,q,Dq\) are all nonsquares, and two otherwise.
+For \(n=1\), its degree is one or two according as \(D\) is
+or is not a square.
+A factor at level \(Dq^j\) splits over \(\Q(t)\) into the
+two linear factors
+\[
+ Y-t^a\sqrt{Dq^j},\qquad Y+t^a\sqrt{Dq^j}
+\]
+exactly when \(Dq^j\) is a rational square; otherwise it remains
+irreducible of degree two.  All these linear factors exist
+geometrically.  The repeated-level multiplicities remain those
+in \eqref{eq:levelcount}.
+\end{theorem}
+
+\begin{lemma}[A two-circle obstruction]\label{lem:twocircles}
+Let \(N\ge1\) be an integer, and let \(\alpha,\beta\) be algebraic numbers with
+\(\alpha^N=\beta^N=a\in\Q^\times\).  If
+\(\alpha-r\beta=b\in\Q^\times\) for \(r\in\Q^\times\),
+then \([\Q(\alpha):\Q]\le2\).
+\end{lemma}
+\begin{proof}
+Since \(\beta=(\alpha-b)/r\), every embedding of
+\(\Q(\alpha)\) into \(\C\) sends \(\alpha\) to a point
+\(z\) satisfying simultaneously
+\[
+ |z|=|a|^{1/N},\qquad |z-b|=|r|\,|a|^{1/N}.
+\]
+These are two circles with distinct centers, because \(b\ne0\).
+They have at most two intersection points.  In characteristic
+zero all conjugates are distinct, proving the degree bound.
+\end{proof}
+
+\begin{lemma}[Critical radicals have no small-degree exception]\label{lem:radicaldegree}
+If \(d\ge4\) and \(\alpha^{d-1}=1/d\), then
+\([\Q(\alpha):\Q]\ge3\).  For \(d=3\), the two roots
+are \(\pm1/\sqrt3\).
+\end{lemma}
+\begin{proof}
+Put \(N=d-1\ge3\), and suppose the degree is \(e\le2\).
+The reciprocal \(\gamma=1/\alpha\) is an algebraic integer,
+with \(\gamma^N=N+1\).  Taking its norm gives
+\[
+   \operatorname{Norm}(\gamma)^N=(N+1)^e.
+\]
+Thus \(N\mid e\,v_p(N+1)\) for every prime \(p\).
+If \(N\) is odd, \(N+1\) must be an \(N\)th power of a
+positive integer, impossible since \(1<N+1<2^N\).
+If \(N\) is even, it must at least be an \(N/2\)th power.
+For \(N=4\), the integer \(5\) is not a square.  For even
+\(N\ge6\), \(1<N+1<2^{N/2}\), excluding this possibility.
+The latter inequality follows at \(N=6\) and then by induction
+in steps of two.  The degree-two assertion is immediate.
+\end{proof}
+
+\begin{lemma}[Every rational ratio of critical values]\label{lem:ratios}
+The critical points of \(G_{d,c}\) are the distinct roots of
+\(\alpha^{d-1}=1/d\), with distinct critical values
+\begin{equation}\label{eq:criticalvalues}
+             b_\alpha=c-\frac{d-1}{d}\alpha.
+\end{equation}
+They are nonzero unless \((d,c)=(2,1/4)\).
+If \(c\ne0\), the ratio of two distinct nonzero critical values
+is never rational.  If \(c=0\), their rational ratios belong to
+\(\{1,-1\}\), and \(-1\) occurs exactly when \(d\) is odd.
+\end{lemma}
+\begin{proof}
+The formula follows from \(\alpha^d=\alpha/d\).
+For \(d\ge3\), every critical point is irrational by
+Lemma~\ref{lem:radicaldegree} and the explicit \(d=3\) case,
+so its critical value cannot vanish at rational \(c\).
+For \(d=2\), the single critical value is \(c-1/4\).
+
+Suppose \(c\ne0\) and
+\(b_\alpha/b_\beta=r\in\Q\) for distinct critical points.
+Then \(r\ne0,1\) and
+\[
+ \alpha-r\beta=\frac{dc(1-r)}{d-1}\in\Q^\times.
+\]
+For \(d\ge4\), the two-circle lemma contradicts
+Lemma~\ref{lem:radicaldegree}.  For \(d=3\), distinct
+critical points have \(\beta=-\alpha\), so the left side is
+\((1+r)\alpha\); it is rational only when it is zero,
+again contradicting the nonzero right side.  For \(d=2\)
+there is only one critical point.
+If \(c=0\), ratios are \((d-1)\)st roots of unity.  Their
+only rational possibilities are \(1,-1\), and \(-1\) is
+such a root precisely when \(d-1\) is even.
+\end{proof}
+
+\begin{proof}[Proof of the complete rational classification]
+First exclude \((d,c)=(2,1/4)\).  The preceding lemma proves
+all Morse hypotheses.  If \(q\notin\{1,-1\}\), it has
+infinite order, so Corollary~\ref{cor:infinitebase} gives the
+full product.  If \(q=1\), the single-factor case of
+Theorem~\ref{thm:general} gives \(S_d\).
+It remains to consider \(q=-1\).  An intersection of the finite
+branch sets at the two distinct rational levels \(D,-D\)
+would give the rational ratio \(b/b'=-1\).
+For \(c\ne0\) this is impossible.  For \(c=0\) it can
+occur only for opposite levels and odd \(d\).
+Thus Theorem~\ref{thm:general} gives the
+product group in every stated ordinary case.
+In the remaining odd-polynomial case,
+\(G_{d,0}(-X)=-G_{d,0}(X)\), so the two opposite fibers
+have identical splitting fields already over \(\Q(t)\).
+The single-fiber case of Theorem~\ref{thm:general} proves
+its group \(S_d\), its exact constants, and the simultaneous
+root action asserted in \eqref{eq:allrationalgroup}.
+
+It remains to prove every quadratic-square assertion.
+Choose \(\beta=\sqrt q\); omit it when \(n=1\).
+If \(s=2a+1\), all roots in the \(Y\) coordinate are
+\[
+        \pm t^a\beta^j\sqrt{Dt},\qquad 0\le j<n.
+\]
+The splitting field is exactly \(K(t)(\sqrt{Dt})\): the
+\(j=0\) roots recover \(\sqrt{Dt}\), and the ratio of
+the \(j=1\) and \(j=0\) roots recovers \(\beta\) when
+present.  The simple zero of \(Dt\) at \(t=0\) proves
+degree two over \(\bar\Q(t)\), hence regularity over \(K\)
+and exact constants \(K\).  The signs on \(\sqrt{Dt}\)
+and the constant \(\beta\) vary independently, giving
+\eqref{eq:quadraticodd}.  Each displayed factor has an odd
+valuation at \(t=0\) and is irreducible even geometrically.
+
+If \(s=2a\), the roots are
+\(\pm t^a\beta^j\sqrt D\), so the splitting field is
+exactly \(K(t)\) with \(K\) in \eqref{eq:quadraticeven}.
+The usual quadratic squareclass criterion gives its degree
+\(2^e\).  Explicitly its automorphisms are the signs
+\((\epsilon_D,\epsilon_q)\in\{1,-1\}^2\) satisfying
+\[
+ \epsilon_D^u\epsilon_q^v=1
+ \quad\text{whenever}\quad D^u q^v\in\Q^{\times2},
+ \qquad (u,v)\in\{0,1\}^2,
+\]
+with the \(q\) coordinate omitted for \(n=1\).
+They act on the \(j\)th root pair by the sign
+\(\epsilon_D\epsilon_q^j\).
+For odd \(s\), the corresponding action is the unrestricted
+moving sign times the permitted constant sign \(\epsilon_q^j\).
+These formulas give every arithmetic permutation.  Finally
+\(Dq^jt^{2a}\) is a square in \(\Q(t)\) exactly when
+\(Dq^j\) is a rational square, proving the stated linear or
+quadratic rational factors and finishing every case.
+\end{proof}
+
+\section{Complete monodromy and disjointness proof}
+We include the standard arguments in full.  The Morse symmetric-group
+theorem and generation by finite inertia are classical; see
+Serre~\cite[Theorems 4.4.1, 4.4.5 and Proposition 4.4.6]{Serre}.
+Over \(\Q\) and before the parameter power, the regular product
+assertion is already Nguyen-Dang~\cite[Lemma 2.4(i)]{Taylor},
+applied to \(g_i=-G/\delta_i\).  The additional work for the
+explicit family here is the complete rational critical-value
+ratio calculation, the private-branch argument for levels
+distinct modulo roots of unity, the parameter-power argument,
+and the exact boundary classifications.  We make no claim of
+historical priority for these deductions.
+Disjoint branch sets also give the product result in the tame
+finite-field setting of Kurlberg--Rosenzweig~\cite[Proposition 9(2)]{KR}.
+Our characteristic-zero proof uses Riemann--Hurwitz for smooth
+projective curves, in the precise form recorded in the
+Stacks Project~\cite[Section 53.12, Tag 0C1B]{StacksRH}.
+
+\begin{lemma}[No nontrivial cover with one branch point]\label{lem:onebranch}
+A finite connected cover of \(\mathbb P^1_\C\) unramified away
+from at most one point has degree one.
+\end{lemma}
+\begin{proof}
+For a cover of degree \(e\), the ramification contribution over
+its only possible branch point is
+\(\sum_P(e_P-1)=e-\#\{P\}\le e-1\).
+Riemann--Hurwitz on the smooth projective normalization gives
+\[
+ 2g-2\le-2e+(e-1)=-e-1.
+\]
+Since \(g\ge0\), this implies \(e\le1\).
+\end{proof}
+
+\begin{lemma}[The single Morse polynomial]\label{lem:morse}
+For any Morse polynomial \(G\), allowing a zero critical value,
+the splitting field of
+\(G(X)-T\) over \(\C(T)\) has group \(S_d\), and its finite
+branch set is exactly \(\mathcal B\).
+\end{lemma}
+\begin{proof}
+The map \(x\mapsto G(x)\) from \(\mathbb P^1_x\) to
+\(\mathbb P^1_T\) has degree \(d\); equivalently
+\(G(X)-T\) is irreducible over \(\C(T)\).  One elementary
+algebraic verification is that \(G(X)-T\), linear in \(T\),
+generates a prime ideal in \(\C[X,T]\), and Gauss's lemma
+passes its irreducibility to \(\C(T)[X]\).
+Thus its monodromy group acts transitively on the \(d\) roots.
+
+At a critical point \(\alpha\), simplicity of the zero of
+\(G'\) gives a local expansion
+\[
+ G(\alpha+z)=G(\alpha)+\tfrac12G''(\alpha)z^2+O(z^3),
+ \qquad G''(\alpha)\ne0.
+\]
+The distinct-critical-value hypothesis says no other critical
+point lies over the same value.  Therefore inertia at this finite
+branch value is a single transposition on the roots.  All other
+finite fibers are unramified, including in the Galois closure:
+locally away from a critical value the inverse branches are
+unramified, and their compositum stays unramified.
+
+Let \(N\) be the normal subgroup generated by all finite inertia
+groups in the Galois group.  The fixed field of \(N\) is
+unramified at every finite point, so Lemma~\ref{lem:onebranch}
+makes it trivial.  Hence the full group is generated by
+transpositions.  A transitive group generated by transpositions
+is \(S_d\): form the graph whose edges are these transpositions;
+the generated group is the product of the symmetric groups on
+its connected components, and transitivity forces one component.
+\end{proof}
+
+\begin{lemma}[Disjoint finite branches and all parameter powers]\label{lem:disjoint}
+Let \(L_1,\ldots,L_r\) be finite Galois extensions of
+\(\C(T)\) with pairwise disjoint finite branch sets.  Their
+compositum has the direct-product group.  If none is ramified
+at \(T=0\), the same group and degree persist after
+\(T=t^s\) for every \(s\ge1\).
+\end{lemma}
+\begin{proof}
+Inductively intersect \(L_i\) with the compositum of its
+predecessors.  Any finite ramification of this intersection
+would have to belong to both branch sets.  The intersection is
+therefore unramified away from infinity, and is trivial by
+Lemma~\ref{lem:onebranch}.  Both extensions are Galois, so this
+trivial intersection proves linear disjointness and multiplies
+the degrees.  This proves the direct-product statement.
+
+The extension \(\C(t)/\C(T)\), \(T=t^s\), is cyclic and
+branched only at \(0,\infty\).  Its intersection with the
+compositum just found is unramified at \(0\), because that
+compositum is, and is unramified at every other finite point.
+Again the intersection is trivial.  Linear disjointness gives
+the same full degree and group after base change.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+For a level \(\delta_i\), Lemma~\ref{lem:morse} gives group
+\(S_d\) and finite branch set \(\mathcal B/\delta_i\) for
+\(G(X)-\delta_i T\).  Condition \eqref{eq:disjoint} and
+Lemma~\ref{lem:disjoint} give the joint group \(S_d^r\).
+No branch set contains zero.  The same lemma therefore preserves
+the entire product under \(T=t^s\), with no restriction on \(s\).
+In particular each factor retains a transitive degree-\(d\)
+root action, proving geometric irreducibility.
+
+Distinct factors have disjoint roots, since their difference is
+\((\delta_j-\delta_i)t^s\ne0\).  Each is separable, as its
+discriminant is a nonzero rational function.  Hence all roots
+of the product are simple.  Over \(k(t)\), each factor is
+defined over the base field, so every arithmetic automorphism
+fixes its block of roots.  The arithmetic group consequently
+embeds in \(S_d^r\).  It already contains the full geometric
+group \(S_d^r\), so equality holds, and its constant quotient
+is trivial.  This proves the exact constants, complete action,
+and all irreducible-factor assertions.
+\end{proof}
+
+\begin{lemma}[A nonzero transposition survives every power]\label{lem:powertransposition}
+If \(G\) is Morse and has a nonzero critical value, then
+\(G(X)-\delta t^s\) has group \(S_d\) over \(\C(t)\),
+for every \(\delta\in\C^\times\) and \(s\ge1\).
+Above each nonzero critical value divided by \(\delta\),
+every preimage under \(t\mapsto t^s\) has transposition inertia.
+\end{lemma}
+\begin{proof}
+Let \(L/\C(T)\) be the splitting field of
+\(G(X)-\delta T\).  Lemma~\ref{lem:morse} gives group
+\(S_d\).  Its intersection \(I\) with the cyclic extension
+\(\C(t)/\C(T)\), \(T=t^s\), is Galois over \(\C(T)\).
+Choose a nonzero critical value \(b\).  The power cover is
+unramified at \(T=b/\delta\), so \(I\) is unramified there.
+Consequently \(\Gal(L/I)\) contains the inertia transposition
+at this point.  This subgroup is normal in \(S_d\), and the
+normal closure of a transposition is all of \(S_d\): its
+conjugates are all transpositions, which generate \(S_d\).
+Thus \(I=\C(T)\).  The two Galois extensions are linearly
+disjoint, and the base-changed splitting field still has group
+\(S_d\).  The map \(t\mapsto t^s\) is unramified above
+each nonzero finite point.  Its local change of coordinate
+therefore preserves the inertia transposition at every
+preimage of \(b/\delta\).
+\end{proof}
+
+\begin{lemma}[An extremal level has a private branch]\label{lem:privatelevel}
+Let \(B\subset\C^\times\) be finite and nonempty, and let
+\(\delta_1,\ldots,\delta_r\in\C^\times\) have pairwise
+ratios that are not roots of unity.  The levels may be ordered
+so that, for each \(i\), the set \(B/\delta_i\) has an
+element outside \(\bigcup_{j<i}B/\delta_j\).
+\end{lemma}
+\begin{proof}
+Let \(H\) be the subgroup of \(\C^\times\) generated by
+\(B\) and the levels.  This is a finitely generated abelian
+group.  Its torsion subgroup consists of its roots of unity,
+and \(H/H_{\rm tors}\) is a free abelian group of finite rank.
+The images of the levels in this quotient are pairwise distinct.
+Choose a real linear functional on its real vector space that
+separates these finitely many images: the forbidden functionals
+are finitely many proper hyperplanes.  It gives an additive
+homomorphism \(\chi:H\to\mathbb R\) with distinct values
+on the levels.  Reorder them so that
+\(\chi(\delta_1)<\cdots<\chi(\delta_r)\), and choose
+\(b\in B\) minimizing \(\chi(b)\).
+
+If \(b/\delta_i=b'/\delta_j\) with \(b'\in B\) and
+\(j<i\), then
+\[
+ \chi(b')=\chi(b)-\chi(\delta_i)+\chi(\delta_j)
+                  <\chi(b),
+\]
+contradicting minimality.  Therefore \(b/\delta_i\) is
+the required private element at every step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nontorsion}]
+Write \(B=\mathcal B\setminus\{0\}\), which is nonempty.
+By Lemma~\ref{lem:powertransposition}, each splitting field
+\(L_i/\C(t)\) of \(G(X)-\delta_i t^s\) has group \(S_d\).
+Order the levels as in Lemma~\ref{lem:privatelevel}.  For each
+\(i\), choose its private nonzero branch value
+\(T_i\in B/\delta_i\).  Every root \(t_i\) of
+\(t^s=T_i\) is a transposition branch for \(L_i\), and
+none is a branch point for any preceding \(L_j\).
+A possible zero critical value does not affect this statement,
+because \(t_i\ne0\).
+
+Let \(M_{i-1}=L_1\cdots L_{i-1}\).  The compositum is
+unramified at \(t_i\), because all its constituent extensions
+are unramified there.  The intersection
+\(I_i=L_i\cap M_{i-1}\) is Galois over \(\C(t)\) and
+unramified at \(t_i\).  Hence the normal subgroup
+\(\Gal(L_i/I_i)\) contains a transposition, and equals
+\(S_d\) by the same normal-closure argument.  Thus
+\(I_i=\C(t)\).  Induction gives joint group \(S_d^r\).
+This proof allows arbitrary overlaps at other finite branches,
+including a branch shared at zero.
+
+Transitivity gives geometric irreducibility of every factor;
+distinct levels give disjoint root sets.  Over \(k(t)\), the
+arithmetic group embeds in \(S_d^r\), since it preserves every
+factor, and contains the geometric product already proved.
+Equality proves the exact constants \(k\), all arithmetic
+permutations, and every assertion of the theorem.
+\end{proof}
+
+\section{Rational maps and the Atlas family}
+The private-branch proof applies to rational maps as well.
+Here a branch value is a value of the map on the target projective
+line; the ramification points in its fiber may include the source
+point at infinity.
+
+\begin{theorem}[All rational maps with simple finite branching]\label{thm:rational}
+Let \(k\subseteq\C\), and let \(G=U/V\in k(X)\), where
+\(U,V\in k[X]\) are coprime and
+\(d=\max(\deg U,\deg V)\ge2\).  Suppose that every finite
+branch value of \(G:\mathbb P^1\to\mathbb P^1\) has in
+its fiber exactly one point of ramification index two, with
+every other point unramified.  Make no restriction at the target
+value infinity.  Assume that at least one finite branch value
+is nonzero.
+
+For \(\delta_1,\ldots,\delta_r\in k^\times\) whose pairwise
+quotients are not roots of unity, and every \(s\ge1\),
+\[
+ \prod_{i=1}^r\bigl(U(X)-\delta_i t^sV(X)\bigr)
+\]
+has exactly its displayed geometrically irreducible factors,
+each of degree \(d\), and all roots are simple.  Its geometric
+and arithmetic groups are \(S_d^r\), its exact constants are
+\(k\), and every independent block permutation occurs.
+In particular this holds for \(\delta_i=Dq^{m_i}\), whenever
+\(q,D\in k^\times\), \(q\) has infinite order, and the
+integers \(m_i\) are distinct.
+
+For \(d\ge3\) the nonzero-branch hypothesis follows from the
+other hypotheses.  The theorem includes every simply branched
+rational map of degree at least three.  In degree two, the only
+excluded branch-value configuration is \(\{0,\infty\}\).
+\end{theorem}
+\begin{proof}
+The polynomial \(U(X)-TV(X)\) is primitive and linear in
+\(T\) over \(\C[X]\), because \(U,V\) are coprime.
+It is irreducible in \(\C(X)[T]\), hence in \(\C[X,T]\)
+by Gauss's lemma, and then in \(\C(T)[X]\).
+Its Galois group acts transitively on its \(d\) roots.
+The stated ramification hypothesis makes each finite inertia
+generator a single transposition, including when the ramified
+point in that fiber is the source point at infinity.
+The normal subgroup generated by these finite inertia groups
+has quotient cover unramified away from infinity.  By
+Lemma~\ref{lem:onebranch} that quotient is trivial.  Thus the
+whole group is generated by transpositions, and transitivity
+makes it \(S_d\), as in Lemma~\ref{lem:morse}.
+
+For every level, intersect its splitting field over \(\C(T)\)
+with \(\C(t)\), where \(T=t^s\).  The latter cyclic cover
+is unramified at a nonzero finite branch value divided by the
+level.  Its common quotient therefore kills an inertia
+transposition.  A normal subgroup of \(S_d\) containing such
+a transposition is all of \(S_d\), so the intersection is
+trivial.  Each individual group after the power substitution
+is still \(S_d\); inertia at every nonzero finite branch
+preimage is unchanged.
+
+Apply Lemma~\ref{lem:privatelevel} to the finite nonzero branch
+set of \(G\).  In the indicated order, each level has a private
+nonzero transposition branch relative to all preceding levels.
+Its intersection with their compositum is Galois and unramified
+at that branch; its defining normal subgroup again contains
+a transposition and hence equals \(S_d\).  Induction gives
+the product \(S_d^r\), exactly as in the proof of
+Theorem~\ref{thm:nontorsion}.
+
+The degree of \(U-\delta_i t^sV\) is \(d\): its leading
+coefficient cannot vanish identically, since at least one of
+\(U,V\) has degree \(d\) and \(t\) is transcendental.
+If two distinct factors had a common root, subtracting their
+equations would force both \(U\) and \(V\) to vanish there,
+contradicting coprimality.  The group on each block is transitive,
+so each factor is geometrically irreducible, and characteristic
+zero gives separability.  The arithmetic block-permutation upper
+bound \(S_d^r\) equals the geometric group, proving the exact
+constants and complete arithmetic action.
+
+Finally, Riemann--Hurwitz for the source projective line gives
+total ramification \(2d-2\).  The contribution above target
+infinity is at most \(d-1\).  Every finite branch fiber
+contributes one, so there are at least \(d-1\) distinct finite
+branch values.  For \(d\ge3\), at least one is nonzero.
+For \(d=2\), absence of a nonzero finite branch forces precisely
+the two branch values \(0,\infty\).  This also proves the
+stated simply branched cases.
+\end{proof}
+
+For any \(H\in\operatorname{PGL}_2(k)\), write
+\(H(X)=(aX+b)/(c_0X+e)\), \(ae-bc_0\ne0\), and put
+\[
+ \widetilde U=(c_0X+e)^dU(H(X)),\qquad
+ \widetilde V=(c_0X+e)^dV(H(X)).
+\]
+These are coprime polynomials defining a rational map of degree
+\(d\).  At a pole of \(H\), they cannot both vanish, because
+at least one of \(U,V\) has degree \(d\); elsewhere their
+coprimality follows from that of \(U,V\).
+Replacing each factor by
+\(\widetilde U-\delta_i t^s\widetilde V\) retains its degree,
+splitting field, irreducibility, and group: the maps \(H,H^{-1}\)
+give inverse rational correspondences on the generic roots.
+Separate \(H_i\) for different factors work as well.
+
+In the canceled big \(q\)-Laguerre normalization at zero second
+shape, the established product is
+\begin{equation}\label{eq:qidentity}
+       (aq;q)_n P_n(Y;a,0;q)=\prod_{j=1}^n(Y-q^ja).
+\end{equation}
+Here \((z;q)_n=\prod_{j=0}^{n-1}(1-zq^j)\).  The right
+side is also the coefficientwise continuation at \(q=\pm1\).
+Identity~\eqref{eq:qidentity} is the factorization retained in
+the Atlas entry
+\begin{center}\path{big-q-laguerre-zero-shape-rational-factorization},\end{center}
+whose broad rational-map Galois scope remains ``Not determined''
+in snapshot
+\begin{center}\texttt{684a27f6a021f1de66c8d5445e5537216de23592}.\end{center}
+It follows directly from the zero-shape normalized recurrence
+in Koekoek--Swarttouw~\cite[Section 3.11]{KS}; the Atlas
+factorization report records it explicitly~\cite{Atlas}.
+Taking \(a=Dq^{-1}t^s\) and \(Y=G(H(X))\) gives the
+consecutive-level cases above, after clearing the fixed source
+denominator.  Thus every rational spectral map satisfying
+Theorem~\ref{thm:rational}, including the Morse polynomial cases,
+is classified for every infinite-order complex base.
+For \(G=G_{d,c}\) with rational \(c\), the classification also
+includes all rational finite-order bases and the quadratic-square
+boundary.  The unrestricted rational-map scope is not claimed solved.
+
+\section{Examples and reproducible exact checks}
+For every \(d,n,s\ge1\) with \(d\ge2\), the polynomial
+\[
+ \prod_{j=0}^{n-1}\bigl(X^d-X+3-2^jt^s\bigr)
+\]
+has \(n\) geometrically irreducible degree-\(d\) factors,
+exact constants \(\Q\), and full group \(S_d^n\).
+Thus \(d=5,n=3\) gives order \(120^3=1\,728\,000\),
+for every positive \(s\).  At \(q=-1\), the corresponding
+product instead has only two distinct factors for \(n\ge2\),
+with group \(S_d^2\) and the explicit multiplicities above.
+The same conclusion holds for \(c=1/7\) and \(q=11/10\),
+despite the absence of a useful elementary size gap between
+successive branch sets: the rational-ratio obstruction proves
+their exact disjointness in every degree.
+
+The stronger theorem also handles overlapping critical-value sets.
+For \(G(X)=X^3-3X+6\), the critical values are \(4,8\).
+At levels \(1,2,4\), the scaled branch sets are
+\(\{4,8\},\{2,4\},\{1,2\}\); consecutive sets intersect.
+Nevertheless
+\[
+ \prod_{j=0}^{n-1}\bigl(X^3-3X+6-2^jt^s\bigr)
+\]
+has full group \(S_3^n\) over \(\Q(t)\), for every
+\(n,s\ge1\), with exact constants \(\Q\).
+Replacing the constant \(6\) by \(2\) gives critical values
+\(0,4\).  Before the parameter power, all factors share the
+branch at zero.  The same group and exact constants still follow from
+Corollary~\ref{cor:infinitebase}.
+
+A nonpolynomial example is
+\[
+ G(X)=\frac{X^3+X}{X^2+2},\qquad
+ \prod_{j=0}^{n-1}\bigl(X^3+X-2^jt^s(X^2+2)\bigr).
+\]
+The numerator of \(G'\) is \(X^4+5X^2+2\), with four
+simple zeros, and the finite branch polynomial is
+\(-8Z^4-71Z^2-4\), which is squarefree and nonzero at zero.
+The two finite poles and the source point infinity are
+unramified.  Thus the four finite branch fibers satisfy
+Theorem~\ref{thm:rational}.  The displayed product has full
+group \(S_3^n\) and exact constants \(\Q\), for every
+\(n,s\ge1\).
+
+The exact branch polynomial for \(G_{d,c}\) is
+\begin{equation}\label{eq:branchpolynomial}
+ B_{d,c}(Z)=d^d(Z-c)^{d-1}-(-1)^{d-1}(d-1)^{d-1}.
+\end{equation}
+Its roots are exactly \eqref{eq:criticalvalues}.  In particular
+\[
+ \disc_X\bigl(X^d-X+c-\delta T\bigr)
+   =(-1)^{d(d-1)/2+d-1} B_{d,c}(\delta T).
+\]
+The program \path{verify_morse_scaled_fibers.py} checks this
+identity symbolically, checks private finite branches after
+parameter powers using exact polynomial gcds, and independently
+computes several actual specialized Galois groups and their
+quadratic discriminant fields.  Its complete results are saved
+in \path{morse_scaled_fibers_certificates.json}.  These finite
+checks support the algebraic formulas; the preceding arguments
+prove every unbounded assertion.  The separate verifier
+\path{verify_morse_extremal_branches.py} checks the two overlapping
+branch examples above, including even powers that remove the
+ramification at zero, and certifies a private simple nonzero
+discriminant factor at every compositum step.
+
+\begin{thebibliography}{9}\raggedright\small
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Serre}
+J.-P. Serre, \emph{Topics in Galois Theory}, course notes by H. Darmon,
+1991 version, Section 4.4, Theorems 4.4.1 and 4.4.5,
+Proposition 4.4.6.
+\url{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf}.
+
+\bibitem{KR}
+P. Kurlberg and L. Rosenzweig, \emph{Prime and M\"obius correlations
+for very short intervals in \(\mathbb F_q[x]\)}, author version
+dated 1 July 2020, Proposition 9(2).
+\url{https://kurlberg.github.io/eprints/shortintervals.pdf}.
+
+\bibitem{Taylor}
+K.-H. Nguyen-Dang, \emph{Galois groups of Taylor polynomials:
+prescriptions and arithmetic families}, preprint 2610.00527v3,
+2026, Lemma 2.4(i), printed page 8.
+\url{https://hexagonmath.org/pdf/2610.00527v3}.
+
+\bibitem{StacksRH}
+The Stacks Project Authors, \emph{The Stacks Project}, Section 53.12,
+``Riemann--Hurwitz'', Tag 0C1B, including the characteristic-zero
+formula and Lemmas 53.12.2--53.12.4.
+\url{https://stacks.math.columbia.edu/tag/0C1B}.
+
+\bibitem{KS}
+R. Koekoek and R. F. Swarttouw, \emph{The Askey-scheme of
+hypergeometric orthogonal polynomials and its \(q\)-analogue},
+Report 98-17, Delft University of Technology, 1998, Section 3.11.
+\url{https://arxiv.org/abs/math/9602214}.
+
+\bibitem{Atlas}
+K.-H. Nguyen-Dang, \emph{Polynomial Arithmetic Atlas},
+``Big \(q\)-Laguerre and \(q\)-Laguerre under every rational
+substitution'', 11 December 2026, zero-second-shape product;
+snapshot \texttt{684a27f6a021f1de66c8d5445e5537216de23592}.
+\url{https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials/notes/q-laguerre-rational-compositions.html}.
+\end{thebibliography}
+\end{document}
