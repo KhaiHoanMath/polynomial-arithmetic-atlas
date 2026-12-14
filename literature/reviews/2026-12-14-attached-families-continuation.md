@@ -124,6 +124,16 @@ horizontally scrollable paragraphs. The observed defect was a one- or two-pixel
 vertical scrollbar in the Meixner statement; wide formulas retain horizontal
 scrolling.
 
+A postdeployment browser review confirmed the intended Meixner reading order,
+six current and twelve earlier proof links, the corrected Laguerre statement,
+and the retained Pollaczek arithmetic supplement. An old Meixner catalogue
+link still opens its subject, collection and family and highlights the correct
+scope. All thirteen measured headings and paragraphs in the open Meixner
+record had no vertical overflow. Four direct section headings still had
+two pixels of overflow with the inherited 1.08 line height; the follow-up
+stylesheet raises only these headings to a 1.3 line height, preserving
+horizontal scrolling for wide content.
+
 ## Verification for this continuation
 
 - The independent Laguerre regression passed 67 exact cases: 32 zero shifts
