@@ -753,6 +753,60 @@ test('new results keep related families together and reset their search cleanly'
  for(const counts of area.querySelectorAll('.browse-counts'))assert.doesNotMatch(counts.textContent,/\b1 (?:families|results)\b/,'reset restores grammatically correct full counts');
 });
 
+test('rendered mathematics survives preview initialization, search and reset',async()=>{
+ const page=new JSDOM(html,{url:'https://khaihoanmath.github.io/polynomial-arithmetic-atlas/named-polynomials.html',runScripts:'outside-only',pretendToBeVisual:true});
+ const win=page.window,doc=win.document;
+ win.HTMLElement.prototype.scrollIntoView=function(){};
+ try{
+  const family=doc.querySelector('[data-result-family="q-bateman-22"]');
+  const collection=family.closest('[data-result-collection]');
+  const catalogue=doc.querySelector('[data-catalogue-group="q-bateman"]');
+  const familyTitle=family.querySelector('.result-family-name');
+  const resultTitle=family.querySelector('.family-highlight h3 > a');
+  assert.ok(familyTitle.querySelector('.katex'),'the real basic Bateman family title contains rendered mathematics');
+  assert.ok(collection.querySelector('.result-collection-preview .katex'),'the server renders collection previews correctly');
+  assert.ok(catalogue.querySelector('.catalogue-family-preview .katex'),'the server renders catalogue member previews correctly');
+  // Current theorem titles are plain text. Exercise a formula-bearing theorem
+  // title in this isolated document using the same already-rendered formula.
+  resultTitle.append(doc.createTextNode(' '),familyTitle.querySelector('.katex').cloneNode(true));
+  const originalTitles=[familyTitle,resultTitle,catalogue.querySelector('.catalogue-member-title')].map(node=>[node,node.innerHTML]);
+  function assertPreview(preview,titles,limit){
+   const shown=titles.slice(0,limit);
+   const expected=shown.map(sourceText).join(' · ')+(titles.length>limit?' · '+(titles.length-limit)+' more':'');
+   assert.equal(sourceText(preview),expected,'each formula is represented once, with its original TeX');
+   assert.deepEqual([...preview.querySelectorAll('.katex')].map(node=>node.outerHTML),shown.flatMap(title=>[...title.querySelectorAll('.katex')].map(node=>node.outerHTML)),'painted mathematics and its accessible MathML both survive');
+   assert.equal(preview.querySelector('a'),null,'a preview does not add a link inside its disclosure summary');
+  }
+  function checkPreviews(){
+   assertPreview(collection.querySelector('.result-collection-preview'),[...collection.querySelectorAll('[data-result-family]:not([hidden]) .result-family-name')],5);
+   assertPreview(family.querySelector('.result-family-preview'),[...family.querySelectorAll('[data-highlight-id]:not([hidden]) h3 > a')],2);
+   assertPreview(catalogue.querySelector('.catalogue-family-preview'),[...catalogue.querySelectorAll('[data-catalogue-member]:not([hidden]) .catalogue-member-title')],5);
+  }
+  win.eval(script);
+  checkPreviews();
+  const resultSearch=doc.querySelector('[data-highlight-search]'),catalogueSearch=doc.getElementById('named-filters');
+  function search(value){
+   resultSearch.querySelector('input').value=value;
+   resultSearch.querySelector('input').dispatchEvent(new win.Event('input',{bubbles:true}));
+   catalogueSearch.elements.namedItem('q').value=value;
+   catalogueSearch.dispatchEvent(new win.Event('change',{bubbles:true}));
+  }
+  search('q-Bateman');checkPreviews();
+  assert.ok(collection.querySelector('.result-collection-preview .katex'));
+  assert.ok(family.querySelector('.result-family-preview .katex'));
+  assert.ok(catalogue.querySelector('.catalogue-family-preview .katex'));
+  search('no matching preview regression 987654321');checkPreviews();
+  assert.equal(collection.hidden,true);assert.equal(catalogue.hidden,true);
+  resultSearch.reset();catalogueSearch.reset();
+  await new Promise(resolve=>win.setTimeout(resolve,5));
+  checkPreviews();
+  assert.ok(collection.querySelector('.result-collection-preview .katex'));
+  assert.ok(family.querySelector('.result-family-preview .katex'));
+  assert.ok(catalogue.querySelector('.catalogue-family-preview .katex'));
+  for(const [title,markup] of originalTitles)assert.equal(title.innerHTML,markup,'preview updates clone rather than move or rewrite the source title');
+ }finally{win.close();}
+});
+
 test('withdrawn highlights keep their old links without returning to the selected results',async()=>{
  const config=JSON.parse(await readFile(new URL('content/family-organization-completions-20261213.json',base),'utf8'));
  const current=new Set(highlights.flatMap(result=>[result.id,...(result.aliases??[])]));

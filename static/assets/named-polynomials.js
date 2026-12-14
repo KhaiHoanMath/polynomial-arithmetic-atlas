@@ -7,6 +7,18 @@
     const label=counter.nextElementSibling;
     if(label?.hasAttribute('data-count-label'))label.textContent=countNoun(value,label.dataset.countLabel,label.dataset.countPlural);
   }
+  // Keep the rendered mathematics and its accessibility markup together.
+  // textContent would concatenate KaTeX's MathML, TeX and painted glyphs.
+  function updatePreview(preview,titles,limit){
+    if(!preview)return;
+    const content=document.createDocumentFragment();
+    titles.slice(0,limit).forEach((title,index)=>{
+      if(index)content.append(document.createTextNode(' · '));
+      for(const child of title.childNodes)content.append(child.cloneNode(true));
+    });
+    if(titles.length>limit)content.append(document.createTextNode(' · '+(titles.length-limit)+' more'));
+    preview.replaceChildren(content);
+  }
   function hashTarget(){
     try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return null;}
   }
@@ -172,7 +184,7 @@
     const area=resultForm.closest('#new-results'),input=resultForm.querySelector('input'),category=resultForm.elements.namedItem('category');
     const normalize=text=>text.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−-]/g,' ');
     const cards=[...area.querySelectorAll('[data-highlight-id]')].map(card=>({
-      card,title:card.querySelector('h3').textContent,terms:normalize([card.dataset.resultSearch,card.dataset.familyId,card.dataset.highlightCategory,
+      card,title:card.querySelector('h3 > a')??card.querySelector('h3'),terms:normalize([card.dataset.resultSearch,card.dataset.familyId,card.dataset.highlightCategory,
         card.closest('[data-result-family]').querySelector('summary').textContent,card.closest('[data-result-collection]')?.querySelector('.result-collection-title').textContent??'',card.textContent].join(' '))
     }));
     const families=[...area.querySelectorAll('[data-result-family]')];
@@ -199,15 +211,15 @@
         item.family.hidden=item.visible===0;
         updateCount(item.counter,item.visible);
         const titles=item.cards.filter(({card})=>!card.hidden).map(({title})=>title);
-        item.preview.textContent=titles.slice(0,2).join(' · ')+(titles.length>2?' · '+(titles.length-2)+' more':'');
+        updatePreview(item.preview,titles,2);
       }
       for(const {section,families:members,counter,totalCounter,preview} of collections){
         const visible=members.filter(item=>item.visible>0);
         section.hidden=visible.length===0;
         updateCount(counter,visible.length);
         updateCount(totalCounter,visible.reduce((sum,item)=>sum+item.visible,0));
-        const titles=visible.map(item=>item.family.querySelector('.result-family-name').textContent);
-        preview.textContent=titles.slice(0,5).join(' · ')+(titles.length>5?' · '+(titles.length-5)+' more':'');
+        const titles=visible.map(item=>item.family.querySelector('.result-family-name'));
+        updatePreview(preview,titles,5);
       }
       for(const {section,link,families:members,counter,familyCounter} of groups){
         const count=members.reduce((total,family)=>total+family.visible,0);
@@ -268,6 +280,7 @@
   const names=['q','irr','gal','topic','outcome','contribution','review','family'];
   const catalogueGroups=[...document.querySelectorAll('[data-catalogue-group]')].map(group=>({
     group, counter:group.querySelector('.named-group-count'),
+    preview:group.querySelector('.catalogue-family-preview'),members:[...group.querySelectorAll('[data-catalogue-member]')],
     entries:[...group.querySelectorAll('[data-named-entry]')]
   }));
   const memberRows=[...document.querySelectorAll('[data-catalogue-member]')].map(member=>({member,counter:member.querySelector('[data-catalogue-member-count]'),entries:[...member.querySelectorAll('[data-named-entry]')]}));
@@ -310,7 +323,9 @@
       item.group.hidden=visible===0;
       updateCount(item.counter,visible);
       const memberTotal=item.group.querySelector('[data-catalogue-member-total]');
-      updateCount(memberTotal,item.group.querySelectorAll('[data-catalogue-member]:not([hidden])').length||Number(visible>0));
+      const visibleMembers=item.members.filter(member=>!member.hidden);
+      updateCount(memberTotal,visibleMembers.length||Number(visible>0));
+      if(item.members.length)updatePreview(item.preview,visibleMembers.map(member=>member.querySelector('.catalogue-member-title')),5);
     }
     for(const {topic,groups,counter,familyCounter,jump} of topicRows){
       const visibleGroups=groups.filter(item=>item.visible>0);
