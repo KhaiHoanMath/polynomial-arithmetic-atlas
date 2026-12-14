@@ -84,6 +84,12 @@ def main():
         body = markup.split('<span id="' + slug + '-theorem"></span>', 1)[1]
         body = body.split('<!-- editorial-supplements-begin -->', 1)[0]
         observed = parser.rendered_math(body)
+        for correction in article.get('proseCorrections', []):
+            before, after = correction['before'], correction['after']
+            if before in body or body.count(after) != 1:
+                local.append('Missing or duplicated prose correction: ' + correction['id'])
+            if parser.rendered_math(before) != parser.rendered_math(after):
+                local.append('Prose correction changes source mathematics: ' + correction['id'])
         if expected != observed:
             first = next((i for i, pair in enumerate(zip(expected, observed))
                           if pair[0] != pair[1]), min(len(expected), len(observed)))
@@ -113,6 +119,7 @@ def main():
                            for kind, expr in expressions)
         reports.append({'page': slug, 'source_math': len(expected),
                         'body_math': len(observed),
+                        'prose_corrections': [item['id'] for item in article.get('proseCorrections', [])],
                         'source_labels': len(labels), 'failures': local})
         failures.extend({'page': slug, 'failure': issue} for issue in local)
     node = r'''

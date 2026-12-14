@@ -3,6 +3,12 @@
 The public reading order is family, exact scope, proof, and shared method.
 Report chronology belongs in the source correspondence and review history.
 
+Within each family guide, scopes selected in the explicit highlights registry
+precede the other records. Their full definitions and all other records remain
+available. A proof is marked as superseded only when the `superseded` metadata
+names a replacement that contains its stated scope.
+Distinct parameter conventions and useful arithmetic supplements stay separate.
+
 ## Browsing hierarchy
 
 The catalogue opens with a compact grid of mathematical subjects. An opened

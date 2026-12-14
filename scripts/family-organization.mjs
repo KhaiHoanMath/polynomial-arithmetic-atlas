@@ -440,7 +440,10 @@ export async function organizeFamilies(context){
     const earlierList=moreNotes.map(proofItem).join('');
     // The guide is the complete record: retain definitions, both conclusions,
     // examples, references, attribution and any interactive content together.
-    const entries=f.records.map(r=>{
+    const selectedScopeIds=new Set(current.flatMap(h=>h.entryIds));
+    const readingOrder=[...f.records.filter(r=>selectedScopeIds.has(r.id)),
+      ...f.records.filter(r=>!selectedScopeIds.has(r.id))];
+    const entries=readingOrder.map(r=>{
       const body=r.body.replace(`href="#item-${r.id}"`,`href="${familyPath(f.id)}#item-${r.id}"`);
       return `<details class="family-scope-record" id="scope-${r.id}" data-source-record="${r.id}"><summary><span>${r.titleHtml}</span><span class="family-scope-badges"><span class="named-status status-${r.irr.toLowerCase().replaceAll(' ','-')}">Irreducibility: ${esc(r.irr)}</span><span class="named-status status-${r.gal.toLowerCase().replaceAll(' ','-')}">Galois: ${esc(r.gal)}</span></span></summary><div class="family-record-content">${body}</div><p class="family-record-links"><a data-catalogue-index href="named-polynomials.html#item-${r.id}">Catalogue index</a></p></details>`;
     }).join('');

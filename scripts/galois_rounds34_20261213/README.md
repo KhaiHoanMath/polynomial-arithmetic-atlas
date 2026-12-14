@@ -32,6 +32,7 @@ that write their own reports.
 python -m pip install -r scripts/galois_rounds34_20261213/requirements.txt
 python -B scripts/galois_rounds34_20261213/run_checks.py
 python -B scripts/galois_rounds34_20261213/check_first_kind_joint_compositum.py
+python -B scripts/galois_rounds34_20261213/check_laguerre_fixed_multiplicities.py
 ```
 
 Use `--suite rank-one`, `--suite round3`, or `--suite round4` to select a bundle.
@@ -45,6 +46,13 @@ and generator containment independently of the group-order table. It checks
 the residual/full degrees \(8,8\) at exponent two and \(16,32\) at exponent
 four. The supplementary proof explains the cyclotomic compositum in every
 degree and exponent.
+
+The separate Laguerre regression reconstructs the polynomials from their finite
+coefficient formula. It checks that the fixed factor at shape `alpha=-m` has
+root multiplicity `dm` at zero spectral shift, and multiplicity `m` at nonzero
+shift. The moving factor is coprime to the fixed factor. These checks protect
+the corrected boundary wording; the factorization identity proves it for all
+degrees and powers.
 
 ## Reproduce the web edition
 
@@ -73,6 +81,14 @@ The source label “main” becomes “source-main” to keep the page landmark
 unique. The publication-link map points an Atlas source citation to its
 rendered theorem; the retained manuscript still records the original pinned
 source URL. These web changes do not alter any mathematical expression.
+
+`source-edition.json` records exact, explained `proseCorrections` when a
+mathematical wording defect is found in an uploaded manuscript. The renderer
+requires each original sentence to occur exactly once and refuses a prose
+correction that changes its ordered formulas. The independent checker verifies
+the corrected sentence, formula preservation, and unchanged manuscript hashes.
+The Laguerre fixed-factor correction multiplies each multiplicity already in
+`X^d+B/A` by `m`, including the repeated root when `B=0`.
 
 Source chapters that cover several named families are partitioned by the
 family organizer. Its separate audit reconstructs every original interval,

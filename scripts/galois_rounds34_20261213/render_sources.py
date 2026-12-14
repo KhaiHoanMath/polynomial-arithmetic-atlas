@@ -148,6 +148,22 @@ def render(article, numbering):
             body=body.replace(original_url,published_url)
             used_links.append({'source':original_url,'published':published_url})
 
+    # Correct documented prose defects in the public edition while preserving
+    # the uploaded manuscript and every ordered source formula. Each correction
+    # is exact, unique, and included in the source correspondence below.
+    used_corrections=[]
+    math_pattern=r'\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]'
+    for correction in article.get('proseCorrections',[]):
+        before,after=correction['before'],correction['after']
+        if not correction.get('id') or not correction.get('reason'):
+            raise ValueError('Undocumented prose correction: '+slug)
+        if before==after or body.count(before)!=1:
+            raise ValueError('Prose correction must match once: '+slug+' '+correction['id'])
+        if re.findall(math_pattern,before)!=re.findall(math_pattern,after):
+            raise ValueError('Prose correction changes source formulas: '+correction['id'])
+        body=body.replace(before,after,1)
+        used_corrections.append(correction)
+
     # Paragraph-level source headings become the next web level, without jumps.
     last=[1]
     def heading(match):
@@ -163,7 +179,9 @@ def render(article, numbering):
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate anchors in '+slug)
     for anchor in re.findall(r'href="#([^"]+)"',body):
         if anchor not in ids:raise ValueError('Missing local target '+slug+': '+anchor)
-    return body,{'slug':slug,'source':article['source'],'source_sha256':digest(original),'html_sha256':digest(body),'expressions':len(expressions),'expression_sha256':digest(json.dumps(expressions,ensure_ascii=False)),'anchors':len(ids),'compiled_labels':len(labels),'theorem_captions':len(theorem_events),'publication_links':used_links,'reserved_label_mapping':{'main':'source-main'} if 'main' in labels else {}}
+    record={'slug':slug,'source':article['source'],'source_sha256':digest(original),'html_sha256':digest(body),'expressions':len(expressions),'expression_sha256':digest(json.dumps(expressions,ensure_ascii=False)),'anchors':len(ids),'compiled_labels':len(labels),'theorem_captions':len(theorem_events),'publication_links':used_links,'reserved_label_mapping':{'main':'source-main'} if 'main' in labels else {}}
+    if used_corrections:record['prose_corrections']=used_corrections
+    return body,record
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
