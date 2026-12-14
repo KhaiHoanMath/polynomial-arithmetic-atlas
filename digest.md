@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-12-12T20:37:49Z
+Last attempted scan: 2026-12-14T08:38:43Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,157 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | ok | 7 | 2026-12-12T20:37:49Z |  |
-| arxiv/irreducibility\-galois | ok | 16 | 2026-12-12T20:37:49Z |  |
-| arxiv/named\-families | ok | 7 | 2026-12-12T20:37:49Z |  |
-| conrad\-notes/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| crossref/arboreal | ok | 14 | 2026-12-12T20:37:49Z |  |
-| crossref/galois | ok | 39 | 2026-12-12T20:37:49Z |  |
-| crossref/irreducibility | ok | 7 | 2026-12-12T20:37:49Z |  |
-| existing\-arxiv | ok | 100 | 2026-12-12T20:37:49Z | Rotating batch: 100 attempted of 196 registered\. |
-| existing\-corrections | ok | 50 | 2026-12-12T20:37:49Z | Rotating batch: 50 attempted of 367 registered\. |
-| existing\-doi | ok | 50 | 2026-12-12T20:37:49Z | Rotating batch: 50 attempted of 367 registered\. |
+| arxiv/dynamics\-finite\-multivariate | ok | 5 | 2026-12-14T08:38:43Z |  |
+| arxiv/irreducibility\-galois | ok | 9 | 2026-12-14T08:38:43Z |  |
+| arxiv/named\-families | ok | 6 | 2026-12-14T08:38:43Z |  |
+| conrad\-notes/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| crossref/arboreal | ok | 12 | 2026-12-14T08:38:43Z |  |
+| crossref/galois | ok | 40 | 2026-12-14T08:38:43Z |  |
+| crossref/irreducibility | ok | 6 | 2026-12-14T08:38:43Z |  |
+| existing\-arxiv | ok | 100 | 2026-12-14T08:38:43Z | Rotating batch: 100 attempted of 196 registered\. |
+| existing\-corrections | ok | 50 | 2026-12-14T08:38:43Z | Rotating batch: 50 attempted of 367 registered\. |
+| existing\-doi | failed | 49 | 2026-12-12T20:37:49Z | Rotating batch: 50 attempted of 367 registered\. 10\.6084/m9\.figshare\.35203789\.v1: HTTPError: HTTP Error 404: Not Found |
 | existing\-non\-crossref | not-covered | 0 | never | 22 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 1 | 2026-12-12T20:37:49Z |  |
-| hal/families | ok | 13 | 2026-12-12T20:37:49Z |  |
-| hal/irreducibility\-galois | ok | 15 | 2026-12-12T20:37:49Z |  |
-| hexagon/polynomial\-arithmetic | ok | 7 | 2026-12-12T20:37:49Z |  |
-| journal\-finite\-fields/polynomial\-arithmetic | ok | 0 | 2026-12-12T20:37:49Z |  |
-| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-12T20:37:49Z |  |
-| juul\-research/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-12-12T20:37:49Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-12T20:37:49Z |  |
-| zenodo/families | ok | 17 | 2026-12-12T20:37:49Z |  |
-| zenodo/irreducibility\-galois | ok | 5 | 2026-12-12T20:37:49Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 1 | 2026-12-14T08:38:43Z |  |
+| hal/families | ok | 1 | 2026-12-14T08:38:43Z |  |
+| hal/irreducibility\-galois | ok | 10 | 2026-12-14T08:38:43Z |  |
+| hexagon/polynomial\-arithmetic | ok | 8 | 2026-12-14T08:38:43Z |  |
+| journal\-finite\-fields/polynomial\-arithmetic | ok | 0 | 2026-12-14T08:38:43Z |  |
+| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-14T08:38:43Z |  |
+| juul\-research/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-12-14T08:38:43Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 2 | 2026-12-14T08:38:43Z |  |
+| zenodo/families | ok | 19 | 2026-12-14T08:38:43Z |  |
+| zenodo/irreducibility\-galois | ok | 6 | 2026-12-14T08:38:43Z |  |
 
 ## Unreviewed discoveries and changes
+
+### Strict Consecutive Interlacing of Binomial Eulerian Polynomials: A Formalized Proof in Lean 4
+
+- Event: `fa58df7d7e683945da12` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 25161381
+- Link: <https://zenodo.org/records/25161381>
+- Possible affected pages: `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eulerian.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Lean 4 formalization for: Kernel vectors and shifted Pfaffian windows of a skew Gram matrix of Krawtchouk polynomials
+
+- Event: `e8dfd4be407392443362` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 2\.0\.0
+- Link: <https://zenodo.org/records/25138649>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Kellner's Bernoulli polynomial denominator conjecture \(OEIS A195441\) in Lean 4
+
+- Event: `d5774dfcc1a10ea2f540` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 1\.0\.0
+- Link: <https://zenodo.org/records/25181724>
+- Possible affected pages: `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eulerian.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Prime Blocks and Additive Divisor Obstructions in Cyclotomic Littlewood Polynomials
+
+- Event: `d2827b0c5e95616ca365` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: v27
+- Link: <https://zenodo.org/records/25138802>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### A conjecture on reciprocal sums of irreducible polynomials
+
+- Event: `beed5b2b184d504526d8` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 25159487
+- Link: <https://zenodo.org/records/25159487>
+- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Counterexamples and prescribed coefficients in stretched Littlewood–Richardson polynomials
+
+- Event: `bdd71616ce0cc41f210e` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 25150701
+- Link: <https://zenodo.org/records/25150701>
+- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### New Algebraic Points on Curves II
+
+- Event: `b2b1a04b637597555c5e` (new, detected 2026-12-14T08:38:43Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.18897v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The Grothendieck–André period conjecture for arbitrary 1\-motives
+
+- Event: `b09fe683130c4b938799` (new, detected 2026-12-14T08:38:43Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.01652v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Integral points on thin sets of type II: a Galois\-group\-dependent polynomial sieve
+
+- Event: `99c386ede739471e4313` (new, detected 2026-12-14T08:38:43Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.18231v1>
+- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Universal Properties of the Flag of a Unitarily Invariant Ensemble of Random Matrices
+
+- Event: `59b54bef38bdf8ea5c53` (new, detected 2026-12-14T08:38:43Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.18334v1>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Block leverage score homogenizers for parallel, optimal\-dimension subspace embeddings
+
+- Event: `2a1f0015b5f4dd9a7f27` (new, detected 2026-12-14T08:38:43Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.18422v1>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The periods of infinitely many trinomials over GF\(2\)
+
+- Event: `1b1b0bda5bc72ffb4691` (new, detected 2026-12-14T08:38:43Z)
+- Source: arxiv; version: v2
+- Link: <https://arxiv.org/abs/2408.14820v2>
+- Possible affected pages: `articles/newman-pentanomials.html`, `articles/sparse-factorization.html`, `articles/sparse-gaps.html`, `articles/trinomials.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Complex conjugation and algebraic independence from $\\pi$ of values of E\-functions
+
+- Event: `1189e99a05047b537768` (new, detected 2026-12-14T08:38:43Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.01939v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Negative differences of the zeros of Laguerre polynomials: a conjecture of Lorch and Szego fails from degree 17
+
+- Event: `0d9140fd6090c90dabb7` (new, detected 2026-12-14T08:38:43Z)
+- Source: zenodo; version: 25153144
+- Link: <https://zenodo.org/records/25153144>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### 17\. Applications of Galois theory
+
+- Event: `010ba914e4f45fd5a761` (new, detected 2026-12-14T08:38:43Z)
+- Source: crossref; version: metadata only
+- Link: <https://doi.org/10.1515/9783110603996-017>
+- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### Which scaled Legendre polynomials are matching polynomials of simple unweighted graphs?
 
@@ -1124,131 +1244,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/archimedean-criteria.html`, `articles/eisenstein-dumas.html`, `articles/integer-values.html`, `articles/modular-irreducibility.html`, `articles/newton-polygons.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### Orbit Norms and Cyclic Cohomology: From Circulant Determinants to Reciprocity
-
-- Event: `c7b7bcdb684f4d3ebe23` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.09078v1>
-- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Bäcklund transformations of the fifth Painlevé equation
-
-- Event: `c177fafcf52eb0f34279` (changed, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2611.18335v2>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### New representations of the Hu\-Meyer formulas and series expansion of iterated Stratonovich stochastic integrals with respect to components of a multidimensional Wiener process
-
-- Event: `c049196e290654ccd1f3` (changed, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v6
-- Link: <https://arxiv.org/abs/2510.06981v6>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Counterexamples and prescribed coefficients in stretched Littlewood–Richardson polynomials
-
-- Event: `b245c1b990d6447b0d2a` (changed, detected 2026-12-08T20:22:11Z)
-- Source: zenodo; version: 24435502
-- Link: <https://zenodo.org/records/24435502>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Mellin space reflections, modularity of elliptic Gamma functions and beyond
-
-- Event: `9d70cba210d02e2cfe90` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2608.24083v2>
-- Possible affected pages: `articles/bernoulli-euler.html`, `articles/chromatic-polynomials.html`, `articles/ehrhart-polynomials.html`, `articles/eulerian.html`, `articles/stern-polynomials.html`, `articles/touchard.html`, `articles/truncated-binomial.html`, `articles/tutte-polynomials.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### On the Number of Prime Factors of a Polynomial
-
-- Event: `8b19357168c7409a00b0` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.09605v1>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Parametrizing over $\\Z$ integral values of polynomials over $\\Q$
-
-- Event: `892ed3c00d31ca13c455` (new, detected 2026-12-08T20:22:11Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-00795644v1>
-- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/exceptional-specializations.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/multivariate-factorization.html`, `articles/multivariate-irreducibility.html`, `articles/multivariate-newton-polytopes.html`, `articles/polynomial-fibers.html`, `articles/separated-variable-polynomials.html`, `articles/specialization.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Long intervals of composite polynomial values and a basis of order two
-
-- Event: `86c3eb4703f2568f8a84` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v4
-- Link: <https://arxiv.org/abs/2610.10762v4>
-- Possible affected pages: `articles/archimedean-criteria.html`, `articles/eisenstein-dumas.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/integer-values.html`, `articles/modular-irreducibility.html`, `articles/newton-polygons.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### A symplectic approach to the Monodromy conjecture for irreducible curve singularities
-
-- Event: `8106e07217cb295305e0` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.08548v1>
-- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/exceptional-specializations.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/specialization.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Orthogonal Expansion of Hadamard Fractional Brownian Motion and Its Continuous\-Time Simulation
-
-- Event: `7332337a36b1142ea8f0` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.09912v1>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Counting monic abelian cubics by root height
-
-- Event: `72cb4b0d7e16fb099528` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2310.17831v2>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Irreducibility of Polarized Automorphic Galois Representations of Type $G\_2$
-
-- Event: `716f4a8c0c0e2b02b70a` (changed, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2611.39157v2>
-- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Character supports of Fekete vectors and criteria for cyclotomic divisibility in Fekete polynomials
-
-- Event: `657d0b0f03721ae13399` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.10414v1>
-- Possible affected pages: `articles/eisenstein-zero-polynomials.html`, `articles/fekete.html`, `articles/hecke-polynomials.html`, `articles/kaneko-zagier.html`, `articles/taylor-prescriptions.html`, `articles/taylor.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Integral Closedness and Monogeneity of Polynomial Compositions
-
-- Event: `584dc6df8a03394b9a05` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v2
-- Link: <https://arxiv.org/abs/2610.02111v2>
-- Possible affected pages: `articles/arboreal-galois.html`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/critical-parameter-polynomials.html`, `articles/discriminants.html`, `articles/frobenius.html`, `articles/newman-pentanomials.html`, `articles/permutation-groups.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-factorization.html`, `articles/sparse-gaps.html`, `articles/trinomials.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### The Arboreal Gromov\-\-Hausdorff Distance
-
-- Event: `44628cda5f2761b3fc86` (new, detected 2026-12-08T20:22:11Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.10009v1>
-- Possible affected pages: `articles/arboreal-galois.html`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/critical-parameter-polynomials.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 970 events; state.json retains the complete queue.
+Showing the latest 150 of 985 events; state.json retains the complete queue.
 
 ## Record totals
 
-1413 source records; 1313 groups linked by exact identifiers. Similar titles alone are not merged.
+1428 source records; 1325 groups linked by exact identifiers. Similar titles alone are not merged.
 36 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
