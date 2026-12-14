@@ -26,6 +26,7 @@ const partialCompletions20261214=JSON.parse(await readFile(new URL('../content/n
 const factoredAtlas20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-factored-atlas/chapters.json',import.meta.url),'utf8'));
 const factorization20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-factorization/chapters.json',import.meta.url),'utf8'));
 const littlewood20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-littlewood/chapters.json',import.meta.url),'utf8'));
+const necklaceCompletion20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-necklace-completion/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\\[\[\]()]/g,' ').replace(/\s+/g,' ').trim();
@@ -497,7 +498,8 @@ const editions=[
   ...partialCompletions20261214.chapters,
   ...factoredAtlas20261214.chapters,
   ...factorization20261214.chapters,
-  ...littlewood20261214.chapters
+  ...littlewood20261214.chapters,
+  ...necklaceCompletion20261214.chapters
 ];
 
 export async function applyNamedUpdates(context){

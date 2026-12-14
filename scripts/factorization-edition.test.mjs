@@ -8,16 +8,18 @@ const root=new URL('../',import.meta.url), folder='content/named-updates/2026-12
 const source='literature/manuscripts/2026-12-14-factorization/';
 const read=p=>readFile(new URL(p,root),'utf8'), json=async p=>JSON.parse(await read(p));
 const littlewood='littlewood-polynomials-independent-fair-signs';
+const necklace='necklace-at-twice-a-product-of-two-odd-primes';
 const [edition,baseline,highlights]=await Promise.all([json(folder+'chapters.json'),json(source+'research-factorization/catalogue/whole-scope-audit-56.json'),json('content/family-highlights.json')]);
 const selected=new Set(highlights.flatMap(h=>h.entryIds));
 let cached;const rows=()=>cached??=readCompleteCatalogueRecords(root);
 
-test('only the independently completed Littlewood model changes the 56 original partial scopes',async()=>{
+test('only the completed Littlewood and entire 2pq necklace scopes change the 56 original partial scopes',async()=>{
  assert.equal(baseline.rows.length,56);const current=await rows();let complete=0;
  for(const old of baseline.rows){const row=current.get(old.id);assert.ok(row,old.id);
   if(old.id===littlewood){assert.equal(row.irr,'Proved');assert.equal(row.gal,'Proved');assert.ok(selected.has(old.id));complete++;}
+  else if(old.id===necklace){assert.equal(row.irr,'Proved');assert.equal(row.gal,old.original_galois_status);assert.equal(selected.has(old.id),false);complete++;}
   else{assert.equal(row.irr,old.original_factorization_status,old.id);assert.equal(row.gal,old.original_galois_status,old.id);assert.equal(selected.has(old.id),false,old.id);}}
- assert.equal(complete,1);
+ assert.equal(complete,2);
 });
 
 test('six analytic deductions retain explicit hypotheses and preserve Galois columns',async()=>{

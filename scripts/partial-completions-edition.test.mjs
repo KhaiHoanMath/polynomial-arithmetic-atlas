@@ -74,7 +74,7 @@ test('the ten new scopes have explicit complete statuses and substantive publish
   }
 });
 
-test('the 114 original Partial records retain their scope; only the independently completed Littlewood model is promoted', async () => {
+test('the 114 original Partial records retain their scope, with only independently completed original scopes promoted', async () => {
   const rows = await records(), baseline = scopeAudit.rows;
   assert.equal(baseline.length, 114);
   assert.equal(new Set(baseline.map(row => row.id)).size, baseline.length);
@@ -89,6 +89,14 @@ test('the 114 original Partial records retain their scope; only the independentl
       assert.equal(current.irr, 'Proved');
       assert.equal(current.gal, 'Proved');
       assert.equal(selected.has(old.id), true);
+      continue;
+    }
+    if (old.id === 'necklace-at-twice-a-product-of-two-odd-primes') {
+      // The complete 2pq theorem covers the original prime and substitution scope.
+      // Its Galois statement remains Partial and is not a full-group highlight.
+      assert.equal(current.irr, 'Proved');
+      assert.equal(current.gal, old.original_galois_status);
+      assert.equal(selected.has(old.id), false);
       continue;
     }
     assert.equal(current.irr, old.original_irreducibility_status, old.id + ' preserves its irreducibility status');
