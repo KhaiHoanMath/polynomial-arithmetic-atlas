@@ -142,7 +142,7 @@ have a pinned, read-only replay with hard timeouts and failure exits; an
 additional degree-30 exploratory calculation that timed out is not included
 in the passing certificate or used in any proof.
 
-The full website check passes for 1,760 pages, 88,322 local links and assets,
+The full website check passes for 1,760 pages, 88,328 local links and assets,
 all citation keys, and rendered mathematics. Source fidelity, catalogue status,
 family ownership, compatibility routes and proof partitions are checked by the
 build and edition tests. Both repository validation and publication require the

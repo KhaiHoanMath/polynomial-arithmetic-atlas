@@ -2,7 +2,7 @@
 
 This note determines the irreducible factors of every Rudin–Shapiro polynomial \(P_k(X^r)\) and \(Q_k(X^r)\) over \(\mathbb Q(i)\), for every \(k\ge0\) and \(r\ge1\). The only extra splitting of a rational noncyclotomic residual occurs at \(k=3\). It also gives all normalized Gaussian autocorrelation mates.
 
-The inputs are the [complete rational factorization and reciprocal-gcd theorem](rudin-shapiro-complete.html) and the [prime-power phase preservation theorem](prime-power-phase-cm.html#prime-power-phase-cm-factor-consequences). Their full proofs are available through those links. The argument below supplies the Gaussian extension, including its infinite-index obstruction. The all-level Galois-group question remains separate.
+The inputs are the [complete rational factorization and reciprocal-gcd theorem](rudin-shapiro-rational-proof.html) and the [prime-power phase preservation theorem](prime-power-phase-cm.html#prime-power-phase-cm-factor-consequences). Their full proofs are available through those links. The argument below supplies the Gaussian extension, including its infinite-index obstruction. The all-level Galois-group question remains separate.
 
 ### Definitions and base-level classification {#rudin-shapiro-gaussian-definition}
 

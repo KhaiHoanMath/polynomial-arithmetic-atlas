@@ -58,7 +58,7 @@ Q_1(X^r)=1-X^r=-\prod_{d\mid r}\Phi_d(X).
 \]
 Thus level zero consists of units, level one consists entirely of the forced cyclotomic factors, every even level \(k\ge2\) is irreducible, and every odd level \(k\ge3\) has its forced cyclotomic factors and one irreducible residual.
 
-The [complete rational proof](rudin-shapiro-complete.html) first establishes the exact reciprocal gcd and integral autocorrelation rigidity. Its all-input-power theorem then removes every restriction on the prime divisors of \(r\). In particular, the classification includes exponents divisible by \(7\) or \(23\), which were outside the earlier restricted composition result.
+The [complete rational proof](rudin-shapiro-rational-proof.html) first establishes the exact reciprocal gcd and integral autocorrelation rigidity. Its all-input-power theorem then removes every restriction on the prime divisors of \(r\). In particular, the classification includes exponents divisible by \(7\) or \(23\), which were outside the earlier restricted composition result.
 
 ## Complete factorization over the totally real field {#rudin-shapiro-fields-totally-real}
 
@@ -165,7 +165,7 @@ The totally real irreducibility theorem implies that each rational residual root
 
 The complete arguments are distributed by their mathematical purpose:
 
-* [Rudin–Shapiro rational factorization and all input powers](rudin-shapiro-complete.html): the recurrence, uniform autocorrelation rigidity, exact Newton polygons, reciprocal gcd, and the rational factorization.
+* [Rudin–Shapiro rational factorization and all input powers](rudin-shapiro-rational-proof.html): the recurrence, uniform autocorrelation rigidity, exact Newton polygons, reciprocal gcd, and the rational factorization.
 * [Littlewood factors over totally real coefficient fields](littlewood-totally-real-factors.html): the characteristic-two support argument, trace equality, and reduced-denominator descent used for \(\mathbb Q^{\mathrm{tr}}\).
 * [Rudin–Shapiro Gaussian classification](rudin-shapiro-gaussian.html): the unique exceptional level, the infinite modular obstruction, all input powers, and Gaussian autocorrelation mates.
 * [Rudin–Shapiro root-field arithmetic](rudin-shapiro-arithmetic.html): complete local decomposition and signatures for the rational residual root fields.

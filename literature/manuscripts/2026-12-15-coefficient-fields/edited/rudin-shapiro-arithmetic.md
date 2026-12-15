@@ -4,7 +4,7 @@ The fields in this chapter are the rational root fields \(\mathbb Q(\beta)\), wh
 
 This revised supplement determines the arithmetic of every monomial composition of the Rudin–Shapiro residuals. Both the level \(k\) and the input exponent \(r\) are unrestricted. It gives the complete decomposition of the prime two, an exact formula for the index of the generated order at two, two global principal-ideal identities, and the signatures of all the root fields.
 
-The full factorization and the general Littlewood substitution theorem are proved in the accompanying [Rudin–Shapiro manuscript](rudin-shapiro-complete.html). The earlier restriction on odd primes with even order of two has been removed by its minimum-weight Hasse-derivative argument. This revision supersedes that restriction in the 14 December supplement.
+The full factorization is proved in the [Rudin–Shapiro rational chapter](rudin-shapiro-rational-proof.html); the general substitution theorem has its own [Littlewood proof chapter](littlewood-rational-power-preservation.html). The earlier restriction on odd primes with even order of two has been removed by the minimum-weight Hasse-derivative argument. This revision supersedes that restriction in the 14 December supplement.
 
 These results concern the same already completed catalogue family. The other 53 original Partial records and the all-level Galois-group question are separate. This work was prepared with the support of the Morningside Center of Mathematics, Chinese Academy of Sciences, with AI-assisted research and verification.
 

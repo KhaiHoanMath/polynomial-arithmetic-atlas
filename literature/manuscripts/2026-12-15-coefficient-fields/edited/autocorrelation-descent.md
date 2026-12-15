@@ -6,7 +6,7 @@ This guide explains the common algebra behind three factor-preservation theorems
 
 | Family or direction | Start here | Further proof |
 | --- | --- | --- |
-| Rudin–Shapiro, every level and input power | [Factorization over the three coefficient fields](rudin-shapiro-fields.html) | [Rational base theorem](rudin-shapiro-complete.html), [Gaussian classification](rudin-shapiro-gaussian.html), and [root-field arithmetic](rudin-shapiro-arithmetic.html) |
+| Rudin–Shapiro, every level and input power | [Factorization over the three coefficient fields](rudin-shapiro-fields.html) | [Rational base theorem](rudin-shapiro-rational-proof.html), [Gaussian classification](rudin-shapiro-gaussian.html), and [root-field arithmetic](rudin-shapiro-arithmetic.html) |
 | Dyadic Littlewood polynomials | [Nonreciprocal factors over totally real fields](littlewood-totally-real-factors.html) | Characteristic-two support, trace equality, the length-seven boundary, and the simultaneous probability corollary |
 | Newman polynomials of arbitrary degree and support | [Rational nonreciprocal factors over totally real and CM fields](newman-cm-factors.html) | The common-phase argument and the consequence over \(\mathbb Q^{\mathrm{tr}}(i)\) |
 | Prime-power phase alphabets | [Hermitian factor preservation over a field with a stable prime](prime-power-phase-cm.html) | The residue-field involution and the precise coefficient-extension boundary |
@@ -99,7 +99,7 @@ For Littlewood and Newman factors, take \(B=\mathbb Q\), with the target fields 
 
 ### What the method supplies to a family {#acd-family-boundary}
 
-Once a family proof identifies its eligible base factors, the proposition treats every input power simultaneously. For Rudin–Shapiro, the [rational base theorem](rudin-shapiro-complete.html) and [Gaussian classification](rudin-shapiro-gaussian.html) provide those factors over their respective fields. The exceptional Gaussian splitting at level three illustrates why the starting coefficient field must be specified.
+Once a family proof identifies its eligible base factors, the proposition treats every input power simultaneously. For Rudin–Shapiro, the [rational base theorem](rudin-shapiro-rational-proof.html) and [Gaussian classification](rudin-shapiro-gaussian.html) provide those factors over their respective fields. The exceptional Gaussian splitting at level three illustrates why the starting coefficient field must be specified.
 
 The method proves irreducibility preservation and, in the dedicated notes, exact mate classifications. A complete splitting-field Galois group requires additional information. Root-field linear disjointness in the Littlewood and Newman theorems has the precise single-root meaning proved there.
 
