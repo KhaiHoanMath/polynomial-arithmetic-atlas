@@ -62,7 +62,7 @@ def main() -> None:
     latex = subprocess.run([
         'pandoc', '--from=markdown+tex_math_single_backslash', '--standalone',
         '--to=latex', '--shift-heading-level-by=-1', '--number-sections', '--toc',
-        '--metadata=title=Complete factorization of necklace polynomials at every index 2pq',
+        '--metadata=title=Power substitutions in necklace polynomials of index 2pq for distinct primes p and q at least five',
         '--metadata=author=Khai-Hoan Nguyen-Dang', '--metadata=date=14 December 2026',
         '--variable=papersize=a4', '--variable=fontsize=11pt',
         '--variable=geometry:margin=24mm', '--variable=colorlinks=true',

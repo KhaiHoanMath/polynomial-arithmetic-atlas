@@ -2,7 +2,7 @@
   {
     "id": "local",
     "title": "Local arithmetic",
-    "question": "Which factor degrees or permutations can occur?",
+    "question": "What do valuations tell us about factor degrees and cycles?",
     "legacy": [
       "finite-fibre-traces",
       "pade-factor-norms",
@@ -12,9 +12,9 @@
     "guides": [
       {
         "id": "local-cycles",
-        "title": "From a valuation to an actual cycle",
-        "body": "For a separable polynomial, a Newton edge of slope \\(a/b\\) in lowest terms and horizontal length \\(h\\) accounts for \\(h\\) roots of valuation \\(-a/b\\). Over a local field with normalized discrete valuation, each irreducible factor in that segment has degree divisible by \\(b\\). If \\(h=b\\), that factor is totally ramified. In the tame case inertia acts on its roots by a \\(b\\)-cycle.",
-        "scope": "To isolate this cycle in the full permutation, also control the other segments. Inertia acts trivially on unramified factors. At a good prime, squarefree factorization instead gives the cycle lengths of Frobenius.",
+        "title": "When does a Newton edge give a cycle?",
+        "body": "Over a local field with normalized valuation, an edge of slope \\(a/b\\) in lowest terms and horizontal length \\(h\\) accounts for \\(h\\) roots of valuation \\(-a/b\\), counted with multiplicity. A root field of ramification index \\(e\\) has value group \\(\\frac1e\\mathbb Z\\). Thus \\(b\\mid e\\), so every irreducible factor on this edge has degree divisible by \\(b\\). When \\(h=b\\), there is a single such factor and its root field is totally ramified.",
+        "scope": "For a separable polynomial, if \\(h=b\\) and the residue characteristic does not divide \\(b\\), the inertia action on these roots is tame and transitive. Its image is cyclic, so a generator acts as a \\(b\\)-cycle. A lift to the splitting field may move other roots too. Roots in unramified extensions are fixed by inertia.",
         "proofs": [
           {
             "label": "Windmill inertia",
@@ -39,9 +39,9 @@
       },
       {
         "id": "primitive-actions",
-        "title": "After transitivity, test for blocks",
-        "body": "For a transitive action on the roots of a separable irreducible polynomial, intermediate fields of a root extension correspond to blocks containing that root. Once primitivity is proved, one transposition forces \\(S_n\\). Its conjugates give edges of a graph whose components form a block system. The graph is connected, so its edge swaps generate \\(S_n\\).",
-        "scope": "A single prime cycle fixing at least three letters in a primitive group gives \\(A_n\\)-containment by Jordan. Given containment, the discriminant square class decides between \\(A_n\\) and \\(S_n\\) in characteristic different from two.",
+        "title": "From blocks to the symmetric group",
+        "body": "For a root \\(\\alpha\\) of a separable irreducible polynomial over \\(K\\), intermediate fields of \\(K(\\alpha)/K\\) correspond to blocks containing \\(\\alpha\\). Excluding proper intermediate fields proves primitivity. If the group contains a transposition, join the two letters of each of its conjugates by an edge. The connected components form a block system. Primitivity forces this graph to be connected, and its edge transpositions generate \\(S_n\\).",
+        "scope": "By Jordan’s theorem a primitive group containing a cycle of prime length with at least three fixed points contains \\(A_n\\). Jones’s Corollary 1.3 allows any nontrivial cycle with at least three fixed points. Once \\(A_n\\) is known to lie in the group, the discriminant square class distinguishes \\(A_n\\) from \\(S_n\\) in characteristic different from two.",
         "proofs": [
           {
             "label": "Block fields for Jones polynomials",
@@ -55,7 +55,7 @@
         "citations": [
           {
             "key": "Jones2014Cycles",
-            "locator": "Theorem 1.1, Jordan’s criterion"
+            "locator": "Theorem 1.1 and Corollary 1.3"
           },
           {
             "key": "DixonMortimer1996",
@@ -66,17 +66,17 @@
       }
     ],
     "example": {
-      "title": "A cubic with one Newton edge",
+      "title": "From a Newton polygon to a cubic Galois group",
       "paragraphs": [
-        "For \\(X^3-2\\) over \\(\\mathbb Q\\), the edge at \\(2\\) has slope \\(-1/3\\). Its denominator already rules out every proper factor degree. The local extension is tame and totally ramified, so inertia gives a 3-cycle.",
-        "The 3-cycle generates \\(A_3\\). The discriminant \\(-108\\) is a nonsquare, so the group over \\(\\mathbb Q\\) is \\(S_3\\). The sign test works here because alternating containment is already known."
+        "The Newton polygon of \\(X^3-2\\) at \\(2\\) has a single edge of slope \\(-1/3\\). Every root \\(\\alpha\\) therefore has valuation \\(1/3\\). The ramification index of \\(\\mathbb Q_2(\\alpha)\\) is a multiple of three and cannot exceed the degree of the cubic. This proves irreducibility over \\(\\mathbb Q_2\\) and hence over \\(\\mathbb Q\\).",
+        "The local root field is totally and tamely ramified, so inertia supplies a 3-cycle. This puts \\(A_3\\) in the Galois group. The discriminant is \\(-108\\), a nonsquare in \\(\\mathbb Q\\), so an odd permutation occurs as well. The group is \\(S_3\\)."
       ]
     }
   },
   {
     "id": "monodromy",
     "title": "Geometric monodromy",
-    "question": "How do branch points determine the generic group?",
+    "question": "When do the branch values determine the group?",
     "legacy": [
       "hermite-distant-center",
       "character-jet-interpolation",
@@ -85,9 +85,9 @@
     "guides": [
       {
         "id": "simple-branch",
-        "title": "Separate critical values before counting swaps",
-        "body": "For a polynomial \\(f\\) of degree \\(n\\ge2\\) in characteristic zero, assume \\(f^{\\prime}\\) has \\(n-1\\) simple roots with distinct images. Each finite branch value of \\(f(X)-T\\) then gives one transposition. These inertia groups and their conjugates generate the geometric group, since a connected cover of the projective line over algebraically closed constants branched only at infinity has degree one. Transitivity gives \\(S_n\\).",
-        "scope": "If critical values coincide, one loop can move several pairs. Check the actual inertia or deform within the family. The generic conclusion for independent \\(T\\) does not classify every specialization.",
+        "title": "Simple critical points with distinct images",
+        "body": "Let \\(f\\) have degree \\(n\\ge2\\) in characteristic zero. Suppose \\(f'\\) has \\(n-1\\) simple roots with distinct images under \\(f\\). Above each finite branch value exactly one pair of sheets meets, giving a transposition. The finite inertia groups generate the geometric group together with their conjugates. Indeed, quotienting by their normal closure leaves a connected cover of the projective line branched at most at infinity, hence of degree one by Riemann–Hurwitz.",
+        "scope": "The transitive group generated by these transpositions is \\(S_n\\). If critical values coincide, a loop may exchange several pairs at once. Even for distinct critical values, specializing \\(T\\) can lower the group.",
         "proofs": [
           {
             "label": "Morse maps in a Wilson composition",
@@ -110,9 +110,9 @@
       },
       {
         "id": "geometric-normality",
-        "title": "Recover the action over the original constants",
-        "body": "Let \\(L/k(t)\\) be a finite Galois splitting field in characteristic zero and \\(C=L\\cap\\bar k\\). Restriction to constants maps the arithmetic group onto \\(\\operatorname{Gal}(C/k)\\) with kernel the geometric group. In particular, a geometric transposition and arithmetic \\(S_n\\) force geometric \\(S_n\\) by normality.",
-        "scope": "For \\(X^4-T\\), rotations give \\(C_4\\) over \\(\\mathbb C(T)\\). Over \\(\\mathbb Q(T)\\) conjugation also inverts \\(i\\), giving the dihedral group of order eight. The same roots carry two different actions.",
+        "title": "The role of the constant field",
+        "body": "Let \\(L/k(T)\\) be a finite Galois extension in characteristic zero and put \\(C=L\\cap\\bar k\\). Restriction to constants maps the arithmetic group onto \\(\\operatorname{Gal}(C/k)\\). Its kernel is the geometric group, identified with \\(\\operatorname{Gal}(L/C(T))\\). If the arithmetic group is \\(S_n\\), a single geometric transposition forces the kernel to contain all transpositions by normality.",
+        "scope": "For \\(X^4-T\\), choose \\(u^4=T\\). Over \\(\\mathbb C(T)\\) the rotation \\(u\\mapsto iu\\) generates \\(C_4\\). Over \\(\\mathbb Q(T)\\) there is also an involution fixing \\(u\\) and sending \\(i\\) to \\(-i\\). It inverts the rotation, giving a dihedral group of order eight.",
         "proofs": [
           {
             "label": "Adler–Moser constants",
@@ -133,9 +133,9 @@
       },
       {
         "id": "tree-inertia",
-        "title": "Build the action one level at a time",
-        "body": "For the binary inverse tree of \\(Y-Y^{-1}\\), a new branch value at depth \\(r\\) gives inertia swapping two children and fixing the other leaves. Transitivity at depth \\(r-1\\) moves this swap to each parent. This supplies the full elementary abelian kernel, so induction gives the entire tree automorphism group.",
-        "scope": "After fixing the root potential, check the square classes of the child discriminants in the preceding field instead. For a transitive \\(2\\)-group the only possible nonzero fixed vector in the relation space is the all-ones vector, and every nonzero invariant subspace contains it. Thus it suffices to test the product.",
+        "title": "A single sibling swap at each depth",
+        "body": "For \\(H(Y)=Y-Y^{-1}\\), the critical points are \\(\\pm i\\). Their orbits are \\(\\pm i a_j\\), where \\(a_0=1\\) and \\(a_{j+1}=a_j+1/a_j\\). Since the \\(a_j\\) increase strictly, \\(ia_r\\) is a new branch value of \\(H^{\\circ r}\\) with just one ramified point, of index two. Inertia exchanges two siblings. Transitivity on their parents gives every sibling swap by conjugation, and induction gives the full binary tree group over \\(\\mathbb C(T)\\).",
+        "scope": "At \\(T=\\pm1\\) the two children of \\(\\alpha\\) solve \\(Y^2-\\alpha Y-1=0\\). Suppose the preceding Galois group is a \\(2\\)-group transitive on the parents. If the space of square relations among the \\(\\alpha^2+4\\) is nonzero, its nonzero vectors form a set of odd size. Some vector must therefore be fixed. By transitivity it is the all-ones vector, so a nonsquare product proves independence.",
         "proofs": [
           {
             "label": "Generic root potential",
@@ -155,26 +155,26 @@
       }
     ],
     "example": {
-      "title": "A whole sequence of Morse polynomials",
+      "title": "A family with distinct critical values",
       "paragraphs": [
-        "Let \\(f=X^n-X\\), \\(n\\ge2\\), over \\(\\mathbb C\\). Its critical points satisfy \\(c^{n-1}=1/n\\). They are simple and \\(f(c)=-(n-1)c/n\\), so the critical values are distinct.",
-        "The map has degree \\(n\\), hence the generic fibre is transitive. The finite branch transpositions generate \\(S_n\\) over \\(\\mathbb C(T)\\). Over \\(\\mathbb Q(T)\\) the group contains this geometric group and is therefore also \\(S_n\\)."
+        "Let \\(f(X)=X^n-X\\) with \\(n\\ge2\\). Over \\(\\mathbb C\\) its critical points are the \\(n-1\\) distinct solutions of \\(c^{n-1}=1/n\\). At each one, \\(f(c)=-(n-1)c/n\\). Thus the critical values are distinct as well.",
+        "The polynomial \\(f(X)-T\\) is irreducible in \\(\\mathbb C[X,T]\\), being linear in \\(T\\) with leading coefficient \\(-1\\). It is monic in \\(X\\), so Gauss’s lemma gives irreducibility over \\(\\mathbb C(T)\\). Its geometric group is transitive and, by the branch argument below, generated by transpositions. Hence it is \\(S_n\\), as is the arithmetic group over \\(\\mathbb Q(T)\\)."
       ]
     }
   },
   {
     "id": "covers",
     "title": "Rational substitutions",
-    "question": "Does a parameter change preserve the group? What if the variable changes?",
+    "question": "What changes when we substitute for the parameter or for the variable?",
     "legacy": [
       "newton-genus"
     ],
     "guides": [
       {
         "id": "intersection",
-        "title": "Changing the parameter by a rational map",
-        "body": "For a finite Galois splitting field \\(E/F\\) and a finite separable parameter extension \\(L/F\\), restriction identifies the new group with \\(\\operatorname{Gal}(E/(E\\cap L))\\). For a sufficient disjointness test take the normal closure of \\(L/F\\). If its group is perfect and the group of \\(E/F\\) has no nontrivial perfect quotient, their intersection is trivial over \\(F\\).",
-        "scope": "The normal closure gives a sufficient test. For an exact answer with nonnormal \\(L\\), intersect with \\(L\\) itself. Even \\(X^2-T\\) splits when \\(T=u^2\\).",
+        "title": "A change of parameter and a field intersection",
+        "body": "Let \\(E/F\\) be a finite Galois splitting field and \\(L/F\\) the finite separable extension given by a parameter change. The new splitting field is \\(EL\\). Restriction identifies its group over \\(L\\) with \\(\\operatorname{Gal}(E/(E\\cap L))\\). Thus the group is unchanged precisely when \\(E\\cap L=F\\).",
+        "scope": "One sufficient test uses the normal closure \\(M\\) of \\(L/F\\). If \\(\\operatorname{Gal}(M/F)\\) is perfect, meaning that it equals its commutator subgroup, then so is its quotient \\(\\operatorname{Gal}(E\\cap M/F)\\). If \\(\\operatorname{Gal}(E/F)\\) has no nontrivial perfect quotient, this forces \\(E\\cap M=F\\). Even when this test fails, \\(E\\cap L\\) may still equal \\(F\\).",
         "proofs": [
           {
             "label": "Perfect covers",
@@ -195,9 +195,9 @@
       },
       {
         "id": "one-finite-root",
-        "title": "Changing the variable by a rational map",
-        "body": "For the three Newton bases, solve \\(G(X)=y_i\\) over the \\(n\\) base roots. Write \\(H\\) for the geometric group of the fixed map and \\(N\\) for the normal closure of inertia at infinity in \\(H\\). One simple pole with the other blocks unramified supplies \\(N^n\\) after conjugation. A second degeneration leaves one finite root generating the residue field and supplies each missing \\(H/N\\) separately.",
-        "scope": "The proof needs full block stabilizer images and the residue field of the entire base splitting field. This gives \\(H\\wr S_n\\) geometrically. Arithmetically, all block actions must agree on the constant field of the map.",
+        "title": "One pole and one finite root",
+        "body": "In the three-basis Newton family of degree \\(n\\ge2\\), a fixed rational map \\(G\\) gives one block \\(G(X)=y_i\\) above each of the \\(n\\) base roots. Let \\(H\\) be the geometric group of \\(G\\) and \\(N\\) the normal subgroup generated by inertia at infinity. At a divisor where one root has a simple pole, the other roots avoid the branch values of \\(G\\). Inertia then acts in just one block. The stabilizer induces \\(H\\) there, so conjugation supplies \\(N^n\\).",
+        "scope": "To recover \\(H/N\\), the proof uses a fibre where only one base root stays finite. The quotient cover is split at infinity, so the pole blocks contribute nothing. The residue of the finite root generates the entire residue field of the base splitting field over the constants. This realizes \\(H/N\\) in one block, giving \\(H\\wr S_n\\) geometrically. Arithmetic block actions must agree on the map’s constant field.",
         "proofs": [
           {
             "label": "Isolate one pole",
@@ -221,9 +221,9 @@
       },
       {
         "id": "axis-inertia",
-        "title": "Several monomial parameters at once",
-        "body": "Work over algebraically closed constants of characteristic zero. A nonsingular integer exponent matrix defines a finite cover of a torus. Its adjugate factors a common power map through this cover. For the power map the inertia groups along the coordinate axes generate the entire Galois group. A splitting field unramified along every one of these divisors therefore has trivial intersection with the cover over the base.",
-        "scope": "Check the shifted axes in the original coordinates. Degree preservation and separable reduction of the monic equation at each generic axis suffice. A zero determinant need not preserve parameter independence.",
+        "title": "Monomial changes of several parameters",
+        "body": "Over algebraically closed constants of characteristic zero, a monomial map with integer exponent matrix of determinant \\(\\pm D\\ne0\\) is a finite torus cover. The adjugate matrix shows that the power map \\(t_i=v_i^D\\) factors through it. In the power cover, inertia at \\(t_i=0\\) or \\(t_i=\\infty\\) is the entire \\(i\\)-th cyclic factor.",
+        "scope": "For each \\(i\\), find one of these two divisors where the splitting field is unramified. The chosen inertia groups generate the power cover group and act trivially on the intersection, proving disjointness. A monic equation with regular coefficients and separable reduction at the generic point of the divisor suffices.",
         "proofs": [
           {
             "label": "Inertia on the axes",
@@ -243,9 +243,9 @@
       },
       {
         "id": "newton-pencils",
-        "title": "Turn a terminating series into a Newton pencil",
-        "body": "In characteristic zero write \\(P_j(Y)=\\prod_{i<j}(Y-c_i)\\) and \\(Q_j(A)=\\prod_{j\\le i<n}(A-a_i)\\), indexing from zero. After clearing denominators, match the terms \\(\\lambda_j(A)Q_j(A)P_j(Y)z^j\\). A second form replaces \\(z^j\\) by a tail product \\(R_j(B)\\) like \\(Q_j(A)\\). For independent parameters the pencil theorem gives geometric \\(H\\wr S_n\\) after a fixed rational composition with geometric group \\(H\\).",
-        "scope": "Within each list the nodes must be distinct, \\(\\deg\\lambda_j\\le j\\) and \\(\\lambda_j(a_i)\\ne0\\) for all \\(i,j\\). If the coordinate change loses information, check the resulting field extension. At a root of unity the grid can collapse.",
+        "title": "Newton pencils from terminating series",
+        "body": "Index the nodes from \\(0\\) to \\(n-1\\) with \\(n\\ge1\\). Put \\(P_j(Y)=\\prod_{i<j}(Y-c_i)\\) and \\(Q_j(A)=\\prod_{i\\ge j}(A-a_i)\\). Clearing denominators in a terminating series can give a pencil \\(F(Y)=\\sum_{j=0}^n\\lambda_j(A)Q_j(A)P_j(Y)z^j\\). A second form replaces \\(z^j\\) by \\(\\prod_{i\\ge j}(B-b_i)\\). For either form and a fixed nonconstant rational map \\(U/V\\) in lowest terms with geometric group \\(H\\), the polynomial \\(V^n F(U/V)\\) has geometric group \\(H\\wr S_n\\).",
+        "scope": "The theorem assumes characteristic zero and independent parameters \\(A,z\\) or \\(A,B\\). Within each list the nodes must be distinct. Each \\(\\lambda_j\\) is a polynomial of degree at most \\(j\\) and is nonzero at every \\(a_i\\). A further change of parameters requires a separate check of the field extension.",
         "proofs": [
           {
             "label": "Pencil theorem",
@@ -264,26 +264,26 @@
       }
     ],
     "example": {
-      "title": "Two ways to change a quadratic",
+      "title": "Two substitutions in the same quadratic",
       "paragraphs": [
-        "Begin with \\(Y^2-T\\) over \\(\\mathbb C(T)\\). Replace \\(T\\) by \\(u^m\\), \\(m\\ge1\\). For even \\(m\\) both roots lie in \\(\\mathbb C(u)\\). For odd \\(m\\) the order at zero is odd, so the polynomial stays irreducible with group \\(C_2\\).",
-        "Instead put \\(Y=X^m\\) and leave \\(T\\) free. Now \\(X^{2m}-T\\) is Eisenstein at \\(T\\). One root gives every other root by multiplication by a root of unity, so the group over \\(\\mathbb C(T)\\) is cyclic of order \\(2m\\)."
+        "Start with \\(Y^2-T\\) over \\(\\mathbb C(T)\\). Substituting \\(T=u^m\\), \\(m\\ge1\\), changes the base field. If \\(m\\) is even both roots belong to \\(\\mathbb C(u)\\). If \\(m\\) is odd the order of \\(u^m\\) at zero rules out a square, so the quadratic remains irreducible with group \\(C_2\\).",
+        "Now keep \\(T\\) free and substitute \\(Y=X^m\\). The polynomial \\(X^{2m}-T\\) is Eisenstein at \\(T\\). Multiplying one root by the \\(2m\\)-th roots of unity gives all the others, so the group over \\(\\mathbb C(T)\\) is cyclic of order \\(2m\\)."
       ]
     }
   },
   {
     "id": "radicals",
     "title": "Powers and radicals",
-    "question": "Which rotations inside the root blocks are independent?",
+    "question": "Which rotations within the blocks of roots are independent?",
     "legacy": [
       "norm-power-substitutions"
     ],
     "guides": [
       {
         "id": "kummer-relations",
-        "title": "Compute the kernel from radical relations",
-        "body": "Let \\(L\\) contain the nonzero radicands \\(a_i\\) and \\(\\mu_d\\), with \\(d\\) invertible in \\(L\\). For \\(e\\in(\\mathbb Z/d)^n\\) test whether \\(\\prod_i a_i^{e_i}\\in L^{\\times d}\\). Kummer duality identifies the group over \\(L\\) of the simultaneous radicals with the annihilator of these relations in \\(\\mu_d^n\\). A valuation matrix of full column rank modulo each prime dividing \\(d\\) suffices for independence.",
-        "scope": "Take valuations in the actual field \\(L\\) after extending constants. If \\(a_1a_2=1\\), two rotations must be inverse even if each binomial is irreducible. Over the original field the cyclotomic action must also be determined.",
+        "title": "The relations that determine the Kummer kernel",
+        "body": "Let \\(a_1,\\ldots,a_n\\in L^\\times\\) and assume \\(L\\) contains a primitive \\(d\\)-th root of unity. A relation is a vector \\(e\\in(\\mathbb Z/d)^n\\) with \\(\\prod_i a_i^{e_i}\\in L^{\\times d}\\). By Kummer theory the possible multipliers \\(\\zeta_i\\in\\mu_d\\) on the chosen radicals \\(\\sqrt[d]{a_i}\\) are exactly those satisfying \\(\\prod_i\\zeta_i^{e_i}=1\\) for every relation.",
+        "scope": "For example, \\(a_1a_2=1\\) forces \\(\\zeta_1\\zeta_2=1\\). At the other extreme, full column rank of the valuation matrix \\((v(a_i))_{v,i}\\) modulo each prime dividing \\(d\\) gives independence. Indeed, a relation is in its kernel modulo \\(d\\), which is trivial by lifting through the prime powers. The valuations must be normalized in \\(L\\). Descent to the original field also requires the action on \\(\\mu_d\\).",
         "proofs": [
           {
             "label": "Taylor norm radical",
@@ -310,9 +310,9 @@
       },
       {
         "id": "paired-signs",
-        "title": "Separate signs before adjoining higher roots",
-        "body": "For the shifted Legendre residual, fold the even polynomial into a polynomial in \\(Y^2\\). A square relation among the new radicands may involve the old square classes as well. At the first prime the parity vectors are coupled. A second prime detects the old classes separately. Permuting the indices then reduces possible relations to constant parity vectors.",
-        "scope": "Test the remaining products against the discriminant and cyclotomic fields. The prime intervals used in the proof have small exceptions, and in odd degree the factor from the central zero has its own action.",
+        "title": "Two primes for the shifted Legendre roots",
+        "body": "Write \\(n=2m+\\epsilon\\) with \\(\\epsilon\\in\\{0,1\\}\\) and \\(m\\ge3\\). Pair the nonzero Legendre roots as \\(\\pm\\sqrt{w_i}\\). The shifted roots \\((1\\pm\\sqrt{w_i})/2\\) have product \\(v_i=(1-w_i)/4\\). Put \\(K=\\mathbb Q(w_1,\\ldots,w_m)\\). If \\(\\prod_i v_i^{c_i}\\) is a square after adjoining all \\(\\sqrt{w_i}\\), Kummer theory gives exponents \\(a_i\\) such that \\(\\prod_i (v_i^{c_i}w_i^{a_i})\\) is a square in \\(K\\).",
+        "scope": "At one prime the valuations of both lists are \\(-1\\) on the same nonempty proper subset and zero elsewhere. Permuting this subset by \\(S_m\\) forces \\(a_i+c_i\\) to be constant modulo two. A second prime detects only the \\(w_i\\) and forces \\(a_i\\), hence \\(c_i\\), to be constant modulo two. For \\(n=6,8,11,12\\) a residue character test gives the conclusion for \\(c_i\\) directly. The product of all \\(v_i\\) still needs to be tested.",
         "proofs": [
           {
             "label": "Two valuation vectors",
@@ -327,17 +327,17 @@
       }
     ],
     "example": {
-      "title": "Reciprocal roots can force opposite rotations",
+      "title": "Opposite rotations in a reciprocal polynomial",
       "paragraphs": [
-        "Let \\(d\\ge2\\), take \\(z\\) transcendental over \\(\\mathbb C\\) and set \\(t=z^d+z^{-d}\\). The roots of \\(X^{2d}-tX^d+1\\) are \\(\\zeta z\\) and \\(\\zeta/z\\) for \\(\\zeta^d=1\\). Thus the splitting field is \\(\\mathbb C(z)\\).",
-        "These \\(2d\\) substitutions for \\(z\\) are distinct automorphisms fixing \\(t\\), and the equation bounds the degree by \\(2d\\). The polynomial is irreducible. Its group is dihedral of order \\(2d\\), with opposite rotations in the two blocks."
+        "Let \\(z\\) be transcendental over \\(\\mathbb C\\) and put \\(t=z^d+z^{-d}\\) for \\(d\\ge2\\). The roots of \\(X^{2d}-tX^d+1\\) are \\(\\zeta z\\) and \\(\\zeta/z\\) with \\(\\zeta^d=1\\). Its splitting field is \\(\\mathbb C(z)\\).",
+        "Sending \\(z\\) to any of these \\(2d\\) roots defines an automorphism fixing \\(t\\). The polynomial bounds the degree by \\(2d\\), so equality holds and the polynomial is irreducible. Inversion interchanges the two blocks and conjugates each rotation to its inverse. The group is dihedral of order \\(2d\\)."
       ]
     }
   },
   {
     "id": "recurrences",
     "title": "Recurrences and singular parameters",
-    "question": "Which factors are forced by the normalization or a vanishing coefficient?",
+    "question": "Which factors appear when a recurrence coefficient vanishes?",
     "legacy": [
       "split-fiber-hahn-powers",
       "bateman-wronskian-discriminants"
@@ -345,9 +345,9 @@
     "guides": [
       {
         "id": "periodic-blocks",
-        "title": "Restart the recurrence at a root of unity",
-        "body": "Use a polynomial normalization before substituting \\(q\\) of order \\(\\ell\\). For a monic three-term recurrence starting at \\(P_0=1\\) with coefficients of period \\(\\ell\\) and vanishing backward coefficient at multiples of \\(\\ell\\), the next block restarts with the same initial step. Induction gives \\(P_{a\\ell+r}=P_\\ell^a P_r\\) for \\(0\\le r<\\ell\\).",
-        "scope": "Check the recurrence at the boundary itself, including the first step. Determine distinct factors and their multiplicities separately. In the Askey–Wilson result the affine-power range cannot simply be extended to the repeated Dickson block.",
+        "title": "Periodicity and the first step of the recurrence",
+        "body": "Suppose \\(P_{-1}=0\\), \\(P_0=1\\) and \\(P_{j+1}=(Y-b_j)P_j-c_jP_{j-1}\\). If both coefficients have period \\(\\ell\\) and \\(c_0=0\\), then \\(P_{\\ell+1}=P_\\ell P_1\\). The same recurrence gives \\(P_{\\ell+r}=P_\\ell P_r\\) by induction. Repetition yields \\(P_{a\\ell+r}=P_\\ell^aP_r\\) for \\(0\\le r<\\ell\\).",
+        "scope": "At a root of unity the normalization must still make sense, including at the first step. For the monic Askey–Wilson family the degree-\\(\\ell\\) block is \\(D_\\ell(Y)-E\\), with \\(E\\) depending on the parameters and \\(D_\\ell(z+z^{-1})=z^\\ell+z^{-\\ell}\\). After a rational substitution \\(Y=G(X)\\), the relevant monodromy is that of \\(D_\\ell\\circ G\\). Repeating the block adds no new permutations.",
         "proofs": [
           {
             "label": "Al-Salam–Carlitz I",
@@ -367,9 +367,9 @@
       },
       {
         "id": "forced-grid",
-        "title": "Remove the fixed grid before computing the group",
-        "body": "For the singular Meixner shape \\(-j\\) with \\(j\\ge0\\) and \\(n\\ge j+1\\), the polynomial normalization splits off \\(\\prod_{r=0}^j(Y-r)\\). The moving factor has degree \\(n-j-1\\), translated argument \\(Y-j-1\\) and shape \\(j+2\\). After \\(Y=AX^d+B\\), treat each fixed binomial and then intersect its field with the moving splitting field.",
-        "scope": "When \\(B=r\\), the corresponding grid factor contributes zero with multiplicity \\(d\\). Check moving degrees zero and one separately. The resulting action permutes distinct roots.",
+        "title": "The fixed roots of singular Meixner polynomials",
+        "body": "At shape \\(-j\\), with \\(j\\ge0\\) and \\(n\\ge j+1\\), the Meixner polynomial in the normalization of the note has the factor \\(\\prod_{r=0}^j(Y-r)\\). The quotient is a Meixner polynomial of degree \\(n-j-1\\), evaluated at \\(Y-j-1\\) with shape \\(j+2\\). After \\(Y=AX^d+B\\) with \\(A\\ne0\\), each fixed root contributes a binomial \\(AX^d+B-r\\).",
+        "scope": "When \\(B=r\\) the binomial gives zero as a root of multiplicity \\(d\\). For the rational substitutions in the note, the group on all roots depends on relations among the grid radicals and the constants of the moving factor. Pairwise intersections alone can miss a joint relation. When the quotient has degree zero or one, the proof computes the action separately.",
         "proofs": [
           {
             "label": "Meixner fixed and moving factors",
@@ -384,26 +384,26 @@
       }
     ],
     "example": {
-      "title": "Al-Salam–Carlitz I at order two",
+      "title": "Al-Salam–Carlitz I at a root of unity",
       "paragraphs": [
-        "At \\(q=-1\\), start with \\(U_0=1\\) and \\(U_1=Y-a-1\\). The next step gives \\(U_2=(Y+a+1)(Y-a-1)+2a=Y^2-a^2-1\\). The backward coefficient vanishes at every even index. Thus \\(U_{2m+r}=U_2^m U_r\\) for \\(r=0,1\\).",
-        "Over \\(\\mathbb C(a)\\), the function \\(a^2+1\\) has simple zeros, so it is a nonsquare. Also \\(U_2(a+1)=2a\\ne0\\). For every \\(m\\ge1\\) the action on distinct roots is one swap with an additional fixed point if \\(r=1\\)."
+        "At \\(q=-1\\), the recurrence begins with \\(U_0=1\\), \\(U_1=Y-a-1\\) and \\(U_2=(Y+a+1)(Y-a-1)+2a=Y^2-a^2-1\\). The coefficients repeat every two steps and the coefficient of \\(U_{j-1}\\) vanishes at even \\(j\\). Hence \\(U_{2m+r}=U_2^m U_r\\) for \\(r=0,1\\).",
+        "The rational function \\(a^2+1\\) has simple zeros, so it is a nonsquare in \\(\\mathbb C(a)\\). Moreover \\(U_2(a+1)=2a\\ne0\\). Thus for every \\(m\\ge1\\) the group is \\(C_2\\), interchanging the two quadratic roots and fixing the extra root when \\(r=1\\)."
       ]
     }
   },
   {
     "id": "support",
     "title": "Multivariate factorization",
-    "question": "What do the support, components or incidence variety force?",
+    "question": "How does the support of a polynomial restrict its factors?",
     "legacy": [
       "primitive-pencils"
     ],
     "guides": [
       {
         "id": "newton-faces",
-        "title": "Compare the factors on exposed faces",
-        "body": "The Newton polytope of a product is the Minkowski sum of the factor polytopes, since the leading forms for each weight multiply. Remove the common monomial. If the remaining nonconstant polynomial has an integrally indecomposable Newton polytope, every factorization over an algebraic closure has a constant factor.",
-        "scope": "A decomposition of the polytope only proposes possible factors. Compare their coefficients on several faces. For monomial symmetric functions with equal middle parts, inversion and the extreme powers restrict the possible simplex factors further.",
+        "title": "Which factorizations survive the face equations?",
+        "body": "For any weight vector the initial form of a product is the product of the initial forms. Thus the Newton polytope of a product is the Minkowski sum of the factor polytopes. If it cannot be written as a sum of two positive-dimensional lattice polytopes, then every factorization has a monomial factor. With the common monomial removed, any nonconstant polynomial satisfying this criterion is absolutely irreducible.",
+        "scope": "A Minkowski decomposition gives only a candidate for a factorization. The coefficients on exposed faces must agree as well. In the monomial symmetric case with equal middle parts, inverting the variables and comparing the extreme powers rules out the proposed simplex factors.",
         "proofs": [
           {
             "label": "Equal middle parts",
@@ -420,9 +420,9 @@
       },
       {
         "id": "incidence",
-        "title": "Separate the equation from its multiplicity",
-        "body": "For \\(n+1\\) generic Laurent polynomials in \\(n\\) variables, test the ranks of the support differences on every subcollection. A unique essential subcollection gives an irreducible reduced eliminant \\(E\\). In characteristic zero the cycle resultant is \\(\\pm E^e\\), where the lattice index and the projected mixed volume give the generic projection degree \\(e\\).",
-        "scope": "Multiple essential subcollections give no hypersurface equation. On an independent generic line in the hypersurface case, count the roots of the reduced equation. The exponent records multiplicity and gives no extra permutations.",
+        "title": "The reduced eliminant and its multiplicity",
+        "body": "Take \\(n+1\\) generic Laurent polynomials in \\(n\\) variables over a field of characteristic zero. For an index set \\(J\\), let \\(L_J\\subseteq\\mathbb Z^n\\) be generated by differences within each support indexed by \\(J\\). Call \\(J\\) essential if it is minimal with \\(\\operatorname{rank}L_J<|J|\\). The coefficient tuples admitting a common torus root have hypersurface closure precisely when there is a unique essential set.",
+        "scope": "Then the reduced equation \\(E\\) is absolutely irreducible. The cycle resultant is \\(\\pm E^e\\). The exponent is the index of \\(L_J\\) in its saturation times the normalized mixed volume of the remaining Newton polytopes projected to the quotient by that saturation. In dimension zero the mixed volume is one. On a generic line \\(e\\) changes the multiplicities and leaves the action on distinct roots unchanged.",
         "proofs": [
           {
             "label": "Sparse support criterion",
@@ -439,9 +439,9 @@
       },
       {
         "id": "components",
-        "title": "Read a variable partition from a factorization",
-        "body": "In a multiaffine polynomial the degrees in each variable add under multiplication. Thus two nonconstant factors use disjoint variables and the support must be a Cartesian product. For edge covers, remove forced leaf edges and consider the remaining vertex constraints. Minimal forbidden omissions cannot straddle a product partition, so connected constraint components give the irreducible factors.",
-        "scope": "An isolated vertex makes the edge-cover sum zero. A free edge gives \\(1+y_e\\). The product of the Galois groups on an independent generic line needs a further disjointness proof. Identifying variables can destroy the partition.",
+        "title": "Disjoint variables in a multiaffine product",
+        "body": "Degrees in each variable add under multiplication. A multiaffine polynomial can therefore factor only by partitioning its variables, with the support a Cartesian product across the partition. For an edge cover, first remove the forced leaf edges. Every vertex still uncovered requires at least one incident edge. The edges in a minimal such constraint cannot lie in different factors, since the product would allow their simultaneous omission.",
+        "scope": "The connected components of the remaining constraints give the irreducible factors. An unconstrained edge contributes \\(1+y_e\\), while an isolated vertex makes the whole polynomial zero. On a generic affine line the product formula for the Galois group also uses disjointness of the splitting fields.",
         "proofs": [
           {
             "label": "Edge covers",
@@ -461,24 +461,24 @@
       }
     ],
     "example": {
-      "title": "Edge covers of a triangle",
+      "title": "The edge covers of a triangle",
       "paragraphs": [
-        "Independent edges give \\(xy+yz+zx+xyz\\). A nontrivial factorization would put some variable, say \\(x\\), alone in one factor. The monomials \\(yz\\) and \\(xy\\) would then force the monomial \\(y\\) by the product structure of the support. It is absent, so the polynomial is absolutely irreducible over any field.",
-        "Identifying the variables gives \\(X^2(X+3)\\). In characteristic three this is \\(X^3\\). The change from independent weights to a common weight changes the factorization."
+        "Give the three edges independent weights \\(x,y,z\\). The edge covers contribute \\(xy+yz+zx+xyz\\). Since each variable has degree one, in any nontrivial factorization some variable, say \\(x\\), occurs in a factor involving no other variable. The term \\(yz\\) forces a nonzero constant in that factor. The term \\(xy\\) then forces a term \\(y\\) in the product, a contradiction.",
+        "This proves absolute irreducibility over every field. Giving all three edges the same weight \\(X\\) changes the polynomial to \\(X^2(X+3)\\), or \\(X^3\\) in characteristic three."
       ]
     }
   },
   {
     "id": "finite",
     "title": "Positive characteristic",
-    "question": "When are factors Frobenius orbits, linear spaces or torsors?",
+    "question": "How do Frobenius and translations act on the roots?",
     "legacy": [],
     "guides": [
       {
         "id": "frobenius-orbits",
-        "title": "Distinguish the constant field from the parameter field",
-        "body": "For a squarefree polynomial over \\(\\mathbb F_q\\), factor degrees are orbit lengths of \\(x\\mapsto x^q\\). Over \\(k(t)\\) that map generally moves the parameters. For the Moore determinant as a polynomial in its final column variable, the kernel over an algebraic closure is the \\(\\mathbb F_q\\)-span of the other independent variables. At a nonzero level the roots form a translate of this space.",
-        "scope": "At level zero count the orbits on the kernel under the action on constants. At a nonzero level prove transitivity of the translation action. Neither step permits treating \\(k(t)\\) as a finite field.",
+        "title": "Frobenius with and without parameters",
+        "body": "Over \\(\\mathbb F_q\\) the degrees of the distinct irreducible factors are the lengths of the Frobenius orbits on the roots. Over \\(k(t)\\) in characteristic \\(p\\), the \\(q\\)-power map for \\(q=p^e\\) sends \\(t\\) to \\(t^q\\). It cannot serve as an automorphism fixing the base.",
+        "scope": "For the Moore determinant in its last variable, the roots at level zero form the \\(\\mathbb F_q\\)-span of the other independent variables. The Galois action there comes from the constants. At a nonzero constant level the roots form a translate of this space, and Eisenstein’s criterion after extending constants shows that every translation occurs.",
         "proofs": [
           {
             "label": "Moore levels",
@@ -499,9 +499,9 @@
       },
       {
         "id": "witt",
-        "title": "Recover a cyclic action from the last Witt coordinate",
-        "body": "Over a field \\(K\\), for length \\(n\\) in characteristic \\(p\\), solutions of \\((F-1)z=a\\) in Witt vectors form a torsor under \\(W_n(\\mathbb F_p)\\simeq\\mathbb Z/p^n\\). The order of the class of \\(a\\) modulo \\((F-1)W_n(K)\\) gives the translation image size. Every nontrivial subgroup contains the order-\\(p\\) subgroup, whose nonidentity translations change the last coordinate.",
-        "scope": "Thus the last coordinate has trivial stabilizer in the Galois image. The norm polynomial is irreducible exactly when \\(a_0\\notin\\{b^p-b:b\\in K\\}\\). Different orbits can still contribute the same factor in the reducible case.",
+        "title": "Why the last Witt coordinate generates the field",
+        "body": "Over \\(K\\) of characteristic \\(p>0\\), let \\(F\\) be Witt Frobenius and \\(a\\in W_n(K)\\). Given one solution of \\((F-1)z=a\\) in \\(W_n(K^{\\mathrm{sep}})\\), all others are obtained by adding \\(W_n(\\mathbb F_p)\\simeq\\mathbb Z/p^n\\). The Galois image in this translation group has order equal to the order of \\([a]\\) modulo \\((F-1)W_n(K)\\).",
+        "scope": "Every nontrivial subgroup contains the subgroup of order \\(p\\), which translates the last coordinate by \\(\\mathbb F_p\\). Thus the last coordinate generates the splitting field. The product \\(\\prod_z(X-z_{n-1})\\) over all solutions is irreducible exactly when the image is the full cyclic group. This is equivalent to a nontrivial image modulo \\(p\\), or \\(a_0\\notin\\{b^p-b:b\\in K\\}\\). Otherwise several orbits can give the same factor.",
         "proofs": [
           {
             "label": "Last-coordinate proof",
@@ -528,24 +528,24 @@
     "example": {
       "title": "A Moore determinant in two variables",
       "paragraphs": [
-        "Over \\(\\mathbb F_q(x)\\), take \\(xX^q-x^qX-c\\) with \\(c\\in\\mathbb F_q^\\times\\). Its reciprocal is \\(-cX^q-x^qX^{q-1}+x\\), Eisenstein at \\(x\\). The derivative of the original polynomial is \\(-x^q\\), so the degree-\\(q\\) extension is separable.",
-        "If \\(\\theta\\) is one root, the others are obtained by adding \\(\\lambda x\\) with \\(\\lambda\\in\\mathbb F_q\\). The splitting group is the additive group of \\(\\mathbb F_q\\). At \\(c=0\\) all roots already lie in the base field."
+        "Over \\(\\mathbb F_q(x)\\) consider \\(xX^q-x^qX-c\\) with \\(c\\in\\mathbb F_q^\\times\\). Its reciprocal \\(-cX^q-x^qX^{q-1}+x\\) is Eisenstein at \\(x\\), so the polynomial is irreducible. Its derivative \\(-x^q\\) is nonzero and constant in \\(X\\), giving separability.",
+        "If \\(\\theta\\) is one root, all \\(q\\) roots have the form \\(\\theta+\\lambda x\\) for \\(\\lambda\\in\\mathbb F_q\\). They lie in the degree-\\(q\\) root field, so every translation occurs and the Galois group is \\((\\mathbb F_q,+)\\). At \\(c=0\\) the roots already belong to \\(\\mathbb F_q(x)\\)."
       ]
     }
   },
   {
     "id": "joint",
     "title": "Joint groups and quotients",
-    "question": "How do actions share a field, or lose a kernel?",
+    "question": "Which actions are compatible, and what are their kernels?",
     "legacy": [
       "taylor-segments"
     ],
     "guides": [
       {
         "id": "shared-field",
-        "title": "Match restrictions on the common field",
-        "body": "For finite Galois extensions \\(E,F\\) of \\(K\\), an automorphism of \\(EF/K\\) is precisely a pair of automorphisms agreeing on \\(E\\cap F\\). This follows from restriction, injectivity and the compositum degree formula. In a power substitution the product of chosen radicals is itself a radical of the root product. Its action can couple the total rotation to a sign character.",
-        "scope": "For three or more fields check each new intersection with the entire preceding compositum. The quadratic fields generated by \\(\\sqrt2,\\sqrt3,\\sqrt6\\) are pairwise disjoint over \\(\\mathbb Q\\), yet the joint degree is four.",
+        "title": "Matching two actions on their common field",
+        "body": "Let \\(E\\) and \\(F\\) be finite Galois extensions of \\(K\\), and put \\(D=E\\cap F\\). Restriction embeds \\(\\operatorname{Gal}(EF/K)\\) into the group of pairs agreeing on \\(D\\). Both restriction maps to \\(\\operatorname{Gal}(D/K)\\) are onto, so there are \\([E:K][F:K]/[D:K]\\) such pairs. This is \\([EF:K]\\), proving that every compatible pair occurs.",
+        "scope": "For a third field the relevant intersection is with \\(EF\\). A common source of dependence in power substitutions is the identity \\((\\prod_i\\beta_i)^d=\\prod_i\\alpha_i\\) for \\(\\beta_i^d=\\alpha_i\\). An automorphism fixing the \\(\\alpha_i\\) must rotate their radicals in a way consistent with its action on the radical of the product.",
         "proofs": [
           {
             "label": "Signed product",
@@ -566,9 +566,9 @@
       },
       {
         "id": "trace-quotients",
-        "title": "One trace table, two permutation actions",
-        "body": "For a non-CM elliptic curve over \\(\\mathbb Q\\) and \\(\\ell>37\\) prime, take the good-prime traces up to the bound in the note. For each permitted nontrivial quadratic character, take the gcd of the traces at primes where it is negative. The \\(\\ell\\)-adic valuation of the product of these gcds, truncated at \\(k\\), gives the normalizer depth for the image on \\(E[\\ell^k]\\).",
-        "scope": "The proof uses the cited image theorems and a finite congruence test. On primitive abscissas divide the image by \\(\\{\\pm I\\}\\). On cyclic subgroups divide by its scalar subgroup. The test allows an exceptional image.",
+        "title": "One torsion field and two permutation groups",
+        "body": "Let \\(E/\\mathbb Q\\) be a non-CM elliptic curve of conductor \\(N\\). For each nontrivial quadratic character \\(\\chi\\) unramified at finite primes away from \\(N\\), take the gcd \\(g_\\chi\\) of the traces \\(q+1-\\#E(\\mathbb F_q)\\) at good primes up to the bound in the note with \\(\\chi(q)=-1\\). For a prime \\(\\ell>37\\) and \\(k\\ge1\\), put \\(s=\\min(k,v_\\ell(\\prod_\\chi g_\\chi))\\).",
+        "scope": "The image theorems and the finite congruence test give the full group \\(\\operatorname{GL}_2(\\mathbb Z/\\ell^k)\\) for \\(s=0\\), and otherwise the inverse image of a nonsplit Cartan normalizer modulo \\(\\ell^s\\). On the \\(x\\)-coordinates of points of exact order \\(\\ell^k\\), the kernel is \\(\\{\\pm I\\}\\). On cyclic subgroups of that order it consists of all scalars. Indeed, an element in either kernel scales each basis vector and their sum, forcing equal multipliers. Preserving the \\(x\\)-coordinates restricts that multiplier to a sign.",
         "proofs": [
           {
             "label": "Trace theorem",
@@ -597,24 +597,24 @@
       }
     ],
     "example": {
-      "title": "Three quadratic actions with a shared sign relation",
+      "title": "Three square roots and two independent signs",
       "paragraphs": [
-        "For \\((X^2-2)(X^2-3)(X^2-6)\\) over \\(\\mathbb Q\\), the first two square classes are independent by their valuations at \\(2\\) and \\(3\\). Their compositum has degree four. It contains \\(\\sqrt6=\\sqrt2\\sqrt3\\).",
-        "The group on all six roots consists of the four triples \\((s,t,st)\\), \\(s,t\\in\\{\\pm1\\}\\). Each pair of factors allows all four sign choices even though the three signs cannot vary independently."
+        "Consider \\((X^2-2)(X^2-3)(X^2-6)\\) over \\(\\mathbb Q\\). The valuations at \\(2\\) and \\(3\\) show that the square classes of \\(2\\) and \\(3\\) are independent. The splitting field therefore has degree four, since it already contains \\(\\sqrt6=\\sqrt2\\sqrt3\\).",
+        "The signs on the three square roots are \\((s,t,st)\\) with \\(s,t\\in\\{\\pm1\\}\\). Every pair of signs ranges freely. Specifying any two determines the third."
       ]
     }
   },
   {
     "id": "random",
     "title": "Factor reversal and probability",
-    "question": "Which step proves irreducibility, and which proves the group limit?",
+    "question": "How often is a random polynomial irreducible with full symmetric group?",
     "legacy": [],
     "guides": [
       {
         "id": "factor-swap",
-        "title": "Preserve autocorrelation by reversing a factor",
-        "body": "For a monic integral polynomial \\(F=UV\\) with unit constant term over a totally real or CM number field, set \\(V^\\dagger(X)=X^{\\deg V}\\overline{V(1/X)}\\). The integral polynomial \\(G=UV^\\dagger\\) satisfies \\(GG^\\dagger=FF^\\dagger\\). The central coefficient records the sum of squared absolute values at every embedding. A coefficient rigidity argument can therefore restrict the possible swaps.",
-        "scope": "Use the identity involution over totally real fields and canonical conjugation over CM fields. The coefficient alphabet, residue argument and exclusions for reciprocal factors vary by theorem. This is a factor-preservation method.",
+        "title": "What reversal preserves",
+        "body": "Let \\(K\\) be totally real or CM, with the identity involution or complex conjugation respectively. For monic \\(F\\in\\mathcal O_K[X]\\) with unit constant term, write \\(F(X^r)=UV\\) with \\(r\\ge1\\) and \\(U,V\\) monic in \\(K[X]\\). Both factors have integral coefficients and unit constant terms, since their roots are integral and \\(U(0)V(0)=F(0)\\).",
+        "scope": "For \\(V^\\dagger(X)=X^{\\deg V}\\overline{V(1/X)}\\), the polynomial \\(G=UV^\\dagger\\) satisfies \\(GG^\\dagger=F(X^r)F^\\dagger(X^r)\\). At each embedding the middle coefficient gives the sum of the squared absolute values of the coefficients of \\(G\\). The other coefficients record correlations at each shift. The restrictions these identities impose on \\(V\\) depend on the coefficient set of \\(F\\).",
         "proofs": [
           {
             "label": "Autocorrelation descent",
@@ -633,9 +633,9 @@
       },
       {
         "id": "balanced-factors",
-        "title": "Count large factors separately from small ones",
-        "body": "For independent fair signs, first normalize the leading coefficient to one. Reduction modulo two fixes the polynomial \\(1+X+\\cdots+X^n\\). For each proposed factorization of that reduction, count lifts modulo four compatible with reversing a factor. The sign argument bounds the probability of two factors both of degree at least \\(\\theta n\\) exponentially for fixed \\(0<\\theta<1/2\\).",
-        "scope": "Combine this with the small-factor estimate at a compatible cutoff. Kogler’s binary reversal argument motivates the count. The sign calculation and the proof of the Galois limit are separate steps.",
+        "title": "Why two large factors are unlikely",
+        "body": "Normalize a degree-\\(n\\) polynomial with independent fair signs to be monic. If \\(F=AB\\) with monic integer factors, then \\(Q=B(0)AB^*\\), where \\(B^*\\) denotes reversal, satisfies \\(\\sum_j Q_j^2=n+1\\). Its coefficients need not be signs. This norm bound restricts the possible lifts modulo four of each factorization of the reduction \\(1+X+\\cdots+X^n\\) modulo two.",
+        "scope": "For each fixed \\(0<\\theta<1/2\\) the resulting count bounds the probability that both factors have degree at least \\(\\theta n\\) by \\(C_\\theta e^{-c_\\theta n}\\), with \\(c_\\theta>0\\). The proof adapts Kogler’s argument for binary coefficients. A separate estimate for factors of degree below the same cutoff completes the irreducibility argument for signs.",
         "proofs": [
           {
             "label": "Balanced factors",
@@ -663,9 +663,9 @@
       },
       {
         "id": "probability",
-        "title": "From the irreducibility event to the symmetric group",
-        "body": "Let \\(J_n\\) denote irreducibility over \\(\\mathbb Q\\) in the monic model with independent coefficients, a fixed nondegenerate finitely supported integer law for the interior and a bounded nonzero constant term. The Atlas proof excludes imprimitivity on \\(J_n\\) up to probability \\(o(1)\\) and obtains a transposition from inertia. Hence \\(\\Pr(J_n\\cap\\{G_n\\ne S_n\\})=o(1)\\).",
-        "scope": "This additive estimate needs a separate proof that \\(\\Pr(J_n)\\to1\\) for a full-group limit of one. For a fixed uniform interval of at least 35 integers condition on the constant term being nonzero and use Theorem 1(a) of Bary-Soroker, Koukoulopoulos and Kozma. The resulting group limit is qualitative.",
+        "title": "From irreducibility to the symmetric group",
+        "body": "Let \\(P_n\\) be monic of degree \\(n\\) with independent integer coefficients. The interior coefficients have a common fixed law of finite support with at least two values. The constant term is nonzero and uniformly bounded. Write \\(J_n\\) for irreducibility over \\(\\mathbb Q\\). Except on a set of probability \\(o(1)\\), whenever \\(J_n\\) occurs the group is primitive and a prime dividing the discriminant exactly once supplies a transposition.",
+        "scope": "It follows that \\(\\Pr(G_n=S_n)=\\Pr(J_n)+o(1)\\), where \\(S_n\\) acts on \\(n\\) distinct roots. A limit of one requires a separate irreducibility theorem. Suppose the coefficients below the leading term are uniform on a fixed interval of at least 35 consecutive integers, conditioned on \\(P_n(0)\\ne0\\). Then Theorem 1(a) of Bary-Soroker, Koukoulopoulos and Kozma gives \\(\\Pr(J_n)\\to1\\).",
         "proofs": [
           {
             "label": "Comparison theorem",
@@ -695,10 +695,10 @@
       }
     ],
     "example": {
-      "title": "A visible obstruction in the fair-sign model",
+      "title": "A linear factor in odd degree",
       "paragraphs": [
-        "Let \\(L_n\\) have \\(n+1\\) independent fair signs, with \\(n>1\\). When \\(n\\) is even their sum is odd. When \\(n=2m-1\\), the probability of a root at one is \\(\\binom{2m}{m}/4^m\\), since precisely \\(m\\) coefficients must be positive.",
-        "This gives a lower bound of order \\(m^{-1/2}\\) for reducibility along odd degrees by Stirling’s formula. It tends to zero. Controlling all other factor degrees and proving the group limit require the further arguments below."
+        "Let \\(L_n(X)=\\sum_{j=0}^n\\varepsilon_j X^j\\) with independent fair signs and \\(n>1\\). For even \\(n\\) the sum \\(L_n(1)\\) is odd. For \\(n=2m-1\\) it vanishes precisely when \\(m\\) of the \\(2m\\) signs are positive.",
+        "By Stirling’s formula, \\(\\Pr(L_{2m-1}(1)=0)=4^{-m}\\binom{2m}{m}\\sim1/\\sqrt{\\pi m}\\). This one linear factor already rules out an exponential upper bound for reducibility in odd degree. Factorizations in which both degrees grow proportionally to \\(n\\) are much rarer."
       ]
     }
   }

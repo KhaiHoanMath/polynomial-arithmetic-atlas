@@ -629,6 +629,20 @@ export async function applyNamedUpdates(context){
   context.pages['named-polynomials/review.html']=finishedPage(once(review,tablePattern,table,'review determination totals'));
 }
 
+// Preserve the archived transcriptions byte for byte. Apply the documented
+// mathematical corrections before typesetting, routing or fingerprinting.
+const corrections=JSON.parse(await readFile(new URL('../content/note-corrections.json',import.meta.url),'utf8'));
+export function correctedProof(path,original){
+  let body=original;
+  for(const {source,revision} of corrections[path]??[]){
+    const at=body.indexOf(source);
+    if(!source||!revision||at<0||at!==body.lastIndexOf(source))throw Error('Correction needs a unique source passage in '+path);
+    body=body.slice(0,at)+revision+body.slice(at+source.length);
+  }
+  return body;
+}
+
+
 async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
   const folder=new URL(`content/named-updates/${edition.folder}/`,root);
   const update=JSON.parse(await readFile(new URL(edition.manifest,folder),'utf8'));
@@ -714,7 +728,7 @@ async function applyEdition({root,pages,titles,layout,math,siteURL,edition}){
 
   const bodies=await Promise.all(update.proofFiles.map(file=>{
     if(!/^[a-z][a-z0-9-]*\.html$/.test(file))throw Error('Invalid proof input filename');
-    return readFile(new URL(file,folder),'utf8');
+    return readFile(new URL(file,folder),'utf8').then(source=>correctedProof(edition.folder+'/'+file,source));
   }));
   for(const [i,body]of bodies.entries()){
     const delimiters=body.match(/(?<!\\)\\[\[\]()]/g)??[];

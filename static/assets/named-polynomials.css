@@ -610,3 +610,53 @@ main .named-prose table td,main .named-prose table th{overflow:visible}
  .family-catalogue-main .named-entries:has(.catalogue-topic[open])>.catalogue-topic-nav,.browse-subject-footer,.catalogue-member-jumps{display:none!important}
  .result-family-groups{display:block}
 }
+
+/* Keep the heading, navigation and argument on one reading axis. */
+.proof-note .page-banner{padding-block:clamp(1.5rem,3vw,2.5rem)}
+.proof-note :is(.page-banner .container,.container.narrow.page-content,.named-note-page){max-width:860px}
+.proof-note .page-banner h1{font-size:clamp(2.15rem,4vw,3.8rem);line-height:1.06;letter-spacing:-.012em;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.proof-note .page-banner .page-summary{max-width:78ch;margin:1rem 0 0;font-size:clamp(1rem,1.35vw,1.1rem);line-height:1.72;color:#30493f}
+.proof-note .note-lead,.proof-note .note-links li,.proof-note .named-note-toc li{overflow-wrap:anywhere;overflow-x:auto}
+.proof-note .page-content,.proof-note .named-note-page{padding-top:1rem}
+.proof-note .family-breadcrumb{margin:.12rem 0 .8rem;padding:.4rem 0 .8rem}
+.proof-note .family-current-proof-notice{margin:.65rem 0;padding:.35rem .9rem;border:0;border-left:3px solid #9d7746;background:#f6f0e4;font-size:.92rem}
+.proof-note .family-current-proof-notice p{margin:.5rem 0}
+.proof-note .note-links{font-size:.9rem;line-height:1.7;margin:0 0 1.2rem}
+.proof-note .note-links ul{list-style:none;padding:0;margin:.5rem 0}
+.proof-note .note-links li{margin:.35rem 0}
+.proof-note .note-links li>span{display:inline-block;font-size:.73rem;text-transform:uppercase;letter-spacing:.065em;font-weight:600;color:var(--muted);margin-right:.65rem}
+.proof-note .named-note-toc{margin:1rem 0 1.25rem;padding:.8rem 1.1rem;background:#f0f3ec;border:1px solid #d8e1d7;border-radius:3px}
+.proof-note .named-note-toc h2,.proof-note :is(.named-note-toc,.note-links) summary{font:600 .92rem/1.5 var(--sans);color:var(--green);margin:0}
+.proof-note :is(.named-note-toc,.note-links) summary{cursor:pointer}
+.proof-note :is(.named-note-toc,.note-links) summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.proof-note .named-note-toc ul{padding:0;list-style:none;line-height:1.55;margin:.65rem 0 0;column-gap:1.5rem}
+.proof-note .named-note-toc li{margin:0;padding-bottom:.4rem}
+.proof-note .named-note-toc a{text-decoration-thickness:1px;text-decoration-color:#9eb1a2;text-underline-offset:.19em}
+.proof-note .named-note-toc a:hover{text-decoration-color:currentColor}
+.proof-note .named-proof-body{padding-top:.12rem}
+.proof-note .named-proof-body :is(h2,h3,h4){text-wrap:pretty;scroll-margin-top:1.25rem}
+.proof-note .named-proof-body>:first-child:is(h2,h3),.proof-note .family-proof-section:first-child>:first-child:is(h2,h3){margin-top:.45rem}
+.proof-note .named-proof-body p{line-height:1.81}
+.proof-note .named-proof-overview,.proof-note .named-scope-note{font-size:.92rem;line-height:1.62}
+.proof-note .named-proof-overview{padding:.15rem 0 .15rem .85rem;margin-bottom:.9rem;color:var(--muted);border-left:2px solid #9cb292}
+.proof-note .family-note-setup{margin:1.15rem 0}
+.proof-note .note-tools,.proof-note .note-prerequisites{font-size:.92rem;line-height:1.7}
+.proof-note .note-prerequisites summary{padding:.35rem 0;cursor:pointer;font-weight:600;color:var(--green)}
+/* A former chapter heading can still be the fragment in a published link.
+   Give it a scroll position without repeating the superseded title. */
+.proof-note .named-proof-body [data-original-proof-heading]:target{display:block!important;overflow:hidden;height:0;margin:0;padding:0;outline:none;scroll-margin-top:2rem}
+.proof-note .named-proof-body [data-original-proof-heading]:target+*{box-shadow:-3px 0 #94a983;padding-left:.8rem}
+.proof-note .family-proof-context{line-height:1.65;margin:.8rem 0;font-size:.92rem;overflow-wrap:anywhere}
+@media(max-width:680px){
+  .proof-note .named-note-toc ul{columns:1}
+  .proof-note .page-banner h1{text-wrap:pretty}
+  .proof-note .page-banner .page-summary{max-width:100%}
+  .proof-note .named-note-toc,.proof-note .family-note-setup{padding-inline:.8rem}
+}
+@media print{
+  .proof-note .named-note-toc,.proof-note .named-section-nav{display:none}
+  .proof-note .page-banner{padding:.5rem 0;background:none}
+  .proof-note .page-banner h1{font-size:24pt}
+  .proof-note .page-banner .page-summary,.proof-note .named-proof-body p{font-size:10.5pt;line-height:1.45}
+  .proof-note .named-proof-body :is(h2,h3,h4){break-after:avoid}
+}

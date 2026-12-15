@@ -7,6 +7,7 @@ import {posix} from 'node:path';
 import {parseFragment} from 'parse5';
 import {auditContent} from './galois-ii.mjs';
 import {typesetLegacy} from './family-typography.mjs';
+import {noteReader} from './note-reader.mjs';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>String(s).replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g,e=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&nbsp;':' '}[e]));
@@ -247,6 +248,7 @@ export async function organizeFamilies(context){
   const editionDateLabel=new Date(editionDate+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   const highlightsData=JSON.parse(await readFile(new URL('content/family-highlights.json',root),'utf8'));
   const highlights=Array.isArray(highlightsData)?highlightsData:highlightsData.highlights;
+  const reader=await noteReader(context,highlights,{esc,notePath,headings,proofBody});
   const families=new Map(),noteOwners=new Map(),routes=new Map(),defaults=new Map(),audit=[];
   for(const c of configurations)for(const f of [...(c.families??[]),...(c.shared??[]).map(f=>({...f,group:'methods',kind:'method'}))])mergeFamily(families,f);
   // Both editorial formats describe the same historical URLs. Merge them before
@@ -314,7 +316,7 @@ export async function organizeFamilies(context){
       if(originalNotes.has(notePath(target)))throw Error('Split target already exists: '+target);
       const page=notePath(target),prior=splitTargets.get(page);
       if(prior&&prior.family!==s.family)throw Error('Two families own '+target);
-      const targetData=prior??{family:s.family,title:s.title??families.get(s.family).title+' — '+source.title,parts:[],intros:[]};
+      const targetData=prior??{family:s.family,title:reader.edition[target]?.title??s.title??families.get(s.family).title+' — '+source.title,parts:[],intros:[]};
       if(s.introHtml&&!targetData.intros.includes(s.introHtml))targetData.intros.push(s.introHtml);
       const part={start:s.start,end:s.end,page,family:s.family,source:slug,html:body.slice(s.start,s.end)};
       targetData.parts.push(part);splitTargets.set(page,targetData);parts.push(part);cursor=s.end;
@@ -342,10 +344,10 @@ export async function organizeFamilies(context){
     const bodies=target.parts.map(p=>`<div class="family-proof-section" data-proof-source="${p.source}" data-proof-start="${p.start}">${preservedPart(p,normalizeHeadings(rebase(p.html,notePath(p.source),page,routes,defaults)))}</div>`).join('\n');
     const contents=headings(bodies).filter(h=>h.id&&h.level===2).map(h=>`<li><a href="#${h.id}">${h.title}</a></li>`).join('');
     const shared=[...new Set(target.parts.map(p=>p.source))];
-    const setup=shared.map(slug=>`<a href="${slug}.html">Shared setup and source references</a>`).join(' · ');
+    const setup=shared.map(slug=>`<a href="${slug}.html">${shared.length===1?'Notation and references':typesetLegacy(esc(originalNotes.get(notePath(slug)).title),math)}</a>`).join(' · ');
     const intro=target.intros.length?`<aside class="family-note-setup prose-page">${typesetLegacy(math(target.intros.join('\n')),math)}</aside>`:'';
     const dependencies=[...new Set(f.shared)].map(id=>`<a href="../families/${id}.html">${typesetLegacy(esc(families.get(id)?.title??id),math)}</a>`).join(' · ');
-    const body=`<div class="container narrow page-content">${nav()}<p class="family-breadcrumb"><a href="../families/${f.id}.html">${typesetLegacy(esc(f.title),math)}: results and proof guide</a></p>${intro}${contents?`<nav class="named-note-toc" aria-label="Proof contents"><h2>Contents</h2><ul>${contents}</ul></nav>`:''}<div class="prose-page named-prose named-proof-body">${bodies}</div>${dependencies?`<p class="family-proof-context"><strong>Shared methods.</strong> ${dependencies}</p>`:''}<p class="family-proof-context">${setup}</p></div>`;
+    const body=`<div class="container narrow page-content"><p class="family-breadcrumb"><a href="../families/${f.id}.html">${typesetLegacy(esc(f.title),math)}</a> · <a href="../proofs.html">All families</a></p>${intro}${contents?`<nav class="named-note-toc" aria-label="Proof contents"><h2>Contents</h2><ul>${contents}</ul></nav>`:''}<div class="prose-page named-prose named-proof-body">${bodies}</div>${dependencies?`<p class="family-proof-context"><strong>Shared methods.</strong> ${dependencies}</p>`:''}<p class="family-proof-context">${setup}</p>${nav()}</div>`;
     pages[page]=finished(pageBuilder(context,page,target.title,'Statements, exceptions and proofs for '+f.title+'.',body,f.kind==='method'?'Shared proof method':'Family proof note'));titles[page]=target.title;
   }
   // Whole-family chapters are owned explicitly or by a declared prefix rule.
@@ -363,7 +365,7 @@ export async function organizeFamilies(context){
   for(const f of families.values())for(const note of f.applicationNotes){
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(note.slug)||!note.title||!note.bodyHtml)throw Error('Invalid application note for '+f.id);
     const page=notePath(note.slug);if(pages[page])throw Error('Duplicate application note '+note.slug);
-    const body=`<div class="container narrow page-content">${nav()}<p class="family-breadcrumb"><a href="../families/${f.id}.html">${typesetLegacy(esc(f.title),math)}: results and proof guide</a></p><div class="prose-page named-prose named-proof-body">${typesetLegacy(math(note.bodyHtml),math)}</div></div>`;
+    const body=`<div class="container narrow page-content"><p class="family-breadcrumb"><a href="../families/${f.id}.html">${typesetLegacy(esc(f.title),math)}</a> · <a href="../proofs.html">All families</a></p><div class="prose-page named-prose named-proof-body">${typesetLegacy(math(note.bodyHtml),math)}</div>${nav()}</div>`;
     pages[page]=finished(pageBuilder(context,page,note.title,'Exact family statement and deduction from the shared proof.',body,'Family proof note'));
     titles[page]=note.title;noteOwners.set(page,[f.id]);f.notes.push(page);f.primary.push(note.slug);
   }
@@ -409,6 +411,9 @@ export async function organizeFamilies(context){
         if(destination){p.slug=posix.basename(destination[0],'.html');if(p.anchor&&!ids(pages[destination[0]]()).includes(p.anchor))delete p.anchor;}
       }
     }
+  }
+  for(const [slug,edit] of Object.entries(reader.edition)){
+    if(edit.title)titles[notePath(slug)]=edit.title;
   }
   const groups=new Map();
   const earlier=new Map();
@@ -724,7 +729,7 @@ export async function organizeFamilies(context){
         (sourceRanges.has(slug)||(noteOwners.get(notePath(replacement))??[]).some(id=>owners.includes(id))));
     if(!replacements.length)continue;
     const links=replacements.map(replacement=>`<a href="${replacement}.html">${typesetLegacy(esc(titles[notePath(replacement)]),math)}</a>`).join(' · ');
-    const notice=`<aside class="named-reader family-current-proof-notice"><p><strong>Current proofs.</strong> ${links}. The earlier argument below retains its original scope.</p></aside>`;
+    const notice=`<aside class="named-reader family-current-proof-notice"><p><strong>Earlier proof.</strong> For the current statement and proof, see ${links}.</p></aside>`;
     const html=pages[page]().replace(/(<div class="container (?:narrow page-content|named-page named-prose named-note-page)[^"]*">)/,opening=>opening+notice);
     pages[page]=finished(html);
   }
@@ -780,8 +785,10 @@ export async function organizeFamilies(context){
     pages[page]=finished(pages[page]().replace('</main>',markup+'</main>'));
   }
   pendingAliases.clear();anchorCache.clear();
+  const activeNotes=new Set([...families.values()].flatMap(f=>f.notes));
+  reader.publish(pages,activeNotes,routes);
   for(const page of Object.keys(pages))pages[page]=finished(rebase(pages[page](),page,page,routes,defaults));
-  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes:[...formerRoutes],archives:[...archives].sort(),date:editionDate,originalNotes:originalNoteCount,splitSources:sourceRanges.size,splitNotes:splitNoteCount,proofNotes:new Set([...families.values()].flatMap(f=>f.notes)).size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),catalogueRecords:catalogueRecordAudit,sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
+  const report={collections:collections.length,directoryItems:activeTopics.reduce((n,[,fs])=>n+fs.length,0),formerRoutes:[...formerRoutes],archives:[...archives].sort(),date:editionDate,originalNotes:originalNoteCount,splitSources:sourceRanges.size,splitNotes:splitNoteCount,proofNotes:activeNotes.size,families:familyGroups.reduce((n,[,fs])=>n+fs.length,0),sharedMethods:(groups.get('methods')??[]).length,highlights:highlights.length,scopedRecords:records.length,mappedRecords:recordOwners.size,unassignedNotes:unassigned.map(([p])=>p),unassignedRecords:records.filter(r=>!recordOwners.has(r.id)).map(r=>({id:r.id,title:r.title})),catalogueRecords:catalogueRecordAudit,sources:audit,routes:[...routes].map(([source,target])=>({source,...target}))};
   pages['named-polynomials.html']=finished(pages['named-polynomials.html']().replace(/\b\d+ proof chapters\b/,`${report.families} family guides · ${report.proofNotes} proof chapters`));
   await mkdir(new URL('.build/',root),{recursive:true});await writeFile(new URL('.build/family-organization-audit.json',root),JSON.stringify(report,null,2)+'\n');
   console.log(`Organized ${report.families} families; split ${report.splitSources} composite notes into ${report.splitNotes} family notes; curated ${report.highlights} results.`);

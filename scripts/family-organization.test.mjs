@@ -336,3 +336,85 @@ for(const [manifestFile,recordCount,chapterCount] of [
   assert.equal(entries.size,recordCount);
   assert.equal(slugs.size,chapterCount);
 });
+
+test('proof introductions, section lists and return links agree with the family and method indices',async()=>{
+  const load=async name=>JSON.parse(await readFile(new URL('content/'+name+'.json',root),'utf8'));
+  const [edition,results,topics]=await Promise.all(['note-edition','family-highlights','method-guides'].map(load));
+  const notes=new Map(),applications=new Set(),methods=new Set();
+  const recordLinks=(page,links,targets)=>{
+    for(const [,id] of page.matchAll(links))targets.add(id);
+  };
+  for(const page of migration.pageAnchors.keys()){
+    if(!page.startsWith('named-polynomials/notes/'))continue;
+    const html=await readFile(new URL(page,dist),'utf8');
+    if(!html.includes('<body class="inner proof-note">'))continue;
+    const prefix=html.slice(0,html.indexOf('named-proof-body'));
+    const slug=page.split('/').pop().slice(0,-5);
+    notes.set(slug,prefix);
+    assert.doesNotMatch(prefix,/Complete statements and proofs, with precise parameter ranges|Statements, exceptions and proofs for |Exact family statement and deduction from the shared proof/,slug);
+    assert.match(prefix,/href="\.\.\/proofs\.html"/,slug);
+    const toc=prefix.match(/<nav class="named-note-toc"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    if(toc){
+      const links=[...toc.matchAll(/<li><a href="#([^"]+)"/g)].map(m=>m[1]);
+      assert.ok(links.length>=2,slug+' needs no one-item outline');
+      assert.equal(new Set(links).size,links.length,slug);
+      assert.equal(links.length>6,toc.includes('<details>'),slug);
+      for(const id of links)assert.equal(migration.pageAnchors.get(page).get(id),1,slug+'#'+id);
+    }
+    const backlinks=prefix.match(/<nav class="note-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';
+    const jump=prefix.match(/class="note-skip" href="#([^"]+)"/)?.[1];
+    if(jump){
+      assert.equal(migration.pageAnchors.get(page).get(jump),1,slug);
+      assert.ok(proofBody(html).opening.includes('id="'+jump+'"'),slug);
+    }
+    const cards=new Set();
+    recordLinks(backlinks,/href="\.\.\/contributions\.html#result-([^"]+)"/g,cards);
+    const methodsHere=new Set();
+    recordLinks(backlinks,/href="\.\.\/\.\.\/methods\.html#application-([^"]+)"/g,methodsHere);
+    assert.deepEqual(cards,methodsHere,slug);
+    for(const id of cards)applications.add(id);
+    recordLinks(backlinks,/href="\.\.\/\.\.\/methods\.html#method-([^"]+)"/g,methods);
+  }
+  assert.equal(notes.size,migration.audit.proofNotes);
+  assert.deepEqual(applications,new Set(results.map(r=>r.id)));
+  assert.deepEqual(methods,new Set(topics.flatMap(g=>g.guides.map(m=>m.id))));
+  for(const [slug,edit] of Object.entries(edition)){
+    const html=notes.get(slug);
+    assert.ok(html,slug);
+    if(edit.lead)assert.ok(html.includes('class="page-summary note-lead"'),slug);
+    if(edit.title){
+      const title=decodeAttribute(html.match(/<title>(.*?)<\/title>/)?.[1]??'');
+      assert.equal(title,edit.title+' · Polynomial Arithmetic Atlas',slug);
+    }
+    for(const target of edit.see??[])assert.ok(html.includes('href="'+target.slug+'.html"'),slug);
+  }
+});
+
+test('documented corrections have exact sources, stable anchors and visible mathematical conclusions',async()=>{
+  const {correctedProof}=await import('./named-polynomial-updates.mjs');
+  const changes=JSON.parse(await readFile(new URL('content/note-corrections.json',root),'utf8'));
+  for(const [path,rows] of Object.entries(changes)){
+    const source=await readFile(new URL('content/named-updates/'+path,root),'utf8');
+    const corrected=correctedProof(path,source);
+    assert.deepEqual(anchors(source),anchors(corrected),path);
+    for(const row of rows){
+      assert.ok(corrected.includes(row.revision),path);
+      assert.throws(()=>correctedProof(path,source.replace(row.source,'')),/unique source passage/);
+    }
+    assert.throws(()=>correctedProof(path,source+source),/unique source passage/);
+  }
+  const published=slug=>readFile(new URL(sourcePage(slug),dist),'utf8');
+  const taylor=await published('taylor-local-and-radical-tests');
+  assert.match(taylor,/total sign can be trivial/);
+  assert.match(taylor,/Moree, Lemmas 1 and 2/);
+  assert.doesNotMatch(taylor,/For quadratic and .*? fields the only possible nontrivial intersection/);
+  const descent=await published('denominator-reversal-hypergeometric-rational-compositions');
+  assert.match(descent,/Why the specialization condition matters/);
+  assert.match(descent,/their generic degrees|the generic degrees/);
+  assert.match(descent,/Reversing again gives irreducibility/);
+  const octic=await published('integer-reciprocal-octics-quartic-octic-complete-factorization');
+  assert.doesNotMatch(octic,/Complete factorization of every integer octic/);
+  assert.match(octic,/The octics obtained by substituting a square/);
+  assert.match(await published('littlewood-full-symmetric-groups'),/assumes a fixed nonconstant law/);
+  assert.doesNotMatch(await published('necklace-2pq-complete'),/at every index 2pq/);
+});
