@@ -74,3 +74,78 @@ test('search retains the original complete record text and original metadata',()
   assert.equal(record.attributes['data-search'],record.fullAttributes['data-search'],source.id+' preserves its authored search aliases');
  }
 });
+
+test('the method index covers exactly the selections and rejects an unrelated proof',async()=>{
+  const {methodIndex}=await import('./methods.mjs');
+  const read=name=>readFile(new URL('content/'+name+'.json',root),'utf8').then(JSON.parse);
+  const [groups,applications,highlights,collections,navigation]=await Promise.all(
+    ['method-guides','method-applications','family-highlights','family-collections','navigation'].map(read)
+  );
+  const data={groups,applications,highlights,collections,navigation};
+  const {rows}=methodIndex(data);
+  assert.equal(rows.length,highlights.length);
+  assert.throws(()=>methodIndex({...data,applications:applications.slice(1)}),/missing application/);
+  assert.throws(()=>methodIndex({...data,applications:applications.concat(applications[0])}),/duplicate application/);
+  assert.throws(()=>methodIndex({...data,applications:applications.map((a,i)=>i?a:{...a,proof:'outside'})}),/proof outside selection/);
+  const [methods,results]=await Promise.all(['methods.html','named-polynomials/contributions.html'].map(file=>readFile(new URL('dist/'+file,root),'utf8')));
+  for(const g of groups){
+    assert.ok(methods.includes('id="example-'+g.id+'"'));
+    for(const m of g.guides)assert.ok(methods.includes('id="method-'+m.id+'"'));
+  }
+  const applicationsOnPage=[...methods.matchAll(/id="application-([^"]+)"/g)].map(m=>m[1]);
+  const links=[...results.matchAll(/href="\.\.\/methods\.html#application-([^"]+)"/g)].map(m=>m[1]);
+  const ids=highlights.map(h=>h.id).sort();
+  assert.deepEqual(applicationsOnPage.sort(),ids);
+  assert.deepEqual(links.sort(),ids);
+  assert.deepEqual([...methods.matchAll(/href="named-polynomials\/contributions\.html#result-([^"]+)"/g)].map(m=>m[1]).sort(),ids.concat(ids).sort());
+  for(const m of navigation.methodContributions)assert.ok(methods.includes('id="method-'+m.id+'"'));
+  const panel=results.split('id="uniform-methods-panel"')[1].split('</section>')[0];
+  const bodies=[...panel.matchAll(/<tr>(<td>.*?)<\/tr>/gs)];
+  assert.ok(bodies.length>0);
+  for(const [,row] of bodies)assert.equal((row.match(/<td>/g)??[]).length,3);
+});
+
+test('method search, subject filters, article controls and permalinks remain independent',async()=>{
+  const {JSDOM}=await import('jsdom');
+  const [markup,site,client]=await Promise.all(['methods.html','assets/site.js','assets/methods.js'].map(p=>readFile(new URL('dist/'+p,root),'utf8')));
+  const dom=new JSDOM(markup,{url:'https://example.org/methods.html?find=Kac&sort=title#method-newton-genus',runScripts:'outside-only',pretendToBeVisual:true});
+  try{
+    const win=dom.window,doc=win.document;
+    win.HTMLElement.prototype.scrollIntoView=()=>{};
+    const input=doc.querySelector('.method-finder [name=find]');
+    const change=(name,value)=>{
+      const node=doc.querySelector('.method-finder [name='+name+']');
+      node.value=value;
+      node.dispatchEvent(new win.Event(node===input?'input':'change'));
+    };
+    const visible=()=>[...doc.querySelectorAll('[data-words]:not([hidden])')];
+    assert.ok(input.form.hidden);
+    win.eval(site);
+    win.eval(client);
+    assert.ok(!input.form.hidden);
+    assert.ok(doc.querySelector('#method-newton-genus').closest('details').open);
+    assert.ok(doc.getElementById('method-articles').open);
+    assert.ok(visible().some(n=>n.id.includes('kac-fixed-interval')));
+    change('find','Rogers Szego');
+    assert.ok(visible().some(n=>n.id.includes('rogers-szego')));
+    change('area','random');
+    assert.equal(visible().length,0);
+    assert.match(doc.querySelector('[data-method-count]').textContent,/No matching/);
+    change('find','');
+    assert.ok(visible().every(row=>row.closest('details').open));
+    assert.ok(visible().some(n=>n.id.includes('littlewood')));
+    change('technique','radicals');
+    assert.equal(visible().length,0);
+    win.location.hash='application-adler-moser-all-indices';
+    win.dispatchEvent(new win.HashChangeEvent('hashchange'));
+    const adler=doc.getElementById('application-adler-moser-all-indices');
+    assert.ok(!adler.hidden&&adler.closest('details').open);
+    assert.equal(win.location.search,'?sort=title');
+    doc.querySelector('[data-examples="covers"]').click();
+    assert.ok(visible().length>0&&visible().every(n=>n.dataset.technique==='covers'));
+    input.form.reset();
+    assert.equal(visible().length,doc.querySelectorAll('[data-words]').length);
+    assert.equal(win.location.search,'?sort=title');
+    assert.equal(doc.querySelector('[name=sort]').value,'title');
+  }finally{dom.window.close();}
+});

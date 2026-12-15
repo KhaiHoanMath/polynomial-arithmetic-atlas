@@ -83,7 +83,7 @@ for(const key of ['Tsaknias2012','MullenPanario2013','LagariasOdlyzko1977']){
 // A fixed asset allowlist also catches unknown archive/source file extensions.
 const publicAssets=new Set([
  'sitemap.xml',
- ...['site.css','site.js','diagrams.css','comments.css','comments.js',
+ ...['site.css','site.js','methods.css','methods.js','diagrams.css','comments.css','comments.js',
      'named-polynomials.css','named-polynomials.js','favicon.png'].map(name=>'assets/'+name),
  'assets/vendor/katex.min.css',
  ...['katex','dm-sans','instrument-serif'].map(name=>'assets/vendor/'+name+'-LICENSE.txt')

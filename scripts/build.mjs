@@ -9,6 +9,7 @@ import { loadComments, renderComments } from './comments.mjs';
 import { loadDiagrams } from './validate-diagrams.mjs';
 import { renderDiagram } from './diagrams.mjs';
 import { loadNamedPolynomials } from './named-polynomials.mjs';
+import { methodsContent } from './methods.mjs';
 import { familyLinkRewriter } from './family-organization.mjs';
 import { loadSubjectGuides, referenceSubjectMap } from './subject-guides.mjs';
 
@@ -86,9 +87,9 @@ for (const e of entries) {
 if(new Set(questions.map(q=>q.id)).size !== questions.length) throw Error('Duplicate question IDs');
 
 function brand(base='') {return `<a class="brand" href="${base}index.html"><span class="brand-mark" aria-hidden="true">𝑃</span><span>Polynomial<br>Arithmetic Atlas</span></a>`;}
-function layout({title,description,content,base='',active='',home=false}) {
+function layout({title,description,content,base='',active='',home=false,methodAssets=false}) {
   const nav=[['subjects','subjects.html','Subjects'],['named','named-polynomials.html','Polynomial Families'],['methods','methods.html','Methods'],['questions','questions.html','Questions']];
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="author" content="${owner}"><meta name="copyright" content="${copyright}"><meta name="theme-color" content="#112e2a"><title>${esc(title)} · Polynomial Arithmetic Atlas</title><link rel="icon" href="${base}assets/favicon.png"><link rel="stylesheet" href="${base}assets/vendor/katex.min.css"><link rel="stylesheet" href="${base}assets/site.css"><link rel="stylesheet" href="${base}assets/diagrams.css"><link rel="stylesheet" href="${base}assets/named-polynomials.css"><script defer src="${base}assets/named-polynomials.js"></script><script defer src="${base}assets/site.js"></script>${commentsConfig.enabled&&!home?`<link rel="stylesheet" href="${base}assets/comments.css"><script defer src="${base}assets/comments.js"></script>`:''}<noscript><style>.prime-panel[hidden]{display:block!important;margin-top:24px}.prime-options,.filter-form{display:none!important}</style></noscript></head><body class="${home?'home':'inner'}"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner">${brand(base)}<button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="main-nav" id="main-nav" aria-label="Main navigation">${nav.map(([id,href,label])=>`<a href="${base}${href}"${active===id?' aria-current="page"':''}>${label}</a>`).join('')}<a class="search-link" href="${base}search.html">Search <span aria-hidden="true">⌕</span></a></nav></div></header><main id="main">${content}</main><footer class="site-footer"><div class="container footer-top">${brand(base)}<div><a href="${base}about.html">About</a><a href="${base}copyright.html">Copyright</a><a href="${base}bibliography.html"${active==='bibliography'?' aria-current="page"':''}>References</a></div></div><div class="container footer-bottom"><span>${copyright}<br>Literature checked through ${date(checked)}</span><a href="#main">Back to top ↑</a></div></footer></body></html>`.replaceAll('↗','<span class="arrow-up" aria-hidden="true"></span>');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="author" content="${owner}"><meta name="copyright" content="${copyright}"><meta name="theme-color" content="#112e2a"><title>${esc(title)} · Polynomial Arithmetic Atlas</title><link rel="icon" href="${base}assets/favicon.png"><link rel="stylesheet" href="${base}assets/vendor/katex.min.css"><link rel="stylesheet" href="${base}assets/site.css"><link rel="stylesheet" href="${base}assets/diagrams.css"><link rel="stylesheet" href="${base}assets/named-polynomials.css"><script defer src="${base}assets/named-polynomials.js"></script><script defer src="${base}assets/site.js"></script>${methodAssets?`<link rel="stylesheet" href="${base}assets/methods.css"><script defer src="${base}assets/methods.js"></script>`:''}${commentsConfig.enabled&&!home?`<link rel="stylesheet" href="${base}assets/comments.css"><script defer src="${base}assets/comments.js"></script>`:''}<noscript><style>.prime-panel[hidden]{display:block!important;margin-top:24px}.prime-options,.filter-form{display:none!important}</style></noscript></head><body class="${home?'home':'inner'}"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner">${brand(base)}<button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button><nav class="main-nav" id="main-nav" aria-label="Main navigation">${nav.map(([id,href,label])=>`<a href="${base}${href}"${active===id?' aria-current="page"':''}>${label}</a>`).join('')}<a class="search-link" href="${base}search.html">Search <span aria-hidden="true">⌕</span></a></nav></div></header><main id="main">${content}</main><footer class="site-footer"><div class="container footer-top">${brand(base)}<div><a href="${base}about.html">About</a><a href="${base}copyright.html">Copyright</a><a href="${base}bibliography.html"${active==='bibliography'?' aria-current="page"':''}>References</a></div></div><div class="container footer-bottom"><span>${copyright}<br>Literature checked through ${date(checked)}</span><a href="#main">Back to top ↑</a></div></footer></body></html>`.replaceAll('↗','<span class="arrow-up" aria-hidden="true"></span>');
 }
 function banner(title,summary='',eyebrow='') {return `<section class="page-banner"><div class="container">${eyebrow?`<p class="eyebrow">${esc(eyebrow)}</p>`:''}<h1>${prose(title)}</h1>${summary?`<p class="page-summary">${prose(summary)}</p>`:''}</div></section>`;}
 function articleCard(e,base='',heading='h3') {return `<article class="entry-card" data-filter-item data-subject="${esc(e.subject)}" data-kind="${esc(e.kind)}" data-status="${esc(e.status === 'Preprint boundary' ? 'Preprint' : e.status)}" data-search="${esc(articleSearch(e))}"><div class="card-meta">${badges(e)}</div><${heading}><a href="${base}${route(e.id)}">${prose(e.title)}</a></${heading}><p>${prose(e.summary)}</p><a class="card-link" href="${base}${route(e.id)}">Article <span aria-hidden="true">↗</span></a></article>`;}
@@ -157,39 +158,18 @@ function bibliographyPage(){return layout({title:'Annotated bibliography',descri
 function searchPage(){return layout({title:'Search the atlas',description:'Search explanatory articles by method, subject, field, theorem, or citation key.',content:banner('Search')+`<div class="container page-content"><div class="search-tabs"><span aria-current="page">Articles</span><a href="named-polynomials.html">Polynomial Families</a><a href="diagrams.html">Diagrams</a><a href="bibliography.html">References</a><a href="questions.html">Questions</a></div>${searchControls({kind:true})}<div class="entry-grid" data-filter-list>${entries.map(e=>articleCard(e,'','h2')).join('')}</div></div>`});}
 
 let navigation={};try{navigation=await read('content/navigation.json');}catch{}
+const [groups,applications,highlights,collections]=await Promise.all(
+ ['method-guides','method-applications','family-highlights','family-collections'].map(name=>read(`content/${name}.json`))
+);
 function methodsPage(){
- const methods=entries.filter(e=>['method','algorithm'].includes(e.kind));
- const matrix=navigation.methods??navigation.methodSelection??[];
- const contributions=navigation.methodContributions??[];
- const highlights=contributions.length?`
- <section aria-labelledby="new-methods">
-  <header class="section-heading"><div><h2 id="new-methods">New methods at a glance</h2></div></header>
-  <p>Each entry distinguishes the argument developed in the notes from its cited classical inputs, and gives the hypotheses needed for its applications.</p>
-  <div class="method-contributions">${contributions.map(m=>`
-   <article class="entry-card" id="method-${esc(m.id)}">
-    <h3><a href="${route(m.article)}#${esc(m.anchor)}">${prose(m.title)}</a></h3>
-    <p>${prose(m.body)}</p>
-    <p class="method-scope"><strong>Scope.</strong> ${prose(m.scope)}</p>
-    ${citations(m.citations)}
-    <a class="card-link" href="${route(m.article)}#${esc(m.anchor)}">Statement, proof and sources <span aria-hidden="true">↗</span></a>
-   </article>`).join('')}
-  </div>
- </section>`:'';
+ const articles=entries.filter(e=>['method','algorithm'].includes(e.kind));
  return layout({
-  title:'Methods',
-  description:'New methodological contributions, classical proof techniques, exact hypotheses, and sources for polynomial arithmetic.',
-  active:'methods',
-  content:banner('Methods')+`<div class="container page-content">${highlights}
-   <section aria-labelledby="choose-method">
-    <header class="section-heading section-spaced"><div><h2 id="choose-method">Choose a method</h2></div></header>
-    <p class="diagram-guide-link"><a href="diagrams.html">Follow the arguments in linked diagrams →</a></p>
-    ${matrix.length?`<div class="table-wrap"><table class="method-table"><thead><tr><th scope="col">Given</th><th scope="col">Method</th><th scope="col">Conclusion</th><th scope="col">Limitations</th></tr></thead><tbody>${matrix.map(m=>`<tr><td>${prose(m.input??m.question??'')}</td><td><a href="${route(m.article??m.id)}">${prose(m.method??m.title)}</a></td><td>${prose(m.output??m.conclusion??'')}</td><td>${prose(m.boundary??m.caution??'')}</td></tr>`).join('')}</tbody></table></div>`:''}
-   </section>
-   <section aria-labelledby="method-articles">
-    <header class="section-heading section-spaced"><div><h2 id="method-articles">Method articles</h2></div></header>
-    ${searchControls({subject:true,noun:'methods'})}<div class="entry-grid" data-filter-list>${methods.map(e=>articleCard(e)).join('')}</div>
-   </section>
-  </div>`
+  title:'Methods',active:'methods',methodAssets:true,
+  description:'Find the irreducibility tests, Galois arguments and proof references behind the selected polynomial families.',
+  content:banner('Methods','Irreducibility, factorization and Galois groups')+methodsContent(
+   {groups,applications,highlights,collections,navigation},
+   {esc,prose,route,citations,articleCard,searchControls,titles:named.titles,articles}
+  )
  });
 }
 function routeReferences(r){
@@ -231,7 +211,7 @@ function articleExample(l){
 function laboratoryPage(){return layout({title:'Examples',description:'Links to examples in the corresponding articles.',content:banner('Examples')+`<div class="container narrow page-content prose-page"><p>Examples are now included in the corresponding articles.</p><ol>${lab.map(l=>`<li><a id="${esc(l.id)}" data-example-destination href="${route(l.article)}#${esc(l.section)}">${prose(l.title)}</a> · ${prose(byId.get(l.article).title)}</li>`).join('')}</ol></div>`});}
 
 const named = await loadNamedPolynomials({root,layout,math,siteURL});
-const output=path('dist/');await rm(output,{recursive:true,force:true});await mkdir(path('dist/articles'),{recursive:true});await mkdir(path('dist/subjects'),{recursive:true});await mkdir(path('dist/assets'),{recursive:true});for(const name of ['site.css','diagrams.css','site.js','named-polynomials.css','named-polynomials.js','favicon.png',...(commentsConfig.enabled?['comments.css','comments.js']:[])])await cp(path(`static/assets/${name}`),path(`dist/assets/${name}`));await mkdir(path('dist/assets/vendor/fonts'),{recursive:true});
+const output=path('dist/');await rm(output,{recursive:true,force:true});await mkdir(path('dist/articles'),{recursive:true});await mkdir(path('dist/subjects'),{recursive:true});await mkdir(path('dist/assets'),{recursive:true});for(const name of ['site.css','diagrams.css','site.js','methods.css','methods.js','named-polynomials.css','named-polynomials.js','favicon.png',...(commentsConfig.enabled?['comments.css','comments.js']:[])])await cp(path(`static/assets/${name}`),path(`dist/assets/${name}`));await mkdir(path('dist/assets/vendor/fonts'),{recursive:true});
 await cp(path('node_modules/katex/dist/katex.min.css'),path('dist/assets/vendor/katex.min.css'));await cp(path('node_modules/katex/dist/fonts'),path('dist/assets/vendor/fonts'),{recursive:true});
 for(const[name,names]of Object.entries({'dm-sans':['dm-sans-latin-400-normal.woff2','dm-sans-latin-500-normal.woff2','dm-sans-latin-600-normal.woff2','dm-sans-latin-700-normal.woff2'],'instrument-serif':['instrument-serif-latin-400-normal.woff2']})){for(const file of names)await cp(path(`node_modules/@fontsource/${name}/files/${file}`),path(`dist/assets/vendor/${file}`));await cp(path(`node_modules/@fontsource/${name}/LICENSE`),path(`dist/assets/vendor/${name}-LICENSE.txt`));}await cp(path('node_modules/katex/LICENSE'),path('dist/assets/vendor/katex-LICENSE.txt'));
 const pages={'diagrams.html':diagramsPage,'index.html':homePage,'subjects.html':subjectsPage,'methods.html':methodsPage,'questions.html':questionsPage,'problems.html':problemsPage,'bibliography.html':bibliographyPage,'search.html':searchPage,'reading.html':readingPage,'about.html':aboutPage,'laboratory.html':laboratoryPage,'copyright.html':copyrightPage};
@@ -246,7 +226,7 @@ const commentsThreads = [generalThread,
   ...allQuestions.map(q=>({id:'question:'+q.id,title:text(q.title),url:new URL(q.aliasOf?`${route(q.article)}#question-${q.id}`:`questions.html#question-${q.id}`,siteURL).href,group:'Questions'}))
 ];
 if(commentsConfig.enabled)pages['comments.html']=()=>layout({title:'Comments',description:'Corrections, references, updates, and mathematical discussion.',content:banner('Comments')+renderComments(commentsConfig,{...generalThread,threads:commentsThreads})});
-const versionedAssets=['site.css','diagrams.css','site.js','named-polynomials.css','named-polynomials.js','vendor/katex.min.css',...(commentsConfig.enabled?['comments.css','comments.js']:[])];
+const versionedAssets=['site.css','diagrams.css','site.js','methods.css','methods.js','named-polynomials.css','named-polynomials.js','vendor/katex.min.css',...(commentsConfig.enabled?['comments.css','comments.js']:[])];
 const assetVersions=new Map(await Promise.all(versionedAssets.map(async name=>[
  `assets/${name}`,createHash('sha256').update(await readFile(path(`dist/assets/${name}`))).digest('hex').slice(0,12)
 ])));
