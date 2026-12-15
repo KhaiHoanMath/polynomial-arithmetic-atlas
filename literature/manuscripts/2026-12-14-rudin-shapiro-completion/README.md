@@ -18,6 +18,7 @@ The proof contains:
 6. A general theorem that every nonreciprocal irreducible factor of a Littlewood polynomial of length 2^k is strongly irreducible.
 7. A full extension to prime-power root-of-unity alphabets over their cyclotomic fields, with both strong nonreciprocal factors and preservation of reciprocal factors.
 8. An exact length-seven counterexample showing why the Littlewood length hypothesis cannot be deleted.
+9. Irreducibility of all those nonreciprocal factor compositions over every totally real number field, and the complete Rudin–Shapiro factorization over the field of all totally real algebraic numbers.
 
 Exact diagnostics and their deterministic reports are in scripts/rudin_shapiro_completion_20261214/. They check identities and boundary cases; the infinite theorem has no finite-search premise.
 

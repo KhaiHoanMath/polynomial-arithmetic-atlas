@@ -30,6 +30,35 @@ unresolved questions. The main catalogue keeps compact linked scope rows;
 its search still includes the full record text and references. Existing scope
 links remain available both in the index and in the family guides.
 
+## Coefficient fields and complete family factorizations · 15 December 2026
+
+The [coefficient-field review](literature/reviews/2026-12-15-coefficient-fields.md)
+rechecks the supplied Rudin–Shapiro, Littlewood, Newman and phase-polynomial
+proofs against their primary sources. Seven focused notes give complete
+statements and proofs, with one shared autocorrelation-method guide. The old
+mixed Rudin–Shapiro page is partitioned among its three mathematical families;
+all original formulas and section links are preserved.
+
+| Family | Added or clarified scope |
+| --- | --- |
+| Rudin–Shapiro | Every level and every input power over the rationals, the totally real field and the Gaussian field; the unique extra Gaussian splitting at level three; every Gaussian mate; complete local arithmetic in the rational residual root fields. |
+| Dyadic Littlewood | Every rational nonreciprocal irreducible factor remains irreducible after all input powers over every totally real field; the simultaneous probability corollary retains the published dyadic-degree bound. |
+| Newman | Every rational nonreciprocal irreducible factor remains irreducible after all input powers over every totally real or CM field, with no stable-prime hypothesis or length restriction. |
+| Prime-power phase | Hermitian factor preservation over CM fields with a conjugation-stable prime above the same prime that controls the alphabet and length; residue involutions and the full root-of-unity coset are explicit. |
+
+Five precisely scoped records extend the catalogue to **888 records in 294
+family guides**, with **1,076 proof chapters** and **71 related-family collections**.
+All **53 original Partial factorization records** retain that status. The full
+Rudin–Shapiro Galois classification remains Partial, and the new coefficient-field
+records state that their splitting-field groups are not determined. Accordingly,
+the **176 substantial complete-result highlights** are unchanged.
+
+The [source edition](literature/manuscripts/2026-12-15-coefficient-fields/)
+preserves all 24 supplied files byte for byte. Its seven edited notes retain
+**1,372 ordered mathematical expressions**, with exact rendering and scope checks
+required before publication. The shared proof methods are linked from each
+family rather than repeated as additional polynomial families.
+
 ## Joint Galois continuation and grouped browsing · 15 December 2026
 
 The [review](literature/reviews/2026-12-15-galois-round2.md) integrates the attached

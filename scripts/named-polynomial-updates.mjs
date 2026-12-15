@@ -28,6 +28,7 @@ const factorization20261214=JSON.parse(await readFile(new URL('../content/named-
 const littlewood20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-littlewood/chapters.json',import.meta.url),'utf8'));
 const necklaceCompletion20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-necklace-completion/chapters.json',import.meta.url),'utf8'));
 const rudinShapiroCompletion20261214=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-14-rudin-shapiro-completion/chapters.json',import.meta.url),'utf8'));
+const coefficientFields20261215=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-15-coefficient-fields/chapters.json',import.meta.url),'utf8'));
 const galoisRound220261215=JSON.parse(await readFile(new URL('../content/named-updates/2026-12-15-galois-round2/chapters.json',import.meta.url),'utf8'));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -503,7 +504,8 @@ const editions=[
   ...littlewood20261214.chapters,
   ...necklaceCompletion20261214.chapters,
   ...rudinShapiroCompletion20261214.chapters,
-  ...galoisRound220261215.chapters
+  ...galoisRound220261215.chapters,
+  ...coefficientFields20261215.chapters
 ];
 
 export async function applyNamedUpdates(context){

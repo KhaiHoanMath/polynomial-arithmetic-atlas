@@ -4,7 +4,7 @@
 
 We determine the factorization over \(\mathbb Q\) of every polynomial in the two classical Rudin–Shapiro sequences. At even levels the polynomials are irreducible. At odd levels each has its familiar linear factor and one irreducible complementary factor. The proof combines an integral autocorrelation rigidity theorem with a comparison of two explicitly determined \(2\)-adic Newton polygons. The rigidity argument is uniform: four coefficient equations and an elementary property of the binary coefficient sequence exclude every nontrivial change of signs. A divided-difference estimate then separates the root valuations of the polynomial from those of its reciprocal projection. Every argument needed for the complete result is included below. Exact finite checks accompany the proof as reproducible verification of the identities, not as a substitute for the infinite argument.
 
-The reciprocal-gcd theorem also answers the unit-circle zero question posed as Problem 2.13 by Erdélyi [E20]: there are no unit-circle zeros at even levels, and exactly the forced simple zero at odd levels. A binary support argument using Hasse derivatives then gives complete factorization under every monomial substitution \(X\mapsto X^r\), for all \(r\ge1\). More generally, every nonreciprocal irreducible factor of any Littlewood polynomial of length a power of two remains irreducible under all such substitutions. This extends the support-descent approach of Filaseta's theorem for Newman polynomials [F99] to this class of signed-coefficient polynomials. The same method extends to coefficients in the group of \(p^s\)-th roots of unity, over \(\mathbb Q(\zeta_{p^s})\), at every length \(p^k\); both preservation of non-Hermitian-reciprocal irreducibility and preservation of Hermitian reciprocity hold under all input powers.
+The reciprocal-gcd theorem also answers the unit-circle zero question posed as Problem 2.13 by Erdélyi [E20]: there are no unit-circle zeros at even levels, and exactly the forced simple zero at odd levels. A binary support argument using Hasse derivatives then gives complete factorization under every monomial substitution \(X\mapsto X^r\), for all \(r\ge1\). More generally, every nonreciprocal irreducible factor of any Littlewood polynomial of length a power of two remains irreducible under all such substitutions. This extends the support-descent approach of Filaseta's theorem for Newman polynomials [F99] to this class of signed-coefficient polynomials. The same method extends to coefficients in the group of \(p^s\)-th roots of unity, over \(\mathbb Q(\zeta_{p^s})\), at every length \(p^k\); both preservation of non-Hermitian-reciprocal irreducibility and preservation of Hermitian reciprocity hold under all input powers. A further trace argument proves that every nonreciprocal rational factor in the dyadic Littlewood class remains irreducible over every totally real number field after every input power. In particular the Rudin–Shapiro residuals are irreducible over the field of all totally real algebraic numbers; Corollary W5 also factors their forced cyclotomic parts completely over that field.
 
 ## The complete family
 
@@ -29,7 +29,7 @@ d_k=2^k-1-\epsilon_k.
 \]
 For odd \(k\), the removed linear factor is simple. Thus (M2) is the complete factorization, up to nonzero rational constants. At \(k=0\) both polynomials are units, and at \(k=1\) they are \(1+X\) and \(1-X\).
 
-Moreover, for every \(k\ge2\) and every integer \(r\ge1\), both \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over \(\mathbb Q\). The complete factorizations of \(P_k(X^r)\) and \(Q_k(X^r)\) consist of these residuals together with the explicit cyclotomic factorizations of \((X^r+1)^{\epsilon_k}\) and \((X^r-1)^{\epsilon_k}\), respectively. All factors occur with multiplicity one. The complete formulas, including \(k=0,1\), are given in Theorem D3.
+Moreover, for every \(k\ge2\) and every integer \(r\ge1\), both \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over \(\mathbb Q\). The complete factorizations of \(P_k(X^r)\) and \(Q_k(X^r)\) consist of these residuals together with the explicit cyclotomic factorizations of \((X^r+1)^{\epsilon_k}\) and \((X^r-1)^{\epsilon_k}\), respectively. All factors occur with multiplicity one. The complete rational formulas, including \(k=0,1\), are given in Theorem D3. The residual irreducibility remains true over \(\mathbb Q^{\mathrm{tr}}\), the field of all totally real algebraic numbers, by Theorem W4. Corollary W5 gives the complete factorization over that field as well.
 
 No restriction on the size of \(k\) occurs. In particular, the theorem completes the entire original catalogue record `rudinshapiro-polynomials`, whose previous rational irreducibility certificates stopped at level \(10\). It does not determine the Galois group at every level; that separate column retains its earlier stated range.
 
@@ -997,6 +997,65 @@ For the second assertion, suppose a monic non-Hermitian-reciprocal irreducible f
 
 No unique factorization property of \(\mathcal O_K\) is assumed. Factorization and reduced fractions are used only in the polynomial ring over the field \(K\). These statements give a general preservation theorem; the base factorization of an arbitrary polynomial in the indicated alphabet remains a separate problem.
 
+## Irreducibility over all totally real fields {#totally-real-strong-factors}
+
+Let \(\mathbb Q^{\mathrm{tr}}\) denote the field of all totally real algebraic numbers inside a fixed algebraic closure of \(\mathbb Q\) in \(\mathbb C\). It consists of algebraic numbers all of whose rational conjugates are real. It is smaller than the field of all real algebraic numbers.
+
+**Theorem W4.** Let \(f\in\mathbb Z[X]\) be a Littlewood polynomial of length \(2^k\). If \(A\in\mathbb Q[X]\) is a nonreciprocal irreducible factor of \(f\), then
+\[
+A(X^r)\text{ is irreducible over }\mathbb Q^{\mathrm{tr}}
+\qquad\text{for every integer }r\ge1.
+\tag{W10}
+\]
+Equivalently, it is irreducible over every totally real number field. In particular, its root field is linearly disjoint from every totally real number field over \(\mathbb Q\).
+
+**Proof.** Fix a totally real number field \(L\) and use ordinary reversal. First we prove a stronger assertion about coefficients: every \(G\in\mathcal O_L[X]\) satisfying
+\[
+GG^*=f(X^r)f^*(X^r)
+\tag{W11}
+\]
+is \(H(X^r)\) for a Littlewood polynomial \(H\in\mathbb Z[X]\).
+
+The endpoints of \(G\) are units, and the central coefficient gives \(\sum_i g_i^2=2^k\). If \(d=[L:\mathbb Q]\), every nonzero \(a\in\mathcal O_L\) satisfies
+\[
+\frac{1}{d}\operatorname{Tr}_{L/\mathbb Q}(a^2)
+=\frac{1}{d}\sum_{\sigma:L\hookrightarrow\mathbb R}\sigma(a)^2
+\ge |N_{L/\mathbb Q}(a)|^{2/d}\ge1.
+\tag{W12}
+\]
+Therefore \(G\) has at most \(2^k\) nonzero coefficients. Reduce at any prime of \(L\) above two. Its residue field may be larger than \(\mathbb F_2\), but Lemma W1 applies over every field of characteristic two. It forces precisely the support \(0,r,\ldots,r(2^k-1)\). All inequalities in (W12) must consequently be equalities for the surviving coefficients. Every real conjugate of each coefficient is then \(1\) or \(-1\); applying the identity embedding shows that the coefficient itself is \(1\) or \(-1\). Thus \(G=H(X^r)\) with \(H\in\mathbb Z[X]\), as asserted.
+
+Normalize \(f\) and \(A\) to be monic, and suppose that a proper nonconstant monic factor \(V\in L[X]\) divides \(A(X^r)\). It is integral, and reversing it inside \(f(X^r)\) gives the mate
+\[
+G=\frac{f(X^r)}{V}V^*=H(X^r),\qquad H\in\mathbb Z[X].
+\]
+The rational polynomials \(A,A^*\) are coprime. Their Bézout identity persists after both scalar extension and substitution, so \(V,V^*\) are coprime in \(L[X]\). Write \(H(T)/f(T)=b(T)/c(T)\) in lowest terms over \(\mathbb Q\). The substituted fraction remains reduced even over \(L\). Comparing it with \(V^*/V\), uniqueness of reduced denominators gives
+\[
+V=u\,c(X^r),\qquad u\in L^\times,
+\qquad c\in\mathbb Q[X].
+\]
+Polynomial division descends \(c(X^r)\mid A(X^r)\) to \(c\mid A\). Since \(V\) is proper and nonconstant, \(0<\deg c<\deg A\), contradicting the original irreducibility over \(\mathbb Q\). This proves irreducibility over every \(L\).
+
+A factorization over \(\mathbb Q^{\mathrm{tr}}\) uses finitely many coefficients, which lie in one finite totally real field. Such a factorization is therefore impossible too. Finally, the unchanged degree of the minimal polynomial after any finite totally real scalar extension is precisely linear disjointness of its root field and that extension. This conclusion concerns the root field; it does not assert linear disjointness of the entire splitting field. \(\square\)
+
+**Corollary W5 (complete Rudin–Shapiro factorization over the totally real field).** For every \(k\ge2\) and \(r\ge1\), both \(F_k(X^r)\) and \(G_k(X^r)\) are irreducible over \(\mathbb Q^{\mathrm{tr}}\). For even \(k\), these are the whole polynomials. For odd \(k\), their remaining factors over this field are exactly the linear and quadratic factors in
+\[
+\begin{aligned}
+X^r+1
+&=(X+1)^{\epsilon_r}
+\prod_{j=0}^{\lfloor r/2\rfloor-1}
+ \left(X^2-2\cos\frac{(2j+1)\pi}{r}\,X+1\right),\\
+X^r-1
+&=(X-1)(X+1)^{1-\epsilon_r}
+\prod_{j=1}^{\lfloor(r-1)/2\rfloor}
+ \left(X^2-2\cos\frac{2j\pi}{r}\,X+1\right),
+\end{aligned}
+\tag{W13}
+\]
+where \(\epsilon_r=r\bmod2\) and an empty product is one. At \(k=1\), these products alone give \(P_1(X^r)\) and \(-Q_1(X^r)\); at \(k=0\), both polynomials are units.
+
+**Proof.** Apply Theorem W4 to the nonreciprocal irreducible residuals already established in Theorem M. The displayed products group each nonreal root of unity with its complex conjugate. Their coefficients are totally real, since they are sums of inverse roots of unity. Every displayed angle is strictly between zero and \(\pi\), so each quadratic has negative discriminant at the identity embedding and is irreducible over the real field \(\mathbb Q^{\mathrm{tr}}\). These factors are simple and disjoint from the residuals, as proved for the rational factorization. This gives the complete factorization in this larger coefficient field. \(\square\)
+
 # Exact verification and proof dependencies {#rudin-shapiro-verification}
 
 The proof of Theorem M is entirely symbolic. It has no finite table of exceptional indices, no search-dependent step, and no assumed irreducibility certificate. The following exact checks expose sign errors, endpoint errors, and discrepancies between the formulas and the defined polynomial sequences.
@@ -1043,6 +1102,8 @@ An additional characteristic-zero diagnostic factors both residual compositions 
 | Every Rudin–Shapiro input power, Theorem D3 | Theorem M and Theorem D2 | Only the already proved Theorem M |
 | Cyclotomic phase descent, Theorem W2 | Lemma W1, a trace bound, and reduction at the prime above the alphabet prime | No |
 | Strong cyclotomic factors, Theorem W3 | Theorem W2, factor reversal, and uniqueness of reduced fractions | No; applies to individual factors |
+| Totally real extensions, Theorem W4 | Lemma W1 over the residue field, trace equality forcing rational signs, and reduced-denominator descent | No; uses only base irreducibility over the rationals |
+| Full factorization over the totally real field, Corollary W5 | Theorem M, Theorem W4, and conjugate pairing of roots of unity | Only the already proved Theorem M |
 
 The written proofs were reviewed independently within the research process. The review recomputed all four local coefficient equations, checked the truncated endpoint, distinguished ordinary reversal from reversal in a fixed degree, and checked the strict positive gain at \(t=1/2\). These checks are evidence about the supplied argument, not a claim of external peer review or machine formalization.
 

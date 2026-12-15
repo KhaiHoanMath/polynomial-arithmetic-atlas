@@ -44,6 +44,8 @@ An additional characteristic-zero diagnostic factors both residual compositions 
 | Every Rudin–Shapiro input power, Theorem D3 | Theorem M and Theorem D2 | Only the already proved Theorem M |
 | Cyclotomic phase descent, Theorem W2 | Lemma W1, a trace bound, and reduction at the prime above the alphabet prime | No |
 | Strong cyclotomic factors, Theorem W3 | Theorem W2, factor reversal, and uniqueness of reduced fractions | No; applies to individual factors |
+| Totally real extensions, Theorem W4 | Lemma W1 over the residue field, trace equality forcing rational signs, and reduced-denominator descent | No; uses only base irreducibility over the rationals |
+| Full factorization over the totally real field, Corollary W5 | Theorem M, Theorem W4, and conjugate pairing of roots of unity | Only the already proved Theorem M |
 
 The written proofs were reviewed independently within the research process. The review recomputed all four local coefficient equations, checked the truncated endpoint, distinguished ordinary reversal from reversal in a fixed degree, and checked the strict positive gain at \(t=1/2\). These checks are evidence about the supplied argument, not a claim of external peer review or machine formalization.
 

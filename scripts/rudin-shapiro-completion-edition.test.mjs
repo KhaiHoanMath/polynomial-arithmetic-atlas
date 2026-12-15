@@ -29,7 +29,7 @@ test('the full Rudin–Shapiro factorization row is completed with its Galois sc
   assert.match(entry.irreducibility, /every odd/);
   assert.match(entry.irreducibility, /every substitution/);
   assert.ok(completeRecordLinks(row).some(link =>
-    link.includes('rudin-shapiro-complete.html#rudin-shapiro-theorem')));
+    link.includes('rudin-shapiro-rational-proof.html#rudin-shapiro-theorem')));
   const remaining = await json(manuscript + 'remaining-partial-scopes.json');
   assert.equal(remaining.partial_before, 54);
   assert.equal(remaining.partial_after, 53);
@@ -58,6 +58,7 @@ test('the full proof and both source editions retain every checked section', asy
                          'rudin-shapiro-full-dilations', 'littlewood-length-boundary',
                          'prime-power-phase-alphabets', 'cyclotomic-phase-descent',
                          'cyclotomic-phase-strong-factors',
+                         'totally-real-strong-factors',
                          'rudin-shapiro-verification', 'rudin-shapiro-references'])
     assert.equal([...rendered.matchAll(/\bid="([^"]+)"/g)].filter(m => m[1] === anchor).length, 1, anchor);
 });

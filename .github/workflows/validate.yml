@@ -13,6 +13,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  coefficient-fields-20261215:
+    name: Coefficient fields · Gaussian, residue and root-field certificates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/coefficient_fields_20261215/requirements.txt
+      - name: Replay Gaussian identities and support over nontrivial residue involutions
+        run: python -B scripts/coefficient_fields_20261215/verify_all.py
+      - name: Check integral bases, prime decomposition and signatures independently
+        run: python -B scripts/coefficient_fields_20261215/verify_root_fields.py
+
   galois-round2-20261215:
     name: Joint Galois continuation · exact identities and exceptional groups
     runs-on: ubuntu-latest
@@ -541,12 +560,13 @@ jobs:
           python -B scripts/littlewood_20261214/render_sources.py --check
           python -B scripts/necklace_completion_20261214/render_sources.py --check
           python -B scripts/rudin_shapiro_completion_20261214/render_sources.py --check
+          python -B scripts/coefficient_fields_20261215/render_sources.py --check
       - run: node --test scripts/comments.test.mjs scripts/content-validation.test.mjs scripts/subject-guides.test.mjs scripts/site-filters.test.mjs
       - run: python -m unittest discover -s scripts -p 'test_literature*.py' -v
       - run: npm run build
       - run: npm run check
       - name: Check catalogue interactions and preservation of family proofs
-        run: node --max-old-space-size=2048 --test --test-concurrency=1 scripts/named-polynomials.test.mjs scripts/family-organization.test.mjs scripts/galois-completions-edition.test.mjs scripts/galois-rounds34-edition.test.mjs scripts/partial-completions-edition.test.mjs scripts/factored-atlas-edition.test.mjs scripts/factorization-edition.test.mjs scripts/necklace-completion-edition.test.mjs scripts/rudin-shapiro-completion-edition.test.mjs scripts/galois-round2-edition.test.mjs scripts/catalogue-index.test.mjs
+        run: node --max-old-space-size=2048 --test --test-concurrency=1 scripts/named-polynomials.test.mjs scripts/family-organization.test.mjs scripts/galois-completions-edition.test.mjs scripts/galois-rounds34-edition.test.mjs scripts/partial-completions-edition.test.mjs scripts/factored-atlas-edition.test.mjs scripts/factorization-edition.test.mjs scripts/necklace-completion-edition.test.mjs scripts/rudin-shapiro-completion-edition.test.mjs scripts/galois-round2-edition.test.mjs scripts/coefficient-fields-edition.test.mjs scripts/catalogue-index.test.mjs
       - run: python -m pip install sympy==1.14.0 python-flint==0.9.0
       - name: Check exact Laguerre fixed-factor multiplicities
         run: python -B scripts/galois_rounds34_20261213/check_laguerre_fixed_multiplicities.py
