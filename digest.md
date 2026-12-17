@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-12-17T00:58:19Z
+Last attempted scan: 2026-12-17T22:53:50Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,205 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | failed | 0 | 2026-12-16T08:57:03Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: export\.arxiv\.org |
-| arxiv/irreducibility\-galois | failed | 0 | 2026-12-16T08:57:03Z | HTTPError: HTTP Error 429: Too Many Requests |
-| arxiv/named\-families | failed | 0 | 2026-12-16T08:57:03Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: export\.arxiv\.org |
-| conrad\-notes/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| crossref/arboreal | ok | 13 | 2026-12-17T00:58:19Z |  |
-| crossref/galois | ok | 14 | 2026-12-17T00:58:19Z |  |
-| crossref/irreducibility | ok | 4 | 2026-12-17T00:58:19Z |  |
-| existing\-arxiv | ok | 100 | 2026-12-17T00:58:19Z | Rotating batch: 100 attempted of 196 registered\. |
-| existing\-corrections | ok | 50 | 2026-12-17T00:58:19Z | Rotating batch: 50 attempted of 367 registered\. |
-| existing\-doi | ok | 50 | 2026-12-17T00:58:19Z | Rotating batch: 50 attempted of 367 registered\. |
+| arxiv/dynamics\-finite\-multivariate | ok | 8 | 2026-12-17T22:53:50Z |  |
+| arxiv/irreducibility\-galois | ok | 18 | 2026-12-17T22:53:50Z |  |
+| arxiv/named\-families | ok | 21 | 2026-12-17T22:53:50Z |  |
+| conrad\-notes/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| crossref/arboreal | ok | 18 | 2026-12-17T22:53:50Z |  |
+| crossref/galois | ok | 19 | 2026-12-17T22:53:50Z |  |
+| crossref/irreducibility | ok | 4 | 2026-12-17T22:53:50Z |  |
+| existing\-arxiv | ok | 100 | 2026-12-17T22:53:50Z | Rotating batch: 100 attempted of 196 registered\. |
+| existing\-corrections | ok | 50 | 2026-12-17T22:53:50Z | Rotating batch: 50 attempted of 367 registered\. |
+| existing\-doi | ok | 50 | 2026-12-17T22:53:50Z | Rotating batch: 50 attempted of 367 registered\. |
 | existing\-non\-crossref | not-covered | 0 | never | 22 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-12-17T00:58:19Z |  |
-| hal/families | ok | 13 | 2026-12-17T00:58:19Z |  |
-| hal/irreducibility\-galois | ok | 23 | 2026-12-17T00:58:19Z |  |
-| hexagon/polynomial\-arithmetic | ok | 15 | 2026-12-17T00:58:19Z |  |
-| journal\-finite\-fields/polynomial\-arithmetic | ok | 1 | 2026-12-17T00:58:19Z |  |
-| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-17T00:58:19Z |  |
-| juul\-research/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-12-17T00:58:19Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-17T00:58:19Z |  |
-| zenodo/families | ok | 6 | 2026-12-17T00:58:19Z |  |
-| zenodo/irreducibility\-galois | ok | 3 | 2026-12-17T00:58:19Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-12-17T22:53:50Z |  |
+| hal/families | ok | 13 | 2026-12-17T22:53:50Z |  |
+| hal/irreducibility\-galois | ok | 23 | 2026-12-17T22:53:50Z |  |
+| hexagon/polynomial\-arithmetic | ok | 22 | 2026-12-17T22:53:50Z |  |
+| journal\-finite\-fields/polynomial\-arithmetic | ok | 1 | 2026-12-17T22:53:50Z |  |
+| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-17T22:53:50Z |  |
+| juul\-research/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-12-17T22:53:50Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-17T22:53:50Z |  |
+| zenodo/families | ok | 5 | 2026-12-17T22:53:50Z |  |
+| zenodo/irreducibility\-galois | ok | 7 | 2026-12-17T22:53:50Z |  |
 
 ## Unreviewed discoveries and changes
+
+### GT\-shadow orbits can be larger than Galois orbits, answering Dolgushev, Le and Lorenz
+
+- Event: `f4a26426d185176bb001` (changed, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v2
+- Link: <https://hexagonmath.org/abs/2612.00262v2>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The classification of exceptional scattered polynomials
+
+- Event: `e79ab1aece08f32c99c2` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.25629v1>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/exceptional-specializations.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/sparse-finite-fields.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Uniform irreducibility, splitting fields and angles of Gegenbauer polynomials
+
+- Event: `e050d4fa48dcd446d5c6` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: v3
+- Link: <https://zenodo.org/records/25312976>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The Metabelian Galois Group Determines Every Non\-Totally\-Real Number Field
+
+- Event: `db2842fa2e40f97a6113` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: v1
+- Link: <https://zenodo.org/records/25324830>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Relations \(III'\) and \(IV\) of Nakamura and Schneps hold on the profinite Grothendieck\-Teichmüller group, with an application to the two elliptic points of the modular curve
+
+- Event: `daacfdbc34438e34d318` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v3
+- Link: <https://hexagonmath.org/abs/2611.00940v3>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Three conics, two tangent circles, and an irreducible polynomial of degree 1908
+
+- Event: `d78d34c8850f7e1bfdd8` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: 1\.1
+- Link: <https://zenodo.org/records/25360627>
+- Possible affected pages: `articles/field-extensions.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/foundations.html`, `articles/galois-correspondence.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Quadratic quotients separating the profinite Grothendieck–Teichmüller group from its gentle version, answering a question of Guillot
+
+- Event: `d6ec11d25dd4ea0b6c19` (changed, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v2
+- Link: <https://hexagonmath.org/abs/2612.00010v2>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Realization of $\\mathrm\{SL\}\_2\(\\mathbb\{F\}\_\{17\}\)$ as a Galois Group over $\\mathbb\{Q\}$
+
+- Event: `cc38bc39f8af644e2c9a` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.03555v1>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### A Unified Matrix\-Representation Approach to the Spectra of Constant\-Coefficient Differential Operators on the Half\-Line
+
+- Event: `cacbc42f2134db88b284` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.25966v1>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Larsen's Infinite\-Rank Conjecture Holds for Abelian Surfaces in Every Characteristic
+
+- Event: `ac053905426572a4eeaf` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.03349v1>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-finite-fields.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The algebraic geometry of Alexander Grothendieck and its development\. Book I, Tome A: Through the Trenches of the Elements\. Schemes, descent, representable functors, duality and étale cohomology after EGA IV
+
+- Event: `a15c6ec0b24064103725` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.03030v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Consistent spectral clustering in sparse tensor block models
+
+- Event: `9811e4db1a57a82fc864` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v3
+- Link: <https://arxiv.org/abs/2501.13820v3>
+- Possible affected pages: `articles/factor-reversal.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The alternating group A5 as the Galois group of a quintic domination polynomial factor
+
+- Event: `7b6d5dfc51d6aa886eac` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: 2
+- Link: <https://zenodo.org/records/25337130>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/factor-reversal.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/height-counting.html`, `articles/inverse-galois.html`, `articles/littlewood.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Spectral rigidity of binary polynomial factorizations with trinomial roots
+
+- Event: `7ab1724cc137a8983f6d` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: 25321560
+- Link: <https://zenodo.org/records/25321560>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/factor-reversal.html`, `articles/factorization-algorithms.html`, `articles/frobenius.html`, `articles/galois-computation.html`, `articles/generic-polynomials.html`, `articles/height-counting.html`, `articles/inverse-galois.html`, `articles/littlewood.html`, `articles/newman-pentanomials.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-factorization.html`, `articles/sparse-gaps.html`, `articles/specialization.html`, `articles/trinomials.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Dimensions and rigidity of complex representations of mapping class groups
+
+- Event: `69c92f3d254c0b7ab44f` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.25682v1>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/exceptional-specializations.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Three conics, two tangent circles, and an irreducible polynomial of degree 1908
+
+- Event: `4cab203fe68489d74bc1` (new, detected 2026-12-17T22:53:50Z)
+- Source: zenodo; version: 1\.0
+- Link: <https://zenodo.org/records/25349680>
+- Possible affected pages: `articles/field-extensions.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/foundations.html`, `articles/galois-correspondence.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Equal Hamming Weights of Irreducible Polynomials over a Fixed Finite Field
+
+- Event: `4a9e61f52b4861403be8` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.26916v1>
+- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Galois Groups of Polynomials with Prescribed Projective Root Symmetries
+
+- Event: `4066c63df28dab1dee62` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.03094v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Logarithmic corrections to massive particle trajectories for the classical soft log theorems at leading order in $G$
+
+- Event: `38961c3c53ae6606ea5f` (changed, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v3
+- Link: <https://arxiv.org/abs/2610.09216v3>
+- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The algebraic geometry of Alexander Grothendieck and its development\. Book II, Tome B: The Climb to the Motives\. Algebraic cycles, the standard conjectures, motives and motivic Galois groups, tensor categories, Hodge theory and L\-functions
+
+- Event: `30deb974b541c51218d5` (new, detected 2026-12-17T22:53:50Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.02985v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/sparse-finite-fields.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### On the maximal unramified pro\-2\-extension over the cyclotomic $\\mathbb\{Z\}\_\{2\}$\-extension of imaginary cyclic quartic fields
+
+- Event: `2f819175deda3abfe477` (new, detected 2026-12-17T22:53:50Z)
+- Source: arxiv; version: v1
+- Link: <https://arxiv.org/abs/2612.26397v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### Monogenic Galois extensions: a counting programme
 
@@ -1073,180 +1241,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/newman-pentanomials.html`, `articles/sparse-factorization.html`, `articles/sparse-gaps.html`, `articles/trinomials.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### Hilbert irreducibility, the Malle conjecture and the Grunwald problem
-
-- Event: `dd74c815c02bafa2d879` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.5802/aif.3567>
-- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### An inequality of Kostka numbers and Galois groups of Schubert problems
-
-- Event: `dad9b9830ebd80210439` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.46298/dmtcs.3099>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Skew\-Forms and Galois Theory
-
-- Event: `da1afe127056931ecf8a` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.5802/crmath.645>
-- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Quaternions over Galois rings and their codes
-
-- Event: `d1a07a05769a563e8a2d` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.13069/jacodesmath.v13i2.221>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### The Hodge and Tate Conjectures for Motives of Type G₂ and E₈
-
-- Event: `c67470632f5cf7d39025` (new, detected 2026-12-11T06:20:08Z)
-- Source: hexagon; version: v1
-- Link: <https://hexagonmath.org/abs/2612.01151v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### On the Galois group of Generalised Laguerre polynomials II
-
-- Event: `c19a2a5ba0c8811618a3` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.46298/hrj.2020.6457>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### ON S\-SPLIT p\-HILBERT CLASS FIELD TOWERS WITH PRESCRIBED GALOIS GROUPS
-
-- Event: `bdd6665fae1ba839321b` (changed, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 2
-- Link: <https://hal.science/hal-05205423v2>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Infinite Free Products of Profinite Groups as Absolute Galois Groups
-
-- Event: `bb0adfd491f70d898300` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1080/00927872.2025.2455449>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### On the Galois groups of generalized Laguerre Polynomials
-
-- Event: `baaa887a0aef9b812387` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.46298/hrj.2014.1317>
-- Existing reference keys: Laishram2014LaguerreGroups
-- Possible affected pages: `articles/archimedean-criteria.html`, `articles/discriminants.html`, `articles/eisenstein-dumas.html`, `articles/frobenius.html`, `articles/integer-values.html`, `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/modular-irreducibility.html`, `articles/newton-polygons.html`, `articles/orthogonal-families.html`, `articles/permutation-groups.html`, `articles/primitive-matrix-pencils.html#applications`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### An integrated mathematical representation of multidimensional niche space in arboreal snake communities
-
-- Event: `b838943eabd2b0fb6ecc` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1017/s0266467426100911>
-- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/exceptional-specializations.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/specialization.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Area\-Time Efficient Hardware Implementations of Polynomial Modular Division Algorithms over Galois Binary Finite Fields
-
-- Event: `adec0b04c9c19a71e0f3` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.3390/info17111163>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Galois groups of p \-extensions of higher local fields
-
-- Event: `abb1e3bb082d8d671078` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.5802/jtnb.1293>
-- Possible affected pages: `articles/discriminants.html`, `articles/field-extensions.html`, `articles/foundations.html`, `articles/frobenius.html`, `articles/galois-correspondence.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### The Scholz\-Reichardt Theorem
-
-- Event: `a08da376af56a31c4923` (changed, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-05334291v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Modern Galois Theory
-
-- Event: `9f8c6fa411fe443e6406` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1002/9781118336816.ch9>
-- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Irreducibility of A Formal Power Series with Integer Coefficients
-
-- Event: `9c576a42c3087e58dbab` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.18311/jims/2021/24897>
-- Possible affected pages: `articles/archimedean-criteria.html`, `articles/eisenstein-dumas.html`, `articles/integer-values.html`, `articles/modular-irreducibility.html`, `articles/newton-polygons.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Constructing MDS Galois LCD constacyclic codes over finite fields
-
-- Event: `9a40d7af3315ee3a36aa` (collector-schema-enriched, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1016/j.disc.2026.115492>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Classes de Steinitz d’extensions galoisiennes non ramifiées et 2\-groupe de classes des corps quartiques purs réels; Steinitz classes of unramified Galois extensions and the 2\-class group of real pure quartic fields
-
-- Event: `93edb0df4fada1c61592` (changed, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 1
-- Link: <https://theses.hal.science/tel-05901762v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### An effective method to study the Hopf\-Galois module structure of certain extensions of fields
-
-- Event: `853914f0fdc3903fe934` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.5821/dissertation-2117-351097>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Liouvillian Solutions of Third Order Differential Equations
-
-- Event: `8264ef10f27ee970c136` (new, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-04829148v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Computing linear relations between polynomial roots
-
-- Event: `7f8c98468b1f1a3d2ce4` (changed, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-05400853v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/factorization-algorithms.html`, `articles/frobenius.html`, `articles/galois-computation.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Sobre el grupo de Galois de Extensiones no ramificadas del cuerpo p\-ádico; On the Galois Group of Unramified Extensions of a p\-adic Field
-
-- Event: `789ae257206aea94ae98` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.17268/sel.mat.2026.01.06>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 1070 events; state.json retains the complete queue.
+Showing the latest 150 of 1091 events; state.json retains the complete queue.
 
 ## Record totals
 
-1491 source records; 1387 groups linked by exact identifiers. Similar titles alone are not merged.
+1509 source records; 1403 groups linked by exact identifiers. Similar titles alone are not merged.
 36 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
