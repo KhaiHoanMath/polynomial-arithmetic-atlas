@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-12-16T08:57:03Z
+Last attempted scan: 2026-12-17T00:58:19Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,77 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | ok | 8 | 2026-12-16T08:57:03Z |  |
-| arxiv/irreducibility\-galois | ok | 18 | 2026-12-16T08:57:03Z |  |
-| arxiv/named\-families | ok | 16 | 2026-12-16T08:57:03Z |  |
-| conrad\-notes/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| crossref/arboreal | ok | 4 | 2026-12-16T08:57:03Z |  |
-| crossref/galois | ok | 24 | 2026-12-16T08:57:03Z |  |
-| crossref/irreducibility | ok | 3 | 2026-12-16T08:57:03Z |  |
-| existing\-arxiv | ok | 100 | 2026-12-16T08:57:03Z | Rotating batch: 100 attempted of 196 registered\. |
-| existing\-corrections | ok | 50 | 2026-12-16T08:57:03Z | Rotating batch: 50 attempted of 367 registered\. |
-| existing\-doi | failed | 49 | 2026-12-12T20:37:49Z | Rotating batch: 50 attempted of 367 registered\. 10\.4064/aa\-11\-4\-491: HTTPError: HTTP Error 404: Not Found |
+| arxiv/dynamics\-finite\-multivariate | failed | 0 | 2026-12-16T08:57:03Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: export\.arxiv\.org |
+| arxiv/irreducibility\-galois | failed | 0 | 2026-12-16T08:57:03Z | HTTPError: HTTP Error 429: Too Many Requests |
+| arxiv/named\-families | failed | 0 | 2026-12-16T08:57:03Z | RuntimeError: Host temporarily skipped after network failures or a rate\-limit response: export\.arxiv\.org |
+| conrad\-notes/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| crossref/arboreal | ok | 13 | 2026-12-17T00:58:19Z |  |
+| crossref/galois | ok | 14 | 2026-12-17T00:58:19Z |  |
+| crossref/irreducibility | ok | 4 | 2026-12-17T00:58:19Z |  |
+| existing\-arxiv | ok | 100 | 2026-12-17T00:58:19Z | Rotating batch: 100 attempted of 196 registered\. |
+| existing\-corrections | ok | 50 | 2026-12-17T00:58:19Z | Rotating batch: 50 attempted of 367 registered\. |
+| existing\-doi | ok | 50 | 2026-12-17T00:58:19Z | Rotating batch: 50 attempted of 367 registered\. |
 | existing\-non\-crossref | not-covered | 0 | never | 22 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-12-16T08:57:03Z |  |
-| hal/families | ok | 13 | 2026-12-16T08:57:03Z |  |
-| hal/irreducibility\-galois | ok | 23 | 2026-12-16T08:57:03Z |  |
-| hexagon/polynomial\-arithmetic | ok | 10 | 2026-12-16T08:57:03Z |  |
-| journal\-finite\-fields/polynomial\-arithmetic | ok | 1 | 2026-12-16T08:57:03Z |  |
-| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-16T08:57:03Z |  |
-| juul\-research/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-12-16T08:57:03Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-16T08:57:03Z |  |
-| zenodo/families | ok | 11 | 2026-12-16T08:57:03Z |  |
-| zenodo/irreducibility\-galois | ok | 5 | 2026-12-16T08:57:03Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-12-17T00:58:19Z |  |
+| hal/families | ok | 13 | 2026-12-17T00:58:19Z |  |
+| hal/irreducibility\-galois | ok | 23 | 2026-12-17T00:58:19Z |  |
+| hexagon/polynomial\-arithmetic | ok | 15 | 2026-12-17T00:58:19Z |  |
+| journal\-finite\-fields/polynomial\-arithmetic | ok | 1 | 2026-12-17T00:58:19Z |  |
+| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-17T00:58:19Z |  |
+| juul\-research/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-12-17T00:58:19Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-17T00:58:19Z |  |
+| zenodo/families | ok | 6 | 2026-12-17T00:58:19Z |  |
+| zenodo/irreducibility\-galois | ok | 3 | 2026-12-17T00:58:19Z |  |
 
 ## Unreviewed discoveries and changes
+
+### Monogenic Galois extensions: a counting programme
+
+- Event: `ec2a1e9e7b14eeffae16` (new, detected 2026-12-17T00:58:19Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.02996v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Simple Ramification and Galois Groups of Random Polynomials
+
+- Event: `eb17e0033906ffb6ddd9` (new, detected 2026-12-17T00:58:19Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.03001v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/factor-reversal.html`, `articles/frobenius.html`, `articles/height-counting.html`, `articles/littlewood.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/random-matrices.html`, `articles/random-models.html`, `articles/random-reciprocal.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/twisted-reciprocity.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### One Universal Tower Makes Elliptic Curves and All Symmetric Powers Permanently Automorphic
+
+- Event: `75f979acac0294343f8d` (new, detected 2026-12-17T00:58:19Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.02879v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### The arithmetic quotient of the profinite Grothendieck–Teichmüller group: On Lochak and Schneps's question, after Ihara
+
+- Event: `73c8ccedd384f55e2702` (new, detected 2026-12-17T00:58:19Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.02947v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Anderson and Ihara's question for once\-punctured CM elliptic curves after Ishii: the outer Galois action detects the full elliptic\-unit radical at every split prime $p\\geq 5$
+
+- Event: `3e151c59659f24dc4e68` (new, detected 2026-12-17T00:58:19Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.02949v1>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### On Generating Functions for Parametrically Generalized Polynomials Involving Combinatorial, Bernoulli and Euler Polynomials and Numbers
 
@@ -1202,51 +1242,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### Rationality and Galois symmetries in Open\-closed Gromov\-Witten\-Floer theories
-
-- Event: `7436b504f402f5895e9b` (new, detected 2026-12-11T06:20:08Z)
-- Source: arxiv; version: v1
-- Link: <https://arxiv.org/abs/2612.16486v1>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Absolute Galois group of the totally real numbers
-
-- Event: `6da7417a9e1f83b029e6` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.3406/cras.1993.57572>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Independence of multipliers in several variables complex dynamics
-
-- Event: `68fe296f4ef5f80141de` (new, detected 2026-12-11T06:20:08Z)
-- Source: hal; version: 1
-- Link: <https://hal.science/hal-05628527v1>
-- Possible affected pages: `articles/multivariate-factorization.html`, `articles/multivariate-irreducibility.html`, `articles/multivariate-newton-polytopes.html`, `articles/polynomial-fibers.html`, `articles/separated-variable-polynomials.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Separable commutative algebras and Galois theory in stable homotopy theories
-
-- Event: `67f5fc9581367ba796d9` (new, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1016/j.aim.2024.109736>
-- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Galois theory, automorphism groups of prime models, and the Picard\-Vessiot closure
-
-- Event: `657640ed5897c12a5968` (collector-schema-enriched, detected 2026-12-11T06:20:08Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1016/j.jaca.2026.100052>
-- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 1065 events; state.json retains the complete queue.
+Showing the latest 150 of 1070 events; state.json retains the complete queue.
 
 ## Record totals
 
-1486 source records; 1382 groups linked by exact identifiers. Similar titles alone are not merged.
+1491 source records; 1387 groups linked by exact identifiers. Similar titles alone are not merged.
 36 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
