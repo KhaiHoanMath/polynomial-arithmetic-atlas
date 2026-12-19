@@ -1,6 +1,6 @@
 # Literature watch
 
-Last attempted scan: 2026-12-18T22:53:12Z
+Last attempted scan: 2026-12-19T22:18:48Z
 
 Metadata leads for editorial review. A match or changed file does not verify a mathematical claim. Baselines record existing sources; they are not new publications.
 
@@ -8,37 +8,77 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 
 | Source / query | Result | Items | Last complete check | Detail |
 |---|---|---:|---|---|
-| arxiv/dynamics\-finite\-multivariate | ok | 13 | 2026-12-18T22:53:12Z |  |
-| arxiv/irreducibility\-galois | ok | 17 | 2026-12-18T22:53:12Z |  |
-| arxiv/named\-families | ok | 18 | 2026-12-18T22:53:12Z |  |
-| conrad\-notes/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| crossref/arboreal | ok | 19 | 2026-12-18T22:53:12Z |  |
-| crossref/galois | ok | 29 | 2026-12-18T22:53:12Z |  |
-| crossref/irreducibility | ok | 6 | 2026-12-18T22:53:12Z |  |
-| existing\-arxiv | ok | 100 | 2026-12-18T22:53:12Z | Rotating batch: 100 attempted of 196 registered\. |
-| existing\-corrections | ok | 50 | 2026-12-18T22:53:12Z | Rotating batch: 50 attempted of 367 registered\. |
-| existing\-doi | ok | 50 | 2026-12-18T22:53:12Z | Rotating batch: 50 attempted of 367 registered\. |
+| arxiv/dynamics\-finite\-multivariate | ok | 10 | 2026-12-19T22:18:48Z |  |
+| arxiv/irreducibility\-galois | ok | 16 | 2026-12-19T22:18:48Z |  |
+| arxiv/named\-families | ok | 14 | 2026-12-19T22:18:48Z |  |
+| conrad\-notes/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| crossref/arboreal | ok | 19 | 2026-12-19T22:18:48Z |  |
+| crossref/galois | ok | 30 | 2026-12-19T22:18:48Z |  |
+| crossref/irreducibility | ok | 7 | 2026-12-19T22:18:48Z |  |
+| existing\-arxiv | ok | 100 | 2026-12-19T22:18:48Z | Rotating batch: 100 attempted of 196 registered\. |
+| existing\-corrections | ok | 50 | 2026-12-19T22:18:48Z | Rotating batch: 50 attempted of 367 registered\. |
+| existing\-doi | failed | 49 | 2026-12-18T22:53:12Z | Rotating batch: 50 attempted of 367 registered\. 10\.18910/8978: HTTPError: HTTP Error 404: Not Found |
 | existing\-non\-crossref | not-covered | 0 | never | 22 known non\-Crossref DOIs excluded from Crossref checks; arXiv identifiers are checked separately; other repository updates require editorial follow\-up |
-| filaseta\-preprints/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| hal/dynamics\-finite\-multivariate | ok | 0 | 2026-12-18T22:53:12Z |  |
-| hal/families | ok | 10 | 2026-12-18T22:53:12Z |  |
-| hal/irreducibility\-galois | ok | 6 | 2026-12-18T22:53:12Z |  |
-| hexagon/polynomial\-arithmetic | ok | 28 | 2026-12-18T22:53:12Z |  |
-| journal\-finite\-fields/polynomial\-arithmetic | ok | 1 | 2026-12-18T22:53:12Z |  |
-| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-18T22:53:12Z |  |
-| juul\-research/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| milne\-course\-errata/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| milne\-course\-notes/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| milne\-galois\-errata/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| pdf\-conradfinitetests/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| pdf\-conradirredq/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| pdf\-conradsnan/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| pdf\-milne2020ant/page | ok | 1 | 2026-12-18T22:53:12Z |  |
-| zenodo/dynamics\-finite\-multivariate | ok | 1 | 2026-12-18T22:53:12Z |  |
-| zenodo/families | ok | 4 | 2026-12-18T22:53:12Z |  |
-| zenodo/irreducibility\-galois | ok | 9 | 2026-12-18T22:53:12Z |  |
+| filaseta\-preprints/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| hal/dynamics\-finite\-multivariate | ok | 1 | 2026-12-19T22:18:48Z |  |
+| hal/families | ok | 4 | 2026-12-19T22:18:48Z |  |
+| hal/irreducibility\-galois | ok | 2 | 2026-12-19T22:18:48Z |  |
+| hexagon/polynomial\-arithmetic | ok | 26 | 2026-12-19T22:18:48Z |  |
+| journal\-finite\-fields/polynomial\-arithmetic | ok | 0 | 2026-12-19T22:18:48Z |  |
+| journal\-number\-theory/polynomial\-arithmetic | ok | 0 | 2026-12-19T22:18:48Z |  |
+| juul\-research/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| milne\-course\-errata/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| milne\-course\-notes/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| milne\-galois\-errata/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| pdf\-conradfinitetests/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| pdf\-conradirredq/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| pdf\-conradsnan/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| pdf\-milne2020ant/page | ok | 1 | 2026-12-19T22:18:48Z |  |
+| zenodo/dynamics\-finite\-multivariate | ok | 0 | 2026-12-19T22:18:48Z |  |
+| zenodo/families | ok | 3 | 2026-12-19T22:18:48Z |  |
+| zenodo/irreducibility\-galois | ok | 7 | 2026-12-19T22:18:48Z |  |
 
 ## Unreviewed discoveries and changes
+
+### Odd Symmetric Powers over CM Fields Proved Potentially Automorphic in Arbitrary Weight
+
+- Event: `f8145a1298d3b6674a0b` (new, detected 2026-12-19T22:18:48Z)
+- Source: hexagon; version: v1
+- Link: <https://hexagonmath.org/abs/2612.04112v1>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Reducibility of quartic polynomials and its relation to Galois groups
+
+- Event: `de37b9cbe48ebc07fe03` (new, detected 2026-12-19T22:18:48Z)
+- Source: crossref; version: metadata only
+- Link: <https://doi.org/10.54254/2753-8818/5/20230277>
+- Possible affected pages: `articles/branched-covers.html`, `articles/critical-points-monodromy.html`, `articles/discriminants.html`, `articles/exceptional-specializations.html`, `articles/frobenius.html`, `articles/generic-polynomials.html`, `articles/inverse-galois.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`, `articles/specialization.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Quaternions over Galois rings and their codes
+
+- Event: `c298e43fda00113221e8` (changed, detected 2026-12-19T22:18:48Z)
+- Source: crossref; version: metadata only
+- Link: <https://doi.org/10.13069/jacodesmath.v13i2.221>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Une nouvelle méthode de décomposition polynomiale d’un front d’onde oculaire; A new polynomial decomposition method for ocular wavefront
+
+- Event: `95de64f2b8787a54d416` (new, detected 2026-12-19T22:18:48Z)
+- Source: hal; version: 1
+- Link: <https://theses.hal.science/tel-01617820v1>
+- Possible affected pages: `articles/arboreal-galois.html`, `articles/capelli-composition.html`, `articles/composition-iteration.html`, `articles/critical-parameter-polynomials.html`, `articles/polynomial-decomposition.html`, `articles/polynomial-stability.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
+
+### Martinet's question on 2\-class towers of imaginary quadratic fields
+
+- Event: `2f5d9b3b5fcecf10065f` (changed, detected 2026-12-19T22:18:48Z)
+- Source: hexagon; version: v2
+- Link: <https://hexagonmath.org/abs/2612.03489v2>
+- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
+- Check the exact statement, definitions, version history and corrections before proposing text.
 
 ### A McEliece cryptosystem supported by non\-linear skew polynomials
 
@@ -1201,51 +1241,11 @@ Metadata leads for editorial review. A match or changed file does not verify a m
 - Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
 - Check the exact statement, definitions, version history and corrections before proposing text.
 
-### Negative differences of the zeros of Laguerre polynomials: a conjecture of Lorch and Szego fails from degree 17
-
-- Event: `0d9140fd6090c90dabb7` (new, detected 2026-12-14T08:38:43Z)
-- Source: zenodo; version: 25153144
-- Link: <https://zenodo.org/records/25153144>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### 17\. Applications of Galois theory
-
-- Event: `010ba914e4f45fd5a761` (new, detected 2026-12-14T08:38:43Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1515/9783110603996-017>
-- Possible affected pages: `articles/field-extensions.html`, `articles/foundations.html`, `articles/galois-correspondence.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Which scaled Legendre polynomials are matching polynomials of simple unweighted graphs?
-
-- Event: `f6b446bcaec3f25c8286` (new, detected 2026-12-12T20:37:49Z)
-- Source: zenodo; version: 1\.0
-- Link: <https://zenodo.org/records/25123328>
-- Possible affected pages: `articles/krawtchouk.html`, `articles/laguerre-negative-parameters.html`, `articles/laguerre.html`, `articles/orthogonal-families.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Galois Groups of Quadratics, Cubics, and Quartics
-
-- Event: `d1e6e881e059c677b022` (new, detected 2026-12-12T20:37:49Z)
-- Source: crossref; version: metadata only
-- Link: <https://doi.org/10.1007/978-1-4684-0367-1_20>
-- Possible affected pages: `articles/discriminants.html`, `articles/frobenius.html`, `articles/permutation-groups.html`, `articles/ramification-inertia.html`, `articles/reciprocity.html`, `articles/resolvents.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-### Disproof, Sharp Repair, and Lean 4 \+ Mathlib Verification of Conjecture 1 on Folding Products of Irreducible Polynomials into Pseudo\-Random Array Codes
-
-- Event: `d17a44cccd3dae9b3a26` (new, detected 2026-12-12T20:37:49Z)
-- Source: zenodo; version: 25133685
-- Link: <https://zenodo.org/records/25133685>
-- Possible affected pages: `articles/finite-field-bases.html`, `articles/finite-field-constructions.html`, `articles/finite-field-factorization-statistics.html`, `articles/finite-field-irreducibility.html`, `articles/finite-field-structure.html`, `articles/sparse-finite-fields.html`
-- Check the exact statement, definitions, version history and corrections before proposing text.
-
-Showing the latest 150 of 1116 events; state.json retains the complete queue.
+Showing the latest 150 of 1121 events; state.json retains the complete queue.
 
 ## Record totals
 
-1531 source records; 1425 groups linked by exact identifiers. Similar titles alone are not merged.
+1534 source records; 1428 groups linked by exact identifiers. Similar titles alone are not merged.
 37 records screened out of the current review queue; their observation history is retained.
 
 Metadata and webpage monitoring are selective. Failed or truncated scans retain their previous checkpoint. The weekly editor also searches outside this source register.
